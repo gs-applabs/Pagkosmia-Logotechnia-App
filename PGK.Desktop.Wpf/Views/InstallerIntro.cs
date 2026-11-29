@@ -18,13 +18,17 @@ public sealed class InstallerIntro : Window
  readonly WebView2 view=new(){DefaultBackgroundColor=System.Drawing.Color.FromArgb(5,8,19)};
  readonly string folder=Path.Combine(AppContext.BaseDirectory,"assets","intro");
  readonly string language;
+ readonly bool alwaysPlay;
  bool closed;
  /// <summary>"ended", "skip", "error", "closed" or the reason the player gave up.</summary>
  public string Outcome{get;private set;}="closed";
  public CoreWebView2? Player=>closed?null:view.CoreWebView2;
 
- public InstallerIntro(string language)
+ /// <param name="alwaysPlay">Release gate only: play even where Windows animations are off (hosted runners).</param>
+ public InstallerIntro(string language,bool alwaysPlay=false)
  {
+  this.alwaysPlay=alwaysPlay;
+  if(alwaysPlay)deadline.Interval=TimeSpan.FromSeconds(60); // a first WebView2 start on a fresh machine is slow
   this.language=string.Equals(language,"greek",StringComparison.OrdinalIgnoreCase)?"greek":"english";
   Title="Παγκόσμια Λογοτεχνία · GS App Labs";
   var area=SystemParameters.WorkArea;
@@ -53,7 +57,7 @@ public sealed class InstallerIntro : Window
    if(closed)return;
    await view.EnsureCoreWebView2Async(environment);
    if(closed)return;
-   var core=view.CoreWebView2;var url=$"https://{Host}/index.html?lang={language}";
+   var core=view.CoreWebView2;var url=$"https://{Host}/index.html?lang={language}{(alwaysPlay?"&motion=full":"")}";
    core.SetVirtualHostNameToFolderMapping(Host,folder,CoreWebView2HostResourceAccessKind.DenyCors);
    core.Settings.AreDevToolsEnabled=false;core.Settings.AreDefaultContextMenusEnabled=false;core.Settings.IsStatusBarEnabled=false;core.Settings.IsZoomControlEnabled=false;core.Settings.AreHostObjectsAllowed=false;
    core.NavigationStarting+=(_,e)=>e.Cancel=!string.Equals(e.Uri,url,StringComparison.Ordinal);

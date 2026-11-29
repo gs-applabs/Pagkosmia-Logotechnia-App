@@ -75,17 +75,18 @@ internal static class Smoke
  {
   static void Pause(int milliseconds){var frame=new DispatcherFrame();var timer=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(milliseconds)};timer.Tick+=(_,_)=>{timer.Stop();frame.Continue=false;};timer.Start();Dispatcher.PushFrame(frame);}
   static T Wait<T>(Task<T> task){var watch=Stopwatch.StartNew();while(!task.IsCompleted&&watch.Elapsed.TotalSeconds<10)Pause(50);Check(task.IsCompleted,"Intro player did not answer");return task.GetAwaiter().GetResult();}
-  var intro=new InstallerIntro("greek");var closed=false;intro.Closed+=(_,_)=>closed=true;intro.Show();
+  var intro=new InstallerIntro("greek",alwaysPlay:true);var closed=false;intro.Closed+=(_,_)=>closed=true;intro.Show();
   try
   {
-   var state="";var watch=Stopwatch.StartNew();var playing=false;
-   while(!playing&&!closed&&watch.Elapsed.TotalSeconds<18)
+   var state="";var seen="";var watch=Stopwatch.StartNew();var playing=false;
+   while(!playing&&!closed&&watch.Elapsed.TotalSeconds<50)
    {
     Pause(250);var core=intro.Player;if(core is null)continue;
     state=Wait(core.ExecuteScriptAsync("(()=>{const v=document.getElementById('intro');return v?[v.videoWidth,v.videoHeight,Math.round(v.duration),v.currentTime>1.5,!v.paused,v.muted,document.getElementById('skip').textContent,innerWidth,innerHeight,Math.round(v.getBoundingClientRect().top)].join('|'):''})()"));
+    if(state.Length>4)seen=state; // "null" while the page is still loading
     playing=state.StartsWith("\"1920|1080|15|true|true|",StringComparison.Ordinal);
    }
-   Check(playing,$"Intro did not play: outcome {intro.Outcome}, state {state}");
+   Check(playing,$"Intro did not play: outcome {intro.Outcome}, last state {seen}, after {watch.Elapsed.TotalSeconds:0.0} s, Windows animations {SystemParameters.ClientAreaAnimation}");
    Check(state.Contains("Παράλειψη",StringComparison.Ordinal),"Intro skip button is not Greek: "+state);
    // The player surface must be exactly the 16:9 window, otherwise the picture is shifted and cut off.
    var fields=state.Trim('"').Split('|');int inner=int.Parse(fields[7]),tall=int.Parse(fields[8]),top=int.Parse(fields[9]);
