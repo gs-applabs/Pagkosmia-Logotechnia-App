@@ -1,0 +1,39 @@
+name: PGK WPF .NET 11 Windows CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows-build:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r tools/requirements-build.txt
+      - name: Install Inno Setup if missing
+        shell: pwsh
+        run: |
+          if (!(Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
+            choco install innosetup -y --no-progress
+            if ($LASTEXITCODE -ne 0) { throw 'Inno Setup install failed' }
+          }
+      - name: Contracts, build, reader/print/TOC/A5/book-layout gates, exports, install and uninstall (synthetic data)
+        shell: pwsh
+        run: ./Build-Windows.ps1 -Fixture
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pgk-CI-FIXTURE-qa-logs
+          path: dist/qa-logs/
+          retention-days: 7
+          if-no-files-found: warn
