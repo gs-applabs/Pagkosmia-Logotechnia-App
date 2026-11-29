@@ -1,0 +1,11 @@
+* text=auto
+*.json -text
+*.ps1 text eol=crlf
+*.iss -text
+*.isl -text
+*.b64 -text
+*.ico binary
+*.png binary
+*.jpg binary
+*.webm binary
+PGK.Desktop.Wpf/Resources/Opsis/** -text

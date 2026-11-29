@@ -1,0 +1,39 @@
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
+namespace PGK.Desktop.Wpf;
+
+// Reader typography only; printed editions keep their fixed A5 typography.
+internal sealed class ReadingSettingsDialog : Window
+{
+ static readonly string[] Fonts=["Georgia","Cambria","Palatino Linotype","Times New Roman","Constantia","Segoe UI","Calibri"];
+ readonly ComboBox font=new();
+ readonly ComboBox theme=new();
+ readonly Slider size=Range(12,36,1),line=Range(12,70,1),margin=Range(8,80,2);
+ readonly TextBlock sample=new(){TextWrapping=TextWrapping.Wrap,Text="Ἄνδρα μοι ἔννεπε, Μοῦσα. Το δείγμα ακολουθεί τις ρυθμίσεις ανάγνωσης. The quick brown fox."};
+ static Slider Range(double min,double max,double step)=>new(){Minimum=min,Maximum=max,TickFrequency=step,IsSnapToTickEnabled=true,VerticalAlignment=VerticalAlignment.Center};
+ internal ReadingSettingsDialog(Window owner,ReaderState state)
+ {
+  Owner=owner;Title="Ρυθμίσεις ανάγνωσης";Width=480;SizeToContent=SizeToContent.Height;ResizeMode=ResizeMode.NoResize;WindowStartupLocation=WindowStartupLocation.CenterOwner;
+  SetResourceReference(BackgroundProperty,"Shell");SetResourceReference(ForegroundProperty,"Ink");
+  font.ItemsSource=Fonts.Contains(state.Font)?Fonts:Fonts.Append(state.Font).ToArray();font.SelectedItem=state.Font;
+  theme.ItemsSource=ThemePalette.All.Select(p=>p.Name).ToArray();theme.SelectedItem=ThemePalette.Named(state.Theme).Name;
+  size.Value=state.FontSize;line.Value=state.LineHeight;margin.Value=state.Margin;
+  var panel=new StackPanel{Margin=new Thickness(18)};
+  void Row(string label,FrameworkElement control,Slider? value=null)
+  {
+   var row=new DockPanel{Margin=new Thickness(0,4,0,4)};var title=new TextBlock{Text=label,Width=110,VerticalAlignment=VerticalAlignment.Center};row.Children.Add(title);
+   if(value!=null){var number=new TextBlock{Width=34,TextAlignment=TextAlignment.Right,VerticalAlignment=VerticalAlignment.Center,Text=value.Value.ToString("0")};DockPanel.SetDock(number,Dock.Right);row.Children.Add(number);value.ValueChanged+=(_,_)=>{number.Text=value.Value.ToString("0");Preview();};}
+   System.Windows.Automation.AutomationProperties.SetName(control,label);row.Children.Add(control);panel.Children.Add(row);
+  }
+  Row("Θέμα",theme);Row("Γραμματοσειρά",font);Row("Μέγεθος",size,size);Row("Διάστιχο",line,line);Row("Περιθώριο",margin,margin);
+  var frame=new Border{CornerRadius=new CornerRadius(10),BorderThickness=new Thickness(1),Padding=new Thickness(12),Margin=new Thickness(0,10,0,10),Height=130,Child=sample};
+  frame.SetResourceReference(Border.BackgroundProperty,"Paper");frame.SetResourceReference(Border.BorderBrushProperty,"Stroke");panel.Children.Add(frame);
+  var buttons=new StackPanel{Orientation=Orientation.Horizontal,HorizontalAlignment=HorizontalAlignment.Right};
+  var cancel=new Button{Content="Ακύρωση",IsCancel=true};var ok=new Button{Content="Εφαρμογή",IsDefault=true,Style=(Style)Application.Current.FindResource("PrimaryButton")};
+  ok.Click+=(_,_)=>DialogResult=true;buttons.Children.Add(cancel);buttons.Children.Add(ok);panel.Children.Add(buttons);Content=panel;
+  font.SelectionChanged+=(_,_)=>Preview();Preview();
+ }
+ void Preview(){sample.FontFamily=new FontFamily((string)font.SelectedItem);sample.FontSize=size.Value;sample.LineHeight=Math.Max(size.Value,line.Value);sample.Margin=new Thickness(margin.Value/2,0,margin.Value/2,0);}
+ internal void Apply(ReaderState state){state.Theme=(string)theme.SelectedItem;state.Font=(string)font.SelectedItem;state.FontSize=size.Value;state.LineHeight=Math.Max(size.Value,line.Value);state.Margin=margin.Value;}
+}

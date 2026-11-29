@@ -1,0 +1,17 @@
+<Project>
+  <!-- The approved intro of this application. Copied unchanged; the build fails when its bytes differ. -->
+  <PropertyGroup>
+    <PgkIntroMaster>$(MSBuildThisFileDirectory)master/intro.webm</PgkIntroMaster>
+    <PgkIntroSha256>2c282e6347563b6db58bab4bd5a49230d8f5ece1220b62a8714fc81e22046074</PgkIntroSha256>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(PgkIntroMaster)" Link="assets/intro/intro.webm" TargetPath="assets/intro/intro.webm"
+          CopyToOutputDirectory="Always" CopyToPublishDirectory="Always" />
+  </ItemGroup>
+  <Target Name="VerifyPgkIntroMaster" BeforeTargets="PrepareForBuild" Condition="'$(DesignTimeBuild)' != 'true'">
+    <GetFileHash Files="$(PgkIntroMaster)" Algorithm="SHA256">
+      <Output TaskParameter="Items" ItemName="PgkIntroHashed" />
+    </GetFileHash>
+    <Error Condition="'%(PgkIntroHashed.FileHash)' != '$(PgkIntroSha256.ToUpperInvariant())'" Text="Approved intro SHA-256 mismatch." />
+  </Target>
+</Project>

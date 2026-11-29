@@ -1,0 +1,75 @@
+using System.IO;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Threading;
+using Microsoft.Web.WebView2.Core;
+using Microsoft.Web.WebView2.Wpf;
+namespace PGK.Desktop.Wpf;
+
+// Setup-only player: it touches neither the library nor the reader state, and it never blocks Setup.
+public sealed class InstallerIntro : Window
+{
+ const string Host="pgk-intro.local";
+ readonly DispatcherTimer deadline=new(){Interval=TimeSpan.FromSeconds(22)};
+ // Never start it hidden: WebView2 then keeps a default screen-sized surface and the picture is cut off.
+ readonly WebView2 view=new(){DefaultBackgroundColor=System.Drawing.Color.FromArgb(5,8,19)};
+ readonly string folder=Path.Combine(AppContext.BaseDirectory,"assets","intro");
+ readonly string language;
+ bool closed;
+ /// <summary>"ended", "skip", "error", "closed" or the reason the player gave up.</summary>
+ public string Outcome{get;private set;}="closed";
+ public CoreWebView2? Player=>closed?null:view.CoreWebView2;
+
+ public InstallerIntro(string language)
+ {
+  this.language=string.Equals(language,"greek",StringComparison.OrdinalIgnoreCase)?"greek":"english";
+  Title="Παγκόσμια Λογοτεχνία · GS App Labs";
+  var area=SystemParameters.WorkArea;
+  var width=Math.Max(320,Math.Min(1280,Math.Min(area.Width-48,(area.Height-80)*16/9)));
+  var grid=new Grid{Width=width,Height=width*9/16,Background=new SolidColorBrush(Color.FromRgb(5,8,19))};
+  try{var poster=new BitmapImage();poster.BeginInit();poster.CacheOption=BitmapCacheOption.OnLoad;poster.UriSource=new Uri(Path.Combine(folder,"poster-clean.png"));poster.EndInit();grid.Children.Add(new Image{Source=poster,Stretch=Stretch.Uniform});}
+  catch(Exception){/* the dark background is enough */}
+  grid.Children.Add(view);Content=grid;
+  SizeToContent=SizeToContent.WidthAndHeight;ResizeMode=ResizeMode.NoResize;WindowStartupLocation=WindowStartupLocation.CenterScreen;
+  deadline.Tick+=(_,_)=>Finish("timeout");
+  Loaded+=async(_,_)=>await StartAsync();
+  PreviewKeyDown+=(_,e)=>{if(e.Key==Key.Escape){e.Handled=true;Finish("skip");}};
+  Closed+=(_,_)=>{closed=true;deadline.Stop();view.Dispose();};
+ }
+
+ void Finish(string outcome){if(closed)return;Outcome=outcome;Close();}
+
+ async Task StartAsync()
+ {
+  deadline.Start();
+  try
+  {
+   if(!File.Exists(Path.Combine(folder,"intro.webm"))){Finish("missing video");return;}
+   // The browser profile goes to %TEMP%, not beside the program; the video may start with sound without a click.
+   var environment=await CoreWebView2Environment.CreateAsync(null,Path.Combine(Path.GetTempPath(),"PGK-intro-webview2"),new CoreWebView2EnvironmentOptions("--autoplay-policy=no-user-gesture-required"));
+   if(closed)return;
+   await view.EnsureCoreWebView2Async(environment);
+   if(closed)return;
+   var core=view.CoreWebView2;var url=$"https://{Host}/index.html?lang={language}";
+   core.SetVirtualHostNameToFolderMapping(Host,folder,CoreWebView2HostResourceAccessKind.DenyCors);
+   core.Settings.AreDevToolsEnabled=false;core.Settings.AreDefaultContextMenusEnabled=false;core.Settings.IsStatusBarEnabled=false;core.Settings.IsZoomControlEnabled=false;core.Settings.AreHostObjectsAllowed=false;
+   core.NavigationStarting+=(_,e)=>e.Cancel=!string.Equals(e.Uri,url,StringComparison.Ordinal);
+   core.FrameNavigationStarting+=(_,e)=>e.Cancel=true;
+   core.NewWindowRequested+=(_,e)=>e.Handled=true;
+   core.PermissionRequested+=(_,e)=>e.State=CoreWebView2PermissionState.Deny;
+   core.DownloadStarting+=(_,e)=>{e.Cancel=true;e.Handled=true;};
+   core.AddWebResourceRequestedFilter("*",CoreWebView2WebResourceContext.All);
+   core.WebResourceRequested+=(_,e)=>{if(!Uri.TryCreate(e.Request.Uri,UriKind.Absolute,out var u)||u.Scheme!="https"||u.Host!=Host)e.Response=core.Environment.CreateWebResourceResponse(null,403,"Forbidden","");};
+   // Closing is posted: disposing the control inside its own callback is not safe.
+   core.WebMessageReceived+=(_,e)=>{if(e.Source!=url)return;string message;try{message=e.TryGetWebMessageAsString();}catch(ArgumentException){return;}if(message is "ended" or "skip" or "error")Dispatcher.BeginInvoke(()=>Finish(message));};
+   core.ProcessFailed+=(_,_)=>Dispatcher.BeginInvoke(()=>Finish("browser process failed"));
+   core.NavigationCompleted+=(_,e)=>{if(!e.IsSuccess)Dispatcher.BeginInvoke(()=>Finish("navigation failed"));};
+   view.Source=new Uri(url);
+   view.Focus();
+  }
+  catch(Exception ex){Finish("unavailable: "+ex.Message);} // a missing WebView2 Runtime must not block Setup
+ }
+}

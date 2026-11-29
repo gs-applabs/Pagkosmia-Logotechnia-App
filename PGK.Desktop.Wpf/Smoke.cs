@@ -1,0 +1,209 @@
+using System.Diagnostics;
+using System.IO;
+using System.IO.Compression;
+using System.Text.Json;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Threading;
+using System.Xml.Linq;
+namespace PGK.Desktop.Wpf;
+
+// Noninteractive release gates, with the same switch names as HELLENIKA.
+// Each run writes %TEMP%/PGK-WPF-<name>-success.txt or -error.txt and sets the exit code.
+internal static class Smoke
+{
+ static readonly (string Switch,string Name,int Code,Func<LibraryRepository,string> Test)[] Tests=
+ [
+  ("--verify-production","verify",1,Production),
+  ("--smoke-ui","ui",2,Ui),
+  ("--smoke-print","print",3,Print),
+  ("--smoke-toc","toc",4,Toc),
+  ("--smoke-a5","a5",5,A5),
+  ("--smoke-book-layout","book-layout",6,BookLayout),
+  ("--smoke-reader","reader",7,Reader),
+  ("--smoke-intro","intro",8,Intro),
+ ];
+ internal static bool Handles(string[] args)=>Tests.Any(t=>args.Contains(t.Switch,StringComparer.OrdinalIgnoreCase));
+ internal static int Run(string[] args)
+ {
+  var test=Tests.First(t=>args.Contains(t.Switch,StringComparer.OrdinalIgnoreCase));
+  string Receipt(string kind)=>Path.Combine(Path.GetTempPath(),$"PGK-WPF-{test.Name}-{kind}.txt");
+  File.Delete(Receipt("success"));File.Delete(Receipt("error"));
+  try{var repo=new LibraryRepository(Path.Combine(AppContext.BaseDirectory,"Corpus"));File.WriteAllText(Receipt("success"),test.Test(repo));return 0;}
+  catch(Exception ex){File.WriteAllText(Receipt("error"),ex.ToString());Console.Error.WriteLine(ex);return test.Code;}
+ }
+ static void Check(bool condition,string message){if(!condition)throw new InvalidDataException(message);}
+ static T Temporary<T>(Func<string,T> action){var dir=Path.Combine(Path.GetTempPath(),"pgk-smoke-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(dir);try{return action(dir);}finally{Directory.Delete(dir,true);}}
+ static bool IsFixture(LibraryRepository repo)=>File.Exists(repo.Resolve("wpf-index.json"))&&File.Exists(Path.Combine(AppContext.BaseDirectory,"Corpus","CI-FIXTURE.txt"));
+
+ // A work that offers the requested edition, preferring small files so the gate stays fast.
+ static (Work Work,Block[] Blocks)? Sample(LibraryRepository repo,string mode)
+ {
+  foreach(var work in repo.Works.Where(w=>w.Path.Length>0).OrderBy(w=>new FileInfo(repo.Resolve(w.Path)).Length))
+  {
+   var blocks=repo.Read(work);if(Edition.Available(work,blocks,mode))return (work,blocks);
+  }
+  return null;
+ }
+ static (Work Work,Block[] Blocks) Paired(LibraryRepository repo)=>Sample(repo,"Πρωτότυπο + ΝΕ")??throw new InvalidDataException("No work with original and Greek text");
+
+ static string Production(LibraryRepository repo)
+ {
+  Check(!IsFixture(repo)&&!repo.Works.Any(w=>w.Id.StartsWith("ci/",StringComparison.Ordinal)),"Production corpus required; fixture rejected.");
+  Check(repo.Works.Count==120,"Incorrect work count");
+  Check(repo.Works.Count(w=>w.Path.Length>0)==117,"Incorrect text file count");
+  using var inventory=JsonDocument.Parse(File.ReadAllText(repo.Resolve("wpf-inventory.json")));
+  var hashes=inventory.RootElement.GetProperty("BookHashes");long original=0,aligned=0;
+  foreach(var work in repo.Works.Where(w=>w.Path.Length>0))
+  {
+   using(var stream=File.OpenRead(repo.Resolve(work.Path)))
+    Check(Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(stream)).Equals(hashes.GetProperty(work.Path).GetString(),StringComparison.OrdinalIgnoreCase),"Book hash mismatch: "+work.Id);
+   var blocks=repo.Read(work);Check(blocks.Length>0,"Empty edition: "+work.Id);
+   if(work.OriginalLanguage.Length==0)continue;
+   var n=blocks.Count(b=>!string.IsNullOrWhiteSpace(b.Original));
+   // Greek originals use the same field for both columns.
+   var el=blocks.Count(b=>!string.IsNullOrWhiteSpace(b.Original)&&!string.IsNullOrWhiteSpace(b.Greek));
+   Check(n==work.OriginalBlocks&&el==work.GreekAligned,"Translation coverage differs from catalog: "+work.Id);original+=n;aligned+=el;
+  }
+  repo.Verify();
+  return $"works={repository(repo)};originalBlocks={original};alignedGreek={aligned}";
+  static int repository(LibraryRepository r)=>r.Works.Count;
+ }
+
+ // Plays the installer intro in the real WebView2 player, then leaves it with the skip button.
+ static string Intro(LibraryRepository repo)
+ {
+  static void Pause(int milliseconds){var frame=new DispatcherFrame();var timer=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(milliseconds)};timer.Tick+=(_,_)=>{timer.Stop();frame.Continue=false;};timer.Start();Dispatcher.PushFrame(frame);}
+  static T Wait<T>(Task<T> task){var watch=Stopwatch.StartNew();while(!task.IsCompleted&&watch.Elapsed.TotalSeconds<10)Pause(50);Check(task.IsCompleted,"Intro player did not answer");return task.GetAwaiter().GetResult();}
+  var intro=new InstallerIntro("greek");var closed=false;intro.Closed+=(_,_)=>closed=true;intro.Show();
+  try
+  {
+   var state="";var watch=Stopwatch.StartNew();var playing=false;
+   while(!playing&&!closed&&watch.Elapsed.TotalSeconds<18)
+   {
+    Pause(250);var core=intro.Player;if(core is null)continue;
+    state=Wait(core.ExecuteScriptAsync("(()=>{const v=document.getElementById('intro');return v?[v.videoWidth,v.videoHeight,Math.round(v.duration),v.currentTime>1.5,!v.paused,v.muted,document.getElementById('skip').textContent,innerWidth,innerHeight,Math.round(v.getBoundingClientRect().top)].join('|'):''})()"));
+    playing=state.StartsWith("\"1920|1080|15|true|true|",StringComparison.Ordinal);
+   }
+   Check(playing,$"Intro did not play: outcome {intro.Outcome}, state {state}");
+   Check(state.Contains("Παράλειψη",StringComparison.Ordinal),"Intro skip button is not Greek: "+state);
+   // The player surface must be exactly the 16:9 window, otherwise the picture is shifted and cut off.
+   var fields=state.Trim('"').Split('|');int inner=int.Parse(fields[7]),tall=int.Parse(fields[8]),top=int.Parse(fields[9]);
+   Check(Math.Abs(inner*9-tall*16)<=32&&Math.Abs(top)<=1,$"Intro surface does not fit the window: {inner}x{tall}, video top {top}");
+   using(var picture=File.Create(Path.Combine(Path.GetTempPath(),"PGK-WPF-intro.png")))Wait(intro.Player!.CapturePreviewAsync(Microsoft.Web.WebView2.Core.CoreWebView2CapturePreviewImageFormat.Png,picture).ContinueWith(t=>{t.GetAwaiter().GetResult();return true;},TaskScheduler.FromCurrentSynchronizationContext()));
+   Wait(intro.Player!.ExecuteScriptAsync("document.getElementById('skip').click()"));
+   var leaving=Stopwatch.StartNew();while(!closed&&leaving.Elapsed.TotalSeconds<5)Pause(100);
+   Check(closed&&intro.Outcome=="skip","Skip did not close the intro: "+intro.Outcome);
+   return $"PASS intro: 1920x1080, 15 s, playing, state {state}, skip closes the window";
+  }
+  finally{if(!closed)intro.Close();}
+ }
+
+ static string Ui(LibraryRepository repo)=>Temporary(dir=>
+ {
+  var clock=Stopwatch.StartNew();var window=new MainWindow(repo,Path.Combine(dir,"reader.json"));window.Show();
+  var frame=new DispatcherFrame();var timer=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(1200)};timer.Tick+=(_,_)=>{timer.Stop();frame.Continue=false;};timer.Start();Dispatcher.PushFrame(frame);
+  Check(window.IsLoaded&&window.IsVisible,"Window failed to load");
+  var receipt=$"WindowLoaded=True;Title={window.Title};elapsedMs={clock.ElapsedMilliseconds};workingSetBytes={Environment.WorkingSet};managedBytes={GC.GetTotalMemory(false)}";
+  window.Close();return receipt;
+ });
+
+ static string Reader(LibraryRepository repo)=>Temporary(dir=>
+ {
+  var path=Path.Combine(dir,"reader.json");var window=new MainWindow(repo,path);window.Show();
+  try{return window.VerifyReaderFeatures(Paired(repo).Work);}finally{window.Close();}
+ });
+
+ // Visual review helper, not an acceptance test: renders the library and the reader in every theme.
+ internal static void Screenshots(LibraryRepository repo,string directory)=>Temporary(dir=>
+ {
+  Directory.CreateDirectory(directory);var window=new MainWindow(repo,Path.Combine(dir,"reader.json")){Width=1450,Height=900};window.Show();
+  try{window.CaptureThemes(directory,Paired(repo).Work);}finally{window.Close();}return true;
+ });
+
+ static string Print(LibraryRepository repo)
+ {
+  var (work,blocks)=Paired(repo);var layout=new A5BookLayout(repo,new Edition(work,blocks,"Νέα ελληνικά"));
+  Check(layout.PageCount>=4,"Insufficient printed A5 leaves");
+  for(int i=0;i<layout.PageCount;i++){var page=layout.Render(i,72);Check(page.PixelWidth>0&&page.PixelHeight>0,"Missing physical page");}
+  var body=layout.Destinations[0].Page;
+  var text=string.Concat(layout.TextRuns(body).Select(r=>r.Text));
+  Check(text.Length>0,"Print page has no text layer");
+  Check(LibraryRepository.Fold("Ἀριστοτέλης")=="αριστοτελησ","Polytonic alphabet folding failed");
+  return $"Paginator=OK;Alphabet=OK;pages={layout.PageCount};work={work.Id}";
+ }
+
+ static string Toc(LibraryRepository repo)=>Temporary(dir=>
+ {
+  var (work,blocks)=Paired(repo);var edition=new Edition(work,blocks,"Νέα ελληνικά");
+  var window=new MainWindow(repo,Path.Combine(dir,"reader.json"));window.Show();
+  try{window.VerifyContents(work);}finally{window.Close();}
+  foreach(var extension in new[]{"txt","html","epub","docx"})
+  {
+   var output=Path.Combine(dir,"toc."+extension);
+   if(extension=="epub")EpubEdition.Write(repo,edition,output);else if(extension=="docx")WordEdition.Write(repo,edition,output);else ExportDraft.Write(repo,work,blocks,edition.Mode,output);
+   Check(new FileInfo(output).Length>0,"Missing export: "+extension);
+   if(extension is "txt" or "html")
+   {
+    var content=File.ReadAllText(output);Check(content.Contains("ΠΕΡΙΕΧΟΜΕΝΑ"),"TOC heading missing in "+extension);
+    if(extension=="html")Check(content.Contains("href='#chapter-0001'")&&content.Contains("id='chapter-0001'"),"HTML section anchor missing");
+   }
+   else
+   {
+    using var zip=ZipFile.OpenRead(output);var name=extension=="epub"?"EPUB/nav.xhtml":"word/document.xml";
+    using var reader=new StreamReader((zip.GetEntry(name)??throw new InvalidDataException(name+" missing")).Open());var content=reader.ReadToEnd();
+    Check(extension=="epub"?content.Contains("chapter-0001.xhtml"):content.Contains("pgk_ch_1")&&content.Contains("PAGEREF"),"TOC link missing in "+extension);
+   }
+  }
+  return $"TOC=OK;chapters={edition.Chapters.Length};exports=4;work={work.Id}";
+ });
+
+ static string A5(LibraryRepository repo)=>Temporary(dir=>
+ {
+  var done=new List<string>();var skipped=new List<string>();
+  foreach(var mode in Edition.Modes)
+  {
+   if(Sample(repo,mode) is not var (work,blocks)){skipped.Add(mode);continue;}
+   var edition=new Edition(work,blocks,mode);var layout=new A5BookLayout(repo,edition);
+   Check(layout.PageCount>=4,"Insufficient printed A5 leaves in "+mode);
+   Check(Math.Abs(A5BookLayout.A5.Width-148*96/25.4)<.1&&Math.Abs(A5BookLayout.A5.Height-210*96/25.4)<.1,"Wrong ISO A5 dimensions");
+   if(edition.Pair)Check(layout.Destinations.All(d=>d.Page%2==1),"Original must start on a left page in "+mode);
+   var word=Path.Combine(dir,"a5.docx");var html=Path.Combine(dir,"a5.html");
+   WordEdition.Write(repo,edition,word,edition.Pair);ExportDraft.Write(repo,work,blocks,mode,html);
+   using(var zip=ZipFile.OpenRead(word)){using var stream=zip.GetEntry("word/document.xml")!.Open();XNamespace w="http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+    var sizes=XDocument.Load(stream).Descendants(w+"pgSz").ToArray();
+    Check(sizes.Length>0&&sizes.All(s=>(string?)s.Attribute(w+"w")=="8391"&&(string?)s.Attribute(w+"h")=="11906"),"DOCX A5 size missing in "+mode);}
+   var page=File.ReadAllText(html);Check(page.Contains("size:148mm 210mm")&&page.Contains("@top-center")&&page.Contains("@bottom-center"),"HTML A5 page box missing in "+mode);
+   done.Add(mode);
+  }
+  // The fixture covers all five editions; a real library may lack a language, which is reported, never faked.
+  Check(!IsFixture(repo)||skipped.Count==0,"Fixture must cover every export mode: "+string.Join(", ",skipped));
+  Check(done.Contains("Πρωτότυπο + ΝΕ"),"Paired edition untested");
+  return $"A5=OK;modes={string.Join(", ",done)};unavailable={string.Join(", ",skipped)}";
+ });
+
+ static string BookLayout(LibraryRepository repo)
+ {
+  Check(Edition.Heading("Ἑλληνικὴ Γραμματεία")=="ΕΛΛΗΝΙΚΗ ΓΡΑΜΜΑΤΕΙΑ"&&Edition.Heading("Περὶ ψυχῆς")=="ΠΕΡΙ ΨΥΧΗΣ","Accentless uppercase headings failed");
+  // 1. Paired layout: clickable contents that lead to the physical page printed beside each row.
+  var (work,blocks)=Paired(repo);var layout=new A5BookLayout(repo,new Edition(work,blocks,"Πρωτότυπο + ΝΕ"));
+  var links=Enumerable.Range(0,layout.PageCount).SelectMany(i=>layout.Links(i)).ToArray();
+  Check(links.Length==layout.Destinations.Count&&links.Length>0,"No clickable TOC rows");
+  Check(links.Select(l=>l.Target).SequenceEqual(layout.Destinations.Select(d=>d.Page)),"TOC target differs from the physical page");
+  var contents=Enumerable.Range(0,layout.PageCount).First(i=>layout.Links(i).Count>0);
+  var printed=string.Concat(layout.TextRuns(contents).Select(r=>r.Text));
+  Check(printed.Contains((layout.Destinations[0].Page+1).ToString()),"Page number missing from the contents page");
+  var preview=new A5Preview(null,repo,new Edition(work,blocks,"Πρωτότυπο + ΝΕ"));preview.VerifyPage();preview.Close();
+  // A missing back cover must be declared on the last page, never replaced by invented artwork.
+  if(work.BackCover.Length==0)Check(Plain(layout,layout.PageCount-1).Contains(Plain("Εκκρεμεί εγκεκριμένο οπισθόφυλλο")),"Missing back cover is not declared");
+  // 2. Illustrated back cover, on a work that really has one.
+  var illustrated=repo.Works.Where(w=>w.Path.Length>0&&w.BackCover.Length>0).OrderBy(w=>new FileInfo(repo.Resolve(w.Path)).Length).FirstOrDefault()??throw new InvalidDataException("No work with a back cover");
+  var text=repo.Read(illustrated);var mode=Edition.Modes.First(m=>Edition.Available(illustrated,text,m));
+  var book=new A5BookLayout(repo,new Edition(illustrated,text,mode));var last=book.Render(book.PageCount-1,72);
+  var pixels=new byte[last.PixelWidth*last.PixelHeight*4];last.CopyPixels(pixels,last.PixelWidth*4,0);
+  Check(Enumerable.Range(0,last.PixelWidth*last.PixelHeight).Count(i=>pixels[i*4]<235||pixels[i*4+1]<235||pixels[i*4+2]<235)>last.PixelWidth*last.PixelHeight/4,"Back cover page is not illustrated");
+  return $"TOC=clickable;pages={layout.PageCount};paired={work.Id};backcover=illustrated:{illustrated.Id};uppercase=unaccented";
+  static string Plain(object source,int page=0)=>source is A5BookLayout l?Squash(string.Concat(l.TextRuns(page).Select(r=>r.Text))):Squash((string)source);
+  static string Squash(string s)=>string.Concat(LibraryRepository.Fold(s).Where(char.IsLetter));
+ }
+}

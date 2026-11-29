@@ -1,0 +1,25 @@
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Documents;
+using System.Windows.Media;
+namespace PGK.Desktop.Wpf;
+internal sealed class A5Preview : Window
+{
+ readonly A5BookLayout layout;
+ readonly Border sheet;readonly TextBlock counter;readonly Work work;int page;
+ internal int PageCount=>layout.PageCount;
+ public A5Preview(Window? owner,LibraryRepository repo,Edition edition)
+ {
+  if(owner!=null)Owner=owner;work=edition.Work;Title="Προεπισκόπηση Α5 — "+work.Title;Width=850;Height=930;MinWidth=550;MinHeight=500;WindowStartupLocation=WindowStartupLocation.CenterOwner;
+  layout=new A5BookLayout(repo,edition);SetResourceReference(BackgroundProperty,"Shell");SetResourceReference(ForegroundProperty,"Ink");var root=new DockPanel();var bar=new WrapPanel{Margin=new Thickness(8)};DockPanel.SetDock(bar,Dock.Top);root.Children.Add(bar);
+  void Add(string label,Action action){var b=new Button{Content=label};b.Click+=(_,_)=>action();bar.Children.Add(b);}
+  Add("‹",()=>ShowPage(page-1));Add("›",()=>ShowPage(page+1));counter=new TextBlock{VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(8)};bar.Children.Add(counter);
+  var chapters=new ComboBox{Width=320,Margin=new Thickness(5),ItemsSource=layout.Destinations};chapters.SelectionChanged+=(_,_)=>{if(chapters.SelectedItem is A5BookLayout.Destination d)ShowPage(d.Page);};bar.Children.Add(chapters);Add("Εκτύπωση A5",Print);
+  sheet=new Border{Width=A5BookLayout.A5.Width,Height=A5BookLayout.A5.Height,Background=Brushes.White,Margin=new Thickness(12)};sheet.MouseLeftButtonUp+=(_,e)=>{var p=e.GetPosition(sheet);foreach(var l in layout.Links(page))if(l.Bounds.Contains(p)){ShowPage(l.Target);break;}};
+  root.Children.Add(new ScrollViewer{HorizontalScrollBarVisibility=ScrollBarVisibility.Auto,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,Content=sheet});Content=root;ShowPage(0);
+ }
+ void ShowPage(int index){page=Math.Clamp(index,0,PageCount-1);sheet.Background=new VisualBrush(layout.Visual(page)){Stretch=Stretch.None,AlignmentX=AlignmentX.Left,AlignmentY=AlignmentY.Top};counter.Text=$"{page+1} / {PageCount}";}
+ internal void VerifyPage(){if(PageCount<=0||layout.Destinations.Count==0)throw new InvalidOperationException("Pagination failed");var b=layout.Render(0,96);if(b.PixelWidth<500||b.PixelHeight<700)throw new InvalidOperationException("Unexpected page size");foreach(var d in layout.Destinations)if(d.Page<0||d.Page>=PageCount)throw new InvalidOperationException("Invalid chapter destination");}
+ void Print(){try{var dialog=new PrintDialog();if(dialog.ShowDialog()!=true)return;var ticket=dialog.PrintTicket;ticket.PageMediaSize=new System.Printing.PageMediaSize(System.Printing.PageMediaSizeName.ISOA5);var validated=dialog.PrintQueue.MergeAndValidatePrintTicket(dialog.PrintQueue.DefaultPrintTicket,ticket).ValidatedPrintTicket;var size=validated.PageMediaSize;if(size is null||size.Width is not double w||size.Height is not double h||Math.Abs(w-A5BookLayout.A5.Width)>2||Math.Abs(h-A5BookLayout.A5.Height)>2){MessageBox.Show("Ο επιλεγμένος εκτυπωτής δεν επιβεβαιώνει χαρτί Α5.");return;}dialog.PrintTicket=validated;dialog.PrintDocument(new PrintPages(layout),work.Title+" — A5 preview");}catch(Exception ex){MessageBox.Show(ex.Message,"Εκτύπωση");}}
+ sealed class PrintPages(A5BookLayout layout):DocumentPaginator,IDocumentPaginatorSource{public override bool IsPageCountValid=>true;public override int PageCount=>layout.PageCount;public override Size PageSize{get=>A5BookLayout.A5;set{if(value!=A5BookLayout.A5)throw new InvalidOperationException("Μόνο A5");}}public override IDocumentPaginatorSource Source=>this;DocumentPaginator IDocumentPaginatorSource.DocumentPaginator=>this;public override DocumentPage GetPage(int n)=>n<0||n>=PageCount?DocumentPage.Missing:new DocumentPage(layout.Visual(n),PageSize,new Rect(PageSize),new Rect(PageSize));}
+}

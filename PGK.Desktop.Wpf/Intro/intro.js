@@ -1,0 +1,13 @@
+'use strict';
+// The captions are part of the approved video itself: nothing is drawn over it.
+const strings={greek:{skip:'Παράλειψη',mute:'Σίγαση',unmute:'Ενεργοποίηση ήχου'},english:{skip:'Skip',mute:'Mute',unmute:'Unmute'}};
+const requested=new URLSearchParams(location.search).get('lang');const text=strings[Object.hasOwn(strings,requested)?requested:'english'];
+const video=document.getElementById('intro'),skip=document.getElementById('skip'),sound=document.getElementById('sound');
+function updateSound(){const label=video.muted?text.unmute:text.mute;sound.textContent=video.muted?'🔇':'🔊';sound.title=label;sound.setAttribute('aria-label',label);sound.setAttribute('aria-pressed',String(video.muted));}
+video.volume=.72;updateSound();sound.addEventListener('click',()=>{video.muted=!video.muted;updateSound();});
+skip.textContent=text.skip+' ⏵';
+let finished=false;
+function done(reason){if(finished)return;finished=true;video.pause();window.chrome?.webview?.postMessage(reason);}
+skip.addEventListener('click',()=>done('skip'));document.addEventListener('keydown',e=>{if(e.key==='Escape')done('skip');});video.addEventListener('ended',()=>done('ended'));video.addEventListener('error',()=>done('error'));
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){video.muted=true;sound.hidden=true;video.pause();document.getElementById('stage').classList.add('still');setTimeout(()=>done('ended'),3000);}
+else{video.play().catch(()=>{if(finished)return;video.muted=true;updateSound();video.play().catch(()=>done('error'));});}
