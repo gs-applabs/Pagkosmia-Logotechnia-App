@@ -1,3 +1,9 @@
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gs-applabs/gs-applabs/main/assets/projects/world-literature-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gs-applabs/gs-applabs/main/assets/projects/world-literature-light.svg"/><img src="https://raw.githubusercontent.com/gs-applabs/gs-applabs/main/assets/projects/world-literature-light.svg" alt="Pagkosmia-Logotechnia-App" width="100%"/></picture></p>
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gs-applabs/gs-applabs/main/assets/buttons/beta-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gs-applabs/gs-applabs/main/assets/buttons/beta-light.svg"/><img src="https://raw.githubusercontent.com/gs-applabs/gs-applabs/main/assets/buttons/beta-light.svg" alt="Beta — content in progress" width="230"/></picture></p>
+
+**BETA · Συνεχής ενσωμάτωση περιεχομένου / Content in continuous development.** Public application code only; no corpus or released installer is provided here.
+
 # ΠΑΓΚΟΣΜΙΑ ΛΟΓΟΤΕΧΝΙΑ · 0.8.0 BETA
 
 Εφαρμογή Windows (WPF, .NET 11) για ανάγνωση παγκόσμιας λογοτεχνίας με πρωτότυπα κείμενα και ελληνικές αποδόσεις, χωρίς σύνδεση.
@@ -26,3 +32,6 @@ python -m pip install -r tools/requirements-build.txt
 - [Εκδοτικές προδιαγραφές](docs/PGK-BOOK-EDITORIAL-CONTRACT-EL.md)
 - [Ιστορικό αλλαγών](CHANGELOG.md)
 - [Άδεια κώδικα (MIT)](LICENSE). Η άδεια του κώδικα δεν εκχωρεί δικαιώματα τρίτων για κείμενα, μεταφράσεις ή εικόνες.
+
+
+[GS App Labs portfolio](https://github.com/gs-applabs)
