@@ -14,6 +14,10 @@
 
 *This repository holds the application code only. No books, translations or artwork are included.*
 
+<p align="center"><a href="docs/PRODUCT-EL.md">Ελληνικά</a> · <a href="docs/PRODUCT-EN.md">English</a></p>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/features-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="docs/features-light.svg"/><img src="docs/features-light.svg" alt="Reading library, Parallel texts, A5 book layout" width="100%"/></picture>
+
 ## Δοκιμή με συνθετικά δεδομένα
 Απαιτούνται Windows x64, .NET 11 SDK, Python 3.12+ και Inno Setup 6.
 
