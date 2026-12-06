@@ -2,7 +2,8 @@
  <Application.Resources>
   <ResourceDictionary>
    <ResourceDictionary.MergedDictionaries>
-    <ResourceDictionary Source="Resources/Opsis/opsis-ui6-light.xaml"/>
+    <ResourceDictionary Source="/Opsis.UI.Wpf;component/Themes/opsis-ui6-light.xaml"/>
+    <ResourceDictionary Source="/Opsis.UI.Wpf;component/Themes/Controls.xaml"/>
     <ResourceDictionary>
      <!-- Defaults of the PGK "Ιβουάρ" theme; ThemePalette replaces them at runtime. -->
      <SolidColorBrush x:Key="Shell" Color="#F3ECE1"/><SolidColorBrush x:Key="Panel" Color="#FBF7F0"/><SolidColorBrush x:Key="Paper" Color="#FFFCF7"/>
