@@ -1,6 +1,6 @@
 """Fail fast on regressions of covers, theme resources, export menu and event wiring (static)."""
 from pathlib import Path
-import re, struct, xml.etree.ElementTree as ET
+import hashlib, json, re, struct, xml.etree.ElementTree as ET
 
 base = Path(__file__).resolve().parents[1] / 'PGK.Desktop.Wpf'
 
@@ -21,9 +21,23 @@ for ext in ('pdf', 'epub', 'docx', 'html', 'txt'):
     assert f'("{ext}",' in code, ext
 modes = re.search(r'Modes=\[(.*?)\];', read('Services/EditionExport.cs')).group(1)
 assert len(modes.split(',')) == 5, 'Five export editions required'
-for fragment in ('Resources/Opsis/opsis-ui6-light.xaml', 'Resources/Controls.xaml', 'x:Key="Shell"', 'x:Key="Paper"', 'x:Key="Ink"', 'x:Key="Accent"'):
+for fragment in ('Resources/Controls.xaml', 'x:Key="Shell"', 'x:Key="Paper"', 'x:Key="Ink"', 'x:Key="Accent"'):
     assert fragment in app, fragment
-assert 'x:Key="OpsisCardStyle"' in read('Resources/Opsis/opsis-ui6-light.xaml')
+# Shared resources must now be resolved from the actual pinned WPF assembly.
+ns = {'w': 'http://schemas.microsoft.com/winfx/2006/xaml/presentation'}
+sources = [d.get('Source') for d in ET.fromstring(app).findall('.//w:ResourceDictionary', ns)]
+for uri in ('/Opsis.UI.Wpf;component/Themes/opsis-ui6-light.xaml',
+            '/Opsis.UI.Wpf;component/Themes/Controls.xaml'):
+    assert sources.count(uri) == 1, uri
+assert not any(uri and uri.startswith('Resources/Opsis/') for uri in sources), 'Legacy local theme loaded'
+manifest = json.loads(read('libs/Opsis.UI.Wpf.manifest.json'))
+assert manifest['assemblyName'] == 'Opsis.UI.Wpf'
+assert manifest['targetFramework'] == 'net11.0-windows'
+assert manifest['assemblyVersion'] == '0.6.1.0'
+digest = hashlib.sha256((base / 'libs/Opsis.UI.Wpf.dll').read_bytes()).hexdigest()
+assert digest == manifest['sha256'].lower(), 'Shared WPF binary hash mismatch'
+assert digest.upper() in read('PGK.Desktop.Wpf.csproj'), 'Build must enforce the same pinned binary'
+# Runtime UI smoke below the build pipeline must still resolve OpsisCardStyle.
 assert 'StaticResource OpsisCardStyle' in main, 'Shared Opsis cards'
 palette = read('Services/ThemePalette.cs')
 def luminance(value):
