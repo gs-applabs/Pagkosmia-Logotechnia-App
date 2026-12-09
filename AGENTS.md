@@ -7,3 +7,14 @@ All new application, translation, editorial, illustration, corpus and installer 
 Preserve R260 base and R376 target, exact block IDs, source hashes and all editorial status, including pending independent reviews. No invented certification. Migrate original files, translations, images, historical data and release assets with verified byte hashes and appropriate distribution rights. Keep non-redistributable third-party data or sensitive Git history in a secure local archive rather than publishing it. Do not delete the migration source before complete inventory, verified remote readback and recoverable local backup.
 
 For all parallel ChatGPT / Claude Code sessions: use this repository URL and this file as the shared handoff; old links to the private repository are historical evidence only. Private source access is permitted solely for migration and verification of missing data. No separate app, updater or build engine.
+
+## Local migration fallback
+
+The GitHub connector cannot download the binary release assets or delete repositories. The verified migration inventory is in PR #4. On an authorized workstation, use GitHub CLI with the existing account session and run:
+
+```powershell
+gh auth setup-git
+py -3 tools/prepare_legacy_migration.py --workspace "$HOME\\Downloads\\PGK-Migration"
+````
+
+Run from the public clone. Requires Python 3.12+, Git, current GitHub CLI and a new empty workspace with adequate space (release assets alone are approximately 3.94 GB). The utility makes a mirror and bundle of all refs, downloads and verifies every release asset against its published SHA-256, records branch-specific files, extracts exact missing/divergent files to local review storage, and clones the public migration branch. It does not publish private bytes or delete the source. It has not yet been executed against the actual legacy repository. Use its report for reviewed import, public readback and final retirement, never as proof of completed migration.
