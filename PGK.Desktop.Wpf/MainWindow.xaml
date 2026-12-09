@@ -15,6 +15,7 @@
      <Button Click="ThemeClick" Style="{StaticResource HeaderButton}" MinWidth="128" ToolTip="Εναλλαγή θέματος" AutomationProperties.Name="Θέμα"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE790;"/><TextBlock x:Name="ThemeName" Text="Θέμα"/></StackPanel></Button>
      <Button Click="FocusClick" Style="{StaticResource HeaderButton}" ToolTip="Εστίαση στο αναγνωστήριο (F11)"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE740;"/><TextBlock Text="Εστίαση"/></StackPanel></Button>
      <Button Click="PersonalClick" Style="{StaticResource HeaderButton}"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE77B;"/><TextBlock Text="Προσωπικά"/></StackPanel></Button>
+     <Button Click="OpenReleaseUpdates" Style="{StaticResource HeaderButton}" ToolTip="Έκδοση και ενημερώσεις" AutomationProperties.Name="Ενημερώσεις εφαρμογής"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Margin="0" Text="&#xE895;"/></StackPanel></Button>
      <Button Click="HelpClick" ToolTip="Βοήθεια" AutomationProperties.Name="Βοήθεια" Style="{StaticResource HeaderButton}"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Margin="0" Text="&#xE897;"/></StackPanel></Button>
     </StackPanel>
    </Grid>
