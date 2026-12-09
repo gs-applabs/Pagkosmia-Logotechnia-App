@@ -1,7 +1,10 @@
 ﻿#ifndef PayloadDir
   #error Supply /DPayloadDir with the self-contained win-x64 publish directory
 #endif
-#define AppVersion "0.8.0-beta (R76)"
+#ifndef CorpusRevision
+  #define CorpusRevision "R76"
+#endif
+#define AppVersion "0.8.0-beta (" + CorpusRevision + ")"
 #ifdef Fixture
   #define ProductName "PGK CI TEST - DO NOT DISTRIBUTE"
   #define ProductID "PGK.WPF.InstallQA"
@@ -10,15 +13,19 @@
   #define ProductName "Παγκόσμια Λογοτεχνία BETA"
   ; Same identity as the R75 preview, so an existing installation is upgraded in place.
   #define ProductID "PGK.WPF.Preview"
-  #define FileName "PGK-0.8.0-BETA-R76-Setup-x64"
+  #define FileName "PGK-0.8.0-BETA-" + CorpusRevision + "-Setup-x64"
 #endif
 [Setup]
 AppId={#ProductID}
 AppName={#ProductName}
 AppVersion={#AppVersion}
 AppPublisher=GS App Labs
-AppPublisherURL=https://github.com/gs-applabs/Pagkosmia-Logotechnia
+AppPublisherURL=https://github.com/gs-applabs/Pagkosmia-Logotechnia-App
+#ifdef Fixture
+DefaultDirName={localappdata}\Programs\PGK-InstallQA
+#else
 DefaultDirName={localappdata}\Programs\PagkosmiaLogotechniaWpfPreview
+#endif
 DefaultGroupName={#ProductName}
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest

@@ -14,18 +14,19 @@ public sealed record Catalog(Work[] Works,Dictionary<string,string> Artwork);
 public sealed record Block(string Id,string Kind,string Original,string Greek,string English,string Asset,string Caption,string[] Notes);
 public sealed class LibraryRepository
 {
- readonly string root; readonly Catalog catalog;
+ readonly string root; readonly Catalog catalog; readonly TranslationOverlay overlay;
  readonly Dictionary<string,BitmapSource> cache=new(); readonly LinkedList<string> lru=new();
  public IReadOnlyList<Work> Works=>catalog.Works;
- internal LibraryRepository Fork()=>new(root);
- public LibraryRepository(string root) { this.root=Path.GetFullPath(root); catalog=JsonSerializer.Deserialize<Catalog>(File.ReadAllText(Resolve("wpf-index.json")))??throw new InvalidDataException("Λείπει ο κατάλογος"); }
+ internal LibraryRepository Fork()=>new(root,catalog,overlay);
+ public LibraryRepository(string root) { this.root=Path.GetFullPath(root); var source=JsonSerializer.Deserialize<Catalog>(File.ReadAllText(Resolve("wpf-index.json")))??throw new InvalidDataException("Λείπει ο κατάλογος"); (catalog,overlay)=TranslationOverlay.Load(this.root,source,Resolve); }
+ LibraryRepository(string root,Catalog catalog,TranslationOverlay overlay){this.root=root;this.catalog=catalog;this.overlay=overlay;}
  public string Resolve(string relative) { if(string.IsNullOrWhiteSpace(relative)||Path.IsPathRooted(relative))throw new InvalidDataException("Μη έγκυρη διαδρομή"); string full=Path.GetFullPath(Path.Combine(root,relative)); if(!full.StartsWith(root+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("Διαδρομή εκτός corpus"); return full; }
  public static string Fold(string value)=>string.Concat(value.Normalize(NormalizationForm.FormD).Where(c=>CharUnicodeInfo.GetUnicodeCategory(c)!=UnicodeCategory.NonSpacingMark)).ToLowerInvariant().Replace('ς','σ');
  public static string Str(JsonElement e,string key)=>e.TryGetProperty(key,out var v)&&v.ValueKind==JsonValueKind.String?v.GetString()??"":"";
  public Block[] Read(Work w) {
   if(w.Path.Length==0)return [];
   using var doc=JsonDocument.Parse(File.ReadAllText(Resolve(w.Path)));
-  return doc.RootElement.GetProperty("blocks").EnumerateArray().Select(b=>new Block(Str(b,"id"),(Str(b,"kind") == "figure" ? "art" : Str(b,"kind") == "divider" ? "separator" : Str(b,"kind")),Str(b,w.OriginalLanguage),Str(b,"el"),w.OriginalLanguage=="en"?"":Str(b,"en"),Str(b,"asset"),new[]{Str(b,"caption"),Str(b,"altEl"),Str(b,"alt")}.FirstOrDefault(x=>x.Length>0)??"",b.TryGetProperty("notes",out var n)&&n.ValueKind==JsonValueKind.Array?n.EnumerateArray().Select(x=>Str(x,"text")).Where(x=>x.Length>0).ToArray():[])).ToArray();
+  return doc.RootElement.GetProperty("blocks").EnumerateArray().Select(b=>new Block(Str(b,"id"),(Str(b,"kind") == "figure" ? "art" : Str(b,"kind") == "divider" ? "separator" : Str(b,"kind")),Str(b,w.OriginalLanguage),overlay.Greek(w.Path,Str(b,"id"),Str(b,"el")),w.OriginalLanguage=="en"?"":Str(b,"en"),Str(b,"asset"),new[]{Str(b,"caption"),Str(b,"altEl"),Str(b,"alt")}.FirstOrDefault(x=>x.Length>0)??"",b.TryGetProperty("notes",out var n)&&n.ValueKind==JsonValueKind.Array?n.EnumerateArray().Select(x=>Str(x,"text")).Where(x=>x.Length>0).ToArray():[])).ToArray();
  }
  public string ArtworkFile(string path)=>Resolve(catalog.Artwork.GetValueOrDefault(path,path));
  public BitmapSource? Art(string path,int size=480) {

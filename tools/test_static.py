@@ -1,4 +1,8 @@
 import json,pathlib,sys,xml.etree.ElementTree as ET,re,hashlib
+try:
+ from .corpus_coverage import count_blocks, require_target
+except ImportError:
+ from corpus_coverage import count_blocks, require_target
 root=pathlib.Path(sys.argv[1]); app=root/'PGK.Desktop.Wpf';site=root/'PGK.Desktop.Wpf/Data/Corpus'
 for p in app.rglob('*.xaml'):
  if not {'obj','bin'}&set(p.parts):ET.parse(p)
@@ -20,13 +24,13 @@ for w in cat['Works']:
  if not w['Path']:continue
  obj=json.loads((site/w['Path']).read_text(encoding='utf-8-sig')); blocks=obj['blocks']; ids=[b['id'] for b in blocks]
  assert len(ids)==len(set(ids)),w['Id']
- lang=w['OriginalLanguage']; present=lambda b,k:bool(isinstance(b.get(k),str) and b[k].strip())
- n=sum(present(b,lang) for b in blocks) if lang else 0
- el=sum(present(b,lang) and present(b,'el') for b in blocks) if lang else 0
+ n,el,greek=count_blocks(blocks,w['OriginalLanguage'])
+ assert greek==w['GreekBlocks'],w['Id']
  assert n==w['OriginalBlocks'] and el==w['GreekAligned'],w['Id']
  original+=n;aligned+=el
 assert original==inv['Counts']['originalBlocks'] and aligned==inv['Counts']['alignedGreekBlocks']
-assert original==128943 and aligned>=78470, (original,aligned)
+target=json.loads((root/'data/application-integration-target.json').read_text(encoding='utf-8-sig'))
+require_target(original,aligned,target)
 barnett=json.loads((site/'lupin/barnett.json').read_text(encoding='utf-8-sig'));assert len(barnett['blocks'])==1766
 assert all(b.get('el') for b in barnett['blocks'] if b.get('chapter') in (1,2,3,4))
 print(f'PASS active source: {aligned}/{original} aligned Greek blocks; Barnett first four stories preserved.')

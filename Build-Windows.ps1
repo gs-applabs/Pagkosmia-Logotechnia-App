@@ -2,11 +2,20 @@
 # install and uninstall it. Needs .NET 11 SDK, Python 3.12+ (tools/requirements-build.txt)
 # and Inno Setup 6. Works with Windows PowerShell 5.1 and PowerShell 7.
 # -Fixture uses the synthetic CI library and never produces a distributable installer.
-param([switch]$Fixture, [string]$InnoSetup, [int]$TimeoutSeconds = 1800)
+param([switch]$Fixture, [switch]$EditorialQA, [string]$EditorialDataDirectory, [string]$CorpusDirectory, [string]$RightsManifest, [string]$InnoSetup, [int]$TimeoutSeconds = 1800)
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $dist = Join-Path $root 'dist'
 $stage = Join-Path ([IO.Path]::GetTempPath()) ('PGK-build-' + [Guid]::NewGuid().ToString('N').Substring(0, 8))
+if ($Fixture -and ($EditorialQA -or $EditorialDataDirectory -or $CorpusDirectory -or $RightsManifest)) { throw 'Fixture must not consume real editorial data.' }
+if (!$Fixture) {
+    if (!$EditorialDataDirectory -or !$CorpusDirectory) { throw 'Specify explicit local editorial data and corpus directories.' }
+    $EditorialDataDirectory = (Resolve-Path -LiteralPath $EditorialDataDirectory).Path
+    $CorpusDirectory = (Resolve-Path -LiteralPath $CorpusDirectory).Path
+    if (!$EditorialQA -and !$RightsManifest) { throw 'Public installer requires a reviewed exact-content rights manifest. Use -EditorialQA for local QA only.' }
+    if ($RightsManifest) { $RightsManifest = (Resolve-Path -LiteralPath $RightsManifest).Path }
+}
+$qaOnly = $Fixture -or $EditorialQA
 
 function CheckExit([string]$message) { if ($LASTEXITCODE -ne 0) { throw $message } }
 function Invoke-Py([string]$script) { & python (Join-Path $stage $script) @args; CheckExit "$script failed" }
@@ -34,27 +43,41 @@ try {
     New-Item -ItemType Directory -Path $stage, $dist -Force | Out-Null
     foreach ($item in 'tests', 'tools', 'docs') { Copy-Item "$root\$item" $stage -Recurse }
     Copy-Item "$root\data" $stage -Recurse
+    if (!$Fixture) {
+        # The public repo owns code and the target/pinned manifests. External data
+        # can supply only editorial inputs, never scripts, workflows or application code.
+        Invoke-Py 'tools\stage_editorial_data.py' $EditorialDataDirectory "$stage\data"
+    }
     New-Item -ItemType Directory -Path "$stage\PGK.Desktop.Wpf" | Out-Null
     Get-ChildItem "$root\PGK.Desktop.Wpf" -Exclude bin, obj, Data | Copy-Item -Destination "$stage\PGK.Desktop.Wpf" -Recurse
     $corpus = "$stage\PGK.Desktop.Wpf\Data\Corpus"
     if ($Fixture) {
         Invoke-Py 'tests\make_ci_fixture.py'
     } else {
-        Invoke-Py 'tools\verify_consolidated.py' "$root\PGK.Desktop.Wpf\Data\Corpus"
-        New-Item -ItemType Directory -Path "$stage\PGK.Desktop.Wpf\Data" | Out-Null
-        Copy-Item "$root\PGK.Desktop.Wpf\Data\Corpus" $corpus -Recurse
+        Invoke-Py 'tools\stage_editorial_data.py' --stage-corpus $CorpusDirectory $corpus
+        Invoke-Py 'tools\verify_consolidated.py' $corpus
         Invoke-Py 'tools\consolidate_recovery.py' --overlay $corpus
+        Invoke-Py 'tools\verify_application_corpus.py' $corpus
+        Invoke-Py 'tools\integrate_staged_interior.py' $corpus --report "$dist\interior-integration.json"
         Invoke-Py 'tools\prepare_corpus.py' $corpus
+        Invoke-Py 'tools\integrate_staged_interior.py' $corpus --report "$dist\interior-integration.json" --verify-only
+        Invoke-Py 'tools\verify_application_corpus.py' $corpus --report "$dist\translation-integration.json"
         Invoke-Py 'tools\qa_all.py' $corpus
+        if (!$EditorialQA) { Invoke-Py 'tools\verify_distribution_rights.py' $corpus $RightsManifest }
         Invoke-Py 'tools\test_static.py' $stage
         Invoke-Py 'tools\audit_editions.py' $stage "$dist\edition-audit.json"
     }
     foreach ($contract in 'check_visual_contract.py', 'check_print_contract.py', 'check_toc_contract.py') { Invoke-Py "tests\$contract" }
 
     $publish = Join-Path $stage 'publish'
-    dotnet publish "$stage\PGK.Desktop.Wpf\PGK.Desktop.Wpf.csproj" -c Release -r win-x64 --self-contained true -p:PublishSingleFile=false -p:DebugType=None -p:TreatWarningsAsErrors=true -o $publish
+    dotnet publish "$stage\PGK.Desktop.Wpf\PGK.Desktop.Wpf.csproj" -c Release -r win-x64 --self-contained true -p:PGKCorpusMaterialized=true -p:PublishSingleFile=false -p:DebugType=None -p:TreatWarningsAsErrors=true -o $publish
     CheckExit 'Publish failed'
     $app = Join-Path $publish 'PGK.Desktop.Wpf.exe'
+    if (!$Fixture) {
+        Invoke-Py 'tools\verify_application_corpus.py' (Join-Path $publish 'Corpus')
+        Invoke-Py 'tools\integrate_staged_interior.py' (Join-Path $publish 'Corpus') --report "$dist\interior-integration.json" --verify-only
+        if (!$EditorialQA) { Invoke-Py 'tools\verify_distribution_rights.py' (Join-Path $publish 'Corpus') $RightsManifest }
+    }
 
     $exports = Join-Path $stage 'export-smoke'; $logs = Join-Path $dist 'qa-logs'
     New-Item -ItemType Directory -Path $exports, $logs -Force | Out-Null
@@ -73,9 +96,11 @@ try {
         Run-Gate $app '--verify-production' @('--verify-production')
     }
 
-    $setupName = if ($Fixture) { 'PGK-CI-Setup' } else { 'PGK-0.8.0-BETA-R76-Setup-x64' }
-    $flags = @("/DPayloadDir=$publish", "/O$dist")
-    if ($Fixture) { $flags += '/DFixture' }
+    $revision = (Get-Content "$root\data\application-integration-target.json" -Raw | ConvertFrom-Json).revision
+    if ($revision -notmatch '^R[0-9]+$') { throw 'Invalid corpus revision' }
+    $setupName = if ($qaOnly) { 'PGK-CI-Setup' } else { "PGK-0.8.0-BETA-$revision-Setup-x64" }
+    $flags = @("/DPayloadDir=$publish", "/O$dist", "/DCorpusRevision=$revision")
+    if ($qaOnly) { $flags += '/DFixture' }
     & $InnoSetup @flags "$root\installer\PGK.iss" | Out-Null
     CheckExit 'Setup compilation failed'
     $setup = Join-Path $dist "$setupName.exe"
@@ -89,6 +114,12 @@ try {
     Run-Gate "$qaFolder\PGK-CI-Setup.exe" 'silent install' @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', ('/DIR="' + $target + '"'))
     try {
         if ((Get-FileHash "$target\PGK.Desktop.Wpf.exe").Hash -ne (Get-FileHash $app).Hash) { throw 'Installed file mismatch' }
+        if (!$Fixture) {
+            Invoke-Py 'tools\verify_application_corpus.py' (Join-Path $target 'Corpus')
+            Invoke-Py 'tools\integrate_staged_interior.py' (Join-Path $target 'Corpus') --report "$dist\interior-integration.json" --verify-only
+            if (!$EditorialQA) { Invoke-Py 'tools\verify_distribution_rights.py' (Join-Path $target 'Corpus') $RightsManifest }
+            Run-Gate "$target\PGK.Desktop.Wpf.exe" 'installed production corpus' @('--verify-production')
+        }
         foreach ($gate in '--verify-corpus', '--smoke-ui', '--smoke-reader', '--smoke-intro') { Run-Gate "$target\PGK.Desktop.Wpf.exe" "installed $gate" @($gate) }
     } finally {
         Run-Gate "$target\unins000.exe" 'silent uninstall' @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART')

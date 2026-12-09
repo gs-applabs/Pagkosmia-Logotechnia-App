@@ -1,5 +1,9 @@
 import argparse, json, hashlib, pathlib, collections, unicodedata
 from PIL import Image, ImageChops, ImageStat
+try:
+ from .corpus_coverage import count_blocks
+except ImportError:
+ from corpus_coverage import count_blocks
 p=argparse.ArgumentParser();p.add_argument('site',type=pathlib.Path);args=p.parse_args();root=args.site.resolve()
 def read(p):return json.loads(p.read_text(encoding='utf-8-sig'))
 def write(p,obj):p.write_text(json.dumps(obj,ensure_ascii=False,indent=2),encoding='utf-8')
@@ -39,8 +43,8 @@ for group,cat,author,series in [('cases','catalog.json','Άρθουρ Κόναν
   if len(ids)!=len(set(ids)) or None in ids:issues.append({'work':path,'issue':'duplicate or missing block IDs'})
   langs=collections.Counter(k for b in blocks for k in ('fr','en','de','it','es','ru','el') if isinstance(b.get(k),str) and b[k].strip()); original=data.get('originalLanguage') or item.get('originalLanguage') or (max((k for k in langs if k!='el'),key=langs.get,default=''))
   if not original and group in ('lupin','hugo','verne'):original='fr'
-  total=sum(bool(str(b.get(original,'' )).strip()) for b in blocks) if original else 0; aligned=sum(bool(str(b.get(original,'')).strip()) and bool(str(b.get('el','')).strip()) for b in blocks) if original else 0
-  counts['originalBlocks']+=total;counts['alignedGreekBlocks']+=aligned;counts['greekBlocks']+=langs['el'];counts['headings']+=sum(b.get('kind')=='heading' for b in blocks)
+  total, aligned, greek = count_blocks(blocks, original)
+  counts['originalBlocks']+=total;counts['alignedGreekBlocks']+=aligned;counts['greekBlocks']+=greek;counts['headings']+=sum(b.get('kind')=='heading' for b in blocks)
   cover=data.get('cover') or item.get('cover') or volumes.get(item.get('volume'),{}).get('cover','');back=data.get('backCover') or item.get('backCover') or ''
   if not isinstance(back,str):back=''
   if not back and cover:
@@ -58,6 +62,6 @@ for group,cat,author,series in [('cases','catalog.json','Άρθουρ Κόναν
   if exists(back):counts['entriesWithBackCoverImage']+=1
   if len(intro)>=2:counts['entriesWithTwoIntroParagraphs']+=1
   downloads=data.get('downloads') or item.get('downloads') or []
-  index.append(dict(Id=group+'/'+item['id'],Path=path if data else '',Title=data.get('title') or item['title'],Author=data.get('author') or item.get('author') or author,Series=series,Genre=data.get('genre') or item.get('genre') or ('Μυθιστόρημα' if item.get('novel') else 'Διήγημα'),OriginalTitle=data.get('originalTitle') or item.get('originalTitle') or item.get('enTitle',''),OriginalLanguage=original,Languages=sorted(langs),OriginalBlocks=total,GreekAligned=aligned,GreekBlocks=langs['el'],Status=data.get('status') or item.get('status',''),Cover=artmap.get(cover,''),BackCover=artmap.get(back,''),Source=data.get('source') or item.get('source',''),SourceLabel=data.get('sourceLabel') or item.get('sourceLabel',''),Intro=intro,Timeline=item.get('timeline',{}).get('sequence',0),Year=data.get('year') or item.get('year') or 0,SortKey=norm(data.get('title') or item['title']),Downloads=[x for x in downloads if isinstance(x,dict) and exists(x.get('path',''))]))
+  index.append(dict(Id=group+'/'+item['id'],Path=path if data else '',Title=data.get('title') or item['title'],Author=data.get('author') or item.get('author') or author,Series=series,Genre=data.get('genre') or item.get('genre') or ('Μυθιστόρημα' if item.get('novel') else 'Διήγημα'),OriginalTitle=data.get('originalTitle') or item.get('originalTitle') or item.get('enTitle',''),OriginalLanguage=original,Languages=sorted(langs),OriginalBlocks=total,GreekAligned=aligned,GreekBlocks=greek,Status=data.get('status') or item.get('status',''),Cover=artmap.get(cover,''),BackCover=artmap.get(back,''),Source=data.get('source') or item.get('source',''),SourceLabel=data.get('sourceLabel') or item.get('sourceLabel',''),Intro=intro,Timeline=item.get('timeline',{}).get('sequence',0),Year=data.get('year') or item.get('year') or 0,SortKey=norm(data.get('title') or item['title']),Downloads=[x for x in downloads if isinstance(x,dict) and exists(x.get('path',''))]))
 counts['uniqueArtworkFallbacks']=len(artmap);counts['existingExports']=sum(1 for f in (root/'books').glob('*') if f.is_file());counts['missingOriginalForGreekEntries']=sum(x['GreekBlocks']>0 and x['OriginalBlocks']==0 for x in index)
 write(root/'wpf-index.json',{'Works':index,'Artwork':artmap});write(root/'wpf-inventory.json',{'Counts':dict(counts),'Issues':issues,'BookHashes':source_hashes,'Scope':'catalogue entries, counts based on actual nonempty aligned fields; not literary certification'});print(json.dumps(dict(counts),ensure_ascii=False));print('issues',len(issues),issues[:20])

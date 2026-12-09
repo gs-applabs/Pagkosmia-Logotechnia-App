@@ -12,6 +12,14 @@ using Microsoft.Win32;
 namespace PGK.Desktop.Wpf;
 public partial class MainWindow : Window
 {
+    private void OpenReleaseUpdates(object sender, RoutedEventArgs e) => new ReleaseUpdateWindow(this, SaveBeforeUpdate).ShowDialog();
+    private bool SaveBeforeUpdate()
+    {
+        if (!ready || statePath != null) return false;
+        try { Remember(); state.OpenTabs=Tabs.Items.OfType<Work>().Select(w=>w.Id).ToList(); state.ActiveWork=current?.Work.Id; Persist(); return true; }
+        catch (Exception ex) { Status.Text="Αποτυχία αποθήκευσης: "+ex.Message; return false; }
+    }
+
  readonly LibraryRepository repo; readonly ReaderState state; readonly DispatcherTimer debounce; readonly Dictionary<string,Session> sessions=new();
  Work[] filtered=[]; Session? current; int page; bool ready, updating, focus, rendering; CancellationTokenSource? searchCancel;
  const int LibraryPage=20,ReaderPage=50,MaxTabs=12;

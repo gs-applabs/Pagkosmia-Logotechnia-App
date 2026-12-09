@@ -30,3 +30,7 @@ python -m pip install -r tools/requirements-build.txt
 
 ## Διαφορές από τη Hellenika
 Η βιβλιοθήκη μένει σε φάκελο `Corpus` δίπλα στο εκτελέσιμο και όχι σε overlay μέσα στο EXE, οπότε δεν υπάρχουν `--verify-overlay` και bootstrap wrapper.
+
+
+## Ενοποιημένη πηγή
+Ο νεότερος τρόπος build με πραγματικό corpus και ρητό φάκελο editorial δεδομένων περιγράφεται στο [CORPUS-DISTRIBUTION-EL.md](CORPUS-DISTRIBUTION-EL.md). Η λειτουργία Fixture συνεχίζει να μην απαιτεί ιδιωτικά δεδομένα.

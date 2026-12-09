@@ -1,12 +1,13 @@
 name: PGK WPF .NET 11 Windows CI
 on:
   push:
-    branches: [main]
+    branches: [main, integration/public-unification-r3-next14]
   pull_request:
     branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   windows-build:
     runs-on: windows-latest
@@ -36,4 +37,102 @@ jobs:
           name: pgk-CI-FIXTURE-qa-logs
           path: dist/qa-logs/
           retention-days: 7
+          if-no-files-found: warn
+  editorial-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r tools/requirements-build.txt
+      - run: python -m unittest discover -s tests -p 'test_*.py' -v
+      - run: node --test tests/editorial-adaptive.test.mjs
+  exact-wpf-candidate:
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          repository: gs-applabs/Opsis.UI-public
+          run-id: 48283155646
+          name: Opsis.UI.Wpf-0.6.1-net11-verified-candidate
+          path: delivery
+      - name: Fetch and verify exact pinned public candidate
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $lock = Get-Content .opsis/wpf061-candidate-lock.json -Raw | ConvertFrom-Json
+          if ($lock.source -notmatch '^[a-f0-9]{40}$' -or $lock.zipSha256 -notmatch '^[a-fA-F0-9]{64}$' -or $lock.dllSha256 -notmatch '^[a-fA-F0-9]{64}$') { throw 'Invalid immutable candidate lock' }
+          if ($lock.run -ne 48283155646 -or $lock.artifact -ne 16273870103) { throw 'Incorrect verified candidate artifact' }
+          Copy-Item delivery/Opsis.UI.Wpf-0.6.1-net11.zip wpf061.zip
+          if ((Get-FileHash wpf061.zip -Algorithm SHA256).Hash -ne $lock.zipSha256) { throw 'Wrong ZIP SHA256' }
+          Expand-Archive wpf061.zip candidate-wpf061
+          $manifest = Get-Content candidate-wpf061/manifest.json -Raw | ConvertFrom-Json
+          $dll = (Resolve-Path candidate-wpf061/Opsis.UI.Wpf.dll).Path
+          if ($manifest.source -ne $lock.source -or [string]$manifest.run -ne [string]$lock.run -or $manifest.version -ne '0.6.1' -or $manifest.targetFramework -ne 'net11.0-windows' -or $manifest.sha256 -ne $lock.dllSha256 -or (Get-FileHash $dll -Algorithm SHA256).Hash -ne $lock.dllSha256) { throw 'Wrong DLL provenance' }
+          if ([Reflection.AssemblyName]::GetAssemblyName($dll).Name -ne 'Opsis.UI.Wpf' -or [Reflection.AssemblyName]::GetAssemblyName($dll).Version.ToString() -ne '0.6.1.0') { throw 'Wrong WPF assembly identity' }
+          [IO.File]::AppendAllText($env:GITHUB_ENV, "OPSIS_WPF_DLL=$dll`nOPSIS_WPF_EXPECTED=$($lock.dllSha256)`n", (New-Object Text.UTF8Encoding($false)))
+          New-Item -ItemType Directory -Force integration-evidence | Out-Null
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare existing synthetic fixture
+        shell: powershell
+        run: |
+          python -m pip install -r tools/requirements-build.txt
+          if ($LASTEXITCODE -ne 0) { throw 'Dependencies failed' }
+          python tests/make_ci_fixture.py
+          if ($LASTEXITCODE -ne 0) { throw 'Fixture failed' }
+      - name: Build exact unified application source and verify deployed DLL
+        shell: powershell
+        run: |
+          # Isolated runner only: put the independently verified candidate at
+          # the sole canonical reference path, eliminating same-identity fallback.
+          $canonical = (Resolve-Path PGK.Desktop.Wpf/libs/Opsis.UI.Wpf.dll).Path
+          Copy-Item -LiteralPath $env:OPSIS_WPF_DLL -Destination $canonical -Force
+          if ((Get-FileHash $canonical -Algorithm SHA256).Hash -ne $env:OPSIS_WPF_EXPECTED) { throw 'Staged candidate differs' }
+          dotnet build 'PGK.Desktop.Wpf/PGK.Desktop.Wpf.csproj' -c Release "-p:OpsisWpfDll=$canonical" -p:OpsisWpfCertification=true "-p:OpsisWpfExpectedSha256=$env:OPSIS_WPF_EXPECTED" -m:1 --nologo
+          if ($LASTEXITCODE -ne 0) { throw 'Consumer build failed' }
+          $dir = (Get-Item 'PGK.Desktop.Wpf/PGK.Desktop.Wpf.csproj').Directory.FullName
+          $hash = (Get-FileHash $env:OPSIS_WPF_DLL -Algorithm SHA256).Hash
+          $copies = @(Get-ChildItem "$dir/bin/Release" -Recurse -Filter Opsis.UI.Wpf.dll)
+          if ($copies.Count -eq 0) { throw 'Missing deployed WPF DLL' }
+          foreach ($copy in $copies) { if ((Get-FileHash $copy.FullName -Algorithm SHA256).Hash -ne $hash) { throw "Deployed DLL differs: $($copy.FullName), $((Get-FileHash $copy.FullName -Algorithm SHA256).Hash)" } }
+          [ordered]@{source=$env:GITHUB_SHA;sha256=$hash;copies=$copies.Count} | ConvertTo-Json | Set-Content integration-evidence/build.json
+      - name: Execute native reader smoke against synthetic fixture
+        shell: powershell
+        run: |
+          $exe = Get-ChildItem PGK.Desktop.Wpf/bin/Release -Recurse -Filter PGK.Desktop.Wpf.exe | Select-Object -First 1
+          if (!$exe) { throw 'PGK executable missing' }
+          foreach ($gate in '--verify-corpus','--smoke-ui','--smoke-reader','--smoke-toc','--smoke-book-layout') {
+            $p = Start-Process $exe.FullName -ArgumentList $gate -PassThru
+            $null = $p.Handle
+            if (!$p.WaitForExit(300000)) { Stop-Process -Id $p.Id -Force; throw "PGK timeout: $gate" }
+            if ($p.ExitCode -ne 0) { throw "PGK failed: $gate" }
+            "$gate PASS" | Add-Content integration-evidence/pgk-smoke.txt
+            if ($gate -eq '--smoke-ui') {
+              $receipt = Get-Content "$env:TEMP/PGK-WPF-ui-success.txt" -Raw
+              if ($receipt -notmatch ('OpsisWpfSha256=' + $env:OPSIS_WPF_EXPECTED)) { throw 'Missing runtime shared DLL evidence' }
+              $receipt | Add-Content integration-evidence/pgk-smoke.txt
+            }
+          }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wpf061-unified-acceptance
+          path: integration-evidence/
           if-no-files-found: warn
