@@ -1,0 +1,6082 @@
+{
+  "sourceSnapshot": "22402f52bcb95a03f47e0f789e4ab40bfbe4ed20",
+  "publicSnapshot": "b962b2733d3a82e2c85156a1db1fb832852f41fc",
+  "sourceRepo": "gs-applabs/Pagkosmia-Logotechnia",
+  "publicRepo": "gs-applabs/Pagkosmia-Logotechnia-App",
+  "branches": [
+    {
+      "name": "backup/2026-11-30-pre-P001-I",
+      "head": "1269b33aa37bee796dea6fce0ade5c221f523b91"
+    },
+    {
+      "name": "fix/corpus-materialization-diagnostic",
+      "head": "82c2a34d22b666dbd510443d9d2d289d7656d5d8"
+    },
+    {
+      "name": "fix/gearwin-release-updater",
+      "head": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6"
+    },
+    {
+      "name": "integration/opsis-wpf061-net11",
+      "head": "cbe9685852bfdb9491cc46a4ee832f600075049e"
+    },
+    {
+      "name": "main",
+      "head": "a0d3f91913abb0958d2c7e08b5ecd94bed64ecd5"
+    },
+    {
+      "name": "pgk-cover-review-aiguille",
+      "head": "f95ae60068c931221e61ff663651baaf7002062a"
+    },
+    {
+      "name": "pgk-illustration-pass35",
+      "head": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504"
+    },
+    {
+      "name": "translations/staging-r169-r170",
+      "head": "05eca4bd8f3902b3ce5182d84efe3defad78de30"
+    }
+  ],
+  "files": [
+    {
+      "path": ".gitattributes",
+      "mode": "100644",
+      "blob": "211b45bbe8c617a4b7f84bfa91e44bb1849e558b",
+      "bytes": 192,
+      "state": "not-exact-public"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+      "mode": "100644",
+      "blob": "4c637f619717b71188a7625be348c8c2ada3dea9",
+      "bytes": 1038,
+      "state": "not-exact-public"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature_request.yml",
+      "mode": "100644",
+      "blob": "73f36e0be4157981738cc3e0e9c3ba408d1a22ec",
+      "bytes": 473,
+      "state": "not-exact-public"
+    },
+    {
+      "path": ".github/workflows/application-translation-integration.yml",
+      "mode": "100644",
+      "blob": "38b9168dfce8be27651cfbf4fb0cc27425ec3a15",
+      "bytes": 2933,
+      "state": "not-exact-public"
+    },
+    {
+      "path": ".github/workflows/completed-editorial-corpus.yml",
+      "mode": "100644",
+      "blob": "f3719e5bbe12fb271158a3a062545f1043c83c7f",
+      "bytes": 2666,
+      "state": "not-exact-public"
+    },
+    {
+      "path": ".github/workflows/historical-illustrations.yml",
+      "mode": "100644",
+      "blob": "dd265bdaf26e8513f5428d900570b813743051ac",
+      "bytes": 6774,
+      "state": "not-exact-public"
+    },
+    {
+      "path": ".github/workflows/illustration-corpus-transfer.yml",
+      "mode": "100644",
+      "blob": "c5af484bcbaf053979c20d387898b7a7db21d11c",
+      "bytes": 1526,
+      "state": "not-exact-public"
+    },
+    {
+      "path": ".github/workflows/illustration-text-audit.yml",
+      "mode": "100644",
+      "blob": "61480a29aebf933a2cea5055a3698c08e259153e",
+      "bytes": 4179,
+      "state": "not-exact-public"
+    },
+    {
+      "path": ".github/workflows/interior-illustration-import.yml",
+      "mode": "100644",
+      "blob": "7309c161d283ce9fd393be8f612b454a1cf1c9cb",
+      "bytes": 3914,
+      "state": "not-exact-public"
+    },
+    {
+      "path": ".github/workflows/materialize-text-corpus.yml",
+      "mode": "100644",
+      "blob": "cd61e104b3c1d195a90ed8f5657558be24bb0574",
+      "bytes": 6112,
+      "state": "not-exact-public"
+    },
+    {
+      "path": ".github/workflows/opsis-wpf061-private-acceptance.yml",
+      "mode": "100644",
+      "blob": "7609b50d159e727587ce93131ab5e994fd559ddf",
+      "bytes": 4351,
+      "state": "not-exact-public"
+    },
+    {
+      "path": ".github/workflows/pgk-wpf11-ci.yml",
+      "mode": "100644",
+      "blob": "e85743d11d3304ed8ea6ec7c654f94c913a073ec",
+      "bytes": 1554,
+      "state": "not-exact-public"
+    },
+    {
+      "path": ".github/workflows/presentation-webp.yml",
+      "mode": "100644",
+      "blob": "89cfea50a4e1b1064afde3278bdef7fe1e6ce3b8",
+      "bytes": 1165,
+      "state": "not-exact-public"
+    },
+    {
+      "path": ".github/workflows/product-snapshots.yml",
+      "mode": "100644",
+      "blob": "85286b82ed5e0e8d323d2490dd4f5cbbc9c28f04",
+      "bytes": 4723,
+      "state": "not-exact-public"
+    },
+    {
+      "path": ".github/workflows/publish-r81-corpus.yml",
+      "mode": "100644",
+      "blob": "2459c62f3a41d460c0a68eebb8258867ee807d87",
+      "bytes": 6044,
+      "state": "not-exact-public"
+    },
+    {
+      "path": ".github/workflows/publish-r82-corpus.yml",
+      "mode": "100644",
+      "blob": "1882590b7aea5b0a67153db34a14efef1ba9709b",
+      "bytes": 6055,
+      "state": "not-exact-public"
+    },
+    {
+      "path": ".github/workflows/publish-r83-corpus.yml",
+      "mode": "100644",
+      "blob": "3fb2583e777697806aa4cb2466bbb3f4a26f5255",
+      "bytes": 6047,
+      "state": "not-exact-public"
+    },
+    {
+      "path": ".github/workflows/release-beta.yml",
+      "mode": "100644",
+      "blob": "8da436c7770f051706ff2837bff5f4a8b1368fa3",
+      "bytes": 2206,
+      "state": "not-exact-public"
+    },
+    {
+      "path": ".github/workflows/repair-cercueils-r223.yml",
+      "mode": "100644",
+      "blob": "ad895c5b37ef8a6982fecc7caa42f1fb84753080",
+      "bytes": 3273,
+      "state": "not-exact-public"
+    },
+    {
+      "path": ".github/workflows/source-snapshot.yml",
+      "mode": "100644",
+      "blob": "29e75e790340bbbedc5377d13c8e807ab9ee00d7",
+      "bytes": 2363,
+      "state": "not-exact-public"
+    },
+    {
+      "path": ".github/workflows/translation-candidate.yml",
+      "mode": "100644",
+      "blob": "b4f8504dd77ceabe74e06f2443af321145740025",
+      "bytes": 5830,
+      "state": "not-exact-public"
+    },
+    {
+      "path": ".github/workflows/translation-corpus.yml",
+      "mode": "100644",
+      "blob": "bc38bdf3df2df5124b404193b37cfd44efb00a43",
+      "bytes": 10122,
+      "state": "not-exact-public"
+    },
+    {
+      "path": ".github/workflows/translation-source-backlog.yml",
+      "mode": "100644",
+      "blob": "4b3e3e1e6bea2ba2fff7979cd66cfc31c0d6a887",
+      "bytes": 4404,
+      "state": "not-exact-public"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "blob": "609c01281d70f29f87e37b1508ffdc91e48e9d41",
+      "bytes": 95,
+      "state": "not-exact-public"
+    },
+    {
+      "path": ".opsis/wpf061-candidate-lock.json",
+      "mode": "100644",
+      "blob": "b998ccfddbab8b3fc4bc334c309c75842d9d7bb8",
+      "bytes": 274,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "Build-Windows.ps1",
+      "mode": "100644",
+      "blob": "da09ca7eeb14b8061af149fcac28cba190c633db",
+      "bytes": 9606,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "mode": "100644",
+      "blob": "c2690d6a8f9368871ca44633dc941d51e43e897b",
+      "bytes": 13264,
+      "state": "exact-public"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "blob": "05b879889d50a3abd5e929043be2af844833f613",
+      "bytes": 1227,
+      "state": "exact-public"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/App.xaml",
+      "mode": "100644",
+      "blob": "0f9b23830e24c4227a670c2d81044acad367d303",
+      "bytes": 1408,
+      "state": "exact-public"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/App.xaml.cs",
+      "mode": "100644",
+      "blob": "a017405688c700ba82388ddab5cbba53f910f4c8",
+      "bytes": 6967,
+      "state": "exact-public"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Intro/index.html",
+      "mode": "100644",
+      "blob": "846eeb5a7320ff5105315e2fa828d00ff544a454",
+      "bytes": 734,
+      "state": "exact-public"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Intro/intro.css",
+      "mode": "100644",
+      "blob": "04e2e6ab1d39821dc3d84e81261447177ed87cc9",
+      "bytes": 774,
+      "state": "exact-public"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Intro/intro.js",
+      "mode": "100644",
+      "blob": "431eca3a4b0cabdfe876925809f7dbe7cf23bfe0",
+      "bytes": 1617,
+      "state": "exact-public"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Intro/poster-clean.png",
+      "mode": "100644",
+      "blob": "702d12be288089c483cd33e9a8311832fc6f6cbe",
+      "bytes": 371530,
+      "state": "exact-public"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/MainWindow.xaml",
+      "mode": "100644",
+      "blob": "a6cae34d93e02546d107368025b16edfcf77fa90",
+      "bytes": 15849,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/MainWindow.xaml.cs",
+      "mode": "100644",
+      "blob": "c1f1bc47e3ea00cca6e0e340d709cee77953183a",
+      "bytes": 41587,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/PGK.Desktop.Wpf.csproj",
+      "mode": "100644",
+      "blob": "93867ded92a26c3dd54a2c1c868b47c712d59ca9",
+      "bytes": 4906,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Resources/Controls.xaml",
+      "mode": "100644",
+      "blob": "5f9aef0cb23b52149f6a2ff4390202d491d3d977",
+      "bytes": 17580,
+      "state": "exact-public"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Resources/Opsis/LICENSE",
+      "mode": "100644",
+      "blob": "6a9cf496a1a6e5047a738afdc64e44dd31a3b31d",
+      "bytes": 1067,
+      "state": "exact-public"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Resources/Opsis/SOURCE.md",
+      "mode": "100644",
+      "blob": "12bcd050d91e66575025369d4c41367b0d4751a3",
+      "bytes": 194,
+      "state": "exact-public"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Resources/Opsis/opsis-ui6-light.xaml",
+      "mode": "100644",
+      "blob": "744f4c539283081e67c8b7a5dcabaefff4127d18",
+      "bytes": 2968,
+      "state": "exact-public"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Resources/Opsis/opsis-ui6-tokens.json",
+      "mode": "100644",
+      "blob": "4155bc5dd8f5e0ae3bc4033fd5f445ea82067b7d",
+      "bytes": 1429,
+      "state": "exact-public"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Resources/pagkosmia-logotechnia.ico",
+      "mode": "100644",
+      "blob": "0477968467b1e19a1a0cefe1a297661e21f7cf24",
+      "bytes": 35437,
+      "state": "exact-public"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Services/A5BookLayout.cs",
+      "mode": "100644",
+      "blob": "1114d8dbb176c63c264d882690d3344df70a5bdf",
+      "bytes": 13400,
+      "state": "exact-public"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Services/EditionExport.cs",
+      "mode": "100644",
+      "blob": "4772e0169450ff0b34feb646f48a0a410e21bb00",
+      "bytes": 25246,
+      "state": "exact-public"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Services/ExportDraft.cs",
+      "mode": "100644",
+      "blob": "7ac5bf85962383fb64a96bed3b6961adf35173d0",
+      "bytes": 4249,
+      "state": "exact-public"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Services/LibraryRepository.cs",
+      "mode": "100644",
+      "blob": "48a776e7b63566fd2826a2d9281e57a0667a39e5",
+      "bytes": 4206,
+      "state": "exact-public"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Services/LocalSpeech.cs",
+      "mode": "100644",
+      "blob": "f77fe80c50ff804102d4617fb9bf61d78dc98c23",
+      "bytes": 2315,
+      "state": "exact-public"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Services/PdfTextLayer.cs",
+      "mode": "100644",
+      "blob": "28ae5c4d6680a0105fbfd94ef80a8daf4d42c594",
+      "bytes": 5056,
+      "state": "exact-public"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Services/RasterPdfEdition.cs",
+      "mode": "100644",
+      "blob": "b4df8a7d589b7d218332b312d037a1d2aee45fc0",
+      "bytes": 4599,
+      "state": "exact-public"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Services/ReaderState.cs",
+      "mode": "100644",
+      "blob": "36bc7e473726db9a2612b5600d0eb47837281889",
+      "bytes": 2934,
+      "state": "exact-public"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Services/ThemePalette.cs",
+      "mode": "100644",
+      "blob": "a7f934e14df3e9c4c9ec7102389875cac71768be",
+      "bytes": 2230,
+      "state": "exact-public"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Services/TranslationOverlay.cs",
+      "mode": "100644",
+      "blob": "de5f265ea34546eebe8240991807f6073bd400af",
+      "bytes": 8307,
+      "state": "exact-public"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Smoke.cs",
+      "mode": "100644",
+      "blob": "ebb130a2afd4d36846950356d6275e6b99fd4e26",
+      "bytes": 15026,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Views/A5Preview.cs",
+      "mode": "100644",
+      "blob": "6ce148b9da5ace044d1f457ccecd42d5aa35ae86",
+      "bytes": 3959,
+      "state": "exact-public"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Views/InstallerIntro.cs",
+      "mode": "100644",
+      "blob": "a1f46694f08838fc60377e5b1a596de98f519c76",
+      "bytes": 4942,
+      "state": "exact-public"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Views/PdfExportDialog.cs",
+      "mode": "100644",
+      "blob": "00d7ec3742c88317cdb3a8f883a59b665f509008",
+      "bytes": 2331,
+      "state": "exact-public"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Views/ReadingSettingsDialog.cs",
+      "mode": "100644",
+      "blob": "ec808d3c503146c429d21e47a87d03c813d3a72e",
+      "bytes": 3748,
+      "state": "exact-public"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/libs/Opsis.UI.Wpf.LICENSE.txt",
+      "mode": "100644",
+      "blob": "6a9cf496a1a6e5047a738afdc64e44dd31a3b31d",
+      "bytes": 1067,
+      "state": "exact-public"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/libs/Opsis.UI.Wpf.dll",
+      "mode": "100644",
+      "blob": "b2b667253bf627f267f94ff802232539252801ef",
+      "bytes": 40960,
+      "state": "exact-public"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/libs/Opsis.UI.Wpf.manifest.json",
+      "mode": "100644",
+      "blob": "fa71f5614bd7fc2e11133daaa0fe0a8179b63bb8",
+      "bytes": 542,
+      "state": "exact-public"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "blob": "d24de4d9e798b83333ceb59c7091729673b64eb5",
+      "bytes": 9938,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/application-integration-target.json",
+      "mode": "100644",
+      "blob": "5d8f4483ccf916a6a059d5c805677f44d4e2f493",
+      "bytes": 53848,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/cercueils-source-integrity-r221.json",
+      "mode": "100644",
+      "blob": "c65ec4fc64ede6ffb1d44ba1e8e41c2c50be43b3",
+      "bytes": 7764,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/cercueils-source-repair-r223.json",
+      "mode": "100644",
+      "blob": "4cad031b722cd01d0b9cd93a0ce5749022fee1e7",
+      "bytes": 1183,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/consolidated-manifest.json",
+      "mode": "100644",
+      "blob": "709df688a2227bcde8117716f02749d46d2082c7",
+      "bytes": 58762,
+      "state": "exact-public"
+    },
+    {
+      "path": "data/consolidation-audit-r180.json",
+      "mode": "100644",
+      "blob": "2fa11f18f058a430c4ffb442f8d7dd1f681fcd32",
+      "bytes": 1704,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/editorial-certification/E001-ledger.json",
+      "mode": "100644",
+      "blob": "3129db008f71290cb034e5788a5032411a99f45f",
+      "bytes": 34881,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/editorial-certification/E002-scope.json",
+      "mode": "100644",
+      "blob": "70d20245bf5ad4d9920bcd831e6edc1809accbe0",
+      "bytes": 1234,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/editorial-certification/E003-adaptive-status.json",
+      "mode": "100644",
+      "blob": "f093d4974f43752aa1d6240bfd44ea440be67767",
+      "bytes": 1877,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/editorial-certification/E003-program.json",
+      "mode": "100644",
+      "blob": "1703cdbd4ac4088456283343f2157cdc46d7ea5c",
+      "bytes": 43489,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/editorial-certification/E003-review-pins.json",
+      "mode": "100644",
+      "blob": "b22e64f383ddcb8477be56104d9327f2618e008b",
+      "bytes": 2973,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/github-translation-sync.json",
+      "mode": "100644",
+      "blob": "ae4f9718c43f891eb9af12f0e280893e1f62dda4",
+      "bytes": 117661,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/integration-verification-r202-20261202.json",
+      "mode": "100644",
+      "blob": "f7f0b6e95a6b8b3d183cf5c60ec39f1e8bcbb512",
+      "bytes": 1599,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/next-translation-batch.json",
+      "mode": "100644",
+      "blob": "00c77c965c7e9fcd01caa20da222e6ff36abeba9",
+      "bytes": 56555,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/barnett/001.json",
+      "mode": "100644",
+      "blob": "9e4e44874dd72169a93b06f98daf731e1ef9b765",
+      "bytes": 37029,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/barnett/002.json",
+      "mode": "100644",
+      "blob": "32553b3c3408af064e9370cc08084fe561756624",
+      "bytes": 56693,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/barnett/003.json",
+      "mode": "100644",
+      "blob": "27879696061abcfb06b0a3f93c39983540385c05",
+      "bytes": 56542,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/barnett/004.json",
+      "mode": "100644",
+      "blob": "a0a8bdff144d3dff68ba77e35a50d4bde94b244b",
+      "bytes": 55673,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/barnett/005.json",
+      "mode": "100644",
+      "blob": "0c54c348610f2e8ccaa57b2bbb573320eb779226",
+      "bytes": 34092,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/barre/001.json",
+      "mode": "100644",
+      "blob": "df4d6a6d4d2f2edaa432273ad1bbd266ccf36448",
+      "bytes": 50908,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/barre/002.json",
+      "mode": "100644",
+      "blob": "d0af828967e63cdfbdb3309d3bcb1040a43a8d5c",
+      "bytes": 47143,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/barre/003.json",
+      "mode": "100644",
+      "blob": "39297f67fa0d89167ed5725f1ae83329d32d86ad",
+      "bytes": 53486,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/barre/004.json",
+      "mode": "100644",
+      "blob": "5afbf2139979ebd7d1e14fd158c8884c2f8e3f73",
+      "bytes": 47341,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/barre/005.json",
+      "mode": "100644",
+      "blob": "e713a0ed59499f982e852b81def8d3248d115b8e",
+      "bytes": 76910,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/barre/006.json",
+      "mode": "100644",
+      "blob": "91fe92c7844701e778f48aed987fdebd860c8634",
+      "bytes": 44609,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/barre/007.json",
+      "mode": "100644",
+      "blob": "306a70374ce0cc4c89006b9dd831e6cf2d3053ff",
+      "bytes": 62296,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/barre/008.json",
+      "mode": "100644",
+      "blob": "d497a743340c6787af6ef2149a641dbb0defd3d8",
+      "bytes": 67843,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/barre/009.json",
+      "mode": "100644",
+      "blob": "5dae9ec5b85dfa718a38b5120c1ab25fa4920236",
+      "bytes": 70587,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/barre/010.json",
+      "mode": "100644",
+      "blob": "1c24c836239c173ea77edd2e008344bd70981071",
+      "bytes": 51264,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/barre/011.json",
+      "mode": "100644",
+      "blob": "3fdbc4b11beb26df41c9973056d963f6eab55649",
+      "bytes": 51887,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/barre/012.json",
+      "mode": "100644",
+      "blob": "2e937c9018d91d5790ccc2dcdca1cb95d4ac2a15",
+      "bytes": 62125,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/barre/013.json",
+      "mode": "100644",
+      "blob": "73a892a8d17f3d43db497ce1e07ee5d62d556861",
+      "bytes": 36852,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/barre/014.json",
+      "mode": "100644",
+      "blob": "fe30daccf9eeb19e1897303461660b91b511bf98",
+      "bytes": 32098,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/barre/015.json",
+      "mode": "100644",
+      "blob": "91c4e354a6731f4f8a448da5cf341b6824621216",
+      "bytes": 33052,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/barre/016.json",
+      "mode": "100644",
+      "blob": "a26685ddad66a305f304615c3c61ed2b76994306",
+      "bytes": 31809,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/barre/017.json",
+      "mode": "100644",
+      "blob": "234b25ad984c43a35e1a8f9e656b4348dd6a4989",
+      "bytes": 47179,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/barre/018.json",
+      "mode": "100644",
+      "blob": "1a90e2210a64254d5a4764271720276638f47b1b",
+      "bytes": 47170,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/barre/019.json",
+      "mode": "100644",
+      "blob": "b26aaf72fcc0c695dbd2e86c773358990a796db5",
+      "bytes": 38505,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/barre/020.json",
+      "mode": "100644",
+      "blob": "21fffb7ba0a7812d1f1ca7af628514aa985c6957",
+      "bytes": 37065,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/barre/021.json",
+      "mode": "100644",
+      "blob": "8547362f31a60bd96589b643bc110b9a586af1f7",
+      "bytes": 48868,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/barre/022.json",
+      "mode": "100644",
+      "blob": "14b42eb4612d915ba015a86de13fd9f88f1cae36",
+      "bytes": 30799,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/barre/023.json",
+      "mode": "100644",
+      "blob": "0780c8298ebf13609496195d9bcafbdabf2ec40f",
+      "bytes": 41994,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/barre/024.json",
+      "mode": "100644",
+      "blob": "b306828f1afef602f10dab626eb24c8edfdd660c",
+      "bytes": 45702,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/barre/025.json",
+      "mode": "100644",
+      "blob": "f9263771797d60676ff704be90ce85b5658bafc5",
+      "bytes": 34312,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/barre/026.json",
+      "mode": "100644",
+      "blob": "23869a00377552244469ed3d5fff4a33cd97b08e",
+      "bytes": 12404,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/barre/editorial-changes.json",
+      "mode": "100644",
+      "blob": "f3c14ea75d0bfa5bd887d26c8d46534df8b6e827",
+      "bytes": 440541,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/index.json",
+      "mode": "100644",
+      "blob": "91742fba0af9cc1c3f6855b44a4139bfbf4aa2d5",
+      "bytes": 24047,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/retour/001.json",
+      "mode": "100644",
+      "blob": "55920b9bfcf929f4002130d8042cf3f9740d32eb",
+      "bytes": 47327,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/retour/002.json",
+      "mode": "100644",
+      "blob": "339fbd08249d2bed8f3f6962396f14a9a140d584",
+      "bytes": 46627,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/retour/003.json",
+      "mode": "100644",
+      "blob": "c49747b95084efb8e5147c05c3e1d0d2f268d4fe",
+      "bytes": 43493,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/retour/004.json",
+      "mode": "100644",
+      "blob": "21f5709d8af8701f919ecc68314fc668ee1394fa",
+      "bytes": 50937,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/retour/005.json",
+      "mode": "100644",
+      "blob": "d89fa9746a824cadc1bcb352ef5113e4a7f63517",
+      "bytes": 40751,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/retour/006.json",
+      "mode": "100644",
+      "blob": "666d5bcb814bf31add69c7b979407c7739b8bda5",
+      "bytes": 36695,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/retour/007.json",
+      "mode": "100644",
+      "blob": "89e369b15fc42d095682d37412c95cf473742755",
+      "bytes": 39678,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/retour/008.json",
+      "mode": "100644",
+      "blob": "600c9c10503c6b39e1b55f1149c6ddc2ebace610",
+      "bytes": 38235,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/retour/009.json",
+      "mode": "100644",
+      "blob": "858ed2d98efb01ca6749a03d91c9b9d3a1fba161",
+      "bytes": 48839,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/retour/010.json",
+      "mode": "100644",
+      "blob": "4d02362758d1bbab2551ed07c15a15c206e80955",
+      "bytes": 44834,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/theatre/001.json",
+      "mode": "100644",
+      "blob": "a95189c03687e72cf8ee8b37e34d7b439343bc45",
+      "bytes": 37523,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/theatre/002.json",
+      "mode": "100644",
+      "blob": "04cbc9bd31f4472b8a0076798141ba7ab6a7350e",
+      "bytes": 46814,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/theatre/003.json",
+      "mode": "100644",
+      "blob": "fe6c8de9c7bc8ebf916496a8a1b512d4a52fb27a",
+      "bytes": 43919,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/theatre/004.json",
+      "mode": "100644",
+      "blob": "9d51cd895d40effa700349b78f32ee387da57cf8",
+      "bytes": 42206,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/theatre/005.json",
+      "mode": "100644",
+      "blob": "822c0669614c91f2cb9ff0a94edddd9ee7a9d9ba",
+      "bytes": 44567,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/theatre/006.json",
+      "mode": "100644",
+      "blob": "2250fdfe93c9c914fdf2dde24031d3d00ddc9105",
+      "bytes": 42330,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/theatre/007.json",
+      "mode": "100644",
+      "blob": "77caf15cca5e5dfb44832d479fb5d2191e340229",
+      "bytes": 47428,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/theatre/008.json",
+      "mode": "100644",
+      "blob": "5a9490d5038d475d7fdf1be0617e0446f6aa8d10",
+      "bytes": 41488,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/theatre/009.json",
+      "mode": "100644",
+      "blob": "b37083d733e348da5adf48c6d3333b83a8fe4e36",
+      "bytes": 41259,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/theatre/010.json",
+      "mode": "100644",
+      "blob": "109ba7c8b0bcb5d935d50139e15575e1b0609a59",
+      "bytes": 48308,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/theatre/011.json",
+      "mode": "100644",
+      "blob": "c9776041e788730a47cf7ff824f53ee0214f05da",
+      "bytes": 46377,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/theatre/012.json",
+      "mode": "100644",
+      "blob": "2230d8b0a014887129ffc6401a301e5bd4a3391c",
+      "bytes": 45367,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/theatre/013.json",
+      "mode": "100644",
+      "blob": "afa777e0384d968a7ae005fd85dd14d5726ca995",
+      "bytes": 44773,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/theatre/014.json",
+      "mode": "100644",
+      "blob": "4658e3b28d9e16b6337e954f4163e45a45509f2b",
+      "bytes": 41984,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/theatre/015.json",
+      "mode": "100644",
+      "blob": "96455e2e2605705dcc7ab347b977023d1f19dedd",
+      "bytes": 39435,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/theatre/016.json",
+      "mode": "100644",
+      "blob": "607e32467f30c34d2bb96f815a056c9e0975da18",
+      "bytes": 46433,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/theatre/017.json",
+      "mode": "100644",
+      "blob": "1b59e43546c450ca179c1783c369a4898bcaa074",
+      "bytes": 43705,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/theatre/018.json",
+      "mode": "100644",
+      "blob": "f58adf0ebc02e5920e3a051cbe153dbd160fb6fe",
+      "bytes": 38908,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/theatre/019.json",
+      "mode": "100644",
+      "blob": "5c159e1fa2eb967f1b43593764422fe1e433ee51",
+      "bytes": 41043,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/theatre/020.json",
+      "mode": "100644",
+      "blob": "a930ddb29e3e2049d3e9154747ad008771d5bbfb",
+      "bytes": 42671,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/theatre/021.json",
+      "mode": "100644",
+      "blob": "1f6a270e9ea51e08c98306fc5c01590bc32e71ac",
+      "bytes": 39843,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/theatre/022.json",
+      "mode": "100644",
+      "blob": "b7941edf446d22184f2aeeb0d5548ba7e30aa698",
+      "bytes": 40200,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/theatre/023.json",
+      "mode": "100644",
+      "blob": "355bbaa533242ed68ef0b80022375fdfb1d5b85e",
+      "bytes": 42789,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/theatre/024.json",
+      "mode": "100644",
+      "blob": "4a321808226fb2fa69694d3c8f02f67b005d68bf",
+      "bytes": 43713,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/theatre/025.json",
+      "mode": "100644",
+      "blob": "ef60a374ed26fe4184e4e3207b7276cb7ce285cf",
+      "bytes": 52771,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/theatre/026.json",
+      "mode": "100644",
+      "blob": "b3341a46a0caf76f4b2978a01749dc6882d16de6",
+      "bytes": 48202,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/theatre/027.json",
+      "mode": "100644",
+      "blob": "a3ae77f46e52f26222796c210f946da70b6f5ed0",
+      "bytes": 40379,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/theatre/028.json",
+      "mode": "100644",
+      "blob": "9072932ebdfacb189288388b3e5dee6c3576dc3b",
+      "bytes": 39428,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/theatre/029.json",
+      "mode": "100644",
+      "blob": "bb833fd97f7d599516344300bf98f44cc603a076",
+      "bytes": 43457,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/theatre/030.json",
+      "mode": "100644",
+      "blob": "7493d0c12bf7de6839fa77a4de98e5f09e19eb9f",
+      "bytes": 65465,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovered-history/theatre/031.json",
+      "mode": "100644",
+      "blob": "b64f2554e139591d5f096bd99939698bd708d8f4",
+      "bytes": 23525,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovery-bundles/PGK-R164-R180-delta.zip",
+      "mode": "100644",
+      "blob": "c18c7959679b0dcca92526f02685fba0c3df213b",
+      "bytes": 660553,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovery-bundles/README.md",
+      "mode": "100644",
+      "blob": "d83c776477e415b9bf11a3bd04b2b1358bc56760",
+      "bytes": 442,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/recovery-bundles/TRANSFER-CERTIFICATION-R180.json",
+      "mode": "100644",
+      "blob": "6355ab7876a73049907a1af90d46207bb0ccb6b6",
+      "bytes": 1931,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/index.json",
+      "mode": "100644",
+      "blob": "d328b9d6f24c9ddb7c5f7ab4fe5db3e22f8051b3",
+      "bytes": 30623,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/813/0001.json",
+      "mode": "100644",
+      "blob": "404f40bacda476362d4639bf8b70a2a75625b91f",
+      "bytes": 59477,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/813/0002.json",
+      "mode": "100644",
+      "blob": "acc01902983b81e6ff40a13cbc36f03b1e505f47",
+      "bytes": 58217,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/813/0003.json",
+      "mode": "100644",
+      "blob": "be84a0528d32cf3788ef4242b626b955e4ca2179",
+      "bytes": 58475,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/813/0004.json",
+      "mode": "100644",
+      "blob": "1e50315c8b51ed57ecf73d4401e8aeac9d376693",
+      "bytes": 61392,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/813/0005.json",
+      "mode": "100644",
+      "blob": "96ed50e61500311184cfa886bb094e2c4684d3f0",
+      "bytes": 57718,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/813/0006.json",
+      "mode": "100644",
+      "blob": "fca705acb178d1b52e5ae0383b2e2cf80ad63f3f",
+      "bytes": 61532,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/813/0007.json",
+      "mode": "100644",
+      "blob": "36adbe348d3ee6c4ecd12c0774aabd77ebea908a",
+      "bytes": 59867,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/813/0008.json",
+      "mode": "100644",
+      "blob": "315efb9683c7602482cc95d14773b7c47f67df96",
+      "bytes": 60082,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/813/0009.json",
+      "mode": "100644",
+      "blob": "49db98e60343e2eedf89b2b63a615ba9eea5515d",
+      "bytes": 59094,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/813/0010.json",
+      "mode": "100644",
+      "blob": "89a503c083ab00e5ad92a917ff2d6284c9247075",
+      "bytes": 61772,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/813/0011.json",
+      "mode": "100644",
+      "blob": "e965d2d9c0bb1d1d576eca64839c5e02d97428ed",
+      "bytes": 59518,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/813/0012.json",
+      "mode": "100644",
+      "blob": "5f28ed1d9f378e285f37b299911a66c8548f926f",
+      "bytes": 61426,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/813/0013.json",
+      "mode": "100644",
+      "blob": "75ddc3e2856ce1ec95eca2e55f1347bb24ac1d41",
+      "bytes": 63269,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/813/0014.json",
+      "mode": "100644",
+      "blob": "e87518f19bb7987ef84dc108f754e2eee21a3a9f",
+      "bytes": 60251,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/813/0015.json",
+      "mode": "100644",
+      "blob": "0fc13460efc38a12112060718618bfaf001a24c2",
+      "bytes": 55349,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/813/0016.json",
+      "mode": "100644",
+      "blob": "08c0ce419d70a7a89f987dc0c7658a34d43dcde5",
+      "bytes": 56259,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/813/0017.json",
+      "mode": "100644",
+      "blob": "0067b3d3a732d58f9805f46e78e15cfac101ef75",
+      "bytes": 56876,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/813/0018.json",
+      "mode": "100644",
+      "blob": "a367606ae3e5282196b67ea52fdd9afe3d6a9617",
+      "bytes": 12935,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/bouchon/0001.json",
+      "mode": "100644",
+      "blob": "5afbde80bf5e1639e60bee918c402e51c9c6fafe",
+      "bytes": 54738,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/bouchon/0002.json",
+      "mode": "100644",
+      "blob": "b43eb4fc011d2969324444fb2164c5663aef8242",
+      "bytes": 56316,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/bouchon/0003.json",
+      "mode": "100644",
+      "blob": "c048dc5aa25c83eca43d563fed2f1219b72d99fa",
+      "bytes": 54336,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/bouchon/0004.json",
+      "mode": "100644",
+      "blob": "19b2e4636734d17bc105931c0bec7d248755be70",
+      "bytes": 52290,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/bouchon/0005.json",
+      "mode": "100644",
+      "blob": "2021a73a411e1d64a19ff857d82e3e17b41bd256",
+      "bytes": 55612,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/bouchon/0006.json",
+      "mode": "100644",
+      "blob": "4e75b2851500be71b3ae4eeee0c73c8de29a724c",
+      "bytes": 51653,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/bouchon/0007.json",
+      "mode": "100644",
+      "blob": "79bb3fa571485e77467239814be0411d395e6fd2",
+      "bytes": 51956,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/bouchon/0008.json",
+      "mode": "100644",
+      "blob": "a461c559ef48b6f28d1f349c2a4579ab218c04b7",
+      "bytes": 57923,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/bouchon/0009.json",
+      "mode": "100644",
+      "blob": "fe26c7470d56a0cd0c9be00feea86d6078c80eb5",
+      "bytes": 52078,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/bouchon/0010.json",
+      "mode": "100644",
+      "blob": "f812640539940ddbb4c0fc2707a6963751333416",
+      "bytes": 56767,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/bouchon/0011.json",
+      "mode": "100644",
+      "blob": "9e144792e9356050a9f3962d07937650c515b336",
+      "bytes": 57750,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/bouchon/0012.json",
+      "mode": "100644",
+      "blob": "0b6a4f2e5dec75568d84d439851c3220b1d4f741",
+      "bytes": 36746,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/cercueils/0001.json",
+      "mode": "100644",
+      "blob": "d7155efa186f25f6a9b9977954f1e7c7d9d930c9",
+      "bytes": 50540,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/cercueils/0002.json",
+      "mode": "100644",
+      "blob": "fa8fc41ee8c36f1a556ee56ebeb270324974eb99",
+      "bytes": 55302,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/cercueils/0003.json",
+      "mode": "100644",
+      "blob": "f9ac9c857f6483faf87c4ced11ba8c4e6982314f",
+      "bytes": 56859,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/cercueils/0004.json",
+      "mode": "100644",
+      "blob": "955f6d147fbe3960236c19df9aa88124f7bde0b4",
+      "bytes": 50390,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/cercueils/0005.json",
+      "mode": "100644",
+      "blob": "73c85cca69e4c99f1c0d6e8aed2572ea395fb023",
+      "bytes": 50974,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/cercueils/0006.json",
+      "mode": "100644",
+      "blob": "f09ecb680850453b9bbd2768039b59a7795e3e1f",
+      "bytes": 53637,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/cercueils/0007.json",
+      "mode": "100644",
+      "blob": "77275d8dc86fd64e6fcbee9f570c46e7145ca899",
+      "bytes": 55637,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/cercueils/0008.json",
+      "mode": "100644",
+      "blob": "cbc6fd25163bb56e85737723706f1a837ad577c1",
+      "bytes": 49551,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/cercueils/0009.json",
+      "mode": "100644",
+      "blob": "f1c59f14f371d8e787b438f1cc87041a0ebf46d8",
+      "bytes": 49751,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/cercueils/0010.json",
+      "mode": "100644",
+      "blob": "54cee695db16d2448f8c54f8c624ca6ee8cdf273",
+      "bytes": 58293,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/cercueils/0011.json",
+      "mode": "100644",
+      "blob": "b6e7b2b29e051c17db1f587254f5659141f6f33a",
+      "bytes": 55099,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/cercueils/0012.json",
+      "mode": "100644",
+      "blob": "9cd795ece90e403077847538362ecffb979809f6",
+      "bytes": 51065,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/cercueils/0013.json",
+      "mode": "100644",
+      "blob": "3d7226c002c09cd294f0c1a8e331bf3d349184e4",
+      "bytes": 43422,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/cercueils/0014.json",
+      "mode": "100644",
+      "blob": "b30be75dd25fca6cba8ad302d97d1439632198d8",
+      "bytes": 52728,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/cercueils/0015.json",
+      "mode": "100644",
+      "blob": "e5908fb3af94cc929e55db7bd93a8eba91a18458",
+      "bytes": 18621,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0001.json",
+      "mode": "100644",
+      "blob": "a1a56acafabe5099e98e09974b4eb6df4b372516",
+      "bytes": 53730,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0002.json",
+      "mode": "100644",
+      "blob": "6eb1dae2956e0b0a2ece40a05e93d18d40cc36cf",
+      "bytes": 58500,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0003.json",
+      "mode": "100644",
+      "blob": "a52339896695179ed0d31555153a8b7279248f6a",
+      "bytes": 59717,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0004.json",
+      "mode": "100644",
+      "blob": "84cbb4485155db80ce2fc6a3a69aeb6001954251",
+      "bytes": 58007,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0005.json",
+      "mode": "100644",
+      "blob": "539bf2e5e644d4fde7cbcd9828c05d1daf51891f",
+      "bytes": 55140,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0006.json",
+      "mode": "100644",
+      "blob": "eeade74b1ef7dbb1ead14a76460549dc72104214",
+      "bytes": 54152,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0007.json",
+      "mode": "100644",
+      "blob": "1a295d8ca4bb13db106960dfdfa4656b30c80fca",
+      "bytes": 53042,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0008.json",
+      "mode": "100644",
+      "blob": "6622fe86de99cc53addbec4c08c3a9d88ff869db",
+      "bytes": 50984,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0009.json",
+      "mode": "100644",
+      "blob": "3f9b939aa839ae55844c2d2faf79948bad048f25",
+      "bytes": 51653,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0010.json",
+      "mode": "100644",
+      "blob": "cdb846be1fa5f3377ed3c8a3a24c42728631230e",
+      "bytes": 48234,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0011.json",
+      "mode": "100644",
+      "blob": "e74e4203ab66a58717c22c105890aea4c83de993",
+      "bytes": 50776,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0012.json",
+      "mode": "100644",
+      "blob": "1e3a4524047de6a0a47af0012e0d8827b7ddbda3",
+      "bytes": 54003,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0013.json",
+      "mode": "100644",
+      "blob": "d9932f475b5650704f365b27e2e7f61bed9dcc6c",
+      "bytes": 46571,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0014.json",
+      "mode": "100644",
+      "blob": "f3227f730b8c355cc0844ef7ba50e32395f0512f",
+      "bytes": 51378,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0015.json",
+      "mode": "100644",
+      "blob": "0adab9d79fb112fa5edd092aec40bc8c9232951b",
+      "bytes": 51768,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0016.json",
+      "mode": "100644",
+      "blob": "1cff57c278e1315f1d394ec80e8792ef6e29fd82",
+      "bytes": 53580,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0017.json",
+      "mode": "100644",
+      "blob": "79a9ad33714348f8a8e71399983ffff20e48b7b3",
+      "bytes": 49359,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0018.json",
+      "mode": "100644",
+      "blob": "25e1138d8e90e8985ba3d7ec03f098a5f1d1f615",
+      "bytes": 50441,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0019.json",
+      "mode": "100644",
+      "blob": "2bb415077892bf6d7874c899c4df669662716832",
+      "bytes": 45114,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0020.json",
+      "mode": "100644",
+      "blob": "ef44b924844eae31437b5531a15f18657696cbdf",
+      "bytes": 46307,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0021.json",
+      "mode": "100644",
+      "blob": "87b74c049cb8dcb03d4f07b8cd8d0a1ac60fc470",
+      "bytes": 4247,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/sholmes/0001.json",
+      "mode": "100644",
+      "blob": "5d771ff6ef2100451082fd2f33f158ab9db174ba",
+      "bytes": 54859,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/sholmes/0002.json",
+      "mode": "100644",
+      "blob": "c8a990b375cafbcfd95dd81c8a1281fb41355cff",
+      "bytes": 35430,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/triangle/0001.json",
+      "mode": "100644",
+      "blob": "0efc0252074e72f539cbc0910666ce0edd0151f2",
+      "bytes": 51174,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/triangle/0002.json",
+      "mode": "100644",
+      "blob": "55cc970bee72225aa15df8b8e24d78f5ca43c393",
+      "bytes": 52580,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/triangle/0003.json",
+      "mode": "100644",
+      "blob": "b36c614b4d1b7741e3ec60bdb31a6ba28a7cc32f",
+      "bytes": 53712,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/triangle/0004.json",
+      "mode": "100644",
+      "blob": "776ad2dd0d1545aae04d9deec41f31823846beec",
+      "bytes": 54102,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/triangle/0005.json",
+      "mode": "100644",
+      "blob": "e4d5b5af2cadf5c5c47733fa68cd6316fc7a179e",
+      "bytes": 52313,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/triangle/0006.json",
+      "mode": "100644",
+      "blob": "263d703f01b1ec3ee0c4885c668679f30b800600",
+      "bytes": 49559,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/triangle/0007.json",
+      "mode": "100644",
+      "blob": "f4103205e354a30faf2c500b733adee68a699c0c",
+      "bytes": 54771,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/triangle/0008.json",
+      "mode": "100644",
+      "blob": "a2c9e7b9b942263de58a0d95efae3ecff1c0d1f2",
+      "bytes": 53536,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/triangle/0009.json",
+      "mode": "100644",
+      "blob": "b531e4cec329f5026fd4c0ada97c5546b05dc9fb",
+      "bytes": 55119,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/triangle/0010.json",
+      "mode": "100644",
+      "blob": "0c29d34edddce60bd132861d8dfd101283f98c9a",
+      "bytes": 57485,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/triangle/0011.json",
+      "mode": "100644",
+      "blob": "944284f4d75f3f29e24e9be13440cb99a60dd7a0",
+      "bytes": 58658,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/triangle/0012.json",
+      "mode": "100644",
+      "blob": "96b4390c710d9e83605202fa7dbd05735ae168a9",
+      "bytes": 62142,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/triangle/0013.json",
+      "mode": "100644",
+      "blob": "29f96dc21a24bbd2eb6d0682df45ce981972d233",
+      "bytes": 51841,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/triangle/0014.json",
+      "mode": "100644",
+      "blob": "88691f27078a81737964e9be3dc06c111fe9268f",
+      "bytes": 49214,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/source-backlog/lupin/triangle/0015.json",
+      "mode": "100644",
+      "blob": "ac7c4d98eba5503fedfa9b88d604fb290221b547",
+      "bytes": 11763,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/transfer-certification-r180-final.json",
+      "mode": "100644",
+      "blob": "de9104a3caca6d1d02f8e88ba258fb166c2ec0e8",
+      "bytes": 1567,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-candidates/R182-comtesse-XIII.json",
+      "mode": "100644",
+      "blob": "44d384bae4420a49b24398aa89b2073b1367d6d0",
+      "bytes": 32163,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-candidates/R183-comtesse-XIV-opening.json",
+      "mode": "100644",
+      "blob": "62502c8c44ee1fc45ac1a5cb94fe8bf647f402f9",
+      "bytes": 14050,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-candidates/R183-comtesse-XIV-part1.json",
+      "mode": "100644",
+      "blob": "d95b9d3d5a9b1cdb7ac5e8336b8baf86f37fa7a0",
+      "bytes": 43841,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-candidates/R183-comtesse-XIV-part2.json",
+      "mode": "100644",
+      "blob": "555e9c97d803e5cbd311f311dae1dd3f245f24aa",
+      "bytes": 54455,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-candidates/R183-comtesse-epilogue.json",
+      "mode": "100644",
+      "blob": "5c6e5f8b00b32e9ca0e7d158863a99029e098f76",
+      "bytes": 17365,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-candidates/R184-comtesse-XIV-continuation.json",
+      "mode": "100644",
+      "blob": "ccf16a1bc13b529da99786d3c411960bf3ec95b7",
+      "bytes": 15866,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-candidates/R184-sholmes-I-1-part1.json",
+      "mode": "100644",
+      "blob": "54f73378e0e721f2a27b4e0785e1ec0e279b00ce",
+      "bytes": 43698,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-candidates/R184-sholmes-I-1-part2.json",
+      "mode": "100644",
+      "blob": "7afbbe13c78df83b4e97695412aeb68769b630d8",
+      "bytes": 68106,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-candidates/R185-comtesse-XIV-part-three.json",
+      "mode": "100644",
+      "blob": "6acb78843b313d62db07dc107622d2c11a6dd438",
+      "bytes": 17914,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-candidates/R186-comtesse-XIV-part-four.json",
+      "mode": "100644",
+      "blob": "3a4e5d7463cf87327f9808accd5d2860a9ce7e5c",
+      "bytes": 23992,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-candidates/R187-comtesse-XIV-ending.json",
+      "mode": "100644",
+      "blob": "f6daff561ca61b88f06171ac42ce01110b7d82fa",
+      "bytes": 24467,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-candidates/R188-comtesse-epilogue.json",
+      "mode": "100644",
+      "blob": "fff1e6fae346bb52dc0b98244541016235c6d867",
+      "bytes": 12755,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-candidates/cercueils-chapter05-aligned.json",
+      "mode": "100644",
+      "blob": "89823812c4cf0794c8f1c43d852a2d5dfbce8972",
+      "bytes": 116288,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-coverage-audit.json",
+      "mode": "100644",
+      "blob": "4d1f91e97dcc78078a2771476804eee2d6523f78",
+      "bytes": 8734,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-glossaries/leblanc.md",
+      "mode": "100644",
+      "blob": "dce888d224657202f67a2c343b72ce6b2eb06a4f",
+      "bytes": 1170,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-patches/R81.json",
+      "mode": "100644",
+      "blob": "c80fab0e15d3d6d6ad5ed7b5855d1180dfad4b5a",
+      "bytes": 80094,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-patches/R82.json",
+      "mode": "100644",
+      "blob": "5c782b0137b560af6753ba42ed4dab767a508f05",
+      "bytes": 114033,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-patches/R83.json",
+      "mode": "100644",
+      "blob": "af9a12cb05a50166b8904e6ce67b62fc1940c7a0",
+      "bytes": 77979,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-queue.json",
+      "mode": "100644",
+      "blob": "a53c37fff03555785595ad28c8c77467a281a82c",
+      "bytes": 135,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-reconciliation-r173.json",
+      "mode": "100644",
+      "blob": "23f6ef3c5e6787c04c1da70aa9c48e96dbb00f1f",
+      "bytes": 13781,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R261.json",
+      "mode": "100644",
+      "blob": "54ca50cf5b8e19c9e34be089cf7b22dd039f5b18",
+      "bytes": 56127,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R262.json",
+      "mode": "100644",
+      "blob": "3ea914fb26a9d587f45c1ac9836eb96794f58651",
+      "bytes": 42313,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R263.json",
+      "mode": "100644",
+      "blob": "0e0f36865039026c8e1eaac8adc24554af0a2d0a",
+      "bytes": 69623,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R264.json",
+      "mode": "100644",
+      "blob": "e3d40152dac65117561db5d19fc95f22481d267a",
+      "bytes": 49682,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R265.json",
+      "mode": "100644",
+      "blob": "c585b22c40cef3654f1f9f72a2c504c9c1290d8d",
+      "bytes": 69465,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R266.json",
+      "mode": "100644",
+      "blob": "d0d1e96e519d72ad1c343f33778f407767ade59f",
+      "bytes": 40776,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R267.json",
+      "mode": "100644",
+      "blob": "d4958b8130e9017b3fed87486b89f19e21dc4823",
+      "bytes": 59606,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R268.json",
+      "mode": "100644",
+      "blob": "5c104deef5830829f1b55855db9e031b7d5e7cf5",
+      "bytes": 93988,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R269.json",
+      "mode": "100644",
+      "blob": "13033ad4265e6e93c70caab99779a14ae16bebc4",
+      "bytes": 68259,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R270.json",
+      "mode": "100644",
+      "blob": "798bb786414091aa8f2be36600fb62ee87b65ff1",
+      "bytes": 10338,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R271.json",
+      "mode": "100644",
+      "blob": "0d315a2e1ec9febc1bcf8b981ddce7a315c34205",
+      "bytes": 60957,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R272.json",
+      "mode": "100644",
+      "blob": "ed07777cb484fb1f626bcbabad24c65096ed1040",
+      "bytes": 58282,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R273.json",
+      "mode": "100644",
+      "blob": "dbb745315a2f53bf120521e1e9727f7c0f2e5055",
+      "bytes": 30286,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R274.json",
+      "mode": "100644",
+      "blob": "26fbeead673b992fd78985b9e5788539e488ef93",
+      "bytes": 45563,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R275.json",
+      "mode": "100644",
+      "blob": "be6994424fa15a2ecd7c391d545fc8db313ec52f",
+      "bytes": 32040,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R276.json",
+      "mode": "100644",
+      "blob": "446a416e5875f559d5ba980bdb71a112d2cd0f83",
+      "bytes": 64885,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R277.json",
+      "mode": "100644",
+      "blob": "73bf44e5b462ce6ad519262d4d3ce9efb79e81ac",
+      "bytes": 19552,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R278.json",
+      "mode": "100644",
+      "blob": "708523a4b851076b8a3240e1b421dbaef6d2ee29",
+      "bytes": 55307,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R279.json",
+      "mode": "100644",
+      "blob": "ef529673e9e47d65aff8842a38b29c4b708f7f10",
+      "bytes": 46420,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R280.json",
+      "mode": "100644",
+      "blob": "8b38715b261c71b4ca7d4277c0faa6abe07d1757",
+      "bytes": 34722,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R281.json",
+      "mode": "100644",
+      "blob": "083645e525ecc57463565fc82a38ef098c2404e6",
+      "bytes": 44389,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R282.json",
+      "mode": "100644",
+      "blob": "756bc11ece14b9c9707a5639fcbd1dd25c187549",
+      "bytes": 55472,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R283.json",
+      "mode": "100644",
+      "blob": "a0a8dab7081b3e660ea450f6a0ed3d5f5874717d",
+      "bytes": 31743,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R284.json",
+      "mode": "100644",
+      "blob": "1c49fefd7f0cb745f1b4b742a116cdf8ba93cf29",
+      "bytes": 39801,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R285.json",
+      "mode": "100644",
+      "blob": "d88c9d3f56a4fc967ae88dc512e3a523009e3cf0",
+      "bytes": 42840,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R286.json",
+      "mode": "100644",
+      "blob": "07507f7ba3b5a6570d9490c8390a3c26f6af2c3e",
+      "bytes": 33680,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R287.json",
+      "mode": "100644",
+      "blob": "c7b47f65a79d16e531060ea0413885bab9c7fc79",
+      "bytes": 32310,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R288.json",
+      "mode": "100644",
+      "blob": "12b93e08122ec6a111c160a1ccb1cd416aa36901",
+      "bytes": 29655,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R289.json",
+      "mode": "100644",
+      "blob": "731f045e7efa93dc9dc777ee51ca0b4d85975654",
+      "bytes": 30935,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R290.json",
+      "mode": "100644",
+      "blob": "f55620645bc8f0ea233c92719dde058363280d85",
+      "bytes": 41657,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R291.json",
+      "mode": "100644",
+      "blob": "fce759086398388eca9fdd974eff8dbf215fe824",
+      "bytes": 64167,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R292.json",
+      "mode": "100644",
+      "blob": "13ea572894953c0ecf301514afd112fa8c9b30d5",
+      "bytes": 37745,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R293.json",
+      "mode": "100644",
+      "blob": "582c6a3d4f42512a0aa08721502e64cc6e93af89",
+      "bytes": 32614,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R294.json",
+      "mode": "100644",
+      "blob": "7d9c46d8357158bd713b91e0fb0b0422599cadc8",
+      "bytes": 37540,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R295.json",
+      "mode": "100644",
+      "blob": "45d8420d08a5d7b64fe88a7042d04f64ce3be92a",
+      "bytes": 33772,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R296.json",
+      "mode": "100644",
+      "blob": "cfb8370622a53e3014b3ca5cd82a065673a428bc",
+      "bytes": 36330,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R297.json",
+      "mode": "100644",
+      "blob": "57f4b6159ce241697b6e7f860f64dd9612ec24a9",
+      "bytes": 32833,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R298.json",
+      "mode": "100644",
+      "blob": "48613064f9a2abec3648e0f1591396c410fe9e53",
+      "bytes": 39412,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R299.json",
+      "mode": "100644",
+      "blob": "4a6e68e67783344cb4daaf0e788e911dae59391d",
+      "bytes": 51069,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R300.json",
+      "mode": "100644",
+      "blob": "2b9dd5566f4122c188f9355467c949c1aef7193e",
+      "bytes": 47845,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R301.json",
+      "mode": "100644",
+      "blob": "28a613a976d0a42b0b619abd7d8d4730332e2129",
+      "bytes": 32241,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R302.json",
+      "mode": "100644",
+      "blob": "7d03f5e5604278cafa603b20dee1bf762ff87a7c",
+      "bytes": 30756,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R303.json",
+      "mode": "100644",
+      "blob": "553c7f69bb9678c6432755e7480c54bdd35dbd13",
+      "bytes": 64791,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R304.json",
+      "mode": "100644",
+      "blob": "343f6742a604bd581559f671b967292d57e1e02c",
+      "bytes": 55888,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R305.json",
+      "mode": "100644",
+      "blob": "13b1f5cacb8b4ffda2d209749132e7965a0554a4",
+      "bytes": 45490,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R306.json",
+      "mode": "100644",
+      "blob": "dea5d78dc2d7095f4611e94ec71643e81df2fe42",
+      "bytes": 65556,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R307.json",
+      "mode": "100644",
+      "blob": "ed4506fabc2005936e7eb54156b1506a98bbf68d",
+      "bytes": 28180,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R308.json",
+      "mode": "100644",
+      "blob": "9b69a94fb46faf77fd4828f7a1ef8e0f1e1ae4e5",
+      "bytes": 22521,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R309.json",
+      "mode": "100644",
+      "blob": "e6e9f52d0dab6f15233226d16c01a96946282858",
+      "bytes": 26526,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R310.json",
+      "mode": "100644",
+      "blob": "f08f1aa368b658a8e20eb47df2c5f8c5b9898ebc",
+      "bytes": 27595,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R311.json",
+      "mode": "100644",
+      "blob": "0f2eececcd50cf3cf52143a0d3cc2da8fae322b9",
+      "bytes": 29577,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R312.json",
+      "mode": "100644",
+      "blob": "71b2a903aae74648f9605e31a8e5c9125e2fc507",
+      "bytes": 26154,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R313.json",
+      "mode": "100644",
+      "blob": "40495ffa92e0aafc3d166d9e6d002c0541184823",
+      "bytes": 19205,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R314.json",
+      "mode": "100644",
+      "blob": "eec59b7e447ee291afe15b30eecef9ce4cbef7e5",
+      "bytes": 25678,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R315.json",
+      "mode": "100644",
+      "blob": "b7c15eb3df66e015ebfa8724c0b62ac55f16d7b6",
+      "bytes": 28071,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R316.json",
+      "mode": "100644",
+      "blob": "de8d94dac3f332889b89fd5b2f3da4ec8b198cde",
+      "bytes": 35545,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R317.json",
+      "mode": "100644",
+      "blob": "e2d2cd13b61d32fa14390975ff909a508d65c561",
+      "bytes": 31574,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R318.json",
+      "mode": "100644",
+      "blob": "9eef3b23d8488aeffee3805dfd5e43f560de6e4f",
+      "bytes": 37343,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R319.json",
+      "mode": "100644",
+      "blob": "68236d3865a08a4d9dfd12b449e18c9106d43a5c",
+      "bytes": 29129,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R320.json",
+      "mode": "100644",
+      "blob": "1978f41d86be63dc5419ce208bda6fdfe9d1e132",
+      "bytes": 26019,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R321.json",
+      "mode": "100644",
+      "blob": "a7d31841f592326a31a332e28c3be902c6ffe591",
+      "bytes": 29715,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R322.json",
+      "mode": "100644",
+      "blob": "eb70ee6e0fa42b624fb4df947e4f40e09df6f5f9",
+      "bytes": 30123,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R323.json",
+      "mode": "100644",
+      "blob": "880ba9a06bf0f37741915ce7c33588091b044479",
+      "bytes": 36140,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R324.json",
+      "mode": "100644",
+      "blob": "450c8e7045dd83ab58bcdc4ae09e6975a54c9935",
+      "bytes": 35354,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R325.json",
+      "mode": "100644",
+      "blob": "612d63a878349b60683e9786f6a22c83f54e5df7",
+      "bytes": 34522,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R326.json",
+      "mode": "100644",
+      "blob": "fba4ca603ed1f6612b79a3bd1922eabad5b24b4a",
+      "bytes": 31293,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R327.json",
+      "mode": "100644",
+      "blob": "ee704d21c55b0cff022d730c5369b795bc4f7349",
+      "bytes": 31139,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R328.json",
+      "mode": "100644",
+      "blob": "f9b110018f0b641a0b8f665a3ae622529768a428",
+      "bytes": 22343,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R329.json",
+      "mode": "100644",
+      "blob": "046274d5b6f4446cdc86e44979e015767d0ff0a2",
+      "bytes": 24718,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R330.json",
+      "mode": "100644",
+      "blob": "089c53fda0e45d1997b47d4a3413a19622c4e90a",
+      "bytes": 27689,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R331.json",
+      "mode": "100644",
+      "blob": "0af99ea035a03661b13a4919fcb606be2020a34a",
+      "bytes": 24243,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R332.json",
+      "mode": "100644",
+      "blob": "5514b9c097e884f2e82455c366357f6305bf85ba",
+      "bytes": 23828,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R333.json",
+      "mode": "100644",
+      "blob": "b815af26361d759a2f6787ed6a6e95cb8c6110a0",
+      "bytes": 19379,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R334.json",
+      "mode": "100644",
+      "blob": "5e9d2e137be5ad95575e5c7cb1f49375b0399495",
+      "bytes": 33521,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R335.json",
+      "mode": "100644",
+      "blob": "5a22a4f922e7a146665766d75871fd5df0f1b391",
+      "bytes": 30871,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R336.json",
+      "mode": "100644",
+      "blob": "64e6b15a06a712935fa42582f83bc95ba9a020ab",
+      "bytes": 27271,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R337.json",
+      "mode": "100644",
+      "blob": "118980b5fc6ae61dcee46cd3754adfd7fad5f814",
+      "bytes": 22453,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R338.json",
+      "mode": "100644",
+      "blob": "21b9c4f1b4d4d1343e5a6aaa4e41c42f9d9b7e64",
+      "bytes": 22093,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R339.json",
+      "mode": "100644",
+      "blob": "a53b398654402cf0e7c069af0b33d08cb5d6f05f",
+      "bytes": 30624,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R340.json",
+      "mode": "100644",
+      "blob": "36a390ee46819af291c71d1f9b0efa217e0d507c",
+      "bytes": 24319,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R341.json",
+      "mode": "100644",
+      "blob": "417514ab2a7284e8127e0eb336b8c97635cf362b",
+      "bytes": 25110,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R342.json",
+      "mode": "100644",
+      "blob": "c60638f05f0feab743a228f446ace03109e7a27b",
+      "bytes": 28161,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R343.json",
+      "mode": "100644",
+      "blob": "d8bd49265c1f0a7c0e27f81200d55028569a7e25",
+      "bytes": 23383,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R344.json",
+      "mode": "100644",
+      "blob": "6c65a0ad4899730407710c20a7a6d7df66dbf7c6",
+      "bytes": 28541,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R345.json",
+      "mode": "100644",
+      "blob": "13e80beebcd56b967fc2b2d41deb68a32cfb72b4",
+      "bytes": 27893,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R346.json",
+      "mode": "100644",
+      "blob": "68635c73ad098578986a4c2f538bd3bb26b968a1",
+      "bytes": 22892,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R347.json",
+      "mode": "100644",
+      "blob": "83769d603c0dd96aca12babbb27f13833f7e3619",
+      "bytes": 20167,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R348.json",
+      "mode": "100644",
+      "blob": "1b755029f599b7968a902eab1381504ecd9dfade",
+      "bytes": 27842,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R349.json",
+      "mode": "100644",
+      "blob": "467c16cb3ad0f006d17deb46907489bef06ca766",
+      "bytes": 31963,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R350.json",
+      "mode": "100644",
+      "blob": "fa3ac478746fd4675aabdb1b83d213f8d89cb936",
+      "bytes": 24462,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R351.json",
+      "mode": "100644",
+      "blob": "51bd2290773bb8c9423cca0e1a2e341f857c113a",
+      "bytes": 30165,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R352.json",
+      "mode": "100644",
+      "blob": "87296db4aac65ba6edad867eda8c80a4e2e88921",
+      "bytes": 28619,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R353.json",
+      "mode": "100644",
+      "blob": "cd482a722003de2034dc0bbd63eacaf81e6aa5f9",
+      "bytes": 23692,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R354.json",
+      "mode": "100644",
+      "blob": "40105bdd35ef51e8d45552ffa9287c66f3e25eb8",
+      "bytes": 18521,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R355.json",
+      "mode": "100644",
+      "blob": "8127c17a0ef1b6d5726999e51b0a9be0c6620ba9",
+      "bytes": 35615,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R356.json",
+      "mode": "100644",
+      "blob": "de4c9e64e2f8a7a8e63dc2d4eabfe7d6279f77b3",
+      "bytes": 36752,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R357.json",
+      "mode": "100644",
+      "blob": "20e63a5e08e428197f068f6589a11d1b2d3c87b0",
+      "bytes": 27306,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R358.json",
+      "mode": "100644",
+      "blob": "4e7d9f9ff685ce8bef697e5e9aad5a890c06536c",
+      "bytes": 24784,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R359.json",
+      "mode": "100644",
+      "blob": "688c8203d89c3f085ef8dacf9be1768c7521c3c2",
+      "bytes": 31606,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R360.json",
+      "mode": "100644",
+      "blob": "e26f0e1aac7ac5e50d66d12d7b838d3764d0167f",
+      "bytes": 35360,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R361.json",
+      "mode": "100644",
+      "blob": "8bd8008ca9cc7ce6b483295893f1c8a781a3c247",
+      "bytes": 34070,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R362.json",
+      "mode": "100644",
+      "blob": "f6369e6a5e1cf53a285c040c6109b66e8f25b057",
+      "bytes": 28483,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R363.json",
+      "mode": "100644",
+      "blob": "dc0baa4c40732c6a51b13421140b9ec705d4b9ed",
+      "bytes": 32262,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R364.json",
+      "mode": "100644",
+      "blob": "16fb42f9d52e201c131bcda0df542f0f6a244237",
+      "bytes": 31054,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R365.json",
+      "mode": "100644",
+      "blob": "942f917d28f5d1f54fc00f14169d87f6c9f38777",
+      "bytes": 34668,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R366.json",
+      "mode": "100644",
+      "blob": "be9524ae2de4d03c8f6ad026fbb50ac821d894c8",
+      "bytes": 22470,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R367.json",
+      "mode": "100644",
+      "blob": "461be9f69cff7f49bdf727a9354913a0879cf96e",
+      "bytes": 34685,
+      "state": "exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R368.json",
+      "mode": "100644",
+      "blob": "ffc79fd4f202f09fb1250a5221d61b1b80b44530",
+      "bytes": 39943,
+      "state": "exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R369.json",
+      "mode": "100644",
+      "blob": "90069252d65469517b98e212b4abdbcddaae4f5b",
+      "bytes": 34563,
+      "state": "exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R370.json",
+      "mode": "100644",
+      "blob": "fb95230eaa0748db3be5b609d64db1a784721710",
+      "bytes": 36130,
+      "state": "exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R371.json",
+      "mode": "100644",
+      "blob": "588a9d4dc9b4b8c285b01d93b62e782c8714924e",
+      "bytes": 36991,
+      "state": "exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R372.json",
+      "mode": "100644",
+      "blob": "51a9a36513ac88cb379154008eb2603a3ae97f7e",
+      "bytes": 37114,
+      "state": "exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R373.json",
+      "mode": "100644",
+      "blob": "224e4c58b9ebeb06f4177657e49d545859271117",
+      "bytes": 42950,
+      "state": "exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R374.json",
+      "mode": "100644",
+      "blob": "8c1c576484d6633fbbf54b79ca8137ef7828b47f",
+      "bytes": 40212,
+      "state": "exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R375.json",
+      "mode": "100644",
+      "blob": "c19a95510cf218862511c0df0528944d6d797d6a",
+      "bytes": 28773,
+      "state": "exact-public"
+    },
+    {
+      "path": "data/translation-recovery/R376.json",
+      "mode": "100644",
+      "blob": "b47d027dd332b5557d942319cee926efa7e3f126",
+      "bytes": 26156,
+      "state": "exact-public"
+    },
+    {
+      "path": "data/translation-staging/R203-wikisource-draft.json",
+      "mode": "100644",
+      "blob": "b37660c7d875f299cdfa0a40a305abec6f269610",
+      "bytes": 39661,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-staging/R204-wikisource-draft.json",
+      "mode": "100644",
+      "blob": "d7c53342da2b7e24031c01a89687d9c1eb482ce5",
+      "bytes": 41499,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-staging/R205-wikisource-draft.json",
+      "mode": "100644",
+      "blob": "04cd0312a54ffcb678105c202396049bb03495bf",
+      "bytes": 76069,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-staging/R206-sholmes-review.json",
+      "mode": "100644",
+      "blob": "3193fde62d5ff3fc479ff5481823f26a33aca58c",
+      "bytes": 13751,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-staging/R207-bouchon-chapter01.json",
+      "mode": "100644",
+      "blob": "d72b881ce80b1a51deaab56860938ed828870f76",
+      "bytes": 70871,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-staging/R208-bouchon-chapter02.json",
+      "mode": "100644",
+      "blob": "55f4de0a8e2be9f624fe84b8a89d05c5c72c3e3e",
+      "bytes": 75750,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-staging/R209-bouchon-chapter03.json",
+      "mode": "100644",
+      "blob": "a781e294e1ae20fab736d781abd263bfb068cea7",
+      "bytes": 72301,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-staging/R210-bouchon-chapter04.json",
+      "mode": "100644",
+      "blob": "e517626f116f8412c07cce18769a14e86da58696",
+      "bytes": 61208,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-staging/R211-bouchon-chapter05.json",
+      "mode": "100644",
+      "blob": "c8f4a5e6d43d435b55b555bc6c0dad1d26fe66a7",
+      "bytes": 89054,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-staging/R212-bouchon-chapter06.json",
+      "mode": "100644",
+      "blob": "57adfec2350113a4a97f489598d0535dd16ac42c",
+      "bytes": 92717,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-staging/R213-bouchon-chapter07.json",
+      "mode": "100644",
+      "blob": "489855eb256b623821976d775bde6ad3de656be1",
+      "bytes": 70109,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-staging/R214-bouchon-chapter08.json",
+      "mode": "100644",
+      "blob": "127b79f6c1f5907634bbf935885f452fe1ed6add",
+      "bytes": 63585,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-staging/R215-bouchon-chapter09.json",
+      "mode": "100644",
+      "blob": "37f639c43e51e607f37b34867634f39e3afe78a0",
+      "bytes": 72781,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-staging/R216-bouchon-chapter10.json",
+      "mode": "100644",
+      "blob": "9b2dbc9d10de66d91d08daa5dbe423cb4857ea88",
+      "bytes": 57803,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-staging/R217-bouchon-chapter11.json",
+      "mode": "100644",
+      "blob": "70f32b2bf9cec304ebe957691cc3a5ab7b98d92e",
+      "bytes": 84609,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-staging/R218-bouchon-chapter12.json",
+      "mode": "100644",
+      "blob": "53757227156050c08ebe95f6aec9da38fb91dbcd",
+      "bytes": 58731,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-staging/R219-bouchon-chapter13.json",
+      "mode": "100644",
+      "blob": "b9ba7cac03cf4332bc798fa80d91aa60095ef572",
+      "bytes": 97218,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-staging/R219-bouchon-completion-manifest.json",
+      "mode": "100644",
+      "blob": "8afa04f9d417c220a05f72fd2a1dd9b09d65625f",
+      "bytes": 14594,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-staging/R220-cercueils-prologue-chapter01.json",
+      "mode": "100644",
+      "blob": "668a74f84d5a161308e69a7cf24861e00d283845",
+      "bytes": 56608,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-staging/R221-cercueils-chapter02.json",
+      "mode": "100644",
+      "blob": "6c5a16387a44e814d357c4b7500a3f979115def6",
+      "bytes": 57830,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-staging/R222-cercueils-chapter03.json",
+      "mode": "100644",
+      "blob": "f346c18a647196fcf5442c91924ff05ab26c8eb1",
+      "bytes": 75000,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-staging/R223-cercueils-chapter04.json",
+      "mode": "100644",
+      "blob": "32fcc70be57f34466943908ae9f156b5ef200bdc",
+      "bytes": 61245,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-staging/R224-cercueils-chapter05.json",
+      "mode": "100644",
+      "blob": "fcb5e6a774db21c572e76ddd9dd8a62fbdd7b97b",
+      "bytes": 80790,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-staging/R225-cercueils-chapter06.json",
+      "mode": "100644",
+      "blob": "31c186e59ca2431a686dc535e258ae38c4337079",
+      "bytes": 62210,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-staging/R226-cercueils-chapter07.json",
+      "mode": "100644",
+      "blob": "6b5dad882fd037d5e1a39809c550c357f00d5bf3",
+      "bytes": 48855,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-staging/R227-cercueils-chapter08.json",
+      "mode": "100644",
+      "blob": "20e8694e2966630eecbd5cd14e9df86946fe3394",
+      "bytes": 59465,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-staging/R228-cercueils-chapter09.json",
+      "mode": "100644",
+      "blob": "aa04012d33f3dc8e1af8cdae9f68a100b8f1d74a",
+      "bytes": 43979,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-staging/R229-cercueils-chapter10.json",
+      "mode": "100644",
+      "blob": "e91daa65a1983dd0c3bb88da1a7857d25e22b54e",
+      "bytes": 59409,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-staging/R230-cercueils-chapter11.json",
+      "mode": "100644",
+      "blob": "970dd8c14a96650dc3244d5f0372e36b39ef2b12",
+      "bytes": 66529,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-staging/R231-cercueils-chapter12.json",
+      "mode": "100644",
+      "blob": "72dce02f77582133199d7a0f726100ecd3bb8278",
+      "bytes": 68382,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-staging/R232-cercueils-chapter13.json",
+      "mode": "100644",
+      "blob": "1f2aa7596be07fc047effbbe6d7e0f2c1ff2f732",
+      "bytes": 60659,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-staging/R233-cercueils-chapter14.json",
+      "mode": "100644",
+      "blob": "b9e85764c7ddb9814aacf604df22dce6500dd4eb",
+      "bytes": 64211,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-staging/R234-cercueils-chapter15.json",
+      "mode": "100644",
+      "blob": "fbad52c3d349ea88b9a22e609c8e503395d5bf30",
+      "bytes": 82167,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-staging/R235-cercueils-chapter16.json",
+      "mode": "100644",
+      "blob": "cabe3ff9c43c3b00bcffc5a00e91282b40d7fbea",
+      "bytes": 64188,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-staging/R236-cercueils-chapter17.json",
+      "mode": "100644",
+      "blob": "e4b79fb0dd6aabe619aa045ddf33149c94b1ff0e",
+      "bytes": 68606,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/translation-staging/R237-cercueils-chapter18.json",
+      "mode": "100644",
+      "blob": "d0df84208e8447350f74994a120e655ae9fa00d8",
+      "bytes": 81411,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/R298-binary-inventory.json",
+      "mode": "100644",
+      "blob": "23647519715baef9b279726752729318a48f8b90",
+      "bytes": 30570,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/R298-binary-recovery.json",
+      "mode": "100644",
+      "blob": "c06c2beeff0e7d5407ff4da119b0686727a6405f",
+      "bytes": 10888,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/R319-session04-audit.json",
+      "mode": "100644",
+      "blob": "1e1bc4ca6087f52d5332e4a997295f5c0b82588c",
+      "bytes": 2358,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/R327-session06-transfer-audit.json",
+      "mode": "100644",
+      "blob": "a4841c7c578c14515a795f512054f17109ce3e6e",
+      "bytes": 975,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/R332-session07-layout-review.json",
+      "mode": "100644",
+      "blob": "53489c0821d3ac889562eeef9b4b7dc10922b1d5",
+      "bytes": 12814,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/R337-recovered-import-manifest.json",
+      "mode": "100644",
+      "blob": "773e8022bee8aa038061fa1c873544b6b73cc213",
+      "bytes": 54379,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/R342-session09-front-recovery-audit.json",
+      "mode": "100644",
+      "blob": "0849ca5201400205fd4ecb8823cfe8c16bfd4681",
+      "bytes": 3508,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/R347-session10-blob-recovery.json",
+      "mode": "100644",
+      "blob": "5faf204cdb7d9aa5a9dfa47ce766b193ee4e4dd9",
+      "bytes": 2259,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/R352-session11-binary-transfer.json",
+      "mode": "100644",
+      "blob": "01e8aeea1b5f29af71fb8bd3d54de74c5e3dffd1",
+      "bytes": 8417,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/README-EL.txt",
+      "mode": "100644",
+      "blob": "284d08417520533489a76515998cfda88b2999fd",
+      "bytes": 489,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/3gab-back.webp",
+      "mode": "100644",
+      "blob": "a72931f60705e7885a67ba92317bcabcbd491f4d",
+      "bytes": 141610,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/3gar-back.webp",
+      "mode": "100644",
+      "blob": "47f80bebfe46773a93191c83de79caa7662b5f6e",
+      "bytes": 154688,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/3stu-back.webp",
+      "mode": "100644",
+      "blob": "9344badf5a1c6c77139ff45730e2d0f0b46e80b6",
+      "bytes": 141774,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/abbe-back.webp",
+      "mode": "100644",
+      "blob": "b009707133d2d6992a94acfa0b97d8e180641368",
+      "bytes": 138186,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/bery-back.webp",
+      "mode": "100644",
+      "blob": "b0cd2be74fb74745cc4bd0e96bad709bff6662a7",
+      "bytes": 160566,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/blac-back.webp",
+      "mode": "100644",
+      "blob": "730cde368477e78046797d612fd5edc773a9cf13",
+      "bytes": 150824,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/blan-back.webp",
+      "mode": "100644",
+      "blob": "15ff0ce5e262687f80e140d415d3f534405eeccd",
+      "bytes": 147624,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/blue-back.webp",
+      "mode": "100644",
+      "blob": "8754cd54270a4a51d725c5feaa2c0ba477cd18e6",
+      "bytes": 146826,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/bosc-back.webp",
+      "mode": "100644",
+      "blob": "af69e5b9462878ef17de67a2773079177b8c1506",
+      "bytes": 153246,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/bruc-back.webp",
+      "mode": "100644",
+      "blob": "91ee538f7e0aa8b9c500fd9ae91c52b51ceed2df",
+      "bytes": 148712,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/card-back.webp",
+      "mode": "100644",
+      "blob": "209b958c569e5252ef8d99767f76697b2117a22a",
+      "bytes": 154626,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/chas-back.webp",
+      "mode": "100644",
+      "blob": "2bec1f84d55b477c6d47b58049117fa93e9b3ea0",
+      "bytes": 148888,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/copp-back.webp",
+      "mode": "100644",
+      "blob": "977e259c6c5714908be58f87eff4b483f25c96c8",
+      "bytes": 155258,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/cree-back.webp",
+      "mode": "100644",
+      "blob": "4d66e82cf6d552a81366a4e8025a874c69561629",
+      "bytes": 156278,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/croo-back.webp",
+      "mode": "100644",
+      "blob": "792130c05d88a213e36d3e10d66be59d43df6dd8",
+      "bytes": 142624,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/danc-back.webp",
+      "mode": "100644",
+      "blob": "a233071a9155b7c2c2fdf37d5d09417e10a4f79e",
+      "bytes": 146220,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/devi-back.webp",
+      "mode": "100644",
+      "blob": "c6d303afb0b732b951fbee77827f42c625dc4636",
+      "bytes": 149894,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/dyin-back.webp",
+      "mode": "100644",
+      "blob": "07f789f17e73b245bf2e9d22743c40736146a921",
+      "bytes": 159392,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/empt-back.webp",
+      "mode": "100644",
+      "blob": "0ad697fa1232e31d18721c06cbd575d7b0f923f1",
+      "bytes": 140020,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/engr-back.webp",
+      "mode": "100644",
+      "blob": "396d7f42f9d319320983e4e22e8b9f0a8c241f66",
+      "bytes": 157034,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/fina-back.webp",
+      "mode": "100644",
+      "blob": "08e178ad90caba07156790483d55735ab23c5e81",
+      "bytes": 148608,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/five-back.webp",
+      "mode": "100644",
+      "blob": "8afeaf84f2242f606953ae82ae41d8b42e64d1c4",
+      "bytes": 159918,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/glor-back.webp",
+      "mode": "100644",
+      "blob": "2ab2e76ae33d246f8a8820fe4deaf6551ed9ba08",
+      "bytes": 152940,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/gold-back.webp",
+      "mode": "100644",
+      "blob": "5d96840fb8eabefd00828d0e00fb290a0121d0e6",
+      "bytes": 145282,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/gree-back.webp",
+      "mode": "100644",
+      "blob": "0814c5e3ef8667d6374256ec6fe631fe2ac36071",
+      "bytes": 149408,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/houn-back.webp",
+      "mode": "100644",
+      "blob": "c13f7d022baff4f30731e7edb5e3a796231b0510",
+      "bytes": 160710,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/iden-back.webp",
+      "mode": "100644",
+      "blob": "806f7cf327a27c48db1d784fad25ba5f70d06986",
+      "bytes": 151342,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/illu-back.webp",
+      "mode": "100644",
+      "blob": "ca9d4d9cef27762b015b5f6f0c63534837f22e13",
+      "bytes": 151604,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/lady-back.webp",
+      "mode": "100644",
+      "blob": "ac1b2bab6c3e15b2f0d7daf0cae7a9e4fdf5396a",
+      "bytes": 151874,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/last-back.webp",
+      "mode": "100644",
+      "blob": "12fa69a948de12dbd1de37875375e6604c95a61c",
+      "bytes": 156910,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/lion-back.webp",
+      "mode": "100644",
+      "blob": "260cf13f5b58bac10bf1a7139c2ebfe4570f9a26",
+      "bytes": 153126,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/maza-back.webp",
+      "mode": "100644",
+      "blob": "fb8ad113021bd4ffe7355f05b88b25dea4eacb5e",
+      "bytes": 160320,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/miss-back.webp",
+      "mode": "100644",
+      "blob": "8661ad479ddf3e0a57d27dc68ac45d22550a1b74",
+      "bytes": 159712,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/musg-back.webp",
+      "mode": "100644",
+      "blob": "1761a1cd5590f7f0f74ee2c7b363f1b8ac165e8f",
+      "bytes": 151514,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/nava-back.webp",
+      "mode": "100644",
+      "blob": "7c270d08d62826592766be694542356f82c1ee68",
+      "bytes": 160452,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/nobl-back.webp",
+      "mode": "100644",
+      "blob": "85931f48b3f762ba43292c1bdfbff2651b086578",
+      "bytes": 148638,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/norw-back.webp",
+      "mode": "100644",
+      "blob": "a03948b77cdb7aea612952f96d3edbe333ac93f1",
+      "bytes": 153690,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/prio-back.webp",
+      "mode": "100644",
+      "blob": "299cb6ff16b250bfad73799a4d0d4c7aa80b65b1",
+      "bytes": 149282,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/redc-back.webp",
+      "mode": "100644",
+      "blob": "b9e14c5c79df647ab6778a0d7338026c2769208f",
+      "bytes": 152946,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/redh-back.webp",
+      "mode": "100644",
+      "blob": "f0a78b14d48db011977501e5206f21b3d10b2b4f",
+      "bytes": 166930,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/reig-back.webp",
+      "mode": "100644",
+      "blob": "31f6561f44daa2698a6a6c82bbbd2e38625f0230",
+      "bytes": 144682,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/resi-back.webp",
+      "mode": "100644",
+      "blob": "a1edceca59c8c83afeb729d6accafe0b6c897c3f",
+      "bytes": 156440,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/reti-back.webp",
+      "mode": "100644",
+      "blob": "ccc7f2a13a8eba5195c963f5f6017bb135908531",
+      "bytes": 159188,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/scan-back.webp",
+      "mode": "100644",
+      "blob": "fbadd09ec0ddfd2d38872de20040cdc40e61582d",
+      "bytes": 149126,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/seco-back.webp",
+      "mode": "100644",
+      "blob": "8d1e8f470ea0ea743514877e895f00f78808ced6",
+      "bytes": 147916,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/shos-back.webp",
+      "mode": "100644",
+      "blob": "13878666929b8afa5ba16bef89d7cdf652321776",
+      "bytes": 151970,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/sign-back.webp",
+      "mode": "100644",
+      "blob": "d14e5e8844960adda3a5fd6d5d7d0c0091969342",
+      "bytes": 145904,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/silv-back.webp",
+      "mode": "100644",
+      "blob": "16015c71ade698a4bbf45f762ed53249b7e96f1f",
+      "bytes": 143434,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/sixn-back.webp",
+      "mode": "100644",
+      "blob": "d66304a4f9c9781bf50bfc0fc0a008dc4e2fbd31",
+      "bytes": 166880,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/soli-back.webp",
+      "mode": "100644",
+      "blob": "3e586097e17190c946c5bfa3b4ed0b4529bb0e5b",
+      "bytes": 161136,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/spec-back.webp",
+      "mode": "100644",
+      "blob": "cfa88186a9797e444db22780dbb3d8a5d647e16d",
+      "bytes": 143248,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/stoc-back.webp",
+      "mode": "100644",
+      "blob": "ca2a49c85a5b1a16411990053fbd4f8cdda6fea6",
+      "bytes": 159118,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/stud-back.webp",
+      "mode": "100644",
+      "blob": "16a3c35369e1e55d08ad12ee6bae82ad6bd69532",
+      "bytes": 156160,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/suss-back.webp",
+      "mode": "100644",
+      "blob": "6c050ee4023d13a0b9c630ed40098ed0a65d99bd",
+      "bytes": 146406,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/thor-back.webp",
+      "mode": "100644",
+      "blob": "5a0c6847fc919fa2afc5642c6570ab9afc84fc78",
+      "bytes": 156442,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/twis-back.webp",
+      "mode": "100644",
+      "blob": "2e4d174ca4af607f0d4f8eea425cecb7fdf75211",
+      "bytes": 156286,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/vall-back.webp",
+      "mode": "100644",
+      "blob": "13e1a2ef0c1117fb4be69e5bd483954ed825fabd",
+      "bytes": 150874,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/veil-back.webp",
+      "mode": "100644",
+      "blob": "53464f517080bb516b036467976a1971652f7710",
+      "bytes": 147192,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/wist-back.webp",
+      "mode": "100644",
+      "blob": "22b30ebb12a537ae92bb8e5d03fd0aa2ea783dc4",
+      "bytes": 153310,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/yell-back.webp",
+      "mode": "100644",
+      "blob": "e4e7a928ed51e178e3fdc2bf88c221f3f56a9c72",
+      "bytes": 151442,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/classics/chesterton-chalk-back.webp",
+      "mode": "100644",
+      "blob": "977cc3d10ca0a08286993c80d625b92add5c6018",
+      "bytes": 170986,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/classics/dumas-three-musketeers-preface-back.webp",
+      "mode": "100644",
+      "blob": "00ca2b88106df35e64092094d78e3c59386c529d",
+      "bytes": 170950,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/classics/kafka-before-law-back.webp",
+      "mode": "100644",
+      "blob": "beb498ec01afe4ea70b22e2023fe9c6333785537",
+      "bytes": 165378,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/classics/wells-beautiful-suit-back.webp",
+      "mode": "100644",
+      "blob": "077b12089df88a0651b187e47c87c559bc5a9df2",
+      "bytes": 168176,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/hugo/bug-jargal-back.webp",
+      "mode": "100644",
+      "blob": "88ebd2aa7cc34fe1336e2b7a26e6cec101bb8a3c",
+      "bytes": 172486,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/hugo/claude-gueux-back.webp",
+      "mode": "100644",
+      "blob": "6c414508e2928b1564268b7c1627277513a8d11c",
+      "bytes": 145268,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/hugo/dernier-jour-back.webp",
+      "mode": "100644",
+      "blob": "e208019ad6cb3cb08f7f8b2833e64bd3cc4aac46",
+      "bytes": 160784,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/hugo/han-islande-back.webp",
+      "mode": "100644",
+      "blob": "eaf93f32d91c1419fcca420559ca188bb57efbd9",
+      "bytes": 162432,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/hugo/homme-rit-back.webp",
+      "mode": "100644",
+      "blob": "534f2051d14293de58b1d5965139e2b556635aeb",
+      "bytes": 170450,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/hugo/miserables-1-back.webp",
+      "mode": "100644",
+      "blob": "44639e9e60b9ee8a82abd94245d66bb336b9cee2",
+      "bytes": 171136,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/hugo/miserables-2-back.webp",
+      "mode": "100644",
+      "blob": "a2ecf09d96e849e9ee1fb9f4503f9ec35c184233",
+      "bytes": 155126,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/hugo/miserables-3-back.webp",
+      "mode": "100644",
+      "blob": "4a57ad0e691b9bf50a5ae10b5ba196d9bc7cce06",
+      "bytes": 160670,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/hugo/miserables-4-back.webp",
+      "mode": "100644",
+      "blob": "ed91349c6c8334863af78505780bacec1ca90de8",
+      "bytes": 175476,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/hugo/miserables-5-back.webp",
+      "mode": "100644",
+      "blob": "22470947a1cc299e899428aa1ff809abb111124e",
+      "bytes": 167392,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/hugo/notre-dame-back.webp",
+      "mode": "100644",
+      "blob": "04221298c513a23639732d21256d873f9956608e",
+      "bytes": 168752,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/hugo/quatrevingt-back.webp",
+      "mode": "100644",
+      "blob": "0a249b87f5c32813512dffb7a4ae37ebb55582c9",
+      "bytes": 160808,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/hugo/travailleurs-back.webp",
+      "mode": "100644",
+      "blob": "d794b09d9f86159b0d762f6068f0a0597c7409a6",
+      "bytes": 159478,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/813-back.webp",
+      "mode": "100644",
+      "blob": "f08cb5bc5beab961ae365907ace17b6cbb09545d",
+      "bytes": 166610,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/aiguille-back.webp",
+      "mode": "100644",
+      "blob": "268115d836fe51e719cb6146c214c1766ee97c4a",
+      "bytes": 167164,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/aventure-back.webp",
+      "mode": "100644",
+      "blob": "878af3f77af25611067bf0b60034e77151a885e0",
+      "bytes": 169892,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/barnett-back.webp",
+      "mode": "100644",
+      "blob": "6766cc7f83810f61d9d59f813b4268e8047ffd73",
+      "bytes": 171476,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/barre-back.webp",
+      "mode": "100644",
+      "blob": "f50c35678be7f73e4300d5cc1757270881e84689",
+      "bytes": 165226,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/bique-back.webp",
+      "mode": "100644",
+      "blob": "0790ca082ac1c22b0b240af098caf02cfc3dd425",
+      "bytes": 172454,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/bouchon-back.webp",
+      "mode": "100644",
+      "blob": "fe93226f4cef42ef4b12d22b5d0e7fa4034e046a",
+      "bytes": 165168,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/cabochon-back.webp",
+      "mode": "100644",
+      "blob": "36fe82e7de49c9245e3a8bc4808ff86fc2a045ce",
+      "bytes": 168568,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/cercueils-back.webp",
+      "mode": "100644",
+      "blob": "1913ea5448d43bff12033cdcd01dd91ac8a3ffe4",
+      "bytes": 163392,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/comtesse-back.webp",
+      "mode": "100644",
+      "blob": "404373b2ea50b37257ec765d53941cd106df6bc0",
+      "bytes": 165346,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/confidences-back.webp",
+      "mode": "100644",
+      "blob": "447bf1b7db767acd5b8cabd38c7e4093679d9dd5",
+      "bytes": 170744,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/demeure-back.webp",
+      "mode": "100644",
+      "blob": "8ba7cc6b010700b195062a64ad9269e145584ad0",
+      "bytes": 168428,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/dents-back.webp",
+      "mode": "100644",
+      "blob": "0e58792120e05d20cba3d85900fd5270b32ce418",
+      "bytes": 174132,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/eclat-back.webp",
+      "mode": "100644",
+      "blob": "0b57ce7b7b83fe1016c6b8e945f3562f2ffefb37",
+      "bytes": 169416,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/femme-back.webp",
+      "mode": "100644",
+      "blob": "fb0b85ebaea0fab47351332a720c5bf4806a43f3",
+      "bytes": 165450,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/gentleman-back.webp",
+      "mode": "100644",
+      "blob": "5c8e0eddc390a366ff1005c637cb025b3ffc403c",
+      "bytes": 184490,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/horloge-back.webp",
+      "mode": "100644",
+      "blob": "ae3cc7731f9eb14937d55a0dc192fda43af471d6",
+      "bytes": 150318,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/milliards-back.webp",
+      "mode": "100644",
+      "blob": "860a535952d239f9d3365b74c2f8744ebc8974cf",
+      "bytes": 195228,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/pardessus-back.webp",
+      "mode": "100644",
+      "blob": "6a8ca74f858807bf80e0ffdab1b02d8863f18fd9",
+      "bytes": 169812,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/retour-back.webp",
+      "mode": "100644",
+      "blob": "e786dc8452ab9bfc57d9646460c3fc2c9531161c",
+      "bytes": 200002,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/sholmes-back.webp",
+      "mode": "100644",
+      "blob": "f5291fe2828ffd764a86b512c32cb116822ed10f",
+      "bytes": 179806,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/theatre-back.webp",
+      "mode": "100644",
+      "blob": "fd3e4e5efd6c0b81f10422603955b1b620ec940d",
+      "bytes": 174348,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/triangle-back.webp",
+      "mode": "100644",
+      "blob": "e2ac444361866a369e52b9c441a5447311453599",
+      "bytes": 170412,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/vengeance-back.webp",
+      "mode": "100644",
+      "blob": "3404d34d0944b3f1d0bc9c667903bee10b2c5255",
+      "bytes": 167454,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/victor-back.webp",
+      "mode": "100644",
+      "blob": "aa7073bb058a786487840e530cea6f688c6f06d5",
+      "bytes": 179610,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/yeux-back.webp",
+      "mode": "100644",
+      "blob": "b44d134cfaff57f2e9ff37a8310dc8ba17569fc3",
+      "bytes": 159872,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/verne/archipel-en-feu-back.webp",
+      "mode": "100644",
+      "blob": "0ea25fbc405ef923c6e425bbbd13df5e990a160b",
+      "bytes": 174594,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/verne/autour-de-la-lune-back.webp",
+      "mode": "100644",
+      "blob": "faa558b6a6527f5a88eed54452553949a0d7c3c3",
+      "bytes": 159692,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/verne/bounty-back.webp",
+      "mode": "100644",
+      "blob": "12eb8fbaf7f8d426111f6905ca584fb9cb645763",
+      "bytes": 169172,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/verne/centre-de-la-terre-back.webp",
+      "mode": "100644",
+      "blob": "e3eac7218c1fbbc2e7851cde6b165d7e248fb929",
+      "bytes": 162674,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/verne/chateau-des-carpathes-back.webp",
+      "mode": "100644",
+      "blob": "0e3387a3f5579b409cf47ee337bc0fbe4ade5eb6",
+      "bytes": 169626,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/verne/cinq-semaines-back.webp",
+      "mode": "100644",
+      "blob": "405c55e7b4dc5cadd947af50a766e1e6b1e5f9e0",
+      "bytes": 170830,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/verne/de-la-terre-a-la-lune-back.webp",
+      "mode": "100644",
+      "blob": "6d4e7a1b7e124673b5000f13d1c978fac6076cad",
+      "bytes": 166572,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/verne/frritt-flacc-back.webp",
+      "mode": "100644",
+      "blob": "c553f0f4fa49bfd37f43006b94d081c1321ad3a9",
+      "bytes": 159782,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/verne/tour-du-monde-back.webp",
+      "mode": "100644",
+      "blob": "8fe02d4ec21a229c22b7462ee74c6822405bf951",
+      "bytes": 173100,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/verne/vingt-mille-lieues-back.webp",
+      "mode": "100644",
+      "blob": "990e594e5e4e0bc97a2c17b20e85bbe756e9f081",
+      "bytes": 168118,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/cover-review-aiguille/assets/covers/lupin-aiguille.webp",
+      "mode": "100644",
+      "blob": "aff2ed08529bc753ed1a7dd1f3300075430d4fa1",
+      "bytes": 411918,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/cover-review-aiguille/assets/covers/lupin/aiguille-back.webp",
+      "mode": "100644",
+      "blob": "42d79861782ee3cb1994641c9376dfde9e054b9a",
+      "bytes": 215516,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/cover-review-aiguille/manifest.json",
+      "mode": "100644",
+      "blob": "ad72ab968ed9e15919443c0d8bfc1780ee1e7549",
+      "bytes": 2313,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/cover-review-barnett-comtesse/assets/covers/lupin-barnett.webp",
+      "mode": "100644",
+      "blob": "04c159a957f80fbef31bf7da41ffdfd806dc06ad",
+      "bytes": 246040,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/cover-review-barnett-comtesse/assets/covers/lupin-comtesse.webp",
+      "mode": "100644",
+      "blob": "6f7dd54a3952553a528f857716bc5145d4419b0e",
+      "bytes": 268916,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/cover-review-barnett-comtesse/assets/covers/lupin/barnett-back.webp",
+      "mode": "100644",
+      "blob": "99d0a022067f50b0d2e9c9e1477fc1f64a9ade09",
+      "bytes": 160698,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/cover-review-barnett-comtesse/assets/covers/lupin/comtesse-back.webp",
+      "mode": "100644",
+      "blob": "dd3c603b62711666982a54dd3b345a688188a753",
+      "bytes": 167068,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/cover-review-barnett-comtesse/manifest.json",
+      "mode": "100644",
+      "blob": "aad5051e3d6b135f489b46bdc347ca564cdb801c",
+      "bytes": 4342,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass32/assets/covers/lupin-demeure.webp",
+      "mode": "100644",
+      "blob": "ca5f21d8a1f6f2259c631362d57d4e5efeffc359",
+      "bytes": 402254,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass32/assets/covers/lupin-yeux.webp",
+      "mode": "100644",
+      "blob": "f51c50277005156b197b0672b4d338b18adc5b99",
+      "bytes": 211242,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass32/assets/figures/lupin-demeure-scene.webp",
+      "mode": "100644",
+      "blob": "83db05c41d032e2a2447b42d62e6306ad983d74c",
+      "bytes": 1115602,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass32/assets/figures/lupin-yeux-scene.webp",
+      "mode": "100644",
+      "blob": "fcbaa1c8ccd4f6077f2e718c59fbdc01bcf45984",
+      "bytes": 1121920,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass32/manifest.json",
+      "mode": "100644",
+      "blob": "54c4ef87c039c456619b6f218b1a956c6bb7fccd",
+      "bytes": 3162,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass33/assets/covers/lupin-barre.webp",
+      "mode": "100644",
+      "blob": "d13c748bed5b714e30fab20dddf7b4871a8536d6",
+      "bytes": 265832,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass33/assets/covers/lupin-victor.webp",
+      "mode": "100644",
+      "blob": "ed1d5f421c1a4e38951a5405c2a4df3601bd77f2",
+      "bytes": 298226,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass33/assets/figures/lupin-barre-scene.webp",
+      "mode": "100644",
+      "blob": "2264f5fcfa63dc6beda87539a71871b036ddce55",
+      "bytes": 1169532,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass33/assets/figures/lupin-victor-scene.webp",
+      "mode": "100644",
+      "blob": "abb3e47b6ae722d6133bc63e9952e1645eebdf6c",
+      "bytes": 1188530,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass33/manifest.json",
+      "mode": "100644",
+      "blob": "5a3ad75fe736e8a0206eb9057937733acafb90d9",
+      "bytes": 3068,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass34/assets/figures/lupin-barre-scene-2.webp",
+      "mode": "100644",
+      "blob": "70d34bf91de460588e3cfeaff18ff34e7f571300",
+      "bytes": 1110456,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass34/assets/figures/lupin-barre-scene-3.webp",
+      "mode": "100644",
+      "blob": "2511802f2dcc2835c99f9339e377aa5ac8615e9a",
+      "bytes": 1104908,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass34/assets/figures/lupin-barre-scene-4.webp",
+      "mode": "100644",
+      "blob": "3aab17bb74a0f0a277fa62e77323f35bb792720e",
+      "bytes": 1177024,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass34/assets/figures/lupin-barre-scene-5.webp",
+      "mode": "100644",
+      "blob": "c46d0d706aa6ae6f50fc0ce3c317cd09cb259988",
+      "bytes": 1160234,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass34/assets/figures/lupin-victor-scene-2.webp",
+      "mode": "100644",
+      "blob": "baed114b2fd858b96378a42fedae48542b7f8e59",
+      "bytes": 1092820,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass34/assets/figures/lupin-victor-scene-3.webp",
+      "mode": "100644",
+      "blob": "01b4fe8c7342c7222ced44cd87574621c872622b",
+      "bytes": 1097848,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass34/assets/figures/lupin-victor-scene-4.webp",
+      "mode": "100644",
+      "blob": "05c90886fa8a67dc26b508acbd6b40ba65cd5cbd",
+      "bytes": 1080500,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass34/assets/figures/lupin-victor-scene-5.webp",
+      "mode": "100644",
+      "blob": "05efa03b88c404dfc1b90551246a28ee31e15be0",
+      "bytes": 1154274,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass34/manifest.json",
+      "mode": "100644",
+      "blob": "603cc49eb60169db1279f2abc5d5e7076b5c55ee",
+      "bytes": 12562,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass35/assets/figures/lupin-demeure-scene-2.webp",
+      "mode": "100644",
+      "blob": "b4136d9bda360c2dc7d0a36b951705241dc44abf",
+      "bytes": 1152812,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass35/assets/figures/lupin-demeure-scene-3.webp",
+      "mode": "100644",
+      "blob": "9d12938cf913938f15cbe2776549d8b738817e93",
+      "bytes": 1076646,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass35/assets/figures/lupin-demeure-scene-4.webp",
+      "mode": "100644",
+      "blob": "4e7eeaa1ff3ed33d427646a3c3afb477c5c0c3eb",
+      "bytes": 1140160,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass35/assets/figures/lupin-demeure-scene-5.webp",
+      "mode": "100644",
+      "blob": "a15e1ca165f2df14b39d711a7cb632e77070305e",
+      "bytes": 1131814,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass35/assets/figures/lupin-yeux-scene-2.webp",
+      "mode": "100644",
+      "blob": "2e69ae62f500c84bd29e40113e8fcf7c02811c2c",
+      "bytes": 1130012,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass35/assets/figures/lupin-yeux-scene-3.webp",
+      "mode": "100644",
+      "blob": "ae86cc6dbd0593aeca09c5d8b7c51787deeb88b5",
+      "bytes": 1195556,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass35/assets/figures/lupin-yeux-scene-4.webp",
+      "mode": "100644",
+      "blob": "46f22c756bf77027e3b5a690da2eae2ed7fc6800",
+      "bytes": 1113294,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass35/assets/figures/lupin-yeux-scene-5.webp",
+      "mode": "100644",
+      "blob": "05084859af5fe0d6e102b818e18f9e4bfcc56235",
+      "bytes": 1130318,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass35/manifest.json",
+      "mode": "100644",
+      "blob": "803cfb4262e6898e60923fe08cd032b39c9987f9",
+      "bytes": 12665,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass36/assets/character-references/lupin-aiguille-reference.webp",
+      "mode": "100644",
+      "blob": "7651a7e628ae4fce5bf8b90f360881d47c6a0c50",
+      "bytes": 959552,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass36/assets/figures/lupin-aiguille-c.webp",
+      "mode": "100644",
+      "blob": "788248d50b7e9b50645918e919ab175e7274d7ef",
+      "bytes": 1140044,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass36/assets/figures/lupin-aiguille-d.webp",
+      "mode": "100644",
+      "blob": "702bab39f36cab59d1d0e333efc105c0f05ef696",
+      "bytes": 1121464,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass36/assets/figures/lupin-aiguille-n.webp",
+      "mode": "100644",
+      "blob": "3fa12d1d2ef12fe53df71d73ff241f3b7e476be4",
+      "bytes": 1092492,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass36/assets/figures/lupin-aiguille-r.webp",
+      "mode": "100644",
+      "blob": "c65ebc4b8b11b28b582ec38ac2570584c99eb5f2",
+      "bytes": 1136848,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass36/assets/figures/lupin-aiguille-s.webp",
+      "mode": "100644",
+      "blob": "11a27947f06817442718c92b0e64237124850978",
+      "bytes": 1171680,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass36/manifest.json",
+      "mode": "100644",
+      "blob": "d51b349762a1c06b6f75a93df9cbb7757db35342",
+      "bytes": 8924,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass37/assets/figures/lupin-barnett-1.webp",
+      "mode": "100644",
+      "blob": "a12cafcbcd9f1136e7edeae382786c73e9df081e",
+      "bytes": 1076844,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass37/assets/figures/lupin-barnett-f.webp",
+      "mode": "100644",
+      "blob": "13f03725df9367b2eeab2db541cdb76baaf52a76",
+      "bytes": 1081166,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass37/assets/figures/lupin-barnett-g.webp",
+      "mode": "100644",
+      "blob": "469118a05c1f3e8e6ded379195ea41641c8cf38c",
+      "bytes": 1085346,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass37/assets/figures/lupin-barnett-p.webp",
+      "mode": "100644",
+      "blob": "ffcd3c74fa63c9eeea2239fd4547c2d3db2f1335",
+      "bytes": 1051072,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass37/assets/figures/lupin-barnett-w.webp",
+      "mode": "100644",
+      "blob": "3acffbd2d06adfa902811b40fc574eb1d81034ca",
+      "bytes": 1049388,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass37/manifest.json",
+      "mode": "100644",
+      "blob": "8f70e0caa0531dd7381258ddb5d7a60e34e62a8a",
+      "bytes": 8842,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass38/assets/figures/lupin-comtesse-i.webp",
+      "mode": "100644",
+      "blob": "ddb225e728049ba4500ff1586f4bee10ce07f4fe",
+      "bytes": 1153554,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass38/assets/figures/lupin-comtesse-ii.webp",
+      "mode": "100644",
+      "blob": "f21d21cfe13ade42d7976555c79a617dd8198a07",
+      "bytes": 1025602,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass38/assets/figures/lupin-comtesse-iv.webp",
+      "mode": "100644",
+      "blob": "bd3c4b7b16e365653a9cad8ba4e8f9be6cc6f996",
+      "bytes": 1071964,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass38/assets/figures/lupin-comtesse-v.webp",
+      "mode": "100644",
+      "blob": "c2b36882d07fc7f4c0bf580239ce559bda6263b2",
+      "bytes": 1153570,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass38/assets/figures/lupin-comtesse-xi.webp",
+      "mode": "100644",
+      "blob": "1c8934674c97f2f0e6e3419a16f8915938ad9211",
+      "bytes": 1132368,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass38/manifest.json",
+      "mode": "100644",
+      "blob": "e303b74c053bb4cfe7ba87776cecd06be790eddc",
+      "bytes": 9313,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass39/assets/covers/lupin-vengeance.webp",
+      "mode": "100644",
+      "blob": "51424187f97ba531e31e09fa4a3af7e2f5463f37",
+      "bytes": 424338,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass39/assets/figures/lupin-vengeance-a.webp",
+      "mode": "100644",
+      "blob": "0203dd313ec19d15f8d36055d244c6f50c440376",
+      "bytes": 1034612,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass39/assets/figures/lupin-vengeance-b.webp",
+      "mode": "100644",
+      "blob": "590a73a48dd494d7ae82fc07356924882f724dca",
+      "bytes": 1069168,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass39/assets/figures/lupin-vengeance-c.webp",
+      "mode": "100644",
+      "blob": "f8921ecb8fe75122cfcd4c7a5cf05e0f48109112",
+      "bytes": 1090866,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass39/assets/figures/lupin-vengeance-d.webp",
+      "mode": "100644",
+      "blob": "e2ce4885c108e963acefea4f6da3f3df2509d593",
+      "bytes": 1121130,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass39/assets/figures/lupin-vengeance-e.webp",
+      "mode": "100644",
+      "blob": "dab8cd954411d9c86e80342398e0d3da430aaa18",
+      "bytes": 1058618,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass39/manifest.json",
+      "mode": "100644",
+      "blob": "c12dc88d0cc80e3e52ee3f021fe0aa2785680652",
+      "bytes": 8987,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass40/assets/figures/lupin-bouchon-car.webp",
+      "mode": "100644",
+      "blob": "511b17b9df56e310dd9634cbd3196dfda46230fe",
+      "bytes": 1108670,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass40/assets/figures/lupin-bouchon-lake.webp",
+      "mode": "100644",
+      "blob": "b916b98bd1518ade7763bbc2a999f41e2a9b77e1",
+      "bytes": 1026232,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass40/assets/figures/lupin-bouchon-notes.webp",
+      "mode": "100644",
+      "blob": "8e5260ce834bab5f7d1ec791250c6b4f292d5e96",
+      "bytes": 1103452,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass40/assets/figures/lupin-bouchon-room.webp",
+      "mode": "100644",
+      "blob": "aa8a97fcc237c7d56a3b06b2d1781ae0abde536d",
+      "bytes": 1086746,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass40/assets/figures/lupin-bouchon-shop.webp",
+      "mode": "100644",
+      "blob": "ed8ee5399280c47728d9f4d01dd49c85bd04b2a8",
+      "bytes": 1083754,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/illustration-pass40/manifest.json",
+      "mode": "100644",
+      "blob": "d5efa895ad844fd364c387475375076d261e9be9",
+      "bytes": 9591,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/import_visual_covers.py",
+      "mode": "100644",
+      "blob": "52e9319fde91b10e0ec8e7f2665ac6afa8f3cd56",
+      "bytes": 6499,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/interior-pass31/PGK-pass30-book-inventory.json",
+      "mode": "100644",
+      "blob": "8d90721a3ffcc398d7959c6efb242e9e5b21547f",
+      "bytes": 41101,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/interior-pass31/README-EL.txt",
+      "mode": "100644",
+      "blob": "4b3a929fb07d455475c49b7099689a080aa37f6f",
+      "bytes": 1886,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/interior-pass31/manifest.json",
+      "mode": "100644",
+      "blob": "ee2a6c32bad0061502089c4ae2c93f5f89e24705",
+      "bytes": 67800,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/interior-pass31/pgk_import_pass30.py",
+      "mode": "100644",
+      "blob": "a32113615b83c52afe907068125f787865ee481c",
+      "bytes": 9869,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/interior-pass31/transfer-verified.json",
+      "mode": "100644",
+      "blob": "cd888e2cb831dc7db50535a2221e87189cfcad74",
+      "bytes": 9820,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/interior-pass31/v08-r36-cases-gree-art.webp",
+      "mode": "100644",
+      "blob": "0cc06c171621044d5c4d9a4648c6c5c3b02b3136",
+      "bytes": 2681876,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/interior-pass31/v08-r36-classics-chesterton-blue-cross-art.webp",
+      "mode": "100644",
+      "blob": "338eab1daac404d2633bb3f52b62ce09524f6769",
+      "bytes": 2559872,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/interior-pass31/v08-r37-cases-silv-art.webp",
+      "mode": "100644",
+      "blob": "7c08ac3e2ebc6ab0acca8811cc88b9de0d3a2540",
+      "bytes": 2704468,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/interior-pass31/v08-r39-verne-vingt-mille-lieues-poulpes.webp",
+      "mode": "100644",
+      "blob": "a837e42a4a3519331901cad011aabcc883f8a888",
+      "bytes": 2679010,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/interior-pass31/v08-r40-verne-tour-du-monde-wager.webp",
+      "mode": "100644",
+      "blob": "cf9c50f39c2e2cdad534579a7f705bc8a00d7f64",
+      "bytes": 2569380,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/interior-pass31/v08-r41-lupin-dents-verot-envelope.webp",
+      "mode": "100644",
+      "blob": "4418f37d6dadc0e22555d828985d61932bca90ca",
+      "bytes": 2491962,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/interior-pass31/v08-r42-lupin-triangle-coralie-hospital.webp",
+      "mode": "100644",
+      "blob": "3fac891e522af5aa95d0eddcb17ffeaee43b6427",
+      "bytes": 2742622,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/interior-pass31/v08-r43-lupin-bouchon-enghien-boats.webp",
+      "mode": "100644",
+      "blob": "90f962e4a222e328dcb4bfb2ecea4e32e0f2404b",
+      "bytes": 2580888,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/interior-pass31/v08-r44-lupin-cercueils-veronique-letter.webp",
+      "mode": "100644",
+      "blob": "b5cd39157689211d316aac2efb8701fd09473e5f",
+      "bytes": 2763394,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/interior-pass31/v08-r45-lupin-813-kesselbach-travel-bag.webp",
+      "mode": "100644",
+      "blob": "e78d7160541a534b3a9f96b0b881499fa61cf9fd",
+      "bytes": 2555272,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/interior-pass31/v08-r46-lupin-sholmes-seine-gate.webp",
+      "mode": "100644",
+      "blob": "6c38e0e24414c5b154de9c4c20d49dfaa1a1904f",
+      "bytes": 2561562,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/interior-pass31/v08-r47-lupin-dents-desmalions-letter.webp",
+      "mode": "100644",
+      "blob": "2b427e776945f151ba4677a0456369813384c0af",
+      "bytes": 2483210,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/interior-pass31/v08-r48-lupin-dents-fauville-meeting.webp",
+      "mode": "100644",
+      "blob": "4b59a8bba8c648ca311f56cb5113e10f84735734",
+      "bytes": 2472838,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/interior-pass31/v08-r49-lupin-813-kesselbach-telephone.webp",
+      "mode": "100644",
+      "blob": "2d28c8be959333aa3aaabfada98f5ea0f22bc50b",
+      "bytes": 2467386,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/interior-pass31/v08-r50-cases-silv-edith-encounter.webp",
+      "mode": "100644",
+      "blob": "e938620d189a8dc262433a1afc0920e580cdebd2",
+      "bytes": 2373354,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/interior-pass31/v08-r50-lupin-dents-turquoise-ring.webp",
+      "mode": "100644",
+      "blob": "6e9ccba356fbc5a8930a10d8fc952ccdabac7f42",
+      "bytes": 2442254,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/interior-pass31/v08-r51-cases-gree-melas-interrogation.webp",
+      "mode": "100644",
+      "blob": "93c5011bebc4e5505938e014ee68a9a66ac4fc31",
+      "bytes": 2406086,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/interior-pass31/v08-r51-lupin-813-lenormand-search.webp",
+      "mode": "100644",
+      "blob": "fc03138cde25b40170fdf50deb971790c0444f56",
+      "bytes": 2738016,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/interior-pass31/v08-r51-lupin-dents-fauville-protest.webp",
+      "mode": "100644",
+      "blob": "2e97c6063a13fc73ca7029c81a802b09ed499fc8",
+      "bytes": 2755080,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/interior-pass31/v08-r52-verne-centre-de-la-terre-mushroom-forest.webp",
+      "mode": "100644",
+      "blob": "52ced04008999a2d21dc4f48b346d42c7ff6df74",
+      "bytes": 2741192,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/interior-pass31/v08-r53-verne-cinq-semaines-victoria-savanna.webp",
+      "mode": "100644",
+      "blob": "37eba29f38e62215ddaa65ec87074a6740fa4eb2",
+      "bytes": 2726234,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/interior-pass31/v08-r53-verne-vingt-mille-lieues-salon-observation.webp",
+      "mode": "100644",
+      "blob": "16e7a10a985b9acc9696d723c5946b80a2bb569a",
+      "bytes": 2663992,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/interior-pass31/v08-r54-verne-vingt-mille-lieues-poulpes-platform.webp",
+      "mode": "100644",
+      "blob": "0ae7866f49a069850ee4043168e70a96a6f0754f",
+      "bytes": 2742724,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/interior-pass31/v08-r55-hugo-miserables-1-myriel-candlesticks.webp",
+      "mode": "100644",
+      "blob": "21abf9162574ae8d6842b7d61699074777415b33",
+      "bytes": 2859040,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/interior-pass31/v08-r56-hugo-miserables-2-cosette-bucket.webp",
+      "mode": "100644",
+      "blob": "00010730fdb5425381022904c28aaa78ae4e12a2",
+      "bytes": 2801918,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/interior-source-registry-pass29.json",
+      "mode": "100644",
+      "blob": "8bbf8142c66c90db8221ff19c26df99200e21fc3",
+      "bytes": 10519,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/manifest.json",
+      "mode": "100644",
+      "blob": "845788a814e0dd65adcac3001baeae6885860a0b",
+      "bytes": 184420,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/pass14-checkpoint.json",
+      "mode": "100644",
+      "blob": "2eb601542b32351ea605438cff3f5fee685f9418",
+      "bytes": 2256,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/pass15-checkpoint.json",
+      "mode": "100644",
+      "blob": "4d508e0d1136614e26d5fc7a2313e71254192130",
+      "bytes": 2138,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/pass16-checkpoint.json",
+      "mode": "100644",
+      "blob": "f7aab52549665d8d546145de63417dcce5575d3a",
+      "bytes": 2611,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/pass17-checkpoint.json",
+      "mode": "100644",
+      "blob": "cb64dd135ae910fc907e229616d2cb34210a6143",
+      "bytes": 1632,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/pass18-checkpoint.json",
+      "mode": "100644",
+      "blob": "3820bde1de655d4a09b6a35f430fd142dfed839e",
+      "bytes": 1275,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "data/visual-staging/pass30-work-inventory.json",
+      "mode": "100644",
+      "blob": "d8aa083ffa39317f0db6dee2218bdd21f048a72b",
+      "bytes": 32459,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/BUILD-EL.md",
+      "mode": "100644",
+      "blob": "3ba97bb835cf96949cf8d275616a8c94dac96201",
+      "bytes": 7633,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/COMPLETION-20-PASSES-EL.md",
+      "mode": "100644",
+      "blob": "8a84626655537c4cb2bff6875768eaa61832a522",
+      "bytes": 57060,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/CORPUS-R80.md",
+      "mode": "100644",
+      "blob": "2bd2008e191ef8b1efeb9e9b9c76fe6a34a57849",
+      "bytes": 982,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/EDITORIAL-20-PASSES-EL.md",
+      "mode": "100644",
+      "blob": "f53a661c63df0726477b2744d3931ebd79e02f25",
+      "bytes": 17553,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/GS-APP-LABS-FAQ.md",
+      "mode": "100644",
+      "blob": "48da8bde207fb9fd84daefc2217d4ebf8e36e58f",
+      "bytes": 1031,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/HANDOFF-EL.md",
+      "mode": "100644",
+      "blob": "3808cacf7160dae1c8e4b79ac47ad0468540d2b6",
+      "bytes": 15677,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/MIGRATION-EL.md",
+      "mode": "100644",
+      "blob": "2498f84528f9f3983906044724aed2db02015c53",
+      "bytes": 2877,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/PGK-BOOK-EDITORIAL-CONTRACT-EL.md",
+      "mode": "100644",
+      "blob": "f9e981a59072d21c2671df0fbade1b316b8fd1eb",
+      "bytes": 3177,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/PRODUCT-EL.md",
+      "mode": "100644",
+      "blob": "8d6b01eb04220c5ee421e53ef47aaee6de768736",
+      "bytes": 666,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/PRODUCT-EN.md",
+      "mode": "100644",
+      "blob": "a13dd0219d78bc10e27660bd89c3137a06584b8f",
+      "bytes": 416,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/PROPOSALS-EL.md",
+      "mode": "100644",
+      "blob": "08cfd6ffe2aa4b46684e88cd3ff0ea25f2518405",
+      "bytes": 4229,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/RECOVER-CORPUS-LOCAL-EL.md",
+      "mode": "100644",
+      "blob": "5ee0c31ff0dc6269b99ca6b3f7a13a9f4b397b0e",
+      "bytes": 2622,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/RELEASE-0.8.0-BETA.md",
+      "mode": "100644",
+      "blob": "ea9fc458f246de398b617e690bf41b4d43afda34",
+      "bytes": 806,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/SHOWCASE.md",
+      "mode": "100644",
+      "blob": "c614140149d6ca4fce1e7c2b182a16191dc9af8c",
+      "bytes": 4985,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/TRANSLATION-WORKFLOW-EL.md",
+      "mode": "100644",
+      "blob": "3d57f59a1c3089fd85f706a568fa73a9cbcbc8ad",
+      "bytes": 8900,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/USER-GUIDE-EL.md",
+      "mode": "100644",
+      "blob": "9a386df13cc16d1c9e4880c0b46fc4a86f67ab96",
+      "bytes": 2496,
+      "state": "exact-public"
+    },
+    {
+      "path": "docs/WEBP-REPORT.json",
+      "mode": "100644",
+      "blob": "f826299916544635bfd5ff2d9a5aae94370dc5a9",
+      "bytes": 2112,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/banner-dark.svg",
+      "mode": "100644",
+      "blob": "c134c06b3fe6380c3bad16a751033d845d37d457",
+      "bytes": 2201,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/banner-light.svg",
+      "mode": "100644",
+      "blob": "6a4034bd6105fcb6fc1520a46993fa1c986b2130",
+      "bytes": 2201,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/features-dark.svg",
+      "mode": "100644",
+      "blob": "779e404db3a15d8307fad848b3f26f5b40cc9808",
+      "bytes": 1224,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/features-light.svg",
+      "mode": "100644",
+      "blob": "ab6ce16a019e084c7d20b0c983f94e703b11fa4d",
+      "bytes": 1224,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/gs-applabs-banner.svg",
+      "mode": "100644",
+      "blob": "c134c06b3fe6380c3bad16a751033d845d37d457",
+      "bytes": 2201,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/product-snapshots/00-welcome.png",
+      "mode": "100644",
+      "blob": "f6890fce3713b53b9e7be76814cce878cf4177b1",
+      "bytes": 82695,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/product-snapshots/00-welcome.webp",
+      "mode": "100644",
+      "blob": "683558e32705712c5e9b1a75e3e83bd2287324db",
+      "bytes": 36436,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/product-snapshots/01-Ιβουάρ.png",
+      "mode": "100644",
+      "blob": "c4c98246b4431931db34f85e37c62a19d2d5494b",
+      "bytes": 167583,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/product-snapshots/01-Ιβουάρ.webp",
+      "mode": "100644",
+      "blob": "5652bfe24c671a97dea536d96ef51606432859c6",
+      "bytes": 89878,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/product-snapshots/02-Σκοτεινό.png",
+      "mode": "100644",
+      "blob": "62c34edafa880100191f804acbdbaf81102bbdaa",
+      "bytes": 168831,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/product-snapshots/02-Σκοτεινό.webp",
+      "mode": "100644",
+      "blob": "6869275964de53bb9f99c2e8feeea227531b4732",
+      "bytes": 81706,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/product-snapshots/03-Περγαμηνή.png",
+      "mode": "100644",
+      "blob": "4072f208c858035f0d891e5392d4e7a0d45e4470",
+      "bytes": 167582,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/product-snapshots/03-Περγαμηνή.webp",
+      "mode": "100644",
+      "blob": "4a55d19001e3c78ce715f994c8c135a1951c5f1a",
+      "bytes": 85274,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/product-snapshots/04-Μεσάνυχτα.png",
+      "mode": "100644",
+      "blob": "5c55b527fc0d748294172efc673c136c5d5a5284",
+      "bytes": 169439,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/product-snapshots/04-Μεσάνυχτα.webp",
+      "mode": "100644",
+      "blob": "ddf02e6775fce4d2e037fbb5eac10026a135729e",
+      "bytes": 85492,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/product-snapshots/05-Δάσος.png",
+      "mode": "100644",
+      "blob": "161b4448ecc43bdc7046a82b7462e6d7eef649c8",
+      "bytes": 168946,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/product-snapshots/05-Δάσος.webp",
+      "mode": "100644",
+      "blob": "39fe938dadc421728255c7122579b505a1f02d4c",
+      "bytes": 83356,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/product-snapshots/06-Αντίθεση.png",
+      "mode": "100644",
+      "blob": "ef06f7fd2869d918e66a26db36f0cb91191849c3",
+      "bytes": 167651,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/product-snapshots/06-Αντίθεση.webp",
+      "mode": "100644",
+      "blob": "e486c649ecbdb023e7a5db290b670d6c2c81317f",
+      "bytes": 79018,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/product-snapshots/07-filters-list.png",
+      "mode": "100644",
+      "blob": "1afb6ff0a738223a1db36885d1a48ac8b3a3b940",
+      "bytes": 141894,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/product-snapshots/07-filters-list.webp",
+      "mode": "100644",
+      "blob": "1a4586c18ef7615e0b66101c8f84b3ba2ba6a687",
+      "bytes": 63708,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/product-snapshots/08-narrow.png",
+      "mode": "100644",
+      "blob": "cdd10987d844803f439937b08e292296e16f85df",
+      "bytes": 112727,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/product-snapshots/08-narrow.webp",
+      "mode": "100644",
+      "blob": "32c3d6c784653d8979e52c637ad3d00c7f4a68b2",
+      "bytes": 51582,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/product-snapshots/09-resume.png",
+      "mode": "100644",
+      "blob": "b5fe0f530da01b7b7e0d00fe29e613470d292200",
+      "bytes": 85039,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/product-snapshots/09-resume.webp",
+      "mode": "100644",
+      "blob": "d81e46eaac7446406a9b1e86b840df165ece0015",
+      "bytes": 37366,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/product-snapshots/README.md",
+      "mode": "100644",
+      "blob": "2a86568cd379448ddd9c46f28aaa7253a63f495a",
+      "bytes": 1012,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/screenshot-dark.png",
+      "mode": "100644",
+      "blob": "06d8f99af4655a8d717e4964ef83f9685f65b92f",
+      "bytes": 214343,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "docs/screenshot-ivory.png",
+      "mode": "100644",
+      "blob": "546c3f56a4c17d8f7e3192e447781ee8cc52052c",
+      "bytes": 212920,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/CHECKPOINT.md",
+      "mode": "100644",
+      "blob": "57f35344ae239a5ad777abc4793891c523016ebc",
+      "bytes": 634,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/README-R75.md",
+      "mode": "100644",
+      "blob": "5bfa9f1314c8cb9e5ffedeaa37975808d3f77146",
+      "bytes": 3028,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/README.md",
+      "mode": "100644",
+      "blob": "243b9e1ae24722cb7030d0da2844ae096ed8bc26",
+      "bytes": 774,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/SOURCE-MANIFEST.json",
+      "mode": "100644",
+      "blob": "9a83f959fa3f190213f1f6827159d5bc68da75c0",
+      "bytes": 75820,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/edition-audit.json",
+      "mode": "100644",
+      "blob": "30aa087f6ca20a8185907277a3e9ded7d5862901",
+      "bytes": 81642,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/legacy-go/PGK_0.8.0_Working_Installer.iss",
+      "mode": "100644",
+      "blob": "2697723c97ca59f2fe5b7e0d7287aac986bdb1d0",
+      "bytes": 1427,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/legacy-go/build-windows.ps1",
+      "mode": "100644",
+      "blob": "ad7b114c7781902ec6df3457bf6677f414868468",
+      "bytes": 449,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/legacy-go/go.mod",
+      "mode": "100644",
+      "blob": "adc11ede9acb448bc2d65fedef068def45b665d6",
+      "bytes": 48,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/legacy-go/main.go",
+      "mode": "100644",
+      "blob": "f97e1bdb62432f839e302121217bdb65b10fda63",
+      "bytes": 4900,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/legacy-go/pack_site.py",
+      "mode": "100644",
+      "blob": "f24344e0dc48e13cd36774f049ffacaa5b218f1a",
+      "bytes": 1208,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/opsis-ui/pgk-ci/QA-R68.md",
+      "mode": "100644",
+      "blob": "fd300c4687c9ca9ba72be580efd1635641cd3724",
+      "bytes": 184,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/opsis-ui/pgk-ci/R67.b64",
+      "mode": "100644",
+      "blob": "58562d93a8cf89d171cee83ba7e3c5dd4e774631",
+      "bytes": 105784,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/opsis-ui/pgk-ci/R68-fixture.b64",
+      "mode": "100644",
+      "blob": "a366f344e665a814ab32f0dfbd30b39d8d25062d",
+      "bytes": 181516,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/opsis-ui/pgk-ci/README.md",
+      "mode": "100644",
+      "blob": "514a0fe3c252a0958a56a3928419e2813f2a53f3",
+      "bytes": 186,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/opsis-ui/pgk-content/barnett-r70.json",
+      "mode": "100644",
+      "blob": "787d448be8c436d0be7b79c9d44109af8f453707",
+      "bytes": 68970,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/opsis-ui/pgk-installer/QA-retry.md",
+      "mode": "100644",
+      "blob": "ecb5a8788b5429128035c7cb1b1b01a24264784c",
+      "bytes": 91,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/opsis-ui/pgk-installer/README.md",
+      "mode": "100644",
+      "blob": "4430be94d6cc339236b23367c94b0057ba5fe913",
+      "bytes": 139,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/opsis-ui/pgk-installer/assemble-payload.ps1",
+      "mode": "100644",
+      "blob": "dbae549ba6ba78d0d094ec6475316fe08f935879",
+      "bytes": 1736,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/opsis-ui/pgk-installer/setup.iss",
+      "mode": "100644",
+      "blob": "ded2b4ab895ce2e1a97fa048db1d85620ef36a3a",
+      "bytes": 2460,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/opsis-ui/pgk-r75/README.md",
+      "mode": "100644",
+      "blob": "95801dc9a08e76fcda629a5b129af8224eb2bf7f",
+      "bytes": 223,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/opsis-ui/pgk-r75/assemble-payload.ps1",
+      "mode": "100644",
+      "blob": "4af4569948f044a17b6a1b0695c3705568f876cb",
+      "bytes": 1736,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/opsis-ui/pgk-r75/setup.iss",
+      "mode": "100644",
+      "blob": "8509bb8551cd4cdeb947bb32d99672920f655fe0",
+      "bytes": 2473,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/opsis-ui/workflows/pgk-consolidation-transfer.yml",
+      "mode": "100644",
+      "blob": "166ea1eaaf061a8dbae6de9fdcfd879dc9e902be",
+      "bytes": 556,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/opsis-ui/workflows/pgk-installer.yml",
+      "mode": "100644",
+      "blob": "e3e51cc900cc56ebfbdfd7f221e09912596263db",
+      "bytes": 4187,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/opsis-ui/workflows/pgk-r75.yml",
+      "mode": "100644",
+      "blob": "2f6fdc401541f33d27d614f1621c584cb98af1f7",
+      "bytes": 4139,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/opsis-ui/workflows/pgk-wpf11-ci.yml",
+      "mode": "100644",
+      "blob": "bdf125b99d73a8706fd7e58260e3c26b33b499a7",
+      "bytes": 6149,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/portable-installer-r75/README.md",
+      "mode": "100644",
+      "blob": "ee21de51e8e86de030cfacff536b99dc9c37f440",
+      "bytes": 639,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/portable-installer-r75/assemble-payload.ps1",
+      "mode": "100644",
+      "blob": "4af4569948f044a17b6a1b0695c3705568f876cb",
+      "bytes": 1736,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/portable-installer-r75/ci-reference.yml",
+      "mode": "100644",
+      "blob": "2f6fdc401541f33d27d614f1621c584cb98af1f7",
+      "bytes": 4139,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/portable-installer-r75/payload-manifest.json",
+      "mode": "100644",
+      "blob": "b3db59dd10c9709d146cfc151eef342c9c52eb77",
+      "bytes": 1720,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/portable-installer-r75/setup.iss",
+      "mode": "100644",
+      "blob": "8509bb8551cd4cdeb947bb32d99672920f655fe0",
+      "bytes": 2473,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/work-history/consolidated-history.json",
+      "mode": "100644",
+      "blob": "342c3e05d07cb46ee651e9ab8f9ae74128804e90",
+      "bytes": 6710760,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/work-history/evidence/Dumas-67-Epilogue-EDITING-STATUS.txt",
+      "mode": "100644",
+      "blob": "c4347dcdda50635f65c7087237b9f19e57886bc0",
+      "bytes": 147,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/work-history/evidence/PGK-R68-Windows-QA.md",
+      "mode": "100644",
+      "blob": "970a588f5a0a409da17c8e424f73e494447c00f6",
+      "bytes": 1685,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/work-history/evidence/PGK-R68-reader-current-dpi.png",
+      "mode": "100644",
+      "blob": "ffbdae75eb67e8ddd3d52587eaabd73640da0c34",
+      "bytes": 145429,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/work-history/evidence/base-visual-spotcheck.jpg",
+      "mode": "100644",
+      "blob": "355095bbf8880987bc8602a82cf8df02f081ab25",
+      "bytes": 578393,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/work-history/evidence/round1-classic-chesterton-chalk.jpg",
+      "mode": "100644",
+      "blob": "886e7c571fc09ba4326dbcd383877f3060c5c1b9",
+      "bytes": 23330,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/work-history/evidence/round1-classic-kafka-before-law.jpg",
+      "mode": "100644",
+      "blob": "6ff7182b2820e5a35249f9e9be89428462ad0c72",
+      "bytes": 23724,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/work-history/evidence/round1-classic-wells-beautiful-suit.jpg",
+      "mode": "100644",
+      "blob": "89daab1172b00455b8a18ee59d0625f2299f37f0",
+      "bytes": 25907,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/work-history/evidence/round5-visual-contact-sheet.jpg",
+      "mode": "100644",
+      "blob": "271e527a8532fbf309c93dae896560bfd6ebba72",
+      "bytes": 567421,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/work-history/evidence/round5-visual-han-islande-CHANGED-2.png",
+      "mode": "100644",
+      "blob": "2add939a36acb32f1f10af03fe53f908af592238",
+      "bytes": 105355,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/work-history/evidence/round5-visual-han-islande-CHANGED-3.png",
+      "mode": "100644",
+      "blob": "9178540ca491f7752fe8ac98b73081a704da3118",
+      "bytes": 100108,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/work-history/evidence/round5-visual-han-islande-FIRST.png",
+      "mode": "100644",
+      "blob": "3a89c9ba4190336736522b6f8247fbef5941648d",
+      "bytes": 130924,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/work-history/evidence/round5-visual-han-islande-LAST.png",
+      "mode": "100644",
+      "blob": "cd448f66bf1f2510d1a2b72cc27ff329d0562fbd",
+      "bytes": 35461,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/work-history/evidence/round5-visual-miserables-2-CHANGED-4.png",
+      "mode": "100644",
+      "blob": "a19411157a81ee946db921b2bf611840ae3bd8a1",
+      "bytes": 59534,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/work-history/evidence/round5-visual-miserables-2-CHANGED-5.png",
+      "mode": "100644",
+      "blob": "0ea2f708ada1f3dfed0d5b365b5b825bb506cb1e",
+      "bytes": 98426,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/work-history/evidence/round5-visual-miserables-2-FIRST.png",
+      "mode": "100644",
+      "blob": "065f245c33490f4ed18288be2494821220227e64",
+      "bytes": 132541,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/work-history/evidence/round5-visual-miserables-2-LAST.png",
+      "mode": "100644",
+      "blob": "33e21d7e2bf11219391dba36f691cea15bc80682",
+      "bytes": 32122,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/work-history/evidence/round5-visual-notre-dame-CHANGED-0.png",
+      "mode": "100644",
+      "blob": "f88bc93fd7842cb39f59ca0e18cac709d25a5ac0",
+      "bytes": 24087,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/work-history/evidence/round5-visual-notre-dame-CHANGED-1.png",
+      "mode": "100644",
+      "blob": "9e752a370e9896b49b12b2414f4586a0488f2920",
+      "bytes": 106343,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/work-history/evidence/round5-visual-notre-dame-FIRST.png",
+      "mode": "100644",
+      "blob": "0f47f8c7266a8e68a21521bc4020d88eddeb4e2b",
+      "bytes": 138414,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/work-history/evidence/round5-visual-notre-dame-LAST.png",
+      "mode": "100644",
+      "blob": "2c0c01afbfffce3038b5d76fab0da05a25a6c7d6",
+      "bytes": 33045,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/work-history/evidence/round6-visual-bug-jargal-edited-p31.png",
+      "mode": "100644",
+      "blob": "d10d36b32315a840b9fd59aaf93db1627276ff91",
+      "bytes": 67838,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/work-history/evidence/round6-visual-bug-jargal-first-p1.png",
+      "mode": "100644",
+      "blob": "87683f9665700955df9e214cd4b4dfd9387c97b0",
+      "bytes": 52358,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/work-history/evidence/round6-visual-bug-jargal-last-p164.png",
+      "mode": "100644",
+      "blob": "a40f2d327492414f7a910c9b79933c65b9611630",
+      "bytes": 16794,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/work-history/evidence/round6-visual-miserables-4-edited-p154.png",
+      "mode": "100644",
+      "blob": "20413579868b179ad95167f64201a6607dc2f779",
+      "bytes": 59248,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/work-history/evidence/round6-visual-miserables-4-first-p1.png",
+      "mode": "100644",
+      "blob": "3f3dc6a46b22d85716356553d252022d1b241d47",
+      "bytes": 156648,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/work-history/evidence/round6-visual-miserables-4-last-p523.png",
+      "mode": "100644",
+      "blob": "cc180264da0a0e18383fe3cc82d0bdcdd733424c",
+      "bytes": 28867,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/work-history/evidence/round6-visual-quatrevingt-edited-p106.png",
+      "mode": "100644",
+      "blob": "2123941572d307a6431bd89804f4ea0237264b8c",
+      "bytes": 65717,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/work-history/evidence/round6-visual-quatrevingt-first-p1.png",
+      "mode": "100644",
+      "blob": "09773f95c779615cf8cf5d84ad25377afaaa3739",
+      "bytes": 96492,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/work-history/evidence/round6-visual-quatrevingt-last-p553.png",
+      "mode": "100644",
+      "blob": "39d5b38937765df9a1af51da466b149434c93f36",
+      "bytes": 24482,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/work-history/evidence/round6-visual-round6-contact-sheet.jpg",
+      "mode": "100644",
+      "blob": "bbf319bd2df3e0d9f6e879eef5891eca4103ad08",
+      "bytes": 385313,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/work-history/evidence/round6-visual-travailleurs-edited-p69.png",
+      "mode": "100644",
+      "blob": "442ab34d43d7b613ccf486de4eca0108a9b22f56",
+      "bytes": 62101,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/work-history/evidence/round6-visual-travailleurs-first-p1.png",
+      "mode": "100644",
+      "blob": "4290adcb68ba435adbd5ac88a47d5c5fd2124a5e",
+      "bytes": 173124,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/work-history/evidence/round6-visual-travailleurs-last-p636.png",
+      "mode": "100644",
+      "blob": "267fb0af44a81fc4dbc6df3176809287f79586e5",
+      "bytes": 29419,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/wpf-r75-scripts/apply_upgrade.py",
+      "mode": "100644",
+      "blob": "3df7cacf3d744f97353292b687b14ac12c742bed",
+      "bytes": 4018,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/wpf-r75-scripts/build-all.ps1",
+      "mode": "100644",
+      "blob": "83f54d92163a98b6083d07310e350664fe99e079",
+      "bytes": 1253,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/wpf-r75-scripts/build-installer.ps1",
+      "mode": "100644",
+      "blob": "1d5d43dc15993e8e9c3a3f53883a51708e8724a0",
+      "bytes": 5114,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/wpf-r75-scripts/build-windows.ps1",
+      "mode": "100644",
+      "blob": "b1230b8d5177473887e1324bc90dd6b0e0edf472",
+      "bytes": 3735,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/wpf-r75-scripts/create_corpus_update.py",
+      "mode": "100644",
+      "blob": "cf192d0bdba8681ebbd721c1e102a38282cbfe91",
+      "bytes": 1576,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/wpf-r75-scripts/installer.iss",
+      "mode": "100644",
+      "blob": "7730a0aaa3fc7c22fbf5bcb794076505ca97ba77",
+      "bytes": 1138,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/wpf-r75-scripts/package_offline.py",
+      "mode": "100644",
+      "blob": "7f0782c5cb9ca284cfdd442678d20e541c5f42c1",
+      "bytes": 2416,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/wpf-r75-scripts/pgk-wpf11.yml",
+      "mode": "100644",
+      "blob": "3bff7edda8b41d5bb4c9a026c043228670cdfdb7",
+      "bytes": 1411,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/wpf-r75-scripts/test_upgrade.py",
+      "mode": "100644",
+      "blob": "2f157ca9a378a95a6d01cbc3ed13568ddd121eb0",
+      "bytes": 2786,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/wpf-r75-scripts/update-corpus.cmd",
+      "mode": "100644",
+      "blob": "2a3d4da0d15e3433925b5ee693e4dd868ae0f6be",
+      "bytes": 161,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/wpf-r75-scripts/update-corpus.ps1",
+      "mode": "100644",
+      "blob": "a7eb03d1d2cb98730b1838074f565139d0e9cfa2",
+      "bytes": 2706,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "history/wpf-r75-scripts/verify_source.py",
+      "mode": "100644",
+      "blob": "9d22b13ff5300a39258e7c092a153ddd52d78529",
+      "bytes": 701,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "installer/PGK.iss",
+      "mode": "100644",
+      "blob": "40928f13447d8dcf73cc5ddfe65af46fc232f1ac",
+      "bytes": 2625,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "installer/languages/Greek.isl",
+      "mode": "100644",
+      "blob": "f7b44437c70506050dd6e4a2398a66b39e884a95",
+      "bytes": 37342,
+      "state": "exact-public"
+    },
+    {
+      "path": "installer/languages/INNO-LICENSE.txt",
+      "mode": "100644",
+      "blob": "3f3deb354d32c36f021454c0ae4730e02ff3b8b8",
+      "bytes": 1490,
+      "state": "exact-public"
+    },
+    {
+      "path": "installer/languages/README.md",
+      "mode": "100644",
+      "blob": "48c6234f7b025c88f5d0f5e7cca12d3f7c64bc8f",
+      "bytes": 306,
+      "state": "exact-public"
+    },
+    {
+      "path": "tests/check_print_contract.py",
+      "mode": "100644",
+      "blob": "47105b435bf38d3048b1214a24c0fe626b7e01e1",
+      "bytes": 1632,
+      "state": "exact-public"
+    },
+    {
+      "path": "tests/check_toc_contract.py",
+      "mode": "100644",
+      "blob": "2cedffd5345e936342d77b0eb82aded9c0d9ced7",
+      "bytes": 840,
+      "state": "exact-public"
+    },
+    {
+      "path": "tests/check_visual_contract.py",
+      "mode": "100644",
+      "blob": "761b197b841a8e15e0c03273d17778cb0b85afab",
+      "bytes": 4668,
+      "state": "exact-public"
+    },
+    {
+      "path": "tests/editorial-adaptive.test.mjs",
+      "mode": "100644",
+      "blob": "65ff2a21ae7d51a158cf5e1bf674d79c075b505e",
+      "bytes": 2058,
+      "state": "exact-public"
+    },
+    {
+      "path": "tests/make_ci_fixture.py",
+      "mode": "100644",
+      "blob": "587a3150fd9423404751236b26b84d940dfdb580",
+      "bytes": 4647,
+      "state": "exact-public"
+    },
+    {
+      "path": "tests/test_corpus_coverage.py",
+      "mode": "100644",
+      "blob": "b15b0b56f5095d08624d0e3ba308097bfd8b73b6",
+      "bytes": 1466,
+      "state": "exact-public"
+    },
+    {
+      "path": "tests/test_incremental_recovery.py",
+      "mode": "100644",
+      "blob": "c8bcb7b18568e2bf821a72fac75d7ba8b8345383",
+      "bytes": 2606,
+      "state": "exact-public"
+    },
+    {
+      "path": "tests/test_materialize_text_corpus.py",
+      "mode": "100644",
+      "blob": "344e364918bb9ac89e9c8a96484067bf4ab7e19d",
+      "bytes": 2162,
+      "state": "exact-public"
+    },
+    {
+      "path": "tests/test_staged_interior.py",
+      "mode": "100644",
+      "blob": "74664bbcd1f5c40c6b7e5304a49f4d4ae607af36",
+      "bytes": 3897,
+      "state": "exact-public"
+    },
+    {
+      "path": "tools/apply_translation_queue.py",
+      "mode": "100644",
+      "blob": "97bee2b1f6d312d951eec714540b61aa700e22ce",
+      "bytes": 9426,
+      "state": "exact-public"
+    },
+    {
+      "path": "tools/audit_editions.py",
+      "mode": "100644",
+      "blob": "5ba7b82b3315660aa9f2a8e4dedb5edf19758c3e",
+      "bytes": 1866,
+      "state": "exact-public"
+    },
+    {
+      "path": "tools/consolidate_recovery.py",
+      "mode": "100644",
+      "blob": "70320e045d5ecf233ecc95e33f48d154dcdf7b30",
+      "bytes": 10039,
+      "state": "exact-public"
+    },
+    {
+      "path": "tools/corpus_coverage.py",
+      "mode": "100644",
+      "blob": "c9de173df48d621f32d4f4056e35a8d5cfd7b8b8",
+      "bytes": 1044,
+      "state": "exact-public"
+    },
+    {
+      "path": "tools/editorial-adaptive-core.mjs",
+      "mode": "100644",
+      "blob": "3ea14e5898cd8ab7e649a708e3b146e9264dd767",
+      "bytes": 3207,
+      "state": "exact-public"
+    },
+    {
+      "path": "tools/editorial-adaptive.mjs",
+      "mode": "100644",
+      "blob": "300d89bdfa9926bc44b6f8fbfc89807a590c7c54",
+      "bytes": 5042,
+      "state": "exact-public"
+    },
+    {
+      "path": "tools/export_completed_editorial_corpus.py",
+      "mode": "100644",
+      "blob": "abc3dae33f68ccc9a6310eb20c322402aa1e6102",
+      "bytes": 10348,
+      "state": "exact-public"
+    },
+    {
+      "path": "tools/finalize_r180.py",
+      "mode": "100644",
+      "blob": "b8fdf6138f07b447aa20231557d78bfe36f58abd",
+      "bytes": 6729,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "tools/illustration-batch-manifest-template.json",
+      "mode": "100644",
+      "blob": "c291f1fd838cecb5b5561cc507d7554950a1fbb7",
+      "bytes": 3776,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "tools/illustration_batch_integrator.py",
+      "mode": "100644",
+      "blob": "3f1d00e855f263e8efbdf7ec5109e0dfe9f67ccd",
+      "bytes": 11191,
+      "state": "exact-public"
+    },
+    {
+      "path": "tools/import_release_data.py",
+      "mode": "100644",
+      "blob": "f9e5d3c9ecf42b00b71f49ac4c6f570fd7fe4d09",
+      "bytes": 1128,
+      "state": "exact-public"
+    },
+    {
+      "path": "tools/integrate_staged_interior.py",
+      "mode": "100644",
+      "blob": "c34951df42e8a49dac9784d04df80bcf91187d02",
+      "bytes": 5480,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "tools/intro/IntroAssets.targets",
+      "mode": "100644",
+      "blob": "4e7cee7ea333b3285fe11edef16d8ab4bd93f2ec",
+      "bytes": 971,
+      "state": "exact-public"
+    },
+    {
+      "path": "tools/intro/README.md",
+      "mode": "100644",
+      "blob": "10bd8388f68b3108038f43031192ac3c44ba8991",
+      "bytes": 1485,
+      "state": "exact-public"
+    },
+    {
+      "path": "tools/intro/master/intro.json",
+      "mode": "100644",
+      "blob": "a7a0204bb25e61efacba712ee4eb7922d3f2e9d8",
+      "bytes": 1538,
+      "state": "exact-public"
+    },
+    {
+      "path": "tools/intro/master/intro.webm",
+      "mode": "100644",
+      "blob": "d29cabfc95db7516679e379f366d1ebcb0202a1b",
+      "bytes": 4731880,
+      "state": "exact-public"
+    },
+    {
+      "path": "tools/materialize_text_corpus.py",
+      "mode": "100644",
+      "blob": "42c09d56f1f6977983ed6322c70a6fd6160e0f05",
+      "bytes": 7042,
+      "state": "exact-public"
+    },
+    {
+      "path": "tools/optimize_presentation_webp.py",
+      "mode": "100644",
+      "blob": "7d0ab423922f0cabc034d171f4157ba1d9c37153",
+      "bytes": 2408,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "tools/pack_corpus.py",
+      "mode": "100644",
+      "blob": "6ed65d0ad11d76f6c0276f3af4a8ecd22fa15638",
+      "bytes": 1413,
+      "state": "exact-public"
+    },
+    {
+      "path": "tools/plan_external_alignment.py",
+      "mode": "100644",
+      "blob": "e64ec8b9fb15b0dd3e6bcc99b509bdb50216eea7",
+      "bytes": 6112,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "tools/prepare_corpus.py",
+      "mode": "100644",
+      "blob": "a34cf4ec832fd45c8004a7ad8e19cebcc2f7ab45",
+      "bytes": 6244,
+      "state": "exact-public"
+    },
+    {
+      "path": "tools/prepare_recovered_visual_bundle.py",
+      "mode": "100644",
+      "blob": "0e8fa78d1242ff874813f6d8d60b765291992852",
+      "bytes": 4101,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "tools/prepare_source_backlog.py",
+      "mode": "100644",
+      "blob": "46bb5e16141d8e191a02d2b888106d010c15cacf",
+      "bytes": 6005,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "tools/prepare_translation_batch.py",
+      "mode": "100644",
+      "blob": "005fb379dd8b5c48501a1349378cef24c5d643a8",
+      "bytes": 3826,
+      "state": "exact-public"
+    },
+    {
+      "path": "tools/publish_text_corpus.sh",
+      "mode": "100644",
+      "blob": "aa228300a950e920aae9141d5ae69ca0754f13d8",
+      "bytes": 1936,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "tools/qa_all.py",
+      "mode": "100644",
+      "blob": "f6df9346905479d1613e0ecf40018bc75782cb7f",
+      "bytes": 2663,
+      "state": "exact-public"
+    },
+    {
+      "path": "tools/recover_corpus_local.py",
+      "mode": "100644",
+      "blob": "6b4e93fd779e543e0cc0cd43d5847b06e0812bfd",
+      "bytes": 12098,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "tools/repair_cercueils_r223.py",
+      "mode": "100644",
+      "blob": "cbd5b7193e141948a7389c698a1d086cfffc6234",
+      "bytes": 5951,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "tools/requirements-build.txt",
+      "mode": "100644",
+      "blob": "f9b1baaaa55dbf462df12ef9b69296024176fc81",
+      "bytes": 28,
+      "state": "exact-public"
+    },
+    {
+      "path": "tools/stage_recovered_backcovers.py",
+      "mode": "100644",
+      "blob": "3358af2ded1f1077df67dccf9c6c7292e80e179d",
+      "bytes": 4496,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "tools/test_plan_external_alignment.py",
+      "mode": "100644",
+      "blob": "addc7c8a1957c2b7d4acd9eb305a2b77403a3abb",
+      "bytes": 2932,
+      "state": "not-exact-public"
+    },
+    {
+      "path": "tools/test_static.py",
+      "mode": "100644",
+      "blob": "196c9afdacf4885006adf84478f92813973d532a",
+      "bytes": 2688,
+      "state": "exact-public"
+    },
+    {
+      "path": "tools/verify_application_corpus.py",
+      "mode": "100644",
+      "blob": "581414e090fc3b2044ce8aac600369f2410b326e",
+      "bytes": 4899,
+      "state": "exact-public"
+    },
+    {
+      "path": "tools/verify_consolidated.py",
+      "mode": "100644",
+      "blob": "5beb5d961de4ebc363e8b6a4ec3496395c7af5e3",
+      "bytes": 1053,
+      "state": "exact-public"
+    },
+    {
+      "path": "tools/verify_exports.py",
+      "mode": "100644",
+      "blob": "6c73a3df985fa71526173b6571041daca2ccd9d9",
+      "bytes": 4542,
+      "state": "exact-public"
+    },
+    {
+      "path": "tools/verify_pdf.py",
+      "mode": "100644",
+      "blob": "07fad541824f8949527acebf96d64d257ce3a8f8",
+      "bytes": 2597,
+      "state": "exact-public"
+    },
+    {
+      "path": "tools/verify_word_office.ps1",
+      "mode": "100644",
+      "blob": "6fa489868e22e067020f1620a2f01b601c9130c3",
+      "bytes": 1802,
+      "state": "not-exact-public"
+    }
+  ],
+  "assets": [
+    {
+      "tag": "v0.8.0-beta",
+      "draft": true,
+      "id": 799102675,
+      "name": "PGK-0.8.0-BETA-R76-Setup-x64.exe",
+      "bytes": 430183904,
+      "digest": "sha256:47be32fed802536c94d039f4127de69aaa9b9977d4f2c8a5a622c74a8849ba28"
+    },
+    {
+      "tag": "v0.8.0-beta",
+      "draft": true,
+      "id": 799102678,
+      "name": "PGK-0.8.0-BETA-R76-Setup-x64.exe.sha256",
+      "bytes": 66,
+      "digest": "sha256:8caf43768241f7f60bc4c272d53e7f707e5f90a37a520e1888b210dfd4c0a517"
+    },
+    {
+      "tag": "data-r260",
+      "draft": false,
+      "id": 822254938,
+      "name": "consolidated-manifest-r260.json",
+      "bytes": 58762,
+      "digest": "sha256:a0d2c511d82fffbc77b6cfe245ce6729c14176edf17f2f0d0731215354c1167a"
+    },
+    {
+      "tag": "data-r260",
+      "draft": false,
+      "id": 822254937,
+      "name": "PGK-R260-data.zip",
+      "bytes": 322818484,
+      "digest": "sha256:9f216e9a61103398598e45fcac3ae24641a353b357dcfd0e9387b418377d9ff0"
+    },
+    {
+      "tag": "data-r260",
+      "draft": false,
+      "id": 822254935,
+      "name": "PGK-R260-translations.zip",
+      "bytes": 24843460,
+      "digest": "sha256:95f8c9ba1c6e2c15f86b70544c8aba87c29ce949454ee4f07974f50ef10f12f7"
+    },
+    {
+      "tag": "data-r259",
+      "draft": false,
+      "id": 822242334,
+      "name": "consolidated-manifest-r259.json",
+      "bytes": 58762,
+      "digest": "sha256:d09db636c5a4f1eb0085fc38c34720e83f03cd54663ab74a4692f50a558831c4"
+    },
+    {
+      "tag": "data-r259",
+      "draft": false,
+      "id": 822242335,
+      "name": "PGK-R259-data.zip",
+      "bytes": 322813734,
+      "digest": "sha256:64fb50dc2d4143b076bd6716193f2b5569382f8479de9e700d46854cdccaacd7"
+    },
+    {
+      "tag": "data-r259",
+      "draft": false,
+      "id": 822242337,
+      "name": "PGK-R259-translations.zip",
+      "bytes": 24838711,
+      "digest": "sha256:698ba52926c42e95947c8b69445389665b80a79e2b496757034adac98ee1464c"
+    },
+    {
+      "tag": "data-r223",
+      "draft": false,
+      "id": 821614660,
+      "name": "consolidated-manifest-r223.json",
+      "bytes": 58762,
+      "digest": "sha256:da364020057bb3dd1ee9571f6c2ac0aacf52616dcda1ce583e9d58f7da2f559d"
+    },
+    {
+      "tag": "data-r223",
+      "draft": false,
+      "id": 821614657,
+      "name": "PGK-R223-data.zip",
+      "bytes": 322299783,
+      "digest": "sha256:4d61019cb72a2ad03b4e88b8c90b5032cfdae8c01536dd425264d706e33f1340"
+    },
+    {
+      "tag": "data-r223",
+      "draft": false,
+      "id": 821614656,
+      "name": "PGK-R223-translations.zip",
+      "bytes": 24324755,
+      "digest": "sha256:309c3742de6e5659cc49a2b7d7b87e96f117708adcd28dcfd8eb798bc7fa98bf"
+    },
+    {
+      "tag": "data-r83",
+      "draft": false,
+      "id": 799347586,
+      "name": "consolidated-manifest-r83.json",
+      "bytes": 58759,
+      "digest": "sha256:3cb038b861bbc554c9b888a7a4b0df8a00a7cb980a13905f13361303aad0c144"
+    },
+    {
+      "tag": "data-r83",
+      "draft": false,
+      "id": 799347589,
+      "name": "PGK-R83-data.zip",
+      "bytes": 319422048,
+      "digest": "sha256:dc356288bd21cebcef92d02dba98cf5c0b26485546898196c99c767c5f1dd558"
+    },
+    {
+      "tag": "data-r83",
+      "draft": false,
+      "id": 799347584,
+      "name": "PGK-R83-translations.zip",
+      "bytes": 21447036,
+      "digest": "sha256:d7264afa1dfc1d9f66a165f3287d1a5a04e59903d63e38f01a5fb99e1677f925"
+    },
+    {
+      "tag": "data-r82",
+      "draft": false,
+      "id": 799332310,
+      "name": "consolidated-manifest-r82.json",
+      "bytes": 58759,
+      "digest": "sha256:d0c379099647cb3b94bbce97de8cce1aba223c94c2b10115a17d59b4f8241883"
+    },
+    {
+      "tag": "data-r82",
+      "draft": false,
+      "id": 799332309,
+      "name": "PGK-R82-data.zip",
+      "bytes": 319406560,
+      "digest": "sha256:3eb36da22fad0ecb93c6caddab3e21b3bb12b48e0336762dcc59eda0315b1d28"
+    },
+    {
+      "tag": "data-r82",
+      "draft": false,
+      "id": 799332311,
+      "name": "PGK-R82-translations.zip",
+      "bytes": 21431547,
+      "digest": "sha256:2a5e6c4c71e42433d054d37577ba750c9c8eb0d65f4a3389627114f4b473628d"
+    },
+    {
+      "tag": "data-r81",
+      "draft": false,
+      "id": 799304112,
+      "name": "consolidated-manifest-r81.json",
+      "bytes": 58759,
+      "digest": "sha256:fcca08990846a2524d7aab631bd7ed3039ee108545330afe1583165a8d0b1765"
+    },
+    {
+      "tag": "data-r81",
+      "draft": false,
+      "id": 799304114,
+      "name": "PGK-R81-data.zip",
+      "bytes": 319381762,
+      "digest": "sha256:70a4b8386b69b27952925ab6a5b57b06caff99fd2a32c018c6f5d1f4828d97e1"
+    },
+    {
+      "tag": "data-r81",
+      "draft": false,
+      "id": 799304110,
+      "name": "PGK-R81-translations.zip",
+      "bytes": 21406748,
+      "digest": "sha256:3c4608fc258741ce982513b9a620eab3ff793c321e1f6798877f3d197a13909d"
+    },
+    {
+      "tag": "data-r80",
+      "draft": false,
+      "id": 799058311,
+      "name": "consolidated-manifest-r80.json",
+      "bytes": 57654,
+      "digest": "sha256:7a9ab0b71f13dbc76ae908e0aeaa045895c4414714fe76634d8a0b3800aff787"
+    },
+    {
+      "tag": "data-r80",
+      "draft": false,
+      "id": 799058309,
+      "name": "PGK-R80-data.zip",
+      "bytes": 319364593,
+      "digest": "sha256:b68803cb11f83557dae98cccc41b1a95ceb207330db1bba27c34e474d8233ffe"
+    },
+    {
+      "tag": "data-r80",
+      "draft": false,
+      "id": 799058308,
+      "name": "PGK-R80-translations.zip",
+      "bytes": 21389564,
+      "digest": "sha256:89e5a50788fe8aebc92ed4fee81e017a017385c1006405c2e01aeee11a82b606"
+    },
+    {
+      "tag": "data-r109",
+      "draft": false,
+      "id": 800454881,
+      "name": "consolidated-manifest-r109.json",
+      "bytes": 58762,
+      "digest": "sha256:8d5c93572719aeea3ecbc9a632caca55713ce966b2b8f03703ea609cca1fcaf0"
+    },
+    {
+      "tag": "data-r109",
+      "draft": false,
+      "id": 800454882,
+      "name": "PGK-R109-data.zip",
+      "bytes": 320106426,
+      "digest": "sha256:841e3132f6d2018aba7460df9d48992d39d832925f45d6a983256e6c33b87557"
+    },
+    {
+      "tag": "data-r109",
+      "draft": false,
+      "id": 800454883,
+      "name": "PGK-R109-translations.zip",
+      "bytes": 22131394,
+      "digest": "sha256:3e296c435042295c8454a6dbc99b83efdb4fd99d8d81f13e81533145b4e933d0"
+    },
+    {
+      "tag": "data-r74",
+      "draft": false,
+      "id": 797087646,
+      "name": "PGK-R74-data.zip",
+      "bytes": 319234184,
+      "digest": "sha256:514851460271c6306a304e6b7c5b735993e0eb1d2e465a50fe7ef50979cf68cf"
+    },
+    {
+      "tag": "archive-opsis-ui",
+      "draft": false,
+      "id": 799002211,
+      "name": "Opsis.UI-ci-pgk-wpf11-r67-29a91b5.bundle",
+      "bytes": 702137,
+      "digest": "sha256:7cd9b755e00007a8fe6c1cf044ae6be61e6e887fc083fbac05f7274365a2fe47"
+    },
+    {
+      "tag": "archive-opsis-ui",
+      "draft": false,
+      "id": 799002160,
+      "name": "PGK-artifact-PGK-R68-FULL-PAYLOAD-SETUP-15026640108.zip",
+      "bytes": 1544835,
+      "digest": "sha256:cb90647283579d1129a999ccdc6df3072bafe88d065adc53180edbb9902ce70b"
+    },
+    {
+      "tag": "archive-opsis-ui",
+      "draft": false,
+      "id": 799002168,
+      "name": "PGK-artifact-PGK-R68-SETUP-QA-LOG-15021394192.zip",
+      "bytes": 1163,
+      "digest": "sha256:b7a82ff6cfe8a18b07144932dc69a0c29d37076b3dd9fd52970f2b671b23b1e9"
+    },
+    {
+      "tag": "archive-opsis-ui",
+      "draft": false,
+      "id": 799002169,
+      "name": "PGK-artifact-PGK-R68-SETUP-QA-LOG-15021504752.zip",
+      "bytes": 877,
+      "digest": "sha256:ed7ef3c48486a0dc78df45589ee631588585898a41d4bacff53b858d16c48d44"
+    },
+    {
+      "tag": "archive-opsis-ui",
+      "draft": false,
+      "id": 799002167,
+      "name": "PGK-artifact-PGK-R68-SETUP-QA-LOG-15022102917.zip",
+      "bytes": 882,
+      "digest": "sha256:21a073bd2215dae8244a6b6311063e5b7667dc7603a5f1f8c35c6d29a1113810"
+    },
+    {
+      "tag": "archive-opsis-ui",
+      "draft": false,
+      "id": 799002164,
+      "name": "PGK-artifact-PGK-R68-SETUP-QA-LOG-15022655956.zip",
+      "bytes": 1159,
+      "digest": "sha256:0755bfbc2208d883916e392d8fd961b7d10a9a450ae9608c7953a8fbb4f9c148"
+    },
+    {
+      "tag": "archive-opsis-ui",
+      "draft": false,
+      "id": 799002189,
+      "name": "PGK-artifact-PGK-R68-SETUP-QA-LOG-15026450392.zip",
+      "bytes": 8662,
+      "digest": "sha256:b101d88aaac0e3b373a7552e93f6bbfb42476cb4f4fa8701e39f895c0a12414d"
+    },
+    {
+      "tag": "archive-opsis-ui",
+      "draft": false,
+      "id": 799002191,
+      "name": "PGK-artifact-PGK-R68-TWO-WORKS-QA-EVIDENCE-15021772402.zip",
+      "bytes": 116650607,
+      "digest": "sha256:7bd8a188e221c2f8322821023414154d24abd8e02d523c8ece3f3c48775b3659"
+    },
+    {
+      "tag": "archive-opsis-ui",
+      "draft": false,
+      "id": 797088757,
+      "name": "PGK-artifact-PGK-R68-TWO-WORKS-QA-EVIDENCE-15022610023.zip",
+      "bytes": 116656149,
+      "digest": "sha256:fe3db67303e4eb4d7f7819f73eb901268e86a7a8dbf7b1b1c86d6fc10eabf9b3"
+    },
+    {
+      "tag": "archive-opsis-ui",
+      "draft": false,
+      "id": 797088749,
+      "name": "PGK-artifact-PGK-R68-WINDOWS-x64-CODE-ONLY-NO-CORPUS-15021971536.zip",
+      "bytes": 67651475,
+      "digest": "sha256:a2e478a77f2f55fab409065efa67994c5d2472eae5f0ec332471d9e3756b878b"
+    },
+    {
+      "tag": "archive-opsis-ui",
+      "draft": false,
+      "id": 799002194,
+      "name": "PGK-artifact-PGK-R68-WINDOWS-x64-TWO-WORKS-QA-ONLY-15021469080.zip",
+      "bytes": 67782850,
+      "digest": "sha256:87abb1cc857100a8c1abe79db2f57bf16e5a82fd7f620a24951288113e20fa5f"
+    },
+    {
+      "tag": "archive-opsis-ui",
+      "draft": false,
+      "id": 797088754,
+      "name": "PGK-artifact-PGK-R68-WINDOWS-x64-TWO-WORKS-QA-ONLY-15021514116.zip",
+      "bytes": 67782851,
+      "digest": "sha256:b6ec9cdeb71adc4af5dd23763cb78e20237fa6853f7c1d92a7372379eceedf2f"
+    },
+    {
+      "tag": "archive-opsis-ui",
+      "draft": false,
+      "id": 797088746,
+      "name": "PGK-artifact-PGK-R70-source-transfer-15135747318.zip",
+      "bytes": 28056,
+      "digest": "sha256:e003b96db401646c1cf32a51d712985f58712b4781258eedf1273e62217e8e31"
+    },
+    {
+      "tag": "archive-opsis-ui",
+      "draft": false,
+      "id": 799002193,
+      "name": "PGK-artifact-PGK-R75-FULL-PAYLOAD-SETUP-15139044846.zip",
+      "bytes": 1544854,
+      "digest": "sha256:8069049cf23c5176e27d5f91db4cb0aea74519dc2d4814d1103243881efd87c0"
+    },
+    {
+      "tag": "archive-opsis-ui",
+      "draft": false,
+      "id": 797088755,
+      "name": "PGK-artifact-PGK-R75-FULL-PAYLOAD-SETUP-15140725952.zip",
+      "bytes": 1544854,
+      "digest": "sha256:a3a6e3a972b564e723cb1459b41e094171921a415589654f7427b452889dd25e"
+    },
+    {
+      "tag": "archive-opsis-ui",
+      "draft": false,
+      "id": 799002197,
+      "name": "PGK-artifact-PGK-R75-SETUP-QA-LOG-15139149605.zip",
+      "bytes": 8986,
+      "digest": "sha256:673ef385e1c4e36bea28fea1af2a8a58735c5cc2944f5cb184201a9360807ade"
+    },
+    {
+      "tag": "archive-opsis-ui",
+      "draft": false,
+      "id": 797088789,
+      "name": "PGK-artifact-PGK-R75-SETUP-QA-LOG-15140671086.zip",
+      "bytes": 9467,
+      "digest": "sha256:83e2ad7bbf63d912602198739a7e53748177a0e2f81ebd89b038b86070e866d2"
+    },
+    {
+      "tag": "archive-opsis-ui",
+      "draft": false,
+      "id": 799002442,
+      "name": "SHA256SUMS.txt",
+      "bytes": 2055,
+      "digest": "sha256:5ea792b4c5f105e9afb92269667109eb430177975d971b0c9470c5423f85980a"
+    }
+  ],
+  "notes": "Inventory is metadata, not content transfer or distribution approval. Files in other branch snapshots need reconciliation. Public main redirects all development."
+}
