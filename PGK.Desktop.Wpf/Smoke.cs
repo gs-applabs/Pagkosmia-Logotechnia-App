@@ -106,7 +106,14 @@ internal static class Smoke
   var frame=new DispatcherFrame();var timer=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(1200)};timer.Tick+=(_,_)=>{timer.Stop();frame.Continue=false;};timer.Start();Dispatcher.PushFrame(frame);
   Check(window.IsLoaded&&window.IsVisible,"Window failed to load");
   ReleaseUpdateWindow.VerifyContract();
-  var receipt=$"WindowLoaded=True;Title={window.Title};elapsedMs={clock.ElapsedMilliseconds};workingSetBytes={Environment.WorkingSet};managedBytes={GC.GetTotalMemory(false)}";
+  var shared=AppDomain.CurrentDomain.GetAssemblies().Where(a=>a.GetName().Name=="Opsis.UI.Wpf").ToArray();
+  Check(shared.Length==1&&shared[0].GetName().Version?.ToString()=="0.6.1.0","Expected exactly one loaded shared Opsis.UI.Wpf");
+  string sharedHash;
+  using(var stream=File.OpenRead(shared[0].Location))
+    sharedHash=Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(stream)).ToLowerInvariant();
+  var expected=Environment.GetEnvironmentVariable("OPSIS_WPF_EXPECTED");
+  if(!string.IsNullOrEmpty(expected))Check(string.Equals(sharedHash,expected,StringComparison.OrdinalIgnoreCase),"Loaded shared WPF bytes differ from certified candidate");
+  var receipt=$"WindowLoaded=True;Title={window.Title};elapsedMs={clock.ElapsedMilliseconds};workingSetBytes={Environment.WorkingSet};managedBytes={GC.GetTotalMemory(false)};OpsisWpfSha256={sharedHash};OpsisWpfMvid={shared[0].ManifestModule.ModuleVersionId}";
   window.Close();return receipt;
  });
 

@@ -100,13 +100,18 @@ jobs:
       - name: Build exact unified application source and verify deployed DLL
         shell: powershell
         run: |
-          dotnet build 'PGK.Desktop.Wpf/PGK.Desktop.Wpf.csproj' -c Release "-p:OpsisWpfDll=$env:OPSIS_WPF_DLL" -p:OpsisWpfCertification=true "-p:OpsisWpfExpectedSha256=$env:OPSIS_WPF_EXPECTED" -m:1 --nologo
+          # Isolated runner only: put the independently verified candidate at
+          # the sole canonical reference path, eliminating same-identity fallback.
+          $canonical = (Resolve-Path PGK.Desktop.Wpf/libs/Opsis.UI.Wpf.dll).Path
+          Copy-Item -LiteralPath $env:OPSIS_WPF_DLL -Destination $canonical -Force
+          if ((Get-FileHash $canonical -Algorithm SHA256).Hash -ne $env:OPSIS_WPF_EXPECTED) { throw 'Staged candidate differs' }
+          dotnet build 'PGK.Desktop.Wpf/PGK.Desktop.Wpf.csproj' -c Release "-p:OpsisWpfDll=$canonical" -p:OpsisWpfCertification=true "-p:OpsisWpfExpectedSha256=$env:OPSIS_WPF_EXPECTED" -m:1 --nologo
           if ($LASTEXITCODE -ne 0) { throw 'Consumer build failed' }
           $dir = (Get-Item 'PGK.Desktop.Wpf/PGK.Desktop.Wpf.csproj').Directory.FullName
           $hash = (Get-FileHash $env:OPSIS_WPF_DLL -Algorithm SHA256).Hash
           $copies = @(Get-ChildItem "$dir/bin/Release" -Recurse -Filter Opsis.UI.Wpf.dll)
           if ($copies.Count -eq 0) { throw 'Missing deployed WPF DLL' }
-          foreach ($copy in $copies) { if ((Get-FileHash $copy.FullName -Algorithm SHA256).Hash -ne $hash) { throw 'Deployed DLL differs' } }
+          foreach ($copy in $copies) { if ((Get-FileHash $copy.FullName -Algorithm SHA256).Hash -ne $hash) { throw "Deployed DLL differs: $($copy.FullName), $((Get-FileHash $copy.FullName -Algorithm SHA256).Hash)" } }
           [ordered]@{source=$env:GITHUB_SHA;sha256=$hash;copies=$copies.Count} | ConvertTo-Json | Set-Content integration-evidence/build.json
       - name: Execute native reader smoke against synthetic fixture
         shell: powershell
@@ -119,6 +124,11 @@ jobs:
             if (!$p.WaitForExit(300000)) { Stop-Process -Id $p.Id -Force; throw "PGK timeout: $gate" }
             if ($p.ExitCode -ne 0) { throw "PGK failed: $gate" }
             "$gate PASS" | Add-Content integration-evidence/pgk-smoke.txt
+            if ($gate -eq '--smoke-ui') {
+              $receipt = Get-Content "$env:TEMP/PGK-WPF-ui-success.txt" -Raw
+              if ($receipt -notmatch ('OpsisWpfSha256=' + $env:OPSIS_WPF_EXPECTED)) { throw 'Missing runtime shared DLL evidence' }
+              $receipt | Add-Content integration-evidence/pgk-smoke.txt
+            }
           }
       - uses: actions/upload-artifact@v4
         if: always()
