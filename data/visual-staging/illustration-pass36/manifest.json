@@ -1,0 +1,233 @@
+{
+  "status": "STAGED_FOR_REVIEW",
+  "targetCorpus": "R260",
+  "minimumInteriorScenesPerBook": 5,
+  "characterReferences": [
+    {
+      "id": "isidore-beautrelet",
+      "name": "Ιζιντόρ Μποτρελέ",
+      "path": "character-references/lupin-aiguille-reference.webp",
+      "repositoryPath": "data/visual-staging/illustration-pass36/assets/character-references/lupin-aiguille-reference.webp",
+      "bytes": 959552,
+      "sha256": "c33d17d8131c939e372b9554517f4fab6b172fd0bc5da2017078c6ce9b647abe",
+      "dimensions": [
+        1024,
+        1452
+      ],
+      "format": "WEBP",
+      "lossless": true,
+      "monochrome": true
+    }
+  ],
+  "books": [
+    {
+      "work": "lupin/aiguille.json",
+      "title": "Η κούφια βελόνα",
+      "author": "Μωρίς Λεμπλάν",
+      "assets": [
+        {
+          "path": "covers/lupin-aiguille.webp",
+          "sha256": "957d24b0f2177ba230265c21754576e43ca5023a241403d19b084cc1743309e5",
+          "bytes": 411918,
+          "role": "frontcover",
+          "dimensions": [
+            1748,
+            2480
+          ],
+          "repositoryPath": "data/visual-staging/cover-review-aiguille/assets/covers/lupin-aiguille.webp"
+        },
+        {
+          "path": "covers/lupin/aiguille-back.webp",
+          "sha256": "61fb884247040504fa5dd2de25582685aa9b889c91e5578dfb60a272a016e069",
+          "bytes": 215516,
+          "role": "backcover",
+          "dimensions": [
+            1748,
+            2480
+          ],
+          "repositoryPath": "data/visual-staging/cover-review-aiguille/assets/covers/lupin/aiguille-back.webp"
+        },
+        {
+          "path": "figures/lupin-aiguille-r.webp",
+          "repositoryPath": "data/visual-staging/illustration-pass36/assets/figures/lupin-aiguille-r.webp",
+          "bytes": 1136848,
+          "sha256": "7e1be106fe810842817c59c5e977eb7842a836ec54494a6f5d517f29aebda7cc",
+          "dimensions": [
+            1024,
+            1452
+          ],
+          "format": "WEBP",
+          "lossless": true,
+          "monochrome": true,
+          "role": "interior",
+          "caption": "Η Ρεμόντ ανοίγει το παράθυρο προς τα ερείπια του αβαείου",
+          "canonical_characters": [
+            "raymonde-de-saint-veran"
+          ],
+          "character_reference": null,
+          "source_evidence": {
+            "chapter": "I",
+            "url": "https://fr.wikisource.org/wiki/L%E2%80%99Aiguille_creuse/I"
+          },
+          "approved": false,
+          "anchor": null,
+          "integration_eligible_provisional": false,
+          "review_flags": [
+            "Source episode checked; application corpus paragraph anchor pending."
+          ],
+          "layout_review": {
+            "sha256": "7e1be106fe810842817c59c5e977eb7842a836ec54494a6f5d517f29aebda7cc",
+            "single_narrative_scene": true,
+            "poster": false,
+            "collage": false,
+            "overlay_text": false
+          }
+        },
+        {
+          "path": "figures/lupin-aiguille-n.webp",
+          "repositoryPath": "data/visual-staging/illustration-pass36/assets/figures/lupin-aiguille-n.webp",
+          "bytes": 1092492,
+          "sha256": "701f41d9e60b2275f60f77bf034cbd1a515f73cb75233f84ebb2fa714cda9b15",
+          "dimensions": [
+            1024,
+            1452
+          ],
+          "format": "WEBP",
+          "lossless": true,
+          "monochrome": true,
+          "role": "interior",
+          "caption": "Ο Μποτρελέ επισκέπτεται τον συμβολαιογράφο του Εγκυζόν",
+          "canonical_characters": [
+            "isidore-beautrelet"
+          ],
+          "character_reference": "data/visual-staging/illustration-pass36/assets/character-references/lupin-aiguille-reference.webp",
+          "source_evidence": {
+            "chapter": "VI",
+            "url": "https://fr.wikisource.org/wiki/L%E2%80%99Aiguille_creuse/VI"
+          },
+          "approved": false,
+          "anchor": null,
+          "integration_eligible_provisional": false,
+          "review_flags": [
+            "Source episode checked; application corpus paragraph anchor pending."
+          ],
+          "layout_review": {
+            "sha256": "701f41d9e60b2275f60f77bf034cbd1a515f73cb75233f84ebb2fa714cda9b15",
+            "single_narrative_scene": true,
+            "poster": false,
+            "collage": false,
+            "overlay_text": false
+          }
+        },
+        {
+          "path": "figures/lupin-aiguille-s.webp",
+          "repositoryPath": "data/visual-staging/illustration-pass36/assets/figures/lupin-aiguille-s.webp",
+          "bytes": 1171680,
+          "sha256": "657d72fed6dd16bfc07c1508fedf6fb486f2f29eaaedc460d710465d0a67cf2e",
+          "dimensions": [
+            1024,
+            1452
+          ],
+          "format": "WEBP",
+          "lossless": true,
+          "monochrome": true,
+          "role": "interior",
+          "caption": "Ο βοσκός δίνει στον Μποτρελέ το κρίσιμο στοιχείο",
+          "canonical_characters": [
+            "isidore-beautrelet"
+          ],
+          "character_reference": "data/visual-staging/illustration-pass36/assets/character-references/lupin-aiguille-reference.webp",
+          "source_evidence": {
+            "chapter": "VIII",
+            "url": "https://fr.wikisource.org/wiki/L%E2%80%99Aiguille_creuse/VIII"
+          },
+          "approved": false,
+          "anchor": null,
+          "integration_eligible_provisional": false,
+          "review_flags": [
+            "Source episode checked; application corpus paragraph anchor pending."
+          ],
+          "layout_review": {
+            "sha256": "657d72fed6dd16bfc07c1508fedf6fb486f2f29eaaedc460d710465d0a67cf2e",
+            "single_narrative_scene": true,
+            "poster": false,
+            "collage": false,
+            "overlay_text": false
+          }
+        },
+        {
+          "path": "figures/lupin-aiguille-c.webp",
+          "repositoryPath": "data/visual-staging/illustration-pass36/assets/figures/lupin-aiguille-c.webp",
+          "bytes": 1140044,
+          "sha256": "ac00428605d75531aeaec9eddebe0ad1271c7a4413dc91d01cabe30e5a82d175",
+          "dimensions": [
+            1024,
+            1452
+          ],
+          "format": "WEBP",
+          "lossless": true,
+          "monochrome": true,
+          "role": "interior",
+          "caption": "Ο Μποτρελέ παρατηρεί τη Βελόνα από τον γκρεμό",
+          "canonical_characters": [
+            "isidore-beautrelet"
+          ],
+          "character_reference": "data/visual-staging/illustration-pass36/assets/character-references/lupin-aiguille-reference.webp",
+          "source_evidence": {
+            "chapter": "IX",
+            "url": "https://fr.wikisource.org/wiki/L%E2%80%99Aiguille_creuse/IX"
+          },
+          "approved": false,
+          "anchor": null,
+          "integration_eligible_provisional": false,
+          "review_flags": [
+            "Source episode checked; application corpus paragraph anchor pending."
+          ],
+          "layout_review": {
+            "sha256": "ac00428605d75531aeaec9eddebe0ad1271c7a4413dc91d01cabe30e5a82d175",
+            "single_narrative_scene": true,
+            "poster": false,
+            "collage": false,
+            "overlay_text": false
+          }
+        },
+        {
+          "path": "figures/lupin-aiguille-d.webp",
+          "repositoryPath": "data/visual-staging/illustration-pass36/assets/figures/lupin-aiguille-d.webp",
+          "bytes": 1121464,
+          "sha256": "dd0e3881716180062f90ee5a4ac9c1719011e747bc90cc9b0db10f9899e7efd1",
+          "dimensions": [
+            1024,
+            1452
+          ],
+          "format": "WEBP",
+          "lossless": true,
+          "monochrome": true,
+          "role": "interior",
+          "caption": "Ο Μποτρελέ ξεδιπλώνει το έγγραφο στο ξενοδοχείο",
+          "canonical_characters": [
+            "isidore-beautrelet"
+          ],
+          "character_reference": "data/visual-staging/illustration-pass36/assets/character-references/lupin-aiguille-reference.webp",
+          "source_evidence": {
+            "chapter": "IX",
+            "url": "https://fr.wikisource.org/wiki/L%E2%80%99Aiguille_creuse/IX"
+          },
+          "approved": false,
+          "anchor": null,
+          "integration_eligible_provisional": false,
+          "review_flags": [
+            "Source episode checked; application corpus paragraph anchor pending."
+          ],
+          "layout_review": {
+            "sha256": "dd0e3881716180062f90ee5a4ac9c1719011e747bc90cc9b0db10f9899e7efd1",
+            "single_narrative_scene": true,
+            "poster": false,
+            "collage": false,
+            "overlay_text": false
+          }
+        }
+      ]
+    }
+  ]
+}

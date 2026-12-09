@@ -1,0 +1,98 @@
+{
+  "status": "STAGED_FOR_REVIEW",
+  "targetCorpus": "R260",
+  "books": [
+    {
+      "work": "lupin/demeure.json",
+      "title": "Το μυστηριώδες αρχοντικό",
+      "author": "Μωρίς Λεμπλάν",
+      "assets": [
+        {
+          "role": "frontcover",
+          "path": "covers/lupin-demeure.webp",
+          "bytes": 402254,
+          "sha256": "4cd51edf02df37974e10452eda1f9416bf59c02fff87bc926a1c662fbb55209d",
+          "dimensions": [
+            1748,
+            2480
+          ],
+          "format": "WEBP"
+        },
+        {
+          "role": "interior",
+          "path": "figures/lupin-demeure-scene.webp",
+          "bytes": 1115602,
+          "sha256": "cd32dcc01f12749f236ad6731dc37d7a751dfd23088b2b9fa014ce9c3f0c7b6e",
+          "dimensions": [
+            1024,
+            1452
+          ],
+          "format": "WEBP",
+          "caption": "Η νεαρή γυναίκα δίπλα στην ανοιχτή κοσμηματοθήκη",
+          "lossless": true,
+          "monochrome": true,
+          "anchor": null,
+          "approved": false,
+          "scene_accuracy_reviewed": false,
+          "integration_eligible_provisional": false,
+          "review_flags": [
+            "Requires comparison to the exact corpus passage and verified paragraph anchor."
+          ],
+          "layout_review": {
+            "sha256": "cd32dcc01f12749f236ad6731dc37d7a751dfd23088b2b9fa014ce9c3f0c7b6e",
+            "single_narrative_scene": true,
+            "poster": false,
+            "collage": false,
+            "overlay_text": false
+          }
+        }
+      ]
+    },
+    {
+      "work": "lupin/yeux.json",
+      "title": "Η δεσποινίς με τα πράσινα μάτια",
+      "author": "Μωρίς Λεμπλάν",
+      "assets": [
+        {
+          "role": "frontcover",
+          "path": "covers/lupin-yeux.webp",
+          "bytes": 211242,
+          "sha256": "608b6dbd3ebc258bff96763d13789b21c1af9334e83970e34e9d22b613232bd9",
+          "dimensions": [
+            1748,
+            2480
+          ],
+          "format": "WEBP"
+        },
+        {
+          "role": "interior",
+          "path": "figures/lupin-yeux-scene.webp",
+          "bytes": 1121920,
+          "sha256": "7ac096dac853ec6fc864af5980c512d864bcaceed053013ab4717a9483e2dbd9",
+          "dimensions": [
+            1024,
+            1452
+          ],
+          "format": "WEBP",
+          "caption": "Μια συνάντηση στον διάδρομο του τρένου",
+          "lossless": true,
+          "monochrome": true,
+          "anchor": null,
+          "approved": false,
+          "scene_accuracy_reviewed": false,
+          "integration_eligible_provisional": false,
+          "review_flags": [
+            "Requires comparison to the exact corpus passage and verified paragraph anchor."
+          ],
+          "layout_review": {
+            "sha256": "7ac096dac853ec6fc864af5980c512d864bcaceed053013ab4717a9483e2dbd9",
+            "single_narrative_scene": true,
+            "poster": false,
+            "collage": false,
+            "overlay_text": false
+          }
+        }
+      ]
+    }
+  ]
+}
