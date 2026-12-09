@@ -1,0 +1,57 @@
+{
+  "schema": "pgk-visual-staging-checkpoint-v1",
+  "pass": 16,
+  "date": "2026-11-29",
+  "status": "STAGED_NOT_INTEGRATED",
+  "observedSourceCommit": "1852471ab5d99d55b8d6bcbcf2d700165b198002",
+  "counts": {
+    "backcovers": 113,
+    "synopsisParagraphs": 226,
+    "frontcovers": 10,
+    "interiorCandidates": 2,
+    "reviewOnly": 2,
+    "totalUniqueWebp": 127
+  },
+  "audit": {
+    "sha256Verified": true,
+    "decoded": true,
+    "dimensionsVerified": true
+  },
+  "newWork": "lupin/milliards.json",
+  "frontcover": {
+    "path": "covers/lupin-milliards.webp",
+    "sha256": "82796f5038ad62cbb2fb06568ba20be922559cdce2541595fcd333a515f81593",
+    "dimensions": [
+      1748,
+      2480
+    ],
+    "sourceDimensions": [
+      1055,
+      1491
+    ]
+  },
+  "backcover": {
+    "path": "covers/lupin/milliards-back.webp",
+    "sha256": "43a6e6c7d691def3a8b80aa41881de936279e8dfd92020882a4b40448b9c5b50",
+    "supersedes": "9dc1a5b4b873115e0c3a31d8a3ccf956fac8413ef4bf752daca7258ceace68a2",
+    "synopsis": [
+      "Στη Νέα Υόρκη, η νεαρή Πατρίσια, βοηθός του εκδότη Τζέιμς Μακ Άλερμι, δέχεται μια βίαιη επίθεση και σώζεται από έναν μυστηριώδη άντρα. Ο θάνατος του εργοδότη της την παρακινεί να ταξιδέψει στη Γαλλία, όπου αναζητά την αλήθεια πίσω από την υπόθεση.",
+      "Στο επίκεντρο του μυστηρίου βρίσκεται η τεράστια περιουσία του Αρσέν Λουπέν, την οποία εποφθαλμιούν αδίστακτοι αντίπαλοι. Με την Πατρίσια να εμπλέκεται όλο και βαθύτερα στην περιπέτεια, ο τζέντλεμαν διαρρήκτης καλείται να υπερασπιστεί τα μυστικά και τα δισεκατομμύριά του σε μια σύγκρουση γεμάτη εκπλήξεις."
+    ],
+    "sources": [
+      "https://www.culturetheque.com/fr/arsene-lupin-les-milliards-darsene-lupin",
+      "https://www.bnfa.fr/livre?biblionumber=21601"
+    ]
+  },
+  "localDelta": {
+    "name": "PGK-Pass16-Visual-Delta.zip",
+    "sha256": "310fd22eed380d6206efb7a2076f3ea9867d959a9a983c251d5cf16ed4abfb4d"
+  },
+  "binaryTransfer": false,
+  "limitations": [
+    "Symbolic cover, not a literal scene.",
+    "Full corpus correspondence to all 29 original serial installments not verified.",
+    "No production integration."
+  ],
+  "nextWork": "lupin/comtesse.json"
+}

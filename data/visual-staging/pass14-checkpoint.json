@@ -1,0 +1,81 @@
+{
+  "schema": "pgk-visual-staging-checkpoint-v1",
+  "pass": 14,
+  "date": "2026-11-29",
+  "status": "STAGED_NOT_INTEGRATED",
+  "corpus": "data-r180",
+  "observedSourceCommit": "e946ae1ae85da207e23afe04a6f303dc89fb5d7b",
+  "verifiedLocalInventory": {
+    "backcovers": 113,
+    "synopsisParagraphs": 226,
+    "frontcovers": 8,
+    "interiorCandidates": 2,
+    "reviewOnly": 2,
+    "totalUniqueWebp": 125,
+    "sha256Verified": true,
+    "decoded": true,
+    "dimensionsVerified": true
+  },
+  "frontcoverWorks": [
+    {
+      "work": "lupin/barnett.json",
+      "asset": "covers/lupin-barnett.webp"
+    },
+    {
+      "work": "lupin/aiguille.json",
+      "asset": "covers/lupin-aiguille.webp"
+    },
+    {
+      "work": "lupin/barre.json",
+      "asset": "covers/lupin-barre.webp"
+    },
+    {
+      "work": "lupin/theatre.json",
+      "asset": "covers/lupin-theatre.webp"
+    },
+    {
+      "work": "lupin/demeure.json",
+      "asset": "covers/lupin-demeure.webp"
+    },
+    {
+      "work": "lupin/victor.json",
+      "asset": "covers/lupin-victor.webp"
+    },
+    {
+      "work": "lupin/yeux.json",
+      "asset": "covers/lupin-yeux.webp"
+    },
+    {
+      "work": "lupin/vengeance.json",
+      "asset": "covers/lupin-vengeance.webp"
+    }
+  ],
+  "latestAsset": {
+    "work": "lupin/vengeance.json",
+    "path": "covers/lupin-vengeance.webp",
+    "sha256": "ecfe9be86c0807c14bd6db79ac5d4032d0c03dc53aced96f7c4311f4b5b9f5a8",
+    "dimensions": [
+      1748,
+      2480
+    ],
+    "sourceDimensions": [
+      1055,
+      1491
+    ],
+    "bytes": 1019526,
+    "status": "candidate"
+  },
+  "localDelta": {
+    "name": "PGK-Pass14-Visual-Delta.zip",
+    "sha256": "52c9641d22c20819b71bc3aabc5a129d7ed2e9d9992dd598a3008ca988c5919a",
+    "manifestSha256": "c10f4daaead6d5c5127926c9da9be469cc3b6575e9bd1ecfec445151396cd368",
+    "availableInRepository": false
+  },
+  "remaining": [
+    "Transfer actual binary WebP assets and complete manifest; checkpoint is not a binary transfer.",
+    "Verify against current corpus; preserve all existing covers and text.",
+    "Finish missing covers and anchored interior illustrations; exclude review-only art.",
+    "Regenerate exports and index only after successful integration."
+  ],
+  "nextWork": "lupin/retour.json"
+}
