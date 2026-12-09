@@ -105,6 +105,7 @@ internal static class Smoke
   var clock=Stopwatch.StartNew();var window=new MainWindow(repo,Path.Combine(dir,"reader.json"));window.Show();
   var frame=new DispatcherFrame();var timer=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(1200)};timer.Tick+=(_,_)=>{timer.Stop();frame.Continue=false;};timer.Start();Dispatcher.PushFrame(frame);
   Check(window.IsLoaded&&window.IsVisible,"Window failed to load");
+  ReleaseUpdateWindow.VerifyContract();
   var receipt=$"WindowLoaded=True;Title={window.Title};elapsedMs={clock.ElapsedMilliseconds};workingSetBytes={Environment.WorkingSet};managedBytes={GC.GetTotalMemory(false)}";
   window.Close();return receipt;
  });
