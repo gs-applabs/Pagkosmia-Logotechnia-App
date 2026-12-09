@@ -12,6 +12,8 @@ using Microsoft.Win32;
 namespace PGK.Desktop.Wpf;
 public partial class MainWindow : Window
 {
+    private void OpenReleaseUpdates(object sender, RoutedEventArgs e) => new ReleaseUpdateWindow(this).ShowDialog();
+
  readonly LibraryRepository repo; readonly ReaderState state; readonly DispatcherTimer debounce; readonly Dictionary<string,Session> sessions=new();
  Work[] filtered=[]; Session? current; int page; bool ready, updating, focus, rendering; CancellationTokenSource? searchCancel;
  const int LibraryPage=20,ReaderPage=50,MaxTabs=12;
