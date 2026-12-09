@@ -2,7 +2,7 @@
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gs-applabs/gs-applabs/main/assets/buttons/beta-dark.svg"/><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/gs-applabs/gs-applabs/main/assets/buttons/beta-light.svg"/><img src="https://raw.githubusercontent.com/gs-applabs/gs-applabs/main/assets/buttons/beta-light.svg" alt="Beta — content in progress" width="230"/></picture></p>
 
-**BETA · Συνεχής ενσωμάτωση περιεχομένου / Content in continuous development.** Public application code only; no corpus or released installer is provided here.
+**BETA · Συνεχής ενσωμάτωση περιεχομένου / Content in continuous development.** Canonical public application and editorial tooling; book content is separately reviewed before redistribution.
 
 # ΠΑΓΚΟΣΜΙΑ ΛΟΓΟΤΕΧΝΙΑ · 0.8.0 BETA
 
@@ -10,9 +10,9 @@
 
 *A WPF / .NET 11 offline reader for world literature: parallel reading, six themes, local annotations and A5 book exports.*
 
-**Εδώ υπάρχει μόνο ο κώδικας της εφαρμογής.** Η βιβλιοθήκη (κείμενα, μεταφράσεις, εξώφυλλα και εικόνες) δεν περιλαμβάνεται και δεν διατίθεται από αυτό το αποθετήριο.
+**Εδώ ενοποιείται ο κώδικας εφαρμογής και τα εργαλεία βιβλιοθήκης.** Τα πραγματικά κείμενα, μεταφράσεις και εικόνες εισάγονται από ρητά επιλεγμένο τοπικό φάκελο και δεν δημοσιεύονται αυτόματα.
 
-*This repository holds the application code only. No books, translations or artwork are included.*
+*The unified repository holds application code and editorial tooling. Real content is separate until its redistribution rights and exact bytes are reviewed.*
 
 <p align="center"><a href="docs/PRODUCT-EL.md">Ελληνικά</a> · <a href="docs/PRODUCT-EN.md">English</a></p>
 
@@ -29,6 +29,18 @@ python -m pip install -r tools/requirements-build.txt
 ```
 
 Το αποτέλεσμα είναι δοκιμαστικός installer που δεν προορίζεται για διανομή.
+
+## Ενοποιημένη ανάπτυξη / Unified development
+
+Ο ενεργός στόχος βιβλιοθήκης είναι R376 πάνω στο επακριβώς κλειδωμένο R260. Το 128.919/128.919 αποτελεί στόχο επαλήθευσης πραγματικών χωρίων, όχι βεβαίωση ολοκληρωμένης φιλολογικής επιμέλειας.
+
+Για τοπική δοκιμή με πραγματική βιβλιοθήκη, χωρίς διανεμητέο installer:
+
+```powershell
+.\Build-Windows.ps1 -EditorialQA -EditorialDataDirectory "D:\PGK-data" -CorpusDirectory "D:\PGK-R260"
+```
+
+[Οδηγός ενοποίησης και δικαιωμάτων](docs/CORPUS-DISTRIBUTION-EL.md).
 
 ## Τεκμηρίωση
 - [Build](docs/BUILD-EL.md)

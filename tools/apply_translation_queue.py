@@ -30,10 +30,11 @@ def safe_name(name):
     return name
 
 
-def apply(z, pinned, patches, check_expected=True):
+def apply(z, pinned, patches, check_expected=True, *, initial_changed=None, initial_revision=None):
     """Return changed files and exact counts; source bytes checked before first access."""
     files = pinned['files']
-    changed = {}
+    require((initial_changed is None) == (initial_revision is None), 'Incomplete replay state')
+    changed = dict(initial_changed or {})
     def read(name):
         safe_name(name)
         if name in changed:
@@ -41,7 +42,7 @@ def apply(z, pinned, patches, check_expected=True):
         raw = z.read(name)
         require(name in files and digest(raw) == files[name], f'Base hash mismatch: {name}')
         return json.loads(raw)
-    rev = pinned['corpus']
+    rev = initial_revision if initial_revision is not None else pinned['corpus']
     n = 0
     for p in patches:
         require(p['baseRevision'] == rev, f'Unexpected patch parent: {p["revision"]}')

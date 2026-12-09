@@ -30,6 +30,15 @@
   <ItemGroup>
     <Content Include="Data\Corpus\**\*" Link="Corpus\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
+  <!-- Optional local editorial recovery; never imported from a private checkout implicitly. -->
+  <ItemGroup Condition="'$(PGKEditorialDataDir)' != '' And '$(PGKCorpusMaterialized)' != 'true' And !Exists('Data\Corpus\CI-FIXTURE.txt')">
+    <_PGKRecovery Include="$(PGKEditorialDataDir)\translation-recovery\R*.json" />
+    <Content Include="@(_PGKRecovery)" Link="Corpus\TranslationUpdates\%(Filename)%(Extension)" CopyToOutputDirectory="Always" CopyToPublishDirectory="Always" />
+    <Content Include="$(PGKEditorialDataDir)\github-translation-sync.json" Link="Corpus\TranslationUpdates\checkpoint.json" CopyToOutputDirectory="Always" CopyToPublishDirectory="Always" />
+  </ItemGroup>
+  <Target Name="RequireEditorialCheckpoint" BeforeTargets="PrepareForBuild" Condition="'$(PGKEditorialDataDir)' != '' And '$(PGKCorpusMaterialized)' != 'true' And !Exists('Data\Corpus\CI-FIXTURE.txt')">
+    <Error Condition="!Exists('$(PGKEditorialDataDir)\github-translation-sync.json') Or '@(_PGKRecovery)' == ''" Text="Explicit editorial data requires the canonical checkpoint and recovery files." />
+  </Target>
   <Target Name="RequireCorpus" BeforeTargets="PrepareForBuild">
     <Error Condition="!Exists('Data\Corpus\wpf-index.json')" Text="Missing Data\Corpus. Run tools/import_release_data.py (real library) or tests/make_ci_fixture.py (CI only)." />
   </Target>

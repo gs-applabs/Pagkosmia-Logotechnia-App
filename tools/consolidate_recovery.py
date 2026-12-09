@@ -80,16 +80,40 @@ def reconcile(reader, root, pinned):
             require(isinstance(c['el'],str) and c['el'].strip(), 'Empty recovery translation')
             require(c.get('source_sha256',h) == h, 'Recovery source hash mismatch')
             c['source_sha256'] = h
+        # Minimal recovery drafts may omit editorial metadata. Derive only
+        # absent fields from the verified canonical book and contiguous range.
+        # Explicit metadata remains subject to apply()'s strict validation.
+        if 'progress' not in patch:
+            aligned = w['GreekAligned'] + len(edits)
+            total = w['OriginalBlocks']
+            patch['progress'] = {
+                'round': patch['revision'],
+                'scope': rows[0]['id'] + ' through ' + rows[-1]['id'],
+                'translatedSourceBlocks': aligned,
+                'totalSourceBlocks': total,
+                'remainingSourceBlocks': total - aligned,
+                'nextUntranslatedId': missing[len(edits)]['id'] if len(edits) < len(missing) else None,
+                'notAnEditorialCertification': True,
+            }
+        if 'editorialNote' not in patch:
+            patch['editorialNote'] = 'Μεταφραστικό προσχέδιο. Εκκρεμεί τελική φιλολογική επιμέλεια.'
         # All preceding expectedFiles were independently checked already. Derive only
         # the new expected output, then immediately reapply with every hash enforced.
-        trial, newrev, _ = apply(reader, pinned, official + recovered + [patch], check_expected=False)
+        trial, newrev, _ = apply(reader, pinned, [patch], check_expected=False,
+                                 initial_changed=changed, initial_revision=rev)
         touched = [name, name.split('/')[0]+'/catalogue.json', 'wpf-index.json', 'wpf-inventory.json']
         expected = {k:digest(trial[k]) for k in touched}
         require(patch.get('expectedFiles',expected) == expected, 'Existing recovery output hash mismatch')
         patch['expectedFiles'] = expected
         recovered.append(patch)
-        changed, rev, count = apply(reader, pinned, official + recovered)
-        require(rev == newrev and changed == trial, 'Recovery replay mismatch')
+        checked, checked_rev, added = apply(reader, pinned, [patch],
+                                            initial_changed=changed, initial_revision=rev)
+        require(checked_rev == newrev and checked == trial, 'Recovery replay mismatch')
+        changed, rev = checked, checked_rev
+        count += added
+    # Independently replay the entire chain once from the immutable base.
+    replay, replay_rev, replay_count = apply(reader, pinned, official + recovered)
+    require((replay, replay_rev, replay_count) == (changed, rev, count), 'Full replay mismatch')
     counts = read('wpf-inventory.json')['Counts']
     require(counts['originalBlocks'] == q['originalBlocks'], 'Original count changed')
     require(counts['alignedGreekBlocks'] == q['alignedGreekBlocks'] + sum(len(p['changes']) for p in recovered), 'Recovery count mismatch')
