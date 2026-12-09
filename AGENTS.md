@@ -1,0 +1,9 @@
+# PGK — single canonical repository (owner decision, 2026-12-09)
+
+Canonical repository: https://github.com/gs-applabs/Pagkosmia-Logotechnia-App
+
+All new application, translation, editorial, illustration, corpus and installer work must read this public repository and its latest active development branches. Inspect main and integration/full-public-corpus before starting, reconcile exact HEADs and avoid duplicated work. Do not write new content or code to the former private repository. It is a temporary migration source only, not a second development engine.
+
+Preserve R260 base and R376 target, exact block IDs, source hashes and all editorial status, including pending independent reviews. No invented certification. Migrate original files, translations, images, historical data and release assets with verified byte hashes and appropriate distribution rights. Keep non-redistributable third-party data or sensitive Git history in a secure local archive rather than publishing it. Do not delete the migration source before complete inventory, verified remote readback and recoverable local backup.
+
+For all parallel ChatGPT / Claude Code sessions: use this repository URL and this file as the shared handoff; old links to the private repository are historical evidence only. Private source access is permitted solely for migration and verification of missing data. No separate app, updater or build engine.

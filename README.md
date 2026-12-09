@@ -10,9 +10,9 @@
 
 *A WPF / .NET 11 offline reader for world literature: parallel reading, six themes, local annotations and A5 book exports.*
 
-**Εδώ ενοποιείται ο κώδικας εφαρμογής και τα εργαλεία βιβλιοθήκης.** Τα πραγματικά κείμενα, μεταφράσεις και εικόνες εισάγονται από ρητά επιλεγμένο τοπικό φάκελο και δεν δημοσιεύονται αυτόματα.
+**Μοναδικό ενεργό αποθετήριο για εφαρμογή, μεταφράσεις, επιμέλεια, εικονογραφήσεις και corpus.** Η πλήρης μεταφορά από το παλαιό ιδιωτικό αποθετήριο βρίσκεται σε εξέλιξη στον κλάδο `integration/full-public-corpus`. Η διανομή περιεχομένου απαιτεί έλεγχο δικαιωμάτων και ακεραιότητας. [Κοινές οδηγίες όλων των συνεδριών](AGENTS.md).
 
-*The unified repository holds application code and editorial tooling. Real content is separate until its redistribution rights and exact bytes are reviewed.*
+*This is the sole active repository for the application and all editorial and corpus work. The old private repository is a temporary migration source only. Redistribution remains subject to rights and exact-byte review.*
 
 <p align="center"><a href="docs/PRODUCT-EL.md">Ελληνικά</a> · <a href="docs/PRODUCT-EN.md">English</a></p>
 
