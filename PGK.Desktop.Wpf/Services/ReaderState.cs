@@ -12,13 +12,68 @@ public sealed class ReaderState
  public string? ActiveWork{get;set;}
  public List<PersonalHighlight> Highlights{get;set;}=new();public List<string> OpenTabs{get;set;}=new();public Dictionary<string,string> Modes{get;set;}=new();
  internal static string PathName=>Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"PagkosmiaLogotechnia","reader.json");
+ internal const int MaximumStateBytes=16*1024*1024;
+ static readonly object SaveGate=new();
+ static byte[] ReadBounded(string path)
+ {
+  using var input=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read);
+  if(input.Length>MaximumStateBytes)throw new InvalidDataException("Reader profile exceeds 16 MiB.");
+  using var output=new MemoryStream();
+  var buffer=new byte[8192];
+  int read;
+  while((read=input.Read(buffer,0,buffer.Length))!=0)
+  {
+   if(output.Length+read>MaximumStateBytes)throw new InvalidDataException("Reader profile exceeds 16 MiB.");
+   output.Write(buffer,0,read);
+  }
+  return output.ToArray();
+ }
+ static ReaderState? Parse(byte[] bytes)
+ {
+  using var stream=new MemoryStream(bytes,false);
+  using var reader=new StreamReader(stream,Encoding.UTF8,true);
+  return JsonSerializer.Deserialize<ReaderState>(reader.ReadToEnd());
+ }
  public static ReaderState Load()=>LoadAt(PathName);
- internal static ReaderState LoadAt(string path){foreach(var file in new[]{path,path+".bak"}){try{var state=JsonSerializer.Deserialize<ReaderState>(File.ReadAllText(file));if(state!=null){state.Normalize();return state;}}catch(IOException){}catch(JsonException){}catch(UnauthorizedAccessException){}}return new();}
+ internal static ReaderState LoadAt(string path)
+ {
+  lock(SaveGate)
+  {
+   foreach(var file in new[]{path,path+".bak"})
+   {
+    try{var state=Parse(ReadBounded(file));if(state!=null){state.Normalize();return state;}}
+    catch(IOException){}catch(JsonException){}catch(UnauthorizedAccessException){}
+   }
+   return new();
+  }
+ }
  void Normalize(){Positions??=new();Favorites??=new();Bookmarks??=new();History??=new();Notes??=new();Collections??=new();Highlights??=new();OpenTabs??=new();Modes??=new();Font=string.IsNullOrWhiteSpace(Font)?"Georgia":Font;FontSize=double.IsFinite(FontSize)?Math.Clamp(FontSize,12,36):19;LineHeight=double.IsFinite(LineHeight)?Math.Clamp(LineHeight,FontSize,70):28;Margin=double.IsFinite(Margin)?Math.Clamp(Margin,8,80):32;}
  public void Save()=>SaveAt(PathName);
- internal void SaveAt(string path){Directory.CreateDirectory(Path.GetDirectoryName(path)!);var bytes=JsonSerializer.SerializeToUtf8Bytes(this);if(File.Exists(path)&&File.ReadAllBytes(path).AsSpan().SequenceEqual(bytes))return;var tmp=path+"."+Guid.NewGuid()+".tmp";try{using(var f=new FileStream(tmp,FileMode.CreateNew,FileAccess.Write,FileShare.None)){f.Write(bytes);f.Flush(true);}if(File.Exists(path)){
- // Do not replace a good backup with a corrupt primary after recovery.
- bool valid=false;try{valid=JsonSerializer.Deserialize<ReaderState>(File.ReadAllText(path))!=null;}catch(JsonException){}if(valid)File.Replace(tmp,path,path+".bak",true);else File.Move(tmp,path,true);
- }else File.Move(tmp,path);}finally{if(File.Exists(tmp))File.Delete(tmp);}}
+ internal void SaveAt(string path)
+ {
+  lock(SaveGate)
+  {
+   Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+   var bytes=JsonSerializer.SerializeToUtf8Bytes(this);
+   if(bytes.Length>MaximumStateBytes)throw new InvalidDataException("Reader profile exceeds 16 MiB; existing data preserved.");
+   // Refuse to overwrite an oversized primary. The user can preserve it separately.
+   byte[]? previous=File.Exists(path)?ReadBounded(path):null;
+   if(previous!=null&&previous.AsSpan().SequenceEqual(bytes))return;
+   var tmp=path+"."+Guid.NewGuid()+".tmp";
+   try
+   {
+    using(var f=new FileStream(tmp,FileMode.CreateNew,FileAccess.Write,FileShare.None)){f.Write(bytes);f.Flush(true);}
+    if(previous!=null)
+    {
+     bool valid=false;try{valid=Parse(previous)!=null;}catch(JsonException){}
+     if(!ReadBounded(path).AsSpan().SequenceEqual(previous))
+      throw new IOException("Reader profile changed during save; existing data preserved.");
+     if(valid)File.Replace(tmp,path,path+".bak",true);else File.Move(tmp,path,true);
+    }
+    else File.Move(tmp,path);
+   }
+   finally{if(File.Exists(tmp))File.Delete(tmp);}
+  }
+ }
  public static string Hash(Block b)=>Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(b.Original+"\n"+b.Greek+"\n"+b.English)));
 }

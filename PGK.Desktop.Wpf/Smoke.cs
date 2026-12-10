@@ -119,8 +119,16 @@ internal static class Smoke
 
  static string Reader(LibraryRepository repo)=>Temporary(dir=>
  {
+  var protection=Path.Combine(dir,"reader-protection.json");
+  var state=new ReaderState{FontSize=23};
+  state.SaveAt(protection);
+  File.Copy(protection,protection+".bak");
+  using(var oversized=File.Create(protection))oversized.SetLength(ReaderState.MaximumStateBytes+1L);
+  Check(ReaderState.LoadAt(protection).FontSize==23,"Oversized primary recovers readable backup");
+  bool refused=false;try{new ReaderState().SaveAt(protection);}catch(InvalidDataException){refused=true;}
+  Check(refused&&new FileInfo(protection).Length==ReaderState.MaximumStateBytes+1L,"Oversized primary preserved instead of silently overwritten");
   var path=Path.Combine(dir,"reader.json");var window=new MainWindow(repo,path);window.Show();
-  try{return window.VerifyReaderFeatures(Paired(repo).Work);}finally{window.Close();}
+  try{return window.VerifyReaderFeatures(Paired(repo).Work)+";boundedReaderProfile=True";}finally{window.Close();}
  });
 
  // Visual review helper, not an acceptance test: renders the library and the reader in every theme.
