@@ -127,6 +127,14 @@ internal static class Smoke
   Check(ReaderState.LoadAt(protection).FontSize==23,"Oversized primary recovers readable backup");
   bool refused=false;try{new ReaderState().SaveAt(protection);}catch(InvalidDataException){refused=true;}
   Check(refused&&new FileInfo(protection).Length==ReaderState.MaximumStateBytes+1L,"Oversized primary preserved instead of silently overwritten");
+  var shared=Path.Combine(dir,"reader-shared.json");
+  new ReaderState{FontSize=21}.SaveAt(shared);
+  var first=ReaderState.LoadAt(shared);var stale=ReaderState.LoadAt(shared);
+  first.FontSize=24;first.SaveAt(shared);
+  stale.FontSize=30;bool conflict=false;try{stale.SaveAt(shared);}catch(IOException){conflict=true;}
+  Check(conflict&&ReaderState.LoadAt(shared).FontSize==24,"Stale reader cannot overwrite newer profile");
+  first.FontSize=25;first.SaveAt(shared);
+  Check(ReaderState.LoadAt(shared).FontSize==25,"Current reader may save again");
   var path=Path.Combine(dir,"reader.json");var window=new MainWindow(repo,path);window.Show();
   try{return window.VerifyReaderFeatures(Paired(repo).Work)+";boundedReaderProfile=True";}finally{window.Close();}
  });

@@ -14,6 +14,8 @@ public sealed class ReaderState
  internal static string PathName=>Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"PagkosmiaLogotechnia","reader.json");
  internal const int MaximumStateBytes=16*1024*1024;
  static readonly object SaveGate=new();
+ string? loadedPrimaryHash;
+ static string Digest(byte[] bytes)=>Convert.ToHexString(SHA256.HashData(bytes));
  static byte[] ReadBounded(string path)
  {
   using var input=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read);
@@ -39,12 +41,13 @@ public sealed class ReaderState
  {
   lock(SaveGate)
   {
+   string? primaryHash=null;
    foreach(var file in new[]{path,path+".bak"})
    {
-    try{var state=Parse(ReadBounded(file));if(state!=null){state.Normalize();return state;}}
+    try{var bytes=ReadBounded(file);if(file==path)primaryHash=Digest(bytes);var state=Parse(bytes);if(state!=null){state.loadedPrimaryHash=primaryHash;state.Normalize();return state;}}
     catch(InvalidDataException){}catch(IOException){}catch(JsonException){}catch(UnauthorizedAccessException){}
    }
-   return new();
+   return new ReaderState{loadedPrimaryHash=primaryHash};
   }
  }
  void Normalize(){Positions??=new();Favorites??=new();Bookmarks??=new();History??=new();Notes??=new();Collections??=new();Highlights??=new();OpenTabs??=new();Modes??=new();Font=string.IsNullOrWhiteSpace(Font)?"Georgia":Font;FontSize=double.IsFinite(FontSize)?Math.Clamp(FontSize,12,36):19;LineHeight=double.IsFinite(LineHeight)?Math.Clamp(LineHeight,FontSize,70):28;Margin=double.IsFinite(Margin)?Math.Clamp(Margin,8,80):32;}
@@ -54,10 +57,15 @@ public sealed class ReaderState
   lock(SaveGate)
   {
    Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+   // Cooperating instances share the same disk lease, not merely a process-local lock.
+   using var lease=new FileStream(path+".lock",FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None);
    var bytes=JsonSerializer.SerializeToUtf8Bytes(this);
    if(bytes.Length>MaximumStateBytes)throw new InvalidDataException("Reader profile exceeds 16 MiB; existing data preserved.");
    // Refuse to overwrite an oversized primary. The user can preserve it separately.
    byte[]? previous=File.Exists(path)?ReadBounded(path):null;
+   var actualHash=previous is null?null:Digest(previous);
+   if(!string.Equals(actualHash,loadedPrimaryHash,StringComparison.Ordinal))
+    throw new IOException("Το προφίλ ανάγνωσης άλλαξε σε άλλη συνεδρία. Οι νεότερες σημειώσεις δεν αντικαταστάθηκαν.");
    if(previous!=null&&previous.AsSpan().SequenceEqual(bytes))return;
    var tmp=path+"."+Guid.NewGuid()+".tmp";
    try
@@ -71,6 +79,7 @@ public sealed class ReaderState
      if(valid)File.Replace(tmp,path,path+".bak",true);else File.Move(tmp,path,true);
     }
     else File.Move(tmp,path);
+    loadedPrimaryHash=Digest(bytes);
    }
    finally{if(File.Exists(tmp))File.Delete(tmp);}
   }
