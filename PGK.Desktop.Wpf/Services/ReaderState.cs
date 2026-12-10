@@ -32,9 +32,14 @@ public sealed class ReaderState
  }
  static ReaderState? Parse(byte[] bytes)
  {
-  using var stream=new MemoryStream(bytes,false);
-  using var reader=new StreamReader(stream,Encoding.UTF8,true);
-  return JsonSerializer.Deserialize<ReaderState>(reader.ReadToEnd());
+  // A corrupt UTF-8 byte must not silently become U+FFFD in personal notes.
+  // Keep compatibility with the UTF-8 BOM from older profiles.
+  try
+  {
+   int start=bytes.AsSpan().StartsWith(new byte[]{0xEF,0xBB,0xBF})?3:0;
+   return JsonSerializer.Deserialize<ReaderState>(new UTF8Encoding(false,true).GetString(bytes,start,bytes.Length-start));
+  }
+  catch(DecoderFallbackException ex){throw new JsonException("Invalid UTF-8 reader profile.",ex);}
  }
  public static ReaderState Load()=>LoadAt(PathName);
  internal static ReaderState LoadAt(string path)

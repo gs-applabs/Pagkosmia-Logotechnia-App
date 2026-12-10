@@ -127,6 +127,14 @@ internal static class Smoke
   Check(ReaderState.LoadAt(protection).FontSize==23,"Oversized primary recovers readable backup");
   bool refused=false;try{new ReaderState().SaveAt(protection);}catch(InvalidDataException){refused=true;}
   Check(refused&&new FileInfo(protection).Length==ReaderState.MaximumStateBytes+1L,"Oversized primary preserved instead of silently overwritten");
+  var invalid=Path.Combine(dir,"reader-utf8.json");
+  new ReaderState{FontSize=22}.SaveAt(invalid);
+  File.Copy(invalid,invalid+".bak");
+  File.WriteAllBytes(invalid,new byte[]{123,34,84,104,101,109,101,34,58,34,255,34,125});
+  var recovered=ReaderState.LoadAt(invalid);
+  Check(recovered.FontSize==22,"Invalid UTF-8 primary recovers backup without silent replacement");
+  recovered.FontSize=24;recovered.SaveAt(invalid);
+  Check(ReaderState.LoadAt(invalid).FontSize==24&&ReaderState.LoadAt(invalid+".bak").FontSize==22,"Recovered save preserves valid backup");
   var shared=Path.Combine(dir,"reader-shared.json");
   new ReaderState{FontSize=21}.SaveAt(shared);
   var first=ReaderState.LoadAt(shared);var stale=ReaderState.LoadAt(shared);
