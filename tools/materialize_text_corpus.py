@@ -3,14 +3,12 @@ No artwork, derived exports, synthetic replacements, or editorial certification.
 The pinned base is written before any recovery replay is attempted.
 """
 import argparse
-import hashlib
 import json
 import re
 from pathlib import Path
-import zipfile
 
 from tools.apply_translation_queue import digest, dump, require, safe_name
-from tools.consolidate_recovery import verify_text_input, reconcile
+from tools.consolidate_recovery import open_verified_base, reconcile
 from tools.corpus_coverage import count_blocks, require_target
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -101,15 +99,7 @@ def verify_books(raw):
 def materialize(base, out, root=ROOT, recovery=False):
     pinned = load(root / "data/consolidated-manifest.json")
     require(re.fullmatch(r"R[0-9]+", pinned["corpus"]), "Invalid pinned revision")
-    with base.open("rb") as stream:
-        archive_hash = hashlib.file_digest(stream, "sha256").hexdigest()
-    with zipfile.ZipFile(base) as archive:
-        names = verify_text_input(archive,pinned)
-        if set(archive.namelist()) == set(pinned["files"]):
-            require(base.stat().st_size == pinned["bytes"] and archive_hash == pinned["sha256"],
-                    "Full archive size or SHA-256 mismatch")
-        else:
-            require("TRANSLATIONS-MANIFEST.json" in archive.namelist(), "Missing text manifest")
+    with open_verified_base(base, pinned, root) as (archive, archive_hash, names):
         raw = {name:archive.read(safe_name(name)) for name in sorted(names)}
         revision = pinned["corpus"]
         if recovery:
