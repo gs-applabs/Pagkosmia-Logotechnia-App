@@ -42,7 +42,7 @@ public sealed class ReaderState
    foreach(var file in new[]{path,path+".bak"})
    {
     try{var state=Parse(ReadBounded(file));if(state!=null){state.Normalize();return state;}}
-    catch(IOException){}catch(JsonException){}catch(UnauthorizedAccessException){}
+    catch(InvalidDataException){}catch(IOException){}catch(JsonException){}catch(UnauthorizedAccessException){}
    }
    return new();
   }
