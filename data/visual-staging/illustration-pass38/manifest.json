@@ -1,0 +1,245 @@
+{
+  "status": "STAGED_FOR_REVIEW",
+  "targetCorpus": "R260",
+  "minimumInteriorScenesPerBook": 5,
+  "characterReferences": [
+    {
+      "id": "arsene-lupin",
+      "name": "Αρσέν Λουπέν",
+      "alias": "Ραούλ ντ’ Αντρεζί",
+      "scope": "Younger depiction using the established Lupin facial reference",
+      "repositoryPath": "data/visual-staging/illustration-pass37/assets/figures/lupin-barnett-1.webp"
+    },
+    {
+      "id": "josephine-balsamo",
+      "name": "Ζοζεφίν Μπαλζαμό",
+      "repositoryPath": "data/visual-staging/cover-review-barnett-comtesse/assets/covers/lupin-comtesse.webp"
+    }
+  ],
+  "books": [
+    {
+      "work": "lupin/comtesse.json",
+      "title": "Η κόμισσα του Καλιοστρό",
+      "author": "Μωρίς Λεμπλάν",
+      "assets": [
+        {
+          "path": "covers/lupin-comtesse.webp",
+          "sha256": "586e5bb5d17817e93f27fdf167e145026125a6817ee879887b433b21b1927cea",
+          "bytes": 268916,
+          "role": "frontcover",
+          "dimensions": [
+            1748,
+            2480
+          ],
+          "repositoryPath": "data/visual-staging/cover-review-barnett-comtesse/assets/covers/lupin-comtesse.webp"
+        },
+        {
+          "path": "covers/lupin/comtesse-back.webp",
+          "sha256": "d66d8576d97c5b7ded380b166b017ffc10b54a122d5727b383718cd3bd612265",
+          "bytes": 167068,
+          "role": "backcover",
+          "dimensions": [
+            1748,
+            2480
+          ],
+          "repositoryPath": "data/visual-staging/cover-review-barnett-comtesse/assets/covers/lupin/comtesse-back.webp"
+        },
+        {
+          "path": "figures/lupin-comtesse-i.webp",
+          "repositoryPath": "data/visual-staging/illustration-pass38/assets/figures/lupin-comtesse-i.webp",
+          "bytes": 1153554,
+          "sha256": "512274adbffaf3073cd5e286d1396161fd9abb1de5200f8e87a155d9d9c87748",
+          "dimensions": [
+            1024,
+            1452
+          ],
+          "format": "WEBP",
+          "lossless": true,
+          "monochrome": true,
+          "role": "interior",
+          "caption": "Ο Ραούλ συναντά την Κλαρίς κοντά στο κτήμα",
+          "canonical_characters": [
+            "arsene-lupin",
+            "clarisse-detigues"
+          ],
+          "character_references": [
+            "data/visual-staging/illustration-pass37/assets/figures/lupin-barnett-1.webp"
+          ],
+          "source_evidence": {
+            "chapter": "I",
+            "url": "https://fr.wikisource.org/wiki/La_Comtesse_de_Cagliostro/Chapitre_I"
+          },
+          "approved": false,
+          "anchor": null,
+          "integration_eligible_provisional": false,
+          "review_flags": [
+            "Chapter source linked; application corpus paragraph anchor pending."
+          ],
+          "layout_review": {
+            "sha256": "512274adbffaf3073cd5e286d1396161fd9abb1de5200f8e87a155d9d9c87748",
+            "single_narrative_scene": true,
+            "poster": false,
+            "collage": false,
+            "overlay_text": false
+          }
+        },
+        {
+          "path": "figures/lupin-comtesse-ii.webp",
+          "repositoryPath": "data/visual-staging/illustration-pass38/assets/figures/lupin-comtesse-ii.webp",
+          "bytes": 1025602,
+          "sha256": "b8140e29a0335daf9a24c8f1b39b9e1729ea16783da51b049ce25b2cc55562e7",
+          "dimensions": [
+            1024,
+            1452
+          ],
+          "format": "WEBP",
+          "lossless": true,
+          "monochrome": true,
+          "role": "interior",
+          "caption": "Η Ζοζεφίν μπροστά στους κατηγόρους της",
+          "canonical_characters": [
+            "josephine-balsamo"
+          ],
+          "character_references": [
+            "data/visual-staging/cover-review-barnett-comtesse/assets/covers/lupin-comtesse.webp"
+          ],
+          "source_evidence": {
+            "chapter": "II",
+            "url": "https://fr.wikisource.org/wiki/La_Comtesse_de_Cagliostro/Chapitre_II"
+          },
+          "approved": false,
+          "anchor": null,
+          "integration_eligible_provisional": false,
+          "review_flags": [
+            "Chapter source linked; application corpus paragraph anchor pending."
+          ],
+          "layout_review": {
+            "sha256": "b8140e29a0335daf9a24c8f1b39b9e1729ea16783da51b049ce25b2cc55562e7",
+            "single_narrative_scene": true,
+            "poster": false,
+            "collage": false,
+            "overlay_text": false
+          }
+        },
+        {
+          "path": "figures/lupin-comtesse-iv.webp",
+          "repositoryPath": "data/visual-staging/illustration-pass38/assets/figures/lupin-comtesse-iv.webp",
+          "bytes": 1071964,
+          "sha256": "244ce32ccc1bb9b9b8a7d0e04f122c0cae36f97a5c61b9b4f11081cb455b8c03",
+          "dimensions": [
+            1024,
+            1452
+          ],
+          "format": "WEBP",
+          "lossless": true,
+          "monochrome": true,
+          "role": "interior",
+          "caption": "Η Ζοζεφίν συνέρχεται στο φως του φαναριού",
+          "canonical_characters": [
+            "arsene-lupin",
+            "josephine-balsamo"
+          ],
+          "character_references": [
+            "data/visual-staging/illustration-pass37/assets/figures/lupin-barnett-1.webp",
+            "data/visual-staging/cover-review-barnett-comtesse/assets/covers/lupin-comtesse.webp"
+          ],
+          "source_evidence": {
+            "chapter": "IV",
+            "url": "https://fr.wikisource.org/wiki/La_Comtesse_de_Cagliostro/Chapitre_IV"
+          },
+          "approved": false,
+          "anchor": null,
+          "integration_eligible_provisional": false,
+          "review_flags": [
+            "Chapter source linked; application corpus paragraph anchor pending."
+          ],
+          "layout_review": {
+            "sha256": "244ce32ccc1bb9b9b8a7d0e04f122c0cae36f97a5c61b9b4f11081cb455b8c03",
+            "single_narrative_scene": true,
+            "poster": false,
+            "collage": false,
+            "overlay_text": false
+          }
+        },
+        {
+          "path": "figures/lupin-comtesse-v.webp",
+          "repositoryPath": "data/visual-staging/illustration-pass38/assets/figures/lupin-comtesse-v.webp",
+          "bytes": 1153570,
+          "sha256": "8443be44ce496627c3e9421704a56cdefc264f37227a408639fab55cf97b51d5",
+          "dimensions": [
+            1024,
+            1452
+          ],
+          "format": "WEBP",
+          "lossless": true,
+          "monochrome": true,
+          "role": "interior",
+          "caption": "Ο Ραούλ με τη φωτογραφία και η ανάμνηση της Κλαρίς",
+          "canonical_characters": [
+            "arsene-lupin",
+            "clarisse-detigues"
+          ],
+          "character_references": [
+            "data/visual-staging/illustration-pass37/assets/figures/lupin-barnett-1.webp"
+          ],
+          "source_evidence": {
+            "chapter": "V",
+            "url": "https://fr.wikisource.org/wiki/La_Comtesse_de_Cagliostro/Chapitre_V"
+          },
+          "approved": false,
+          "anchor": null,
+          "integration_eligible_provisional": false,
+          "review_flags": [
+            "Chapter source linked; application corpus paragraph anchor pending.",
+            "Clarisse is visualized as a recollection, not physically present in the passage."
+          ],
+          "layout_review": {
+            "sha256": "8443be44ce496627c3e9421704a56cdefc264f37227a408639fab55cf97b51d5",
+            "single_narrative_scene": true,
+            "poster": false,
+            "collage": false,
+            "overlay_text": false
+          }
+        },
+        {
+          "path": "figures/lupin-comtesse-xi.webp",
+          "repositoryPath": "data/visual-staging/illustration-pass38/assets/figures/lupin-comtesse-xi.webp",
+          "bytes": 1132368,
+          "sha256": "a129651c4cbc55167f38d5cc518ba446ec5eec1dcc09da8d4cf445676b5162b1",
+          "dimensions": [
+            1024,
+            1452
+          ],
+          "format": "WEBP",
+          "lossless": true,
+          "monochrome": true,
+          "role": "interior",
+          "caption": "Ο Ραούλ ποδηλατεί στους νυχτερινούς δρόμους",
+          "canonical_characters": [
+            "arsene-lupin"
+          ],
+          "character_references": [
+            "data/visual-staging/illustration-pass37/assets/figures/lupin-barnett-1.webp"
+          ],
+          "source_evidence": {
+            "chapter": "XI",
+            "url": "https://fr.wikisource.org/wiki/La_Comtesse_de_Cagliostro/Chapitre_XI"
+          },
+          "approved": false,
+          "anchor": null,
+          "integration_eligible_provisional": false,
+          "review_flags": [
+            "Chapter source linked; application corpus paragraph anchor pending."
+          ],
+          "layout_review": {
+            "sha256": "a129651c4cbc55167f38d5cc518ba446ec5eec1dcc09da8d4cf445676b5162b1",
+            "single_narrative_scene": true,
+            "poster": false,
+            "collage": false,
+            "overlay_text": false
+          }
+        }
+      ]
+    }
+  ]
+}

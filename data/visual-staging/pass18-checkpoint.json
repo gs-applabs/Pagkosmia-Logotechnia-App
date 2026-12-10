@@ -1,0 +1,48 @@
+{
+  "schema": "pgk-visual-staging-checkpoint-v1",
+  "pass": 18,
+  "date": "2026-11-29",
+  "status": "STAGED_NOT_INTEGRATED",
+  "counts": {
+    "backcovers": 113,
+    "synopsisParagraphs": 226,
+    "frontcovers": 11,
+    "interiorCandidates": 2,
+    "reviewOnly": 2,
+    "totalUniqueWebp": 128
+  },
+  "bundle": {
+    "name": "PGK-Pass18-Covers-Import.zip",
+    "bytes": 30366319,
+    "sha256": "cc62600d9c684d092bd9906d8d50976fd8d5176db167f54f3844b7c994335897",
+    "covers": 124,
+    "binaryTransfer": false
+  },
+  "tests": {
+    "actualPreviousAssetsVerified": 128,
+    "sha256Unique": true,
+    "decode": true,
+    "dimensions": true,
+    "syntheticCorpus": [
+      "dry-run",
+      "apply to separate output",
+      "preserve source bytes",
+      "preserve existing cover/backcover metadata",
+      "preserve blocks",
+      "idempotency"
+    ]
+  },
+  "newImages": 0,
+  "rejectedGenerations": 2,
+  "limitations": [
+    "No current corpus replay or binary publication.",
+    "Synthetic tests do not establish production integration.",
+    "Existing cover metadata preserved even if its file is missing; conflicts require editorial reconciliation."
+  ],
+  "next": [
+    "lupin/horloge.json",
+    "lupin/confidences.json",
+    "lupin/eclat.json",
+    "lupin/femme.json"
+  ]
+}

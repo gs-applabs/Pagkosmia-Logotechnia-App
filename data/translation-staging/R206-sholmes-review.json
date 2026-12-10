@@ -1,0 +1,475 @@
+{
+  "revision": "R206",
+  "work": "lupin/sholmes.json",
+  "status": "external-draft-complete-pending-canonical-alignment",
+  "autoApply": false,
+  "pinnedBase": "R180",
+  "verifiedRecoveryCheckpoint": "R202",
+  "canonicalCounts": {
+    "translatedAtR202": 2526,
+    "total": 2958,
+    "remaining": 432
+  },
+  "source": {
+    "edition": "Le petit Bourguignon 1908",
+    "wikisourceOldId": 14252288,
+    "url": "https://fr.wikisource.org/w/index.php?title=Ars%C3%A8ne_Lupin_contre_Herlock_Sholm%C3%A8s_(1908)/Texte_entier&oldid=14252288",
+    "lineReference": "external text extraction, not canonical IDs",
+    "excludedNonNarrativeLines": [
+      4764,
+      4768,
+      4915,
+      5050,
+      5177,
+      5277,
+      5393
+    ],
+    "endMarker": 5417,
+    "structuralElements": [
+      {
+        "sourceLine": 4768,
+        "kind": "chapter-heading",
+        "original": "II",
+        "el": "II",
+        "episode": "second",
+        "stagingChapter": "08",
+        "canonicalId": null,
+        "action": "Preserve as heading during alignment; not an omitted narrative paragraph."
+      },
+      {
+        "sourceLine": 4764,
+        "kind": "section-break",
+        "original": "⁂",
+        "action": "Preserve existing separator or insert only if absent in canonical layout."
+      },
+      {
+        "sourceLine": 4915,
+        "kind": "section-break",
+        "original": "⁂",
+        "action": "Preserve existing separator or insert only if absent in canonical layout."
+      },
+      {
+        "sourceLine": 5050,
+        "kind": "section-break",
+        "original": "⁂",
+        "action": "Preserve existing separator or insert only if absent in canonical layout."
+      },
+      {
+        "sourceLine": 5177,
+        "kind": "section-break",
+        "original": "⁂",
+        "action": "Preserve existing separator or insert only if absent in canonical layout."
+      },
+      {
+        "sourceLine": 5277,
+        "kind": "section-break",
+        "original": "⁂",
+        "action": "Preserve existing separator or insert only if absent in canonical layout."
+      },
+      {
+        "sourceLine": 5393,
+        "kind": "section-break",
+        "original": "⁂",
+        "action": "Preserve existing separator or insert only if absent in canonical layout."
+      }
+    ]
+  },
+  "revisions": [
+    {
+      "revision": "R203",
+      "path": "data/translation-staging/R203-wikisource-draft.json",
+      "blobSha": "b37660c7d875f299cdfa0a40a305abec6f269610",
+      "firstLine": 4662,
+      "lastLine": 4880,
+      "entries": 127,
+      "reviewCorrections": 5,
+      "philologicalReview": {
+        "revision": "E001",
+        "scope": "all 127 external entries compared against 1908 Wikisource; no canonical certification",
+        "sourceOldId": 14252288,
+        "changedLines": [
+          4702,
+          4725,
+          4737,
+          4766,
+          4770,
+          4813,
+          4862,
+          4878
+        ],
+        "canonicalCertification": false,
+        "independentHumanReview": false
+      }
+    },
+    {
+      "revision": "R204",
+      "path": "data/translation-staging/R204-wikisource-draft.json",
+      "blobSha": "d7c53342da2b7e24031c01a89687d9c1eb482ce5",
+      "firstLine": 4882,
+      "lastLine": 5039,
+      "entries": 100,
+      "reviewCorrections": 3,
+      "philologicalReview": {
+        "revision": "E001",
+        "scope": "selected source passages, not full file review",
+        "sourceOldId": 14252288,
+        "changedLines": [
+          4882,
+          4933,
+          4959
+        ],
+        "canonicalCertification": false,
+        "independentHumanReview": false
+      },
+      "completionCorrections": {
+        "revision": "P001-B",
+        "lines": [
+          4933,
+          4949,
+          5001
+        ],
+        "commit": "27dc0e47d88d4f184164c4682f61af98feab79ff"
+      },
+      "translationCorrectionPass": {
+        "revision": "P001-I",
+        "checkedEntries": 50,
+        "correctedLines": [
+          4882,
+          4886,
+          4892,
+          4893,
+          4894,
+          4895,
+          4907,
+          4909,
+          4916,
+          4918,
+          4923,
+          4924,
+          4934,
+          4937,
+          4944,
+          4951,
+          4959,
+          4961,
+          4974,
+          4998
+        ],
+        "commit": "579d574ddc376382ed526f9f277b95f0cb1726aa",
+        "sourceVersion": "live 1908 Wikisource; pinned oldid unavailable",
+        "canonicalAlignmentVerified": false
+      },
+      "translationCorrectionPassHistory": [
+        {
+          "revision": "P001-H",
+          "checkedEntries": 52,
+          "correctedLines": [
+            4962,
+            4964,
+            4974,
+            4975,
+            4976,
+            4979,
+            4982,
+            4983,
+            4993,
+            4994,
+            4998,
+            5002,
+            5003,
+            5008,
+            5009,
+            5013,
+            5027,
+            5030
+          ],
+          "commit": "e2f972b300b3adc5640e420aae0cf0e84265b216",
+          "sourceVersion": "live Wikisource; pinned oldid unavailable",
+          "canonicalAlignmentVerified": false
+        }
+      ]
+    },
+    {
+      "revision": "R205",
+      "path": "data/translation-staging/R205-wikisource-draft.json",
+      "blobSha": "04cd0312a54ffcb678105c202396049bb03495bf",
+      "firstLine": 5041,
+      "lastLine": 5417,
+      "entries": 223,
+      "reviewCorrections": 4,
+      "philologicalReview": {
+        "revision": "E001",
+        "scope": "selected source passages, not full file review",
+        "sourceOldId": 14252288,
+        "changedLines": [
+          5091,
+          5132,
+          5134,
+          5248,
+          5266,
+          5278,
+          5303,
+          5369,
+          5411,
+          5130,
+          5131
+        ],
+        "canonicalCertification": false,
+        "independentHumanReview": false
+      },
+      "completionCorrections": {
+        "revision": "P001-B",
+        "lines": [
+          5123,
+          5259,
+          5273,
+          5280,
+          5405
+        ],
+        "commit": "7d81850c15897b478bf53ce48adb5952edf5cdcb"
+      },
+      "translationCorrectionPass": {
+        "revision": "P001-L",
+        "checkedEntries": 103,
+        "correctedLines": [
+          5243,
+          5245,
+          5248,
+          5249,
+          5273,
+          5278,
+          5279,
+          5286,
+          5296,
+          5301,
+          5308,
+          5310,
+          5311,
+          5325,
+          5326,
+          5328,
+          5332,
+          5333,
+          5335,
+          5340,
+          5349,
+          5354,
+          5358,
+          5378,
+          5385,
+          5391,
+          5397,
+          5402,
+          5410,
+          5411,
+          5413
+        ],
+        "commit": "e814b036eacd1e23ae8fb6530ae3b43425c9cb05",
+        "sourceVersion": "Wikisource displayed permalink oldid=14252288; checked lines 5243–5417",
+        "canonicalAlignmentVerified": false
+      },
+      "translationCorrectionPassHistory": [
+        {
+          "revision": "P001-J",
+          "checkedEntries": 55,
+          "correctedLines": [
+            5041,
+            5044,
+            5048,
+            5051,
+            5052,
+            5054,
+            5061,
+            5070,
+            5071,
+            5079,
+            5081,
+            5088,
+            5090,
+            5091,
+            5098,
+            5102,
+            5103,
+            5112,
+            5123,
+            5127,
+            5128
+          ],
+          "commit": "a9d9ead7dc3d6d0dfd2d00461b4e8175c4a5e906",
+          "sourceVersion": "live 1908 Wikisource; pinned oldid unavailable",
+          "canonicalAlignmentVerified": false
+        },
+        {
+          "revision": "P001-K",
+          "checkedEntries": 65,
+          "correctedLines": [
+            5139,
+            5140,
+            5141,
+            5146,
+            5152,
+            5156,
+            5159,
+            5165,
+            5172,
+            5173,
+            5178,
+            5179,
+            5181,
+            5188,
+            5190,
+            5192,
+            5194,
+            5197,
+            5199,
+            5201,
+            5205,
+            5206,
+            5208,
+            5217,
+            5221,
+            5226,
+            5230,
+            5233,
+            5234,
+            5237,
+            5240
+          ],
+          "commit": "0fdadde0a178fe7db404eb639cc467825ed0153a",
+          "sourceVersion": "live 1908 Wikisource; pinned oldid not checked",
+          "canonicalAlignmentVerified": false
+        }
+      ],
+      "correctionCoverage": {
+        "entries": 223,
+        "passRanges": [
+          "P001-J:5041–5134",
+          "P001-K:5135–5242",
+          "P001-L:5243–5417"
+        ],
+        "allStagedEntriesCoveredByRecordedPasses": true,
+        "canonicalAlignmentVerified": false,
+        "editorialCertification": false
+      }
+    }
+  ],
+  "checks": {
+    "draftEntries": 450,
+    "narrativeEntriesExcludingEndMarker": 449,
+    "uniqueSourceLines": 450,
+    "emptyGreek": 0,
+    "ordered": true,
+    "manualExpectedLineChecklist": 450,
+    "missingFromChecklist": [],
+    "extraAgainstChecklist": [],
+    "canonicalCountDifference": 18,
+    "canonicalAlignmentVerified": false,
+    "editorialCertification": false
+  },
+  "footnotes": [
+    {
+      "number": 1,
+      "sourceLine": 5418,
+      "el": "Το σεκρετέρ αυτό βρίσκεται σήμερα στο κρατικό αποθετήριο επίπλων (Garde-Meuble).",
+      "anchorHint": "Το αντίγραφο του σεκρετέρ που θαύμαζαν στη Μαλμεζόν, όχι το πρωτότυπο της συλλογής του Λουπέν.",
+      "canonicalAnchorId": null,
+      "externalSourceCompared": true,
+      "canonicalAnchorVerified": false,
+      "anchorSourceLine": 751,
+      "candidateCanonicalAnchorId": "chapter-01-316",
+      "candidateRecoveryRevision": "R184",
+      "candidateRecoveryBlob": "06b7004338aeda3c29da4eb76138270a50ca3415",
+      "existingMarker": "[1]",
+      "anchorEvidence": "French public edition line 751, Greek recovery paragraph includes Malmaison and marker [1]."
+    },
+    {
+      "number": 2,
+      "sourceLine": 5419,
+      "el": "Αρσέν Λουπέν, τζέντλεμαν διαρρήκτης (κεφάλαιο IX: Ο Χέρλοκ Σολμς φτάνει πολύ αργά).",
+      "anchorHint": "Ο Λουπέν εξηγεί ότι ο Σολμς τον είχε συναντήσει μόνο μία φορά.",
+      "canonicalAnchorId": null,
+      "externalSourceCompared": true,
+      "canonicalAnchorVerified": false,
+      "anchorSourceLine": 1602,
+      "candidateCanonicalAnchorId": "chapter-03-064",
+      "candidateRecoveryRevision": "R187",
+      "candidateRecoveryBlob": "96c0c3cf248c3360e060b57e9946ac6552ce80d8",
+      "existingMarker": "[1]",
+      "anchorEvidence": "French public edition line 1602 has global note [2]; recovered Greek paragraph has local [1]."
+    }
+  ],
+  "blocker": "Pinned release asset and source-backlog index not accessible to current connector; 450 external entries including FIN vs 432 canonical missing blocks. Do not assign IDs or increase application target by count. Reconcile against actual R180 source, merge or split only with text evidence, verify source-range hashes and run existing recovery validation. Footnote anchors must be checked for existing coverage before application.",
+  "nextWork": "Determine from verified wpf-index or source-backlog after actual recovery reconciliation; do not infer missing title from manifest filenames alone.",
+  "latestPhilologicalPass": "E001",
+  "completionReconciliation": {
+    "revision": "P001-A",
+    "date": "2026-11-30",
+    "sourceEditionVerified": "Wikisource displayed edition permalink oldid 14252288 as linked on current page",
+    "sourceUrl": "https://fr.wikisource.org/wiki/Ars%C3%A8ne_Lupin_contre_Herlock_Sholm%C3%A8s_(1908)/Texte_entier",
+    "newTextTranslations": 0,
+    "locatedFootnoteAnchors": 2,
+    "verifiedExternalHeading": 1,
+    "recordedSectionBreaks": 6,
+    "numberingConflict": {
+      "originalGlobal": 2,
+      "recoveryLocal": 1,
+      "action": "Normalize only at canonical integration, following existing per-work note numbering; do not overwrite recovery chain."
+    },
+    "requireCheckExistingNotesBeforeInsertion": true,
+    "canonicalReplayVerified": false
+  },
+  "completionCoverageAudit": {
+    "revision": "P001-B",
+    "date": "2026-11-30",
+    "edition": "Wikisource Le petit Bourguignon 1908",
+    "oldId": 14252288,
+    "sourceUrl": "https://fr.wikisource.org/w/index.php?title=Ars%C3%A8ne_Lupin_contre_Herlock_Sholm%C3%A8s_(1908)/Texte_entier&oldid=14252288",
+    "range": [
+      4662,
+      5417
+    ],
+    "precedingSourceAnchor": 4661,
+    "checklistSource": "Independent enumeration of nonblank visible lines of public source in this session; heading and ornaments handled separately",
+    "records": [
+      {
+        "revision": "R203",
+        "expected": 127,
+        "actual": 127
+      },
+      {
+        "revision": "R204",
+        "expected": 100,
+        "actual": 100
+      },
+      {
+        "revision": "R205",
+        "expected": 223,
+        "actual": 223
+      }
+    ],
+    "total": 450,
+    "narrativeAndTextEntries": 449,
+    "endMarker": 1,
+    "excludedStructuralLines": [
+      4764,
+      4768,
+      4915,
+      5050,
+      5177,
+      5277,
+      5393
+    ],
+    "footnoteLines": [
+      5418,
+      5419
+    ],
+    "missing": [],
+    "extra": [],
+    "ordered": true,
+    "empty": 0,
+    "correctedRows": 8,
+    "canonicalRemainingBlocks": 432,
+    "canonicalAlignmentVerified": false,
+    "editorialCertification": false
+  }
+}

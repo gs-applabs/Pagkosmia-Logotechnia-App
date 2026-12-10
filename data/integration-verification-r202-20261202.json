@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-02",
+  "scope": "Canonical R202 application integration and Comtesse candidate overlap reconciliation",
+  "pinnedRelease": "R180",
+  "verifiedApplicationRevision": "R202",
+  "run": 46835177310,
+  "job": 143301738108,
+  "head": "a5d4a22830bcd404b643ba3105b0c01c9784a237",
+  "artifact": {
+    "id": 15582034381,
+    "sha256": "c965cb5b7140bdaee3572e0d6168c25757870c01e067e8109954765ca517da85",
+    "expiresAt": "2026-12-09T07:54:34Z"
+  },
+  "replay": {
+    "patches": 22,
+    "verifiedNewBlocks": 3189,
+    "alignedGreekBlocks": 108428,
+    "originalBlocks": 128943,
+    "remaining": 20515,
+    "verifiedBeforeAndAfterInstall": true
+  },
+  "works": {
+    "lupin/comtesse.json": {
+      "aligned": 2767,
+      "total": 2767,
+      "canonicalRecovery": [
+        "R181",
+        "R182",
+        "R183"
+      ],
+      "candidateDisposition": "Retain external Comtesse drafts for comparative editorial review only; never count or reapply them to canonical coverage."
+    },
+    "lupin/sholmes.json": {
+      "aligned": 2526,
+      "total": 2958,
+      "remaining": 432
+    }
+  },
+  "checks": {
+    "comtesseRecoveryBlobMatches": 3,
+    "comtesseRecoveryRows": 663,
+    "emptyGreekRows": 0,
+    "sourceRangeMetadataMatches": 3
+  },
+  "editorialCertification": false,
+  "pinnedReleaseUpdated": false,
+  "sourceBacklogPresent": false,
+  "materializedTextBranchesPresent": false,
+  "notes": "CI logs independently read on 2026-12-02; installed corpus verified. This checkpoint does not replace consolidated-manifest or modify translation queue. Later external drafts are not additive."
+}

@@ -119,6 +119,21 @@ internal static class Smoke
 
  static string Reader(LibraryRepository repo)=>Temporary(dir=>
  {
+  var profile=Path.Combine(dir,"profile-safety.json");
+  var first=ReaderState.LoadAt(profile);var stale=ReaderState.LoadAt(profile);
+  first.Favorites.Add("first");first.SaveAt(profile);
+  stale.Favorites.Add("stale");bool refused=false;
+  try{stale.SaveAt(profile);}catch(IOException){refused=true;}
+  Check(refused&&ReaderState.LoadAt(profile).Favorites.SetEquals(new[]{"first"}),"Stale reader replaced newer profile");
+  first.Favorites.Add("second");first.SaveAt(profile);
+  File.WriteAllText(profile,"{broken");var recovered=ReaderState.LoadAt(profile);
+  Check(recovered.Favorites.SetEquals(new[]{"first"}),"Backup recovery failed");
+  recovered.SaveAt(profile);
+  Check(ReaderState.LoadAt(profile).Favorites.SetEquals(new[]{"first"}),"Recovered profile failed to persist");
+  var oversized=Path.Combine(dir,"oversize.json");
+  using(var f=File.Create(oversized))f.SetLength(16L*1024*1024+1);
+  refused=false;try{ReaderState.LoadAt(oversized).SaveAt(oversized);}catch(IOException){refused=true;}
+  Check(refused&&new FileInfo(oversized).Length==16L*1024*1024+1,"Oversized profile was overwritten");
   var path=Path.Combine(dir,"reader.json");var window=new MainWindow(repo,path);window.Show();
   try{return window.VerifyReaderFeatures(Paired(repo).Work);}finally{window.Close();}
  });

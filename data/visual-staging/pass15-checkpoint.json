@@ -1,0 +1,40 @@
+{
+  "schema": "pgk-visual-staging-checkpoint-v1",
+  "pass": 15,
+  "date": "2026-11-29",
+  "status": "STAGED_NOT_INTEGRATED",
+  "counts": {
+    "backcovers": 113,
+    "synopsisParagraphs": 226,
+    "frontcovers": 9,
+    "interiorCandidates": 2,
+    "reviewOnly": 2,
+    "totalUniqueWebp": 126
+  },
+  "audit": {
+    "sha256Verified": true,
+    "decoded": true,
+    "dimensionsVerified": true
+  },
+  "newWork": "lupin/retour.json",
+  "frontcover": {
+    "path": "covers/lupin-retour.webp",
+    "sha256": "668dcd6124656771cf6fccb809e788fcd3d941197dbb4e1ea07882888398a756",
+    "dimensions": [
+      1748,
+      2480
+    ]
+  },
+  "backcover": {
+    "path": "covers/lupin/retour-back.webp",
+    "sha256": "0008b43cdf1ed5667caff27b804c2fed58276eedef93c64e3f89629051751ddb",
+    "supersedes": "e99a46ca9672079383b86dadce14977db9458c9db37468543d969cf1da67b160",
+    "synopsis": [
+      "Ο Ζορζ Σαντόν-Ζερό επιστρέφει από την Ινδία και ετοιμάζεται να παντρευτεί. Η εξαφάνιση ενός δαχτυλιδιού και οι ειδήσεις για ένα πολύτιμο διάδημα αναστατώνουν την ήρεμη ζωή του. Στο κομψό σαλόνι του, οι επισκέψεις των φίλων του και οι συζητήσεις για τον Αρσέν Λουπέν δημιουργούν μια ατμόσφαιρα καχυποψίας.",
+      "Καθώς ο μυστηριώδης ντ’ Αντρεζί παρατηρεί λεπτομέρειες που διαφεύγουν από τους άλλους, ο Ζορζ αρχίζει να αμφιβάλλει για όσα θεωρούσε δεδομένα. Η μονόπρακτη κωμωδία των Λεμπλάν και ντε Κρουασέ, δημοσιευμένη το 1920, συνδυάζει αστυνομικό μυστήριο, λεπτό χιούμορ και μια δοκιμασία της φιλίας."
+    ],
+    "source": "https://fr.wikisource.org/wiki/Le_Retour_d%E2%80%99Ars%C3%A8ne_Lupin"
+  },
+  "binaryTransfer": false,
+  "nextWork": "lupin/milliards.json"
+}

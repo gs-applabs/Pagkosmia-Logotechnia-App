@@ -1,0 +1,55 @@
+{
+  "schema": "pgk-covers-import-v1",
+  "status": "CANDIDATES_NOT_APPROVED_OR_INTEGRATED",
+  "assets": [
+    {
+      "path": "covers/lupin-aiguille.webp",
+      "sha256": "957d24b0f2177ba230265c21754576e43ca5023a241403d19b084cc1743309e5",
+      "bytes": 411918,
+      "role": "frontcover",
+      "dimensions": [
+        1748,
+        2480
+      ]
+    },
+    {
+      "path": "covers/lupin/aiguille-back.webp",
+      "sha256": "61fb884247040504fa5dd2de25582685aa9b889c91e5578dfb60a272a016e069",
+      "bytes": 215516,
+      "role": "backcover",
+      "dimensions": [
+        1748,
+        2480
+      ]
+    }
+  ],
+  "frontcover_records": [
+    {
+      "work": "lupin/aiguille.json",
+      "path": "covers/lupin-aiguille.webp"
+    }
+  ],
+  "backcover_records": [
+    {
+      "work": "lupin/aiguille.json",
+      "title": "Η κούφια βελόνα",
+      "author": "Μωρίς Λεμπλάν",
+      "volume": null,
+      "synopsis": [
+        "Μια νυχτερινή διάρρηξη σε νορμανδικό αρχοντικό δίνει στον νεαρό Ιζιντόρ Μποτρελέ την ευκαιρία να αναμετρηθεί με τον Αρσέν Λουπέν. Καθώς οι μαρτυρίες περιπλέκουν την υπόθεση, ο παράξενος γρίφος μιας κούφιας βελόνας οδηγεί την έρευνα ως τις απόκρημνες ακτές της Νορμανδίας.",
+        "Ο Μποτρελέ ακολουθεί τα ίχνη ενός μυστικού που συνδέεται με την ιστορία της Γαλλίας. Όσο πλησιάζει στη λύση, η έρευνα γίνεται αγώνας ανάμεσα στη δική του παρατηρητικότητα και στην ικανότητα του Λουπέν να εξαφανίζεται μπροστά στα μάτια όσων τον καταδιώκουν."
+      ],
+      "back_cover": "covers/lupin/aiguille-back.webp",
+      "sha256": "61fb884247040504fa5dd2de25582685aa9b889c91e5578dfb60a272a016e069",
+      "width": 1748,
+      "height": 2480,
+      "format": "WEBP",
+      "status": "candidate",
+      "translation_state": "recheck-current-R176-before-publication"
+    }
+  ],
+  "counts": {
+    "frontcover": 1,
+    "backcover": 1
+  }
+}

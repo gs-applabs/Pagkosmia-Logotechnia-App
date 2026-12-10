@@ -1,7 +1,7 @@
 name: PGK WPF .NET 11 Windows CI
 on:
   push:
-    branches: [main, integration/public-unification-r3-next14]
+    branches: [main, integration/public-unification-r3-next14, integration/full-public-corpus]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -22,14 +22,14 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r tools/requirements-build.txt
       - name: Install Inno Setup if missing
-        shell: pwsh
+        shell: powershell
         run: |
           if (!(Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
             choco install innosetup -y --no-progress
             if ($LASTEXITCODE -ne 0) { throw 'Inno Setup install failed' }
           }
       - name: Contracts, build, reader/print/TOC/A5/book-layout gates, exports, install and uninstall (synthetic data)
-        shell: pwsh
+        shell: powershell
         run: ./Build-Windows.ps1 -Fixture
       - uses: actions/upload-artifact@v4
         if: always()

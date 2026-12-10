@@ -1,0 +1,65 @@
+{
+  "schema": "pgk-visual-staging-checkpoint-v1",
+  "pass": 17,
+  "date": "2026-11-29",
+  "status": "STAGED_NOT_INTEGRATED",
+  "observedSourceCommit": "289eace13ff801fd759c71adf16738dac5646aa3",
+  "counts": {
+    "backcovers": 113,
+    "synopsisParagraphs": 226,
+    "frontcovers": 11,
+    "interiorCandidates": 2,
+    "reviewOnly": 2,
+    "totalUniqueWebp": 128
+  },
+  "audit": {
+    "sha256Verified": true,
+    "decoded": true,
+    "dimensionsVerified": true
+  },
+  "newWork": "lupin/comtesse.json",
+  "frontcover": {
+    "path": "covers/lupin-comtesse.webp",
+    "sha256": "f9234a6b7cc9f9d170865af7b335b4e5531b61b98b98499cf00b8bf2739eec3f",
+    "dimensions": [
+      1748,
+      2480
+    ],
+    "sourceDimensions": [
+      1055,
+      1491
+    ],
+    "bytes": 1246626,
+    "status": "candidate"
+  },
+  "localDelta": {
+    "name": "PGK-Pass17-Visual-Delta.zip",
+    "sha256": "a15a90d8576b91974cf772f9c4889f1dd1e62f8d29a4963d3915d273642cdd3c"
+  },
+  "translationEvidence": {
+    "comtesse": {
+      "revision": "R183",
+      "translated": 2767,
+      "total": 2767,
+      "status": "draft chain, replay and editorial review pending"
+    },
+    "sholmes": {
+      "revision": "R187",
+      "translated": 842,
+      "total": 2958,
+      "status": "incomplete"
+    }
+  },
+  "binaryTransfer": false,
+  "priorityMissingFrontcovers": [
+    "lupin/horloge.json",
+    "lupin/confidences.json",
+    "lupin/eclat.json",
+    "lupin/femme.json"
+  ],
+  "limitations": [
+    "One duplicate generation excluded.",
+    "Symbolic artwork, not literal scene; output resampled.",
+    "Production integration and current corpus audit pending."
+  ]
+}
