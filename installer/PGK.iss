@@ -47,9 +47,6 @@ Name: "greek"; MessagesFile: "languages\Greek.isl"
 #if !FileExists(IntroDir + "intro.mp4") || !FileExists(IntroDir + "index.html") || !FileExists(IntroDir + "intro.css") || !FileExists(IntroDir + "intro.js") || !FileExists(IntroDir + "poster-clean.png")
   #error Required intro assets missing from the payload
 #endif
-[CustomMessages]
-english.PlayIntro=Play the introduction video
-greek.PlayIntro=Αναπαραγωγή εισαγωγικού βίντεο
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 [Files]
@@ -61,5 +58,5 @@ Type: files; Name: "{app}\assets\intro\intro.webm"
 Name: "{autoprograms}\{#ProductName}"; Filename: "{app}\PGK.Desktop.Wpf.exe"
 Name: "{autodesktop}\{#ProductName}"; Filename: "{app}\PGK.Desktop.Wpf.exe"; Tasks: desktopicon
 [Run]
-Filename: "{app}\PGK.Desktop.Wpf.exe"; Parameters: "--installer-intro {language}"; Description: "{cm:PlayIntro}"; Flags: waituntilterminated postinstall skipifsilent runasoriginaluser
+Filename: "{app}\PGK.Desktop.Wpf.exe"; Parameters: "--installer-intro {language}"; Flags: waituntilterminated skipifsilent runasoriginaluser
 Filename: "{app}\PGK.Desktop.Wpf.exe"; Description: "{cm:LaunchProgram,{#ProductName}}"; Flags: nowait postinstall skipifsilent
