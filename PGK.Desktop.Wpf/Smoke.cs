@@ -119,6 +119,12 @@ internal static class Smoke
 
  static string Reader(LibraryRepository repo)=>Temporary(dir=>
  {
+  foreach(var invalid in new[]{"../outside.json","a/../wpf-index.json","wpf-index.json:other","a//b.json","a./book.json","a/./book.json"})
+  {
+   bool rejected=false;try{_=repo.Resolve(invalid);}catch(InvalidDataException){rejected=true;}
+   Check(rejected,"Corpus path rejected: "+invalid);
+  }
+  Check(File.Exists(repo.Resolve("wpf-index.json")),"Canonical corpus path remains readable");
   var protection=Path.Combine(dir,"reader-protection.json");
   var state=new ReaderState{FontSize=23};
   state.SaveAt(protection);

@@ -35,10 +35,10 @@ internal sealed class TranslationOverlay
     internal static (Catalog Catalog, TranslationOverlay Overlay) Load(string root, Catalog catalog, Func<string,string> resolve)
     {
         var result = new TranslationOverlay();
-        var dir = Path.Combine(root, "TranslationUpdates");
+        var dir = resolve("TranslationUpdates");
         if (!Directory.Exists(dir)) return (catalog, result);
         Check(!File.Exists(Path.Combine(root, "CI-FIXTURE.txt")), "real updates must not be used with a fixture");
-        using var cp = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(dir, "checkpoint.json")));
+        using var cp = JsonDocument.Parse(File.ReadAllBytes(resolve("TranslationUpdates/checkpoint.json")));
         var c = cp.RootElement;
         int original = N(c, "originalBlocks"), before = N(c, "pinnedAlignedGreekBlocks"), after = N(c, "alignedGreekBlocksIncludingPendingRecovery");
         int indexed = catalog.Works.Sum(w => w.GreekAligned);
@@ -53,7 +53,7 @@ internal sealed class TranslationOverlay
             Check(rev == "R" + (int.Parse(revision[1..], System.Globalization.CultureInfo.InvariantCulture) + 1).ToString(System.Globalization.CultureInfo.InvariantCulture), "noncontiguous revision " + rev);
             string file = rev + ".json";
             Check(names.Add(file), "duplicate patch " + file);
-            byte[] raw = File.ReadAllBytes(Path.Combine(dir, file));
+            byte[] raw = File.ReadAllBytes(resolve("TranslationUpdates/" + file));
             Check(GitBlob(raw) == S(r, "blob"), "patch blob mismatch " + file);
             using var pd = JsonDocument.Parse(raw);
             var p = pd.RootElement;
