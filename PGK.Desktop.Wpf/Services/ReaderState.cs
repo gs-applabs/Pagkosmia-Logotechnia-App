@@ -37,9 +37,26 @@ public sealed class ReaderState
   try
   {
    int start=bytes.AsSpan().StartsWith(new byte[]{0xEF,0xBB,0xBF})?3:0;
-   return JsonSerializer.Deserialize<ReaderState>(new UTF8Encoding(false,true).GetString(bytes,start,bytes.Length-start));
+   using var doc=JsonDocument.Parse(new UTF8Encoding(false,true).GetString(bytes,start,bytes.Length-start));
+   RequireUniqueProperties(doc.RootElement);
+   return doc.RootElement.Deserialize<ReaderState>();
   }
   catch(DecoderFallbackException ex){throw new JsonException("Invalid UTF-8 reader profile.",ex);}
+ }
+ // Reject duplicate keys before deserialization can silently discard personal data.
+ static void RequireUniqueProperties(JsonElement element)
+ {
+  if(element.ValueKind==JsonValueKind.Object)
+  {
+   var names=new HashSet<string>(StringComparer.Ordinal);
+   foreach(var property in element.EnumerateObject())
+   {
+    if(!names.Add(property.Name))throw new JsonException("Duplicate reader profile property.");
+    RequireUniqueProperties(property.Value);
+   }
+  }
+  else if(element.ValueKind==JsonValueKind.Array)
+   foreach(var child in element.EnumerateArray())RequireUniqueProperties(child);
  }
  public static ReaderState Load()=>LoadAt(PathName);
  internal static ReaderState LoadAt(string path)

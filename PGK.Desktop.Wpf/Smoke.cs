@@ -135,6 +135,14 @@ internal static class Smoke
   Check(recovered.FontSize==22,"Invalid UTF-8 primary recovers backup without silent replacement");
   recovered.FontSize=24;recovered.SaveAt(invalid);
   Check(ReaderState.LoadAt(invalid).FontSize==24&&ReaderState.LoadAt(invalid+".bak").FontSize==22,"Recovered save preserves valid backup");
+  var duplicate=Path.Combine(dir,"reader-duplicate.json");
+  new ReaderState{FontSize=22,Positions=new(){["work"]="saved"}}.SaveAt(duplicate);
+  File.Copy(duplicate,duplicate+".bak");
+  File.WriteAllText(duplicate,"{\"FontSize\":35,\"Positions\":{\"work\":\"one\",\"work\":\"two\"}}");
+  var safeDuplicate=ReaderState.LoadAt(duplicate);
+  Check(safeDuplicate.FontSize==22&&safeDuplicate.Positions["work"]=="saved","Duplicate reader properties recover the intact backup");
+  safeDuplicate.SaveAt(duplicate);
+  Check(ReaderState.LoadAt(duplicate+".bak").Positions["work"]=="saved","Duplicate primary is not written over valid backup");
   var shared=Path.Combine(dir,"reader-shared.json");
   new ReaderState{FontSize=21}.SaveAt(shared);
   var first=ReaderState.LoadAt(shared);var stale=ReaderState.LoadAt(shared);
