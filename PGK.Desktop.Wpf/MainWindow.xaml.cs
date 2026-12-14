@@ -181,7 +181,39 @@ public partial class MainWindow : Window
  void SpeakClick(object s,RoutedEventArgs e){if(current is not Session c||c.Blocks.Length==0)return;var b=c.Blocks[c.Visible];string mode=c.Mode;string lang=mode=="Πρωτότυπο"?c.Work.OriginalLanguage:mode=="English"||mode.EndsWith("EN",StringComparison.Ordinal)?"en":"el";string content=lang==c.Work.OriginalLanguage&&mode=="Πρωτότυπο"?b.Original:lang=="en"?b.English:b.Greek;speech.Speak(content,lang,out string message);Status.Text=message;}
  void StopSpeechClick(object s,RoutedEventArgs e){speech.Stop();Status.Text="Η εκφώνηση σταμάτησε.";}
  void SourcesClick(object s,RoutedEventArgs e){if(current is Session c)MessageBox.Show(string.Join("\n\n",new[]{c.Work.Source,c.Work.SourceLabel,c.Work.Status}.Concat(c.Work.Intro)),"Πηγές και εκδοτική κατάσταση");}
- void PersonalClick(object s,RoutedEventArgs e){var menu=new ContextMenu();void Add(string title,Action action){var m=new MenuItem{Header=title};m.Click+=(_,_)=>action();menu.Items.Add(m);}Add("Ιστορικό ανάγνωσης",()=>ShowHits(state.History.Select(id=>repo.Works.FirstOrDefault(w=>w.Id==id)).OfType<Work>().Select(w=>new Hit(w,PositionFor(w),w.Author))));Add("Σελιδοδείκτες",()=>ShowHits(state.Bookmarks.Select(x=>{int i=x.IndexOf('|');return i<0?null:ResolveHit(x[..i],x[(i+1)..]);}).OfType<Hit>()));Add("Σημειώσεις",()=>ShowHits(state.Notes.Select(n=>ResolveHit(n.Work,n.Block,n.Text,n.Hash)).OfType<Hit>()));Add("Επισημάνσεις",()=>ShowHits(state.Highlights.Select(n=>ResolveHit(n.Work,n.Block,n.Color,n.Hash)).OfType<Hit>()));Add("Προσθήκη σε συλλογή",()=>{if(current is not Session c)return;var name=Prompt("Όνομα συλλογής","");if(string.IsNullOrWhiteSpace(name))return;if(!state.Collections.TryGetValue(name,out var set))state.Collections[name]=set=new();set.Add(c.Work.Id);Status.Text="Προστέθηκε στη συλλογή "+name;ScheduleSave();});foreach(var collection in state.Collections){var name=collection.Key;var set=collection.Value;Add("Συλλογή: "+name,()=>ShowHits(repo.Works.Where(w=>set.Contains(w.Id)).Select(w=>new Hit(w,PositionFor(w),w.Author))));}menu.PlacementTarget=(UIElement)s;menu.IsOpen=true;}
+ void PersonalClick(object s,RoutedEventArgs e)
+ {
+  var menu=new ContextMenu();
+  MenuItem AddTo(ItemsControl parent,string title,Action action){var m=new MenuItem{Header=title};m.Click+=(_,args)=>{args.Handled=true;action();};parent.Items.Add(m);return m;}
+  void Add(string title,Action action)=>AddTo(menu,title,action);
+  void Saved(string message){try{Persist();Status.Text=message;}catch(Exception ex){Status.Text="Οι αλλαγές παραμένουν στη μνήμη: "+ex.Message;ScheduleSave();}}
+  Add("Ιστορικό ανάγνωσης",()=>ShowHits(state.History.Select(id=>repo.Works.FirstOrDefault(w=>w.Id==id)).OfType<Work>().Select(w=>new Hit(w,PositionFor(w),w.Author))));
+  Add("Σελιδοδείκτες",()=>ShowHits(state.Bookmarks.Select(x=>{int i=x.IndexOf('|');return i<0?null:ResolveHit(x[..i],x[(i+1)..]);}).OfType<Hit>()));
+  Add("Σημειώσεις",()=>ShowHits(state.Notes.Select(n=>ResolveHit(n.Work,n.Block,n.Text,n.Hash)).OfType<Hit>()));
+  Add("Επισημάνσεις",()=>ShowHits(state.Highlights.Select(n=>ResolveHit(n.Work,n.Block,n.Color,n.Hash)).OfType<Hit>()));
+  Add("Νέα συλλογή",()=>{var name=Prompt("Όνομα νέας συλλογής","");if(name==null)return;if(state.CreateCollection(name))Saved("Δημιουργήθηκε συλλογή.");else Status.Text="Χρειάζεται μοναδικό όνομα 1–80 χαρακτήρων.";});
+  Add("Προσθήκη σε συλλογή",()=>{
+   if(current is not Session c)return;
+   var name=Prompt("Όνομα συλλογής","")?.Trim();if(name==null)return;
+   if(!ReaderState.ValidCollectionName(name)){Status.Text="Χρειάζεται όνομα 1–80 χαρακτήρων.";return;}
+   var existing=state.Collections.Keys.FirstOrDefault(k=>string.Equals(k,name,StringComparison.OrdinalIgnoreCase));
+   if(existing==null&&!state.CreateCollection(name)){Status.Text="Δεν δημιουργήθηκε συλλογή.";return;}
+   if(state.SetCollectionMembership(existing??name,c.Work.Id,true))Saved("Προστέθηκε στη συλλογή "+(existing??name));
+   else Status.Text="Το έργο υπάρχει ήδη στη συλλογή.";
+  });
+  foreach(var name in state.Collections.Keys.OrderBy(n=>n,StringComparer.CurrentCultureIgnoreCase).ToArray())
+  {
+   var collection=new MenuItem{Header="Συλλογή: "+name};menu.Items.Add(collection);
+   AddTo(collection,"Άνοιγμα συλλογής",()=>{if(state.Collections.TryGetValue(name,out var set)&&set!=null)ShowHits(repo.Works.Where(w=>set.Contains(w.Id)).Select(w=>new Hit(w,PositionFor(w),w.Author)));});
+   AddTo(collection,"Προσθήκη τρέχοντος έργου",()=>{if(current is Session c&&state.SetCollectionMembership(name,c.Work.Id,true))Saved("Το έργο προστέθηκε.");}).IsEnabled=current is not null;
+   AddTo(collection,"Αφαίρεση τρέχοντος έργου",()=>{if(current is Session c&&state.SetCollectionMembership(name,c.Work.Id,false))Saved("Το έργο αφαιρέθηκε από τη συλλογή.");}).IsEnabled=current is not null;
+   void Copy(bool rename){var destination=Prompt(rename?"Νέο όνομα":"Όνομα αντιγράφου","");if(destination==null)return;if(state.CopyCollection(name,destination,rename))Saved(rename?"Η συλλογή μετονομάστηκε.":"Δημιουργήθηκε ανεξάρτητο αντίγραφο.");else Status.Text="Χρειάζεται διαφορετικό, μοναδικό όνομα 1–80 χαρακτήρων.";}
+   AddTo(collection,"Μετονομασία",()=>Copy(true));
+   AddTo(collection,"Αντιγραφή",()=>Copy(false));
+   AddTo(collection,"Διαγραφή συλλογής",()=>{if(MessageBox.Show(this,"Να διαγραφεί μόνο η συλλογή, χωρίς διαγραφή έργων ή σημειώσεων;","Διαγραφή συλλογής",MessageBoxButton.YesNo,MessageBoxImage.Question)==MessageBoxResult.Yes&&state.DeleteCollection(name))Saved("Η συλλογή διαγράφηκε.");});
+  }
+  menu.PlacementTarget=(UIElement)s;menu.IsOpen=true;
+ }
  int PositionFor(Work w){if(!state.Positions.TryGetValue(w.Id,out var id))return 0;return Math.Max(0,Array.FindIndex(repo.Read(w),b=>b.Id==id));}
  Hit? ResolveHit(string workId,string blockId,string? note=null,string? hash=null){var w=repo.Works.FirstOrDefault(x=>x.Id==workId);if(w==null)return null;var blocks=repo.Read(w);int i=Array.FindIndex(blocks,b=>b.Id==blockId);if(i<0)return null;return new(w,i,(hash!=null&&hash!=ReaderState.Hash(blocks[i])?"[Το κείμενο άλλαξε] ":"")+(note??Excerpt(Preferred(blocks[i]))));}
  void HelpClick(object s,RoutedEventArgs e)=>MessageBox.Show("0.8.0 BETA · R76\nF11: εστίαση (Esc: έξοδος) · Ctrl+F: αναζήτηση · Enter: σε όλα τα κείμενα\nCtrl+Shift+F / F3: εύρεση στο έργο · Ctrl+Page Up/Down: προηγούμενο/επόμενο\nCtrl+T: περιεχόμενα · Ctrl+D: αγαπημένο · Ctrl+B: σελιδοδείκτης · Ctrl+W: κλείσιμο\nCtrl + / −: μέγεθος γραμμάτων\nΔιπλό κλικ: άνοιγμα έργου\nΔεξί κλικ σε παράγραφο: σημείωση/σελιδοδείκτης\nΟι παλαιές εξαγωγές δεν έχουν ανανεωθεί.\nΔεν έχει πιστοποιηθεί η τελική εκδοτική διάταξη.","Βοήθεια");

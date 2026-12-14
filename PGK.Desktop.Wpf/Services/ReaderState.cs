@@ -98,7 +98,8 @@ public sealed class ReaderState
      bool valid=false;try{valid=Parse(previous)!=null;}catch(JsonException){}
      if(!ReadBounded(path).AsSpan().SequenceEqual(previous))
       throw new IOException("Reader profile changed during save; existing data preserved.");
-     if(valid)File.Replace(tmp,path,path+".bak",true);else File.Move(tmp,path,true);
+     if(valid)File.Replace(tmp,path,path+".bak",true);
+     else File.Replace(tmp,path,path+".damaged-"+Guid.NewGuid().ToString("N"),true);
     }
     else File.Move(tmp,path);
     loadedPrimaryHash=Digest(bytes);
@@ -106,5 +107,27 @@ public sealed class ReaderState
    finally{if(File.Exists(tmp))File.Delete(tmp);}
   }
  }
+ // Collections are metadata only; moving or deleting a collection never deletes a work or note.
+ internal static bool ValidCollectionName(string? name)=>name!=null&&name.Trim().Length is >=1 and <=80&&!name.Any(char.IsControl);
+ public bool CreateCollection(string name)
+ {
+  if(!ValidCollectionName(name))return false;name=name.Trim();
+  if(Collections.Keys.Any(k=>string.Equals(k,name,StringComparison.OrdinalIgnoreCase)))return false;
+  Collections.Add(name,new(StringComparer.Ordinal));return true;
+ }
+ public bool CopyCollection(string source,string destination,bool rename)
+ {
+  if(!ValidCollectionName(destination)||!Collections.TryGetValue(source,out var set)||set==null)return false;
+  destination=destination.Trim();
+  if(Collections.Keys.Any(k=>string.Equals(k,destination,StringComparison.OrdinalIgnoreCase)))return false;
+  Collections.Add(destination,new HashSet<string>(set,StringComparer.Ordinal));
+  if(rename)Collections.Remove(source);return true;
+ }
+ public bool SetCollectionMembership(string name,string work,bool include)
+ {
+  if(!Collections.TryGetValue(name,out var set)||set==null||string.IsNullOrWhiteSpace(work))return false;
+  return include?set.Add(work):set.Remove(work);
+ }
+ public bool DeleteCollection(string name)=>Collections.Remove(name);
  public static string Hash(Block b)=>Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(b.Original+"\n"+b.Greek+"\n"+b.English)));
 }
