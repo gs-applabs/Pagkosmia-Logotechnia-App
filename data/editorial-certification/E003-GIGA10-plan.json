@@ -547,5 +547,81 @@
       "priorSyntheticTestsPassed": 15,
       "updatedReplayTestsExecuted": false
     }
+  },
+  "publicConsolidation": {
+    "canonicalRepository": "gs-applabs/Pagkosmia-Logotechnia-App",
+    "legacyRepository": "gs-applabs/Pagkosmia-Logotechnia",
+    "legacyHead": "93b5c14e1aedb0ee8b691533f196c2a13cba24e3",
+    "publicIntegrationCheckpoint": "0efe49e7325039462b2722e5e352cf9e370da50c",
+    "passes": [
+      {
+        "id": 1,
+        "scope": "Recovery packets and historical candidates",
+        "status": "scope-complete",
+        "recoveryPacketsExact": 116,
+        "historicalUniqueIdsPreserved": 585,
+        "commit": "c82a628740e46b86d40f2cdcaf36b6205f00bdb1",
+        "ci": [
+          49261179947,
+          49261169790
+        ]
+      },
+      {
+        "id": 2,
+        "scope": "Alternative recovered book, installer recovery, CI",
+        "status": "partial",
+        "recoveredBookRows": 5758,
+        "recoveredBookCommit": "78869361552e32740689b06598204e4157baada7",
+        "installerAuditCommit": "453d9e395d6d90cb1ef9b63e63f5ff6793a6ad7e",
+        "successfulCI": [
+          49261424648,
+          49261407974
+        ],
+        "installerAuditCI": [
+          49261781261,
+          49261768839
+        ],
+        "installerAuditCIAtCheckpoint": "in_progress"
+      },
+      {
+        "id": 3,
+        "scope": "Editorial status synchronization and migration inventory",
+        "status": "partial",
+        "commit": "0efe49e7325039462b2722e5e352cf9e370da50c",
+        "reviewPinsMatching": 116,
+        "legacyMainBlobs": 830,
+        "exactAtCheckpoint": 448,
+        "missingAtCheckpoint": 351,
+        "divergentAtCheckpoint": 31,
+        "recognizedBinaryMissing": 249,
+        "releaseAssetsPending": 45,
+        "releaseBytesPending": 3939235657,
+        "privateDeleted": false,
+        "fullBackupVerified": false
+      }
+    ],
+    "installer": {
+      "asset": "PGK-0.8.0-BETA-R76-Setup-x64.exe",
+      "bytes": 430183904,
+      "sha256": "47be32fed802536c94d039f4127de69aaa9b9977d4f2c8a5a622c74a8849ba28",
+      "downloaded": false,
+      "extracted": false,
+      "olderThanPinnedBase": true,
+      "auditTool": "tools/audit_installed_corpus.py",
+      "exactMembersOnly": true
+    },
+    "recovered813": {
+      "rows": 5758,
+      "uniqueIds": 5758,
+      "originalAndGreekNonempty": 5758,
+      "sourceGitBlob": "cb67a8ddc869d9715c62a09cd1dfbfef5e28567c",
+      "canonicalApplicationIntegration": false,
+      "editorialCertification": false
+    },
+    "fullMigrationComplete": false,
+    "productionCorpusReplayed": false,
+    "additionalEditorialCredit": 0,
+    "translationWorkPaused": true,
+    "qualification": "Public integration branch only; PR #4 remains draft. Exact path/hash match is not a completion percentage; divergent public code may be newer. No installer bytes or legacy release assets transferred. Roadmap update itself changes one exact matched file."
   }
 }
