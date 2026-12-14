@@ -679,7 +679,7 @@
     "blocker": "Pinned release assets exist, but no raw archive available in runtime; direct download DNS failed, project/library search returned no matching file. No replay or new certification. Do not retranslate existing material.",
     "publicMainReconciliation": {
       "asOf": "2026-12-15",
-      "sourceCommit": "1ae485f9469343ceffb5ee31324cf0ac26550d26",
+      "sourceCommit": "25043aed6f19cdd4da3b6d3e64046de041452ba4",
       "legacyTranslationEditorialPaths": 344,
       "allPathsPresent": true,
       "exactBeforeMetadataUnion": 343,
@@ -709,6 +709,12 @@
           "rows": 75,
           "corrections": 43,
           "commit": "1ae485f9469343ceffb5ee31324cf0ac26550d26"
+        },
+        {
+          "session": 33,
+          "rows": 75,
+          "corrections": 35,
+          "commit": "25043aed6f19cdd4da3b6d3e64046de041452ba4"
         }
       ],
       "newHistoricalCanonicalCredits": 0,
@@ -716,10 +722,22 @@
       "productionReplay": false,
       "latestHistoricalBatch": {
         "work": "lupin/barre.json",
-        "completedPacket": "010",
-        "nextPacket": "011",
+        "completedPacket": "011",
+        "nextPacket": "012",
         "readback": true,
         "canonicalCredits": 0
+      },
+      "historicalUniqueScope": {
+        "ledgerUniqueIds": 229,
+        "candidateUniqueIds": 656,
+        "overlappingIds": 60,
+        "uniqueIds": 825,
+        "newSessions29to33": {
+          "reviewedCandidateRows": 300,
+          "corrections": 158,
+          "newUniqueAgainstLegacyLedger": 240
+        },
+        "qualification": "Counts of historical IDs only. 60 overlapping IDs held or deduplicated during actual replay; no canonical certification."
       }
     }
   },
@@ -750,14 +768,48 @@
     ],
     "qualification": "Planning scenario only, not a deadline or certification. Visual allocation is unmeasured and must be replaced by exact deficits and actual throughput after archive recovery. Prior median was recovery-stage throughput, not proven on the full R260 base. Historical candidates are not counted as canonical progress. Integration and acceptance allocations are conditional on archive availability and rights; no finite completion commitment while these remain blocked.",
     "ci": {
-      "previousS31": {
-        "id": 49411215582,
+      "previousS32": {
+        "id": 49411903080,
         "status": "success"
       },
-      "currentS32": {
-        "id": 49411903080,
-        "status": "in_progress_at_inspection"
+      "installerRecovery": {
+        "id": 49412705614,
+        "status": "in_progress_at_inspection",
+        "editorialContracts": "success",
+        "exactWpf": "success"
+      },
+      "currentS33": {
+        "id": 49412904785,
+        "status": "queued_at_inspection"
       }
     }
+  },
+  "installedCorpusRecovery": {
+    "sourceAuditCommit": "a7329e5fc7f1b13d3dbcea013a5b526bdee57388",
+    "publishedInstaller": {
+      "tag": "v0.8.0-beta",
+      "name": "PGK-0.8.0-BETA-R76-Setup-x64.exe",
+      "bytes": 430183904,
+      "contentExtracted": false
+    },
+    "libraryTextArchive": {
+      "name": "PGK-R260-translations.zip",
+      "size": 24843460,
+      "previouslyUploaded": true,
+      "rawMaterialization": "access-denied-current-project-context"
+    },
+    "recoveryTool": "tools/audit_installed_corpus.py",
+    "replayFlag": "--allow-installed-text",
+    "expectedTextMembers": 129,
+    "exactMemberHashAdmission": true,
+    "originalReleaseZipIdentityClaim": false,
+    "canonicalReplayExecuted": false,
+    "ci": {
+      "id": 49412705614,
+      "editorialContracts": "success",
+      "exactWpf": "success",
+      "windowsBuild": "in_progress_at_inspection"
+    },
+    "qualification": "Existing published installer metadata verified, not actual EXE contents. Source and tests moved to canonical public main; exact installed-member recovery and overlap handling enabled. No actual R260 member bytes obtained this session."
   }
 }
