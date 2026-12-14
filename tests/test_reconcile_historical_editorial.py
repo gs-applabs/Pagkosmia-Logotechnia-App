@@ -34,6 +34,17 @@ class HistoricalReplayTests(unittest.TestCase):
     def test_overlap(self):
         with self.assertRaises(ValueError):
             plan(book(), ledger(correction()), [packet('a')])
+    def test_overlap_same_final_is_one_decision(self):
+        edits, decisions = plan(book(), ledger(correction()), [packet('a')], allow_ledger_overlap=True)
+        self.assertEqual(edits, {'a': 'new'})
+        self.assertEqual(len(decisions), 1)
+    def test_overlap_divergent_is_held(self):
+        edits, decisions = plan(book(), ledger(correction()), [packet('a', 'old', 'alternative')], allow_ledger_overlap=True)
+        self.assertEqual(edits, {})
+        self.assertEqual(decisions, [{'id': 'a', 'status': 'historical-review-conflict'}])
+    def test_overlap_duplicate_candidate_refused(self):
+        with self.assertRaises(ValueError):
+            plan(book(), ledger(correction()), [packet('a'), packet('a')], allow_ledger_overlap=True)
     def test_candidate(self):
         self.assertEqual(plan(book(), ledger(), [packet('a')])[0], {'a': 'new'})
     def test_unchanged(self):

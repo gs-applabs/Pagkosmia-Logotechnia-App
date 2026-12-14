@@ -2,8 +2,9 @@ import json
 import unittest
 import hashlib
 import tempfile
+import zipfile
 from pathlib import Path
-from tools.replay_editorial_r376 import overlay, digest, dump, WORK, archive_kind
+from tools.replay_editorial_r376 import overlay, digest, dump, WORK, archive_kind, historical_scope
 from tools.reconcile_historical_editorial import sha
 
 
@@ -68,11 +69,43 @@ class ArchiveKindTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             archive_kind(self.path, self.pinned, self.text_sha)
 
+    def test_reconstructed_text_requires_opt_in_and_exact_members(self):
+        members = {'wpf-index.json': b'{}', 'license.txt': b'license'}
+        self.pinned.update(corpus='R260', files={**{n: digest(v) for n,v in members.items()}, 'cover.webp': digest(b'art')})
+        def build(index):
+            with zipfile.ZipFile(self.path, 'w') as archive:
+                archive.writestr('wpf-index.json', index)
+                archive.writestr('license.txt', members['license.txt'])
+                archive.writestr('TRANSLATIONS-MANIFEST.json', json.dumps({'revision':'R260','files':{n:digest(v) for n,v in members.items()}}))
+                archive.writestr('README.md', 'reconstructed')
+        build(b'{}')
+        with self.assertRaises(ValueError):
+            archive_kind(self.path, self.pinned, self.text_sha)
+        self.assertEqual(archive_kind(self.path, self.pinned, self.text_sha, True), 'installed-text')
+        build(b'tampered')
+        with self.assertRaises(ValueError):
+            archive_kind(self.path, self.pinned, self.text_sha, True)
+
     def test_wrong_full_size(self):
         self.path.write_bytes(b'full')
         self.pinned['bytes'] = 5
         with self.assertRaises(ValueError):
             archive_kind(self.path, self.pinned, self.text_sha)
+
+
+class HistoricalScopeTests(unittest.TestCase):
+    def test_preserve_baseline_and_count_union(self):
+        ledger = {'rows': [{'blockId':'a'}, {'blockId':'a'}]}
+        baseline = {'rows':[{'id':'b'}]}
+        later = {'rows':[{'id':'a'},{'id':'c'}]}
+        preflight = {'paths':['base'], 'cumulativeHistoricalReviewedRows':1,
+                     'reconciliation':{'ledgerUniqueIds':1,'uniqueIds':2}}
+        self.assertEqual(historical_scope(ledger, {'base':baseline,'later':later}, preflight),
+                         {'ledgerUniqueIds':1,'candidateUniqueIds':3,'overlappingIds':1,'uniqueIds':3})
+        with self.assertRaises(ValueError):
+            historical_scope(ledger, {'later':later}, preflight)
+        with self.assertRaises(ValueError):
+            historical_scope(ledger, {'base':baseline,'later':{'rows':[{'id':'b'}]}}, preflight)
 
 
 if __name__ == '__main__':

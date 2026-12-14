@@ -21,7 +21,7 @@ def require(ok, message):
         raise ValueError(message)
 
 
-def plan(book, ledger, candidates):
+def plan(book, ledger, candidates, allow_ledger_overlap=False):
     blocks = {b['id']: b for b in book['blocks']}
     require(len(blocks) == len(book['blocks']), 'Duplicate canonical IDs')
     chains = {}
@@ -30,17 +30,28 @@ def plan(book, ledger, candidates):
         require(r['work'] == WORK and sha(r['before']) == r['oldSha256'], 'Invalid historical correction')
         require(r['after'].strip() and r['sourceFragment'].strip(), 'Empty historical correction')
         chains.setdefault(r['blockId'], []).append((sha(r['sourceFragment']), r['oldSha256'], sha(r['after']), r['after']))
-    seen = set(chains)
+    ledger_ids = set(chains)
+    candidate_seen = set()
+    overlapping_conflicts = set()
     for packet in candidates:
         require(packet['work'] == WORK and packet['canonicalBase'] == 'R260' and packet['canonicalMemberSha256'] == BOOK_SHA, 'Wrong candidate scope')
         require(len(packet['rows']) == packet['reviewedHistoricalRows'], 'Candidate count mismatch')
         require(sum(bool(r['changed']) for r in packet['rows']) == packet['correctedHistoricalRows'], 'Candidate correction count mismatch')
         for r in packet['rows']:
-            require(r['id'] not in seen, 'Overlapping historical ID: ' + r['id'])
-            seen.add(r['id'])
+            ident = r['id']
+            require(ident not in candidate_seen, 'Duplicate candidate ID: ' + ident)
+            candidate_seen.add(ident)
             require(r['proposedEl'].strip() and sha(r['proposedEl']) == r['proposedGreekSha256'], 'Invalid candidate payload')
             require(r['changed'] == (r['historicalGreekSha256'] != r['proposedGreekSha256']), 'Candidate changed flag mismatch')
-            chains[r['id']] = [(r['sourceSha256'], r['historicalGreekSha256'], r['proposedGreekSha256'], r['proposedEl'])]
+            item = (r['sourceSha256'], r['historicalGreekSha256'], r['proposedGreekSha256'], r['proposedEl'])
+            if ident in ledger_ids:
+                require(allow_ledger_overlap, 'Overlapping historical ID: ' + ident)
+                # Same-source, same-final wording is corroboration, not another
+                # edit or credit. Divergent wording needs explicit review.
+                if any(c[0] != item[0] for c in chains[ident]) or chains[ident][-1][2] != item[2]:
+                    overlapping_conflicts.add(ident)
+                continue
+            chains[ident] = [item]
     decisions = []
     edits = {}
     for ident, chain in sorted(chains.items()):
@@ -52,6 +63,8 @@ def plan(book, ledger, candidates):
             pass
         elif any(a[2] != z[1] for a, z in zip(chain, chain[1:])):
             status = 'historical-chain-conflict'
+        elif ident in overlapping_conflicts:
+            status = 'historical-review-conflict'
         elif not (b.get('el') or '').strip():
             status = 'missing-greek'
         else:

@@ -1,5 +1,5 @@
 """Apply historical Greek edits after canonical recovery, without publishing.
-Input is either exact pinned R260 archive. Output is a new local review directory.
+Input is an exact pinned R260 archive or explicitly admitted, member-verified text reconstructed from an installation. Output is a new local review directory.
 """
 import argparse
 import copy
@@ -25,14 +25,14 @@ def require(ok, message):
         raise ValueError(message)
 
 
-def overlay(raw, ledger, candidates, expected_book_hash=BOOK_SHA):
+def overlay(raw, ledger, candidates, expected_book_hash=BOOK_SHA, allow_ledger_overlap=False):
     """Change only Greek strings and their book hash; counts stay unchanged."""
     before = raw[WORK]
     require(digest(before) == expected_book_hash, 'Historical work differs from pinned base')
     book = json.loads(before)
     inv = json.loads(raw['wpf-inventory.json'])
     require(inv['BookHashes'][WORK] == digest(before), 'Input inventory hash mismatch')
-    edits, decisions = plan(book, ledger, candidates)
+    edits, decisions = plan(book, ledger, candidates, allow_ledger_overlap=allow_ledger_overlap)
     result = copy.deepcopy(book)
     for block in result['blocks']:
         if block['id'] in edits:
@@ -52,14 +52,22 @@ def overlay(raw, ledger, candidates, expected_book_hash=BOOK_SHA):
     return out, decisions
 
 
-def archive_kind(base, pinned, text_sha):
+def archive_kind(base, pinned, text_sha, allow_installed_text=False):
     with base.open('rb') as f:
         actual = hashlib.file_digest(f, 'sha256').hexdigest()
     if actual == pinned['sha256']:
         require(base.stat().st_size == pinned['bytes'], 'Wrong full R260 size')
         return 'full'
-    require(actual == text_sha, 'Wrong R260 archive SHA256')
-    return 'text'
+    if actual == text_sha:
+        return 'text'
+    require(allow_installed_text, 'Wrong R260 archive SHA256')
+    # Never trust a reconstructed ZIP's own manifest alone. Every text member
+    # must match the independent pinned R260 manifest, and the set is exact.
+    from tools.consolidate_recovery import verify_text_input
+    with zipfile.ZipFile(base) as archive:
+        verify_text_input(archive, pinned)
+        require('TRANSLATIONS-MANIFEST.json' in archive.namelist(), 'Expected reconstructed text archive')
+    return 'installed-text'
 
 
 def archive_digest(path):
@@ -84,7 +92,24 @@ def verify_archive(path, manifest, stage):
             dest.write_bytes(raw)
             require(digest(dest.read_bytes())==expected,"Staged member mismatch: "+name)
 
-def run(root, base, output):
+def historical_scope(ledger, by_path, preflight):
+    """Preserve the pinned historical baseline; count later candidates by union."""
+    ledger_ids = {r['blockId'] for r in ledger['rows']}
+    baseline_paths = preflight['paths']
+    require(len(baseline_paths) == len(set(baseline_paths)) and all(p in by_path for p in baseline_paths), 'Missing historical baseline packet')
+    baseline_ids = [r['id'] for p in baseline_paths for r in by_path[p]['rows']]
+    require(len(ledger_ids) == preflight['reconciliation']['ledgerUniqueIds'], 'Historical ledger scope mismatch')
+    require(len(baseline_ids) == len(set(baseline_ids)) == preflight['cumulativeHistoricalReviewedRows'], 'Historical baseline count mismatch')
+    require(len(ledger_ids | set(baseline_ids)) == preflight['reconciliation']['uniqueIds'], 'Roadmap unique count mismatch')
+    all_ids = [r['id'] for p in by_path.values() for r in p['rows']]
+    candidate_ids = set(all_ids)
+    require(len(all_ids) == len(candidate_ids), 'Duplicate candidate IDs')
+    return {'ledgerUniqueIds': len(ledger_ids), 'candidateUniqueIds': len(candidate_ids),
+            'overlappingIds': len(ledger_ids & candidate_ids),
+            'uniqueIds': len(ledger_ids | candidate_ids)}
+
+
+def run(root, base, output, allow_installed_text=False):
     from tools.consolidate_recovery import reconcile, verify_text_input, write_text_archive
     from tools.materialize_text_corpus import verify_books, write_tree
     from tools.corpus_coverage import require_target
@@ -97,16 +122,14 @@ def run(root, base, output):
     target = json.loads((root / 'data/application-integration-target.json').read_text(encoding='utf-8'))
     require(pinned['corpus'] == 'R260' and target['revision'] == 'R376', 'Unexpected revision')
     ledger = json.loads((root / 'data/recovered-history/barre/editorial-changes.json').read_text(encoding='utf-8'))
-    candidates = [json.loads(p.read_text(encoding='utf-8')) for p in sorted((root / 'data/editorial-certification/base-candidates').glob('E003-S*-barre-*.json'))]
+    candidate_paths = sorted((root / 'data/editorial-certification/base-candidates').glob('E003-S*-barre-*.json'))
+    by_path = {p.relative_to(root).as_posix(): json.loads(p.read_text(encoding='utf-8')) for p in candidate_paths}
+    candidates = list(by_path.values())
     roadmap = json.loads((root / 'data/editorial-certification/E003-GIGA10-plan.json').read_text(encoding='utf-8'))
-    # Accept only the two exact published R260 assets. A text-only replay
-    # verifies the complete literary corpus but cannot certify artwork or installer.
-    kind = archive_kind(base, pinned, roadmap['verifiedBase']['archiveSha256'])
-    preflight = roadmap['basePhasePreflight']
-    expected_candidates = preflight['cumulativeHistoricalReviewedRows']
-    expected_corrections = preflight['reconciliation']['ledgerUniqueIds']
-    require(len({r['blockId'] for r in ledger['rows']}) == expected_corrections and sum(len(p['rows']) for p in candidates) == expected_candidates, 'Historical scope mismatch')
-    require(expected_candidates + expected_corrections == preflight['reconciliation']['uniqueIds'], 'Roadmap unique count mismatch')
+    # Reconstructed text is explicitly opted in and verified against the same
+    # pinned members. It never certifies the original release ZIP or artwork.
+    kind = archive_kind(base, pinned, roadmap['verifiedBase']['archiveSha256'], allow_installed_text)
+    scope = historical_scope(ledger, by_path, roadmap['basePhasePreflight'])
     with zipfile.ZipFile(base) as archive:
         names = verify_text_input(archive, pinned)
         require((set(archive.namelist()) == set(pinned['files'])) == (kind == 'full'), 'Archive kind mismatch')
@@ -115,8 +138,8 @@ def run(root, base, output):
         raw = {name: recovered[name] if name in recovered else archive.read(name) for name in names}
         before = verify_books(raw)
         require_target(before['originalBlocks'], before['alignedGreekBlocks'], target)
-        edited, decisions = overlay(raw, ledger, candidates)
-        require(len(decisions) == expected_candidates + expected_corrections, 'Historical decision count mismatch')
+        edited, decisions = overlay(raw, ledger, candidates, allow_ledger_overlap=True)
+        require(len(decisions) == scope['uniqueIds'], 'Historical decision count mismatch')
         require(verify_books(edited) == before, 'Coverage changed by editorial overlay')
         merged = dict(recovered)
         merged.update({name: value for name, value in edited.items() if value != raw[name]})
@@ -137,7 +160,7 @@ def run(root, base, output):
     require(evidence['exactRecoveryBlocksVerified'] == count, 'Recovery readback mismatch')
     require((verified / WORK).read_bytes() == edited[WORK], 'Historical work readback mismatch')
     summary = {s: sum(d['status'] == s for d in decisions) for s in sorted({d['status'] for d in decisions})}
-    report = {'revision': rev, 'recoveryRowsVerified': count, 'coverage': before, 'historicalDecisions': summary, 'decisions': decisions, 'archiveKind': kind, 'textCorpusVerifiedLocally': True, 'applicationCorpusVerifiedLocally': kind == 'full', 'productionPublished': False, 'editorialCertification': False}
+    report = {'revision': rev, 'recoveryRowsVerified': count, 'coverage': before, 'historicalDecisions': summary, 'decisions': decisions, 'archiveKind': kind, 'originalReleaseArchiveVerified': kind != 'installed-text', 'historicalScope': scope, 'textCorpusVerifiedLocally': True, 'applicationCorpusVerifiedLocally': kind == 'full', 'productionPublished': False, 'editorialCertification': False}
     (output / 'editorial-replay-report.json').write_bytes(dump(report))
     return report
 
@@ -147,5 +170,6 @@ if __name__ == '__main__':
     p.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])
     p.add_argument('--base', required=True, type=Path)
     p.add_argument('--output', required=True, type=Path)
+    p.add_argument('--allow-installed-text', action='store_true', help='Accept only a reconstructed text ZIP with every member matching the independent R260 manifest')
     a = p.parse_args()
-    print(json.dumps(run(a.root, a.base, a.output)['historicalDecisions']))
+    print(json.dumps(run(a.root, a.base, a.output, a.allow_installed_text)['historicalDecisions']))
