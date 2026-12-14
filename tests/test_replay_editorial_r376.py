@@ -68,6 +68,10 @@ class ArchiveKindTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             archive_kind(self.path, self.pinned, self.text_sha)
 
+    def test_explicit_member_verified_mode(self):
+        self.path.write_bytes(b'reconstructed')
+        self.assertEqual(archive_kind(self.path, self.pinned, self.text_sha, True), 'member-verified-text')
+
     def test_wrong_full_size(self):
         self.path.write_bytes(b'full')
         self.pinned['bytes'] = 5

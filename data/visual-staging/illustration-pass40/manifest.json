@@ -1,0 +1,233 @@
+{
+  "status": "STAGED_FOR_REVIEW",
+  "targetCorpus": "R260",
+  "minimumInteriorScenesPerBook": 5,
+  "books": [
+    {
+      "work": "lupin/bouchon.json",
+      "title": "Το κρυστάλλινο πώμα",
+      "author": "Μωρίς Λεμπλάν",
+      "assets": [
+        {
+          "role": "interior",
+          "path": "figures/lupin-bouchon-lake.webp",
+          "repositoryPath": "data/visual-staging/illustration-pass40/assets/figures/lupin-bouchon-lake.webp",
+          "scene_key": "bouchon-lake",
+          "caption": "Η ομίχλη και οι δεμένες βάρκες στη λίμνη Ενγκιέν",
+          "dimensions": [
+            1024,
+            1452
+          ],
+          "format": "WEBP",
+          "lossless": true,
+          "monochrome": true,
+          "visual_style": "fine-line monochrome book engraving",
+          "sha256": "1838ee001c03e0b62f6e68f58c5e1378789799b585a07d5afd6d1d8067aa32ff",
+          "bytes": 1026232,
+          "canonical_characters": [],
+          "character_reference": null,
+          "anchor": "chapter-01-002",
+          "anchor_greek_sha256": null,
+          "approved": false,
+          "integration_eligible_provisional": false,
+          "source_evidence": {
+            "path": "data/source-backlog/lupin/bouchon/0001.json",
+            "git_blob_sha": "5afbde80bf5e1639e60bee918c402e51c9c6fafe",
+            "source_sha256": "60b09fdf090f251c719533d9d5730c531e6bb5de39753a6e5ae79e2c7791495f",
+            "source_anchor_verified": true
+          },
+          "review_flags": [
+            "Source-backlog paragraph matched; installed corpus match pending."
+          ],
+          "layout_review": {
+            "sha256": "1838ee001c03e0b62f6e68f58c5e1378789799b585a07d5afd6d1d8067aa32ff",
+            "single_narrative_scene": true,
+            "poster": false,
+            "collage": false,
+            "overlay_text": false
+          }
+        },
+        {
+          "role": "interior",
+          "path": "figures/lupin-bouchon-car.webp",
+          "repositoryPath": "data/visual-staging/illustration-pass40/assets/figures/lupin-bouchon-car.webp",
+          "scene_key": "bouchon-car",
+          "caption": "Η άφιξη του αυτοκινήτου στην avenue de Ceinture",
+          "dimensions": [
+            1024,
+            1452
+          ],
+          "format": "WEBP",
+          "lossless": true,
+          "monochrome": true,
+          "visual_style": "fine-line monochrome book engraving",
+          "sha256": "688216d73406f910018a72af1ad105f654ca3944bf1b86c2179574f6bb541844",
+          "bytes": 1108670,
+          "canonical_characters": [
+            "arsene-lupin",
+            "gilbert",
+            "vaucheray"
+          ],
+          "character_reference": "data/visual-staging/illustration-pass37/assets/figures/lupin-barnett-1.webp",
+          "anchor": "chapter-01-008",
+          "anchor_greek_sha256": null,
+          "approved": false,
+          "integration_eligible_provisional": false,
+          "source_evidence": {
+            "path": "data/source-backlog/lupin/bouchon/0001.json",
+            "git_blob_sha": "5afbde80bf5e1639e60bee918c402e51c9c6fafe",
+            "source_sha256": "432b7dbd70b0ca302446221fc9681891eadaf52b5d396244f2b68e755836589e",
+            "source_anchor_verified": true
+          },
+          "review_flags": [
+            "Source-backlog paragraph matched; installed corpus match pending."
+          ],
+          "layout_review": {
+            "sha256": "688216d73406f910018a72af1ad105f654ca3944bf1b86c2179574f6bb541844",
+            "single_narrative_scene": true,
+            "poster": false,
+            "collage": false,
+            "overlay_text": false
+          }
+        },
+        {
+          "role": "interior",
+          "path": "figures/lupin-bouchon-room.webp",
+          "repositoryPath": "data/visual-staging/illustration-pass40/assets/figures/lupin-bouchon-room.webp",
+          "scene_key": "bouchon-room",
+          "caption": "Ο άθικτος σύρτης και το χαμένο πώμα",
+          "dimensions": [
+            1024,
+            1452
+          ],
+          "format": "WEBP",
+          "lossless": true,
+          "monochrome": true,
+          "visual_style": "fine-line monochrome book engraving",
+          "sha256": "b83ae2ece89650ff6b56958fe56e43f4fe6b2e85f539545ce56fd1b31e14c84d",
+          "bytes": 1086746,
+          "canonical_characters": [
+            "arsene-lupin"
+          ],
+          "character_reference": "data/visual-staging/illustration-pass37/assets/figures/lupin-barnett-1.webp",
+          "anchor": "chapter-02-012",
+          "anchor_greek_sha256": null,
+          "approved": false,
+          "integration_eligible_provisional": false,
+          "source_evidence": {
+            "path": "data/source-backlog/lupin/bouchon/0001.json",
+            "git_blob_sha": "5afbde80bf5e1639e60bee918c402e51c9c6fafe",
+            "source_sha256": "e276875f1d91610eb43e6bdf99087a9a96729294588b5cec3f23d5ec05d20e10",
+            "source_anchor_verified": true
+          },
+          "review_flags": [
+            "Source-backlog paragraph matched; installed corpus match pending.",
+            "Illustrative reconstruction of the deduction described by the narrator."
+          ],
+          "layout_review": {
+            "sha256": "b83ae2ece89650ff6b56958fe56e43f4fe6b2e85f539545ce56fd1b31e14c84d",
+            "single_narrative_scene": true,
+            "poster": false,
+            "collage": false,
+            "overlay_text": false
+          }
+        },
+        {
+          "role": "interior",
+          "path": "figures/lupin-bouchon-notes.webp",
+          "repositoryPath": "data/visual-staging/illustration-pass40/assets/figures/lupin-bouchon-notes.webp",
+          "scene_key": "bouchon-notes",
+          "caption": "Ο Λουπέν σημειώνει τους συλλογισμούς του",
+          "dimensions": [
+            1024,
+            1452
+          ],
+          "format": "WEBP",
+          "lossless": true,
+          "monochrome": true,
+          "visual_style": "fine-line monochrome book engraving",
+          "sha256": "f6bfad9ae45356fcb31bf3b5416a800738b499eda123839e4679ae32dfc6bcca",
+          "bytes": 1103452,
+          "canonical_characters": [
+            "arsene-lupin"
+          ],
+          "character_reference": "data/visual-staging/illustration-pass37/assets/figures/lupin-barnett-1.webp",
+          "anchor": "chapter-02-008",
+          "anchor_greek_sha256": null,
+          "approved": false,
+          "integration_eligible_provisional": false,
+          "source_evidence": {
+            "path": "data/source-backlog/lupin/bouchon/0001.json",
+            "git_blob_sha": "5afbde80bf5e1639e60bee918c402e51c9c6fafe",
+            "source_sha256": "16f1579e712d3280ca3d9b3142a5c309a688649b94367a9f7ee76a9b6685aa1e",
+            "source_anchor_verified": true
+          },
+          "review_flags": [
+            "Source-backlog paragraph matched; installed corpus match pending.",
+            "Illustrative reconstruction of the deduction described by the narrator."
+          ],
+          "layout_review": {
+            "sha256": "f6bfad9ae45356fcb31bf3b5416a800738b499eda123839e4679ae32dfc6bcca",
+            "single_narrative_scene": true,
+            "poster": false,
+            "collage": false,
+            "overlay_text": false
+          }
+        },
+        {
+          "role": "interior",
+          "path": "figures/lupin-bouchon-shop.webp",
+          "repositoryPath": "data/visual-staging/illustration-pass40/assets/figures/lupin-bouchon-shop.webp",
+          "scene_key": "bouchon-shop",
+          "caption": "Η παράδοση του κρυστάλλινου πώματος στο παντοπωλείο",
+          "dimensions": [
+            1024,
+            1452
+          ],
+          "format": "WEBP",
+          "lossless": true,
+          "monochrome": true,
+          "visual_style": "fine-line monochrome book engraving",
+          "sha256": "3621a3fae96c2e813bab2b2324433e813ce72d51b25f2335906171e036d5451c",
+          "bytes": 1083754,
+          "canonical_characters": [
+            "arsene-lupin",
+            "old-nurse"
+          ],
+          "character_reference": "data/visual-staging/illustration-pass37/assets/figures/lupin-barnett-1.webp",
+          "anchor": "chapter-04-022",
+          "anchor_greek_sha256": null,
+          "approved": false,
+          "integration_eligible_provisional": false,
+          "source_evidence": {
+            "path": "data/source-backlog/lupin/bouchon/0003.json",
+            "git_blob_sha": "c048dc5aa25c83eca43d563fed2f1219b72d99fa",
+            "source_sha256": "d6f0fb1e3a474fedc55fa198aef6cd25328e7d6e97641e5ce66a68d04b972bdf",
+            "source_anchor_verified": true
+          },
+          "review_flags": [
+            "Source-backlog paragraph matched; installed corpus match pending."
+          ],
+          "layout_review": {
+            "sha256": "3621a3fae96c2e813bab2b2324433e813ce72d51b25f2335906171e036d5451c",
+            "single_narrative_scene": true,
+            "poster": false,
+            "collage": false,
+            "overlay_text": false
+          }
+        },
+        {
+          "path": "covers/lupin/bouchon-back.webp",
+          "sha256": "3c474b6fdd88b44457bb3f58f95ae22aad1ab9da319e4cc5736d356b523bed35",
+          "dimensions": [
+            1748,
+            2480
+          ],
+          "bytes": 165168,
+          "role": "backcover",
+          "repositoryPath": "data/visual-staging/assets/covers/lupin/bouchon-back.webp"
+        }
+      ]
+    }
+  ]
+}

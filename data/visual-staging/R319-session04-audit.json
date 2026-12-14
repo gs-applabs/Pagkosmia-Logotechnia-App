@@ -1,0 +1,82 @@
+{
+  "schema": "pgk-visual-audit-session-v1",
+  "session": 4,
+  "revision": "R319",
+  "manifestAssets": 124,
+  "gitPresent": 81,
+  "gitMissing": 43,
+  "gitPresentBackcovers": 81,
+  "gitMissingBackcovers": 32,
+  "gitMissingFrontcovers": 11,
+  "gitSizeMismatches": 0,
+  "localRecovery": {
+    "count": 32,
+    "archive": "recovered-backcovers.zip",
+    "archiveSha256": "39d9c7a3f7c00fd8cbc527dfd8a62e21dd9ec30221668f2c67a84de41f37beee",
+    "zipTestPassed": true,
+    "decodedWebP": 32,
+    "dimensions": [
+      1748,
+      2480
+    ],
+    "uniqueHashes": 32,
+    "manifestRecoveryEntriesMatch": true,
+    "uploaded": false
+  },
+  "sampleVisualReview": [
+    {
+      "work": "lupin/dents.json",
+      "checked": [
+        "Greek title",
+        "author",
+        "two synopsis paragraphs",
+        "legibility",
+        "layout"
+      ],
+      "result": "Readable and consistent layout in inspected preview; candidate only, not final approval"
+    },
+    {
+      "work": "lupin/triangle.json",
+      "checked": [
+        "Greek title",
+        "author",
+        "two synopsis paragraphs",
+        "legibility",
+        "layout"
+      ],
+      "result": "Readable and consistent layout in inspected preview; candidate only, not final approval"
+    },
+    {
+      "work": "lupin/813.json",
+      "checked": [
+        "Greek title",
+        "author",
+        "two synopsis paragraphs",
+        "legibility",
+        "layout"
+      ],
+      "result": "Readable and consistent layout in inspected preview; candidate only, not final approval"
+    }
+  ],
+  "missingFrontcovers": [
+    "covers/lupin-barnett.webp",
+    "covers/lupin-aiguille.webp",
+    "covers/lupin-barre.webp",
+    "covers/lupin-theatre.webp",
+    "covers/lupin-demeure.webp",
+    "covers/lupin-victor.webp",
+    "covers/lupin-yeux.webp",
+    "covers/lupin-vengeance.webp",
+    "covers/lupin-retour.webp",
+    "covers/lupin-milliards.webp",
+    "covers/lupin-comtesse.webp"
+  ],
+  "integrated": 0,
+  "newImages": 0,
+  "limitations": [
+    "Existing local archive was rechecked, not newly generated.",
+    "Git blob lookup for dents backcover returned 404; direct container Git connection failed DNS resolution. No binary upload claimed.",
+    "Candidate manifest is not a full library illustration inventory. Interior scene coverage remains unverified.",
+    "Existing artwork not replaced."
+  ]
+}

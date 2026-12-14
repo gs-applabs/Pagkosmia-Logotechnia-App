@@ -1,0 +1,235 @@
+{
+  "status": "STAGED_FOR_REVIEW",
+  "targetCorpus": "R260",
+  "minimumInteriorScenesPerBook": 5,
+  "characterReferences": [
+    {
+      "id": "arsene-lupin",
+      "name": "Αρσέν Λουπέν",
+      "alias": "Τζιμ Μπάρνετ",
+      "scope": "Barnett depiction as reference for undisguised features",
+      "path": "figures/lupin-barnett-1.webp",
+      "repositoryPath": "data/visual-staging/illustration-pass37/assets/figures/lupin-barnett-1.webp",
+      "bytes": 1076844,
+      "sha256": "ff96cd91641023b728e9a74911fc05d8823bfc0b11e812937c63a2b81b027879",
+      "dimensions": [
+        1024,
+        1452
+      ],
+      "format": "WEBP",
+      "lossless": true,
+      "monochrome": true
+    }
+  ],
+  "books": [
+    {
+      "work": "lupin/barnett.json",
+      "title": "Το γραφείο Μπάρνετ και Σία",
+      "author": "Μωρίς Λεμπλάν",
+      "assets": [
+        {
+          "path": "covers/lupin-barnett.webp",
+          "sha256": "8c01457ddd3ae0c955bc0f9f58d21520489189440f028674e803bec94d33cbaf",
+          "bytes": 246040,
+          "role": "frontcover",
+          "dimensions": [
+            1748,
+            2480
+          ],
+          "repositoryPath": "data/visual-staging/cover-review-barnett-comtesse/assets/covers/lupin-barnett.webp"
+        },
+        {
+          "path": "covers/lupin/barnett-back.webp",
+          "sha256": "846e20936581a0224e768a66ea61c77d9ae17dccb0f560a125218d1fc262778a",
+          "bytes": 160698,
+          "role": "backcover",
+          "dimensions": [
+            1748,
+            2480
+          ],
+          "repositoryPath": "data/visual-staging/cover-review-barnett-comtesse/assets/covers/lupin/barnett-back.webp"
+        },
+        {
+          "path": "figures/lupin-barnett-1.webp",
+          "repositoryPath": "data/visual-staging/illustration-pass37/assets/figures/lupin-barnett-1.webp",
+          "bytes": 1076844,
+          "sha256": "ff96cd91641023b728e9a74911fc05d8823bfc0b11e812937c63a2b81b027879",
+          "dimensions": [
+            1024,
+            1452
+          ],
+          "format": "WEBP",
+          "lossless": true,
+          "monochrome": true,
+          "role": "interior",
+          "caption": "Ο Τζιμ Μπάρνετ στο γραφείο του",
+          "canonical_characters": [
+            "arsene-lupin"
+          ],
+          "character_reference": "data/visual-staging/illustration-pass37/assets/figures/lupin-barnett-1.webp",
+          "source_evidence": {
+            "chapter": null,
+            "url": "https://fr.wikisource.org/wiki/L%E2%80%99Agence_Barnett_et_Cie/"
+          },
+          "approved": false,
+          "anchor": null,
+          "integration_eligible_provisional": false,
+          "review_flags": [
+            "Chapter or introductory source linked; application corpus paragraph anchor pending."
+          ],
+          "layout_review": {
+            "sha256": "ff96cd91641023b728e9a74911fc05d8823bfc0b11e812937c63a2b81b027879",
+            "single_narrative_scene": true,
+            "poster": false,
+            "collage": false,
+            "overlay_text": false
+          }
+        },
+        {
+          "path": "figures/lupin-barnett-w.webp",
+          "repositoryPath": "data/visual-staging/illustration-pass37/assets/figures/lupin-barnett-w.webp",
+          "bytes": 1049388,
+          "sha256": "d04619506f650f3e7285fe4abba88d5babd20dd273713967d33a8a4f0a6aafcd",
+          "dimensions": [
+            1024,
+            1452
+          ],
+          "format": "WEBP",
+          "lossless": true,
+          "monochrome": true,
+          "role": "interior",
+          "caption": "Ο συμβολαιογράφος παρουσιάζει τη διαθήκη στη Βαλερί",
+          "canonical_characters": [
+            "valerie"
+          ],
+          "character_reference": null,
+          "source_evidence": {
+            "chapter": "I",
+            "url": "https://fr.wikisource.org/wiki/L%E2%80%99Agence_Barnett_et_Cie/Chapitre_I"
+          },
+          "approved": false,
+          "anchor": null,
+          "integration_eligible_provisional": false,
+          "review_flags": [
+            "Chapter or introductory source linked; application corpus paragraph anchor pending."
+          ],
+          "layout_review": {
+            "sha256": "d04619506f650f3e7285fe4abba88d5babd20dd273713967d33a8a4f0a6aafcd",
+            "single_narrative_scene": true,
+            "poster": false,
+            "collage": false,
+            "overlay_text": false
+          }
+        },
+        {
+          "path": "figures/lupin-barnett-p.webp",
+          "repositoryPath": "data/visual-staging/illustration-pass37/assets/figures/lupin-barnett-p.webp",
+          "bytes": 1051072,
+          "sha256": "a5f2a943e1aa6c56b659e0d0c44e4a0c2db70b976c6af854fea79a5b3e937616",
+          "dimensions": [
+            1024,
+            1452
+          ],
+          "format": "WEBP",
+          "lossless": true,
+          "monochrome": true,
+          "role": "interior",
+          "caption": "Ο Μπεσού ψάχνει την πίπα και ο Μπάρνετ χαμογελά",
+          "canonical_characters": [
+            "arsene-lupin"
+          ],
+          "character_reference": "data/visual-staging/illustration-pass37/assets/figures/lupin-barnett-1.webp",
+          "source_evidence": {
+            "chapter": "II",
+            "url": "https://fr.wikisource.org/wiki/L%E2%80%99Agence_Barnett_et_Cie/Chapitre_II"
+          },
+          "approved": false,
+          "anchor": null,
+          "integration_eligible_provisional": false,
+          "review_flags": [
+            "Chapter or introductory source linked; application corpus paragraph anchor pending."
+          ],
+          "layout_review": {
+            "sha256": "a5f2a943e1aa6c56b659e0d0c44e4a0c2db70b976c6af854fea79a5b3e937616",
+            "single_narrative_scene": true,
+            "poster": false,
+            "collage": false,
+            "overlay_text": false
+          }
+        },
+        {
+          "path": "figures/lupin-barnett-f.webp",
+          "repositoryPath": "data/visual-staging/illustration-pass37/assets/figures/lupin-barnett-f.webp",
+          "bytes": 1081166,
+          "sha256": "3c80a2a90d6b472aefc0b2f5ccbf5046924d5f9e83921104674b24010b743ca9",
+          "dimensions": [
+            1024,
+            1452
+          ],
+          "format": "WEBP",
+          "lossless": true,
+          "monochrome": true,
+          "role": "interior",
+          "caption": "Ο Μπάρνετ συναντά την κυρία Φουζερέ",
+          "canonical_characters": [
+            "arsene-lupin"
+          ],
+          "character_reference": "data/visual-staging/illustration-pass37/assets/figures/lupin-barnett-1.webp",
+          "source_evidence": {
+            "chapter": "III",
+            "url": "https://fr.wikisource.org/wiki/L%E2%80%99Agence_Barnett_et_Cie/Chapitre_III"
+          },
+          "approved": false,
+          "anchor": null,
+          "integration_eligible_provisional": false,
+          "review_flags": [
+            "Chapter or introductory source linked; application corpus paragraph anchor pending."
+          ],
+          "layout_review": {
+            "sha256": "3c80a2a90d6b472aefc0b2f5ccbf5046924d5f9e83921104674b24010b743ca9",
+            "single_narrative_scene": true,
+            "poster": false,
+            "collage": false,
+            "overlay_text": false
+          }
+        },
+        {
+          "path": "figures/lupin-barnett-g.webp",
+          "repositoryPath": "data/visual-staging/illustration-pass37/assets/figures/lupin-barnett-g.webp",
+          "bytes": 1085346,
+          "sha256": "be7d9eaed917d6d4ffb9294fc2ce30742cec48eeb3b908e8e045edaf036b4694",
+          "dimensions": [
+            1024,
+            1452
+          ],
+          "format": "WEBP",
+          "lossless": true,
+          "monochrome": true,
+          "role": "interior",
+          "caption": "Ο Γκασίρ ελέγχει το πακέτο στο κομοδίνο",
+          "canonical_characters": [
+            "gassire"
+          ],
+          "character_reference": null,
+          "source_evidence": {
+            "chapter": "V",
+            "url": "https://fr.wikisource.org/wiki/L%E2%80%99Agence_Barnett_et_Cie/Chapitre_V"
+          },
+          "approved": false,
+          "anchor": null,
+          "integration_eligible_provisional": false,
+          "review_flags": [
+            "Chapter or introductory source linked; application corpus paragraph anchor pending."
+          ],
+          "layout_review": {
+            "sha256": "be7d9eaed917d6d4ffb9294fc2ce30742cec48eeb3b908e8e045edaf036b4694",
+            "single_narrative_scene": true,
+            "poster": false,
+            "collage": false,
+            "overlay_text": false
+          }
+        }
+      ]
+    }
+  ]
+}

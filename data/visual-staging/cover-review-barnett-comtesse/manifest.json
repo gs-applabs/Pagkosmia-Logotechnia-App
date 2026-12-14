@@ -1,0 +1,96 @@
+{
+  "schema": "pgk-covers-import-v1",
+  "status": "CANDIDATES_NOT_APPROVED_OR_INTEGRATED",
+  "assets": [
+    {
+      "path": "covers/lupin-barnett.webp",
+      "sha256": "8c01457ddd3ae0c955bc0f9f58d21520489189440f028674e803bec94d33cbaf",
+      "bytes": 246040,
+      "role": "frontcover",
+      "dimensions": [
+        1748,
+        2480
+      ]
+    },
+    {
+      "path": "covers/lupin-comtesse.webp",
+      "sha256": "586e5bb5d17817e93f27fdf167e145026125a6817ee879887b433b21b1927cea",
+      "bytes": 268916,
+      "role": "frontcover",
+      "dimensions": [
+        1748,
+        2480
+      ]
+    },
+    {
+      "path": "covers/lupin/barnett-back.webp",
+      "sha256": "846e20936581a0224e768a66ea61c77d9ae17dccb0f560a125218d1fc262778a",
+      "bytes": 160698,
+      "role": "backcover",
+      "dimensions": [
+        1748,
+        2480
+      ]
+    },
+    {
+      "path": "covers/lupin/comtesse-back.webp",
+      "sha256": "d66d8576d97c5b7ded380b166b017ffc10b54a122d5727b383718cd3bd612265",
+      "bytes": 167068,
+      "role": "backcover",
+      "dimensions": [
+        1748,
+        2480
+      ]
+    }
+  ],
+  "frontcover_records": [
+    {
+      "work": "lupin/barnett.json",
+      "path": "covers/lupin-barnett.webp"
+    },
+    {
+      "work": "lupin/comtesse.json",
+      "path": "covers/lupin-comtesse.webp"
+    }
+  ],
+  "backcover_records": [
+    {
+      "work": "lupin/barnett.json",
+      "title": "Το γραφείο Μπάρνετ και Σία",
+      "author": "Μωρίς Λεμπλάν",
+      "volume": null,
+      "synopsis": [
+        "Στο Παρίσι, ο Τζιμ Μπάρνετ ανοίγει ένα γραφείο ιδιωτικών ερευνών και διαφημίζει τις υπηρεσίες του ως δωρεάν. Ο επιθεωρητής Μπεσού ζητά τη βοήθειά του σε υποθέσεις που η αστυνομία δυσκολεύεται να λύσει. Κάθε φορά, όμως, ο Μπάρνετ βρίσκει τρόπο να αντλήσει το δικό του όφελος.",
+        "Πίσω από το όνομα του ντετέκτιβ κρύβεται ο Αρσέν Λουπέν. Σε οκτώ ιστορίες, ο Λεμπλάν παρακολουθεί τη δύσκολη συνεργασία ενός αστυνομικού με έναν ερευνητή που ξέρει πόσο εύκολα η εξιχνίαση μιας απάτης μπορεί να γίνει ευκαιρία για μια δεύτερη."
+      ],
+      "back_cover": "covers/lupin/barnett-back.webp",
+      "sha256": "846e20936581a0224e768a66ea61c77d9ae17dccb0f560a125218d1fc262778a",
+      "width": 1748,
+      "height": 2480,
+      "format": "WEBP",
+      "status": "candidate",
+      "translation_state": "not-independently-certified"
+    },
+    {
+      "work": "lupin/comtesse.json",
+      "title": "Η κόμισσα του Καλιοστρό",
+      "author": "Μωρίς Λεμπλάν",
+      "volume": null,
+      "synopsis": [
+        "Πολύ πριν γίνει γνωστός ως Αρσέν Λουπέν, ο νεαρός Ραούλ ντ’ Αντρεζί σώζει τη Ζοζεφίν Μπαλζαμό από μια παγίδα. Η αινιγματική γυναίκα, γνωστή ως κόμισσα του Καλιοστρό, τον μυεί στο κυνήγι ενός θησαυρού που συνδέεται με τα παλιά αβαεία της Γαλλίας.",
+        "Ο Ραούλ γοητεύεται από την κόμισσα, αλλά όσο προχωρά η αναζήτηση τόσο δυσκολότερα ξεχωρίζει την εμπιστοσύνη από τον υπολογισμό. Μέσα από αυτή την αναμέτρηση, ο Λεμπλάν επιστρέφει στα νεανικά χρόνια του ήρωά του και στις επιλογές που διαμόρφωσαν τον χαρακτήρα του."
+      ],
+      "back_cover": "covers/lupin/comtesse-back.webp",
+      "sha256": "d66d8576d97c5b7ded380b166b017ffc10b54a122d5727b383718cd3bd612265",
+      "width": 1748,
+      "height": 2480,
+      "format": "WEBP",
+      "status": "candidate",
+      "translation_state": "recheck-current-R176-before-publication"
+    }
+  ],
+  "counts": {
+    "frontcover": 2,
+    "backcover": 2
+  }
+}

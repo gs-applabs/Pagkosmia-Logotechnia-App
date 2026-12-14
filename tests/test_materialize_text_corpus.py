@@ -1,7 +1,9 @@
+import io
 import json
 import unittest
 from tools.apply_translation_queue import dump, digest
 from tools.materialize_text_corpus import verify_books, make_packets
+from tools.consolidate_recovery import verify_base_archive
 
 
 class MaterializationTests(unittest.TestCase):
@@ -13,6 +15,20 @@ class MaterializationTests(unittest.TestCase):
         index = {'Works':[{'Path':path,'OriginalLanguage':'fr','OriginalBlocks':2,'GreekAligned':1,'GreekBlocks':1}]}
         inv = {'BookHashes':{path:digest(raw)},'Counts':{'originalBlocks':2,'alignedGreekBlocks':1}}
         return {path:raw,'wpf-index.json':dump(index),'wpf-inventory.json':dump(inv)}
+
+    def test_exact_compressed_archive_admission(self):
+        full, text = b"full archive bytes", b"text archive bytes"
+        pinned = {"corpus": "R260", "bytes": len(full), "sha256": digest(full)}
+        lock = {"corpus": "R260", "bytes": len(text), "sha256": digest(text)}
+        self.assertEqual(verify_base_archive(io.BytesIO(full), pinned, lock), (digest(full), "full"))
+        stream = io.BytesIO(text)
+        self.assertEqual(verify_base_archive(stream, pinned, lock), (digest(text), "translations"))
+        self.assertEqual(stream.tell(), 0)
+        for tampered in (b"X" + text[1:], text + b"\x00"):
+            with self.assertRaises(ValueError):
+                verify_base_archive(io.BytesIO(tampered), pinned, lock)
+        with self.assertRaises(ValueError):
+            verify_base_archive(io.BytesIO(text), pinned, {**lock, "corpus": "R259"})
 
     def test_actual_book_counts(self):
         self.assertEqual(verify_books(self.fixture()),{'originalBlocks':2,'alignedGreekBlocks':1,'books':1})

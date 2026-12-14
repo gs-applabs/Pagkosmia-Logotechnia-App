@@ -1,0 +1,362 @@
+{
+  "revision": "R173",
+  "date": "2026-11-28",
+  "scope": "Retrieval-based cross-conversation and Library reconciliation. R109 scanned 117 works and compared all full SHA-256 values with R163; 111 exact matches, 6 changed works matched final historical expected hashes. Reconstructed R163 metadata and femme, byte-exact against pinned manifest. R162–R167 expected output hashes independently reproduced; R168–R173 source-aligned, contiguous and nonempty with all expected output hashes computed. No final literary certification.",
+  "verifiedBase": "R163",
+  "reconstructedFiles": [
+    "lupin/femme.json",
+    "lupin/catalogue.json",
+    "wpf-index.json",
+    "wpf-inventory.json"
+  ],
+  "counts": {
+    "catalogueEntries": 120,
+    "textFiles": 117,
+    "originalBlocks": 128943,
+    "alignedGreekBlocks": 103490,
+    "greekBlocks": 113740,
+    "headings": 1795,
+    "entriesWithCover": 96,
+    "artReferences": 95,
+    "entriesWithTwoIntroParagraphs": 36,
+    "entriesWithBackCoverImage": 4,
+    "uniqueArtworkFallbacks": 141,
+    "existingExports": 135,
+    "missingOriginalForGreekEntries": 8
+  },
+  "checks": [
+    {
+      "revision": "R162",
+      "work": "lupin/femme.json",
+      "count": 261,
+      "first": "chapter-01",
+      "last": "chapter-03-127",
+      "next": "chapter-03-128",
+      "sourceRangeSha256": "cda7ec244ad322e64e6802364e20b5b26dac8bc4684bcf11eb5a8ab4b59dde76",
+      "hashes": {
+        "lupin/femme.json": "fd7dcf49f642e54daee658dc36ba76d233f822b92a06df7df0fe73acb1055341",
+        "lupin/catalogue.json": "f4d880b41654f6c6be1e3405118f1d67779baf638b06de49534287e7337d4aad",
+        "wpf-index.json": "7337293271f4bf1a1beea1448ed5f385af51a93a2aeb001e88bb7efcc8a42e8e",
+        "wpf-inventory.json": "1ba5c425cf2be5dab194848619ab382ba0e482196965f9f939e3e95ef33c2d87"
+      },
+      "aligned": 261,
+      "global": 100711
+    },
+    {
+      "revision": "R163",
+      "work": "lupin/femme.json",
+      "count": 275,
+      "first": "chapter-03-128",
+      "last": "chapter-06-009",
+      "next": "chapter-06-010",
+      "sourceRangeSha256": "cb2353c75a85ebb47a3664192fc8ae79f9e7d79a0082d8a3ab1577d60a4064a3",
+      "hashes": {
+        "lupin/femme.json": "b3e2c32f136d656505276c38292910c9040274008b3c31532f2c675c2cf5a01b",
+        "lupin/catalogue.json": "fd9aae1c74d2a107396897a390aa0cb5e41f8543f2b80f57f64c7a3ace7af30d",
+        "wpf-index.json": "7a54b90e276d0e77498907757b1b1c445ca4e8e8c798ec86304d40ebdb31c16f",
+        "wpf-inventory.json": "e54ffe323a2d057b397bc284d8945c2d9a1d448eb2e3a7a86472f670b0223235"
+      },
+      "aligned": 536,
+      "global": 100986
+    },
+    {
+      "revision": "R164",
+      "work": "lupin/femme.json",
+      "count": 248,
+      "first": "chapter-06-010",
+      "last": "chapter-08-071",
+      "next": "chapter-08-072",
+      "sourceRangeSha256": "55bc3735ec2fcc9e5ace2584a4d629cf5906acc161f96ecb82537056069cdc38",
+      "hashes": {
+        "lupin/femme.json": "7ec098751258b1919d4550886e4e5c1722ff1d299dd8d42ed40f640d5e728f3d",
+        "lupin/catalogue.json": "470012bae5999b45af7f3ad52c1f1a408e3526c134bf5fc6dd92640216da6115",
+        "wpf-index.json": "25ce47d4f868272ebe1403e9c168ea84d72eb84eb351070b917adf5c829bd489",
+        "wpf-inventory.json": "47ea09970791f6d16a0cb1a69e37d74f5b38adcd299cf2a85e1da92ebc7d5ab7"
+      },
+      "aligned": 784,
+      "global": 101234
+    },
+    {
+      "revision": "R165",
+      "work": "lupin/femme.json",
+      "count": 318,
+      "first": "chapter-08-072",
+      "last": "chapter-11-033",
+      "next": "chapter-11-034",
+      "sourceRangeSha256": "fd9583e3dac50c2030ebaec85d12acfa96505579e3ad08843c78b0c56ae0c1dd",
+      "hashes": {
+        "lupin/femme.json": "34ca2d0aff598d14691ae45b4bc2c8f61a9b9a90bdf98ee6c3e4f5ebe5ca5d86",
+        "lupin/catalogue.json": "ad2b26f19fa8ea2ff4fe91d0a4105663d2517631185c89265aa7baf232da0588",
+        "wpf-index.json": "74e7e4fde5931987a2e4929b4a73ebb6763f6ddce8a0c10e5662152ccef8ba99",
+        "wpf-inventory.json": "1e5a95478f2550c09751b872432cc9e83d31429c875d18ffb87f43617271028d"
+      },
+      "aligned": 1102,
+      "global": 101552
+    },
+    {
+      "revision": "R166",
+      "work": "lupin/femme.json",
+      "count": 262,
+      "first": "chapter-11-034",
+      "last": "chapter-13-017",
+      "next": "chapter-13-018",
+      "sourceRangeSha256": "fbd4c71f82aab9e3c670f983dfb8c647a5b8ccb6cc285068615f59db410e813f",
+      "hashes": {
+        "lupin/femme.json": "673c097f686e9eb729379fafeddc414d5b90a7c471ee44a36854e64b7b81bf55",
+        "lupin/catalogue.json": "180731c84e9a948cd828a1c426df99c5183ec0ffa7b2ddd32323a1c83a12951a",
+        "wpf-index.json": "55f24038342b8ff58f6601ef4df2f2188cd64e39ce07aceb344ad8fe378c7365",
+        "wpf-inventory.json": "f7aa190522b760f3a0a32ce9523a4184070d9909eae2da3447348ae95d2feff3"
+      },
+      "aligned": 1364,
+      "global": 101814
+    },
+    {
+      "revision": "R167",
+      "work": "lupin/femme.json",
+      "count": 279,
+      "first": "chapter-13-018",
+      "last": "chapter-15-068",
+      "next": "chapter-15-069",
+      "sourceRangeSha256": "7b00d0535e182603809755f0bb672a0e20c04d37f00b43aba09580f135aaf971",
+      "hashes": {
+        "lupin/femme.json": "278edeacf690b73539c551933d312ca1d1bf73d0b48e27f96a0185d4e54fc488",
+        "lupin/catalogue.json": "34082c589f64ffea9a2153ed956d5dc8167462c739effe74b50ef3728307f23f",
+        "wpf-index.json": "92869874ea454b1bffd14e641dc75ab9a2d96975ce6fdc50e685955f1117f5b1",
+        "wpf-inventory.json": "9d2610af83c09a50c42ca407b7d242cbba7c8aae67fa0de3340563a887c32188"
+      },
+      "aligned": 1643,
+      "global": 102093
+    },
+    {
+      "revision": "R168",
+      "work": "lupin/femme.json",
+      "count": 271,
+      "first": "chapter-15-069",
+      "last": "chapter-18-034",
+      "next": "chapter-18-035",
+      "sourceRangeSha256": "96ad68a650a318dad0f812b75f7a69c4079688a307cd7380d8cbd098eba8c2ea",
+      "hashes": {
+        "lupin/femme.json": "288994d01f29ddf05c485a898150651ab7811c3764390c8b7f488acf9ee05285",
+        "lupin/catalogue.json": "524bfeb599154ecc4ac87eb0b626474273fac93be2aa54172907ae5b70edf1e7",
+        "wpf-index.json": "eb3f51ff849c254a8c2989f44fe276c9a7721e8dcbeb5ff27439636744746ae6",
+        "wpf-inventory.json": "95b3a91ee78856de43aee421f5b92038a9a81c01c95da0eb2aa8d63f75abfe63"
+      },
+      "aligned": 1914,
+      "global": 102364
+    },
+    {
+      "revision": "R169",
+      "work": "lupin/femme.json",
+      "count": 294,
+      "first": "chapter-18-035",
+      "last": "chapter-20-044",
+      "next": "chapter-20-045",
+      "sourceRangeSha256": "118b078ca30f7c7bda7330d2b8f61450fa62ded36de54af05910b6f263a977be",
+      "hashes": {
+        "lupin/femme.json": "6efb106ba00dbcec15d0397162f883d110b6e37378e422b6acda2b0a3ee97183",
+        "lupin/catalogue.json": "b7c48e5b8883c5d623f149eb8d9c299d506c6e8a37844d77456c91148d3b97e5",
+        "wpf-index.json": "015feb99424c166d0d1540d284c7898b77862903eac1a6bef1cadf92899e9321",
+        "wpf-inventory.json": "ae040cb67b34c7c59d674c841cacd2b4a0e5cf4df90b6bc08f1f692cceed735e"
+      },
+      "aligned": 2208,
+      "global": 102658
+    },
+    {
+      "revision": "R170",
+      "work": "lupin/femme.json",
+      "count": 321,
+      "first": "chapter-20-045",
+      "last": "chapter-22-072",
+      "next": "chapter-22-073",
+      "sourceRangeSha256": "542608e3ff6b7a9941cb97cc6b2521b44af452b7b749148800deb7eaeadffd59",
+      "hashes": {
+        "lupin/femme.json": "7060eccac206989df8eef427db6dffba1fa889e08c81dcf31f48559bd4b92670",
+        "lupin/catalogue.json": "07a174786caec84569817ba131239c8e95789d14d557d313642ecc403e71d44e",
+        "wpf-index.json": "6049c80e2d324f0b72e6a22363fe188d4d3e87aec9db9265bd1dfb03d77c87fb",
+        "wpf-inventory.json": "4e9884598688805bb5b3b179edb8a265620a388ee1531eff119d541cff71980b"
+      },
+      "aligned": 2529,
+      "global": 102979
+    },
+    {
+      "revision": "R171",
+      "work": "lupin/femme.json",
+      "count": 156,
+      "first": "chapter-22-073",
+      "last": "chapter-22-228",
+      "next": null,
+      "sourceRangeSha256": "d4b453efeabc835f4d8b567335b7358596ca8cd14778e5e62f4ce971646b61a8",
+      "hashes": {
+        "lupin/femme.json": "48c64ba15696b20c4dd3f77bb32e8495104ee095f2c04216c2ce3b6bc51ec228",
+        "lupin/catalogue.json": "83ee6d279ac407083fdb7d85ff160f0b148d5cf77b744f9d68f3cecc1dfa16c5",
+        "wpf-index.json": "f3982788c5e86a9c8cd63aecefda21ff6a82844c5e00267978faf523d9546fcb",
+        "wpf-inventory.json": "81392f109899d41f1aa459fd1a583ef173c26b52a1ec24e4c06a6c71421f5d34"
+      },
+      "aligned": 2685,
+      "global": 103135
+    },
+    {
+      "revision": "R172",
+      "work": "lupin/comtesse.json",
+      "count": 185,
+      "first": "chapter-01",
+      "last": "chapter-02-031",
+      "next": "chapter-02-032",
+      "sourceRangeSha256": "bf421399a4ecb3aef397e96d291eddd1934e50e1168e4a2b17d65e9e0ad526d2",
+      "hashes": {
+        "lupin/comtesse.json": "f6fbdde4235f54cc2b26370645357ab92cefa82d38f2be2c3bd3ed0fcbd9b2f6",
+        "lupin/catalogue.json": "5504e64306c3e5a4f15866989913bf93416f1b800ff1942b84b36943476301ea",
+        "wpf-index.json": "9d4f482272b4f72d8011583a01e3a0277b1d9796f4c400f795a5a9c67a801427",
+        "wpf-inventory.json": "f575e29195ab9a4c9fe27c030b20a4b770795899b193f6754f4e9ff2a0f261f1"
+      },
+      "aligned": 185,
+      "global": 103320
+    },
+    {
+      "revision": "R173",
+      "work": "lupin/comtesse.json",
+      "count": 170,
+      "first": "chapter-02-032",
+      "last": "chapter-03-092",
+      "next": "chapter-03-093",
+      "sourceRangeSha256": "2bba6cefb08a3f9727b861ff10e6f44d4a6499f4f9d8ca4f4e3a204f487b4ae4",
+      "hashes": {
+        "lupin/comtesse.json": "c2c10ac80d11762c47fc81101fef7f8aa26eb3bbc501171b2eac33f0cc5ebf4a",
+        "lupin/catalogue.json": "1c02b9a355c628fb0a23cae62e675095a862fc45bff1e6ec38a1e50f4e347178",
+        "wpf-index.json": "321e71c0f99c87b7c130351b7de07b6d8c4ac4921ed1382850129b0f7ca6ea71",
+        "wpf-inventory.json": "9b503cb3ca0a700749336c57f61842da9d849106fc20b8289c5d78d13f409552"
+      },
+      "aligned": 355,
+      "global": 103490
+    }
+  ],
+  "outstanding": [
+    {
+      "work": "lupin/comtesse.json",
+      "title": "Η κόμισσα του Καλιοστρό",
+      "aligned": 355,
+      "total": 2767,
+      "missing": 2412
+    },
+    {
+      "work": "lupin/sholmes.json",
+      "title": "Ο Αρσέν Λουπέν εναντίον του Χέρλοκ Σολμς",
+      "aligned": 0,
+      "total": 2958,
+      "missing": 2958
+    },
+    {
+      "work": "lupin/bouchon.json",
+      "title": "Το κρυστάλλινο πώμα",
+      "aligned": 0,
+      "total": 3075,
+      "missing": 3075
+    },
+    {
+      "work": "lupin/cercueils.json",
+      "title": "Το νησί με τα τριάντα φέρετρα",
+      "aligned": 0,
+      "total": 3213,
+      "missing": 3213
+    },
+    {
+      "work": "lupin/triangle.json",
+      "title": "Το χρυσό τρίγωνο",
+      "aligned": 0,
+      "total": 3580,
+      "missing": 3580
+    },
+    {
+      "work": "lupin/dents.json",
+      "title": "Τα δόντια της τίγρης",
+      "aligned": 0,
+      "total": 4457,
+      "missing": 4457
+    },
+    {
+      "work": "lupin/813.json",
+      "title": "813",
+      "aligned": 0,
+      "total": 5758,
+      "missing": 5758
+    }
+  ],
+  "greekOnly": [
+    {
+      "work": "classics/wells-beautiful-suit.json",
+      "title": "Το υπέροχο κοστούμι",
+      "greekBlocks": 32
+    },
+    {
+      "work": "classics/chesterton-chalk.json",
+      "title": "Ένα κομμάτι κιμωλία",
+      "greekBlocks": 29
+    },
+    {
+      "work": "classics/kafka-before-law.json",
+      "title": "Μπροστά στον Νόμο",
+      "greekBlocks": 18
+    },
+    {
+      "work": "classics/dumas-three-musketeers-preface.json",
+      "title": "Οι τρεις σωματοφύλακες — Πρόλογος",
+      "greekBlocks": 24
+    },
+    {
+      "work": "classics/wells-time-machine-opening.json",
+      "title": "Η Μηχανή του Χρόνου",
+      "greekBlocks": 640
+    },
+    {
+      "work": "classics/chesterton-blue-cross-opening.json",
+      "title": "Ο Μπλε Σταυρός",
+      "greekBlocks": 189
+    },
+    {
+      "work": "classics/dumas-musketeers-opening.json",
+      "title": "Οι Τρεις Σωματοφύλακες",
+      "greekBlocks": 8994
+    },
+    {
+      "work": "classics/kafka-metamorphosis-opening.json",
+      "title": "Η Μεταμόρφωση",
+      "greekBlocks": 324
+    }
+  ],
+  "catalogOnly": [
+    {
+      "work": "",
+      "title": "Η γέφυρα που καταρρέει"
+    },
+    {
+      "work": "",
+      "title": "Η Πέγκι ξανασυναντά τον Αρσέν Λουπέν"
+    },
+    {
+      "work": "",
+      "title": "Ο τελευταίος έρωτας του Αρσέν Λουπέν"
+    }
+  ],
+  "priorEditorialAudit": "data/translation-coverage-audit.json",
+  "extraEditorialFlags": [
+    {
+      "work": "cases/vall.json",
+      "ids": [
+        "vall-0022"
+      ]
+    },
+    {
+      "work": "verne/centre-de-la-terre.json",
+      "ids": [
+        "chapter-03-054",
+        "chapter-03-067"
+      ]
+    }
+  ],
+  "limitations": [
+    "Conversation search is retrieval-based, not a full export. No new recoverable manuscript outside known chains surfaced.",
+    "Current full release archive was not downloaded; full hashes for unchanged books and historical expected hashes for five complete changed works were cross-checked.",
+    "Final line-by-line literary audit, Greek-only source collation, catalog-only originals and retained foreign quotations remain outstanding."
+  ],
+  "publication": "R173 queue validated independently; full and translations-only ZIP publication still pending. Retain recovery staging until publication confirmed."
+}

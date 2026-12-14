@@ -1,0 +1,77 @@
+{
+  "pinnedSourceCommit": "5a1c350d878537fd4ed9a7c8f45451de7152b13d",
+  "baseRevision": "R260",
+  "targetRevision": "R376",
+  "baseArchiveSha256": "95f8c9ba1c6e2c15f86b70544c8aba87c29ce949454ee4f07974f50ef10f12f7",
+  "baseArchiveBytes": 24843460,
+  "pinnedTextManifestDigest": "e0f1c9e9bff756d0528025c99365b84a1d01947cd26a77330ea1bec8c1d24d55",
+  "baseTextMembersVerified": 129,
+  "actualBookFilesVerified": 117,
+  "catalogueEntries": 120,
+  "originalBlocks": 128919,
+  "baseAlignedGreekBlocks": 118564,
+  "baseGreekBlocksIncludingUnaligned": 128814,
+  "recoveryPatchesVerified": 116,
+  "recoverySourceRowsVerified": 10355,
+  "recoveryWorkCounts": {
+    "lupin/813.json": 5758,
+    "lupin/triangle.json": 582,
+    "lupin/dents.json": 4015
+  },
+  "exactMissingSourceCoverage": true,
+  "nonemptyGreekPatchRows": 10355,
+  "canonicalReplayExecuted": false,
+  "productionCorpusPublished": false,
+  "editorialCertification": false,
+  "groups": [
+    {
+      "batch": "R261-R280",
+      "work": "lupin/triangle.json",
+      "rows": 582,
+      "sha256": "6ac82488ba66d4f9478fe2fe2cc1dded529fec9d11dcbaab4178ed43a17b7756"
+    },
+    {
+      "batch": "R261-R280",
+      "work": "lupin/dents.json",
+      "rows": 1882,
+      "sha256": "19fd34d2bc58c967288f1529c7bab840dc1e9a43c7141ccfc6dfd9ad1b2ce488"
+    },
+    {
+      "batch": "R281-R300",
+      "work": "lupin/dents.json",
+      "rows": 1633,
+      "sha256": "5ae68c6b447a526453608ef500b0a1ece1e6f861eebaccfbead9ac671e42378e"
+    },
+    {
+      "batch": "R301-R320",
+      "work": "lupin/dents.json",
+      "rows": 500,
+      "sha256": "2d4d11dd969bbc21f4105b389800760b4544e8d72e837d038d6afe621152b13f"
+    },
+    {
+      "batch": "R301-R320",
+      "work": "lupin/813.json",
+      "rows": 1104,
+      "sha256": "8a492ba58643ccf9d104a0a0d2448a8e8099440233d41e94e0e4cfe20f10879d"
+    },
+    {
+      "batch": "R321-R340",
+      "work": "lupin/813.json",
+      "rows": 1608,
+      "sha256": "4828ec706edb5bf3d5cf616e89796c5e5673cd62cb3af2bce8a995114029669b"
+    },
+    {
+      "batch": "R341-R360",
+      "work": "lupin/813.json",
+      "rows": 1590,
+      "sha256": "f943b02e3c3a8023b393cdcf00eb8bc5f3669114d82605331e74b6a923556b57"
+    },
+    {
+      "batch": "R361-R376",
+      "work": "lupin/813.json",
+      "rows": 1456,
+      "sha256": "d698677f7b617e964fdcd14cac70da0568b9c6ac9302846882bd08e3e88f34d4"
+    }
+  ],
+  "qualification": "Verified actual uploaded pinned R260 text archive and exact ordered source IDs and SHA-256 across all recovery patch rows at pinned commit. Greek patch payloads checked nonempty in connector; not yet applied to local canonical books. No editorial or application certification."
+}

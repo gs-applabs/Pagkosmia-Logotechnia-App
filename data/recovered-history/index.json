@@ -1,0 +1,734 @@
+{
+  "revision": "P001-D",
+  "date": "2026-11-30",
+  "source": {
+    "path": "history/work-history/consolidated-history.json",
+    "blob": "342c3e05d07cb46ee651e9ab8f9ae74128804e90"
+  },
+  "status": "historical-recovery-not-R180-canonical-replay",
+  "totalRows": 5256,
+  "pairedRows": 4151,
+  "greekOnlyRows": 1105,
+  "packetFiles": 72,
+  "correctionFile": {
+    "path": "data/recovered-history/barre/editorial-changes.json",
+    "blob": "f3c14ea75d0bfa5bd887d26c8d46534df8b6e827",
+    "rows": 238
+  },
+  "remoteBlobHashesVerified": 73,
+  "originalTextHashesVerifiedLocally": 4151,
+  "canonicalAlignmentVerified": false,
+  "editorialCertification": false,
+  "works": [
+    {
+      "work": "lupin/retour.json",
+      "rows": 749,
+      "paired": 749,
+      "missingOriginal": 0,
+      "uniqueIds": 749,
+      "nonemptyGreek": true,
+      "historicalScope": {
+        "book": "Η επιστροφή του Αρσέν Λουπέν",
+        "totalSourceParagraphBlocks": 748,
+        "newlyTranslatedBlocks": 748,
+        "translatedHeadingBlocks": 1,
+        "remainingUntranslatedParagraphBlocks": 0,
+        "status": "FULL FIRST GREEK DRAFT (748/748 source paragraphs; not final literary editing)",
+        "round": "R37",
+        "source": "https://fr.wikisource.org/wiki/Le_Retour_d%E2%80%99Ars%C3%A8ne_Lupin",
+        "notAnEditorialCertification": true,
+        "needsSourceTranscriptionQA": [
+          "chapter-01-154",
+          "chapter-01-274",
+          "chapter-01-449",
+          "chapter-01-619",
+          "chapter-01-741"
+        ],
+        "readyFor": "full bilingual literary editing, paragraph-by-paragraph"
+      },
+      "packets": [
+        {
+          "path": "data/recovered-history/retour/001.json",
+          "blob": "55920b9bfcf929f4002130d8042cf3f9740d32eb",
+          "rows": 75,
+          "first": "chapter-01",
+          "last": "chapter-01-074",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/retour/002.json",
+          "blob": "339fbd08249d2bed8f3f6962396f14a9a140d584",
+          "rows": 75,
+          "first": "chapter-01-075",
+          "last": "chapter-01-149",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/retour/003.json",
+          "blob": "c49747b95084efb8e5147c05c3e1d0d2f268d4fe",
+          "rows": 75,
+          "first": "chapter-01-150",
+          "last": "chapter-01-224",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/retour/004.json",
+          "blob": "21f5709d8af8701f919ecc68314fc668ee1394fa",
+          "rows": 75,
+          "first": "chapter-01-225",
+          "last": "chapter-01-299",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/retour/005.json",
+          "blob": "d89fa9746a824cadc1bcb352ef5113e4a7f63517",
+          "rows": 75,
+          "first": "chapter-01-300",
+          "last": "chapter-01-374",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/retour/006.json",
+          "blob": "666d5bcb814bf31add69c7b979407c7739b8bda5",
+          "rows": 75,
+          "first": "chapter-01-375",
+          "last": "chapter-01-449",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/retour/007.json",
+          "blob": "89e369b15fc42d095682d37412c95cf473742755",
+          "rows": 75,
+          "first": "chapter-01-450",
+          "last": "chapter-01-524",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/retour/008.json",
+          "blob": "600c9c10503c6b39e1b55f1149c6ddc2ebace610",
+          "rows": 75,
+          "first": "chapter-01-525",
+          "last": "chapter-01-599",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/retour/009.json",
+          "blob": "858ed2d98efb01ca6749a03d91c9b9d3a1fba161",
+          "rows": 75,
+          "first": "chapter-01-600",
+          "last": "chapter-01-674",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/retour/010.json",
+          "blob": "4d02362758d1bbab2551ed07c15a15c206e80955",
+          "rows": 74,
+          "first": "chapter-01-675",
+          "last": "chapter-01-748",
+          "paired": 74
+        }
+      ]
+    },
+    {
+      "work": "lupin/theatre.json",
+      "rows": 2263,
+      "paired": 2263,
+      "missingOriginal": 0,
+      "uniqueIds": 2263,
+      "nonemptyGreek": true,
+      "historicalScope": {
+        "book": "Αρσέν Λουπέν",
+        "totalSourceBlocks": 2265,
+        "translatedSourceBlocks": 2263,
+        "newlyTranslatedInR38": 722,
+        "remainingSourceBlocks": 0,
+        "status": "FULL FIRST GREEK DRAFT — all 2263 nonempty original French blocks translated (2 empty dividers unchanged); pending bilingual literary editing",
+        "round": "R40",
+        "source": "https://fr.wikisource.org/wiki/Ars%C3%A8ne_Lupin_(pi%C3%A8ce_de_th%C3%A9%C3%A2tre)",
+        "newlyTranslatedInR39": 474,
+        "lastTranslatedBlockId": "chapter-06-035",
+        "newlyTranslatedInR40": 1067,
+        "nextUntranslatedId": null,
+        "translatableSourceBlocks": 2263,
+        "emptyNonTextDividerBlocks": 2,
+        "notAnEditorialCertification": true,
+        "readyFor": "full bilingual literary editing, paragraph-by-paragraph"
+      },
+      "packets": [
+        {
+          "path": "data/recovered-history/theatre/001.json",
+          "blob": "a95189c03687e72cf8ee8b37e34d7b439343bc45",
+          "rows": 75,
+          "first": "chapter-01",
+          "last": "chapter-02-039",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/theatre/002.json",
+          "blob": "04cbc9bd31f4472b8a0076798141ba7ab6a7350e",
+          "rows": 75,
+          "first": "chapter-02-040",
+          "last": "chapter-02-114",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/theatre/003.json",
+          "blob": "fe6c8de9c7bc8ebf916496a8a1b512d4a52fb27a",
+          "rows": 75,
+          "first": "chapter-02-115",
+          "last": "chapter-02-189",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/theatre/004.json",
+          "blob": "9d51cd895d40effa700349b78f32ee387da57cf8",
+          "rows": 75,
+          "first": "chapter-02-190",
+          "last": "chapter-02-264",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/theatre/005.json",
+          "blob": "822c0669614c91f2cb9ff0a94edddd9ee7a9d9ba",
+          "rows": 75,
+          "first": "chapter-02-265",
+          "last": "chapter-02-339",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/theatre/006.json",
+          "blob": "2250fdfe93c9c914fdf2dde24031d3d00ddc9105",
+          "rows": 75,
+          "first": "chapter-02-340",
+          "last": "chapter-02-414",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/theatre/007.json",
+          "blob": "77caf15cca5e5dfb44832d479fb5d2191e340229",
+          "rows": 75,
+          "first": "chapter-02-415",
+          "last": "chapter-02-489",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/theatre/008.json",
+          "blob": "5a9490d5038d475d7fdf1be0617e0446f6aa8d10",
+          "rows": 75,
+          "first": "chapter-02-490",
+          "last": "chapter-02-564",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/theatre/009.json",
+          "blob": "b37083d733e348da5adf48c6d3333b83a8fe4e36",
+          "rows": 75,
+          "first": "chapter-02-565",
+          "last": "chapter-02-639",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/theatre/010.json",
+          "blob": "109ba7c8b0bcb5d935d50139e15575e1b0609a59",
+          "rows": 75,
+          "first": "chapter-02-640",
+          "last": "chapter-03-027",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/theatre/011.json",
+          "blob": "c9776041e788730a47cf7ff824f53ee0214f05da",
+          "rows": 75,
+          "first": "chapter-03-028",
+          "last": "chapter-03-102",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/theatre/012.json",
+          "blob": "2230d8b0a014887129ffc6401a301e5bd4a3391c",
+          "rows": 75,
+          "first": "chapter-03-103",
+          "last": "chapter-03-177",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/theatre/013.json",
+          "blob": "afa777e0384d968a7ae005fd85dd14d5726ca995",
+          "rows": 75,
+          "first": "chapter-03-178",
+          "last": "chapter-03-252",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/theatre/014.json",
+          "blob": "4658e3b28d9e16b6337e954f4163e45a45509f2b",
+          "rows": 75,
+          "first": "chapter-03-253",
+          "last": "chapter-03-327",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/theatre/015.json",
+          "blob": "96455e2e2605705dcc7ab347b977023d1f19dedd",
+          "rows": 75,
+          "first": "chapter-03-328",
+          "last": "chapter-03-402",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/theatre/016.json",
+          "blob": "607e32467f30c34d2bb96f815a056c9e0975da18",
+          "rows": 75,
+          "first": "chapter-03-403",
+          "last": "chapter-04-003",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/theatre/017.json",
+          "blob": "1b59e43546c450ca179c1783c369a4898bcaa074",
+          "rows": 75,
+          "first": "chapter-04-004",
+          "last": "chapter-04-078",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/theatre/018.json",
+          "blob": "f58adf0ebc02e5920e3a051cbe153dbd160fb6fe",
+          "rows": 75,
+          "first": "chapter-04-079",
+          "last": "chapter-04-153",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/theatre/019.json",
+          "blob": "5c159e1fa2eb967f1b43593764422fe1e433ee51",
+          "rows": 75,
+          "first": "chapter-04-154",
+          "last": "chapter-04-228",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/theatre/020.json",
+          "blob": "a930ddb29e3e2049d3e9154747ad008771d5bbfb",
+          "rows": 75,
+          "first": "chapter-04-229",
+          "last": "chapter-04-303",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/theatre/021.json",
+          "blob": "1f6a270e9ea51e08c98306fc5c01590bc32e71ac",
+          "rows": 75,
+          "first": "chapter-04-304",
+          "last": "chapter-04-378",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/theatre/022.json",
+          "blob": "b7941edf446d22184f2aeeb0d5548ba7e30aa698",
+          "rows": 75,
+          "first": "chapter-04-379",
+          "last": "chapter-04-453",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/theatre/023.json",
+          "blob": "355bbaa533242ed68ef0b80022375fdfb1d5b85e",
+          "rows": 75,
+          "first": "chapter-04-454",
+          "last": "chapter-04-528",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/theatre/024.json",
+          "blob": "4a321808226fb2fa69694d3c8f02f67b005d68bf",
+          "rows": 75,
+          "first": "chapter-04-529",
+          "last": "chapter-05-064",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/theatre/025.json",
+          "blob": "ef60a374ed26fe4184e4e3207b7276cb7ce285cf",
+          "rows": 75,
+          "first": "chapter-05-065",
+          "last": "chapter-05-139",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/theatre/026.json",
+          "blob": "b3341a46a0caf76f4b2978a01749dc6882d16de6",
+          "rows": 75,
+          "first": "chapter-05-140",
+          "last": "chapter-05-214",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/theatre/027.json",
+          "blob": "a3ae77f46e52f26222796c210f946da70b6f5ed0",
+          "rows": 75,
+          "first": "chapter-05-215",
+          "last": "chapter-05-289",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/theatre/028.json",
+          "blob": "9072932ebdfacb189288388b3e5dee6c3576dc3b",
+          "rows": 75,
+          "first": "chapter-05-290",
+          "last": "chapter-05-364",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/theatre/029.json",
+          "blob": "bb833fd97f7d599516344300bf98f44cc603a076",
+          "rows": 75,
+          "first": "chapter-05-365",
+          "last": "chapter-05-439",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/theatre/030.json",
+          "blob": "7493d0c12bf7de6839fa77a4de98e5f09e19eb9f",
+          "rows": 75,
+          "first": "chapter-05-440",
+          "last": "chapter-06-021",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/theatre/031.json",
+          "blob": "b64f2554e139591d5f096bd99939698bd708d8f4",
+          "rows": 13,
+          "first": "chapter-06-022",
+          "last": "chapter-06-035",
+          "paired": 13
+        }
+      ]
+    },
+    {
+      "work": "lupin/barre.json",
+      "rows": 1900,
+      "paired": 896,
+      "missingOriginal": 1004,
+      "uniqueIds": 1900,
+      "nonemptyGreek": true,
+      "historicalScope": {
+        "book": "Το Μπαρ-ι-Βα",
+        "totalSourceBlocks": 1900,
+        "translatedSourceBlocks": 1900,
+        "newlyTranslatedInR41": 734,
+        "completedChapters": [
+          "chapter-01",
+          "chapter-02",
+          "chapter-03",
+          "chapter-04",
+          "chapter-05",
+          "chapter-06",
+          "chapter-07",
+          "chapter-08",
+          "chapter-09",
+          "chapter-10",
+          "chapter-11",
+          "chapter-12",
+          "chapter-13",
+          "chapter-14",
+          "chapter-15",
+          "chapter-16"
+        ],
+        "nextUntranslatedId": null,
+        "round": "R52",
+        "status": "Greek first draft complete; full bilingual literary QA pending",
+        "source": "https://fr.wikisource.org/wiki/La_Barre-y-va",
+        "notAnEditorialCertification": true,
+        "newlyTranslatedInR42": 22,
+        "newlyTranslatedInR43": 35,
+        "newlyTranslatedInR44": 105,
+        "newlyTranslatedInR45": 55,
+        "newlyTranslatedInR46": 90,
+        "newlyTranslatedInR47": 160,
+        "newlyTranslatedInR48": 145,
+        "newlyTranslatedInR49": 100,
+        "newlyTranslatedInR50": 145,
+        "newlyTranslatedInR51": 190,
+        "newlyTranslatedInR52": 119
+      },
+      "packets": [
+        {
+          "path": "data/recovered-history/barre/001.json",
+          "blob": "df4d6a6d4d2f2edaa432273ad1bbd266ccf36448",
+          "rows": 75,
+          "first": "chapter-01",
+          "last": "chapter-01-074",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/barre/002.json",
+          "blob": "d0af828967e63cdfbdb3309d3bcb1040a43a8d5c",
+          "rows": 75,
+          "first": "chapter-01-075",
+          "last": "chapter-01-149",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/barre/003.json",
+          "blob": "39297f67fa0d89167ed5725f1ae83329d32d86ad",
+          "rows": 75,
+          "first": "chapter-01-150",
+          "last": "chapter-02-054",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/barre/004.json",
+          "blob": "5afbf2139979ebd7d1e14fd158c8884c2f8e3f73",
+          "rows": 75,
+          "first": "chapter-02-055",
+          "last": "chapter-03-002",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/barre/005.json",
+          "blob": "e713a0ed59499f982e852b81def8d3248d115b8e",
+          "rows": 75,
+          "first": "chapter-03-003",
+          "last": "chapter-03-077",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/barre/006.json",
+          "blob": "91fe92c7844701e778f48aed987fdebd860c8634",
+          "rows": 75,
+          "first": "chapter-03-078",
+          "last": "chapter-04-043",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/barre/007.json",
+          "blob": "306a70374ce0cc4c89006b9dd831e6cf2d3053ff",
+          "rows": 75,
+          "first": "chapter-04-044",
+          "last": "chapter-04-118",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/barre/008.json",
+          "blob": "d497a743340c6787af6ef2149a641dbb0defd3d8",
+          "rows": 75,
+          "first": "chapter-04-119",
+          "last": "chapter-05-063",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/barre/009.json",
+          "blob": "5dae9ec5b85dfa718a38b5120c1ab25fa4920236",
+          "rows": 75,
+          "first": "chapter-05-064",
+          "last": "chapter-06-052",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/barre/010.json",
+          "blob": "1c24c836239c173ea77edd2e008344bd70981071",
+          "rows": 75,
+          "first": "chapter-06-053",
+          "last": "chapter-07-015",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/barre/011.json",
+          "blob": "3fdbc4b11beb26df41c9973056d963f6eab55649",
+          "rows": 75,
+          "first": "chapter-07-016",
+          "last": "chapter-07-090",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/barre/012.json",
+          "blob": "2e937c9018d91d5790ccc2dcdca1cb95d4ac2a15",
+          "rows": 75,
+          "first": "chapter-07-091",
+          "last": "chapter-08-048",
+          "paired": 71
+        },
+        {
+          "path": "data/recovered-history/barre/013.json",
+          "blob": "73a892a8d17f3d43db497ce1e07ee5d62d556861",
+          "rows": 75,
+          "first": "chapter-08-049",
+          "last": "chapter-08-123",
+          "paired": 0
+        },
+        {
+          "path": "data/recovered-history/barre/014.json",
+          "blob": "fe30daccf9eeb19e1897303461660b91b511bf98",
+          "rows": 75,
+          "first": "chapter-08-124",
+          "last": "chapter-09-049",
+          "paired": 0
+        },
+        {
+          "path": "data/recovered-history/barre/015.json",
+          "blob": "91c4e354a6731f4f8a448da5cf341b6824621216",
+          "rows": 75,
+          "first": "chapter-09-050",
+          "last": "chapter-09-124",
+          "paired": 0
+        },
+        {
+          "path": "data/recovered-history/barre/016.json",
+          "blob": "a26685ddad66a305f304615c3c61ed2b76994306",
+          "rows": 75,
+          "first": "chapter-09-125",
+          "last": "chapter-10-034",
+          "paired": 0
+        },
+        {
+          "path": "data/recovered-history/barre/017.json",
+          "blob": "234b25ad984c43a35e1a8f9e656b4348dd6a4989",
+          "rows": 75,
+          "first": "chapter-10-035",
+          "last": "chapter-11-013",
+          "paired": 0
+        },
+        {
+          "path": "data/recovered-history/barre/018.json",
+          "blob": "1a90e2210a64254d5a4764271720276638f47b1b",
+          "rows": 75,
+          "first": "chapter-11-014",
+          "last": "chapter-11-088",
+          "paired": 0
+        },
+        {
+          "path": "data/recovered-history/barre/019.json",
+          "blob": "b26aaf72fcc0c695dbd2e86c773358990a796db5",
+          "rows": 75,
+          "first": "chapter-11-089",
+          "last": "chapter-12-069",
+          "paired": 0
+        },
+        {
+          "path": "data/recovered-history/barre/020.json",
+          "blob": "21fffb7ba0a7812d1f1ca7af628514aa985c6957",
+          "rows": 75,
+          "first": "chapter-12-070",
+          "last": "chapter-13-034",
+          "paired": 0
+        },
+        {
+          "path": "data/recovered-history/barre/021.json",
+          "blob": "8547362f31a60bd96589b643bc110b9a586af1f7",
+          "rows": 75,
+          "first": "chapter-13-035",
+          "last": "chapter-14-008",
+          "paired": 0
+        },
+        {
+          "path": "data/recovered-history/barre/022.json",
+          "blob": "14b42eb4612d915ba015a86de13fd9f88f1cae36",
+          "rows": 75,
+          "first": "chapter-14-009",
+          "last": "chapter-14-083",
+          "paired": 0
+        },
+        {
+          "path": "data/recovered-history/barre/023.json",
+          "blob": "0780c8298ebf13609496195d9bcafbdabf2ec40f",
+          "rows": 75,
+          "first": "chapter-14-084",
+          "last": "chapter-15-024",
+          "paired": 0
+        },
+        {
+          "path": "data/recovered-history/barre/024.json",
+          "blob": "b306828f1afef602f10dab626eb24c8edfdd660c",
+          "rows": 75,
+          "first": "chapter-15-025",
+          "last": "chapter-16-003",
+          "paired": 0
+        },
+        {
+          "path": "data/recovered-history/barre/025.json",
+          "blob": "f9263771797d60676ff704be90ce85b5658bafc5",
+          "rows": 75,
+          "first": "chapter-16-004",
+          "last": "chapter-16-078",
+          "paired": 0
+        },
+        {
+          "path": "data/recovered-history/barre/026.json",
+          "blob": "23869a00377552244469ed3d5fff4a33cd97b08e",
+          "rows": 25,
+          "first": "chapter-16-079",
+          "last": "chapter-16-103",
+          "paired": 0
+        }
+      ]
+    },
+    {
+      "work": "lupin/barnett.json",
+      "rows": 344,
+      "paired": 243,
+      "missingOriginal": 101,
+      "uniqueIds": 344,
+      "nonemptyGreek": true,
+      "historicalScope": {
+        "round": "R71",
+        "work": "lupin/barnett.json",
+        "scope": "chapter-01 complete; chapter-02 through chapter-02-110",
+        "newlyTranslatedBlocks": 344,
+        "totalSourceBlocks": 1766,
+        "remainingSourceBlocks": 1422,
+        "nextUntranslatedId": "chapter-02-111",
+        "method": "Direct French to Greek translation from embedded source, first draft; not final review",
+        "book": "Το γραφείο Μπάρνετ και Σία",
+        "source": "https://fr.wikisource.org/wiki/L%E2%80%99Agence_Barnett_et_Cie",
+        "translatedSourceBlocks": 344,
+        "notAnEditorialCertification": true,
+        "newlyTranslatedInR70": 132,
+        "status": "Chapter 1 complete; chapter 2 partial Greek draft; not final editorial review",
+        "newlyTranslatedInR71": 111
+      },
+      "packets": [
+        {
+          "path": "data/recovered-history/barnett/001.json",
+          "blob": "9e4e44874dd72169a93b06f98daf731e1ef9b765",
+          "rows": 75,
+          "first": "chapter-01",
+          "last": "chapter-01-074",
+          "paired": 0
+        },
+        {
+          "path": "data/recovered-history/barnett/002.json",
+          "blob": "32553b3c3408af064e9370cc08084fe561756624",
+          "rows": 75,
+          "first": "chapter-01-075",
+          "last": "chapter-01-149",
+          "paired": 49
+        },
+        {
+          "path": "data/recovered-history/barnett/003.json",
+          "blob": "27879696061abcfb06b0a3f93c39983540385c05",
+          "rows": 75,
+          "first": "chapter-01-150",
+          "last": "chapter-01-224",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/barnett/004.json",
+          "blob": "a0a8bdff144d3dff68ba77e35a50d4bde94b244b",
+          "rows": 75,
+          "first": "chapter-01-225",
+          "last": "chapter-02-066",
+          "paired": 75
+        },
+        {
+          "path": "data/recovered-history/barnett/005.json",
+          "blob": "0c54c348610f2e8ccaa57b2bbb573320eb779226",
+          "rows": 44,
+          "first": "chapter-02-067",
+          "last": "chapter-02-110",
+          "paired": 44
+        }
+      ]
+    }
+  ]
+}

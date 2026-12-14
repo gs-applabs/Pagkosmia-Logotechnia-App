@@ -1,0 +1,21 @@
+{
+  "revision": "E002",
+  "supersedesScopeOf": "data/editorial-certification/E001-ledger.json",
+  "scope": "completed-books-only",
+  "include": "Only works with independently established complete source edition and complete Greek translation; full coverage of an excerpt is insufficient.",
+  "exclude": "All unfinished translations, excerpts, and works lacking evidence of completeness. Do not review or certify their translated portions under this program.",
+  "preserveE001AsHistoricalEvidence": true,
+  "requireCanonicalCoverage": "Full original edition confirmed, all canonical source blocks aligned, all notes/headings accounted for; Greek-only works require original retrieval and alignment before certification.",
+  "canonicalAccess": {
+    "release": "data-r180",
+    "asset": "PGK-R180-translations.zip",
+    "assetId": 807371645,
+    "bytes": 23580612,
+    "sha256": "ffc8fee8b16717f16ef1b73e3264c7a5f331ec46a290c2ac69af26a8dbe505c3",
+    "exporter": "tools/export_completed_editorial_corpus.py",
+    "workflow": ".github/workflows/completed-editorial-corpus.yml",
+    "branchPattern": "editorial-corpus-r<verified-revision-number>",
+    "status": "PENDING_EXECUTION_AND_REMOTE_VERIFICATION"
+  },
+  "certification": false
+}

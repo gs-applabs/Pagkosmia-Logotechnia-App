@@ -1,0 +1,966 @@
+{
+  "revision": "E001",
+  "date": "2026-11-30",
+  "scope": "All canonical work files from the pinned R180 manifest, including translated portions of incomplete works",
+  "sourceManifest": {
+    "path": "data/consolidated-manifest.json",
+    "blobSha": "210ffcb30c79e0dc8b1a3e70edc16fb30358c8d2",
+    "pinnedRevision": "R180",
+    "release": "data-r180",
+    "assetSha256": "586190475e7d04b781a00e0c1036b4d088041e3b4d11b8c7c202ef63efc39967"
+  },
+  "applicationTarget": {
+    "revision": "R202",
+    "minimumAlignedGreekBlocks": 108428,
+    "originalBlocks": 128943,
+    "pendingRecoveryBlocks": 3189,
+    "notProofOfActualIntegration": true
+  },
+  "rules": {
+    "required": [
+      "Verify source edition and canonical IDs and source file hash",
+      "Compare every translated paragraph for meaning, omissions, additions and register",
+      "Review Greek syntax, punctuation, terminology, names and continuity",
+      "Review all footnotes and chapter headings, cross-references and numerical details",
+      "Record each reviewed block and its source and translation hashes, corrections and unresolved issues",
+      "Revalidate after changes and require independent qualified human sign-off before describing certification as independent or definitive"
+    ],
+    "forbidCertificationFromCoverageOrStructuralChecks": true,
+    "certificationInvalidatedByTextChange": true
+  },
+  "statistics": {
+    "workFiles": 117,
+    "byCollection": {
+      "cases": 60,
+      "classics": 8,
+      "hugo": 13,
+      "lupin": 26,
+      "verne": 10
+    },
+    "certifiedWorks": 0,
+    "reviewedExternalDraftEntriesR203": 127,
+    "selectedOtherDraftCorrections": 14,
+    "totalCorrectedDraftEntries": 22,
+    "footnotesExternallyCompared": 2
+  },
+  "excludedMetadata": [
+    "hugo/cover-credits.json",
+    "verne/bibliography.json"
+  ],
+  "reviewEvidence": {
+    "source": "https://fr.wikisource.org/w/index.php?title=Ars%C3%A8ne_Lupin_contre_Herlock_Sholm%C3%A8s_(1908)/Texte_entier&oldid=14252288",
+    "reviewIndexCommit": "bb824c9aa0eaf48e2975b7704dd0f745942d18d2",
+    "reviewFiles": [
+      {
+        "revision": "R203",
+        "path": "data/translation-staging/R203-wikisource-draft.json",
+        "blob": "b37660c7d875f299cdfa0a40a305abec6f269610",
+        "review": {
+          "revision": "E001",
+          "scope": "all 127 external entries compared against 1908 Wikisource; no canonical certification",
+          "sourceOldId": 14252288,
+          "changedLines": [
+            4702,
+            4725,
+            4737,
+            4766,
+            4770,
+            4813,
+            4862,
+            4878
+          ],
+          "canonicalCertification": false,
+          "independentHumanReview": false
+        },
+        "counts": {
+          "chapter7": 60,
+          "chapter8": 67,
+          "total": 127
+        }
+      },
+      {
+        "revision": "R204",
+        "path": "data/translation-staging/R204-wikisource-draft.json",
+        "blob": "20759b326bca30bb461e2cd9a7cf44bc3e0cf9ea",
+        "review": {
+          "revision": "E001",
+          "scope": "selected source passages, not full file review",
+          "sourceOldId": 14252288,
+          "changedLines": [
+            4882,
+            4933,
+            4959
+          ],
+          "canonicalCertification": false,
+          "independentHumanReview": false
+        },
+        "counts": {
+          "chapter8": 100,
+          "total": 100
+        }
+      },
+      {
+        "revision": "R205",
+        "path": "data/translation-staging/R205-wikisource-draft.json",
+        "blob": "1a003f9486430d15dc63956b6157379f92ddac2f",
+        "review": {
+          "revision": "E001",
+          "scope": "selected source passages, not full file review",
+          "sourceOldId": 14252288,
+          "changedLines": [
+            5091,
+            5132,
+            5134,
+            5248,
+            5266,
+            5278,
+            5303,
+            5369,
+            5411,
+            5130,
+            5131
+          ],
+          "canonicalCertification": false,
+          "independentHumanReview": false
+        },
+        "counts": {
+          "chapter8": 223,
+          "total": 223
+        }
+      }
+    ],
+    "canonicalAlignmentVerified": false
+  },
+  "blockers": [
+    "Pinned release contents unavailable via current GitHub connector; source-backlog index absent at inspection.",
+    "Canonical per-work coverage and previously reviewed paragraph evidence not retrievable from manifest alone.",
+    "No independent qualified human reviewer has signed off."
+  ],
+  "works": [
+    {
+      "work": "cases/3gab.json",
+      "pinnedFileSha256": "54164f8b8bc7199ccc1a04094e3031d3b0363a8f57c62c31d71a25cb9e2603d6",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/3gar.json",
+      "pinnedFileSha256": "cf7de78378d626b12407356ee4b0c084d0d1bb969f02cea14c5242baef5e68d6",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/3stu.json",
+      "pinnedFileSha256": "ab08e625c867969e338a01f2e9c09ee7ab04b7bfd093bbacf42c161aca4d27f9",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/abbe.json",
+      "pinnedFileSha256": "40726d27eb01b282fc28a46c48a8f7935f6d064d725f5d971d41fabb0be5d090",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/bery.json",
+      "pinnedFileSha256": "b890501ddc78b7137548c39825eb49396e3a988eeece8f954cf0102611d4d2eb",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/blac.json",
+      "pinnedFileSha256": "c4fdde676a49bc7a7846990a09f054912d9f7a68eee78690d52c16fda847018b",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/blan.json",
+      "pinnedFileSha256": "51afea5b4e6d1ba966c9bad91f46af723d0f317712eee270b237300574db4bdd",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/blue.json",
+      "pinnedFileSha256": "f8a905f5f205984d3891807d10e122e52b8e6d5196a8ff3447ae090e96c89fc8",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/bosc.json",
+      "pinnedFileSha256": "69b85da6b640fb8f9d4ad0d77f3119079aff47bde963bd9a61ed33f97e4c8550",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/bruc.json",
+      "pinnedFileSha256": "d2f36b7d91d7c09b276a39d2c10a789468730674d4e1a241cc7f0c79539403e7",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/card.json",
+      "pinnedFileSha256": "c2779963545b0a5cb2063136cac0939bbeffc0449925b8d16afbb25d2a168333",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/chas.json",
+      "pinnedFileSha256": "2d807768d6ed37d5230e7be7e19c7a6c8ff9387f63a477883054920e81422177",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/copp.json",
+      "pinnedFileSha256": "9ba2dee521c7aa7e3827207cab5db276c3723787078d781837832140fb3469a2",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/cree.json",
+      "pinnedFileSha256": "eeeaf0c531991296e3af9c7bef06d55c4e500c54c4749fd09b14262c39b332b1",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/croo.json",
+      "pinnedFileSha256": "81c3bdfe65b6ee78bf13c57b0ac7b67411fd06f12b3384cbf25a1cc8c2dd91dc",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/danc.json",
+      "pinnedFileSha256": "6ee1abcc47c77c54a3cabb5869bf7980590c594ca647379ca53c9e263ec85c57",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/devi.json",
+      "pinnedFileSha256": "ccf2994d9f6ef719b95708d9d9538f7b100e14dcd67153827563244a599359d5",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/dyin.json",
+      "pinnedFileSha256": "d2c5e53ad706c62b4d8da861313b84ea374e7f9c138e7969cbdeecb72254fd99",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/empt.json",
+      "pinnedFileSha256": "de69fd0adb3b253fe3520d9455103e47f64d8b298906a54e663f612c2f6c981e",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/engr.json",
+      "pinnedFileSha256": "9ceda060cb93ba43f58e5994189432edb63b1ed2a8652ae54c9d5bc7ea6d925e",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/fina.json",
+      "pinnedFileSha256": "ab2abad37626610c68513538cc1172838fc762ffe16a75511a8e9c3861360768",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/five.json",
+      "pinnedFileSha256": "feddacfde07b72c68e25e101c2020b77f084abc25250eb53d74dcc431873a304",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/glor.json",
+      "pinnedFileSha256": "1800191f06381a4b914dce3c3d08df6bcd1b3c5cdf5685e6662f12f560f270a0",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/gold.json",
+      "pinnedFileSha256": "8727d445d1276b90a70dc2aa4e9d9559c3c10e59ff095eb85ea872dfd335e6dc",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/gree.json",
+      "pinnedFileSha256": "4261cdeb5d63164351c97060724f01fa83a5d7ebd9e7d8212319f1e88489dfb5",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/houn.json",
+      "pinnedFileSha256": "8153b536a0fcf997d279c5620d7240c3f162f26c40dffe01528c13986074f9a5",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/iden.json",
+      "pinnedFileSha256": "cb00eb95d394c23ada2d284b793e3368a8b25bba2611b6462c745b0788ab08b6",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/illu.json",
+      "pinnedFileSha256": "b836a260c2782e147f1a533148a042dc6d2d73f4e71c97ec06a9cb415ce35869",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/lady.json",
+      "pinnedFileSha256": "bbe484aed8e3e338d544b11301c034faf677ce87971c65d0be3a2400d4b77a52",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/last.json",
+      "pinnedFileSha256": "09ee38db9998c5f1f7f37b271f79be884ea63a6c792f9c58a0c70ae29eda1707",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/lion.json",
+      "pinnedFileSha256": "7fecc09852ce45f308c631bdeb30928f942a145f06e2db4edd07b11228f68913",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/maza.json",
+      "pinnedFileSha256": "bf5b9fda8715ce49a265e4a1e7e9b8814f290deac729fc5c918f9413e3e52736",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/miss.json",
+      "pinnedFileSha256": "ede5233a8352e2e7e5c45b2858416965863be880b2dcd665e4a608f59d0ea348",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/musg.json",
+      "pinnedFileSha256": "aaf78081bf97b8cdc6333bd43f3f536ec22564db576e579cff0c0ac2f3ee8069",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/nava.json",
+      "pinnedFileSha256": "1bcd456aaae4f09f4d5b8aeae2682dce01f1681487fb04f93c3438945e1ce169",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/nobl.json",
+      "pinnedFileSha256": "849ae7ac4277ad2b68dbbc76140ca7ed09411ad13ca6437565042b6dd8010b05",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/norw.json",
+      "pinnedFileSha256": "dab2d383f3a9dfaaac968fee0db10a1988034cd6b7545836bbfea1184a208da7",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/prio.json",
+      "pinnedFileSha256": "09b87f721ae60cf6487603078bbfa23e7e462575eaaedc38f184179360583dcf",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/redc.json",
+      "pinnedFileSha256": "6f8ec7721eb25dad1021f8d309030eb4ac94639aba0f5217db6303e355e1258a",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/redh.json",
+      "pinnedFileSha256": "8f8d1280baef3d70ee6f10d80586b058757be9c214eebdac6373d56edc8caafc",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/reig.json",
+      "pinnedFileSha256": "2ff4c38eb605973faeb95fc2962d7fc8a180d54eee23f2e2dedfb077fbdeab5d",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/resi.json",
+      "pinnedFileSha256": "99e88d1125eb0b905136cb72c9d0e6eb5ad0635f7c933dd83ab1d8a579dce29d",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/reti.json",
+      "pinnedFileSha256": "06bafe6753dd675eddbad1355ae863b68b629fd09b32d5973815275150911afa",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/scan.json",
+      "pinnedFileSha256": "58263ba7e67cdd8e54f077ba457ca4fb6b65b63154a9831df41331e8770efb6e",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/seco.json",
+      "pinnedFileSha256": "91a86ffc736579e1b9c72e796673db1a507ef4449b7ef203919897a0511f24d4",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/shos.json",
+      "pinnedFileSha256": "1d8ef300f6737392db0053e748870fbaba12764535e5a0bfdb4c6584fa2ff231",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/sign.json",
+      "pinnedFileSha256": "328695311435e090aa490bd7a18f7bf9ddb0845eea66297c692b0cbacfe3858a",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/silv.json",
+      "pinnedFileSha256": "57142397c0d40a2b1287d684a54bffd5b59c0250bbc36bcb2bf025f9cebfd96f",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/sixn.json",
+      "pinnedFileSha256": "bf4fc3a30ef9eab7ff550ccb21bcd47a341c0e4bb5581bf6d9df2f80b193b682",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/soli.json",
+      "pinnedFileSha256": "1654563a532f2da6c18d2979742e8b29014402b376d8be339d706de7454651ce",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/spec.json",
+      "pinnedFileSha256": "a189d745725808440c7572c6aa35295ed215a29d812c88bc94daedbba4d8e46b",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/stoc.json",
+      "pinnedFileSha256": "ac7ef094973135aa6c64ae9a33020ed9349750ee0e005f4a814bdd9850447e81",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/stud.json",
+      "pinnedFileSha256": "be2a0d5c5a2f520bbddb8eb8c0617b3e2064ea798099bb795a6dfe20b3b2cc07",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/suss.json",
+      "pinnedFileSha256": "142be16172c619d7d93b73f17274c05522ac3e2c686ff2a5bcb43879f186fae3",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/thor.json",
+      "pinnedFileSha256": "e840989c0be896983c7455e9e0d5a8583f47bfa272d71aac283e44be050e4cf2",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/twis.json",
+      "pinnedFileSha256": "8eb4476e4a8b17995eace45c50e60d90703b4940f140e083925ccd1457ba3c1d",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/vall.json",
+      "pinnedFileSha256": "82c0f098792309f2a90575598f92059811df20db66b2035633b5e90dff4736d7",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/veil.json",
+      "pinnedFileSha256": "743bb42df5c6e7d5d19c36033f9929d4bd0af3c21b95faba35b1e00eabd37d61",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/wist.json",
+      "pinnedFileSha256": "8d32eea9e832dc6e34ea391fe5e6d9c21fcf55b7a600fb33abd323d1533961b7",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "cases/yell.json",
+      "pinnedFileSha256": "ee37c33db431c9978225078e51eb46ec7d3bee4377b702cc29abc82e333277a9",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "classics/chesterton-blue-cross-opening.json",
+      "pinnedFileSha256": "5a6be56cf9cf4b5ff7e8d2027dc08eef03b94feeef98cc22ddca905d9028cdd5",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "classics/chesterton-chalk.json",
+      "pinnedFileSha256": "db9c95f00add9b6f46c97fcab0ad5a0ec3c1839d681757cde6a8d58915c399be",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "classics/dumas-musketeers-opening.json",
+      "pinnedFileSha256": "0987fa17be6012c03a9abfa9a556348d4f2063c2112486d067d8fcf16342093d",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "classics/dumas-three-musketeers-preface.json",
+      "pinnedFileSha256": "6299848d7e2f5417febfc81b532968e144a6164f969b0885ad0e3a15e115ee14",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "classics/kafka-before-law.json",
+      "pinnedFileSha256": "cf72d703a4ff5b1f2ebb129276c5557c3fe792464b869a75262bc762c972b654",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "classics/kafka-metamorphosis-opening.json",
+      "pinnedFileSha256": "e73f264be3cf4d4a144927559cef3adb1df47c8eae6aee8e30c9332ec2b15b3c",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "classics/wells-beautiful-suit.json",
+      "pinnedFileSha256": "46bb7ba6135e812665bf77c89721e4148ee2c29fd983006c3986f0073b1055ff",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "classics/wells-time-machine-opening.json",
+      "pinnedFileSha256": "7077600c6e8397fcf88c4a2696b4494e49a0be8660e66947c3e2380ee659c6bb",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "hugo/bug-jargal.json",
+      "pinnedFileSha256": "1b3bc8a7b6f7f1450227828e31dc42a579eb4978696dbf15dd6b996f2f83214b",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "hugo/claude-gueux.json",
+      "pinnedFileSha256": "d827933990b38c52f5bf4bb222c6d97f5908a571af34c0d214346a42136e988d",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "hugo/dernier-jour.json",
+      "pinnedFileSha256": "6bf348e15e55f59016e56b002d7ab51f41004191d516b9ee5b9c586a0092d581",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "hugo/han-islande.json",
+      "pinnedFileSha256": "1b116d513da132a8b60159ab541a48710f4bfeae2757a6f7e85a1ae95938ea1c",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "hugo/homme-rit.json",
+      "pinnedFileSha256": "00595c7a72ba352a09106448b186d25c492396490dc94f0bd8944b657fbaec4f",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "hugo/miserables-1.json",
+      "pinnedFileSha256": "b426c72e31a0c559f476751b0a082425d5cec824874c1c02f77a612dd6e47f97",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "hugo/miserables-2.json",
+      "pinnedFileSha256": "5fa7796716b89ba0cc21050561e1654ac4921a01f4b05525fd7ef011f40e8d06",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "hugo/miserables-3.json",
+      "pinnedFileSha256": "1bfa82c62679f96343f8e41be01daa1553442856ecdaf87b8079adba3d6a08d7",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "hugo/miserables-4.json",
+      "pinnedFileSha256": "bfff167a931a2bcea4b5478b47255a751a4e7a244101aa40cc534ef29b780256",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "hugo/miserables-5.json",
+      "pinnedFileSha256": "0e1c158d525535e533e6b2f1e2a30742d2291dfa8998ae7f219b31c6972fc971",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "hugo/notre-dame.json",
+      "pinnedFileSha256": "f0d8db5423eebf90db60c84b11436db7b08292d16e8ad5a15987cca95d9e98d9",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "hugo/quatrevingt.json",
+      "pinnedFileSha256": "df7e15dd3e82749140b59228de8caf065b26729f42bb605b5878f014fa8c190a",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "hugo/travailleurs.json",
+      "pinnedFileSha256": "219cef3123a0a1079c7c60f7437ad9be2ff228081ecfe309f0b88216636e51aa",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "lupin/813.json",
+      "pinnedFileSha256": "4489036c80d592f3c60e5adf3bd93c298629618d19d0763808f9840bce85c476",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "lupin/aiguille.json",
+      "pinnedFileSha256": "9bcf12b00e6fd36e188539807cf0a5c9e802e2009d591cf1dbb701f50b8047c2",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "lupin/aventure.json",
+      "pinnedFileSha256": "a75e111cd35ae950dc10eb07dbb4560d7b8d8a93238b60033192485a2dfa08e4",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "lupin/barnett.json",
+      "pinnedFileSha256": "335039b0957181c03d06799431b5a0884d71b7dd341f7adbd325ea91d4d2aa0a",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "lupin/barre.json",
+      "pinnedFileSha256": "8045344e8d01cd4911017015610406f6b4af0f299752f835e3e86d0cd62f14ea",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "lupin/bique.json",
+      "pinnedFileSha256": "b3cc30e92f4d70c7506e041248d72757377d5cf881fbf709a94fa0889b76e999",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "lupin/bouchon.json",
+      "pinnedFileSha256": "155dd82d5b8512b4d8ef96c4d8a0de2b5dba5f93e4d65d51c7c0409b31884e60",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "lupin/cabochon.json",
+      "pinnedFileSha256": "7cd563c7d45f81acbda2dd3f8af2b046333d0c5043fd9e55a56487798f64ea3e",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "lupin/cercueils.json",
+      "pinnedFileSha256": "3c288dca302128b9585f9b6a44def254c0dae634ec723b0505c309eb105f3fae",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "lupin/comtesse.json",
+      "pinnedFileSha256": "e011949e908a976cc3342c6b6f02cb4fadb72441e064e131ac4613cb852bb289",
+      "translationCoverage": {
+        "targetAlignedBlocks": 2767,
+        "checkpoint": "R202"
+      },
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "lupin/confidences.json",
+      "pinnedFileSha256": "231a1f118db4cc10d70baed1e2bbaefa21fe2a1e2b131174f0dac602e1cd4842",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "lupin/demeure.json",
+      "pinnedFileSha256": "30ee309e8b49fd40c6f2c44408aaf7a2327cae3b29ccc774ac1ec68ab3114c90",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "lupin/dents.json",
+      "pinnedFileSha256": "ebee22a74dfd42da8d04468975efb42ff42540fe59b9ae8e18ff66cc5fe3fb01",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "lupin/eclat.json",
+      "pinnedFileSha256": "137e4022cb338069149bd1d365954b02b6351cd8f02d9d6f0cf263dd2e0a9f67",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "lupin/femme.json",
+      "pinnedFileSha256": "48c64ba15696b20c4dd3f77bb32e8495104ee095f2c04216c2ce3b6bc51ec228",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "lupin/gentleman.json",
+      "pinnedFileSha256": "337d7d349ed21af6673ab0f2a600b8ac1f46a5a1cde7284fea9ffd99c629a27e",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "lupin/horloge.json",
+      "pinnedFileSha256": "6131860b3c77e219c8a7f5623602e270b0ab33679ec8b515ea3b0621fa3bd177",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "lupin/milliards.json",
+      "pinnedFileSha256": "e65660e51a96481fb1fa91217717e31af95881c7d20b00793cb5256434bb9516",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "lupin/pardessus.json",
+      "pinnedFileSha256": "92fcc0277c6d4e94812892aabd17e3d17a67df3853f119ed47f78f3715692dbe",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "lupin/retour.json",
+      "pinnedFileSha256": "b032a3a89721bb5eae559032111fd8618490d720132515f39447c6877da1f369",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "lupin/sholmes.json",
+      "pinnedFileSha256": "f9e4f851dd81d447520db8310c6fbf5fe1e4a88ba4b1b82927ab1737fc67911b",
+      "translationCoverage": {
+        "targetAlignedBlocks": 2526,
+        "checkpoint": "R202"
+      },
+      "reviewStatus": "partial-external-draft-reviewed",
+      "certification": null
+    },
+    {
+      "work": "lupin/theatre.json",
+      "pinnedFileSha256": "75342808df80a94c4dcdf5be7db07179cbd184832c97dc10d88ae25ae704b26b",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "lupin/triangle.json",
+      "pinnedFileSha256": "7020c7c54b4efeacba3c0653c58edfedce164cda5d4c51734c5e3b4953e0244a",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "lupin/vengeance.json",
+      "pinnedFileSha256": "7a6f7eb0128e918637a638929f9ae03112bfe8a61adaecf413c517812d044720",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "lupin/victor.json",
+      "pinnedFileSha256": "48e3ee80388a37879ff32a0971bf9d232e0aedfca914ecc90f05e8698e1d5c87",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "lupin/yeux.json",
+      "pinnedFileSha256": "7cb7ef8e6c74b199747433c4d73ff2af3c6c53e5c2ff48f7a446ac3a7f55b44c",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "verne/archipel-en-feu.json",
+      "pinnedFileSha256": "0cdc62f379e675e808f6f9d6941d288944adde10228b829eecc60b580700a76f",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "verne/autour-de-la-lune.json",
+      "pinnedFileSha256": "c642efbba374faf9f0f852cfc839e3f6648b7b5fba3e9ac195435597fc163514",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "verne/bounty.json",
+      "pinnedFileSha256": "96d36c8371b76a0b0383388ab9ab8581216a3521ce18993b653738832a998446",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "verne/centre-de-la-terre.json",
+      "pinnedFileSha256": "7e32a2b437d199e59cbdc008d44b57dcb68277596715ff134d09f56d5684c2df",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "verne/chateau-des-carpathes.json",
+      "pinnedFileSha256": "4c652b0b7572f4fe158e8ccaa959a86b51ced766a3d5141900c0217ada259080",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "verne/cinq-semaines.json",
+      "pinnedFileSha256": "4423b03dcfbd33b47f426ba3b84921436eceffb27f092821c1c84bab22c1a56e",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "verne/de-la-terre-a-la-lune.json",
+      "pinnedFileSha256": "8612cf8f0aae2b28ae8a47b3fa48bcba53418dd3f00b6ada99d62d8e86e0c61f",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "verne/frritt-flacc.json",
+      "pinnedFileSha256": "4358a41ec0af6693593382d9280a5a8deda089cdbc8a0604825beee67890ef61",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "verne/tour-du-monde.json",
+      "pinnedFileSha256": "a5f56f789b265e864015f14f5715587cb8d5a10e5c5b75cd130f0da1e1ccdcea",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    },
+    {
+      "work": "verne/vingt-mille-lieues.json",
+      "pinnedFileSha256": "be7317e1ce9d3ae042766c46747def4fd0196fc2332ff4e8f9d3f3d6076a797f",
+      "translationCoverage": null,
+      "reviewStatus": "not-verified-in-this-pass",
+      "certification": null
+    }
+  ]
+}

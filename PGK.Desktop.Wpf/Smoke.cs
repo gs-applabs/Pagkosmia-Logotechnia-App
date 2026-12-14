@@ -125,6 +125,21 @@ internal static class Smoke
    Check(rejected,"Corpus path rejected: "+invalidCorpusPath);
   }
   Check(File.Exists(repo.Resolve("wpf-index.json")),"Canonical corpus path remains readable");
+  var profile=Path.Combine(dir,"profile-safety.json");
+  var profileFirst=ReaderState.LoadAt(profile);var profileStale=ReaderState.LoadAt(profile);
+  profileFirst.Favorites.Add("profileFirst");profileFirst.SaveAt(profile);
+  profileStale.Favorites.Add("profileStale");bool profileRefused=false;
+  try{profileStale.SaveAt(profile);}catch(IOException){profileRefused=true;}
+  Check(profileRefused&&ReaderState.LoadAt(profile).Favorites.SetEquals(new[]{"profileFirst"}),"Stale reader replaced newer profile");
+  profileFirst.Favorites.Add("second");profileFirst.SaveAt(profile);
+  File.WriteAllText(profile,"{broken");var profileRecovered=ReaderState.LoadAt(profile);
+  Check(profileRecovered.Favorites.SetEquals(new[]{"profileFirst"}),"Backup recovery failed");
+  profileRecovered.SaveAt(profile);
+  Check(ReaderState.LoadAt(profile).Favorites.SetEquals(new[]{"profileFirst"}),"Recovered profile failed to persist");
+  var profileOversizePath=Path.Combine(dir,"oversize.json");
+  using(var f=File.Create(profileOversizePath))f.SetLength(16L*1024*1024+1);
+  profileRefused=false;try{ReaderState.LoadAt(profileOversizePath).SaveAt(profileOversizePath);}catch(IOException){profileRefused=true;}catch(InvalidDataException){profileRefused=true;}
+  Check(profileRefused&&new FileInfo(profileOversizePath).Length==16L*1024*1024+1,"Oversized profile was overwritten");
   var protection=Path.Combine(dir,"reader-protection.json");
   var state=new ReaderState{FontSize=23};
   state.SaveAt(protection);

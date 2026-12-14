@@ -1,0 +1,499 @@
+{
+  "session": 24,
+  "work": "lupin/barre.json",
+  "status": "historical-bilingual-review-awaiting-exact-canonical-alignment",
+  "sourceCommit": "ffd28e0ee917ede8f5f720f65151dd297d04950f",
+  "historicalPacket": "data/recovered-history/barre/006.json",
+  "historicalPacketBlob": "91fe92c7844701e778f48aed987fdebd860c8634",
+  "historicalCorrectionLedger": "data/recovered-history/barre/editorial-changes.json",
+  "historicalCorrectionLedgerBlob": "f3c14ea75d0bfa5bd887d26c8d46534df8b6e827",
+  "canonicalBase": "R260",
+  "canonicalMemberSha256": "8045344e8d01cd4911017015610406f6b4af0f299752f835e3e86d0cd62f14ea",
+  "reviewedHistoricalRows": 60,
+  "correctedHistoricalRows": 11,
+  "canonicalCreditedRows": 0,
+  "fullCertification": false,
+  "qualification": "Historical source and Greek compared. Exact source SHA-256 verified for every reviewed row. Disjoint from 229 historical correction IDs and 251 prior candidates. Require exact canonical source ID, source hash and current Greek hash before applying; stale or conflicting rows must not be overwritten.",
+  "rows": [
+    {
+      "id": "chapter-03-078",
+      "sourceSha256": "8d52407bbde872e9c984782ab94acb3e0c58687001318f2e81f9c6d91b4c4ded",
+      "historicalGreekSha256": "020b796db5335c1b7c64ab0b54f3858f4dbb978d44a8b843b22448237b026360",
+      "proposedGreekSha256": "733ce3523eb6c28d094018ed94f8ebdf6f4daa035482d938eee48003e825f878",
+      "changed": true,
+      "proposedEl": "— Ναι. Υπάρχει ένας αεραγωγός που διασχίζει τον θόλο και τη βάση του πύργου και καταλήγει έτσι πάνω από τη στάθμη του νερού, ακόμη και στις μεγάλες παλίρροιες. Θα σας τον δείξω έξω, πίσω από τον περιστερώνα. Είναι άλλωστε μισοφραγμένος."
+    },
+    {
+      "id": "chapter-03-081",
+      "sourceSha256": "4b8ddf397f20cd32bcdc97ffdfcce44352a834789564951a7aeee8b78804b528",
+      "historicalGreekSha256": "4d8498da254a5baa23e0074c8b38fedaca76c264deb76c80cc222c6a6ebd4a71",
+      "proposedGreekSha256": "4d8498da254a5baa23e0074c8b38fedaca76c264deb76c80cc222c6a6ebd4a71",
+      "changed": false,
+      "proposedEl": "Η δήλωση του Μπεσού ήταν τόσο κατηγορηματική, ώστε έδινε την εντύπωση πως είχαν βρεθεί μπροστά σ’ ένα μυστήριο που δεν θα διαλευκαινόταν ποτέ. Ο κύριος Βερτιγιέ το επισήμανε, όχι χωρίς κάποια ειρωνεία."
+    },
+    {
+      "id": "chapter-03-082",
+      "sourceSha256": "fcf3615d73529ec7b8558f680907426a667a801fde49937a5e6b0fc868f39931",
+      "historicalGreekSha256": "85577d52f514843de2e8c2d35b17ff0fa7044bd069654629f1ef410c58f73d6c",
+      "proposedGreekSha256": "6c73bc8015c6c6185c9d330a2c5f10a403fc06eef41a08dc6f3b3d7c805bed26",
+      "changed": true,
+      "proposedEl": "«Κι όμως, ο δολοφόνος πρέπει να βρίσκεται κάπου. Εκτός αν χώθηκε στη γη ή πέταξε στον ουρανό, δεν γίνεται να εξαϋλώθηκε, όπως αφήνει να εννοηθεί η αφήγησή σας."
+    },
+    {
+      "id": "chapter-03-085",
+      "sourceSha256": "a7f9b47faf88755f605af828f5a464a0473d571c517f50dd659bf9066ad3fd82",
+      "historicalGreekSha256": "f2ef01bef75dee255759a80bab9a2974fab5d28f13255771deeb0f43fe77dd6a",
+      "proposedGreekSha256": "f2ef01bef75dee255759a80bab9a2974fab5d28f13255771deeb0f43fe77dd6a",
+      "changed": false,
+      "proposedEl": "Ο Μπεσού κατάλαβε ότι δεν τον χρειάζονταν πια και πως ο ρόλος του, για την ώρα, είχε τελειώσει. Έπιασε τον Ραούλ ντ’ Αβενάκ από το μπράτσο και τον τράβηξε μαζί του."
+    },
+    {
+      "id": "chapter-03-086",
+      "sourceSha256": "e734f12fb44f2c907a62d86adf92cbbd150abf593fe686113640d10bfaff7653",
+      "historicalGreekSha256": "ed25a198754fbfdfb23864de18bbbc3c8b11a8eeb9e6664b5ce46eeb26674caf",
+      "proposedGreekSha256": "ed25a198754fbfdfb23864de18bbbc3c8b11a8eeb9e6664b5ce46eeb26674caf",
+      "changed": false,
+      "proposedEl": "«Τι λες λοιπόν;"
+    },
+    {
+      "id": "chapter-03-087",
+      "sourceSha256": "8d6742d97c9832010f3ff4846b5cbe6de44328e3ab71b52d77357775e351fac2",
+      "historicalGreekSha256": "90833c8446d9c5aff66cb6581fb6a90536be5a0a763cf19527b5de9d4910a3af",
+      "proposedGreekSha256": "90833c8446d9c5aff66cb6581fb6a90536be5a0a763cf19527b5de9d4910a3af",
+      "changed": false,
+      "proposedEl": "— Εγώ; Τίποτα."
+    },
+    {
+      "id": "chapter-03-088",
+      "sourceSha256": "6a8da8fcf0bf0337ad2239bb3624fa537e6920dcfe7a06e241ff0a24bae252f5",
+      "historicalGreekSha256": "4841dfff61a8554b25d6584a64e3fcb8d604859ebe837066f80a5ce3d9db1193",
+      "proposedGreekSha256": "4841dfff61a8554b25d6584a64e3fcb8d604859ebe837066f80a5ce3d9db1193",
+      "changed": false,
+      "proposedEl": "— Μα έχεις κάποια ιδέα;"
+    },
+    {
+      "id": "chapter-03-089",
+      "sourceSha256": "9922fa463edc7ba1593e16a48f3e938b8e6a4a82dfc6f58a3e6daccd012099b1",
+      "historicalGreekSha256": "4075b9b7eb769db98219e12442b7551ee7d8cc15b7542d8905d34f4ac0e5f5e6",
+      "proposedGreekSha256": "4075b9b7eb769db98219e12442b7551ee7d8cc15b7542d8905d34f4ac0e5f5e6",
+      "changed": false,
+      "proposedEl": "— Για ποιο πράγμα;"
+    },
+    {
+      "id": "chapter-03-090",
+      "sourceSha256": "3d63599bcf982cb28c3d3da551126f7328f37f59bbac8c35254be8cba95ae331",
+      "historicalGreekSha256": "564ced5ace7fae31b8b48851ef647fc31ff4b2daa5cd79638b3a665036e1a049",
+      "proposedGreekSha256": "995d9236fa079076316ad1e715ae5d59d0d2f5ef800cebcccb71098d4bad7871",
+      "changed": true,
+      "proposedEl": "— Για τον δολοφόνο… για τον τρόπο που διέφυγε;…"
+    },
+    {
+      "id": "chapter-03-091",
+      "sourceSha256": "2ede833b26fc20ba22188972039b595da545d52031a2dd67d83be4387bd2566b",
+      "historicalGreekSha256": "306ee66fce695a00c5bf29e1e617ee2211832f78a33b5900e3261e3438b1c60a",
+      "proposedGreekSha256": "306ee66fce695a00c5bf29e1e617ee2211832f78a33b5900e3261e3438b1c60a",
+      "changed": false,
+      "proposedEl": "— Ένα σωρό ιδέες."
+    },
+    {
+      "id": "chapter-03-092",
+      "sourceSha256": "0e1b3b33d50c7e2edc64b4abb0d167135d410367cedcfc22427269419be4ae16",
+      "historicalGreekSha256": "bf108920435b9e075c352f09353bdcd7ee3c134428e7db86505c5aaf196279f4",
+      "proposedGreekSha256": "bf108920435b9e075c352f09353bdcd7ee3c134428e7db86505c5aaf196279f4",
+      "changed": false,
+      "proposedEl": "— Κι όμως σε παρατηρούσα. Έδειχνες να σκέφτεσαι κάτι άλλο, να βαριέσαι."
+    },
+    {
+      "id": "chapter-03-094",
+      "sourceSha256": "9e816d886c47a567d784375dbd8b1e00d90e016823f645c8bbdca2eee271eabc",
+      "historicalGreekSha256": "ce41fd48bf09ba7e85db2350c2593e348493795c2b0f4679f54aae9f8de61b61",
+      "proposedGreekSha256": "ce41fd48bf09ba7e85db2350c2593e348493795c2b0f4679f54aae9f8de61b61",
+      "changed": false,
+      "proposedEl": "Ο Μπεσού εξανέστη."
+    },
+    {
+      "id": "chapter-03-095",
+      "sourceSha256": "372d70ccc2f637ac4b2779bd2d49090ed1cf7a8fe3f8dcc3bfe14e4ef8cc27ce",
+      "historicalGreekSha256": "6ebd8fe191fe3dabb2059d6442561a69fd7ff79b8a2a2d831d5a78ae61b4c1cc",
+      "proposedGreekSha256": "6ebd8fe191fe3dabb2059d6442561a69fd7ff79b8a2a2d831d5a78ae61b4c1cc",
+      "changed": false,
+      "proposedEl": "«Η κατάθεσή μου ήταν υπόδειγμα συντομίας και σαφήνειας. Είπα όσα έπρεπε να πω και τίποτα περισσότερο, όπως ακριβώς έκανα όσα έπρεπε να κάνω."
+    },
+    {
+      "id": "chapter-03-096",
+      "sourceSha256": "c03bb6aa1eb5ada6c09d0b69f87711bd07d51ea1c0a8a2c05c0e7b8ebb7629c3",
+      "historicalGreekSha256": "bc6f055a00da5fe70fc51584c419e7eeeb88c05fd4e7d1baf77dfa6f7e4a0f7a",
+      "proposedGreekSha256": "199a19c98f12d3c9b698f089c21892203e4278afd30becca4be942a757d225c4",
+      "changed": true,
+      "proposedEl": "— Δεν έκανες όλα όσα έπρεπε, αφού δεν κατέληξες πουθενά."
+    },
+    {
+      "id": "chapter-03-099",
+      "sourceSha256": "ddf90b863cb3ae7c40d84c438114c9e2a19bed47ff0d3fc0c23b8f2f7efad0d2",
+      "historicalGreekSha256": "479a941421b98292687137635cb6c91cd04513af1caca07ad58f512936b0d216",
+      "proposedGreekSha256": "479a941421b98292687137635cb6c91cd04513af1caca07ad58f512936b0d216",
+      "changed": false,
+      "proposedEl": "— Ως προς τι; Εσύ ο ίδιος μου είπες πως δεν ξέρεις τίποτα."
+    },
+    {
+      "id": "chapter-03-100",
+      "sourceSha256": "936a7eb31732b558669e0274c6d0c1568bdeab0db4b795983f3619c533a66c04",
+      "historicalGreekSha256": "84b68c15b4aa29ebec79e43ab18d0320071d5c5844a3dd1c375f96ae5bbe7bba",
+      "proposedGreekSha256": "84b68c15b4aa29ebec79e43ab18d0320071d5c5844a3dd1c375f96ae5bbe7bba",
+      "changed": false,
+      "proposedEl": "— Δεν ξέρω τίποτα. Αλλά ξέρω τα πάντα."
+    },
+    {
+      "id": "chapter-03-101",
+      "sourceSha256": "1d7883b3d4859b63381f86fb37e90ff823d46ab22363683d8991180f25596b0b",
+      "historicalGreekSha256": "5ddfa0d1bbe50631e8cf619ac5d9469dad245afc537c5acb0f2741e4bd079bfd",
+      "proposedGreekSha256": "fff40f6830c2ee43f8f4b08820fc5854a97ca3f6ca5fcfc630ee3ca89b9bbc70",
+      "changed": true,
+      "proposedEl": "— Εξηγήσου."
+    },
+    {
+      "id": "chapter-03-102",
+      "sourceSha256": "0a0c7d9fcc0d46bf6e14c0190f7e75ac840058b38e717a978224233a0f8933d8",
+      "historicalGreekSha256": "a62cc8a6fcc069aae00cc77a9bf459d130570c790af06967e286ea8d782bf609",
+      "proposedGreekSha256": "a62cc8a6fcc069aae00cc77a9bf459d130570c790af06967e286ea8d782bf609",
+      "changed": false,
+      "proposedEl": "— Ξέρω πώς έγιναν τα πράγματα."
+    },
+    {
+      "id": "chapter-03-103",
+      "sourceSha256": "6f4905b437b6948a18583e0d14b52d7f2dd428bf5712d1870e5426b63921de17",
+      "historicalGreekSha256": "8f5f28a7d34694cc2e5c7afc12f2bb2f53dfd3730d74abf74b021aea5dc16155",
+      "proposedGreekSha256": "8f5f28a7d34694cc2e5c7afc12f2bb2f53dfd3730d74abf74b021aea5dc16155",
+      "changed": false,
+      "proposedEl": "— Τι;"
+    },
+    {
+      "id": "chapter-03-104",
+      "sourceSha256": "58021ce2f3eb67add7bd2fec3866844ec57e81e1acc87b53b20e4ceeba14a407",
+      "historicalGreekSha256": "f66622114c8fa977abf93067c99485334195952d281ead269afd64a2cf94c76b",
+      "proposedGreekSha256": "94cf66b4f0876866f3b3b1ff050af179f2d5fa50e2f0318f45bddde9f613a891",
+      "changed": true,
+      "proposedEl": "— Παραδέξου πως και μόνο το να ξέρεις πώς έγιναν τα πράγματα είναι τεράστια υπόθεση."
+    },
+    {
+      "id": "chapter-03-106",
+      "sourceSha256": "b70f83fe9a6c14ea67664b853cc060afa4696475582baaa1e337c2de40dec7d9",
+      "historicalGreekSha256": "3149b67d3b18321ded78b61c4de13caf8464d6356199f1a4b457ff5da1919b5d",
+      "proposedGreekSha256": "3149b67d3b18321ded78b61c4de13caf8464d6356199f1a4b457ff5da1919b5d",
+      "changed": false,
+      "proposedEl": "— Α, όχι βέβαια!"
+    },
+    {
+      "id": "chapter-03-107",
+      "sourceSha256": "f844a9d57e16cc4df57ba539d5ce125c8ceb74f40579fdda2f18e0a96aeeae4e",
+      "historicalGreekSha256": "5445affa42598aa53bcad2c3bc9c03b51dc50ba6197693e9387b8900df38b6fe",
+      "proposedGreekSha256": "5445affa42598aa53bcad2c3bc9c03b51dc50ba6197693e9387b8900df38b6fe",
+      "changed": false,
+      "proposedEl": "— Και γιατί;…"
+    },
+    {
+      "id": "chapter-03-108",
+      "sourceSha256": "40d3590c99ae9d781c781122cf148439d0829bc1d07e4c89dfd12922e50fd474",
+      "historicalGreekSha256": "6e71f9152452280b14f6efac4181bfe59c0ee3f06c9a4a6bd43676b5101c84b6",
+      "proposedGreekSha256": "6e71f9152452280b14f6efac4181bfe59c0ee3f06c9a4a6bd43676b5101c84b6",
+      "changed": false,
+      "proposedEl": "— Δεν θα καταλάβαινες»."
+    },
+    {
+      "id": "chapter-04",
+      "sourceSha256": "47b39acad82b102376e6197d67c86639e3030fc827b30c337db7f32f344710ab",
+      "historicalGreekSha256": "03a2425ec2c0f9dad0128661c136949051a3c412c27df8c6e3318931eee4154b",
+      "proposedGreekSha256": "03a2425ec2c0f9dad0128661c136949051a3c412c27df8c6e3318931eee4154b",
+      "changed": false,
+      "proposedEl": "Επιθέσεις"
+    },
+    {
+      "id": "chapter-04-001",
+      "sourceSha256": "2c65a48513a36d846e69232a88c404b4d44b99d846cd1fc598b08e95c0a75b9a",
+      "historicalGreekSha256": "a8dd9dae37132b840a757a77066cdd505955f562567c2a0ef98f5b0f3647de4e",
+      "proposedGreekSha256": "a8dd9dae37132b840a757a77066cdd505955f562567c2a0ef98f5b0f3647de4e",
+      "changed": false,
+      "proposedEl": "Δ΄"
+    },
+    {
+      "id": "chapter-04-002",
+      "sourceSha256": "e89e7aa4e6032577515977cb66ec158b220c064f7367dcbdb5452a6666e24379",
+      "historicalGreekSha256": "0b79593b78d2d1f4349b9108e5d10e8adbe53146d69a93126afb7520a1f23e74",
+      "proposedGreekSha256": "0b79593b78d2d1f4349b9108e5d10e8adbe53146d69a93126afb7520a1f23e74",
+      "changed": false,
+      "proposedEl": "ΕΠΙΘΕΣΕΙΣ"
+    },
+    {
+      "id": "chapter-04-005",
+      "sourceSha256": "b0c33f1c4d51acd61027033ea2c63f005088073143b98bae2ef5d824f817514a",
+      "historicalGreekSha256": "50e7b15e583122bb41484aed498ae0c61dbca32a33632a8e3854cac3c048d6c1",
+      "proposedGreekSha256": "a91344c8a1cab86b25c97424912b9aae53c54b920bba74d6a35d56f4313dd9aa",
+      "changed": true,
+      "proposedEl": "«Πόσα αινίγματα, πάντως! Πόσα σημεία πρέπει να διαλευκανθούν! Δεν χρειάζεται να σου τα απαριθμήσω, έτσι δεν είναι; Καταλαβαίνεις όσο κι εγώ, για παράδειγμα, ότι δεν μπορούμε να δεχτούμε πως ένας άντρας που παραμόνευε στον πύργο έμεινε εκεί μετά το έγκλημά του, αφού δεν τον βρήκαμε εκεί — ούτε όμως πως διέφυγε, αφού κανείς δεν τον είδε να φεύγει… Τότε λοιπόν; Και το κίνητρο; Πώς είναι δυνατόν! Ο κύριος Γκερσέν βρισκόταν εκεί μόλις από την προηγουμένη κι εκείνος που ήθελε να τον ξεφορτωθεί — γιατί σκοτώνουμε για να ξεφορτωθούμε κάποιον — θα είχε μαντέψει ότι ο κύριος Γκερσέν θα περνούσε τη γέφυρα και θα άνοιγε την πόρτα του περιστερώνα; Απίθανο!»"
+    },
+    {
+      "id": "chapter-04-008",
+      "sourceSha256": "2ba4bb186acd1b51cc5160735d54c247eba329a43c176cf574227ae627860614",
+      "historicalGreekSha256": "82eac95e3c82f2ef66a73517d49c6e97d0c0d0227f7a111eb2a8b3245760afd5",
+      "proposedGreekSha256": "82eac95e3c82f2ef66a73517d49c6e97d0c0d0227f7a111eb2a8b3245760afd5",
+      "changed": false,
+      "proposedEl": "Ο Ραούλ δεν αντέταξε απολύτως τίποτα. Σιωπούσε."
+    },
+    {
+      "id": "chapter-04-009",
+      "sourceSha256": "011be3a89a3555ed78d9127a5bae74fba757e1d1b9da820b1dbed1d7a55e63fb",
+      "historicalGreekSha256": "da6a6f3d0606ad7add9ea4320e85605aca706980b11f8600cb5c2da53f9fa132",
+      "proposedGreekSha256": "da6a6f3d0606ad7add9ea4320e85605aca706980b11f8600cb5c2da53f9fa132",
+      "changed": false,
+      "proposedEl": "Τότε ο Μπεσού άλλαξε τακτική κι άνοιξε άλλο θέμα."
+    },
+    {
+      "id": "chapter-04-010",
+      "sourceSha256": "e7ef5bdab691cd7c9e97a2b7130fabc2225156d842813099a64af8c6aa488f0c",
+      "historicalGreekSha256": "2cc1793c4505648c072897fa7f00396dccac65dcfcd9a3e6c78bb6a479f4a92c",
+      "proposedGreekSha256": "4acd6acd3bfc70cfeb0af07860a992a5c573ed7be997cfd24b5bcf8628dcf8bd",
+      "changed": true,
+      "proposedEl": "«Το ίδιο συμβαίνει και με την Κατρίν Μοντεσιέ. Κι εκεί, μόνο σκοτάδι. Τι έκανε στη διάρκεια της χθεσινής ημέρας; Από ποιον δρόμο εξαφανίστηκε; Πώς επέστρεψε και τι ώρα; Μυστήριο. Και για σένα μάλιστα μεγαλύτερο μυστήριο απ’ ό,τι για μένα, αφού αγνοείς όλο το παρελθόν αυτής της κοπέλας, τους λίγο πολύ βάσιμους φόβους της, τις έμμονες ιδέες της, με δυο λόγια τα πάντα."
+    },
+    {
+      "id": "chapter-04-011",
+      "sourceSha256": "d951ed1dd8994614d418fecaeb5df025d82b036a7444239d928453919702c5f4",
+      "historicalGreekSha256": "f74cd880d18e29dfd77cc987633410c92faafcc0bd82691f7feb36fea5db579a",
+      "proposedGreekSha256": "f74cd880d18e29dfd77cc987633410c92faafcc0bd82691f7feb36fea5db579a",
+      "changed": false,
+      "proposedEl": "— Απολύτως τα πάντα."
+    },
+    {
+      "id": "chapter-04-012",
+      "sourceSha256": "167683212e03a320a9751fc73ebffd6eb763c9c59f29901c3879bd9a2c3cd179",
+      "historicalGreekSha256": "8ed507b29042fd4f88ebbd69fd5676aef7c4296d503f8d7957274b0984abb6ef",
+      "proposedGreekSha256": "8ed507b29042fd4f88ebbd69fd5676aef7c4296d503f8d7957274b0984abb6ef",
+      "changed": false,
+      "proposedEl": "— Κι εγώ το ίδιο, άλλωστε. Ωστόσο υπάρχουν ορισμένα ουσιώδη σημεία για τα οποία θα μπορούσα να σε ενημερώσω."
+    },
+    {
+      "id": "chapter-04-013",
+      "sourceSha256": "fb4ee5c63e5a145268e900dc187dd3cc5cb5181c752afc70e81beb64342b9594",
+      "historicalGreekSha256": "1568111714a1244ab2796a177eee60dd70cc91f0c97b889e9e4d52e44950f8e4",
+      "proposedGreekSha256": "1568111714a1244ab2796a177eee60dd70cc91f0c97b889e9e4d52e44950f8e4",
+      "changed": false,
+      "proposedEl": "— Δεν με ενδιαφέρουν αυτή τη στιγμή»."
+    },
+    {
+      "id": "chapter-04-014",
+      "sourceSha256": "09e045f75725c0c2b139f6cd7da07fe67db8fd41458f6fe694d86f55cfeaea29",
+      "historicalGreekSha256": "6c2be92b4e51fdcc9c9007a69df549c9abebba5b35fcdcfdb34a842d9f08a40f",
+      "proposedGreekSha256": "6c2be92b4e51fdcc9c9007a69df549c9abebba5b35fcdcfdb34a842d9f08a40f",
+      "changed": false,
+      "proposedEl": "Ο Μπεσού εκνευρίστηκε."
+    },
+    {
+      "id": "chapter-04-015",
+      "sourceSha256": "7804a600d49f40f968da16617c46706a9885ea154862dda7c44116ffeee0cc47",
+      "historicalGreekSha256": "1b01d3f3cde81d13e33db41b6be967454caa52b1933a7d6cd90afe18aea3adcd",
+      "proposedGreekSha256": "1b01d3f3cde81d13e33db41b6be967454caa52b1933a7d6cd90afe18aea3adcd",
+      "changed": false,
+      "proposedEl": "«Μα επιτέλους, διάβολε, τίποτα δεν σε ενδιαφέρει; Τι σκέφτεσαι;"
+    },
+    {
+      "id": "chapter-04-016",
+      "sourceSha256": "9095d601e5811a2cf4fe2904c9b0c3bab656f25951b2cd152062435f4df9e756",
+      "historicalGreekSha256": "3a66469c724808d1efad323d21370c1e71f05070845d204149770e12889fc8a4",
+      "proposedGreekSha256": "3a66469c724808d1efad323d21370c1e71f05070845d204149770e12889fc8a4",
+      "changed": false,
+      "proposedEl": "— Εσένα."
+    },
+    {
+      "id": "chapter-04-017",
+      "sourceSha256": "efb913da056253ccca534998e477bca746dbad73b8e5fa3c19caa17efb86fad6",
+      "historicalGreekSha256": "7be1b0770c4a7842964937938f814c242ead7b5a90abd1b675bdaf35de1a0a43",
+      "proposedGreekSha256": "7be1b0770c4a7842964937938f814c242ead7b5a90abd1b675bdaf35de1a0a43",
+      "changed": false,
+      "proposedEl": "— Εμένα;"
+    },
+    {
+      "id": "chapter-04-018",
+      "sourceSha256": "9f4a2e0ce3c8b67038a54bfa044334c55d6f083e8cb634d6147afc7307b16a6f",
+      "historicalGreekSha256": "6c78d9805dcfbdc8443874256db2ca53594af8d5c25fc2b6297bbb86ef4da532",
+      "proposedGreekSha256": "6c78d9805dcfbdc8443874256db2ca53594af8d5c25fc2b6297bbb86ef4da532",
+      "changed": false,
+      "proposedEl": "— Ναι."
+    },
+    {
+      "id": "chapter-04-019",
+      "sourceSha256": "2631792f01fcbbd0965b06217be78f0dfc693ffda3cb910e1bcd7fcde32dd220",
+      "historicalGreekSha256": "3f456b029072971bd99a4b56e2a0ed824468ad4d258200719c8ede7d1a8018a3",
+      "proposedGreekSha256": "3f456b029072971bd99a4b56e2a0ed824468ad4d258200719c8ede7d1a8018a3",
+      "changed": false,
+      "proposedEl": "— Με ποια έννοια;"
+    },
+    {
+      "id": "chapter-04-021",
+      "sourceSha256": "37a3ab7ea19436f078bcc2ea4ae180f87eb0f542800086ad7b8196eaa4c3a917",
+      "historicalGreekSha256": "aaf984fbd04a254f7273616da1ed0bb72801c49e0a18d60f8ae46dfb1d94842d",
+      "proposedGreekSha256": "8257d0c749101cb131fddc16c423ae9f4ab5700e57222cb93157d76e42788fa0",
+      "changed": true,
+      "proposedEl": "— Δηλαδή σαν να ήσουν ηλίθιος."
+    },
+    {
+      "id": "chapter-04-023",
+      "sourceSha256": "01bc8de1478b2fa3df43ef6f423ad3cdd645f22aa96755d8b95a5f58c50ee0d9",
+      "historicalGreekSha256": "aa558e4b903090df63141b9b0e0cb1532200da304c240394d9fa4e11af87c03a",
+      "proposedGreekSha256": "aa558e4b903090df63141b9b0e0cb1532200da304c240394d9fa4e11af87c03a",
+      "changed": false,
+      "proposedEl": "— Και λοιπόν;"
+    },
+    {
+      "id": "chapter-04-024",
+      "sourceSha256": "14d820a477dad07712cc50f13026efc1cafdfafded5e564236edee14eb304c2e",
+      "historicalGreekSha256": "7f7da5132763a0d743de85fc5a4cf98c02624746c49ee8c509c9a95af74d3c21",
+      "proposedGreekSha256": "7f7da5132763a0d743de85fc5a4cf98c02624746c49ee8c509c9a95af74d3c21",
+      "changed": false,
+      "proposedEl": "— Κι έτσι αναρωτιέμαι από το πρωί για ποιον λόγο ήρθες στο Ραντικατέλ."
+    },
+    {
+      "id": "chapter-04-025",
+      "sourceSha256": "eaeaa50ee33aec66d590e4347b689ab632438460387fec2794776dd9177dbfb1",
+      "historicalGreekSha256": "a2e2f5030b74d72135db69f7b37f16033665abab6f5e74481384b9a5b175ca6e",
+      "proposedGreekSha256": "d3fd200b5548c287572ff802fab2dcccfc120389273e236c131829ec3406e222",
+      "changed": true,
+      "proposedEl": "— Σου το είπα. Για να αναρρώσω ύστερα από μια πλευρίτιδα."
+    },
+    {
+      "id": "chapter-04-026",
+      "sourceSha256": "dda89d91034c110fcd8b23349ea29601ed1f2ed25c24fd22e1460e4e2fd9e2af",
+      "historicalGreekSha256": "06624107109f24d9e66e906856e7ec9d24e8e4ef81cc54197a8826f4e445c08a",
+      "proposedGreekSha256": "06624107109f24d9e66e906856e7ec9d24e8e4ef81cc54197a8826f4e445c08a",
+      "changed": false,
+      "proposedEl": "— Πολύ καλά έκανες που αποφάσισες να γιατρευτείς, αλλά θα μπορούσες να το κάνεις αλλού, στο Παντέν ή στο Σαραντόν. Γιατί διάλεξες αυτή την τρύπα; Είναι ο τόπος όπου μεγάλωσες;"
+    },
+    {
+      "id": "chapter-04-027",
+      "sourceSha256": "943ea86f82cdc86e2e50caf30f8289522508744709d8db0fefdfbaeedbe7cafe",
+      "historicalGreekSha256": "174fcd294b53090f4ce82a4f8007a78119df7e678760a4d0475ff59cf977b123",
+      "proposedGreekSha256": "174fcd294b53090f4ce82a4f8007a78119df7e678760a4d0475ff59cf977b123",
+      "changed": false,
+      "proposedEl": "— Όχι», είπε αμήχανα ο Μπεσού. «Αλλά η καλύβα ανήκε σ’ έναν φίλο μου, και γι’ αυτό…"
+    },
+    {
+      "id": "chapter-04-028",
+      "sourceSha256": "68721ca2836f2906a5ab13a631ce24d7a583b362b2f7df21244c08b78514d5cf",
+      "historicalGreekSha256": "407feaeed6841920dee0e184865c849c538aa3b1a5ebef6b676ada75564ac56e",
+      "proposedGreekSha256": "407feaeed6841920dee0e184865c849c538aa3b1a5ebef6b676ada75564ac56e",
+      "changed": false,
+      "proposedEl": "— Λες ψέματα."
+    },
+    {
+      "id": "chapter-04-029",
+      "sourceSha256": "d2d8d4a4b8746917517050a26a2f05a548bf6d60bf8e4dc27e55657a90e62ab6",
+      "historicalGreekSha256": "d76293d8bfd7630792e5d1a94bccc3f633d87acae31397288b9875da11af5e12",
+      "proposedGreekSha256": "d76293d8bfd7630792e5d1a94bccc3f633d87acae31397288b9875da11af5e12",
+      "changed": false,
+      "proposedEl": "— Άκου εδώ!…"
+    },
+    {
+      "id": "chapter-04-030",
+      "sourceSha256": "eaebfc433d756de0357e8c265cf19ed5fcd95dd5066114bd99527c790c63d165",
+      "historicalGreekSha256": "85d32313971f95169676f68db72c8fb9a3750934bf8fb05e9ba2ff851ff2bf47",
+      "proposedGreekSha256": "85d32313971f95169676f68db72c8fb9a3750934bf8fb05e9ba2ff851ff2bf47",
+      "changed": false,
+      "proposedEl": "— Για δείξε μου το ρολόι σου, αξιολάτρευτε Μπεσού»."
+    },
+    {
+      "id": "chapter-04-032",
+      "sourceSha256": "99e955d230603ce845629f8b50c055c1e3eaaad5f29de4c13aeba73f5e824c16",
+      "historicalGreekSha256": "e071d9e753cc30ca245993f2dd579a91752b18f4abc86c2964d81a55b8df5146",
+      "proposedGreekSha256": "e071d9e753cc30ca245993f2dd579a91752b18f4abc86c2964d81a55b8df5146",
+      "changed": false,
+      "proposedEl": "«Λοιπόν», είπε εκείνος, «θέλεις να σου πω τι κρύβεται κάτω από το καπάκι;"
+    },
+    {
+      "id": "chapter-04-033",
+      "sourceSha256": "f06e041d7496e8f1f8c3c7cfd6d7b53408af6bccfc61a47d94b780a063751e3d",
+      "historicalGreekSha256": "d0c4b51610ff9f0b73db523da709b0d44451f9a5603b1f555d71f5450fd8db74",
+      "proposedGreekSha256": "d0c4b51610ff9f0b73db523da709b0d44451f9a5603b1f555d71f5450fd8db74",
+      "changed": false,
+      "proposedEl": "— Τίποτα», είπε ο Μπεσού, ολοένα πιο αμήχανος."
+    },
+    {
+      "id": "chapter-04-034",
+      "sourceSha256": "18566b78ecfe1d07efc1d0e548eba7e91c87a3fbb86815dc5f8b3cd827d8c178",
+      "historicalGreekSha256": "a2d87f81c0c130e131642eb26397e59d783cf34d89d31470f932c1fef76f3e7c",
+      "proposedGreekSha256": "7fa300474181bed7645c9227b99a999c3de5a70032a4d2eb35133de737358b60",
+      "changed": true,
+      "proposedEl": "— Κι όμως, υπάρχει ένα μικρό χαρτονάκι, κι αυτό το χαρτονάκι είναι η φωτογραφία της ερωμένης σου."
+    },
+    {
+      "id": "chapter-04-035",
+      "sourceSha256": "04195caa0182bc51fd252a7b58891316a456ad12251a65303292a22e51a5d978",
+      "historicalGreekSha256": "f4aa9540ba8ab126074d8874a4518f3b4f1e09372ffdae1bddb4920a1aaed6ea",
+      "proposedGreekSha256": "f4aa9540ba8ab126074d8874a4518f3b4f1e09372ffdae1bddb4920a1aaed6ea",
+      "changed": false,
+      "proposedEl": "— Της ερωμένης μου;"
+    },
+    {
+      "id": "chapter-04-036",
+      "sourceSha256": "22ce6b155609bdf9f68158ffb94bebf2437e6a11b3a12728269188bf3d051df2",
+      "historicalGreekSha256": "e45ef18e0810f9a373cf04ec74b21bf764a1ca69daff81a532eb5b8fbd6565c1",
+      "proposedGreekSha256": "e45ef18e0810f9a373cf04ec74b21bf764a1ca69daff81a532eb5b8fbd6565c1",
+      "changed": false,
+      "proposedEl": "— Ναι, της μαγείρισσας."
+    },
+    {
+      "id": "chapter-04-037",
+      "sourceSha256": "fe5ebd7aaae73e7d92510250509f37340cc97feba4fe26012bf169421fc914f8",
+      "historicalGreekSha256": "90dfc0f361e32192ab6df4c10e73fc183e60cf3ca9b13438ad88d56ac38e016a",
+      "proposedGreekSha256": "90dfc0f361e32192ab6df4c10e73fc183e60cf3ca9b13438ad88d56ac38e016a",
+      "changed": false,
+      "proposedEl": "— Τι ανοησίες λες;"
+    },
+    {
+      "id": "chapter-04-038",
+      "sourceSha256": "923cf877258e2b170e81f45a293ca0d47e06baceede79d78c3650ea3adbb1a78",
+      "historicalGreekSha256": "dfc30804cdfb4a75bf9b49fc32b812605a2eeb79e17f7d19db316b9b7c6f3778",
+      "proposedGreekSha256": "dfc30804cdfb4a75bf9b49fc32b812605a2eeb79e17f7d19db316b9b7c6f3778",
+      "changed": false,
+      "proposedEl": "— Είσαι ο εραστής της Σαρλότ, της μαγείρισσας."
+    },
+    {
+      "id": "chapter-04-039",
+      "sourceSha256": "8bfd9dac877c82cac7b146e75bfa5966ba7bf2a9036ff525b92cde92cf9dee3e",
+      "historicalGreekSha256": "26f69704d6bd734efdbaa097e91be3f4255ec1a8ef7d7173ecaac4b88ceaebf7",
+      "proposedGreekSha256": "26f69704d6bd734efdbaa097e91be3f4255ec1a8ef7d7173ecaac4b88ceaebf7",
+      "changed": false,
+      "proposedEl": "— Η Σαρλότ δεν είναι μαγείρισσα, είναι κάτι σαν κυρία συντροφιάς."
+    },
+    {
+      "id": "chapter-04-040",
+      "sourceSha256": "725f4e7c2b3c8d92282b90a861547316942890114263523c1c843da36c927cc5",
+      "historicalGreekSha256": "26b5d22944ce3d07c5a57e43def6462449e6af3d3178e48d7e8c40c4fb67cef6",
+      "proposedGreekSha256": "26b5d22944ce3d07c5a57e43def6462449e6af3d3178e48d7e8c40c4fb67cef6",
+      "changed": false,
+      "proposedEl": "— Κυρία συντροφιάς που μαγειρεύει και που είναι ερωμένη σου."
+    },
+    {
+      "id": "chapter-04-041",
+      "sourceSha256": "39e1bc1842f8c6904099d21e70b298798204b761137e24e24dac259411985bad",
+      "historicalGreekSha256": "36888a08e407af277ba79c876a38d9571d2423e56ca2625d44127812caedf824",
+      "proposedGreekSha256": "36888a08e407af277ba79c876a38d9571d2423e56ca2625d44127812caedf824",
+      "changed": false,
+      "proposedEl": "— Είσαι τρελός."
+    },
+    {
+      "id": "chapter-04-042",
+      "sourceSha256": "5ba8ffe0a5827298bfdbc260953c3e8a6cac48fd2191967f0a4a652e25cbaa6b",
+      "historicalGreekSha256": "fd411ec9c7a37a4a210839ca4ed2ede1e160b89d086f445d3fd01cb4a4d48983",
+      "proposedGreekSha256": "fd411ec9c7a37a4a210839ca4ed2ede1e160b89d086f445d3fd01cb4a4d48983",
+      "changed": false,
+      "proposedEl": "— Πάντως την αγαπάς."
+    },
+    {
+      "id": "chapter-04-043",
+      "sourceSha256": "b2a5a4b23a7232dd47aa668512be48eb6b628f46ebc4ce62d395cbce603ffcae",
+      "historicalGreekSha256": "686572416f3b46603cd6abdf4114fd8b3418d9d57131a06771fe3fc91681132a",
+      "proposedGreekSha256": "686572416f3b46603cd6abdf4114fd8b3418d9d57131a06771fe3fc91681132a",
+      "changed": false,
+      "proposedEl": "— Δεν την αγαπώ."
+    }
+  ]
+}

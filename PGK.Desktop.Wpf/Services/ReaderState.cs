@@ -15,6 +15,7 @@ public sealed class ReaderState
  internal const int MaximumStateBytes=16*1024*1024;
  static readonly object SaveGate=new();
  string? loadedPrimaryHash;
+ bool unreadableProfile;
  static string Digest(byte[] bytes)=>Convert.ToHexString(SHA256.HashData(bytes));
  static byte[] ReadBounded(string path)
  {
@@ -64,20 +65,22 @@ public sealed class ReaderState
   lock(SaveGate)
   {
    string? primaryHash=null;
+   bool unreadable=false;
    foreach(var file in new[]{path,path+".bak"})
    {
     try{var bytes=ReadBounded(file);if(file==path)primaryHash=Digest(bytes);var state=Parse(bytes);if(state!=null){state.loadedPrimaryHash=primaryHash;state.Normalize();return state;}}
-    catch(InvalidDataException){}catch(IOException){}catch(JsonException){}catch(UnauthorizedAccessException){}
+    catch(FileNotFoundException){}catch(DirectoryNotFoundException){}catch(InvalidDataException){unreadable=true;}catch(IOException){unreadable=true;}catch(JsonException){unreadable=true;}catch(UnauthorizedAccessException){unreadable=true;}
    }
-   return new ReaderState{loadedPrimaryHash=primaryHash};
+   return new ReaderState{loadedPrimaryHash=primaryHash,unreadableProfile=unreadable||primaryHash!=null};
   }
  }
- void Normalize(){Positions??=new();Favorites??=new();Bookmarks??=new();History??=new();Notes??=new();Collections??=new();Highlights??=new();OpenTabs??=new();Modes??=new();Font=string.IsNullOrWhiteSpace(Font)?"Georgia":Font;FontSize=double.IsFinite(FontSize)?Math.Clamp(FontSize,12,36):19;LineHeight=double.IsFinite(LineHeight)?Math.Clamp(LineHeight,FontSize,70):28;Margin=double.IsFinite(Margin)?Math.Clamp(Margin,8,80):32;}
+ void Normalize(){Positions??=new();Favorites??=new();Bookmarks??=new();History??=new();Notes??=new();Collections??=new();Highlights??=new();OpenTabs??=new();Modes??=new();Notes.RemoveAll(n=>n==null);Highlights.RemoveAll(n=>n==null);foreach(var name in Collections.Keys.ToArray())Collections[name]??=new();Theme=string.IsNullOrWhiteSpace(Theme)?"Ιβουάρ":Theme;Font=string.IsNullOrWhiteSpace(Font)?"Georgia":Font;FontSize=double.IsFinite(FontSize)?Math.Clamp(FontSize,12,36):19;LineHeight=double.IsFinite(LineHeight)?Math.Clamp(LineHeight,FontSize,70):28;Margin=double.IsFinite(Margin)?Math.Clamp(Margin,8,80):32;}
  public void Save()=>SaveAt(PathName);
  internal void SaveAt(string path)
  {
   lock(SaveGate)
   {
+   if(unreadableProfile)throw new IOException("Το αρχείο ανάγνωσης δεν διαβάστηκε με ασφάλεια. Δεν αντικαταστάθηκε.");
    Directory.CreateDirectory(Path.GetDirectoryName(path)!);
    // Cooperating instances share the same disk lease, not merely a process-local lock.
    using var lease=new FileStream(path+".lock",FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None);

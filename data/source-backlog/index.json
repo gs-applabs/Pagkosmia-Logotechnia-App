@@ -1,0 +1,746 @@
+{
+  "snapshotRevision": "R202",
+  "pinnedRevision": "R180",
+  "pinnedSha256": "586190475e7d04b781a00e0c1036b4d088041e3b4d11b8c7c202ef63efc39967",
+  "counts": {
+    "catalogueEntries": 120,
+    "textFiles": 117,
+    "originalBlocks": 128943,
+    "alignedGreekBlocks": 108428,
+    "greekBlocks": 118678,
+    "headings": 1795,
+    "entriesWithCover": 96,
+    "artReferences": 95,
+    "entriesWithTwoIntroParagraphs": 36,
+    "entriesWithBackCoverImage": 4,
+    "uniqueArtworkFallbacks": 141,
+    "existingExports": 135,
+    "missingOriginalForGreekEntries": 8
+  },
+  "untranslatedBlocksExported": 20515,
+  "packetCount": 83,
+  "workCount": 6,
+  "workOrder": [
+    "lupin/sholmes.json",
+    "lupin/bouchon.json",
+    "lupin/cercueils.json",
+    "lupin/triangle.json",
+    "lupin/dents.json",
+    "lupin/813.json"
+  ],
+  "works": {
+    "lupin/sholmes.json": {
+      "language": "fr",
+      "translatedAtSnapshot": 2526,
+      "total": 2958,
+      "remaining": 432,
+      "packets": [
+        {
+          "path": "lupin/sholmes/0001.json",
+          "sha256": "54d2a25c5a4f0a17a61d6fc169a10c34036cbc4c7be6c0fe816a104d4883c796",
+          "rangeSha256": "66d9515da9962d30bb7a95f85b6fd69d9eff498e77a39c63b2fb4bc3fe53e7e9",
+          "firstId": "chapter-07-411",
+          "lastId": "chapter-08-205",
+          "blocks": 263
+        },
+        {
+          "path": "lupin/sholmes/0002.json",
+          "sha256": "a93a2b8e55ba8ab84771733b860d4572848c08c9f6fd1e4f87df2d2acd758ae3",
+          "rangeSha256": "29433f51d68a61a7d2254b0129bed308def69f7436a362a2b2af32c74d8356aa",
+          "firstId": "chapter-08-206",
+          "lastId": "chapter-08-377",
+          "blocks": 169
+        }
+      ]
+    },
+    "lupin/bouchon.json": {
+      "language": "fr",
+      "translatedAtSnapshot": 0,
+      "total": 3075,
+      "remaining": 3075,
+      "packets": [
+        {
+          "path": "lupin/bouchon/0001.json",
+          "sha256": "e7416ac02ec8b679d9ba33a9972475687d6cfca4b085dcbc8a2d171e25203dcc",
+          "rangeSha256": "c01895b686d40ae10f74e8af8c355f1e3454251e150a82a7d44769cfe290b6cf",
+          "firstId": "chapter-01",
+          "lastId": "chapter-02-016",
+          "blocks": 259
+        },
+        {
+          "path": "lupin/bouchon/0002.json",
+          "sha256": "4e3bcf4322c426e08afb463f47ba55a6e9656ffacb905e9694507eb2fce55f1b",
+          "rangeSha256": "227cfcfa7196fc9b39fc93037937d9f1ea25a5e77a7d37ca3679aa38a96ec342",
+          "firstId": "chapter-02-017",
+          "lastId": "chapter-03-085",
+          "blocks": 286
+        },
+        {
+          "path": "lupin/bouchon/0003.json",
+          "sha256": "c17c422fd78f70c000d92fe4efa039ae4968977a4959ebbb99862d1840402e6c",
+          "rangeSha256": "9cf02d983e8311ecfe1c048f1dfeeed4923ae0773739d5245e1a160894993c90",
+          "firstId": "chapter-03-086",
+          "lastId": "chapter-04-094",
+          "blocks": 259
+        },
+        {
+          "path": "lupin/bouchon/0004.json",
+          "sha256": "193d5aa72126aead3fd3546aa15dfff778a8d8519e0725c0ac359beb50b36cb1",
+          "rangeSha256": "e245119cdd6d37d88840f1d94bdb1d6996ed0441760b74364bbb79a3013684c0",
+          "firstId": "chapter-04-095",
+          "lastId": "chapter-05-132",
+          "blocks": 221
+        },
+        {
+          "path": "lupin/bouchon/0005.json",
+          "sha256": "635d04b34fcea4791b0a90fe8490f7bbb68f8f9e33648584b95d321d8d61188c",
+          "rangeSha256": "9c82915ffeb0ea91a1dc71e5e34492b83f50f0089133982116a2a0367ab91792",
+          "firstId": "chapter-05-133",
+          "lastId": "chapter-06-162",
+          "blocks": 275
+        },
+        {
+          "path": "lupin/bouchon/0006.json",
+          "sha256": "10e6f4a19f82da45d071936faa9e0fa02009cd5e8832fc3ea155d33949a8b4a0",
+          "rangeSha256": "9ded20cb3f663e61c27a09af6d8346efc3cd46064e71afd37b70d9150ce3ea37",
+          "firstId": "chapter-06-163",
+          "lastId": "chapter-07-098",
+          "blocks": 216
+        },
+        {
+          "path": "lupin/bouchon/0007.json",
+          "sha256": "fb3b729ba06702072128b4df03e60e22b8cde423879c97cc582be83e0a739161",
+          "rangeSha256": "74bbb4e1c9a9bfb007ee772b105c34b51feb3f798a8a6a93e1f1dc07c17a2b4f",
+          "firstId": "chapter-07-099",
+          "lastId": "chapter-08-137",
+          "blocks": 223
+        },
+        {
+          "path": "lupin/bouchon/0008.json",
+          "sha256": "298794381aa13d3173596a286f6f84926458ac811728d7d920113d72b5ba30fe",
+          "rangeSha256": "230652ea27261c516045a35ecf6139534e65a828718a9530a7908a93b1397469",
+          "firstId": "chapter-08-138",
+          "lastId": "chapter-09-250",
+          "blocks": 312
+        },
+        {
+          "path": "lupin/bouchon/0009.json",
+          "sha256": "0f11e991db44141db3dbed1614d614c596e99d50493cbfcc4dbe82ab177c4beb",
+          "rangeSha256": "6a4a48acbf1470e2942f2453b860ba3dcc21efda78f9128d72a07ba50e2f466d",
+          "firstId": "chapter-09-251",
+          "lastId": "chapter-11-048",
+          "blocks": 231
+        },
+        {
+          "path": "lupin/bouchon/0010.json",
+          "sha256": "a1bda4b93296654fefe498f41bf5c2aac9bcd7d4059d1770e34343d7506e6ea7",
+          "rangeSha256": "5d4257b3e6442bb4809003ca706da8b2463b84814d4cf9b4f1b26f182518bb0c",
+          "firstId": "chapter-11-049",
+          "lastId": "chapter-12-037",
+          "blocks": 294
+        },
+        {
+          "path": "lupin/bouchon/0011.json",
+          "sha256": "a5e386869400393a61eb7ae77bc863125b9ad94696947687daed7f3a7df1dac3",
+          "rangeSha256": "9b5a9096ecf51f2e7b10b80215ce1d21e9bc7b954f47a471db537e863f903f4b",
+          "firstId": "chapter-12-038",
+          "lastId": "chapter-13-147",
+          "blocks": 307
+        },
+        {
+          "path": "lupin/bouchon/0012.json",
+          "sha256": "8db19271f2f403299c74a4d8682abb98188ef51666a0a1dae7d9e23796ef3efc",
+          "rangeSha256": "a6bf1891c57fc623d954dae552b73510d6c0853ed91b1f6fcd4d1452c4a5f068",
+          "firstId": "chapter-13-148",
+          "lastId": "chapter-13-339",
+          "blocks": 192
+        }
+      ]
+    },
+    "lupin/cercueils.json": {
+      "language": "fr",
+      "translatedAtSnapshot": 0,
+      "total": 3213,
+      "remaining": 3213,
+      "packets": [
+        {
+          "path": "lupin/cercueils/0001.json",
+          "sha256": "979d990f44543ef708efd5b526240b0a67452094be54adf8e2f50a04195befd0",
+          "rangeSha256": "f587eb977feb864fa66c3915c72a917269e4c611df897fa1dad0c893b0d75636",
+          "firstId": "chapter-01",
+          "lastId": "chapter-03-101",
+          "blocks": 198
+        },
+        {
+          "path": "lupin/cercueils/0002.json",
+          "sha256": "9187ad065c58e32a4b865781b4857bb6c6d020d50cc8db9828bfc7d9a8fa3feb",
+          "rangeSha256": "8a768d4a3df7d22a8674a5b359fa42fd6d6cea90dc8c423ea0b32c18b6e2760e",
+          "firstId": "chapter-03-102",
+          "lastId": "chapter-04-148",
+          "blocks": 265
+        },
+        {
+          "path": "lupin/cercueils/0003.json",
+          "sha256": "7001e5606be79f2a1589ee15f958f402ae438d665b912e4460483f5abab33e02",
+          "rangeSha256": "c5812ae11cad902689179f3f165c4ba867cc1ef99e92d8b479534fd1fd77a8bd",
+          "firstId": "chapter-04-149",
+          "lastId": "chapter-06-002",
+          "blocks": 291
+        },
+        {
+          "path": "lupin/cercueils/0004.json",
+          "sha256": "dd6394960905977696e43cdc183c784593c2962162fb4ab016badd97fa2de19a",
+          "rangeSha256": "bcb2d4c66d1bb8d14a860a4c29f0fc3cbc56802059f40bf44c7bf17ffc7efbe7",
+          "firstId": "chapter-06-003",
+          "lastId": "chapter-06-196",
+          "blocks": 194
+        },
+        {
+          "path": "lupin/cercueils/0005.json",
+          "sha256": "169e66036fb8b17d30ff37b19519c9e7fed7f96b0fec08a2df4ce3b04b45c6d7",
+          "rangeSha256": "0a56e72e12fd83b7f178455b6bfc0c2ee23220464857453078abd6a29d817fcc",
+          "firstId": "chapter-06-197",
+          "lastId": "chapter-08-033",
+          "blocks": 200
+        },
+        {
+          "path": "lupin/cercueils/0006.json",
+          "sha256": "26315e51e7b94fdd98166b590ba8bfdaa39145465860a5ef4e91211f9333244c",
+          "rangeSha256": "4dee3739dc928a0488770485d759fc7500b86ba53d349409fcd533800760fc18",
+          "firstId": "chapter-08-034",
+          "lastId": "chapter-09-111",
+          "blocks": 238
+        },
+        {
+          "path": "lupin/cercueils/0007.json",
+          "sha256": "c2a7e29c692992f94728e32b0fd1965d8c64de21399075ef7d5dae4a15fbe76f",
+          "rangeSha256": "82d31e250eb2e64fe460c09480bcf6050dfb570a958c88799d28b750f10ddeed",
+          "firstId": "chapter-09-112",
+          "lastId": "chapter-11-067",
+          "blocks": 272
+        },
+        {
+          "path": "lupin/cercueils/0008.json",
+          "sha256": "ca403d4631b639d7e02d85d3eb514e45b3fb4a1b04d571fd643fc8f6442762c0",
+          "rangeSha256": "33facda2bcb0bd0fc5be285a410b4cd6ee64cb47b7ff4c408139d9c9869b6c53",
+          "firstId": "chapter-11-068",
+          "lastId": "chapter-12-077",
+          "blocks": 209
+        },
+        {
+          "path": "lupin/cercueils/0009.json",
+          "sha256": "97fd6b022dc1770404884667e8d33be3619537b9f6aabaa47ea5ad1f9afc9df0",
+          "rangeSha256": "422de8e1b441b07bbeef1cc5c3c10194acc6a4b2e0f06836684135f00063a844",
+          "firstId": "chapter-12-078",
+          "lastId": "chapter-13-141",
+          "blocks": 182
+        },
+        {
+          "path": "lupin/cercueils/0010.json",
+          "sha256": "757498bc71c39b6d48e5eae8032c69ee20e92234467eb040cd6307adf1798508",
+          "rangeSha256": "9f65b7dc24571ab2d6e80c97ed074095d7fbf5b7f916b3d7f294893724efd15b",
+          "firstId": "chapter-13-142",
+          "lastId": "chapter-15-018",
+          "blocks": 319
+        },
+        {
+          "path": "lupin/cercueils/0011.json",
+          "sha256": "c5388ff7d8afbbc93f169f09ecb3c163b2c4092c2d0417b16a2c7701dfe69bd7",
+          "rangeSha256": "54cf838d0d36d545d1f261e700a49ae6b8fc9a017de738e38acb80c6154e16a9",
+          "firstId": "chapter-15-019",
+          "lastId": "chapter-16-083",
+          "blocks": 266
+        },
+        {
+          "path": "lupin/cercueils/0012.json",
+          "sha256": "cae37efc8755c8d6bbd16b581409e60f8b30102dcf39204fd58b47a271e9dd21",
+          "rangeSha256": "24f63f5ec22be9f1ea61edee21b4f0e50e046c1d5a6906c8b311aa5294143cd7",
+          "firstId": "chapter-16-084",
+          "lastId": "chapter-17-027",
+          "blocks": 210
+        },
+        {
+          "path": "lupin/cercueils/0013.json",
+          "sha256": "4c2eddcd41d28de6bb47dbffabd3e80989651087901d5a838b1f0fd92c316284",
+          "rangeSha256": "a811109d0ef2a226a8744d86ef8ba3ea4db99b7754e804e85c5c7dda3ef20ea7",
+          "firstId": "chapter-17-028",
+          "lastId": "chapter-18-046",
+          "blocks": 84
+        },
+        {
+          "path": "lupin/cercueils/0014.json",
+          "sha256": "a6b7ae6c057f9fbdfc9ae02977e2c267caa2f632e6712c3338fc08d2a56e75c8",
+          "rangeSha256": "81349520c6b4469b5b4e4d1cf6056a55d114e43a273074e28da043dac5048e8c",
+          "firstId": "chapter-18-047",
+          "lastId": "chapter-19-151",
+          "blocks": 229
+        },
+        {
+          "path": "lupin/cercueils/0015.json",
+          "sha256": "93c312b617618e4af53d1b3400d8fb9a1800314377502e2e38a82b99e77495ee",
+          "rangeSha256": "40cc99178380426c3effafb9d1adfcbd08a0298227590c830211033029fcc3f4",
+          "firstId": "chapter-19-152",
+          "lastId": "chapter-19-207",
+          "blocks": 56
+        }
+      ]
+    },
+    "lupin/triangle.json": {
+      "language": "fr",
+      "translatedAtSnapshot": 0,
+      "total": 3580,
+      "remaining": 3580,
+      "packets": [
+        {
+          "path": "lupin/triangle/0001.json",
+          "sha256": "5fbca41ccd9f50cd8f23edd037b8e583afc2fe20be9dc35f33713dfc6f43f38b",
+          "rangeSha256": "10a5cda91363b71b00dc57b4ead3d51192132e954329c5d577d1ffc91a75e10b",
+          "firstId": "chapter-01",
+          "lastId": "chapter-02-043",
+          "blocks": 208
+        },
+        {
+          "path": "lupin/triangle/0002.json",
+          "sha256": "c08f69896839d2e3278a6ce09be258c162a41ffddd14e0322af8759895f474f5",
+          "rangeSha256": "3013a9b87e94242f04001b1b1a3d6d351fa8a0fb1e889eda76636331fb482367",
+          "firstId": "chapter-02-044",
+          "lastId": "chapter-04-010",
+          "blocks": 241
+        },
+        {
+          "path": "lupin/triangle/0003.json",
+          "sha256": "d01738c1057671d4622febf5815a7ab3c523cba902cd1e5aff03b239a1c7ef34",
+          "rangeSha256": "1729f4cad89888b9857e87f522ad38c310abad17aa3174a5c337199b2e412747",
+          "firstId": "chapter-04-011",
+          "lastId": "chapter-05-128",
+          "blocks": 245
+        },
+        {
+          "path": "lupin/triangle/0004.json",
+          "sha256": "5942766cf975752765989e43ec0c78a2f332d2ed2725bb2193df4f568b4b18d9",
+          "rangeSha256": "0ba41c80c79b6ea01563961e7538e68bf776515ea62cf7c87af52a7b846746f5",
+          "firstId": "chapter-05-129",
+          "lastId": "chapter-07-043",
+          "blocks": 251
+        },
+        {
+          "path": "lupin/triangle/0005.json",
+          "sha256": "005a058393ca6069317f12911f23c902820f12f6c184f7b372977659287edbd3",
+          "rangeSha256": "c54146a8f68aeca2334c2ec930c8f87f2d7aea2aecae7721767acf65816b6580",
+          "firstId": "chapter-07-044",
+          "lastId": "chapter-08-111",
+          "blocks": 227
+        },
+        {
+          "path": "lupin/triangle/0006.json",
+          "sha256": "d02ef8856a78b7f6d77d45e7397824311e7a2533bc12f622c28eb79d0b4992f4",
+          "rangeSha256": "949135e004734b5d7a22c0df54fe1ac90ab2b65c84c81e6c744dc2ce07d77fa3",
+          "firstId": "chapter-08-112",
+          "lastId": "chapter-10-051",
+          "blocks": 182
+        },
+        {
+          "path": "lupin/triangle/0007.json",
+          "sha256": "9bc234bf1347f55846bfbfcb902ab537d93e21a91fefad9b5e386ce18e7eb1cd",
+          "rangeSha256": "7f2510488600b9601c97886d99f671164cc728ebd7429ed0493abbc6bc94e03b",
+          "firstId": "chapter-10-052",
+          "lastId": "chapter-12-014",
+          "blocks": 261
+        },
+        {
+          "path": "lupin/triangle/0008.json",
+          "sha256": "551353627c98f011d463d20510f83f8d39f21e7a42460b2676296a3985c8d2f1",
+          "rangeSha256": "f1fb20014f553d2647cb7ee5acd308d8a1844a49b9dd08616fa3aee70caaca7e",
+          "firstId": "chapter-12-015",
+          "lastId": "chapter-13-099",
+          "blocks": 241
+        },
+        {
+          "path": "lupin/triangle/0009.json",
+          "sha256": "326e319f9cedf6dbd63e14951134b12d2a9e6bf89e7c86f8bd991b82e88195d4",
+          "rangeSha256": "baab295c767af2ff2819951adf8a119957427719c1d9e9ce6f69d3f6a1cf1ad1",
+          "firstId": "chapter-13-100",
+          "lastId": "chapter-15-002",
+          "blocks": 272
+        },
+        {
+          "path": "lupin/triangle/0010.json",
+          "sha256": "91271e65feccdf3a5ec263f78fc697b3c24715e0a8585ecfa1f7d3a5738a9604",
+          "rangeSha256": "4517a8bd6887979a60a25c19a30be0c7b94ff694083f347f2f46a8643b413061",
+          "firstId": "chapter-15-003",
+          "lastId": "chapter-16-042",
+          "blocks": 302
+        },
+        {
+          "path": "lupin/triangle/0011.json",
+          "sha256": "e80800c4e738a5d57f2c44fbe32289390df5ec785d6ed450b5c644bc792095fc",
+          "rangeSha256": "a35ec1cc9a3c0763e042b5f09b6906d3776597a7fb549d75c79b43dff3fe1d33",
+          "firstId": "chapter-16-043",
+          "lastId": "chapter-17-130",
+          "blocks": 319
+        },
+        {
+          "path": "lupin/triangle/0012.json",
+          "sha256": "6ae013c27ec2586470dde1f694521ddb80eb291b3f242d215c56675abf9b957a",
+          "rangeSha256": "3587ea89aa1a74332d336cbe38e26291e11c8fedfc3e63f40eb237af72f7ff6f",
+          "firstId": "chapter-17-131",
+          "lastId": "chapter-18-209",
+          "blocks": 384
+        },
+        {
+          "path": "lupin/triangle/0013.json",
+          "sha256": "eec901fcf427fe01975ab11df2238b094401c5e22205bf75d3c40a1549c40463",
+          "rangeSha256": "265717da9c5cb30164f0be6706e24c95fc24120a3bce8f059021ee5dcc7b5cf7",
+          "firstId": "chapter-18-210",
+          "lastId": "chapter-20-039",
+          "blocks": 215
+        },
+        {
+          "path": "lupin/triangle/0014.json",
+          "sha256": "546275dc1671eecc0dc645ee6e81c174bfe565edd19db73b69b6b7d2d2485e53",
+          "rangeSha256": "d0683d5139dc025d23540286c380fd5567b796eeb7acec80e210531ec5714488",
+          "firstId": "chapter-20-040",
+          "lastId": "chapter-20-222",
+          "blocks": 183
+        },
+        {
+          "path": "lupin/triangle/0015.json",
+          "sha256": "bff938956febc0d76bd12b6d82a2a0011b208ad30533a66a06355a4cd62f1a23",
+          "rangeSha256": "c083d359e901b69d2b623080cfe3adb97f97a4f2b550e7ae2c2371c6cd2c3c2d",
+          "firstId": "chapter-20-223",
+          "lastId": "chapter-20-271",
+          "blocks": 49
+        }
+      ]
+    },
+    "lupin/dents.json": {
+      "language": "fr",
+      "translatedAtSnapshot": 0,
+      "total": 4457,
+      "remaining": 4457,
+      "packets": [
+        {
+          "path": "lupin/dents/0001.json",
+          "sha256": "92664b1fab47474764f8ff1c81f300960a4483bf963926ad27228c3e2aa35b18",
+          "rangeSha256": "2b9ef42397b35b8d4ee6f4ab3eaaf75e59c62a1dc9de23cf9092a67237d81bfb",
+          "firstId": "chapter-01",
+          "lastId": "chapter-01-241",
+          "blocks": 242
+        },
+        {
+          "path": "lupin/dents/0002.json",
+          "sha256": "9eecb83d09579c5e6126c3f3f20d172b396dc857ea98e60cf401cf73e14f1105",
+          "rangeSha256": "ba55cf3065652fa9f25d2dc6529f1def2ee058ceda77e5105ebd2eda5846f973",
+          "firstId": "chapter-01-242",
+          "lastId": "chapter-02-216",
+          "blocks": 321
+        },
+        {
+          "path": "lupin/dents/0003.json",
+          "sha256": "9227714d83fde16c3a7e8570db5965067326aa08b3ee28b68d7a6ffed32d06bb",
+          "rangeSha256": "5454f5b30350b483a6810903c120fb25cb3bd871afe63d585bd056084aa89845",
+          "firstId": "chapter-02-217",
+          "lastId": "chapter-03-015",
+          "blocks": 345
+        },
+        {
+          "path": "lupin/dents/0004.json",
+          "sha256": "db497c3c35d3eb75171569cccbd5820c65ac92abbece4c0192ff0c17d036b109",
+          "rangeSha256": "cb3616445d7205adc2c36d6cb90f1c45be33f6cc9d45448a461fcd3a01873614",
+          "firstId": "chapter-03-016",
+          "lastId": "chapter-03-328",
+          "blocks": 313
+        },
+        {
+          "path": "lupin/dents/0005.json",
+          "sha256": "a3aec407e015845766dd080c4edfd90aef1263ad70dc7f08a14b09d015a885a9",
+          "rangeSha256": "6fa81d8d1a2c5f0bbb35262b6c9cb2635e7c0a332b0899a56ba71c1631125361",
+          "firstId": "chapter-03-329",
+          "lastId": "chapter-04-200",
+          "blocks": 267
+        },
+        {
+          "path": "lupin/dents/0006.json",
+          "sha256": "5b25711f6a5cfdd3a67ae4f15f06a4fd6a5a7b2f6cb9ff56b6243a0651b6aa5b",
+          "rangeSha256": "285f73c5fb42c850d83d62d96f88930f24f77b068bfa1468a95ac7ab52ec892f",
+          "firstId": "chapter-04-201",
+          "lastId": "chapter-05-245",
+          "blocks": 252
+        },
+        {
+          "path": "lupin/dents/0007.json",
+          "sha256": "8e7b3d7bc8145ba5857092abcd204aa7c232bf2afd9c526efa8429b6d262c666",
+          "rangeSha256": "eeb8672100a75c686c03ae7a282d07b4025a58e5fb1101913a21ad7b0d564451",
+          "firstId": "chapter-05-246",
+          "lastId": "chapter-06-209",
+          "blocks": 234
+        },
+        {
+          "path": "lupin/dents/0008.json",
+          "sha256": "6c252cbbd00c4bcfd97388b072638e4506f72dc65cfa715b867fb957385c3cbf",
+          "rangeSha256": "41225cbceb1bf625481fc8a7f1cb113cc556ff3c8c24ac7669303f04da71a80b",
+          "firstId": "chapter-06-210",
+          "lastId": "chapter-08-041",
+          "blocks": 206
+        },
+        {
+          "path": "lupin/dents/0009.json",
+          "sha256": "20232a6ad7248315a55ec06cf3005346520794bc9a2c38fa59fa92d172ae626f",
+          "rangeSha256": "58c7e7d6761ee869df5f6a645f0b6435e8e9afe6820d437e6ac695e754124b6f",
+          "firstId": "chapter-08-042",
+          "lastId": "chapter-09-077",
+          "blocks": 222
+        },
+        {
+          "path": "lupin/dents/0010.json",
+          "sha256": "9857db62f0d212c7aa15a0cd44099453cefedbaf2de371da685baf53bb6401d0",
+          "rangeSha256": "b408b39f6fc736bf92c785539807503bc7ad378f0319f3a8ab2f856af24fce01",
+          "firstId": "chapter-09-078",
+          "lastId": "chapter-10-066",
+          "blocks": 162
+        },
+        {
+          "path": "lupin/dents/0011.json",
+          "sha256": "3b6161411af4f74e5ab68accaa629249e535660153c8be5726bdbdbac4dfba11",
+          "rangeSha256": "ae0d77a89b2ec03612842054b0f94d78f7f862afdcc586ef440f8532d1bc7a5e",
+          "firstId": "chapter-10-067",
+          "lastId": "chapter-11-102",
+          "blocks": 198
+        },
+        {
+          "path": "lupin/dents/0012.json",
+          "sha256": "660553eb0aceca3cb2d822b120cd60a26b421f231e5390f93ad513479571b098",
+          "rangeSha256": "f5b6a13b59923abb7d716cfe3c0f4a3fbf1f34b4ca73ba2bfb5894f53b28dc6e",
+          "firstId": "chapter-11-103",
+          "lastId": "chapter-12-206",
+          "blocks": 249
+        },
+        {
+          "path": "lupin/dents/0013.json",
+          "sha256": "d86dd17ad926d090596fb5a4b741fa7b7d7a084728f8ea862f33982a1c0fad8e",
+          "rangeSha256": "d33f1ece8c04b349e067c5ad390130f844391ea3b576842b3d90e3c336d47853",
+          "firstId": "chapter-12-207",
+          "lastId": "chapter-13-122",
+          "blocks": 144
+        },
+        {
+          "path": "lupin/dents/0014.json",
+          "sha256": "4d792f575b815966c1fa409be0a0049636f385623e693b02a21073a04f1f1024",
+          "rangeSha256": "1690c780a1e375c89dc1251ae07be44a253211404f419d27620500177e3d9fba",
+          "firstId": "chapter-13-123",
+          "lastId": "chapter-14-161",
+          "blocks": 213
+        },
+        {
+          "path": "lupin/dents/0015.json",
+          "sha256": "9b7be096e826ab41471e3a712c82c6b56cc7d7126858ea242b8f8a8966cec01d",
+          "rangeSha256": "4d991ae052228d4e94bfd924db98b2c717891c5b29bcda0e98a598246331d22f",
+          "firstId": "chapter-14-162",
+          "lastId": "chapter-15-149",
+          "blocks": 219
+        },
+        {
+          "path": "lupin/dents/0016.json",
+          "sha256": "2487dcf0abb2e0525b0dfa7c4f853f2dd54727dcd0da7e243276771ecea09216",
+          "rangeSha256": "c62b6f7b8c0b78dfae83bca824d4184a98eaf4cc7f77d835bbc35a39cee34e39",
+          "firstId": "chapter-15-150",
+          "lastId": "chapter-16-151",
+          "blocks": 244
+        },
+        {
+          "path": "lupin/dents/0017.json",
+          "sha256": "1debae5beed75548b093f369cd441b3f7ca55a6550093154f92c191e8c844bb4",
+          "rangeSha256": "a2a7b1045b20ad40c59f7ce58d27d15b3696447d7f6184eb5fd9674632ef28a8",
+          "firstId": "chapter-16-152",
+          "lastId": "chapter-17-129",
+          "blocks": 175
+        },
+        {
+          "path": "lupin/dents/0018.json",
+          "sha256": "266ae7a26f4edd5a1d64d6f7e701b65956869e3deef40310d1b4cda59d5ffec8",
+          "rangeSha256": "43f5d2f8ea4b6d341e8747ca780ff9febf5f2e9b122891e6d83dfae3e8270acf",
+          "firstId": "chapter-17-130",
+          "lastId": "chapter-18-162",
+          "blocks": 195
+        },
+        {
+          "path": "lupin/dents/0019.json",
+          "sha256": "8e7ff3a20ed5c9113b64d65d8d8f50de9bc6d091ebd29e1b1fac6dd737d47321",
+          "rangeSha256": "9a1f607c79e758dfb828d674d4b27c8de922607e0c0d7985551cb09f593e44a1",
+          "firstId": "chapter-18-163",
+          "lastId": "chapter-19-097",
+          "blocks": 114
+        },
+        {
+          "path": "lupin/dents/0020.json",
+          "sha256": "9e6849eb362026e3542b3cd29b388a850dc0b41a4f1416bd9a3f35daa0bf6c1d",
+          "rangeSha256": "8584e87233b8e66a80686e4670382f490a503d333fce95d601c69381329435b4",
+          "firstId": "chapter-19-098",
+          "lastId": "chapter-20-090",
+          "blocks": 132
+        },
+        {
+          "path": "lupin/dents/0021.json",
+          "sha256": "44ee3c73549e9d79e3c05db81151b88e6a35d36d7d186adf573469463576c13a",
+          "rangeSha256": "995d9f0eb9990affee1497d060637f4c2e730058778720e2469913c4b61988bd",
+          "firstId": "chapter-20-091",
+          "lastId": "chapter-20-100",
+          "blocks": 10
+        }
+      ]
+    },
+    "lupin/813.json": {
+      "language": "fr",
+      "translatedAtSnapshot": 0,
+      "total": 5758,
+      "remaining": 5758,
+      "packets": [
+        {
+          "path": "lupin/813/0001.json",
+          "sha256": "19e8cb8f4795e9bec9340af59c193c63142de45e32a33f8863b65dd886113957",
+          "rangeSha256": "e105ffb2880926da77e4dac2fe30d71567743e8b460cb1631b620f437ffdaa30",
+          "firstId": "chapter-01",
+          "lastId": "chapter-01-332",
+          "blocks": 333
+        },
+        {
+          "path": "lupin/813/0002.json",
+          "sha256": "569b0e83447d298ff059e72e058dccadac468725a09164833655051e66e5dace",
+          "rangeSha256": "9cd441c12fcc48b18915c4587780a973fda67e01fbb8a0a41655106d921566c2",
+          "firstId": "chapter-01-333",
+          "lastId": "chapter-02-015",
+          "blocks": 316
+        },
+        {
+          "path": "lupin/813/0003.json",
+          "sha256": "78072f78279c6f208471178d1916d42e122fb442b7f8b8eed148b158caf1b160",
+          "rangeSha256": "7ee192601df7397c4a9d29acd555cc25ebd687fdd2db5934a72e50a5e463ac84",
+          "firstId": "chapter-02-016",
+          "lastId": "chapter-03-112",
+          "blocks": 317
+        },
+        {
+          "path": "lupin/813/0004.json",
+          "sha256": "5a5ac00b30af237171641d3d37a89721ab141419398c8ddd3f9271ec5e391c27",
+          "rangeSha256": "5669432d337215b41dc8e4b8935f98c46e3199030089df94eeb154dfc1411dee",
+          "firstId": "chapter-03-113",
+          "lastId": "chapter-03-475",
+          "blocks": 363
+        },
+        {
+          "path": "lupin/813/0005.json",
+          "sha256": "f2e18012453eff77a0e7c18b6fc7059eb7bf3cba60b7e4b3a32fee378ad4eb29",
+          "rangeSha256": "c65f44c1aa7c53961b68fae528a423c6115919165cba770e3f275cd5f0568a22",
+          "firstId": "chapter-03-476",
+          "lastId": "chapter-04-236",
+          "blocks": 310
+        },
+        {
+          "path": "lupin/813/0006.json",
+          "sha256": "25fe5b9b0c97444e3396ba0669d94de10cefe23b06a5aa4dc7525ee29cd69157",
+          "rangeSha256": "6e66b552358405e30ab6474af6bcbd12ac5a5d50ea2b7f220e261c3d8e564c35",
+          "firstId": "chapter-04-237",
+          "lastId": "chapter-05-339",
+          "blocks": 366
+        },
+        {
+          "path": "lupin/813/0007.json",
+          "sha256": "5783bbbf0389d2b9b1a0e972f098f8bd024d76de968453179e90887c703ccec1",
+          "rangeSha256": "a94baecb5b29f3c39a630ab444677d7d9a6987b0e954b4138ce515787c183eb7",
+          "firstId": "chapter-05-340",
+          "lastId": "chapter-06-334",
+          "blocks": 341
+        },
+        {
+          "path": "lupin/813/0008.json",
+          "sha256": "de88bfac76b4a118fb88ebc6c81b802098a35ea3e747395a7c4136b2fdc8cd23",
+          "rangeSha256": "5b6e4617c7dc2046993ee04614e761f2bcc65b445a1ae0204aeaf98bbff41983",
+          "firstId": "chapter-06-335",
+          "lastId": "chapter-07-282",
+          "blocks": 342
+        },
+        {
+          "path": "lupin/813/0009.json",
+          "sha256": "f67afd1468fdce2661f9c5ed60454e849b8be5b4391a1967055e100bb2bc70f4",
+          "rangeSha256": "99cd31701ce9a43fe2c6b3cc81166e7172ece6ee48f0925c024478f68f2dc2e4",
+          "firstId": "chapter-07-283",
+          "lastId": "chapter-08-238",
+          "blocks": 327
+        },
+        {
+          "path": "lupin/813/0010.json",
+          "sha256": "2a4b5527635e92d0515862bc7d6b0527bb9b0e03c619b520e47371b60e2b6b8a",
+          "rangeSha256": "0c29a742654da012c215fe4a3adf95eb7751c1c0b05ce82ffdeef05996a57a63",
+          "firstId": "chapter-08-239",
+          "lastId": "chapter-09-167",
+          "blocks": 371
+        },
+        {
+          "path": "lupin/813/0011.json",
+          "sha256": "8f388c6061a54a45616b88f13a3776d5effe3aa7dc38ca424dd2703502f22333",
+          "rangeSha256": "7247af87975886ba30aa784e14fbaa5a144ea386f3f57acddfb7db260dd4f49f",
+          "firstId": "chapter-09-168",
+          "lastId": "chapter-11-090",
+          "blocks": 338
+        },
+        {
+          "path": "lupin/813/0012.json",
+          "sha256": "3668e228766832886e8aa154f003d50c4542cb97b6a04c89c6dbcabfcc6aec29",
+          "rangeSha256": "6977d1007f6872314d5db03323361c4ca2376de720831b6df8277288d36a314f",
+          "firstId": "chapter-11-091",
+          "lastId": "chapter-12-175",
+          "blocks": 366
+        },
+        {
+          "path": "lupin/813/0013.json",
+          "sha256": "d9d6149130e5e2c0a21c58624350839d18ad69cf7830c6348649c75602e2d004",
+          "rangeSha256": "bc510cd72f247f925739eb602b32d7cbe324e03298343d37c3704fe9a8fb5bd1",
+          "firstId": "chapter-12-176",
+          "lastId": "chapter-13-107",
+          "blocks": 395
+        },
+        {
+          "path": "lupin/813/0014.json",
+          "sha256": "8a5aede179ef7daa51df11c9d355abd4c0c719553a55554f57904a48835d9586",
+          "rangeSha256": "dc6783fa8c686ad9336f05d9172e89fcf0e7899c908fa5a3194d23544c5ea2db",
+          "firstId": "chapter-13-108",
+          "lastId": "chapter-14-088",
+          "blocks": 348
+        },
+        {
+          "path": "lupin/813/0015.json",
+          "sha256": "40886dfa573e543150b8f9a2bc95fe1ef723259def84aa194df3f842232e77a3",
+          "rangeSha256": "a87f71b95931130f6df1fac292df53562de0decc2fd82b77c11795481ab45820",
+          "firstId": "chapter-14-089",
+          "lastId": "chapter-15-052",
+          "blocks": 272
+        },
+        {
+          "path": "lupin/813/0016.json",
+          "sha256": "a3aeea70b5e1dda075b883d4dc7260a1223fbd5780bf4380fefd180b7fe48325",
+          "rangeSha256": "a859d92a4da1148d400da07bbe27ddaa838dff9d433acb49359c81943d1cc663",
+          "firstId": "chapter-15-053",
+          "lastId": "chapter-16-048",
+          "blocks": 285
+        },
+        {
+          "path": "lupin/813/0017.json",
+          "sha256": "381fc1d5d408eb52c3e22182615595e4676fec6523972cd0e1bb295279298690",
+          "rangeSha256": "4049e5d85d20207dd2373234e5c2604482e76c6d00b68500b7f3211154ff3fee",
+          "firstId": "chapter-16-049",
+          "lastId": "chapter-17-062",
+          "blocks": 291
+        },
+        {
+          "path": "lupin/813/0018.json",
+          "sha256": "01ddbba82a4f7c4d28bc1ea65a857ad3d0025fbcbdd8683926feb539034aee34",
+          "rangeSha256": "988019f00c8a5ac5d16eb91bc32a90f8347728d8b285d0ca1260f253ae1c5f8e",
+          "firstId": "chapter-17-063",
+          "lastId": "chapter-17-139",
+          "blocks": 77
+        }
+      ]
+    }
+  },
+  "excluded": []
+}

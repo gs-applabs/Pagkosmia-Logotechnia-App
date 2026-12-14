@@ -52,14 +52,17 @@ def overlay(raw, ledger, candidates, expected_book_hash=BOOK_SHA):
     return out, decisions
 
 
-def archive_kind(base, pinned, text_sha):
+def archive_kind(base, pinned, text_sha, allow_member_verified=False):
     with base.open('rb') as f:
         actual = hashlib.file_digest(f, 'sha256').hexdigest()
     if actual == pinned['sha256']:
         require(base.stat().st_size == pinned['bytes'], 'Wrong full R260 size')
         return 'full'
-    require(actual == text_sha, 'Wrong R260 archive SHA256')
-    return 'text'
+    if actual == text_sha:
+        return 'text'
+    require(allow_member_verified, 'Wrong R260 archive SHA256')
+    # The caller must independently verify every pinned text member before use.
+    return 'member-verified-text'
 
 
 def archive_digest(path):
@@ -84,7 +87,7 @@ def verify_archive(path, manifest, stage):
             dest.write_bytes(raw)
             require(digest(dest.read_bytes())==expected,"Staged member mismatch: "+name)
 
-def run(root, base, output):
+def run(root, base, output, allow_member_verified=False):
     from tools.consolidate_recovery import reconcile, verify_text_input, write_text_archive
     from tools.materialize_text_corpus import verify_books, write_tree
     from tools.corpus_coverage import require_target
@@ -101,7 +104,7 @@ def run(root, base, output):
     roadmap = json.loads((root / 'data/editorial-certification/E003-GIGA10-plan.json').read_text(encoding='utf-8'))
     # Accept only the two exact published R260 assets. A text-only replay
     # verifies the complete literary corpus but cannot certify artwork or installer.
-    kind = archive_kind(base, pinned, roadmap['verifiedBase']['archiveSha256'])
+    kind = archive_kind(base, pinned, roadmap['verifiedBase']['archiveSha256'], allow_member_verified)
     preflight = roadmap['basePhasePreflight']
     expected_candidates = preflight['cumulativeHistoricalReviewedRows']
     expected_corrections = preflight['reconciliation']['ledgerUniqueIds']
@@ -137,7 +140,7 @@ def run(root, base, output):
     require(evidence['exactRecoveryBlocksVerified'] == count, 'Recovery readback mismatch')
     require((verified / WORK).read_bytes() == edited[WORK], 'Historical work readback mismatch')
     summary = {s: sum(d['status'] == s for d in decisions) for s in sorted({d['status'] for d in decisions})}
-    report = {'revision': rev, 'recoveryRowsVerified': count, 'coverage': before, 'historicalDecisions': summary, 'decisions': decisions, 'archiveKind': kind, 'textCorpusVerifiedLocally': True, 'applicationCorpusVerifiedLocally': kind == 'full', 'productionPublished': False, 'editorialCertification': False}
+    report = {'revision': rev, 'recoveryRowsVerified': count, 'coverage': before, 'historicalDecisions': summary, 'decisions': decisions, 'archiveKind': kind, 'originalReleaseArchiveVerified': kind != 'member-verified-text', 'textCorpusVerifiedLocally': True, 'applicationCorpusVerifiedLocally': kind == 'full', 'productionPublished': False, 'editorialCertification': False}
     (output / 'editorial-replay-report.json').write_bytes(dump(report))
     return report
 
@@ -147,5 +150,6 @@ if __name__ == '__main__':
     p.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[1])
     p.add_argument('--base', required=True, type=Path)
     p.add_argument('--output', required=True, type=Path)
+    p.add_argument('--member-verified-text', action='store_true', help='Accept a reconstructed text ZIP only after exact pinned member validation')
     a = p.parse_args()
-    print(json.dumps(run(a.root, a.base, a.output)['historicalDecisions']))
+    print(json.dumps(run(a.root, a.base, a.output, a.member_verified_text)['historicalDecisions']))
