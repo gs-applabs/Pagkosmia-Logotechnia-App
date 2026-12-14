@@ -136,10 +136,10 @@ internal static class Smoke
   Check(profileRecovered.Favorites.SetEquals(new[]{"profileFirst"}),"Backup recovery failed");
   profileRecovered.SaveAt(profile);
   Check(ReaderState.LoadAt(profile).Favorites.SetEquals(new[]{"profileFirst"}),"Recovered profile failed to persist");
-  var oversized=Path.Combine(dir,"oversize.json");
-  using(var f=File.Create(oversized))f.SetLength(16L*1024*1024+1);
-  profileRefused=false;try{ReaderState.LoadAt(oversized).SaveAt(oversized);}catch(IOException){profileRefused=true;}catch(InvalidDataException){profileRefused=true;}
-  Check(profileRefused&&new FileInfo(oversized).Length==16L*1024*1024+1,"Oversized profile was overwritten");
+  var profileOversizePath=Path.Combine(dir,"oversize.json");
+  using(var f=File.Create(profileOversizePath))f.SetLength(16L*1024*1024+1);
+  profileRefused=false;try{ReaderState.LoadAt(profileOversizePath).SaveAt(profileOversizePath);}catch(IOException){profileRefused=true;}catch(InvalidDataException){profileRefused=true;}
+  Check(profileRefused&&new FileInfo(profileOversizePath).Length==16L*1024*1024+1,"Oversized profile was overwritten");
   var protection=Path.Combine(dir,"reader-protection.json");
   var state=new ReaderState{FontSize=23};
   state.SaveAt(protection);
