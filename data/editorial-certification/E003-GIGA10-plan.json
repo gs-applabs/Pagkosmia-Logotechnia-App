@@ -623,5 +623,91 @@
     "additionalEditorialCredit": 0,
     "translationWorkPaused": true,
     "qualification": "Public integration branch only; PR #4 remains draft. Exact path/hash match is not a completion percentage; divergent public code may be newer. No installer bytes or legacy release assets transferred. Roadmap update itself changes one exact matched file."
+  },
+  "progressDimensions": {
+    "asOf": "2026-12-15",
+    "scope": "PGK only; not HELLENIKA. Draft text coverage, editorial review, runtime integration and certification are separate and must not be averaged into a single global completion figure.",
+    "sourceBlocks": 128919,
+    "baseAlignedGreekBlocks": 118564,
+    "baseEvidence": "R260 historical verifiedBase; raw archive not available in this session",
+    "recoveredAlignedGreekBlocks": 10355,
+    "recoveredReadback": {
+      "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+      "files": 13,
+      "uniqueWorkAndBlockIds": 10355,
+      "blankOriginalOrGreekRows": 0,
+      "duplicateWorkAndBlockIds": 0,
+      "revisionMetadataEntries": 103,
+      "sourceHashesIndependentlyRecomputed": false,
+      "scope": "All consolidated packet JSON bodies parsed; work-qualified IDs and nonempty original/Greek checked. No independent base alignment or canonical replay in this session."
+    },
+    "historicalRecoveryRevisionFiles": {
+      "expected": 116,
+      "found": 116,
+      "missing": []
+    },
+    "draftTranslationCoverage": {
+      "rows": 128919,
+      "percent": 100,
+      "qualification": "Recorded R260 aligned blocks plus independently counted recovered packet rows; not a new verification of the full assembled corpus."
+    },
+    "editorialReview": {
+      "recordedRows": 10355,
+      "remainingRows": 118564,
+      "percent": 8.0322,
+      "qualification": "Recorded editorial ledger; historical candidates excluded pending canonical alignment. Not independent literary certification."
+    },
+    "productionIntegration": {
+      "replayed": false,
+      "published": false,
+      "pendingRecoveryRows": 10355,
+      "verifiedRuntimeCoveragePercent": null
+    },
+    "certification": {
+      "fullEditorial": false,
+      "installer": false,
+      "latestCheckedHead": "76d8be0233870a31d93c6a3814c9d9e4578e1a26",
+      "failedRuns": [
+        49393729700,
+        49393729796,
+        49393729788
+      ],
+      "realWindowsJob": 152024571466,
+      "recordedSteps": null,
+      "logs": "404 BlobNotFound"
+    },
+    "blocker": "Pinned release assets exist, but no raw archive available in runtime; direct download DNS failed, project/library search returned no matching file. No replay or new certification. Do not retranslate existing material.",
+    "publicMainReconciliation": {
+      "asOf": "2026-12-15",
+      "sourceCommit": "0c069e9634f8d8d2cc6b6f375ca750ba8ebaeea2",
+      "legacyTranslationEditorialPaths": 344,
+      "allPathsPresent": true,
+      "exactBeforeMetadataUnion": 343,
+      "recoveryPacketsExact": 116,
+      "metadataUnion": "publicConsolidation and legacy progressDimensions preserved",
+      "newHistoricalReviews": [
+        {
+          "session": 29,
+          "rows": 18,
+          "corrections": 9,
+          "commit": "d0cf82caef66f7384bbe0b7aa48803c9005bcdee"
+        },
+        {
+          "session": 30,
+          "rows": 57,
+          "corrections": 30,
+          "commit": "fbf28a327d797e309f71c72e7703160a65aeda1a"
+        },
+        {
+          "session": 31,
+          "rows": 75,
+          "corrections": 41,
+          "commit": "0c069e9634f8d8d2cc6b6f375ca750ba8ebaeea2"
+        }
+      ],
+      "newHistoricalCanonicalCredits": 0,
+      "recovered813Readback": "data/corpus-recovery/R376/lupin/813-readback-20261215.json",
+      "productionReplay": false
+    }
   }
 }
