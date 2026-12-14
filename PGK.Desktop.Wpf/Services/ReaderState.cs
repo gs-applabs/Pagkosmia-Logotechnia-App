@@ -12,87 +12,102 @@ public sealed class ReaderState
  public string? ActiveWork{get;set;}
  public List<PersonalHighlight> Highlights{get;set;}=new();public List<string> OpenTabs{get;set;}=new();public Dictionary<string,string> Modes{get;set;}=new();
  internal static string PathName=>Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"PagkosmiaLogotechnia","reader.json");
- // Existing reader profile remains the only persistence owner. Exact primary
- // identity and a cooperating-process lease prevent stale sessions overwriting notes.
- const long MaxBytes=16L*1024*1024;
- string? loadedHash;bool blocked;
- public static ReaderState Load()=>LoadAt(PathName);
+ internal const int MaximumStateBytes=16*1024*1024;
+ static readonly object SaveGate=new();
+ string? loadedPrimaryHash;
+ bool unreadableProfile;
+ static string Digest(byte[] bytes)=>Convert.ToHexString(SHA256.HashData(bytes));
  static byte[] ReadBounded(string path)
  {
-  using var f=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read);
-  if(f.Length>MaxBytes)throw new IOException("Reader profile exceeds 16 MB.");
-  var bytes=new byte[(int)f.Length];f.ReadExactly(bytes);
-  if(f.ReadByte()!=-1)throw new IOException("Reader profile changed while reading.");
-  return bytes;
+  using var input=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read);
+  if(input.Length>MaximumStateBytes)throw new InvalidDataException("Reader profile exceeds 16 MiB.");
+  using var output=new MemoryStream();
+  var buffer=new byte[8192];
+  int read;
+  while((read=input.Read(buffer,0,buffer.Length))!=0)
+  {
+   if(output.Length+read>MaximumStateBytes)throw new InvalidDataException("Reader profile exceeds 16 MiB.");
+   output.Write(buffer,0,read);
+  }
+  return output.ToArray();
  }
- static string Digest(byte[] bytes)=>Convert.ToHexString(SHA256.HashData(bytes));
+ static ReaderState? Parse(byte[] bytes)
+ {
+  // A corrupt UTF-8 byte must not silently become U+FFFD in personal notes.
+  // Keep compatibility with the UTF-8 BOM from older profiles.
+  try
+  {
+   int start=bytes.AsSpan().StartsWith(new byte[]{0xEF,0xBB,0xBF})?3:0;
+   using var doc=JsonDocument.Parse(new UTF8Encoding(false,true).GetString(bytes,start,bytes.Length-start));
+   RequireUniqueProperties(doc.RootElement);
+   return doc.RootElement.Deserialize<ReaderState>();
+  }
+  catch(DecoderFallbackException ex){throw new JsonException("Invalid UTF-8 reader profile.",ex);}
+ }
+ // Reject duplicate keys before deserialization can silently discard personal data.
+ static void RequireUniqueProperties(JsonElement element)
+ {
+  if(element.ValueKind==JsonValueKind.Object)
+  {
+   var names=new HashSet<string>(StringComparer.Ordinal);
+   foreach(var property in element.EnumerateObject())
+   {
+    if(!names.Add(property.Name))throw new JsonException("Duplicate reader profile property.");
+    RequireUniqueProperties(property.Value);
+   }
+  }
+  else if(element.ValueKind==JsonValueKind.Array)
+   foreach(var child in element.EnumerateArray())RequireUniqueProperties(child);
+ }
+ public static ReaderState Load()=>LoadAt(PathName);
  internal static ReaderState LoadAt(string path)
  {
-  string? primaryHash=null;
-  try
+  lock(SaveGate)
   {
-   var bytes=ReadBounded(path);primaryHash=Digest(bytes);
-   try
+   string? primaryHash=null;
+   bool unreadable=false;
+   foreach(var file in new[]{path,path+".bak"})
    {
-    var state=JsonSerializer.Deserialize<ReaderState>(bytes);
-    if(state!=null){state.Normalize();state.loadedHash=primaryHash;return state;}
+    try{var bytes=ReadBounded(file);if(file==path)primaryHash=Digest(bytes);var state=Parse(bytes);if(state!=null){state.loadedPrimaryHash=primaryHash;state.Normalize();return state;}}
+    catch(FileNotFoundException){}catch(DirectoryNotFoundException){}catch(InvalidDataException){unreadable=true;}catch(IOException){unreadable=true;}catch(JsonException){unreadable=true;}catch(UnauthorizedAccessException){unreadable=true;}
    }
-   catch(JsonException){}
+   return new ReaderState{loadedPrimaryHash=primaryHash,unreadableProfile=unreadable||primaryHash!=null};
   }
-  catch(FileNotFoundException){}
-  catch(DirectoryNotFoundException){}
-  catch(IOException){return new(){blocked=true};}
-  catch(UnauthorizedAccessException){return new(){blocked=true};}
-  // Preserve corrupt primary unless a valid backup can be recovered.
-  try
-  {
-   var backup=JsonSerializer.Deserialize<ReaderState>(ReadBounded(path+".bak"));
-   if(backup!=null){backup.Normalize();backup.loadedHash=primaryHash;return backup;}
-  }
-  catch(FileNotFoundException){}
-  catch(DirectoryNotFoundException){}
-  catch(JsonException){return new(){blocked=true};}
-  catch(IOException){return new(){blocked=true};}
-  catch(UnauthorizedAccessException){return new(){blocked=true};}
-  return new(){blocked=primaryHash!=null};
  }
- void Normalize()
- {
-  Positions??=new();Favorites??=new();Bookmarks??=new();History??=new();Notes??=new();Collections??=new();Highlights??=new();OpenTabs??=new();Modes??=new();
-  Notes.RemoveAll(n=>n==null);Highlights.RemoveAll(n=>n==null);
-  foreach(var name in Collections.Keys.ToArray())Collections[name]??=new();
-  Font=string.IsNullOrWhiteSpace(Font)?"Georgia":Font;Theme=string.IsNullOrWhiteSpace(Theme)?"Ιβουάρ":Theme;
-  FontSize=double.IsFinite(FontSize)?Math.Clamp(FontSize,12,36):19;
-  LineHeight=double.IsFinite(LineHeight)?Math.Clamp(LineHeight,FontSize,70):28;Margin=double.IsFinite(Margin)?Math.Clamp(Margin,8,80):32;
- }
+ void Normalize(){Positions??=new();Favorites??=new();Bookmarks??=new();History??=new();Notes??=new();Collections??=new();Highlights??=new();OpenTabs??=new();Modes??=new();Notes.RemoveAll(n=>n==null);Highlights.RemoveAll(n=>n==null);foreach(var name in Collections.Keys.ToArray())Collections[name]??=new();Theme=string.IsNullOrWhiteSpace(Theme)?"Ιβουάρ":Theme;Font=string.IsNullOrWhiteSpace(Font)?"Georgia":Font;FontSize=double.IsFinite(FontSize)?Math.Clamp(FontSize,12,36):19;LineHeight=double.IsFinite(LineHeight)?Math.Clamp(LineHeight,FontSize,70):28;Margin=double.IsFinite(Margin)?Math.Clamp(Margin,8,80):32;}
  public void Save()=>SaveAt(PathName);
  internal void SaveAt(string path)
  {
-  if(blocked)throw new IOException("Το αρχείο ανάγνωσης δεν διαβάστηκε με ασφάλεια. Δεν αντικαταστάθηκε.");
-  Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-  using var lease=new FileStream(path+".lock",FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None);
-  byte[]? current=null;
-  try{current=ReadBounded(path);}catch(FileNotFoundException){}
-  var actual=current==null?null:Digest(current);
-  if(!string.Equals(actual,loadedHash,StringComparison.Ordinal))throw new IOException("Το προφίλ άλλαξε σε άλλη συνεδρία. Δεν αντικαταστάθηκε.");
-  var bytes=JsonSerializer.SerializeToUtf8Bytes(this);
-  if(bytes.LongLength>MaxBytes)throw new IOException("Reader profile exceeds 16 MB.");
-  if(current!=null&&current.AsSpan().SequenceEqual(bytes))return;
-  var tmp=path+"."+Guid.NewGuid()+".tmp";
-  try
+  lock(SaveGate)
   {
-   using(var f=new FileStream(tmp,FileMode.CreateNew,FileAccess.Write,FileShare.None)){f.Write(bytes);f.Flush(true);}
-   if(current!=null)
+   if(unreadableProfile)throw new IOException("Το αρχείο ανάγνωσης δεν διαβάστηκε με ασφάλεια. Δεν αντικαταστάθηκε.");
+   Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+   // Cooperating instances share the same disk lease, not merely a process-local lock.
+   using var lease=new FileStream(path+".lock",FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None);
+   var bytes=JsonSerializer.SerializeToUtf8Bytes(this);
+   if(bytes.Length>MaximumStateBytes)throw new InvalidDataException("Reader profile exceeds 16 MiB; existing data preserved.");
+   // Refuse to overwrite an oversized primary. The user can preserve it separately.
+   byte[]? previous=File.Exists(path)?ReadBounded(path):null;
+   var actualHash=previous is null?null:Digest(previous);
+   if(!string.Equals(actualHash,loadedPrimaryHash,StringComparison.Ordinal))
+    throw new IOException("Το προφίλ ανάγνωσης άλλαξε σε άλλη συνεδρία. Οι νεότερες σημειώσεις δεν αντικαταστάθηκαν.");
+   if(previous!=null&&previous.AsSpan().SequenceEqual(bytes))return;
+   var tmp=path+"."+Guid.NewGuid()+".tmp";
+   try
    {
-    bool valid=false;
-    try{valid=JsonSerializer.Deserialize<ReaderState>(current)!=null;}catch(JsonException){}
-    if(valid)File.Replace(tmp,path,path+".bak",true);
-    else File.Move(tmp,path,true); // recovered backup remains intact
+    using(var f=new FileStream(tmp,FileMode.CreateNew,FileAccess.Write,FileShare.None)){f.Write(bytes);f.Flush(true);}
+    if(previous!=null)
+    {
+     bool valid=false;try{valid=Parse(previous)!=null;}catch(JsonException){}
+     if(!ReadBounded(path).AsSpan().SequenceEqual(previous))
+      throw new IOException("Reader profile changed during save; existing data preserved.");
+     if(valid)File.Replace(tmp,path,path+".bak",true);else File.Move(tmp,path,true);
+    }
+    else File.Move(tmp,path);
+    loadedPrimaryHash=Digest(bytes);
    }
-   else File.Move(tmp,path);
-   loadedHash=Digest(bytes);
+   finally{if(File.Exists(tmp))File.Delete(tmp);}
   }
-  finally{if(File.Exists(tmp))File.Delete(tmp);}
  }
  public static string Hash(Block b)=>Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(b.Original+"\n"+b.Greek+"\n"+b.English)));
 }

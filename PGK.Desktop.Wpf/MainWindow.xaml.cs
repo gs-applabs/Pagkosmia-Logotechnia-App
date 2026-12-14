@@ -124,7 +124,36 @@ public partial class MainWindow : Window
  static string Excerpt(string s)=>s.Length>150?s[..150]+"…":s;
  static bool Matches(Block b,string q)=>q.Length>0&&new[]{b.Greek,b.Original,b.English}.Any(t=>LibraryRepository.Fold(t).Contains(q,StringComparison.Ordinal));
  static string MatchExcerpt(Block b,string q){foreach(var text in new[]{b.Greek,b.Original,b.English}){if(!LibraryRepository.Fold(text).Contains(q,StringComparison.Ordinal))continue;var words=System.Text.RegularExpressions.Regex.Matches(text,@"\S+");for(int i=0;i<words.Count;i++){int start=words[i].Index;int end=Math.Min(text.Length,start+Math.Max(150,q.Length*2));if(!LibraryRepository.Fold(text[start..end]).Contains(q,StringComparison.Ordinal))continue;int from=i>3?words[i-3].Index:0;return (from>0?"…":"")+Excerpt(text[from..]);}return Excerpt(text);}return Excerpt(Preferred(b));}
- void ShowHits(IEnumerable<Hit> hits){var list=new ListBox{ItemsSource=hits.ToArray()};var dlg=new Window{Owner=this,Title="Αποτελέσματα αναζήτησης",Content=list,Width=780,Height=440,WindowStartupLocation=WindowStartupLocation.CenterOwner};void Go(){if(list.SelectedItem is Hit h){dlg.Close();Open(h.Work,h.Index);}}list.MouseDoubleClick+=(_,_)=>Go();list.KeyDown+=(_,e)=>{if(e.Key==Key.Enter)Go();};dlg.Show();}
+ static Hit[] FilterHits(IEnumerable<Hit> hits,string query)
+ {
+  var words=LibraryRepository.Fold(query).Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries);
+  return hits.Where(h=>{string key=LibraryRepository.Fold(h.Work.Title+" "+h.Work.Author+" "+h.Preview);return words.All(word=>key.Contains(word,StringComparison.Ordinal));}).ToArray();
+ }
+ void ShowHits(IEnumerable<Hit> hits)
+ {
+  var snapshot=hits.ToArray();
+  var list=new ListBox{Margin=new Thickness(10),SelectionMode=SelectionMode.Single};
+  System.Windows.Automation.AutomationProperties.SetName(list,"Αποτελέσματα");
+  var filter=new TextBox{Margin=new Thickness(4),MinWidth=200,MaxLength=250,ToolTip="Φίλτρο τίτλου, συγγραφέα ή αποσπάσματος"};
+  System.Windows.Automation.AutomationProperties.SetName(filter,"Φίλτρο αποτελεσμάτων");
+  var count=new TextBlock{VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(5)};
+  var open=new Button{Content="Άνοιγμα",Margin=new Thickness(4),IsEnabled=false};
+  var copy=new Button{Content="Αντιγραφή επιλεγμένου",Margin=new Thickness(4),IsEnabled=false};
+  var clear=new Button{Content="Καθαρισμός",Margin=new Thickness(4)};
+  var dlg=new Window{Owner=this,Title="Αποτελέσματα αναζήτησης",Width=820,Height=480,MinWidth=510,MinHeight=300,WindowStartupLocation=WindowStartupLocation.CenterOwner};
+  void Refresh(){var selected=list.SelectedItem as Hit;var rows=FilterHits(snapshot,filter.Text);list.ItemsSource=rows;if(selected!=null&&rows.Contains(selected))list.SelectedItem=selected;count.Text=$"{rows.Length}/{snapshot.Length} αποτελέσματα";}
+  void Go(){if(list.SelectedItem is Hit h){dlg.Close();Open(h.Work,h.Index);}}
+  filter.TextChanged+=(_,_)=>Refresh();
+  clear.Click+=(_,_)=>{filter.Clear();filter.Focus();};
+  list.SelectionChanged+=(_,_)=>open.IsEnabled=copy.IsEnabled=list.SelectedItem is Hit;
+  open.Click+=(_,_)=>Go();
+  copy.Click+=(_,_)=>{if(list.SelectedItem is Hit h){try{Clipboard.SetText(h.Work.Title+" — "+h.Work.Author+Environment.NewLine+h.Preview);count.Text="Αντιγράφηκε το επιλεγμένο αποτέλεσμα.";}catch(System.Runtime.InteropServices.ExternalException){count.Text="Το πρόχειρο δεν είναι διαθέσιμο.";}}};
+  list.MouseDoubleClick+=(_,_)=>Go();list.KeyDown+=(_,e)=>{if(e.Key==Key.Enter){Go();e.Handled=true;}};
+  filter.KeyDown+=(_,e)=>{if(e.Key==Key.Down&&list.Items.Count>0){list.SelectedIndex=0;list.Focus();e.Handled=true;}};
+  var toolbar=new WrapPanel{Margin=new Thickness(6)};toolbar.Children.Add(filter);toolbar.Children.Add(clear);toolbar.Children.Add(open);toolbar.Children.Add(copy);toolbar.Children.Add(count);
+  var panel=new DockPanel();DockPanel.SetDock(toolbar,Dock.Top);panel.Children.Add(toolbar);panel.Children.Add(list);dlg.Content=panel;
+  Refresh();dlg.Show();filter.Focus();
+ }
  async void FullSearchClick(object s,RoutedEventArgs e){searchCancel?.Cancel();if(string.IsNullOrWhiteSpace(Search.Text)){Status.Text="Η αναζήτηση ακυρώθηκε.";return;}var cts=new CancellationTokenSource();searchCancel=cts;var token=cts.Token;string q=LibraryRepository.Fold(Search.Text.Trim());Status.Text="Αναζήτηση… (νέα αναζήτηση ακυρώνει την προηγούμενη)";try{var hits=await Task.Run(()=>{var result=new List<Hit>();foreach(var w in repo.Works.Where(w=>w.Path.Length>0).DistinctBy(w=>w.Path)){token.ThrowIfCancellationRequested();var b=repo.Read(w);for(int i=0;i<b.Length;i++){token.ThrowIfCancellationRequested();if(Matches(b[i],q))result.Add(new(w,i,MatchExcerpt(b[i],q)));if(result.Count>=300)return result;}}return result;},token);if(!token.IsCancellationRequested){Status.Text=$"{hits.Count} αποτελέσματα (όριο 300)";ShowHits(hits);}}catch(OperationCanceledException){}catch(Exception ex){if(!token.IsCancellationRequested)Status.Text=ex.Message;}finally{if(searchCancel==cts)searchCancel=null;cts.Dispose();}}
  void SearchKey(object s,KeyEventArgs e){if(e.Key==Key.Enter){FullSearchClick(s,e);e.Handled=true;}}
  void FindKey(object s,KeyEventArgs e){if(e.Key==Key.Enter){FindClick(s,e);e.Handled=true;}}
@@ -183,6 +212,9 @@ public partial class MainWindow : Window
  {
   Open(w);UpdateLayout();if(current is not Session s||Reading.Children.Count==0)throw new InvalidOperationException("Reader selection failed");
   Search.Text=w.Title;RefreshLibrary();if(!filtered.Any(x=>x.Id==w.Id))throw new InvalidOperationException("Search returned no matches");Search.Clear();RefreshLibrary();debounce.Stop();
+  var testHits=new[]{new Hit(w,0,"Αρετή και φιλία"),new Hit(w,1,"Ναυτιλία και θάλασσα")};
+  if(FilterHits(testHits,"αρετη φιλια").Single().Index!=0||FilterHits(testHits,"ανυπαρκτο").Length!=0||FilterHits(testHits,"").Length!=2)
+   throw new InvalidOperationException("Result filter regression");
   var modes=Mode.Items.OfType<string>().ToArray();foreach(var mode in modes){Mode.SelectedItem=mode;UpdateLayout();if(current!.Mode!=mode||Reading.Children.Count==0)throw new InvalidOperationException("Reading mode failed: "+mode);}
   if(Tabs.Items.Count!=1)throw new InvalidOperationException("Reader tab failed");
   FavoriteClick(this,new RoutedEventArgs());BookmarkClick(this,new RoutedEventArgs());var block=s.Blocks[s.Visible];

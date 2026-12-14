@@ -18,9 +18,25 @@ public sealed class LibraryRepository
  readonly Dictionary<string,BitmapSource> cache=new(); readonly LinkedList<string> lru=new();
  public IReadOnlyList<Work> Works=>catalog.Works;
  internal LibraryRepository Fork()=>new(root,catalog,overlay);
- public LibraryRepository(string root) { this.root=Path.GetFullPath(root); var source=JsonSerializer.Deserialize<Catalog>(File.ReadAllText(Resolve("wpf-index.json")))??throw new InvalidDataException("Λείπει ο κατάλογος"); (catalog,overlay)=TranslationOverlay.Load(this.root,source,Resolve); }
+ public LibraryRepository(string root) { this.root=Path.TrimEndingDirectorySeparator(Path.GetFullPath(root)); var source=JsonSerializer.Deserialize<Catalog>(File.ReadAllText(Resolve("wpf-index.json")))??throw new InvalidDataException("Λείπει ο κατάλογος"); (catalog,overlay)=TranslationOverlay.Load(this.root,source,Resolve); }
  LibraryRepository(string root,Catalog catalog,TranslationOverlay overlay){this.root=root;this.catalog=catalog;this.overlay=overlay;}
- public string Resolve(string relative) { if(string.IsNullOrWhiteSpace(relative)||Path.IsPathRooted(relative))throw new InvalidDataException("Μη έγκυρη διαδρομή"); string full=Path.GetFullPath(Path.Combine(root,relative)); if(!full.StartsWith(root+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("Διαδρομή εκτός corpus"); return full; }
+ public string Resolve(string relative) {
+  if(string.IsNullOrWhiteSpace(relative)||Path.IsPathRooted(relative)||relative.Contains(':'))throw new InvalidDataException("Μη έγκυρη διαδρομή");
+  var parts=relative.Split(new[]{'/','\\'},StringSplitOptions.None);
+  if(parts.Any(p=>p.Length==0||p=="."||p==".."||p.EndsWith(' ')||p.EndsWith('.')||p.IndexOfAny(Path.GetInvalidFileNameChars())>=0))
+   throw new InvalidDataException("Μη έγκυρη διαδρομή corpus");
+  string full=Path.GetFullPath(Path.Combine(root,relative));
+  if(!full.StartsWith(root+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("Διαδρομή εκτός corpus");
+  // A lexically contained path can still leave the corpus through a junction or symlink.
+  // Check all existing components. This is not a handle-based race-free sandbox.
+  for(string? current=full;current!=null;current=Path.GetDirectoryName(current))
+  {
+   try{if((File.GetAttributes(current)&FileAttributes.ReparsePoint)!=0)throw new InvalidDataException("Συνδεδεμένη διαδρομή corpus");}
+   catch(FileNotFoundException){}catch(DirectoryNotFoundException){}
+   if(string.Equals(current,root,StringComparison.OrdinalIgnoreCase))break;
+  }
+  return full;
+ }
  public static string Fold(string value)=>string.Concat(value.Normalize(NormalizationForm.FormD).Where(c=>CharUnicodeInfo.GetUnicodeCategory(c)!=UnicodeCategory.NonSpacingMark)).ToLowerInvariant().Replace('ς','σ');
  public static string Str(JsonElement e,string key)=>e.TryGetProperty(key,out var v)&&v.ValueKind==JsonValueKind.String?v.GetString()??"":"";
  public Block[] Read(Work w) {

@@ -119,23 +119,61 @@ internal static class Smoke
 
  static string Reader(LibraryRepository repo)=>Temporary(dir=>
  {
+  foreach(var invalidCorpusPath in new[]{"../outside.json","a/../wpf-index.json","wpf-index.json:other","a//b.json","a./book.json","a/./book.json"})
+  {
+   bool rejected=false;try{_=repo.Resolve(invalidCorpusPath);}catch(InvalidDataException){rejected=true;}
+   Check(rejected,"Corpus path rejected: "+invalidCorpusPath);
+  }
+  Check(File.Exists(repo.Resolve("wpf-index.json")),"Canonical corpus path remains readable");
   var profile=Path.Combine(dir,"profile-safety.json");
-  var first=ReaderState.LoadAt(profile);var stale=ReaderState.LoadAt(profile);
-  first.Favorites.Add("first");first.SaveAt(profile);
-  stale.Favorites.Add("stale");bool refused=false;
-  try{stale.SaveAt(profile);}catch(IOException){refused=true;}
-  Check(refused&&ReaderState.LoadAt(profile).Favorites.SetEquals(new[]{"first"}),"Stale reader replaced newer profile");
-  first.Favorites.Add("second");first.SaveAt(profile);
-  File.WriteAllText(profile,"{broken");var recovered=ReaderState.LoadAt(profile);
-  Check(recovered.Favorites.SetEquals(new[]{"first"}),"Backup recovery failed");
-  recovered.SaveAt(profile);
-  Check(ReaderState.LoadAt(profile).Favorites.SetEquals(new[]{"first"}),"Recovered profile failed to persist");
+  var profileFirst=ReaderState.LoadAt(profile);var profileStale=ReaderState.LoadAt(profile);
+  profileFirst.Favorites.Add("profileFirst");profileFirst.SaveAt(profile);
+  profileStale.Favorites.Add("profileStale");bool profileRefused=false;
+  try{profileStale.SaveAt(profile);}catch(IOException){profileRefused=true;}
+  Check(profileRefused&&ReaderState.LoadAt(profile).Favorites.SetEquals(new[]{"profileFirst"}),"Stale reader replaced newer profile");
+  profileFirst.Favorites.Add("second");profileFirst.SaveAt(profile);
+  File.WriteAllText(profile,"{broken");var profileRecovered=ReaderState.LoadAt(profile);
+  Check(profileRecovered.Favorites.SetEquals(new[]{"profileFirst"}),"Backup recovery failed");
+  profileRecovered.SaveAt(profile);
+  Check(ReaderState.LoadAt(profile).Favorites.SetEquals(new[]{"profileFirst"}),"Recovered profile failed to persist");
   var oversized=Path.Combine(dir,"oversize.json");
   using(var f=File.Create(oversized))f.SetLength(16L*1024*1024+1);
-  refused=false;try{ReaderState.LoadAt(oversized).SaveAt(oversized);}catch(IOException){refused=true;}
-  Check(refused&&new FileInfo(oversized).Length==16L*1024*1024+1,"Oversized profile was overwritten");
+  profileRefused=false;try{ReaderState.LoadAt(oversized).SaveAt(oversized);}catch(IOException){profileRefused=true;}catch(InvalidDataException){profileRefused=true;}
+  Check(profileRefused&&new FileInfo(oversized).Length==16L*1024*1024+1,"Oversized profile was overwritten");
+  var protection=Path.Combine(dir,"reader-protection.json");
+  var state=new ReaderState{FontSize=23};
+  state.SaveAt(protection);
+  File.Copy(protection,protection+".bak");
+  using(var oversized=File.Create(protection))oversized.SetLength(ReaderState.MaximumStateBytes+1L);
+  Check(ReaderState.LoadAt(protection).FontSize==23,"Oversized primary recovers readable backup");
+  bool refused=false;try{new ReaderState().SaveAt(protection);}catch(InvalidDataException){refused=true;}
+  Check(refused&&new FileInfo(protection).Length==ReaderState.MaximumStateBytes+1L,"Oversized primary preserved instead of silently overwritten");
+  var invalid=Path.Combine(dir,"reader-utf8.json");
+  new ReaderState{FontSize=22}.SaveAt(invalid);
+  File.Copy(invalid,invalid+".bak");
+  File.WriteAllBytes(invalid,new byte[]{123,34,84,104,101,109,101,34,58,34,255,34,125});
+  var recovered=ReaderState.LoadAt(invalid);
+  Check(recovered.FontSize==22,"Invalid UTF-8 primary recovers backup without silent replacement");
+  recovered.FontSize=24;recovered.SaveAt(invalid);
+  Check(ReaderState.LoadAt(invalid).FontSize==24&&ReaderState.LoadAt(invalid+".bak").FontSize==22,"Recovered save preserves valid backup");
+  var duplicate=Path.Combine(dir,"reader-duplicate.json");
+  new ReaderState{FontSize=22,Positions=new(){["work"]="saved"}}.SaveAt(duplicate);
+  File.Copy(duplicate,duplicate+".bak");
+  File.WriteAllText(duplicate,"{\"FontSize\":35,\"Positions\":{\"work\":\"one\",\"work\":\"two\"}}");
+  var safeDuplicate=ReaderState.LoadAt(duplicate);
+  Check(safeDuplicate.FontSize==22&&safeDuplicate.Positions["work"]=="saved","Duplicate reader properties recover the intact backup");
+  safeDuplicate.SaveAt(duplicate);
+  Check(ReaderState.LoadAt(duplicate+".bak").Positions["work"]=="saved","Duplicate primary is not written over valid backup");
+  var shared=Path.Combine(dir,"reader-shared.json");
+  new ReaderState{FontSize=21}.SaveAt(shared);
+  var first=ReaderState.LoadAt(shared);var stale=ReaderState.LoadAt(shared);
+  first.FontSize=24;first.SaveAt(shared);
+  stale.FontSize=30;bool conflict=false;try{stale.SaveAt(shared);}catch(IOException){conflict=true;}
+  Check(conflict&&ReaderState.LoadAt(shared).FontSize==24,"Stale reader cannot overwrite newer profile");
+  first.FontSize=25;first.SaveAt(shared);
+  Check(ReaderState.LoadAt(shared).FontSize==25,"Current reader may save again");
   var path=Path.Combine(dir,"reader.json");var window=new MainWindow(repo,path);window.Show();
-  try{return window.VerifyReaderFeatures(Paired(repo).Work);}finally{window.Close();}
+  try{return window.VerifyReaderFeatures(Paired(repo).Work)+";boundedReaderProfile=True";}finally{window.Close();}
  });
 
  // Visual review helper, not an acceptance test: renders the library and the reader in every theme.
