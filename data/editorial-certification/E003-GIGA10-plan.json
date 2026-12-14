@@ -679,7 +679,7 @@
     "blocker": "Pinned release assets exist, but no raw archive available in runtime; direct download DNS failed, project/library search returned no matching file. No replay or new certification. Do not retranslate existing material.",
     "publicMainReconciliation": {
       "asOf": "2026-12-15",
-      "sourceCommit": "0c069e9634f8d8d2cc6b6f375ca750ba8ebaeea2",
+      "sourceCommit": "1ae485f9469343ceffb5ee31324cf0ac26550d26",
       "legacyTranslationEditorialPaths": 344,
       "allPathsPresent": true,
       "exactBeforeMetadataUnion": 343,
@@ -703,11 +703,61 @@
           "rows": 75,
           "corrections": 41,
           "commit": "0c069e9634f8d8d2cc6b6f375ca750ba8ebaeea2"
+        },
+        {
+          "session": 32,
+          "rows": 75,
+          "corrections": 43,
+          "commit": "1ae485f9469343ceffb5ee31324cf0ac26550d26"
         }
       ],
       "newHistoricalCanonicalCredits": 0,
       "recovered813Readback": "data/corpus-recovery/R376/lupin/813-readback-20261215.json",
-      "productionReplay": false
+      "productionReplay": false,
+      "latestHistoricalBatch": {
+        "work": "lupin/barre.json",
+        "completedPacket": "010",
+        "nextPacket": "011",
+        "readback": true,
+        "canonicalCredits": 0
+      }
+    }
+  },
+  "remainingPassPlanning": {
+    "date": "2026-12-15",
+    "remainingCanonicalRowsProvisional": 118564,
+    "priorRecordedMedianRowsPerPass": 708,
+    "editorialPassesAtPriorMedian": 168,
+    "recentHistoricalRowsPerPass": 75,
+    "editorialPassesAtRecentRate": 1581,
+    "stretchRowsPerPass": 1450,
+    "editorialPassesAtStretch": 82,
+    "integrationPlanningAllocation": [
+      3,
+      5
+    ],
+    "visualAndSynopsisPlanningAllocation": [
+      30,
+      70
+    ],
+    "finalAcceptancePlanningAllocation": [
+      2,
+      5
+    ],
+    "combinedPlanningAtPriorMedian": [
+      203,
+      248
+    ],
+    "qualification": "Planning scenario only, not a deadline or certification. Visual allocation is unmeasured and must be replaced by exact deficits and actual throughput after archive recovery. Prior median was recovery-stage throughput, not proven on the full R260 base. Historical candidates are not counted as canonical progress. Integration and acceptance allocations are conditional on archive availability and rights; no finite completion commitment while these remain blocked.",
+    "ci": {
+      "previousS31": {
+        "id": 49411215582,
+        "status": "success"
+      },
+      "currentS32": {
+        "id": 49411903080,
+        "status": "in_progress_at_inspection"
+      }
     }
   }
 }
