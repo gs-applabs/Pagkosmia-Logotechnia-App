@@ -1,0 +1,396 @@
+{
+  "session": 22,
+  "work": "lupin/barre.json",
+  "status": "historical-bilingual-review-awaiting-exact-canonical-alignment",
+  "sourceCommit": "394191f83f14be126a62dd749e09fdf950d3248a",
+  "historicalPacket": "data/recovered-history/barre/001.json",
+  "historicalPacketBlob": "df4d6a6d4d2f2edaa432273ad1bbd266ccf36448",
+  "historicalCorrectionLedger": "data/recovered-history/barre/editorial-changes.json",
+  "historicalCorrectionLedgerBlob": "f3c14ea75d0bfa5bd887d26c8d46534df8b6e827",
+  "canonicalBase": "R260",
+  "canonicalMemberSha256": "8045344e8d01cd4911017015610406f6b4af0f299752f835e3e86d0cd62f14ea",
+  "excludedPriorCorrectionIds": 229,
+  "reviewedHistoricalRows": 47,
+  "correctedHistoricalRows": 11,
+  "canonicalCreditedRows": 0,
+  "fullCertification": false,
+  "qualification": "Historical source and Greek compared. Original hashes validated against historical packets only. Must match canonical R260 source ID, exact source hash and current Greek hash before applying; stale or conflicting rows must not be overwritten.",
+  "rows": [
+    {
+      "id": "chapter-01",
+      "sourceSha256": "5e047ac69328fc2e79aad3bee43d729e3bd0f43613e2c5940b8997565d1b5fd5",
+      "historicalGreekSha256": "11b74823d455a2f7768411f3e7ec8f56a166c9a87d82942c4d60563eef3fd2c2",
+      "proposedGreekSha256": "11b74823d455a2f7768411f3e7ec8f56a166c9a87d82942c4d60563eef3fd2c2",
+      "changed": false,
+      "proposedEl": "Νυχτερινή επίσκεψη"
+    },
+    {
+      "id": "chapter-01-001",
+      "sourceSha256": "a83dd0ccbffe39d071cc317ddf6e97f5c6b1c87af91919271f9fa140b0508c6c",
+      "historicalGreekSha256": "89f9d2fb8432db42e03fd96646f7b79bddffa070461777888777bac3c20ce2d7",
+      "proposedGreekSha256": "89f9d2fb8432db42e03fd96646f7b79bddffa070461777888777bac3c20ce2d7",
+      "changed": false,
+      "proposedEl": "Α΄"
+    },
+    {
+      "id": "chapter-01-002",
+      "sourceSha256": "4e3153d640b0de2f260838378c8d2c4b57a3299a4c6c68ae161e04a5d7d5d76c",
+      "historicalGreekSha256": "8d2bb672a1919212da17ccffeaf66d97f5fe82e17dac7e0d461ac41a8c2dc5ef",
+      "proposedGreekSha256": "8d2bb672a1919212da17ccffeaf66d97f5fe82e17dac7e0d461ac41a8c2dc5ef",
+      "changed": false,
+      "proposedEl": "ΝΥΧΤΕΡΙΝΗ ΕΠΙΣΚΕΨΗ"
+    },
+    {
+      "id": "chapter-01-005",
+      "sourceSha256": "14315ea42346754b27ffbbb0af2366095c4f34c21b62ee3ac764ab193a99c419",
+      "historicalGreekSha256": "30e3e74e0d7d35086294692fafc0305d338b655b6a2cf15b3053ab3d2157b136",
+      "proposedGreekSha256": "30e3e74e0d7d35086294692fafc0305d338b655b6a2cf15b3053ab3d2157b136",
+      "changed": false,
+      "proposedEl": "Τη στιγμή που πήγε να ανοίξει την πόρτα, δίστασε. Μόνο τότε συνειδητοποίησε ξαφνικά πως δεν είχε ανάψει ο ίδιος το φως στον προθάλαμο: όταν έφτασε, οι τρεις λάμπες του πολυελαίου σκόρπιζαν κιόλας το φως τους."
+    },
+    {
+      "id": "chapter-01-006",
+      "sourceSha256": "98e2aa8a073323da3733cae7a304b03b973f89c0e4fb4563198e7a7e11cb82db",
+      "historicalGreekSha256": "82402566ca5fe48fbe1d1580e23d81e2d545ce539ca338984fb188c73b239ac7",
+      "proposedGreekSha256": "8659d215f7db2f6cc4666ee04ecfd6ad2472dad1f2a5c3311be64bf5cd808e42",
+      "changed": true,
+      "proposedEl": "«Παράξενο», συλλογίστηκε. «Κι όμως, κανένας δεν θα μπορούσε να μπει εδώ αφότου έφυγα, αφού είχα δώσει άδεια στους υπηρέτες. Μήπως απλώς ξέχασα να σβήσω το φως όταν βγήκα νωρίτερα;»"
+    },
+    {
+      "id": "chapter-01-008",
+      "sourceSha256": "90bf5408e9e22ec1ef2ca9fd597a76e0b528cd9601407607b4cbcd268af4f127",
+      "historicalGreekSha256": "2d48786a24a2d78b4dd7f3431c851b79c1d5fcb40a350f574e3dfe014e2ec91e",
+      "proposedGreekSha256": "2d48786a24a2d78b4dd7f3431c851b79c1d5fcb40a350f574e3dfe014e2ec91e",
+      "changed": false,
+      "proposedEl": "«Τα μυστήριά μας τα φτιάχνουμε μόνοι μας», συνήθιζε να λέει. «Η ζωή είναι πολύ λιγότερο περίπλοκη απ’ όσο νομίζουμε και ξεμπερδεύει μόνη της όσα μας φαίνονται κουβάρι»."
+    },
+    {
+      "id": "chapter-01-009",
+      "sourceSha256": "75b8ef8a250dad3b10608382942f85926a8446c72f5e4e7e329d67adff3176ac",
+      "historicalGreekSha256": "40bb410cecc5acc2fb450e8168fd3a78b66e45ab5e85ab11fdac161c4c3fad71",
+      "proposedGreekSha256": "40bb410cecc5acc2fb450e8168fd3a78b66e45ab5e85ab11fdac161c4c3fad71",
+      "changed": false,
+      "proposedEl": "Πράγματι, μόλις πέρασε την πόρτα που βρισκόταν μπροστά του, δεν ξαφνιάστηκε ιδιαίτερα βλέποντας στο βάθος του δωματίου μια νεαρή γυναίκα όρθια, ακουμπισμένη σ’ ένα μικρό τραπεζάκι."
+    },
+    {
+      "id": "chapter-01-010",
+      "sourceSha256": "763d6bf13e3b27cf68f6cdc9489be349c04c78775b5760e6bc167ee15125df23",
+      "historicalGreekSha256": "7e02efeb8d70a50760adac2ee97d1b365f79cc232b3b0e5a1926a86fad99b5e6",
+      "proposedGreekSha256": "7e02efeb8d70a50760adac2ee97d1b365f79cc232b3b0e5a1926a86fad99b5e6",
+      "changed": false,
+      "proposedEl": "«Θεέ μου!» αναφώνησε. «Τι γοητευτικό όραμα!»"
+    },
+    {
+      "id": "chapter-01-013",
+      "sourceSha256": "1139cd027e6ad97da4af4939a88b47802457b1cb2960b79f0a9b6833928cde9a",
+      "historicalGreekSha256": "2cd96eed8070b9f3e3acb29d7dae3de55aa490acf7e3aa1a1385d7cedd3c2134",
+      "proposedGreekSha256": "1ff6d8c5df8d555024d2e35ca9734ae7a8b26726e7f741cd9ebef38ccc7bc806",
+      "changed": true,
+      "proposedEl": "«Δεν σας γνωρίζω, κυρία μου, έτσι δεν είναι;» είπε χαμογελώντας. «Δεν σας έχω ξαναδεί;»"
+    },
+    {
+      "id": "chapter-01-015",
+      "sourceSha256": "32bb61a7ac1898fedabea67edfcaeca0a6a093527a5f35849b2b6c4f3fdc091c",
+      "historicalGreekSha256": "a9babe1ad7e928866c67c65d2ffbc1da2b1b0fa27b9032f3272bff09575d2b68",
+      "proposedGreekSha256": "a9babe1ad7e928866c67c65d2ffbc1da2b1b0fa27b9032f3272bff09575d2b68",
+      "changed": false,
+      "proposedEl": "«Και πώς στο καλό καταφέρατε να μπείτε εδώ μέσα;»"
+    },
+    {
+      "id": "chapter-01-016",
+      "sourceSha256": "43e4f7223a933677a819aa5734b8db6a9365af3530ef24c6d83e1605e14ef058",
+      "historicalGreekSha256": "913ad370ef87af680c308b790bc57d665908d44268dbb716adc36fc4bca3504b",
+      "proposedGreekSha256": "913ad370ef87af680c308b790bc57d665908d44268dbb716adc36fc4bca3504b",
+      "changed": false,
+      "proposedEl": "Του έδειξε ένα κλειδί κι εκείνος αναφώνησε:"
+    },
+    {
+      "id": "chapter-01-017",
+      "sourceSha256": "65a87f1ed7609040a79e922604e1d006676c98d1f086065a2206c528835b9935",
+      "historicalGreekSha256": "0268cd890abba8320b127f773324eb225e9f5efc0714022a269fb44b290573b9",
+      "proposedGreekSha256": "0268cd890abba8320b127f773324eb225e9f5efc0714022a269fb44b290573b9",
+      "changed": false,
+      "proposedEl": "«Μα έχετε στ’ αλήθεια κλειδί του διαμερίσματός μου! Το πράγμα γίνεται πολύ διασκεδαστικό!»"
+    },
+    {
+      "id": "chapter-01-019",
+      "sourceSha256": "5c6bcc2c42fe038201f13e40228f2b54635af7a6de1726a86681c5d3f6ce980d",
+      "historicalGreekSha256": "6da1ee2025dac091c4ff8b5637e9795e4d9c0c62a2a5c3c8bc878b597aeb8bfe",
+      "proposedGreekSha256": "6da1ee2025dac091c4ff8b5637e9795e4d9c0c62a2a5c3c8bc878b597aeb8bfe",
+      "changed": false,
+      "proposedEl": "Προχώρησε λοιπόν προς το μέρος της με τη συνηθισμένη του αυτοπεποίθηση σε τέτοιες περιστάσεις, αποφασισμένος να μη χάσει μια ευκαιρία που παρουσιαζόταν με τόσο χαριτωμένη μορφή. Όμως, αντίθετα με όσα περίμενε, η κοπέλα έκανε πίσω και άπλωσε τα χέρια μπροστά της τρομαγμένη:"
+    },
+    {
+      "id": "chapter-01-020",
+      "sourceSha256": "3e95aa8b4951d00244cc228332e1c472577de600e1d890a6b6d0fe7a53365eb3",
+      "historicalGreekSha256": "8944154d16c371be7ab37a20b5fb5859a4bc128f341ace52eee7834b895d0964",
+      "proposedGreekSha256": "8944154d16c371be7ab37a20b5fb5859a4bc128f341ace52eee7834b895d0964",
+      "changed": false,
+      "proposedEl": "«Μην πλησιάζετε! Σας απαγορεύω να πλησιάσετε… Δεν έχετε το δικαίωμα…»"
+    },
+    {
+      "id": "chapter-01-023",
+      "sourceSha256": "9327d17e567df39c6ca4e4bbc3239d06963a3c5445f434eb7bc2f7a73ebeb169",
+      "historicalGreekSha256": "6091dd7307443223041b9869735e74136d4d593b8faeb2f5f151405a0e5cc478",
+      "proposedGreekSha256": "6091dd7307443223041b9869735e74136d4d593b8faeb2f5f151405a0e5cc478",
+      "changed": false,
+      "proposedEl": "Προσπαθώντας να συγκρατηθεί, εκείνη ψιθύρισε:"
+    },
+    {
+      "id": "chapter-01-024",
+      "sourceSha256": "b3b57eed5cf56990854c7b6be58214e27029b9f73c1ee27d22aa0634960d91a0",
+      "historicalGreekSha256": "8c481209f20966f80ec21a0c288700147c96de35641cf42993d1950d1d1e597c",
+      "proposedGreekSha256": "8c481209f20966f80ec21a0c288700147c96de35641cf42993d1950d1d1e597c",
+      "changed": false,
+      "proposedEl": "«Να σας ζητήσω βοήθεια."
+    },
+    {
+      "id": "chapter-01-025",
+      "sourceSha256": "870f38a9bcbb1c0ba71707b799b87a1a91cb69a6a90adce7c20c1888095091bc",
+      "historicalGreekSha256": "2694b92c7904808694325d82f9f94b5babc679f3ec1fe3427dc8e47701647d29",
+      "proposedGreekSha256": "42d947f60054aafb5f3d4e7ac6cc5347aa19892a47adb73833cac4440e57e8ae",
+      "changed": true,
+      "proposedEl": "— Μα δεν είναι επάγγελμά μου να προσφέρω βοήθεια."
+    },
+    {
+      "id": "chapter-01-027",
+      "sourceSha256": "350952a675248feed145f60b583f3b712989cb5d948c00241e31e90a0b88dac5",
+      "historicalGreekSha256": "e0f44d97b85c41b0c79eed2c2e574b358abdff388670d7929c01656ea1bd7de8",
+      "proposedGreekSha256": "109adc3f2c43f33f90d672fc20cf2654175afc1a98a539cdfb82bbce50121a38",
+      "changed": true,
+      "proposedEl": "— Μα τι ευχάριστο προνόμιο μου παραχωρείτε! Κι αν επιχειρήσω να σας κλείσω στην αγκαλιά μου, θα το πετύχω κι αυτό; Σκεφτείτε το: μια κυρία, στη μία τα ξημερώματα, στο σπίτι ενός κυρίου… τόσο όμορφη… τόσο γοητευτική… Παραδεχτείτε πως, χωρίς να είμαι ματαιόδοξος, θα μπορούσα να φανταστώ…»"
+    },
+    {
+      "id": "chapter-01-028",
+      "sourceSha256": "5513f5a9ad08df051dc53328b21771400fa99b3e4e95a562049b029b8b591e99",
+      "historicalGreekSha256": "98f0154a73af7030815f3dbf50ad66cf5c2f6838e68c8ee247fd07d3b82aadb3",
+      "proposedGreekSha256": "6c1e00130902504c46e43e66dec691055faf31460000d80f9e79938bf384e81d",
+      "changed": true,
+      "proposedEl": "Την πλησίασε ξανά χωρίς εκείνη να διαμαρτυρηθεί, της έπιασε το χέρι και το έκλεισε ανάμεσα στα δικά του. Έπειτα χάιδεψε τον καρπό και το γυμνό της αντιβράχιο και ένιωσε ξαφνικά πως, αν την τραβούσε κοντά του, ίσως δεν θα τον απωθούσε, τόσο την είχε εξαντλήσει η συγκίνηση."
+    },
+    {
+      "id": "chapter-01-030",
+      "sourceSha256": "a0dfcc65cf7de96f7a501c1891139e066869027c84341c1123727038eb969f51",
+      "historicalGreekSha256": "90377bf7bbe238328c45fcc52be7a33747701e33e6209176d0657b3a47dba1d6",
+      "proposedGreekSha256": "90377bf7bbe238328c45fcc52be7a33747701e33e6209176d0657b3a47dba1d6",
+      "changed": false,
+      "proposedEl": "«Σας ζητώ συγγνώμη, κυρία μου»."
+    },
+    {
+      "id": "chapter-01-031",
+      "sourceSha256": "8282de7771a57e0f5bced2287d0ad581cb3aaaf0c0ccfe223c4df65013526e64",
+      "historicalGreekSha256": "5b1ddcb54976a0767577d9f1657c983f7af77513a1234bdb60fcb122499aeeb3",
+      "proposedGreekSha256": "5b1ddcb54976a0767577d9f1657c983f7af77513a1234bdb60fcb122499aeeb3",
+      "changed": false,
+      "proposedEl": "Εκείνη αποκρίθηκε χαμηλόφωνα:"
+    },
+    {
+      "id": "chapter-01-032",
+      "sourceSha256": "24bfa22148d5e11885731226b02ea9dac2291f76088e55c3d16ac04aa2341649",
+      "historicalGreekSha256": "98697fa03e42da69522275634efa2e6b347b4ec1f92130b030a6113d71c48791",
+      "proposedGreekSha256": "98697fa03e42da69522275634efa2e6b347b4ec1f92130b030a6113d71c48791",
+      "changed": false,
+      "proposedEl": "«Όχι, όχι κυρία… δεσποινίς…»"
+    },
+    {
+      "id": "chapter-01-033",
+      "sourceSha256": "9c58922d46b9331c338e9be917492a3f49f4940d50dbcb2696bd40a663413253",
+      "historicalGreekSha256": "be96ec541321b0f7a26dff78eb6961cc6d66e99be7bade488d9108b8882c375d",
+      "proposedGreekSha256": "be96ec541321b0f7a26dff78eb6961cc6d66e99be7bade488d9108b8882c375d",
+      "changed": false,
+      "proposedEl": "Και συνέχισε αμέσως:"
+    },
+    {
+      "id": "chapter-01-036",
+      "sourceSha256": "6962e5bc831d6782814cbda7633eeca0becaaa592738067af4a874ce06a509c7",
+      "historicalGreekSha256": "fe36078879db084f3a5b3284f74bf545515121100e1f0f716d3a35eb224afd71",
+      "proposedGreekSha256": "fe36078879db084f3a5b3284f74bf545515121100e1f0f716d3a35eb224afd71",
+      "changed": false,
+      "proposedEl": "— Όχι», είπε εκείνη."
+    },
+    {
+      "id": "chapter-01-037",
+      "sourceSha256": "30251724f0711fde11e47040ea912bec69057f77de7e670885cc76f0bd4cb33a",
+      "historicalGreekSha256": "46bf186b2915a3e5538a5589817a3cd93c1f46c4fd44f1890cce91ea53c14f6a",
+      "proposedGreekSha256": "46bf186b2915a3e5538a5589817a3cd93c1f46c4fd44f1890cce91ea53c14f6a",
+      "changed": false,
+      "proposedEl": "Ο Ραούλ αναστέναξε:"
+    },
+    {
+      "id": "chapter-01-040",
+      "sourceSha256": "d9491a91df1c4a5eb674e73ccfcbf949a0cb128236904aebf8107d0e1775bfe0",
+      "historicalGreekSha256": "7f4888c799263f9bfd4b8ccdd6750fee8def4addbb13812a177092726d6d830a",
+      "proposedGreekSha256": "f445e51dd9809969fa4c5151910f61b45b2b7c9f40ef6616932acdd9a1061e25",
+      "changed": true,
+      "proposedEl": "«Συγχωρήστε με», είπε με φωνή που έτρεμε. «Ίσως δεν έχω πια τα λογικά μου… Κι όμως, ξέρω καλά τι συμβαίνει. Υπάρχουν πράγματα… πράγματα ανεξήγητα… κι άλλα που πρόκειται να συμβούν και με φοβίζουν… Ναι, με φοβίζουν από τώρα, χωρίς να ξέρω γιατί… αφού τίποτα δεν αποδεικνύει πως θα συμβούν στ’ αλήθεια. Θεέ μου! Θεέ μου… τι φρίκη… πόσο υποφέρω!»"
+    },
+    {
+      "id": "chapter-01-042",
+      "sourceSha256": "233c9a2bd0b953d4ed6f1f6bada8b1843b75551416894b90c1b95c2d95a7f2c5",
+      "historicalGreekSha256": "a7d2df756edfa4764cbf1a3ad24b12b13a68f853355f866946479d8b97ba248b",
+      "proposedGreekSha256": "68e782ea7d04386205e9eb524a1f18baa54a4f077b81603e3c03ddc46f34096b",
+      "changed": true,
+      "proposedEl": "«Πόσο νευρική φαίνεστε! Δεν πρέπει να κάνετε έτσι. Δεν ωφελεί σε τίποτα. Εμπρός, κουράγιο, δεσποινίς. Δεν έχετε πια τίποτα να φοβηθείτε, ούτε καν από μένα, από τη στιγμή που μου ζητάτε βοήθεια. Έρχεστε από την επαρχία, έτσι δεν είναι;"
+    },
+    {
+      "id": "chapter-01-043",
+      "sourceSha256": "e005d5dea60c114ed4e546cb7175f031a639c1180283872c626c350393c6767d",
+      "historicalGreekSha256": "00f942ca9640691714b53b5238bdc8b101b98c6e8e5dda7fa88803330f84efba",
+      "proposedGreekSha256": "00f942ca9640691714b53b5238bdc8b101b98c6e8e5dda7fa88803330f84efba",
+      "changed": false,
+      "proposedEl": "— Ναι. Έφυγα από το σπίτι μου σήμερα το πρωί κι έφτασα αργά το απόγευμα. Πήρα αμέσως ένα αυτοκίνητο που με έφερε εδώ. Η θυρωρός, που νόμιζε πως βρισκόσασταν μέσα, μου έδειξε το διαμέρισμά σας. Χτύπησα το κουδούνι. Κανείς."
+    },
+    {
+      "id": "chapter-01-046",
+      "sourceSha256": "1c84aefba570368364f125d6f65fb6705433233b3e671bf9ea97cb4aaf9b51f0",
+      "historicalGreekSha256": "2a15d260e078cffb2cecb88bb564051d838404ad6cffd404733bf2b41faa951a",
+      "proposedGreekSha256": "2a15d260e078cffb2cecb88bb564051d838404ad6cffd404733bf2b41faa951a",
+      "changed": false,
+      "proposedEl": "— Ποιος σας το έδωσε;"
+    },
+    {
+      "id": "chapter-01-048",
+      "sourceSha256": "f09ed2f35f2884b3af0a32a6bd36100542b4cc629a6d3c91edb88cb386eb5411",
+      "historicalGreekSha256": "1bc5ac913165e7a99302b76992b584e00f7990a55ed2c446aa0d640f977deca8",
+      "proposedGreekSha256": "1bc5ac913165e7a99302b76992b584e00f7990a55ed2c446aa0d640f977deca8",
+      "changed": false,
+      "proposedEl": "— Από ποιον;"
+    },
+    {
+      "id": "chapter-01-049",
+      "sourceSha256": "77e7e1c3ecb588c665317eaf0826263c65fd80834f04b53ac8de9814a757efba",
+      "historicalGreekSha256": "32ccc6ba2ddd34ac9aecab62cea495899877ee9b7cacb5e2bcc945f9e2d93c42",
+      "proposedGreekSha256": "32ccc6ba2ddd34ac9aecab62cea495899877ee9b7cacb5e2bcc945f9e2d93c42",
+      "changed": false,
+      "proposedEl": "— Θα σας εξηγήσω."
+    },
+    {
+      "id": "chapter-01-051",
+      "sourceSha256": "158e3e3b6d4340ddb66220e5409d50d73261a53f672393a43995dd55856c97aa",
+      "historicalGreekSha256": "1c0ce7e4cb2270353ee87f270542f42a29ac1e6d7f1b3b039a46e342c538c50e",
+      "proposedGreekSha256": "1c0ce7e4cb2270353ee87f270542f42a29ac1e6d7f1b3b039a46e342c538c50e",
+      "changed": false,
+      "proposedEl": "— Όχι, βρήκα λίγη σοκολάτα πάνω σ’ αυτό το τραπέζι."
+    },
+    {
+      "id": "chapter-01-053",
+      "sourceSha256": "5eae97ca48812433ca3f99b1f39a782e54babf2260d84960779c912d1fecab6f",
+      "historicalGreekSha256": "7dfa14fa3ab6ecdbba0ba363da45a7682cfb68d4c68ec09d8148098e17df2a05",
+      "proposedGreekSha256": "c0df9617c58a95a1625b907d3f247aac0f71bcbb038b936820fd97a51bba3d78",
+      "changed": true,
+      "proposedEl": "Γελούσε και προσπαθούσε να την κάνει να γελάσει κι εκείνη, ενώ άνοιγε ένα ντουλάπι και έβγαζε μπισκότα και γλυκό κρασί."
+    },
+    {
+      "id": "chapter-01-054",
+      "sourceSha256": "98db1fdd08f7c652881e3ac2a834379cfb3ed76ae493f4f3a7c7781384cca9bf",
+      "historicalGreekSha256": "9c021a35959d64a9b13e700bad168f6b5f1a5b97119dfe5cbab4f9368f33c9ff",
+      "proposedGreekSha256": "9c021a35959d64a9b13e700bad168f6b5f1a5b97119dfe5cbab4f9368f33c9ff",
+      "changed": false,
+      "proposedEl": "«Πώς σας λένε; Πρέπει επιτέλους να μάθω…"
+    },
+    {
+      "id": "chapter-01-055",
+      "sourceSha256": "8acff0fc2000d015ced12e7d2451799298db40d9621fe9fce391b517372ba432",
+      "historicalGreekSha256": "3e8f8f2d14ecaa1df0a65370e3d56e347cdd14bec03556539376cd8e9678ae73",
+      "proposedGreekSha256": "3e8f8f2d14ecaa1df0a65370e3d56e347cdd14bec03556539376cd8e9678ae73",
+      "changed": false,
+      "proposedEl": "— Σε λίγο… Θα σας πω τα πάντα."
+    },
+    {
+      "id": "chapter-01-058",
+      "sourceSha256": "a7ee7f6b61dcdb5f7e1529de7b4ceadaa309faff6521b74dc3b6992d51806c75",
+      "historicalGreekSha256": "034def48c7af01038505fe5a57629d7d21454f6b5c7b4aaacf7a4c10703617c7",
+      "proposedGreekSha256": "148a15d7f982ee73e83ad25432a51be390fecf1ce1b57219cad0fd9829a573ed",
+      "changed": true,
+      "proposedEl": "«Παράξενο», μουρμούρισε. «Τέτοια ώρα… Μου επιτρέπετε, δεσποινίς;»"
+    },
+    {
+      "id": "chapter-01-059",
+      "sourceSha256": "875b85533cd1ac27e2e24969012c2be7068bfc59908ce9c021a8031c3f4cc01b",
+      "historicalGreekSha256": "8783b9420e06e2ea3685ae604f9aca623f171f8a86d2e91f1ce4f28dab7de03b",
+      "proposedGreekSha256": "8783b9420e06e2ea3685ae604f9aca623f171f8a86d2e91f1ce4f28dab7de03b",
+      "changed": false,
+      "proposedEl": "Σήκωσε το ακουστικό και, αλλάζοντας ελαφρά τον τόνο της φωνής του, είπε:"
+    },
+    {
+      "id": "chapter-01-060",
+      "sourceSha256": "f7bf5e2cde8541f2d81074acb825aee123ff096ffcfce1640977b70af573c97b",
+      "historicalGreekSha256": "3c990f9655375ba19a30bffc58848c7cfd69e7f6329a6ba5b2e08721e460289f",
+      "proposedGreekSha256": "3c990f9655375ba19a30bffc58848c7cfd69e7f6329a6ba5b2e08721e460289f",
+      "changed": false,
+      "proposedEl": "«Εμπρός… Εμπρός…»"
+    },
+    {
+      "id": "chapter-01-061",
+      "sourceSha256": "5fd525cd7cc10ada139e249da7449b01275b753dbf8521647d05aacbacded30a",
+      "historicalGreekSha256": "c722f24d78c29b009a7d361c253dc76b58bd739e3038695e37cf9fc428a795ae",
+      "proposedGreekSha256": "c722f24d78c29b009a7d361c253dc76b58bd739e3038695e37cf9fc428a795ae",
+      "changed": false,
+      "proposedEl": "Μια μακρινή φωνή τού απάντησε:"
+    },
+    {
+      "id": "chapter-01-062",
+      "sourceSha256": "654086437e023c141de28a42fde907eb56161b164b8ae822262a96e2b065bafc",
+      "historicalGreekSha256": "d9a8408a6044241c19c9355210b69d6a6a8e8da51d5ec756b9246772314f4d85",
+      "proposedGreekSha256": "d9a8408a6044241c19c9355210b69d6a6a8e8da51d5ec756b9246772314f4d85",
+      "changed": false,
+      "proposedEl": "«Εσύ είσαι;"
+    },
+    {
+      "id": "chapter-01-066",
+      "sourceSha256": "dfac754a594109d45b291c911bb09135fb3fedbad25061d7b7c3ea3f34fd39b8",
+      "historicalGreekSha256": "50e7b4b5fe0f1158df8c7b350c204a6d6d3ed6f13f5f609e2733cd3329d4ab63",
+      "proposedGreekSha256": "38f458fefce5a7aa8f93c8846db8614944069e5c2a5248cc5f5d47b4c7180ae7",
+      "changed": true,
+      "proposedEl": "— Και να που γύρισες;…"
+    },
+    {
+      "id": "chapter-01-067",
+      "sourceSha256": "136f8b9fd293f507929c8af010acbb26c86dd80eb482b0bc1e7e9473d1e4b176",
+      "historicalGreekSha256": "9c9db32bb87af07979b313af090455e7490f3ccbe459ed6a4abf5e0088a74f32",
+      "proposedGreekSha256": "9c9db32bb87af07979b313af090455e7490f3ccbe459ed6a4abf5e0088a74f32",
+      "changed": false,
+      "proposedEl": "— Έτσι νομίζω."
+    },
+    {
+      "id": "chapter-01-068",
+      "sourceSha256": "55f09ac60265f1159fcd8080f34b88e172b15eba6819c93d15b105164080a5c6",
+      "historicalGreekSha256": "3d79ddb2b916d56ccb2bf75ce50b9f3696b118843e807870683d2c42c0a1da1d",
+      "proposedGreekSha256": "3d79ddb2b916d56ccb2bf75ce50b9f3696b118843e807870683d2c42c0a1da1d",
+      "changed": false,
+      "proposedEl": "— Πολύ χαίρομαι."
+    },
+    {
+      "id": "chapter-01-070",
+      "sourceSha256": "0f1faabb79d63dd4612c133e53774cbbd549e019cbc31545d511db4f64e67a8a",
+      "historicalGreekSha256": "9cb7255692c9376bd8bf9cbecd1cf5dec3e226d66cbbf2ff478094e89ce64651",
+      "proposedGreekSha256": "04d5ec4a136d880d2687fa28f34c87c8d0a970977b52daed785be0350bcf0730",
+      "changed": true,
+      "proposedEl": "— Βιάσου."
+    },
+    {
+      "id": "chapter-01-071",
+      "sourceSha256": "3f248bbcafc19661ff47d217cb625ba4199f42ac267f80ccffa863f682ef8247",
+      "historicalGreekSha256": "647886cb2c78989a6f9578156424257a12e865f4d69b8b565d4a48c08ed8112f",
+      "proposedGreekSha256": "647886cb2c78989a6f9578156424257a12e865f4d69b8b565d4a48c08ed8112f",
+      "changed": false,
+      "proposedEl": "— Ποιος είσαι;"
+    },
+    {
+      "id": "chapter-01-073",
+      "sourceSha256": "3702958d7ab2494c406b922f62d4cb8374a9250341c9136fde555a95fc3128b4",
+      "historicalGreekSha256": "c684e071a17ea41c3de664a8871279892a50e54804c38fe18a410f65d7fa6d44",
+      "proposedGreekSha256": "c684e071a17ea41c3de664a8871279892a50e54804c38fe18a410f65d7fa6d44",
+      "changed": false,
+      "proposedEl": "— Ομολογώ, παλιόφιλε, πως μέχρι στιγμής…"
+    },
+    {
+      "id": "chapter-01-074",
+      "sourceSha256": "4725d1779f8bbfffccfcfa728146e49e14d367e0e6b0247a49a9b6465b1461b0",
+      "historicalGreekSha256": "d1898a98e76e06738c974df951138d9bcde9fe415a0a2d86cd3690fc1faa5d38",
+      "proposedGreekSha256": "d1898a98e76e06738c974df951138d9bcde9fe415a0a2d86cd3690fc1faa5d38",
+      "changed": false,
+      "proposedEl": "— Μπεσού… Τεοντόρ Μπεσού…»"
+    }
+  ]
+}
