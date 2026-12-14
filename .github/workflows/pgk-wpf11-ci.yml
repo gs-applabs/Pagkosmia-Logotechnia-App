@@ -64,21 +64,14 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 11.0.x
-      - uses: actions/download-artifact@v4
-        with:
-          github-token: ${{ github.token }}
-          repository: gs-applabs/Opsis.UI-public
-          run-id: 48283155646
-          name: Opsis.UI.Wpf-0.6.1-net11-verified-candidate
-          path: delivery
       - name: Fetch and verify exact pinned public candidate
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
           $lock = Get-Content .opsis/wpf061-candidate-lock.json -Raw | ConvertFrom-Json
           if ($lock.source -notmatch '^[a-f0-9]{40}$' -or $lock.zipSha256 -notmatch '^[a-fA-F0-9]{64}$' -or $lock.dllSha256 -notmatch '^[a-fA-F0-9]{64}$') { throw 'Invalid immutable candidate lock' }
-          if ($lock.run -ne 48283155646 -or $lock.artifact -ne 16273870103) { throw 'Incorrect verified candidate artifact' }
-          Copy-Item delivery/Opsis.UI.Wpf-0.6.1-net11.zip wpf061.zip
+          if ($lock.run -ne 49213215909 -or $lock.artifact -ne 16716909385 -or $lock.deliveryCommit -ne '55271412f29883642949f5391263da029aaf33c5') { throw 'Incorrect verified candidate artifact' }
+          Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/gs-applabs/Opsis.UI-public/55271412f29883642949f5391263da029aaf33c5/delivery/unified-0.7.0-exact/Opsis.UI.Wpf-0.6.1-net11.zip' -OutFile wpf061.zip
           if ((Get-FileHash wpf061.zip -Algorithm SHA256).Hash -ne $lock.zipSha256) { throw 'Wrong ZIP SHA256' }
           Expand-Archive wpf061.zip candidate-wpf061
           $manifest = Get-Content candidate-wpf061/manifest.json -Raw | ConvertFrom-Json
@@ -103,7 +96,7 @@ jobs:
           # Isolated runner only: put the independently verified candidate at
           # the sole canonical reference path, eliminating same-identity fallback.
           $canonical = (Resolve-Path PGK.Desktop.Wpf/libs/Opsis.UI.Wpf.dll).Path
-          Copy-Item -LiteralPath $env:OPSIS_WPF_DLL -Destination $canonical -Force
+          if ((Get-FileHash $canonical -Algorithm SHA256).Hash -ne $env:OPSIS_WPF_EXPECTED) { throw 'Committed WPF candidate differs' }
           if ((Get-FileHash $canonical -Algorithm SHA256).Hash -ne $env:OPSIS_WPF_EXPECTED) { throw 'Staged candidate differs' }
           dotnet build 'PGK.Desktop.Wpf/PGK.Desktop.Wpf.csproj' -c Release "-p:OpsisWpfDll=$canonical" -p:OpsisWpfCertification=true "-p:OpsisWpfExpectedSha256=$env:OPSIS_WPF_EXPECTED" -m:1 --nologo
           if ($LASTEXITCODE -ne 0) { throw 'Consumer build failed' }
