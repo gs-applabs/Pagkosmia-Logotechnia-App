@@ -1,0 +1,40 @@
+{
+  "mode": "adaptive",
+  "originalSessionGoal": 20,
+  "elapsedSessions": 23,
+  "recordedReviewRowsBoundToSnapshot": 10355,
+  "recordedCorrections": 2185,
+  "scopeRowsProvisional": 128919,
+  "remainingProvisional": 118564,
+  "rollingMedianRows": 708,
+  "lastActualRows": 0,
+  "nextStretchTargetRows": 1450,
+  "estimatedRemainingSessionsAtObservedRate": 168,
+  "estimatedTotalSessionsAtObservedRate": 191,
+  "illustrativeRemainingAtStretchRate": 82,
+  "stalePatches": [],
+  "nextBatch": {
+    "rows": 0,
+    "patches": [],
+    "qualification": "Recovery reviewed and snapshot synchronized. Exact R260 paired base still unavailable; historical Barre candidates prepared separately, zero canonical credit."
+  },
+  "fullCertification": false,
+  "qualification": "Snapshot-bound recorded editorial evidence only, not canonical replay or independent certification. Estimates exclude unresolved edition and Greek-only coverage; recompute after each completed session. Stretch target is not measured throughput.",
+  "recoveryReviewCompleted": true,
+  "basePhasePreflight": {
+    "session": 23,
+    "status": "historical-candidates-prepared-not-canonical",
+    "additionalHistoricalReviewedRows": 204,
+    "additionalHistoricalCorrectedRows": 73,
+    "cumulativeHistoricalReviewedRows": 251,
+    "cumulativeHistoricalCorrectedRows": 84,
+    "canonicalCreditedRows": 0,
+    "paths": [
+      "data/editorial-certification/base-candidates/E003-S23-barre-002.json",
+      "data/editorial-certification/base-candidates/E003-S23-barre-003.json",
+      "data/editorial-certification/base-candidates/E003-S23-barre-004.json",
+      "data/editorial-certification/base-candidates/E003-S23-barre-005.json"
+    ],
+    "qualification": "Disjoint from 229 historical correction IDs and all 47 session 22 candidates; no canonical certification."
+  }
+}

@@ -1,0 +1,3111 @@
+{
+  "policy": "GITHUB_ONLY",
+  "pinnedRevision": "R180",
+  "pinnedAlignedGreekBlocks": 105239,
+  "originalBlocks": 128943,
+  "workingDraftRevision": "R202",
+  "alignedGreekBlocksIncludingPendingRecovery": 108428,
+  "remainingSourceBlocksIncludingPendingRecovery": 20515,
+  "fullCorpusReplay": "PENDING",
+  "sourceEvidence": {
+    "archive": "PGK-R163-translations.zip",
+    "sha256": "aebe51b2e66809916f60380ecdd07bfb0aa98d8fc38632ec5f74be008c632fc6",
+    "sholmesFileSha256MatchesPinnedR180": "f9e4f851dd81d447520db8310c6fbf5fe1e4a88ba4b1b82927ab1737fc67911b",
+    "comtesseR181RangeMatchesPinnedPacket": true,
+    "sourceRangeHashesCalculatedFromArchive": true
+  },
+  "recoveryChain": [
+    {
+      "revision": "R181",
+      "path": "data/translation-recovery/R181.json",
+      "work": "lupin/comtesse.json",
+      "blob": "fc44b4cb177b3d265d62bebeb95d02105a57ca4d",
+      "blocks": 242,
+      "first": "chapter-12-199",
+      "last": "chapter-13-121",
+      "sourceRangeSha256": "2ffff50bf2d9fa7cd233ecbd5df2eaddffa09f83475829a26996d728e03117e1"
+    },
+    {
+      "revision": "R182",
+      "path": "data/translation-recovery/R182.json",
+      "work": "lupin/comtesse.json",
+      "blob": "3e2bb887a234692a3cadedfba854d5da1d6a10d5",
+      "blocks": 84,
+      "first": "chapter-13-122",
+      "last": "chapter-13-205",
+      "sourceRangeSha256": "b4fdf73e0750f675e8750cd03d83b888691439e142a21aa730c8d34b826c8575"
+    },
+    {
+      "revision": "R183",
+      "path": "data/translation-recovery/R183.json",
+      "work": "lupin/comtesse.json",
+      "blob": "7591bfbdc932e138378dca813d2ca223ece85da7",
+      "blocks": 337,
+      "first": "chapter-14",
+      "last": "chapter-15-023",
+      "sourceRangeSha256": "8104fd64237cf6e732c5b1cd665fadf6cb0c03dc83a4c649d9d7c7f8d8614c1b"
+    },
+    {
+      "revision": "R184",
+      "path": "data/translation-recovery/R184.json",
+      "work": "lupin/sholmes.json",
+      "blob": "06b7004338aeda3c29da4eb76138270a50ca3415",
+      "blocks": 412,
+      "first": "chapter-01",
+      "last": "chapter-01-416",
+      "sourceRangeSha256": "6240bdc52dd3c1b7997b1b76330654a1fd9ee7af8be46e9df769ec4222879c72"
+    },
+    {
+      "revision": "R185",
+      "path": "data/translation-recovery/R185.json",
+      "work": "lupin/sholmes.json",
+      "blob": "0e4ac16a354c51bc3542212bbc82636679821cf7",
+      "blocks": 100,
+      "first": "chapter-02",
+      "last": "chapter-02-101",
+      "sourceRangeSha256": "6225117beb01ff19bf10aa0b7963d5c731deae17b6ba38fbe171d7c4de004ee3"
+    },
+    {
+      "revision": "R186",
+      "path": "data/translation-recovery/R186.json",
+      "work": "lupin/sholmes.json",
+      "blob": "29c15df4d91a0c91d63b29661f0eb5368881a74a",
+      "blocks": 180,
+      "first": "chapter-02-102",
+      "last": "chapter-02-285",
+      "sourceRangeSha256": "ebd74f1b36e137ac5dbee3a321e17c9bf887ab8117fa061d8624d8aec8b6af64"
+    },
+    {
+      "revision": "R187",
+      "path": "data/translation-recovery/R187.json",
+      "work": "lupin/sholmes.json",
+      "blob": "96c0c3cf248c3360e060b57e9946ac6552ce80d8",
+      "blocks": 150,
+      "first": "chapter-02-286",
+      "last": "chapter-03-107",
+      "sourceRangeSha256": "7539afcf3cb2899c93c50b803650d4b92c9d9bebbc789809020fa944b261481f"
+    },
+    {
+      "revision": "R188",
+      "path": "data/translation-recovery/R188.json",
+      "work": "lupin/sholmes.json",
+      "blob": "a690f4c4c66f997d4993dfce3a0e0e638d22cda9",
+      "blocks": 150,
+      "first": "chapter-03-108",
+      "last": "chapter-03-259",
+      "sourceRangeSha256": "dbf0391b1a304d4adb7584a9d6f6e237ee110525e16927faa9ac12b4760e75ea"
+    },
+    {
+      "revision": "R189",
+      "path": "data/translation-recovery/R189.json",
+      "work": "lupin/sholmes.json",
+      "blob": "ed36c32c8bd7fd5e368008cf92538872471e2608",
+      "blocks": 100,
+      "first": "chapter-03-260",
+      "last": "chapter-04-014",
+      "sourceRangeSha256": "75fc85897a08c6cb5ae1ff56ca6db37c56261b87785f8bdedfa55caa86831621"
+    },
+    {
+      "revision": "R190",
+      "path": "data/translation-recovery/R190.json",
+      "work": "lupin/sholmes.json",
+      "blob": "5d7017c23c21dcf089e7db29ead2bf1621ff0ab0",
+      "blocks": 100,
+      "first": "chapter-04-015",
+      "last": "chapter-04-115",
+      "sourceRangeSha256": "9057d941b2bb539572d17b1b21efbb0de99e5034e9081761cc7fce7bcc281826"
+    },
+    {
+      "revision": "R191",
+      "path": "data/translation-recovery/R191.json",
+      "work": "lupin/sholmes.json",
+      "blob": "831804ffba5da47817e916a563cdf99782e9e140",
+      "blocks": 120,
+      "first": "chapter-04-116",
+      "last": "chapter-04-237",
+      "sourceRangeSha256": "ac8374bb1c6978957969d867a829388cf1033ec4686ad9ffba1683c20d9ffdab"
+    },
+    {
+      "revision": "R192",
+      "path": "data/translation-recovery/R192.json",
+      "work": "lupin/sholmes.json",
+      "blob": "3cd6abfb26d7c018befc0d1109dd894744f9dd94",
+      "blocks": 100,
+      "first": "chapter-04-238",
+      "last": "chapter-05-049",
+      "sourceRangeSha256": "facf67bfdb444586fb228224c033a0d72941ebf320f99c282c3c6718e04e0f89"
+    },
+    {
+      "revision": "R193",
+      "path": "data/translation-recovery/R193.json",
+      "work": "lupin/sholmes.json",
+      "blob": "e05908616b25c6744fb461621bdb994a8d6d9630",
+      "blocks": 110,
+      "first": "chapter-05-050",
+      "last": "chapter-05-161",
+      "sourceRangeSha256": "4a08cbcbd9b983949c4350695ff3323566add8e60c5ad782b09dcc5b899bcc0a"
+    },
+    {
+      "revision": "R194",
+      "path": "data/translation-recovery/R194.json",
+      "work": "lupin/sholmes.json",
+      "blob": "7865a874ec77500eadba1f2ed9fa76ce61e59c89",
+      "blocks": 120,
+      "first": "chapter-05-162",
+      "last": "chapter-05-283",
+      "sourceRangeSha256": "3bb12b8edaab346285b9239dc2d393a6447e4eb084b45d500a6bf8c2cd8600c4"
+    },
+    {
+      "revision": "R195",
+      "path": "data/translation-recovery/R195.json",
+      "work": "lupin/sholmes.json",
+      "blob": "10e1d330f00f41e382e57fe1f44b2a380604e6b0",
+      "blocks": 124,
+      "first": "chapter-05-284",
+      "last": "chapter-06-062",
+      "sourceRangeSha256": "2110df9f0774134736eed352b674d775a896982ad467f57d988161972ea64e83"
+    },
+    {
+      "revision": "R196",
+      "path": "data/translation-recovery/R196.json",
+      "work": "lupin/sholmes.json",
+      "blob": "8002f30b416b09f8f504df0150119a637d79c8e9",
+      "blocks": 100,
+      "first": "chapter-06-063",
+      "last": "chapter-06-163",
+      "sourceRangeSha256": "33b4c464d4cf164b9dba13a9e1a6578a8d2f0610e8e65cd982015e9113ffc221"
+    },
+    {
+      "revision": "R197",
+      "path": "data/translation-recovery/R197.json",
+      "work": "lupin/sholmes.json",
+      "blob": "c9d65a0955de961a3c781d16acbceb85c9dfd776",
+      "blocks": 120,
+      "first": "chapter-06-164",
+      "last": "chapter-06-283",
+      "sourceRangeSha256": "12d2c1515f3e6f58c9d4af380583d87be145a98de42da322d1265919c50b2fa9"
+    },
+    {
+      "revision": "R198",
+      "path": "data/translation-recovery/R198.json",
+      "work": "lupin/sholmes.json",
+      "blob": "7325b071259fbd8c0157478f6644beb1fd8bda74",
+      "blocks": 100,
+      "first": "chapter-06-284",
+      "last": "chapter-06-385",
+      "sourceRangeSha256": "7f5e7edaf27eea0661f4a07c23089ac60cb838cdcf6bd9863855bb9b3fdc7e0b"
+    },
+    {
+      "revision": "R199",
+      "path": "data/translation-recovery/R199.json",
+      "work": "lupin/sholmes.json",
+      "blob": "a51d3a2d7220d746e515ff9ff285fe1fafe7f8c0",
+      "blocks": 100,
+      "first": "chapter-06-386",
+      "last": "chapter-07-066",
+      "sourceRangeSha256": "a8e5ca5aa7375a0ea0cedea1755353d97afc5475f437d0843d03d2c121a83dbc"
+    },
+    {
+      "revision": "R200",
+      "path": "data/translation-recovery/R200.json",
+      "work": "lupin/sholmes.json",
+      "blob": "47fee722fbbb945c0f9f9eb2b8c018bbbc721f3a",
+      "blocks": 100,
+      "first": "chapter-07-067",
+      "last": "chapter-07-167",
+      "sourceRangeSha256": "d4d45801ee4e01886ab0864f94a1568a1f0045e433978b5a9cf0cd9a7682cdc5"
+    },
+    {
+      "revision": "R201",
+      "path": "data/translation-recovery/R201.json",
+      "work": "lupin/sholmes.json",
+      "blob": "1a7d2c6fa01a2ea078e90c0863927bed3a8b4ee4",
+      "blocks": 120,
+      "first": "chapter-07-168",
+      "last": "chapter-07-289",
+      "sourceRangeSha256": "f7860af8f889c2261b95acde49c27530eed20f4c844b0e1e9006a8a79c283753"
+    },
+    {
+      "revision": "R202",
+      "path": "data/translation-recovery/R202.json",
+      "work": "lupin/sholmes.json",
+      "blob": "f3b19dbf747146aadadcf8492e9890cde012c60f",
+      "blocks": 120,
+      "first": "chapter-07-290",
+      "last": "chapter-07-410",
+      "sourceRangeSha256": "a035b304910c64382f413ab3495da9b556a3f2e0aff5979e54bfd513f9dcbe9e"
+    }
+  ],
+  "candidateDrafts": {
+    "status": "R182–R184 aligned to archived corpus; preserve candidate notes, captions and audit history",
+    "countsTowardCorpusSeparately": false
+  },
+  "next": {
+    "work": "lupin/sholmes.json",
+    "id": "chapter-07-411",
+    "translatedSourceBlocks": 2526,
+    "totalSourceBlocks": 2958
+  },
+  "sourceBacklog": {
+    "workflow": ".github/workflows/translation-source-backlog.yml",
+    "status": "FAILED_AFTER_RETRY; canonical archive unavailable in current session",
+    "latestAttempt": {
+      "runId": 46244744595,
+      "attempt": 3,
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/gs-applabs/Pagkosmia-Logotechnia/actions/runs/46244744595"
+    },
+    "recoveryChecks": {
+      "releaseTag": "data-r180",
+      "translationsAssetId": 807371645,
+      "translationsAssetBytes": 23580612,
+      "assetMetadataVerified": true,
+      "baseR163ArtifactId": 15259850720,
+      "baseR163Download": "404",
+      "completedEditorialRun": 46352855542,
+      "completedEditorialConclusion": "failure",
+      "logs": "404 for inspected jobs",
+      "sourceBacklogIndex": "404",
+      "causeConfirmed": false,
+      "latestCompletionScopedRun": 46398436742,
+      "latestCompletionScopedConclusion": "failure",
+      "latestCompletionScopedSteps": null
+    }
+  },
+  "noRepeatedPowerShell": true,
+  "noChatGPTLibraryTranslationZips": true,
+  "editorialCertification": false,
+  "externalStaging": {
+    "revision": "R237",
+    "countsTowardCanonicalCoverage": false,
+    "canonicalAlignmentVerified": false,
+    "works": {
+      "lupin/sholmes.json": {
+        "revisions": [
+          "R203",
+          "R204",
+          "R205",
+          "R206"
+        ],
+        "entries": 450,
+        "status": "external-narrative-complete-pending-canonical-alignment",
+        "latestCompletionAudit": "P001-B",
+        "completionAuditPath": "data/translation-staging/R206-sholmes-review.json",
+        "completionAuditCommit": "c70b6cecf554e11ae3517b8add0a4b164c3cd34b",
+        "externalCoverageCheckedEntries": 450,
+        "latestTranslationCorrectionPass": "P001-L"
+      },
+      "lupin/bouchon.json": {
+        "revisions": "R207–R219",
+        "manifest": "data/translation-staging/R219-bouchon-completion-manifest.json",
+        "chapters": 13,
+        "totalChapters": 13,
+        "entries": 3192,
+        "words": 69265,
+        "status": "all-chapters-present-draft-review-recorded-canonical-alignment-pending",
+        "latestTranslationCorrectionPass": "P002-C",
+        "chaptersWithRecordedFullCorrectionCoverage": 13,
+        "latestTargetedSourceRevalidation": {
+          "revision": "P002-U",
+          "chapter": 13,
+          "line": 240,
+          "url": "https://fr.wikisource.org/wiki/Le_Bouchon_de_cristal/13",
+          "result": "Actually retrieved source text confirms the previously restored passage exists; no change to the row, no full chapter recertification."
+        }
+      },
+      "lupin/cercueils.json": {
+        "revisions": [
+          "R220",
+          "R221",
+          "R222",
+          "R223",
+          "R224",
+          "R225",
+          "R226",
+          "R227",
+          "R228",
+          "R229",
+          "R230",
+          "R231",
+          "R232",
+          "R233",
+          "R234",
+          "R235",
+          "R236",
+          "R237"
+        ],
+        "paths": [
+          "data/translation-staging/R220-cercueils-prologue-chapter01.json",
+          "data/translation-staging/R221-cercueils-chapter02.json",
+          "data/translation-staging/R222-cercueils-chapter03.json",
+          "data/translation-staging/R223-cercueils-chapter04.json",
+          "data/translation-staging/R224-cercueils-chapter05.json",
+          "data/translation-staging/R225-cercueils-chapter06.json",
+          "data/translation-staging/R226-cercueils-chapter07.json",
+          "data/translation-staging/R227-cercueils-chapter08.json",
+          "data/translation-staging/R228-cercueils-chapter09.json",
+          "data/translation-staging/R229-cercueils-chapter10.json",
+          "data/translation-staging/R230-cercueils-chapter11.json",
+          "data/translation-staging/R231-cercueils-chapter12.json",
+          "data/translation-staging/R232-cercueils-chapter13.json",
+          "data/translation-staging/R233-cercueils-chapter14.json",
+          "data/translation-staging/R234-cercueils-chapter15.json",
+          "data/translation-staging/R235-cercueils-chapter16.json",
+          "data/translation-staging/R236-cercueils-chapter17.json",
+          "data/translation-staging/R237-cercueils-chapter18.json"
+        ],
+        "prologue": true,
+        "chapters": 18,
+        "totalChapters": 18,
+        "entries": 3426,
+        "words": 83903,
+        "status": "external-source-draft-complete-pending-canonical-alignment-and-editorial-review",
+        "nextChapter": null,
+        "sectionInventory": [
+          {
+            "revision": "R220",
+            "path": "data/translation-staging/R220-cercueils-prologue-chapter01.json",
+            "blob": "668a74f84d5a161308e69a7cf24861e00d283845",
+            "section": "prologue",
+            "entries": 12,
+            "words": 426,
+            "empty": 0,
+            "duplicates": 0,
+            "ordered": true,
+            "first": 113,
+            "last": 129,
+            "complete": true,
+            "footnotes": 0,
+            "translationCorrectionPass": {
+              "revision": "P002-D",
+              "checkedEntries": 12,
+              "correctedEntries": 5,
+              "sourceEditionVerified": false,
+              "sourceLineInventoryMatched": false,
+              "canonicalAlignmentVerified": false,
+              "editorialCertification": false,
+              "historicalComparisonClaim": true,
+              "verificationStatus": "Historical recorded review; independent source evidence requires revalidation."
+            },
+            "sourceRevalidation": {
+              "revision": "P002-T",
+              "date": "2026-12-02",
+              "source": "https://fr.wikisource.org/wiki/L%E2%80%99%C3%8Ele_aux_trente_cercueils/Prologue",
+              "sourceOldId": 3244638,
+              "sourceEdition": "Pierre Lafitte, Paris, 1919",
+              "evidence": "Displayed original read in full, including revision footer; source narrative line IDs independently enumerated from retrieved text, matched to stored rows.",
+              "checkedEntries": 12,
+              "correctedLines": [
+                121
+              ],
+              "sourceEditionVerified": true,
+              "sourceLineInventoryMatched": true,
+              "facsimileVerified": false,
+              "canonicalAlignmentVerified": false,
+              "editorialCertification": false
+            }
+          },
+          {
+            "revision": "R220",
+            "path": "data/translation-staging/R220-cercueils-prologue-chapter01.json",
+            "blob": "668a74f84d5a161308e69a7cf24861e00d283845",
+            "section": "01",
+            "entries": 98,
+            "words": 3432,
+            "empty": 0,
+            "duplicates": 0,
+            "ordered": true,
+            "first": 118,
+            "last": 253,
+            "complete": true,
+            "footnotes": 0,
+            "translationCorrectionPass": {
+              "revision": "P002-D",
+              "checkedEntries": 98,
+              "correctedEntries": 16,
+              "sourceEditionVerified": false,
+              "sourceLineInventoryMatched": false,
+              "canonicalAlignmentVerified": false,
+              "editorialCertification": false,
+              "historicalComparisonClaim": true,
+              "verificationStatus": "Historical recorded review; independent source evidence requires revalidation."
+            },
+            "sourceRevalidation": {
+              "revision": "P002-T",
+              "date": "2026-12-02",
+              "source": "https://fr.wikisource.org/wiki/L%E2%80%99%C3%8Ele_aux_trente_cercueils/1",
+              "sourceOldId": 3244641,
+              "sourceEdition": "Pierre Lafitte, Paris, 1919",
+              "evidence": "Displayed original read in full, including revision footer; source narrative line IDs independently enumerated from retrieved text, matched to stored rows.",
+              "checkedEntries": 98,
+              "correctedLines": [
+                146,
+                149,
+                165,
+                174,
+                178,
+                196,
+                216,
+                220,
+                241,
+                242
+              ],
+              "sourceEditionVerified": true,
+              "sourceLineInventoryMatched": true,
+              "facsimileVerified": false,
+              "canonicalAlignmentVerified": false,
+              "editorialCertification": false
+            }
+          },
+          {
+            "revision": "R221",
+            "path": "data/translation-staging/R221-cercueils-chapter02.json",
+            "blob": "6c5a16387a44e814d357c4b7500a3f979115def6",
+            "section": "2",
+            "entries": 228,
+            "words": 3823,
+            "empty": 0,
+            "duplicates": 0,
+            "ordered": true,
+            "first": 118,
+            "last": 506,
+            "complete": true,
+            "footnotes": 0,
+            "translationCorrectionPass": {
+              "revision": "P002-E",
+              "checkedEntries": 228,
+              "correctedEntries": 29,
+              "sourceEditionVerified": false,
+              "sourceLineInventoryMatched": false,
+              "canonicalAlignmentVerified": false,
+              "editorialCertification": false,
+              "historicalComparisonClaim": true,
+              "verificationStatus": "Historical recorded review; independent source evidence requires revalidation."
+            },
+            "targetedSourceRevalidation": {
+              "revision": "P002-R",
+              "date": "2026-12-02",
+              "source": "https://fr.wikisource.org/wiki/L%E2%80%99%C3%8Ele_aux_trente_cercueils/2",
+              "sourceOldIdFromStoredMetadata": 3244680,
+              "inspectedLines": [
+                144,
+                188,
+                283,
+                289,
+                361,
+                410,
+                428,
+                453,
+                457
+              ],
+              "correctedLines": [
+                410,
+                453
+              ],
+              "fullChapterVerified": false,
+              "canonicalAlignmentVerified": false,
+              "note": "Targeted source check; pronoun/register and posture corrected. The earlier reading of line 289 (Honorine covers Véronique's mouth) is supported by French."
+            },
+            "targetedSourceRevalidationP002S": {
+              "revision": "P002-S",
+              "date": "2026-12-02",
+              "source": "https://fr.wikisource.org/wiki/L%E2%80%99%C3%8Ele_aux_trente_cercueils/2",
+              "sourceActuallyReadRanges": [
+                [
+                  118,
+                  246
+                ],
+                [
+                  247,
+                  366
+                ],
+                [
+                  382,
+                  506
+                ]
+              ],
+              "checkedSpecificLines": [
+                142,
+                144,
+                188,
+                189,
+                283,
+                289,
+                361,
+                410,
+                428,
+                453,
+                457
+              ],
+              "correctedLines": [
+                142,
+                189,
+                361
+              ],
+              "fullChapterVerified": false,
+              "canonicalAlignmentVerified": false,
+              "note": "Digital source directly retrieved in this pass. Prior restored line 289 is supported; 144,188,361,410,428,453,457 checked; yacht rendered specifically. No facsimile verification."
+            },
+            "sourceRevalidation": {
+              "revision": "P002-T",
+              "date": "2026-12-02",
+              "source": "https://fr.wikisource.org/wiki/L%E2%80%99%C3%8Ele_aux_trente_cercueils/2",
+              "sourceOldId": 3244680,
+              "sourceEdition": "Pierre Lafitte, Paris, 1919, pp.19–32",
+              "checkedEntries": 228,
+              "correctedLines": [
+                126,
+                127,
+                189,
+                232,
+                283,
+                359,
+                361,
+                366,
+                441,
+                484
+              ],
+              "sourceEditionVerified": true,
+              "sourceLineInventoryMatched": true,
+              "facsimileVerified": false,
+              "canonicalAlignmentVerified": false,
+              "editorialCertification": false,
+              "remainingReviewNotes": [
+                "Line 428 reads below the head, whereas chapter I reads above. Both are preserved; facsimile not examined.",
+                "Line 471 remains generalized in Greek; full fidelity pending."
+              ]
+            }
+          },
+          {
+            "revision": "R222",
+            "path": "data/translation-staging/R222-cercueils-chapter03.json",
+            "blob": "f346c18a647196fcf5442c91924ff05ab26c8eb1",
+            "section": "3",
+            "entries": 219,
+            "words": 5551,
+            "empty": 0,
+            "duplicates": 0,
+            "ordered": true,
+            "first": 118,
+            "last": 463,
+            "complete": true,
+            "footnotes": 0,
+            "translationCorrectionPass": {
+              "revision": "P002-F",
+              "checkedEntries": 219,
+              "correctedEntries": 26,
+              "sourceEditionVerified": false,
+              "canonicalAlignmentVerified": false,
+              "editorialCertification": false,
+              "historicalComparisonClaim": true,
+              "sourceLineInventoryMatched": false,
+              "verificationStatus": "Historical recorded review; independent source evidence requires revalidation."
+            },
+            "sourceRevalidationP002U": {
+              "revision": "P002-U",
+              "date": "2026-12-02",
+              "source": "https://fr.wikisource.org/wiki/L%E2%80%99%C3%8Ele_aux_trente_cercueils/3",
+              "sourceOldId": 3244681,
+              "retrievedExcerptRanges": [
+                [
+                  122,
+                  153
+                ],
+                [
+                  182,
+                  216
+                ],
+                [
+                  308,
+                  348
+                ],
+                [
+                  349,
+                  390
+                ],
+                [
+                  415,
+                  463
+                ]
+              ],
+              "correctedLines": [
+                123,
+                135,
+                189,
+                201,
+                215,
+                342
+              ],
+              "fullChapterVerified": false,
+              "facsimileVerified": false,
+              "canonicalAlignmentVerified": false,
+              "editorialCertification": false,
+              "note": "Verified prior renderings of one year of marriage (188), moss-covered stones (321), travel (135), and staggered tree rows (342). Transcription mêla at 365 genuinely displayed; facsimile pending."
+            }
+          },
+          {
+            "revision": "R223",
+            "path": "data/translation-staging/R223-cercueils-chapter04.json",
+            "blob": "32fcc70be57f34466943908ae9f156b5ef200bdc",
+            "section": "4",
+            "entries": 215,
+            "words": 4277,
+            "empty": 0,
+            "duplicates": 0,
+            "ordered": true,
+            "first": 118,
+            "last": 481,
+            "complete": true,
+            "footnotes": 0,
+            "translationCorrectionPass": {
+              "revision": "P002-G",
+              "checkedEntries": 215,
+              "correctedEntries": 30,
+              "sourceEditionVerified": false,
+              "duplicateTailVerified": true,
+              "canonicalAlignmentVerified": false,
+              "editorialCertification": false,
+              "historicalComparisonClaim": true,
+              "sourceLineInventoryMatched": false,
+              "verificationStatus": "Historical recorded review; independent source evidence requires revalidation."
+            },
+            "sourceRevalidationP002U": {
+              "revision": "P002-U",
+              "date": "2026-12-02",
+              "source": "https://fr.wikisource.org/wiki/L%E2%80%99%C3%8Ele_aux_trente_cercueils/4",
+              "sourceOldId": 3244682,
+              "retrievedExcerptRanges": [
+                [
+                  121,
+                  185
+                ],
+                [
+                  220,
+                  267
+                ],
+                [
+                  435,
+                  502
+                ]
+              ],
+              "correctedLines": [
+                121,
+                123,
+                137,
+                144,
+                176
+              ],
+              "fullChapterVerified": false,
+              "facsimileVerified": false,
+              "canonicalAlignmentVerified": false,
+              "editorialCertification": false,
+              "note": "Digital duplicate of chapter II ending, IV 483–502, confirmed directly against II 487–506; starts mid-sentence. No facsimile review."
+            }
+          },
+          {
+            "revision": "R224",
+            "path": "data/translation-staging/R224-cercueils-chapter05.json",
+            "blob": "fcb5e6a774db21c572e76ddd9dd8a62fbdd7b97b",
+            "section": "5",
+            "entries": 213,
+            "words": 5879,
+            "empty": 0,
+            "duplicates": 0,
+            "ordered": true,
+            "first": 118,
+            "last": 439,
+            "complete": true,
+            "footnotes": 0,
+            "duplicateTailVerified": true,
+            "translationCorrectionPass": {
+              "revision": "P002-H",
+              "checkedEntries": 213,
+              "correctedEntries": 30,
+              "sourceEditionVerified": false,
+              "canonicalAlignmentVerified": false,
+              "editorialCertification": false,
+              "historicalComparisonClaim": true,
+              "sourceLineInventoryMatched": false,
+              "verificationStatus": "Historical recorded review; independent source evidence requires revalidation."
+            },
+            "sourceRevalidationP002U": {
+              "revision": "P002-U",
+              "date": "2026-12-02",
+              "source": "https://fr.wikisource.org/wiki/L%E2%80%99%C3%8Ele_aux_trente_cercueils/5",
+              "sourceOldId": 3244683,
+              "retrievedExcerptRanges": [
+                [
+                  122,
+                  143
+                ],
+                [
+                  151,
+                  168
+                ],
+                [
+                  428,
+                  460
+                ]
+              ],
+              "correctedLines": [
+                128,
+                132,
+                133,
+                156,
+                428,
+                437
+              ],
+              "fullChapterVerified": false,
+              "facsimileVerified": false,
+              "canonicalAlignmentVerified": false,
+              "editorialCertification": false,
+              "note": "Digital duplicate V 441–460 confirmed against II 487–506; apparent transcription anomalies partes and cratères seen at 130 and 156. Contextual Greek retained; no facsimile."
+            }
+          },
+          {
+            "revision": "R225",
+            "path": "data/translation-staging/R225-cercueils-chapter06.json",
+            "blob": "31c186e59ca2431a686dc535e258ae38c4337079",
+            "section": "6",
+            "entries": 163,
+            "words": 4662,
+            "empty": 0,
+            "duplicates": 0,
+            "ordered": true,
+            "first": 118,
+            "last": 360,
+            "complete": true,
+            "footnotes": 0,
+            "translationCorrectionPass": {
+              "revision": "P002-I",
+              "checkedEntries": 163,
+              "correctedEntries": 24,
+              "sourceEditionVerified": false,
+              "sourceLineInventoryMatched": false,
+              "canonicalAlignmentVerified": false,
+              "editorialCertification": false,
+              "historicalComparisonClaim": true,
+              "verificationStatus": "Historical recorded review; independent source evidence requires revalidation."
+            }
+          },
+          {
+            "revision": "R226",
+            "path": "data/translation-staging/R226-cercueils-chapter07.json",
+            "blob": "6b5dad882fd037d5e1a39809c550c357f00d5bf3",
+            "section": "7",
+            "entries": 166,
+            "words": 3552,
+            "empty": 0,
+            "duplicates": 0,
+            "ordered": true,
+            "first": 118,
+            "last": 391,
+            "complete": true,
+            "footnotes": 0,
+            "translationCorrectionPass": {
+              "revision": "P002-J",
+              "checkedEntries": 166,
+              "correctedEntries": 20,
+              "sourceEditionVerified": false,
+              "sourceLineInventoryMatched": false,
+              "canonicalAlignmentVerified": false,
+              "editorialCertification": false,
+              "historicalComparisonClaim": true,
+              "verificationStatus": "Historical recorded review; independent source evidence requires revalidation."
+            }
+          },
+          {
+            "revision": "R227",
+            "path": "data/translation-staging/R227-cercueils-chapter08.json",
+            "blob": "20e8694e2966630eecbd5cd14e9df86946fe3394",
+            "section": "8",
+            "entries": 173,
+            "words": 4239,
+            "empty": 0,
+            "duplicates": 0,
+            "ordered": true,
+            "first": 118,
+            "last": 407,
+            "complete": true,
+            "footnotes": 1,
+            "translationCorrectionPass": {
+              "revision": "P002-K",
+              "checkedEntries": 173,
+              "checkedFootnotes": 1,
+              "correctedEntries": 19,
+              "sourceEditionVerified": false,
+              "sourceLineInventoryMatched": false,
+              "canonicalAlignmentVerified": false,
+              "editorialCertification": false,
+              "historicalComparisonClaim": true,
+              "verificationStatus": "Historical recorded review; independent source evidence requires revalidation."
+            },
+            "targetedSourceRevalidation": {
+              "revision": "P002-R",
+              "date": "2026-12-02",
+              "source": "https://fr.wikisource.org/wiki/L%E2%80%99%C3%8Ele_aux_trente_cercueils/8",
+              "sourceOldIdFromStoredMetadata": 12806898,
+              "inspectedLines": [
+                263,
+                270,
+                288
+              ],
+              "correctedLines": [
+                288
+              ],
+              "fullChapterVerified": false,
+              "canonicalAlignmentVerified": false,
+              "note": "Targeted review. Line 270 remains generalized; do not certify full fidelity."
+            }
+          },
+          {
+            "revision": "R228",
+            "path": "data/translation-staging/R228-cercueils-chapter09.json",
+            "blob": "aa04012d33f3dc8e1af8cdae9f68a100b8f1d74a",
+            "section": "9",
+            "entries": 155,
+            "words": 3035,
+            "empty": 0,
+            "duplicates": 0,
+            "ordered": true,
+            "first": 118,
+            "last": 379,
+            "complete": true,
+            "footnotes": 0,
+            "translationCorrectionPass": {
+              "revision": "P002-L",
+              "checkedEntries": 155,
+              "correctedEntries": 16,
+              "sourceEditionVerified": false,
+              "sourceLineInventoryMatched": false,
+              "canonicalAlignmentVerified": false,
+              "editorialCertification": false,
+              "historicalComparisonClaim": true,
+              "verificationStatus": "Historical recorded review; independent source evidence requires revalidation."
+            }
+          },
+          {
+            "revision": "R229",
+            "path": "data/translation-staging/R229-cercueils-chapter10.json",
+            "blob": "e91daa65a1983dd0c3bb88da1a7857d25e22b54e",
+            "section": "10",
+            "entries": 202,
+            "words": 4328,
+            "empty": 0,
+            "duplicates": 0,
+            "ordered": true,
+            "first": 118,
+            "last": 453,
+            "complete": true,
+            "footnotes": 0,
+            "translationCorrectionPass": {
+              "revision": "P002-M",
+              "checkedEntries": 202,
+              "correctedEntries": 13,
+              "sourceEditionVerified": false,
+              "sourceLineInventoryMatched": false,
+              "canonicalAlignmentVerified": false,
+              "editorialCertification": false,
+              "historicalComparisonClaim": true,
+              "verificationStatus": "Historical recorded review; independent source evidence requires revalidation."
+            }
+          },
+          {
+            "revision": "R230",
+            "path": "data/translation-staging/R230-cercueils-chapter11.json",
+            "blob": "970dd8c14a96650dc3244d5f0372e36b39ef2b12",
+            "section": "11",
+            "entries": 150,
+            "words": 5142,
+            "empty": 0,
+            "duplicates": 0,
+            "ordered": true,
+            "first": 118,
+            "last": 327,
+            "complete": true,
+            "footnotes": 0,
+            "translationCorrectionPass": {
+              "revision": "P002-N",
+              "checkedEntries": 150,
+              "correctedEntries": 15,
+              "sourceEditionVerified": false,
+              "sourceLineInventoryMatched": false,
+              "canonicalAlignmentVerified": false,
+              "editorialCertification": false,
+              "historicalComparisonClaim": true,
+              "verificationStatus": "Historical recorded review; independent source evidence requires revalidation."
+            }
+          },
+          {
+            "revision": "R231",
+            "path": "data/translation-staging/R231-cercueils-chapter12.json",
+            "blob": "72dce02f77582133199d7a0f726100ecd3bb8278",
+            "section": "12",
+            "entries": 225,
+            "words": 4966,
+            "empty": 0,
+            "duplicates": 0,
+            "ordered": true,
+            "first": 118,
+            "last": 490,
+            "complete": true,
+            "footnotes": 0,
+            "translationCorrectionPass": {
+              "revision": "P002-O",
+              "checkedEntries": 225,
+              "correctedEntries": 21,
+              "sourceEditionVerified": false,
+              "sourceLineInventoryMatched": false,
+              "canonicalAlignmentVerified": false,
+              "editorialCertification": false,
+              "historicalComparisonClaim": true,
+              "verificationStatus": "Historical recorded review; independent source evidence requires revalidation."
+            }
+          },
+          {
+            "revision": "R232",
+            "path": "data/translation-staging/R232-cercueils-chapter13.json",
+            "blob": "1f2aa7596be07fc047effbbe6d7e0f2c1ff2f732",
+            "section": "13",
+            "entries": 221,
+            "words": 4274,
+            "empty": 0,
+            "duplicates": 0,
+            "ordered": true,
+            "first": 118,
+            "last": 496,
+            "complete": true,
+            "footnotes": 0,
+            "translationCorrectionPass": {
+              "revision": "P002-P",
+              "checkedEntries": 221,
+              "correctedEntries": 19,
+              "sourceEditionVerified": false,
+              "canonicalAlignmentVerified": false,
+              "editorialCertification": false,
+              "historicalComparisonClaim": true,
+              "sourceLineInventoryMatched": false,
+              "verificationStatus": "Historical recorded review; independent source evidence requires revalidation."
+            },
+            "targetedSourceRevalidation": {
+              "revision": "P002-R",
+              "date": "2026-12-02",
+              "source": "https://fr.wikisource.org/wiki/L%E2%80%99%C3%8Ele_aux_trente_cercueils/13",
+              "sourceOldIdFromStoredMetadata": 3244694,
+              "inspectedLines": [
+                258,
+                259,
+                285
+              ],
+              "correctedLines": [
+                285
+              ],
+              "fullChapterVerified": false,
+              "canonicalAlignmentVerified": false,
+              "note": "Corrected the direction of the metaphor at 285; line 258 remains abbreviated."
+            }
+          },
+          {
+            "revision": "R233",
+            "path": "data/translation-staging/R233-cercueils-chapter14.json",
+            "blob": "b9e85764c7ddb9814aacf604df22dce6500dd4eb",
+            "section": "14",
+            "entries": 214,
+            "words": 4659,
+            "empty": 0,
+            "duplicates": 0,
+            "ordered": true,
+            "first": 118,
+            "last": 466,
+            "complete": true,
+            "footnotes": 0,
+            "translationCorrectionPass": {
+              "revision": "P002-P",
+              "checkedEntries": 214,
+              "correctedEntries": 17,
+              "sourceEditionVerified": false,
+              "canonicalAlignmentVerified": false,
+              "editorialCertification": false,
+              "historicalComparisonClaim": true,
+              "sourceLineInventoryMatched": false,
+              "verificationStatus": "Historical recorded review; independent source evidence requires revalidation."
+            }
+          },
+          {
+            "revision": "R234",
+            "path": "data/translation-staging/R234-cercueils-chapter15.json",
+            "blob": "fbad52c3d349ea88b9a22e609c8e503395d5bf30",
+            "section": "15",
+            "entries": 274,
+            "words": 6009,
+            "empty": 0,
+            "duplicates": 0,
+            "ordered": true,
+            "first": 118,
+            "last": 577,
+            "complete": true,
+            "footnotes": 2,
+            "translationCorrectionPass": {
+              "revision": "P002-Q",
+              "checkedEntries": 274,
+              "correctedEntries": 27,
+              "checkedFootnotes": 2,
+              "sourceEditionVerified": true,
+              "canonicalAlignmentVerified": false,
+              "editorialCertification": false
+            }
+          },
+          {
+            "revision": "R235",
+            "path": "data/translation-staging/R235-cercueils-chapter16.json",
+            "blob": "cabe3ff9c43c3b00bcffc5a00e91282b40d7fbea",
+            "section": "16",
+            "entries": 111,
+            "words": 4743,
+            "empty": 0,
+            "duplicates": 0,
+            "ordered": true,
+            "first": 118,
+            "last": 245,
+            "complete": true,
+            "footnotes": 0,
+            "completionReview": "P001-C",
+            "translationCorrectionPass": {
+              "revision": "P002-Q",
+              "checkedEntries": 111,
+              "correctedEntries": 20,
+              "checkedFootnotes": 0,
+              "sourceEditionVerified": true,
+              "canonicalAlignmentVerified": false,
+              "editorialCertification": false
+            }
+          },
+          {
+            "revision": "R236",
+            "path": "data/translation-staging/R236-cercueils-chapter17.json",
+            "blob": "e4b79fb0dd6aabe619aa045ddf33149c94b1ff0e",
+            "section": "17",
+            "entries": 158,
+            "words": 5162,
+            "empty": 0,
+            "duplicates": 0,
+            "ordered": true,
+            "first": 118,
+            "last": 352,
+            "complete": true,
+            "footnotes": 0,
+            "completionReview": "P001-C",
+            "translationCorrectionPass": {
+              "revision": "P002-Q",
+              "checkedEntries": 158,
+              "correctedEntries": 24,
+              "checkedFootnotes": 0,
+              "sourceEditionVerified": true,
+              "canonicalAlignmentVerified": false,
+              "editorialCertification": false
+            },
+            "targetedSourceRevalidation": {
+              "revision": "P002-R",
+              "date": "2026-12-02",
+              "source": "https://fr.wikisource.org/wiki/L%E2%80%99%C3%8Ele_aux_trente_cercueils/17",
+              "sourceOldIdFromStoredMetadata": 3244699,
+              "inspectedLines": [
+                129,
+                139,
+                141,
+                144,
+                153,
+                161,
+                162,
+                215,
+                216,
+                220,
+                221,
+                222,
+                335
+              ],
+              "correctedLines": [
+                215,
+                216,
+                162
+              ],
+              "fullChapterVerified": false,
+              "canonicalAlignmentVerified": false,
+              "note": "Compared chapter XVII's quoted prophecy with chapter XVI; preserve source variation in lines 215–216. French rhyme gloss retained."
+            }
+          },
+          {
+            "revision": "R237",
+            "path": "data/translation-staging/R237-cercueils-chapter18.json",
+            "blob": "d0df84208e8447350f74994a120e655ae9fa00d8",
+            "section": "18",
+            "entries": 229,
+            "words": 5744,
+            "empty": 0,
+            "duplicates": 0,
+            "ordered": true,
+            "first": 116,
+            "last": 476,
+            "complete": true,
+            "footnotes": 1,
+            "completionReview": "P001-B",
+            "translationCorrectionPass": {
+              "revision": "P002-Q",
+              "checkedEntries": 229,
+              "correctedEntries": 23,
+              "checkedFootnotes": 1,
+              "sourceEditionVerified": true,
+              "canonicalAlignmentVerified": false,
+              "editorialCertification": false
+            }
+          }
+        ],
+        "sourceAnomalies": [
+          {
+            "chapter": 4,
+            "oldId": 3244682,
+            "firstLine": 483,
+            "lastLine": 502,
+            "action": "Actual digital source readback on 2026-12-02 shows the same chapter II ending appended to chapters IV and V, starting mid-sentence. Exclusion retained; printed facsimile not examined.",
+            "duplicateVerifiedBy": "P002-U",
+            "duplicateOf": {
+              "chapter": 2,
+              "oldId": 3244680,
+              "firstLine": 487,
+              "lastLine": 506
+            },
+            "facsimileVerified": false
+          },
+          {
+            "chapter": 5,
+            "oldId": 3244683,
+            "firstLine": 441,
+            "lastLine": 460,
+            "action": "Actual digital source readback on 2026-12-02 shows the same chapter II ending appended to chapters IV and V, starting mid-sentence. Exclusion retained; printed facsimile not examined.",
+            "duplicateVerifiedBy": "P002-U",
+            "duplicateOf": {
+              "chapter": 2,
+              "oldId": 3244680,
+              "firstLine": 487,
+              "lastLine": 506
+            },
+            "facsimileVerified": false
+          },
+          {
+            "chapter": 8,
+            "oldId": 12806898,
+            "line": 241,
+            "action": "Source says accessible despite preceding narrative indicating ladder out of reach; retained source reading pending facsimile verification."
+          },
+          {
+            "chapter": 10,
+            "oldId": 3244690,
+            "lines": [
+              304,
+              311
+            ],
+            "action": "Apparent transcription errors praticable and lames interpreted in context; facsimile verification pending."
+          },
+          {
+            "chapter": 12,
+            "oldId": 3244693,
+            "lines": [
+              139,
+              145,
+              167,
+              188
+            ],
+            "action": "Apparent transcription errors interpreted in context; facsimile verification pending."
+          },
+          {
+            "chapter": 13,
+            "oldId": 3244694,
+            "lines": [
+              394,
+              438,
+              452
+            ],
+            "action": "Possible transcription errors, interpreted in context; facsimile verification pending."
+          },
+          {
+            "chapter": 17,
+            "oldId": 3244699,
+            "lines": [
+              181,
+              265,
+              286
+            ],
+            "action": "Apparent transcription errors interpreted in context; facsimile verification pending."
+          }
+        ],
+        "footnotes": 4,
+        "editorialFlags": [
+          {
+            "chapter": 11,
+            "lines": [
+              318
+            ],
+            "action": "Generalized rendering of restraint."
+          },
+          {
+            "chapter": 12,
+            "lines": [
+              274,
+              347
+            ],
+            "action": "Generalized rendering of restraint and execution preparations."
+          },
+          {
+            "chapter": 13,
+            "lines": [
+              258,
+              350
+            ],
+            "action": "Generalized rendering of restraint and amputation."
+          },
+          {
+            "chapter": 14,
+            "lines": [
+              165,
+              241,
+              323,
+              327
+            ],
+            "action": "Dance-name pun, historical racial terminology rendered neutrally, feu wordplay needs note."
+          },
+          {
+            "chapter": 15,
+            "lines": [
+              379,
+              396,
+              497,
+              500,
+              509,
+              513,
+              525,
+              543
+            ],
+            "action": "Historical derogatory Boche/Superboche rendered consistently; generalized restraint; preserve V. d’H wordplay."
+          },
+          {
+            "chapter": 16,
+            "lines": [
+              220,
+              221,
+              222,
+              223,
+              224,
+              225,
+              226,
+              227,
+              228,
+              229,
+              230,
+              231,
+              232,
+              233,
+              234
+            ],
+            "action": "All fifteen prophecy verses retained separately; prioritize sense and consistency over French rhyme. Historical narrative not independently verified."
+          },
+          {
+            "chapter": 17,
+            "lines": [
+              129,
+              132,
+              179,
+              218
+            ],
+            "action": "French rhyme clarification and some generalized renderings."
+          },
+          {
+            "chapter": 18,
+            "lines": [
+              226,
+              397,
+              398,
+              399,
+              403
+            ],
+            "action": "Some technical and self-injury details generalized; historical radium claims preserved as character dialogue with separate translator note."
+          },
+          {
+            "chapter": 2,
+            "lines": [
+              428,
+              471
+            ],
+            "action": "Source placement of initials conflicts with chapter I; existing abbreviated rendering of physical detail at line 471 retained pending final review."
+          },
+          {
+            "chapter": 3,
+            "lines": [
+              365
+            ],
+            "action": "Unusual French transcription mêla la serrure; retain existing sense pending facsimile verification."
+          },
+          {
+            "chapter": 4,
+            "lines": [
+              474
+            ],
+            "action": "Existing draft omits a physical detail of the fatal fall; retained pending final review."
+          },
+          {
+            "chapter": 5,
+            "lines": [
+              130,
+              156,
+              391
+            ],
+            "action": "Apparent Wikisource transcription errors partes, cratères, beau; existing contextual readings retained; printed facsimile pending."
+          },
+          {
+            "chapter": 6,
+            "lines": [
+              130
+            ],
+            "action": "Apparent Wikisource transcription error et des dieux; contextual reading retained; printed facsimile pending."
+          },
+          {
+            "chapter": 8,
+            "lines": [
+              241,
+              270
+            ],
+            "action": "Line 241: French says toujours accessible despite earlier inaccessibility; retain and compare printed facsimile. Line 270 abbreviated in existing draft; full fidelity remains to review."
+          },
+          {
+            "chapter": 9,
+            "lines": [
+              268
+            ],
+            "action": "Consider explanatory note on Bleus (Republican troops) at final editorial stage."
+          },
+          {
+            "chapter": 10,
+            "lines": [
+              304,
+              311
+            ],
+            "action": "Apparent digital transcription errors; contextual Greek retained pending printed facsimile."
+          },
+          {
+            "chapter": 11,
+            "lines": [
+              227,
+              283,
+              313
+            ],
+            "action": "Apparent digital transcription anomalies; contextual readings retained pending printed facsimile."
+          },
+          {
+            "chapter": 12,
+            "lines": [
+              139,
+              145,
+              167,
+              188,
+              347
+            ],
+            "action": "Digital transcription anomalies and abbreviated Greek at line 347; review against printed facsimile before certification."
+          },
+          {
+            "chapter": 13,
+            "lines": [
+              258,
+              394,
+              452
+            ],
+            "action": "Abbreviated Greek at 258; probable transcription errors at 394,452; facsimile review pending."
+          },
+          {
+            "chapter": 14,
+            "lines": [
+              323,
+              327
+            ],
+            "action": "Feu/feu pun adapted in existing Greek; revisit during final editorial review."
+          },
+          {
+            "chapter": 17,
+            "lines": [
+              215,
+              216
+            ],
+            "action": "Resolved in P002-R: plural flames and same place preserve the French textual variant; printed facsimile not inspected.",
+            "status": "resolved-digital-source"
+          },
+          {
+            "chapter": 18,
+            "lines": [
+              382,
+              410
+            ],
+            "action": "Preserve fictional historical scientific discourse; do not present as current medical guidance."
+          }
+        ],
+        "externalDraftComplete": true,
+        "canonicalCoverageReverified": false,
+        "editorialCertification": false,
+        "latestCompletionAudit": "P001-B",
+        "completionAuditPath": "data/translation-staging/R237-cercueils-chapter18.json",
+        "latestTranslationCorrectionPass": "P002-U",
+        "sectionsWithRecordedSourceComparison": 3,
+        "sourceComparedEntries": 338,
+        "nextReviewSection": "3–5 remaining passages",
+        "reviewEvidenceNote": "P002-U directly retrieved Wikisource excerpts for chapters III, IV and V and chapter II ending; confirmed specified passages, duplicate tails and revisions 3244681–3244683. Corrected 17 unique rows; structural verification of 647 rows. Not a complete bilingual review of these chapters. Prior P002-T 338-row review is a historical recorded claim, not independently revalidated in P002-U. No new canonical coverage.",
+        "verifiedSourceComparisonThisPass": {
+          "revision": "P002-T",
+          "entries": 338,
+          "sections": [
+            "prologue",
+            "01",
+            "2"
+          ],
+          "sourceOldIds": [
+            3244638,
+            3244641,
+            3244680
+          ],
+          "completeNarrativeLineInventoryMatched": true,
+          "facsimileVerified": false
+        },
+        "recordedReviewEntries": 3426,
+        "sectionsWithRecordedReview": 19,
+        "historicalClaimedComparisonEntries": 3088,
+        "latestStructuralAudit": {
+          "revision": "P002-U",
+          "sections": 19,
+          "files": 18,
+          "entries": 3426,
+          "empty": 0,
+          "duplicateSourceLineIdsWithinSections": 0,
+          "ordered": true,
+          "words": 83903,
+          "footnotes": 4,
+          "lastFullStructuralAudit": "P002-Q",
+          "changedFilesRechecked": 3
+        },
+        "latestTargetedSourceRevalidation": {
+          "revision": "P002-U",
+          "sections": [
+            {
+              "section": "3",
+              "path": "data/translation-staging/R222-cercueils-chapter03.json",
+              "entries": 219,
+              "words": 5551,
+              "blob": "f346c18a647196fcf5442c91924ff05ab26c8eb1",
+              "correctedLines": [
+                123,
+                135,
+                189,
+                201,
+                215,
+                342
+              ],
+              "source": "https://fr.wikisource.org/wiki/L%E2%80%99%C3%8Ele_aux_trente_cercueils/3",
+              "sourceOldId": 3244681,
+              "fullChapterVerified": false
+            },
+            {
+              "section": "4",
+              "path": "data/translation-staging/R223-cercueils-chapter04.json",
+              "entries": 215,
+              "words": 4277,
+              "blob": "32fcc70be57f34466943908ae9f156b5ef200bdc",
+              "correctedLines": [
+                121,
+                123,
+                137,
+                144,
+                176
+              ],
+              "source": "https://fr.wikisource.org/wiki/L%E2%80%99%C3%8Ele_aux_trente_cercueils/4",
+              "sourceOldId": 3244682,
+              "fullChapterVerified": false
+            },
+            {
+              "section": "5",
+              "path": "data/translation-staging/R224-cercueils-chapter05.json",
+              "entries": 213,
+              "words": 5879,
+              "blob": "fcb5e6a774db21c572e76ddd9dd8a62fbdd7b97b",
+              "correctedLines": [
+                128,
+                132,
+                133,
+                156,
+                428,
+                437
+              ],
+              "source": "https://fr.wikisource.org/wiki/L%E2%80%99%C3%8Ele_aux_trente_cercueils/5",
+              "sourceOldId": 3244683,
+              "fullChapterVerified": false
+            }
+          ],
+          "structuralEntries": 647,
+          "correctedEntries": 17,
+          "duplicateTailsVerified": 2,
+          "fullChaptersCertified": 0,
+          "facsimileVerified": false
+        },
+        "independentlyRevalidatedEntries": 338,
+        "independentlyRevalidatedSections": 3
+      }
+    },
+    "next": {
+      "work": "lupin/sholmes.json",
+      "action": "canonical-alignment-of-existing-draft",
+      "requiresCorpus": true,
+      "structureReconciliationCommit": "23f15f5aa5aa0c03693dbd95681fca2449d70971"
+    },
+    "note": "External-source rows are not canonical blocks. Do not increment alignedGreekBlocks without verified corpus replay.",
+    "deferredNext": {
+      "work": "lupin/triangle.json",
+      "chapter": 1
+    }
+  },
+  "passPolicy": {
+    "revision": "P001",
+    "date": "2026-11-30",
+    "sourceRevision": "R237",
+    "userPriority": "Finish existing partial translations first, then exclusively final literary editing of completed works. Do not start entirely untranslated books unless user explicitly changes priority.",
+    "phase": "complete-existing-and-verify",
+    "translationOnlyForExistingGaps": true,
+    "newUntranslatedWorksPaused": true,
+    "editorialOnlyAfterExistingPartialsResolved": true,
+    "storage": "GITHUB_ONLY",
+    "audit": {
+      "catalogEntries": 120,
+      "textFiles": 117,
+      "unstartedWithOriginal": [
+        {
+          "work": "lupin/triangle.json",
+          "title": "Το χρυσό τρίγωνο",
+          "canonicalBlocks": 3580
+        },
+        {
+          "work": "lupin/dents.json",
+          "title": "Τα δόντια της τίγρης",
+          "canonicalBlocks": 4457
+        },
+        {
+          "work": "lupin/813.json",
+          "title": "813",
+          "canonicalBlocks": 5758
+        }
+      ],
+      "catalogOnly": [
+        {
+          "id": "lupin/pont",
+          "title": "Η γέφυρα που καταρρέει"
+        },
+        {
+          "id": "lupin/peggy",
+          "title": "Η Πέγκι ξανασυναντά τον Αρσέν Λουπέν"
+        },
+        {
+          "id": "lupin/dernier",
+          "title": "Ο τελευταίος έρωτας του Αρσέν Λουπέν"
+        }
+      ],
+      "confirmedMissingNarrativeInStartedBooks": 0,
+      "confirmedMissingNarrativeQualification": "Based on R173/R180/R202/R237 recorded evidence; not proof of full canonical or edition coverage.",
+      "pendingIntegration": [
+        {
+          "work": "lupin/comtesse.json",
+          "status": "2767/2767 after pending recovery replay"
+        },
+        {
+          "work": "lupin/sholmes.json",
+          "status": "2526/2958 after pending recovery replay, remaining narrative draft R203–R205 (450 external rows, not equivalent to canonical blocks)"
+        },
+        {
+          "work": "lupin/bouchon.json",
+          "status": "13/13 chapters in external draft, 3192 rows"
+        },
+        {
+          "work": "lupin/cercueils.json",
+          "status": "18/18 chapters plus prologue in external draft, 3426 rows"
+        }
+      ],
+      "greekOnlySourceVerification": [
+        "classics/wells-beautiful-suit.json",
+        "classics/chesterton-chalk.json",
+        "classics/kafka-before-law.json",
+        "classics/dumas-three-musketeers-preface.json",
+        "classics/wells-time-machine-opening.json",
+        "classics/chesterton-blue-cross-opening.json",
+        "classics/dumas-musketeers-opening.json",
+        "classics/kafka-metamorphosis-opening.json"
+      ],
+      "uncertainFullEditionCoverage": [
+        "classics/wells-time-machine-opening.json",
+        "classics/chesterton-blue-cross-opening.json",
+        "classics/kafka-metamorphosis-opening.json"
+      ],
+      "limitations": [
+        "No current byte-level access to full pinned R180 corpus.",
+        "Canonical replay and external alignment outstanding. Historical Greek-only draft completeness claims require verification. Catalog-only originals and rights not established."
+      ]
+    },
+    "nextActions": [
+      "Replay R181–R202; verify all canonical IDs and hashes.",
+      "Align R203–R237 existing external drafts, translate actual uncovered passages only.",
+      "Verify eight Greek-only entries against complete eligible source; finish actual gaps in existing translations.",
+      "After resolving partials, run final literary editing only, per E002 scope; keep unstarted and catalog-only titles paused."
+    ],
+    "evidence": [
+      "data/translation-coverage-audit.json",
+      "data/translation-reconciliation-r173.json",
+      "data/transfer-certification-r180-final.json",
+      "data/application-integration-target.json",
+      "data/editorial-certification/E002-scope.json"
+    ],
+    "lastPass": {
+      "revision": "P002-V",
+      "date": "2026-12-02",
+      "scope": "Readback of all R181-R202 recovery packets and tested exact-source alignment proposal tool",
+      "recovery": {
+        "packets": 22,
+        "entries": 3189,
+        "works": {
+          "lupin/comtesse.json": 663,
+          "lupin/sholmes.json": 2526
+        },
+        "packetBlobShaMatched": 22,
+        "packetCountsMatched": 22,
+        "firstLastIdsMatched": 22,
+        "storedSourceRangeHashStringsMatched": 22,
+        "emptyGreekRows": 0,
+        "duplicateIdsWithinPackets": 0,
+        "sourceHashesIndependentlyRecomputed": false,
+        "canonicalReplayVerified": false
+      },
+      "alignmentPlanner": {
+        "path": "tools/plan_external_alignment.py",
+        "blob": "e64ec8b9fb15b0dd3e6bcc99b509bdb50216eea7",
+        "commit": "367e49738676c3261b40392fa99543794136e981",
+        "tests": "tools/test_plan_external_alignment.py",
+        "testBlob": "addc7c8a1957c2b7d4acd9eb305a2b77403a3abb",
+        "testCommit": "f274cdd20d10764cf62aa8500c8410cab267aa58",
+        "localSyntheticUnitTestsPassed": 9,
+        "localSyntheticUnitTestsFailed": 0,
+        "testedFilesGitBlobShaMatchedReadback": true,
+        "liveCorpusEndToEndTested": false,
+        "requiresPinnedArchiveAndIndependentSourceWitnesses": true,
+        "autoApply": false,
+        "canonicalAlignmentVerified": false
+      },
+      "newTranslations": 0,
+      "newCanonicalBlocks": 0,
+      "editorialCertification": false,
+      "nextAction": "Acquire pinned R180 bytes, replay R181–R202; assemble independently obtained source witnesses for the 7068 staged rows; run alignment planner and manually resolve differing segmentation, then certify verified mappings before applying."
+    },
+    "previousPasses": [
+      {
+        "revision": "P001-A",
+        "date": "2026-11-30",
+        "sourceRevision": "R237",
+        "recoveryReadback": {
+          "patches": 22,
+          "entries": 3189,
+          "expectedBlobMatches": 22,
+          "nonempty": true,
+          "uniqueIdsWithinEachPatch": true,
+          "chainParentsVerified": true,
+          "canonicalReplayVerified": false
+        },
+        "stagedReadback": {
+          "distinctFilesIncludingRecovery": 56,
+          "inventoryRecords": 57,
+          "matchedInventoryBlobHashes": 57,
+          "totalExistingEntriesIncludingRecovery": 10257,
+          "externalEntries": 7068,
+          "canonicalCoverageIncrement": 0
+        },
+        "sholmesStructure": {
+          "path": "data/translation-staging/R206-sholmes-review.json",
+          "commit": "23f15f5aa5aa0c03693dbd95681fca2449d70971",
+          "candidateNoteAnchors": 2,
+          "heading": 1,
+          "sectionBreaks": 6,
+          "numberingConflict": 1,
+          "canonicalVerificationPending": true
+        },
+        "corpusAccess": {
+          "exporterCommit": "b223c6eddf8d9319f06d5d8bd9d5fbdf47931c01",
+          "workflowCommit": "f1f527260aaf8cd00029fc82bcef69a4ba970817",
+          "runId": 46398436742,
+          "status": "completed",
+          "conclusion": "failure",
+          "jobId": 141778318335,
+          "stepsReported": null,
+          "logsUrl": null,
+          "rootCauseConfirmed": false,
+          "exportVerified": false
+        },
+        "libraryRecovery": {
+          "historicalR109": "PGK_SOURCE.zip not found via exact title search",
+          "olderArchives": "three older archives denied raw-byte materialization",
+          "temporaryFiles": "materialized three files; confirmed cover assets not literary corpus"
+        },
+        "newTranslations": 0,
+        "editorialOnlyGateOpen": false,
+        "blocker": "Actual pinned R180 archive bytes are inaccessible; GitHub workflow failed before reporting steps. Do not count staged rows as aligned canonical or begin unstarted titles.",
+        "next": "Obtain verified canonical archive access; reconcile existing partials; use R206 footnote anchor candidates, check original hashes and pre-existing notes before insertion."
+      },
+      {
+        "revision": "P001-B",
+        "date": "2026-11-30",
+        "sourceRevision": "R237",
+        "scope": "complete existing partials and verify external text coverage; no new titles; no final certification",
+        "results": [
+          {
+            "work": "lupin/sholmes.json",
+            "entries": 450,
+            "corrections": 8,
+            "missingExternalLines": 0,
+            "commit": "c70b6cecf554e11ae3517b8add0a4b164c3cd34b",
+            "path": "data/translation-staging/R206-sholmes-review.json",
+            "newTextBlocks": 0,
+            "canonicalAlignmentVerified": false,
+            "blob": "71ccea13ab997068236bcc7805a536a76efe05c4"
+          },
+          {
+            "work": "lupin/cercueils.json",
+            "chapter": 18,
+            "entries": 229,
+            "corrections": 3,
+            "missingExternalLines": 0,
+            "commit": "9d1187046e0d41e2a07574b3620148cdd4647453",
+            "path": "data/translation-staging/R237-cercueils-chapter18.json",
+            "newTextBlocks": 0,
+            "canonicalAlignmentVerified": false,
+            "blob": "eb7fab718c8151aeac1849a1a6910c7a36034c8e"
+          },
+          {
+            "work": "lupin/comtesse.json",
+            "chapter": "epilogue",
+            "entries": 27,
+            "corrections": 0,
+            "missingExternalLines": 0,
+            "recoveryMapping": 23,
+            "footnoteAnchorCandidates": 2,
+            "commit": "d93609447117f595abba6ca7740eb0e7465368ec",
+            "path": "data/translation-candidates/R183-comtesse-epilogue.json",
+            "newTextBlocks": 0,
+            "canonicalAlignmentVerified": false,
+            "blob": "5c6e5f8b00b32e9ca0e7d158863a99029e098f76"
+          }
+        ],
+        "externalEntriesChecked": 706,
+        "corrections": 11,
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "corpusAccess": {
+          "completionBranchesFound": 0,
+          "mainIndex": "404",
+          "previousRunId": 46398436742,
+          "previousRunConclusion": "failure"
+        },
+        "blocker": "Pinned R180 corpus inaccessible. External completeness does not establish exact canonical alignment.",
+        "next": "Obtain canonical source access, resolve 432 remaining Sholmes canonical blocks from checked external draft; reconcile other three existing drafts and check Greek-only entries. Preserve deferred unstarted titles."
+      },
+      {
+        "revision": "P001-C",
+        "date": "2026-11-30",
+        "sourceRevision": "R237",
+        "scope": "Permanent full text materialization; correction of prophecy in existing translation",
+        "materialization": {
+          "script": "tools/materialize_text_corpus.py",
+          "scriptCommit": "20228ee3720abc4f656be6a2338a0acba1ca5f19",
+          "workflow": ".github/workflows/materialize-text-corpus.yml",
+          "workflowCommit": "cb54a663bc9a6497b23164bdd6ae93e59490dbc1",
+          "runId": 46402685936,
+          "status": "completed",
+          "conclusion": "failure",
+          "jobId": 141792936429,
+          "steps": null,
+          "logs": "BlobNotFound",
+          "r180BranchVerified": false,
+          "r202BranchVerified": false,
+          "expectedRawTextFiles": 129,
+          "expectedBaseSourceBlocks": 128943,
+          "expectedBaseAligned": 105239,
+          "expectedRecoveredAligned": 108428,
+          "independentScript": "tools/publish_text_corpus.sh",
+          "independentScriptCommit": "91b3d2cdae5d64e786f11069fe4b3eb5e023243b",
+          "runtimeVerified": false
+        },
+        "oldArtifact": {
+          "id": 15198760117,
+          "downloaded": true,
+          "unpacked": true,
+          "sourceArchiveEntries": 224,
+          "containsCanonicalCorpus": false
+        },
+        "corrections": {
+          "work": "lupin/cercueils.json",
+          "count": 4,
+          "files": [
+            {
+              "revision": "R235",
+              "commit": "12bf6e19347346939c83b0b1ee242cfd5e936f37",
+              "blob": "5af2b07bdfd65b9957aeb3ca0efd0b8b499d1985",
+              "words": 4733,
+              "lines": [
+                233,
+                234,
+                243
+              ]
+            },
+            {
+              "revision": "R236",
+              "commit": "20a948ae217ffb2abf4a9822af1d7fdd4a2dbca5",
+              "blob": "9a4f8335da18573c3ba37047bd26ee38eabc4948",
+              "words": 5142,
+              "lines": [
+                221
+              ]
+            }
+          ],
+          "reason": "Restore meaning of volée aux Barbares du Nord and vie ou mort against Wikisource 1919 chapters XVI and XVII"
+        },
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "editorialOnlyGateOpen": false,
+        "canonicalReplayVerified": false,
+        "next": "Run authenticated full text materialization via GitHub Actions when operational or the independent Codespaces script; verify branch manifests before using canonical data. No new titles."
+      },
+      {
+        "revision": "P001-D",
+        "date": "2026-11-30",
+        "sourceRevision": "R237",
+        "scope": "recover historical bilingual records directly from Git objects, without rerunning failed workflows or creating new translations",
+        "historicalRecovery": {
+          "index": "data/recovered-history/index.json",
+          "indexCommit": "aee5c3b8a8d364e23072b6c02503bca4ec156d53",
+          "indexBlob": "91742fba0af9cc1c3f6855b44a4139bfbf4aa2d5",
+          "sourceBlob": "342c3e05d07cb46ee651e9ab8f9ae74128804e90",
+          "commits": [
+            "e0c400ce95d505f4a4e1a46ca41a479c8ceeed4b",
+            "92846453d90664c170c842f10dba1950cbe5b5f4",
+            "0126c63019899fc29f1964b45486013d051cae45"
+          ],
+          "totalRows": 5256,
+          "pairedRows": 4151,
+          "greekOnlyRows": 1105,
+          "previousCorrections": 238,
+          "verifiedFiles": 73,
+          "fullHistoricalPairedWorks": [
+            "lupin/retour.json",
+            "lupin/theatre.json"
+          ],
+          "canonicalAlignmentVerified": false,
+          "editorialCertification": false
+        },
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "fullArchiveMaterialized": false,
+        "next": "Continue actual partial-work completion before final editorial-only passes. Use recovered historical pairs as historical evidence, not as the current R180/R202 canonical corpus. Preserve paused unstarted titles."
+      },
+      {
+        "revision": "P001-H",
+        "date": "2026-11-30",
+        "scope": "Correct existing Sholmes remaining staged translation against current public French text; no new titles",
+        "work": "lupin/sholmes.json",
+        "path": "data/translation-staging/R204-wikisource-draft.json",
+        "checkedEntries": 52,
+        "correctedEntries": 18,
+        "correctionCommit": "e2f972b300b3adc5640e420aae0cf0e84265b216",
+        "reviewCommit": "8fe8ae6d3f0fd6d0869129d3017327b6c2365d39",
+        "sourceVersion": "live Wikisource; pinned oldid unavailable",
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false
+      },
+      {
+        "revision": "P001-I",
+        "date": "2026-11-30",
+        "scope": "Source-checked corrections to existing Sholmes remaining staged narrative after backup",
+        "work": "lupin/sholmes.json",
+        "path": "data/translation-staging/R204-wikisource-draft.json",
+        "checkedEntries": 50,
+        "correctedEntries": 20,
+        "correctionCommit": "579d574ddc376382ed526f9f277b95f0cb1726aa",
+        "reviewCommit": "169c5f366185e445dc5b511ecadd6a27278ed0fe",
+        "backup": {
+          "branch": "backup/2026-11-30-pre-P001-I",
+          "sha": "1269b33aa37bee796dea6fce0ade5c221f523b91"
+        },
+        "sourceVersion": "live 1908 Wikisource; pinned oldid unavailable",
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false
+      },
+      {
+        "revision": "P001-J",
+        "date": "2026-11-30",
+        "scope": "Compare existing Sholmes staged translation to live French edition; revise meaning and dialogue",
+        "work": "lupin/sholmes.json",
+        "path": "data/translation-staging/R205-wikisource-draft.json",
+        "checkedEntries": 55,
+        "correctedEntries": 21,
+        "correctionCommit": "a9d9ead7dc3d6d0dfd2d00461b4e8175c4a5e906",
+        "reviewCommit": "950d664a889923fff0b630d927145ef9f3b94540",
+        "sourceVersion": "live 1908 Wikisource; pinned oldid unavailable",
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "nextSourceLine": 5135
+      },
+      {
+        "revision": "P001-K",
+        "date": "2026-11-30",
+        "scope": "Compare staged Sholmes interrogation and revelation with public French edition",
+        "work": "lupin/sholmes.json",
+        "path": "data/translation-staging/R205-wikisource-draft.json",
+        "checkedEntries": 65,
+        "correctedEntries": 31,
+        "correctionCommit": "0fdadde0a178fe7db404eb639cc467825ed0153a",
+        "reviewCommit": "4975818afe8bf45a213a03d347b777e96fc3154b",
+        "sourceVersion": "live 1908 Wikisource; pinned oldid not checked",
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "nextSourceLine": 5243
+      },
+      {
+        "revision": "P001-L",
+        "date": "2026-11-30",
+        "scope": "Compare staged Sholmes ending to French 1908 edition through FIN",
+        "work": "lupin/sholmes.json",
+        "path": "data/translation-staging/R205-wikisource-draft.json",
+        "checkedEntries": 103,
+        "correctedEntries": 31,
+        "correctionCommit": "e814b036eacd1e23ae8fb6530ae3b43425c9cb05",
+        "reviewCommit": "dc1e33c9f8fc20c5c5e07ec2b9a99315b6eb75d4",
+        "sourceVersion": "Wikisource displayed permalink oldid=14252288",
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "nextSourceLine": null,
+        "nextAction": "Review remaining staged discrepancies or recover canonical base before integration"
+      },
+      {
+        "revision": "P001-M",
+        "date": "2026-11-30",
+        "scope": "Compare staged Bouchon chapter one opening against 1912 French edition",
+        "work": "lupin/bouchon.json",
+        "path": "data/translation-staging/R207-bouchon-chapter01.json",
+        "checkedEntries": 80,
+        "correctedEntries": 31,
+        "correctionCommit": "e00c5aabd9bf73de44017b6053d4a4f44693a7c4",
+        "reviewCommit": "aa72e6b5b160235988acf3cebf439539f05875af",
+        "sourceVersion": "Wikisource current text; permalink 9918646 cross-checked opening",
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "nextSourceLine": 259
+      },
+      {
+        "revision": "P001-N",
+        "date": "2026-11-30",
+        "scope": "Finish staged Bouchon chapter one comparison to French original",
+        "work": "lupin/bouchon.json",
+        "path": "data/translation-staging/R207-bouchon-chapter01.json",
+        "checkedEntries": 165,
+        "correctedEntries": 51,
+        "correctionCommit": "182496ee8955981ba1e7a5da668f0e6e902fab28",
+        "reviewCommit": "94a2a06e33f30343c03b452739d68259d77db3b3",
+        "sourceVersion": "Live Wikisource; page footer oldid 9918646",
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "nextChapter": 2,
+        "nextPath": "data/translation-staging/R208-bouchon-chapter02.json"
+      },
+      {
+        "revision": "P001-O",
+        "date": "2026-11-30",
+        "scope": "Compare staged Bouchon chapter two opening to displayed French text",
+        "work": "lupin/bouchon.json",
+        "path": "data/translation-staging/R208-bouchon-chapter02.json",
+        "checkedEntries": 65,
+        "correctedEntries": 26,
+        "correctionCommit": "8b5d514324ebf2c0ed6c0aeff45a1eaf7ec1aa7f",
+        "reviewCommit": "c16e7e9edc32686cbeda5f87745caef9f0063fd8",
+        "sourceVersion": "Live Wikisource; pinned edition not separately verified",
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "nextChapter": 2,
+        "nextSourceLine": 217
+      },
+      {
+        "revision": "P001-P",
+        "date": "2026-11-30",
+        "scope": "Finish staged Bouchon chapter two comparison to French original",
+        "work": "lupin/bouchon.json",
+        "path": "data/translation-staging/R208-bouchon-chapter02.json",
+        "checkedEntries": 159,
+        "correctedEntries": 41,
+        "correctionCommit": "55fb6c4cc8f7252ebe325949fe9b64a775102add",
+        "reviewCommit": "729c785dc0f60018bf95a75a034fd1e3e5002719",
+        "sourceVersion": "Live Wikisource; footer oldid 12805724",
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "nextChapter": 3,
+        "nextPath": "data/translation-staging/R209-bouchon-chapter03.json"
+      },
+      {
+        "revision": "P001-Q",
+        "date": "2026-11-30",
+        "scope": "Compare staged Bouchon chapter three opening and private visits to displayed French text",
+        "work": "lupin/bouchon.json",
+        "path": "data/translation-staging/R209-bouchon-chapter03.json",
+        "checkedEntries": 144,
+        "correctedEntries": 41,
+        "correctionCommit": "d5388907e251d74c1c6722f03860c20fe037a035",
+        "reviewCommit": "44e4ffee772988c25cd9a4c78321fb3441536e9b",
+        "sourceVersion": "Live Wikisource; pinned edition not separately verified",
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "nextChapter": 3,
+        "nextSourceLine": 358
+      },
+      {
+        "revision": "P001-R",
+        "date": "2026-11-30",
+        "scope": "Finish staged Bouchon chapter three comparison to French original",
+        "work": "lupin/bouchon.json",
+        "path": "data/translation-staging/R209-bouchon-chapter03.json",
+        "checkedEntries": 106,
+        "correctedEntries": 37,
+        "correctionCommit": "baaba4871f4dfaee62850377861e4ddb2ee1f304",
+        "reviewCommit": "5d3e81f08c292494a4c33b7258c9c6c9f1e93fe4",
+        "sourceVersion": "Live Wikisource; footer oldid 12805732",
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "nextChapter": 4,
+        "nextPath": "data/translation-staging/R210-bouchon-chapter04.json"
+      },
+      {
+        "revision": "P001-S",
+        "date": "2026-11-30",
+        "scope": "Review all staged Bouchon chapter four entries against French original",
+        "work": "lupin/bouchon.json",
+        "path": "data/translation-staging/R210-bouchon-chapter04.json",
+        "checkedEntries": 186,
+        "correctedEntries": 46,
+        "correctionCommit": "39d48345b71ce7205f48ca28b4a835afbda884ee",
+        "reviewCommit": "22f00e13ffe9f10b6e412aba28d0c56bb1d1e324",
+        "sourceVersion": "Live Wikisource; footer oldid 9919009",
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "nextChapter": 5,
+        "nextPath": "data/translation-staging/R211-bouchon-chapter05.json"
+      },
+      {
+        "revision": "P001-T",
+        "date": "2026-11-30",
+        "scope": "Compare staged Bouchon chapter five opening to French original",
+        "work": "lupin/bouchon.json",
+        "path": "data/translation-staging/R211-bouchon-chapter05.json",
+        "checkedEntries": 100,
+        "correctedEntries": 26,
+        "correctionCommit": "331c84e2ece34a7f5bf3a573ba6dc354225872e4",
+        "reviewCommit": "56506b5de7c6b85f0d1d1d56eb4d669db352a978",
+        "sourceVersion": "Live Wikisource; pinned oldid not separately checked",
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "nextChapter": 5,
+        "nextSourceLine": 278
+      },
+      {
+        "revision": "P001-U",
+        "date": "2026-11-30",
+        "scope": "Finish staged Bouchon chapter five comparison to French original",
+        "work": "lupin/bouchon.json",
+        "path": "data/translation-staging/R211-bouchon-chapter05.json",
+        "checkedEntries": 167,
+        "correctedEntries": 36,
+        "correctionCommit": "74f499634ec2b453077d5a288654e4c463004238",
+        "reviewCommit": "b9f270024390843d6962f6a3726552502718208b",
+        "sourceVersion": "Live Wikisource; footer oldid 9919300",
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "nextChapter": 6,
+        "nextPath": "data/translation-staging/R212-bouchon-chapter06.json"
+      },
+      {
+        "revision": "P001-V",
+        "date": "2026-12-01",
+        "scope": "Compare staged Bouchon chapter six opening against displayed French source",
+        "work": "lupin/bouchon.json",
+        "path": "data/translation-staging/R212-bouchon-chapter06.json",
+        "checkedEntries": 172,
+        "correctedEntries": 22,
+        "correctionCommit": "8acd22c7143f92b506282faf56f5bc94208ec44b",
+        "reviewCommit": "e04b78da5387b6a8c012e493760da04ca5fa31ee",
+        "sourceVersion": "Live Wikisource displayed lines 120–409; pinned oldid not separately checked",
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "nextChapter": 6,
+        "nextSourceLine": 410
+      },
+      {
+        "revision": "P001-W",
+        "date": "2026-12-01",
+        "scope": "Finish staged Bouchon chapter six comparison to French original",
+        "work": "lupin/bouchon.json",
+        "path": "data/translation-staging/R212-bouchon-chapter06.json",
+        "checkedEntries": 132,
+        "correctedEntries": 34,
+        "correctionCommit": "5718b8274687e55458c237a183bb6b1503ce3567",
+        "reviewCommit": "0fe5c578f862db1f24c62bd26d5879faf8b499e0",
+        "sourceVersion": "Live Wikisource displayed lines 410–615; footer confirms oldid 9919938",
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "nextChapter": 7,
+        "nextPath": "data/translation-staging/R213-bouchon-chapter07.json"
+      },
+      {
+        "revision": "P001-X",
+        "date": "2026-12-01",
+        "scope": "Review all staged Bouchon chapter seven entries against displayed French source",
+        "work": "lupin/bouchon.json",
+        "path": "data/translation-staging/R213-bouchon-chapter07.json",
+        "checkedEntries": 190,
+        "correctedEntries": 40,
+        "correctionCommit": "d2af5bd37c149fc5acee1ca7dbae0b2e804fb1ea",
+        "reviewCommit": "78f3b1ed23cfcb6ea502e57e83d9b71567cd0dc9",
+        "sourceVersion": "Live Wikisource displayed lines 120–415; footer identifies oldid 9920131",
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "nextChapter": 8,
+        "nextPath": "data/translation-staging/R214-bouchon-chapter08.json"
+      },
+      {
+        "revision": "P001-Y",
+        "date": "2026-12-01",
+        "scope": "Review chapter eight against verified Wikisource edition",
+        "work": "lupin/bouchon.json",
+        "path": "data/translation-staging/R214-bouchon-chapter08.json",
+        "checkedEntries": 204,
+        "correctedEntries": 40,
+        "correctionCommit": "ff9c2a57366e45d4f1a3a91b45a65e170d5977f4",
+        "reviewCommit": "e2a7dfcbe2769f9018666f29b9d51e97c5d27195",
+        "sourceVersion": "Wikisource displayed lines 120–451; oldid 9920293 verified",
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "nextChapter": 9,
+        "nextPath": "data/translation-staging/R215-bouchon-chapter09.json"
+      },
+      {
+        "revision": "P001-Z",
+        "date": "2026-12-01",
+        "scope": "Review chapter nine against retrieved French Wikisource text",
+        "work": "lupin/bouchon.json",
+        "path": "data/translation-staging/R215-bouchon-chapter09.json",
+        "checkedEntries": 271,
+        "correctedEntries": 41,
+        "correctionCommit": "5460617fc8743128c52b4aad9015c058f22502c5",
+        "reviewCommit": "8d11a4dd90b56d0984d975e2449096071f3e0713",
+        "sourceVersion": "Wikisource displayed lines 120–575; footer oldid 9920766",
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "nextChapter": 10,
+        "nextPath": "data/translation-staging/R216-bouchon-chapter10.json"
+      },
+      {
+        "revision": "P002-A",
+        "date": "2026-12-01",
+        "scope": "Review chapter ten against retrieved French Wikisource text",
+        "work": "lupin/bouchon.json",
+        "path": "data/translation-staging/R216-bouchon-chapter10.json",
+        "checkedEntries": 176,
+        "correctedEntries": 31,
+        "correctionCommit": "9d143572fb52babe904d598a5fea6d82031c70f5",
+        "reviewCommit": "3d2fbc11d099897c12767182cf60a4cbc8612932",
+        "sourceVersion": "Retrieved Wikisource lines 120–400, footer oldid 9921218",
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "nextChapter": 11,
+        "nextPath": "data/translation-staging/R217-bouchon-chapter11.json"
+      },
+      {
+        "revision": "P002-B",
+        "date": "2026-12-01",
+        "scope": "Review chapter eleven Greek draft against retrieved French Wikisource text",
+        "work": "lupin/bouchon.json",
+        "path": "data/translation-staging/R217-bouchon-chapter11.json",
+        "checkedEntries": 318,
+        "correctedEntries": 25,
+        "correctionCommit": "ce1700184afefdd7b9977e27da39da2d8c8d2408",
+        "reviewCommit": "8c1076b197cb21b1dbca55d04cdfae72f1620819",
+        "sourceVersion": "Wikisource lines 120–659, footer oldid 9922199 independently read",
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "nextChapter": 12,
+        "nextPath": "data/translation-staging/R218-bouchon-chapter12.json"
+      },
+      {
+        "revision": "P002-C",
+        "date": "2026-12-01",
+        "scope": "Review last two staged Bouchon chapters, restore omitted prose in chapter thirteen, and verify all thirteen staged chapter files",
+        "work": "lupin/bouchon.json",
+        "paths": [
+          "data/translation-staging/R218-bouchon-chapter12.json",
+          "data/translation-staging/R219-bouchon-chapter13.json"
+        ],
+        "checkedEntries": 557,
+        "correctedEntries": 65,
+        "correctionCommits": [
+          "f7e91b528d976e17afc3e812179c2ff6356d6a28",
+          "de6ebabd12970ce59da1306b4af2f05e0e7d6bac"
+        ],
+        "reviewCommit": "54c42672f5d852e4012cc70b4d1fe071cdc9ea10",
+        "sourceVersion": "Wikisource displayed French text, footer oldids 9922322 and 9922609 verified",
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "restoredOmittedTextInExistingRows": true,
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "verifiedStagedFiles": 13,
+        "verifiedStagedEntries": 3192,
+        "nextPriority": "Canonical alignment and integration of partially translated works; no new work counted until verified against canonical source",
+        "nextDraftWork": "lupin/cercueils.json",
+        "note": "Full recorded Bouchon draft-review coverage is not independent certification; earlier source claims have not been independently revalidated."
+      },
+      {
+        "revision": "P002-D",
+        "date": "2026-12-01",
+        "scope": "Compare Cercueils prologue and first chapter against live Wikisource 1919 text and verify exact narrative-line inventory",
+        "work": "lupin/cercueils.json",
+        "path": "data/translation-staging/R220-cercueils-prologue-chapter01.json",
+        "checkedEntries": 110,
+        "correctedEntries": 21,
+        "correctionCommit": "a4ee186a1155e8353bcc8ffd9cfe9e5f1fbc62f7",
+        "sourceVersions": [
+          3244638,
+          3244641
+        ],
+        "sourceLineInventoryMatched": true,
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "nextChapter": 2,
+        "nextPath": "data/translation-staging/R221-cercueils-chapter02.json"
+      },
+      {
+        "revision": "P002-E",
+        "date": "2026-12-01",
+        "scope": "Review Cercueils chapter two against retrieved French Wikisource text and match narrative-line inventory",
+        "work": "lupin/cercueils.json",
+        "path": "data/translation-staging/R221-cercueils-chapter02.json",
+        "checkedEntries": 228,
+        "correctedEntries": 29,
+        "correctionCommit": "a7d0281c90a089a071083eb888acd88f98013e60",
+        "sourceVersion": 3244680,
+        "sourceLineInventoryMatched": true,
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "nextChapter": 3,
+        "nextPath": "data/translation-staging/R222-cercueils-chapter03.json"
+      },
+      {
+        "revision": "P002-F",
+        "date": "2026-12-01",
+        "scope": "Review Cercueils chapter three against retrieved Wikisource text",
+        "work": "lupin/cercueils.json",
+        "path": "data/translation-staging/R222-cercueils-chapter03.json",
+        "checkedEntries": 219,
+        "correctedEntries": 26,
+        "correctionCommit": "471fd9fd20c21d5d048055255f7417c3e6adacc3",
+        "sourceVersion": 3244681,
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "nextChapter": 4,
+        "nextPath": "data/translation-staging/R223-cercueils-chapter04.json"
+      },
+      {
+        "revision": "P002-G",
+        "date": "2026-12-01",
+        "scope": "Review chapter four against retrieved French Wikisource text; confirm previously excluded duplicated chapter II tails in chapters IV and V",
+        "work": "lupin/cercueils.json",
+        "path": "data/translation-staging/R223-cercueils-chapter04.json",
+        "checkedEntries": 215,
+        "correctedEntries": 30,
+        "correctionCommit": "8f2d9437b2a00d2e07e816410e843f090ca6bc35",
+        "metadataCommit": "0bdefede42329f22af4e3ae5da4cc1ab6a28e3e1",
+        "sourceVersions": [
+          3244682,
+          3244683,
+          3244680
+        ],
+        "duplicateTailsVerified": [
+          4,
+          5
+        ],
+        "facsimileVerified": false,
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "nextChapter": 5,
+        "nextPath": "data/translation-staging/R224-cercueils-chapter05.json"
+      },
+      {
+        "revision": "P002-H",
+        "date": "2026-12-01",
+        "scope": "Review chapter five against displayed French Wikisource text, retain previous duplicate-tail exclusion",
+        "work": "lupin/cercueils.json",
+        "path": "data/translation-staging/R224-cercueils-chapter05.json",
+        "checkedEntries": 213,
+        "correctedEntries": 30,
+        "correctionCommit": "768b86a491317904cd1cfc4fa8f1e12469362df7",
+        "sourceVersion": 3244683,
+        "facsimileVerified": false,
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "nextChapter": 6,
+        "nextPath": "data/translation-staging/R225-cercueils-chapter06.json"
+      },
+      {
+        "revision": "P002-I",
+        "date": "2026-12-01",
+        "scope": "Review chapter six against retrieved French Wikisource text; exact narrative-line inventory match; earlier passes not independently revalidated",
+        "work": "lupin/cercueils.json",
+        "path": "data/translation-staging/R225-cercueils-chapter06.json",
+        "checkedEntries": 163,
+        "correctedEntries": 24,
+        "correctionCommit": "5bb02aa3bb9b0abdf781718ec3aa9d6fffb43742",
+        "sourceVersion": 3244684,
+        "sourceLineInventoryMatched": true,
+        "facsimileVerified": false,
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "nextChapter": 7,
+        "nextPath": "data/translation-staging/R226-cercueils-chapter07.json"
+      },
+      {
+        "revision": "P002-J",
+        "date": "2026-12-01",
+        "scope": "Compare chapter seven to retrieved French Wikisource text; exact narrative-line inventory match; earlier passes not independently revalidated",
+        "work": "lupin/cercueils.json",
+        "path": "data/translation-staging/R226-cercueils-chapter07.json",
+        "checkedEntries": 166,
+        "correctedEntries": 20,
+        "correctionCommit": "8d05ed1d97d898b6e43e01dfa4302c5971d076d7",
+        "sourceVersion": 3244686,
+        "sourceLineInventoryMatched": true,
+        "facsimileVerified": false,
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "nextChapter": 8,
+        "nextPath": "data/translation-staging/R227-cercueils-chapter08.json"
+      },
+      {
+        "revision": "P002-K",
+        "date": "2026-12-01",
+        "scope": "Compare chapter eight to retrieved French Wikisource text; exact narrative-line inventory and footnote anchor verification; earlier passes not independently revalidated",
+        "work": "lupin/cercueils.json",
+        "path": "data/translation-staging/R227-cercueils-chapter08.json",
+        "checkedEntries": 173,
+        "checkedFootnotes": 1,
+        "correctedEntries": 19,
+        "correctionCommit": "b02e51afc2dd598c7f2902325c07b35a54fb8300",
+        "sourceVersion": 12806898,
+        "sourceLineInventoryMatched": true,
+        "facsimileVerified": false,
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "nextChapter": 9,
+        "nextPath": "data/translation-staging/R228-cercueils-chapter09.json"
+      },
+      {
+        "revision": "P002-L",
+        "date": "2026-12-01",
+        "scope": "Directly compare chapter nine with retrieved French Wikisource text, restore omitted meaning, verify narrative line inventory",
+        "work": "lupin/cercueils.json",
+        "path": "data/translation-staging/R228-cercueils-chapter09.json",
+        "checkedEntries": 155,
+        "correctedEntries": 16,
+        "correctionCommit": "f89384d54d35094403892b08eecf1fe17c0675d0",
+        "sourceVersion": 3244689,
+        "sourceLineInventoryMatched": true,
+        "facsimileVerified": false,
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "restoredOmissionLines": [
+          251
+        ],
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "nextChapter": 10,
+        "nextPath": "data/translation-staging/R229-cercueils-chapter10.json"
+      },
+      {
+        "revision": "P002-M",
+        "date": "2026-12-01",
+        "scope": "Compare chapter ten against retrieved French Wikisource edition and verify narrative inventory",
+        "work": "lupin/cercueils.json",
+        "path": "data/translation-staging/R229-cercueils-chapter10.json",
+        "checkedEntries": 202,
+        "correctedEntries": 13,
+        "correctionCommit": "edc116e44c61733e8bec5f6056974259179c8cc3",
+        "sourceVersion": 3244690,
+        "sourceLineInventoryMatched": true,
+        "facsimileVerified": false,
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "nextChapter": 11,
+        "nextPath": "data/translation-staging/R230-cercueils-chapter11.json"
+      },
+      {
+        "revision": "P002-N",
+        "date": "2026-12-01",
+        "scope": "Compare chapter XI to actually retrieved French Wikisource text, restore omitted detail and proofread",
+        "work": "lupin/cercueils.json",
+        "path": "data/translation-staging/R230-cercueils-chapter11.json",
+        "checkedEntries": 150,
+        "correctedEntries": 15,
+        "correctionCommit": "acec46f426afe2bf058bc2d9a2e9a5dcc7133d09",
+        "sourceVersion": 3244692,
+        "sourceLineInventoryMatched": true,
+        "facsimileVerified": false,
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "restoredOmissionLines": [
+          318
+        ],
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "nextChapter": 12,
+        "nextPath": "data/translation-staging/R231-cercueils-chapter12.json"
+      },
+      {
+        "revision": "P002-O",
+        "date": "2026-12-02",
+        "scope": "Compare chapter XII against actually retrieved Wikisource revision 3244693; correct Greek and preserve source line inventory",
+        "work": "lupin/cercueils.json",
+        "path": "data/translation-staging/R231-cercueils-chapter12.json",
+        "checkedEntries": 225,
+        "correctedEntries": 21,
+        "correctionCommit": "64dba316ce41dcf617573777e0393caade7fedd9",
+        "sourceVersion": 3244693,
+        "sourceLineInventoryMatched": true,
+        "facsimileVerified": false,
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "restoredOmissionLines": [
+          274
+        ],
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "nextChapter": 13,
+        "nextPath": "data/translation-staging/R232-cercueils-chapter13.json"
+      },
+      {
+        "revision": "P002-P",
+        "date": "2026-12-02",
+        "scope": "Review chapters XIII–XIV against actually retrieved French Wikisource; preserve IDs and validate stored entries",
+        "work": "lupin/cercueils.json",
+        "checkedEntries": 435,
+        "correctedEntries": 36,
+        "chapters": [
+          {
+            "chapter": "13",
+            "path": "data/translation-staging/R232-cercueils-chapter13.json",
+            "blob": "50cf1b42782e13ba73b14a2625eab19e56cd96b1",
+            "entries": 221,
+            "corrected": 19,
+            "words": 4272,
+            "empty": 0,
+            "unique": 221
+          },
+          {
+            "chapter": "14",
+            "path": "data/translation-staging/R233-cercueils-chapter14.json",
+            "blob": "b9e85764c7ddb9814aacf604df22dce6500dd4eb",
+            "entries": 214,
+            "corrected": 17,
+            "words": 4659,
+            "empty": 0,
+            "unique": 214
+          }
+        ],
+        "correctionCommits": [
+          "8a95f92a9379555b5dad8e70b680402eb63adb4a",
+          "9a0c8fac0046b802def4e345f76303c371c294e2"
+        ],
+        "sourceVersions": [
+          3244694,
+          3244695
+        ],
+        "facsimileVerified": false,
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "nextChapter": 15,
+        "nextPath": "data/translation-staging/R234-cercueils-chapter15.json",
+        "additionalVerification": "Bouchon chapter XIII line 240 directly read at Wikisource; previously restored passage corresponds to original. No general recertification."
+      },
+      {
+        "revision": "P002-Q",
+        "date": "2026-12-02",
+        "scope": "Review XV–XVIII; audit all staged sections; distinguish historical comparison claims from verified current pass",
+        "work": "lupin/cercueils.json",
+        "checkedEntries": 772,
+        "checkedFootnotes": 3,
+        "correctedEntries": 94,
+        "chapters": [
+          {
+            "chapter": "15",
+            "path": "data/translation-staging/R234-cercueils-chapter15.json",
+            "blob": "fbad52c3d349ea88b9a22e609c8e503395d5bf30",
+            "entries": 274,
+            "corrected": 27,
+            "words": 6009,
+            "empty": 0,
+            "unique": 274,
+            "footnotes": 2
+          },
+          {
+            "chapter": "16",
+            "path": "data/translation-staging/R235-cercueils-chapter16.json",
+            "blob": "cabe3ff9c43c3b00bcffc5a00e91282b40d7fbea",
+            "entries": 111,
+            "corrected": 20,
+            "words": 4743,
+            "empty": 0,
+            "unique": 111,
+            "footnotes": 0
+          },
+          {
+            "chapter": "17",
+            "path": "data/translation-staging/R236-cercueils-chapter17.json",
+            "blob": "98454e8c8fdb7509cc294976d8ce8bf09dbef07b",
+            "entries": 158,
+            "corrected": 24,
+            "words": 5162,
+            "empty": 0,
+            "unique": 158,
+            "footnotes": 0
+          },
+          {
+            "chapter": "18",
+            "path": "data/translation-staging/R237-cercueils-chapter18.json",
+            "blob": "d0df84208e8447350f74994a120e655ae9fa00d8",
+            "entries": 229,
+            "corrected": 23,
+            "words": 5744,
+            "empty": 0,
+            "unique": 229,
+            "footnotes": 1
+          }
+        ],
+        "correctionCommits": [
+          "7a89804ec70377d8e0d50568cfec8cf04a0af70f",
+          "d6e0d5b3a2056d999aa0ab36ef8812e8957bd9fb",
+          "aed2458fc6ffa145b6967163400fefbc2a248429",
+          "a5d56a50276fd13ac895d8bfe638cf083f59f19c"
+        ],
+        "sourceVersions": [
+          3287553,
+          3244698,
+          3244699,
+          3287554
+        ],
+        "structuralAudit": {
+          "revision": "P002-Q",
+          "sections": 19,
+          "files": 18,
+          "entries": 3426,
+          "empty": 0,
+          "duplicateSourceLineIdsWithinSections": 0,
+          "ordered": true,
+          "words": 83901,
+          "footnotes": 4
+        },
+        "facsimileVerified": false,
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "nextChapter": null,
+        "nextPath": "data/translation-staging/R220-cercueils-prologue-chapter01.json",
+        "nextAction": "Revalidate historical source comparisons, then align canonical corpus",
+        "additionalVerification": "Bouchon chapter XIII line 240 specifically confirmed in French source; not a full chapter recertification."
+      },
+      {
+        "revision": "P002-R",
+        "date": "2026-12-02",
+        "scope": "Direct targeted French-source verification, four Greek-file corrections, duplicate-tail check and prophecy variant review",
+        "work": "lupin/cercueils.json",
+        "correctedEntries": 7,
+        "chapters": [
+          {
+            "chapter": "2",
+            "path": "data/translation-staging/R221-cercueils-chapter02.json",
+            "blob": "31863ef9d576a53a3aa748b75b8e6332e4c86128",
+            "entries": 228,
+            "words": 3823,
+            "correctedLines": [
+              410,
+              453
+            ],
+            "inspectedLines": [
+              144,
+              188,
+              283,
+              289,
+              361,
+              410,
+              428,
+              453,
+              457
+            ]
+          },
+          {
+            "chapter": "8",
+            "path": "data/translation-staging/R227-cercueils-chapter08.json",
+            "blob": "20e8694e2966630eecbd5cd14e9df86946fe3394",
+            "entries": 173,
+            "words": 4239,
+            "correctedLines": [
+              288
+            ],
+            "inspectedLines": [
+              263,
+              270,
+              288
+            ]
+          },
+          {
+            "chapter": "13",
+            "path": "data/translation-staging/R232-cercueils-chapter13.json",
+            "blob": "1f2aa7596be07fc047effbbe6d7e0f2c1ff2f732",
+            "entries": 221,
+            "words": 4274,
+            "correctedLines": [
+              285
+            ],
+            "inspectedLines": [
+              258,
+              259,
+              285
+            ]
+          },
+          {
+            "chapter": "17",
+            "path": "data/translation-staging/R236-cercueils-chapter17.json",
+            "blob": "e4b79fb0dd6aabe619aa045ddf33149c94b1ff0e",
+            "entries": 158,
+            "words": 5162,
+            "correctedLines": [
+              215,
+              216,
+              162
+            ],
+            "inspectedLines": [
+              129,
+              139,
+              141,
+              144,
+              153,
+              161,
+              162,
+              215,
+              216,
+              220,
+              221,
+              222,
+              335
+            ]
+          }
+        ],
+        "sourceEvidence": [
+          {
+            "chapter": 2,
+            "url": "https://fr.wikisource.org/wiki/L%E2%80%99%C3%8Ele_aux_trente_cercueils/2",
+            "oldId": 3244680,
+            "lines": [
+              144,
+              188,
+              283,
+              289,
+              361,
+              410,
+              428,
+              453,
+              457
+            ],
+            "result": "Earlier line 289 interpretation is supported; 410 and 453 corrected; 428 reads below the head. No full chapter certification."
+          },
+          {
+            "chapter": 4,
+            "url": "https://fr.wikisource.org/wiki/L%E2%80%99%C3%8Ele_aux_trente_cercueils/4",
+            "oldId": 3244682,
+            "range": [
+              483,
+              502
+            ],
+            "result": "Tail repeats chapter II 487 partial–506; whitespace differs. Exclusion confirmed in live digital source."
+          },
+          {
+            "chapter": 5,
+            "url": "https://fr.wikisource.org/wiki/L%E2%80%99%C3%8Ele_aux_trente_cercueils/5",
+            "oldId": 3244683,
+            "range": [
+              441,
+              460
+            ],
+            "result": "Same duplicated tail, exclusion confirmed in live digital source."
+          },
+          {
+            "chapter": 8,
+            "url": "https://fr.wikisource.org/wiki/L%E2%80%99%C3%8Ele_aux_trente_cercueils/8",
+            "lines": [
+              263,
+              270,
+              288
+            ],
+            "result": "Line 288 syntax corrected; 270 remains generalized."
+          },
+          {
+            "chapter": 12,
+            "url": "https://fr.wikisource.org/wiki/L%E2%80%99%C3%8Ele_aux_trente_cercueils/12",
+            "oldId": 3244693,
+            "lines": [
+              347
+            ],
+            "result": "Abbreviation confirmed; retained pending editorial review."
+          },
+          {
+            "chapter": 13,
+            "url": "https://fr.wikisource.org/wiki/L%E2%80%99%C3%8Ele_aux_trente_cercueils/13",
+            "lines": [
+              258,
+              259,
+              285
+            ],
+            "result": "Line 285 metaphor corrected; line 258 abbreviated."
+          },
+          {
+            "chapter": 16,
+            "url": "https://fr.wikisource.org/wiki/L%E2%80%99%C3%8Ele_aux_trente_cercueils/16",
+            "oldId": 3244698,
+            "range": [
+              220,
+              234
+            ],
+            "result": "All fifteen prophecy verses present in Greek; meaning checked. Compare variants with XVII."
+          },
+          {
+            "chapter": 17,
+            "url": "https://fr.wikisource.org/wiki/L%E2%80%99%C3%8Ele_aux_trente_cercueils/17",
+            "oldId": 3244699,
+            "lines": [
+              129,
+              139,
+              141,
+              144,
+              153,
+              161,
+              162,
+              215,
+              216,
+              220,
+              221,
+              222,
+              335
+            ],
+            "result": "French wording varies from XVI at 215–216; Greek now preserves variant. Rhyme gloss and 50 thousand-franc notes supported."
+          },
+          {
+            "work": "lupin/bouchon.json",
+            "chapter": 13,
+            "url": "https://fr.wikisource.org/wiki/Le_Bouchon_de_cristal/13",
+            "oldId": 9922609,
+            "lines": [
+              240
+            ],
+            "result": "Previously restored passage exists in live source; retained. No full chapter recertification."
+          }
+        ],
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "applicationRepositoryInspection": {
+          "repository": "gs-applabs/Pagkosmia-Logotechnia-App",
+          "tree": "fffb1ab7d848f08f96764bafaa33c5cf4fff962e",
+          "entries": 82,
+          "dataFiles": [
+            "data/consolidated-manifest.json"
+          ],
+          "releases": 0,
+          "branches": [
+            "main"
+          ],
+          "result": "Application code only, as README explicitly states; canonical corpus not present in this tree."
+        },
+        "nextAction": "Resolve remaining flagged fidelity issues and recover canonical corpus for exact alignment."
+      },
+      {
+        "revision": "P002-S",
+        "date": "2026-12-02",
+        "scope": "Targeted digital source comparison and historical Git tree inspection",
+        "work": "lupin/cercueils.json",
+        "correctedEntries": 3,
+        "correctedLines": [
+          142,
+          189,
+          361
+        ],
+        "correctionCommit": "7e9725c7da0ece297d937d9a5127ac2de30a06d0",
+        "blob": "8c8a23b42f0feb220a8e4296932a489fd2cb8fd8",
+        "sourceVerifiedExcerptsOnly": true,
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "historyInspection": {
+          "commitPages": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "trees": [
+            "ebc9e673175050537cdaf59dbdb9af1149d7be7e",
+            "1909eef47072c34e8073b35047a15133aa867036",
+            "53c0f170121ee1bc35a729d874307cda347b301b",
+            "dd2cdb5dfa5406353c28220e308d16aa29ac997f"
+          ],
+          "r80Transfer": {
+            "parts": 6,
+            "encodedBytes": 684242,
+            "commit": "53c0f170121ee1bc35a729d874307cda347b301b",
+            "description": "Historical delta, not full corpus; not extracted in this pass."
+          },
+          "canonicalCorpusLocated": false
+        },
+        "nextAction": "Recover pinned release bytes; perform canonical replay and alignment. Revalidate remaining source claims."
+      },
+      {
+        "revision": "P002-T",
+        "date": "2026-12-02",
+        "scope": "Independent bilingual revalidation of prologue and chapters I–II; compare exact narrative-line inventories to retrieved source, targeted check of Bouchon XIII line 240",
+        "work": "lupin/cercueils.json",
+        "checkedEntries": 338,
+        "correctedEntries": 21,
+        "sections": [
+          {
+            "section": "prologue",
+            "entries": 12,
+            "words": 426,
+            "blob": "668a74f84d5a161308e69a7cf24861e00d283845",
+            "correctedLines": [
+              121
+            ],
+            "sourceOldId": 3244638,
+            "source": "https://fr.wikisource.org/wiki/L%E2%80%99%C3%8Ele_aux_trente_cercueils/Prologue"
+          },
+          {
+            "section": "01",
+            "entries": 98,
+            "words": 3432,
+            "blob": "668a74f84d5a161308e69a7cf24861e00d283845",
+            "correctedLines": [
+              146,
+              149,
+              165,
+              174,
+              178,
+              196,
+              216,
+              220,
+              241,
+              242
+            ],
+            "sourceOldId": 3244641,
+            "source": "https://fr.wikisource.org/wiki/L%E2%80%99%C3%8Ele_aux_trente_cercueils/1"
+          },
+          {
+            "section": "2",
+            "entries": 228,
+            "words": 3823,
+            "blob": "6c5a16387a44e814d357c4b7500a3f979115def6",
+            "correctedLines": [
+              126,
+              127,
+              189,
+              232,
+              283,
+              359,
+              361,
+              366,
+              441,
+              484
+            ],
+            "sourceOldId": 3244680,
+            "source": "https://fr.wikisource.org/wiki/L%E2%80%99%C3%8Ele_aux_trente_cercueils/2"
+          }
+        ],
+        "correctionCommits": [
+          "20b813ee437fea940e47dc5cc171201f9a393a58",
+          "80e498acb20305c94f2a7acfc12103d7090db5a9",
+          "fe358eb159422272b82bda94504252e28812f966"
+        ],
+        "sourceVersions": [
+          3244638,
+          3244641,
+          3244680
+        ],
+        "facsimileVerified": false,
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "releaseAccessConstraint": "GitHub connected fetch explicitly accepts UTF-8 responses only, not binary release assets; R180 ZIP bytes not retrieved.",
+        "nextChapter": 3,
+        "nextPath": "data/translation-staging/R222-cercueils-chapter03.json"
+      },
+      {
+        "revision": "P002-U",
+        "date": "2026-12-02",
+        "scope": "Targeted source-backed fidelity corrections in chapters III–V; structural checks, direct duplicate-tail verification and Bouchon XIII source check",
+        "work": "lupin/cercueils.json",
+        "structurallyCheckedEntries": 647,
+        "correctedEntries": 17,
+        "sections": [
+          {
+            "section": "3",
+            "path": "data/translation-staging/R222-cercueils-chapter03.json",
+            "entries": 219,
+            "words": 5551,
+            "blob": "f346c18a647196fcf5442c91924ff05ab26c8eb1",
+            "correctedLines": [
+              123,
+              135,
+              189,
+              201,
+              215,
+              342
+            ],
+            "source": "https://fr.wikisource.org/wiki/L%E2%80%99%C3%8Ele_aux_trente_cercueils/3",
+            "sourceOldId": 3244681,
+            "fullChapterVerified": false
+          },
+          {
+            "section": "4",
+            "path": "data/translation-staging/R223-cercueils-chapter04.json",
+            "entries": 215,
+            "words": 4277,
+            "blob": "32fcc70be57f34466943908ae9f156b5ef200bdc",
+            "correctedLines": [
+              121,
+              123,
+              137,
+              144,
+              176
+            ],
+            "source": "https://fr.wikisource.org/wiki/L%E2%80%99%C3%8Ele_aux_trente_cercueils/4",
+            "sourceOldId": 3244682,
+            "fullChapterVerified": false
+          },
+          {
+            "section": "5",
+            "path": "data/translation-staging/R224-cercueils-chapter05.json",
+            "entries": 213,
+            "words": 5879,
+            "blob": "fcb5e6a774db21c572e76ddd9dd8a62fbdd7b97b",
+            "correctedLines": [
+              128,
+              132,
+              133,
+              156,
+              428,
+              437
+            ],
+            "source": "https://fr.wikisource.org/wiki/L%E2%80%99%C3%8Ele_aux_trente_cercueils/5",
+            "sourceOldId": 3244683,
+            "fullChapterVerified": false
+          }
+        ],
+        "correctionCommits": [
+          "742abec6dd539e5bbc5988593abdc885338e6066",
+          "ac12f5f56059efc938e98d0b076a1ad6f8013e4e",
+          "57aa5acbcbfa36358c6d88f7a80835facefbad72"
+        ],
+        "fullChaptersCertified": 0,
+        "facsimileVerified": false,
+        "newTranslations": 0,
+        "newCanonicalBlocks": 0,
+        "canonicalReplayVerified": false,
+        "editorialOnlyGateOpen": false,
+        "nextAction": "Review remaining passages, recover canonical corpus for exact block alignment."
+      }
+    ]
+  }
+}

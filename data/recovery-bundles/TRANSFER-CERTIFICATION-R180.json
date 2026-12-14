@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-29",
+  "revision": "R180",
+  "verifiedCommit": "0a2191f63fe18e81bfdd29eb18f52530fd91d52b",
+  "scope": "Data transfer and delta archive integrity, not complete consolidated corpus or editorial certification",
+  "base": {
+    "revision": "R163",
+    "archiveSha256": "aebe51b2e66809916f60380ecdd07bfb0aa98d8fc38632ec5f74be008c632fc6",
+    "actualAlignedGreekBlocks": 100986,
+    "textManifestMembers": 129,
+    "crcPassed": true,
+    "memberSha256Passed": 129
+  },
+  "delta": {
+    "path": "data/recovery-bundles/PGK-R164-R180-delta.zip",
+    "gitBlob": "c18c7959679b0dcca92526f02685fba0c3df213b",
+    "bytes": 660553,
+    "crc32": "8c86a089",
+    "readbackBytes": 660553,
+    "memberCRCChecks": 20,
+    "centralDirectoryChecks": 20,
+    "exactOriginalGitBlobs": 19,
+    "patches": 17,
+    "newBlocks": 4253,
+    "duplicateIds": 0,
+    "emptyTranslations": 0,
+    "sourceRangeSha256Checks": 17,
+    "orderedOfficialSourceHashListChecks": 10,
+    "sourceContiguity": "passed against actual R163 source",
+    "remainingFemme": 0,
+    "remainingComtesse": 663
+  },
+  "fullCorpus": {
+    "projectedAlignedGreekBlocks": 105239,
+    "originalBlocks": 128943,
+    "remaining": 23704,
+    "fullReplayPassed": false,
+    "reason": "No authorized transfer of delta archive bytes from connector into local filesystem; GitHub publication runner failed before job steps. Existing base and deltas each verified separately."
+  },
+  "artwork": {
+    "pinnedManifestEntries": 279,
+    "fullDataArchiveSha256": "d8d85bd5e7d7b09cb528e3defcc0b9aef6b345170e825108e50b04b7525ccfc2",
+    "actualImageBytesReverified": 0,
+    "newStandaloneImagesIntegrated": 0,
+    "reason": "Full release binary and independently generated artwork raw bytes unavailable to current local environment."
+  },
+  "deletion": {
+    "additionalHistoricalLibraryArchivesDeleted": 0,
+    "allowDeleteUnverified": false
+  },
+  "editorialCertification": false
+}

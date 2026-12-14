@@ -1,0 +1,269 @@
+{
+  "revision": "R125",
+  "date": "2026-11-28",
+  "scope": "Accessible conversation search, Library text snapshot R109 and current GitHub manifest R121 plus validated R122–R125 queue. Not an exhaustive export of all conversations or independent literary certification.",
+  "inventory": {
+    "catalogEntries": 120,
+    "textFiles": 117,
+    "matchedR121Sha256Prefixes80bit": 115,
+    "changedSinceSnapshot": [
+      "lupin/aiguille.json",
+      "lupin/victor.json"
+    ],
+    "originalBlocks": 128943,
+    "alignedGreekBlocks": 92577,
+    "missingAlignedBlocks": 36366,
+    "greekOnlyBlocksOutsideAlignedMetric": 10250,
+    "nonTextEmptyBlocksInSnapshot": {
+      "art": 83,
+      "divider": 70,
+      "separator": 38,
+      "figure": 12
+    },
+    "indexCountMismatchesInSnapshot": 0,
+    "duplicateIdFilesInSnapshot": 0,
+    "exactPlaceholderMatchesInSnapshot": 0
+  },
+  "reconciliation": {
+    "barre": {
+      "work": "lupin/barre.json",
+      "aligned": 1900,
+      "total": 1900,
+      "history": "R42/R43 earlier sync failures; all source blocks now covered. Earlier wording not independently compared."
+    },
+    "barnett": {
+      "work": "lupin/barnett.json",
+      "aligned": 1766,
+      "total": 1766,
+      "history": "R70 earlier sync failure; all source blocks now covered. Earlier wording not independently compared."
+    },
+    "theatre": {
+      "work": "lupin/theatre.json",
+      "aligned": 2263,
+      "total": 2263
+    },
+    "dumas": {
+      "work": "classics/dumas-musketeers-opening.json",
+      "chapters": 67,
+      "epilogue": true,
+      "legacyEpubParagraphsNormalizedMin40Chars": 7132,
+      "matching": 7131,
+      "unmatched": "Πλήρες πρώτο μεταφραστικό προσχέδιο · Διορθωμένη τυπογραφία",
+      "note": "Matched all qualifying literary paragraphs; unmatched is edition label, not literary prose. No independent collation to French."
+    }
+  },
+  "outstanding": [
+    {
+      "work": "lupin/aiguille.json",
+      "aligned": 2121,
+      "total": 2406,
+      "missing": 285
+    },
+    {
+      "work": "lupin/horloge.json",
+      "aligned": 0,
+      "total": 2441,
+      "missing": 2441
+    },
+    {
+      "work": "lupin/confidences.json",
+      "aligned": 0,
+      "total": 2487,
+      "missing": 2487
+    },
+    {
+      "work": "lupin/eclat.json",
+      "aligned": 0,
+      "total": 2660,
+      "missing": 2660
+    },
+    {
+      "work": "lupin/femme.json",
+      "aligned": 0,
+      "total": 2685,
+      "missing": 2685
+    },
+    {
+      "work": "lupin/comtesse.json",
+      "aligned": 0,
+      "total": 2767,
+      "missing": 2767
+    },
+    {
+      "work": "lupin/sholmes.json",
+      "aligned": 0,
+      "total": 2958,
+      "missing": 2958
+    },
+    {
+      "work": "lupin/bouchon.json",
+      "aligned": 0,
+      "total": 3075,
+      "missing": 3075
+    },
+    {
+      "work": "lupin/cercueils.json",
+      "aligned": 0,
+      "total": 3213,
+      "missing": 3213
+    },
+    {
+      "work": "lupin/triangle.json",
+      "aligned": 0,
+      "total": 3580,
+      "missing": 3580
+    },
+    {
+      "work": "lupin/dents.json",
+      "aligned": 0,
+      "total": 4457,
+      "missing": 4457
+    },
+    {
+      "work": "lupin/813.json",
+      "aligned": 0,
+      "total": 5758,
+      "missing": 5758
+    }
+  ],
+  "unembeddedOriginals": [
+    {
+      "work": "classics/wells-beautiful-suit.json",
+      "greekBlocks": 32,
+      "originalBlocks": 0,
+      "action": "Acquire eligible original from documented source, align actual paragraphs and review discrepancies, preserve existing Greek."
+    },
+    {
+      "work": "classics/chesterton-chalk.json",
+      "greekBlocks": 29,
+      "originalBlocks": 0,
+      "action": "Acquire eligible original from documented source, align actual paragraphs and review discrepancies, preserve existing Greek."
+    },
+    {
+      "work": "classics/kafka-before-law.json",
+      "greekBlocks": 18,
+      "originalBlocks": 0,
+      "action": "Acquire eligible original from documented source, align actual paragraphs and review discrepancies, preserve existing Greek."
+    },
+    {
+      "work": "classics/dumas-three-musketeers-preface.json",
+      "greekBlocks": 24,
+      "originalBlocks": 0,
+      "action": "Acquire eligible original from documented source, align actual paragraphs and review discrepancies, preserve existing Greek."
+    },
+    {
+      "work": "classics/wells-time-machine-opening.json",
+      "greekBlocks": 640,
+      "originalBlocks": 0,
+      "action": "Acquire eligible original from documented source, align actual paragraphs and review discrepancies, preserve existing Greek."
+    },
+    {
+      "work": "classics/chesterton-blue-cross-opening.json",
+      "greekBlocks": 189,
+      "originalBlocks": 0,
+      "action": "Acquire eligible original from documented source, align actual paragraphs and review discrepancies, preserve existing Greek."
+    },
+    {
+      "work": "classics/dumas-musketeers-opening.json",
+      "greekBlocks": 8994,
+      "originalBlocks": 0,
+      "action": "Acquire eligible original from documented source, align actual paragraphs and review discrepancies, preserve existing Greek."
+    },
+    {
+      "work": "classics/kafka-metamorphosis-opening.json",
+      "greekBlocks": 324,
+      "originalBlocks": 0,
+      "action": "Acquire eligible original from documented source, align actual paragraphs and review discrepancies, preserve existing Greek."
+    }
+  ],
+  "catalogOnly": [
+    {
+      "id": "lupin/pont",
+      "title": "Le pont qui s’effondre",
+      "year": 1929,
+      "action": "Find lawful original and verify rights before ingestion; excluded from current coverage denominator."
+    },
+    {
+      "id": "lupin/peggy",
+      "title": "Peggy rencontre de nouveau Arsène Lupin",
+      "year": 1940,
+      "action": "Find lawful original and verify rights before ingestion; excluded from current coverage denominator."
+    },
+    {
+      "id": "lupin/dernier",
+      "title": "Le Dernier amour d’Arsène Lupin",
+      "year": 2012,
+      "action": "Find lawful original and verify rights before ingestion; excluded from current coverage denominator."
+    }
+  ],
+  "editorialFlags": [
+    {
+      "work": "hugo/homme-rit.json",
+      "ids": [
+        "homme-rit-00416",
+        "homme-rit-01711",
+        "homme-rit-02097",
+        "homme-rit-03094"
+      ],
+      "reason": "Untranslated or intentionally retained foreign-language notes and heading; review context and add Greek gloss where appropriate."
+    },
+    {
+      "work": "hugo/notre-dame.json",
+      "ids": [
+        "notre-dame-00134"
+      ],
+      "reason": "Latin quotation; verify Greek explanation."
+    },
+    {
+      "work": "hugo/miserables-1.json",
+      "ids": [
+        "miserables-1-00386"
+      ],
+      "reason": "Latin quotation; verify Greek explanation."
+    },
+    {
+      "work": "hugo/quatrevingt.json",
+      "ids": [
+        "quatrevingt-00404",
+        "quatrevingt-02472"
+      ],
+      "reason": "Latin headings; review Greek gloss."
+    },
+    {
+      "work": "verne/chateau-des-carpathes.json",
+      "ids": [
+        "chapter-09-053",
+        "chapter-10-128",
+        "chapter-13-067",
+        "chapter-13-069",
+        "chapter-16-065",
+        "chapter-16-069",
+        "chapter-17-015"
+      ],
+      "reason": "Italian song excerpts; preserve original and review Greek gloss."
+    },
+    {
+      "work": "verne/centre-de-la-terre.json",
+      "ids": [
+        "chapter-05-048",
+        "chapter-11-040"
+      ],
+      "reason": "Latin passages; verify translation in nearby context, preserve cipher."
+    }
+  ],
+  "limitations": [
+    "Current conversation search is retrieval-based, not a full export; prior separate R42/R43/R44/R70 text not all recoverable verbatim.",
+    "Uppercase Library folder listing returned no accessible items even though root listed historical archives; R80 raw materialization denied.",
+    "Full current corpus checked by 115 80-bit SHA256 prefix matches to scanned snapshot plus validated current change chain for two works, not by reading R121 full archive bytes directly.",
+    "Greek-only and catalog-only entries excluded from 128943 aligned denominator; no final literary certification.",
+    "Possible prior references to Maupassant/Andersen are not backed by a recoverable title or manuscript in accessible search; do not mark as incorporated."
+  ],
+  "next": {
+    "revision": "R126",
+    "work": "lupin/aiguille.json",
+    "packetBlocks": 264,
+    "nextSourceId": "chapter-10-046",
+    "remainingBookBlocks": 285,
+    "priority": "Complete current novel; preserve automatic consolidation, then reconcile unembedded originals and flagged foreign passages without overwriting existing Greek."
+  }
+}
