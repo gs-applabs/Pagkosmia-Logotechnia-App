@@ -1,0 +1,111 @@
+{
+  "revision": "E003-S57",
+  "date": "2026-12-15",
+  "newReviewed": 419,
+  "newCorrected": 109,
+  "workQualifiedUniqueIds": 419,
+  "duplicateIds": 0,
+  "minimumTargetRows": 300,
+  "minimumTargetMet": true,
+  "works": [
+    {
+      "work": "lupin/barnett.json",
+      "historicalScopeRows": 344,
+      "historicalScopeReviewed": 344,
+      "historicalScopeRemaining": 0,
+      "actualKnownBookRows": 1766,
+      "bookRowsNotInRecoveredReviewScope": 1422,
+      "scopeEvidence": "data/recovered-history/index.json; docs/CORPUS-R80.md",
+      "translationDraftReportedCompleteR80": true,
+      "bookLevelEditorialComplete": false,
+      "sourceOverlayRecoveredRows": 101,
+      "reviewed": 344,
+      "corrected": 90
+    },
+    {
+      "work": "lupin/theatre.json",
+      "historicalScopeRows": 2263,
+      "historicalScopeReviewed": 75,
+      "historicalScopeRemaining": 2188,
+      "reviewed": 75,
+      "corrected": 19
+    }
+  ],
+  "packets": [
+    {
+      "work": "lupin/barnett.json",
+      "path": "data/editorial-certification/barnett-candidates/E003-S57-001.json",
+      "blob": "bb90ff05cc87a3e2aa19f5fcd390c0531f0a403a",
+      "sourcePath": "data/recovered-history/barnett/001.json",
+      "sourceBlob": "9e4e44874dd72169a93b06f98daf731e1ef9b765",
+      "reviewed": 75,
+      "corrected": 16,
+      "first": "chapter-01",
+      "last": "chapter-01-074"
+    },
+    {
+      "work": "lupin/barnett.json",
+      "path": "data/editorial-certification/barnett-candidates/E003-S57-002.json",
+      "blob": "ed58a5e59a4052b7edb54b498584258da7198b7a",
+      "sourcePath": "data/recovered-history/barnett/002.json",
+      "sourceBlob": "32553b3c3408af064e9370cc08084fe561756624",
+      "reviewed": 75,
+      "corrected": 25,
+      "first": "chapter-01-075",
+      "last": "chapter-01-149"
+    },
+    {
+      "work": "lupin/barnett.json",
+      "path": "data/editorial-certification/barnett-candidates/E003-S57-003.json",
+      "blob": "e2276dcf51413a279b1ffbc3d487b2c83aedc6ed",
+      "sourcePath": "data/recovered-history/barnett/003.json",
+      "sourceBlob": "27879696061abcfb06b0a3f93c39983540385c05",
+      "reviewed": 75,
+      "corrected": 18,
+      "first": "chapter-01-150",
+      "last": "chapter-01-224"
+    },
+    {
+      "work": "lupin/barnett.json",
+      "path": "data/editorial-certification/barnett-candidates/E003-S57-004.json",
+      "blob": "a73e365a9e85ec11a22bd4e7e1c3833059f39cb8",
+      "sourcePath": "data/recovered-history/barnett/004.json",
+      "sourceBlob": "a0a8bdff144d3dff68ba77e35a50d4bde94b244b",
+      "reviewed": 75,
+      "corrected": 20,
+      "first": "chapter-01-225",
+      "last": "chapter-02-066"
+    },
+    {
+      "work": "lupin/barnett.json",
+      "path": "data/editorial-certification/barnett-candidates/E003-S57-005.json",
+      "blob": "d78511159f4b8ef8cfb8bb24c053f60f6bbe0ca9",
+      "sourcePath": "data/recovered-history/barnett/005.json",
+      "sourceBlob": "0c54c348610f2e8ccaa57b2bbb573320eb779226",
+      "reviewed": 44,
+      "corrected": 11,
+      "first": "chapter-02-067",
+      "last": "chapter-02-110"
+    },
+    {
+      "work": "lupin/theatre.json",
+      "path": "data/editorial-certification/theatre-candidates/E003-S57-001.json",
+      "blob": "e36e6b0d273676b317c3342fb2fd9af95238460a",
+      "sourcePath": "data/recovered-history/theatre/001.json",
+      "sourceBlob": "a95189c03687e72cf8ee8b37e34d7b439343bc45",
+      "reviewed": 75,
+      "corrected": 19,
+      "first": "chapter-01",
+      "last": "chapter-02-039"
+    }
+  ],
+  "sourceHashesIndependentlyRecomputedAtCreation": true,
+  "greekHashesIndependentlyComputedAtCreation": true,
+  "readbackVerified": true,
+  "canonicalNewCredits": 0,
+  "canonicalReplayVerified": false,
+  "productionIntegrated": false,
+  "fullCertification": false,
+  "qualification": "Reviewed all 344 extant Barnett historical rows (R69–R71), using 101 exact-hash recovered originals, and 75 Theatre rows. R80 documents a complete 1766-row Barnett translation draft; remaining 1422 rows must be recovered/reconciled, not automatically retransated. Theatre scope excludes two empty dividers. No duplicate work-qualified IDs within S57; no preexisting Barnett/Theatre review candidate packets located before writing. No production integration or CI execution claimed.",
+  "next": "Retrieve exact R80 Barnett delta and/or canonical later text, reconcile prior evidence, continue Theatre packet 002; review at least 300 distinct new sections per pass."
+}
