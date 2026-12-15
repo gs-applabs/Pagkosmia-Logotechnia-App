@@ -1,0 +1,91 @@
+name: Product snapshots
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/product-snapshots.yml']
+permissions:
+  contents: write
+concurrency:
+  group: product-snapshots
+  cancel-in-progress: false
+jobs:
+  capture:
+    if: github.ref == 'refs/heads/main'
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build with verified private offline library
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $manifest = Get-Content data/consolidated-manifest.json -Raw | ConvertFrom-Json
+          $asset = Join-Path $env:RUNNER_TEMP $manifest.asset
+          gh release download $manifest.release --repo $env:GITHUB_REPOSITORY --pattern $manifest.asset --output $asset
+          if ($LASTEXITCODE -ne 0) { throw 'Private corpus download failed' }
+          python tools/import_release_data.py $asset
+          if ($LASTEXITCODE -ne 0) { throw 'Corpus integrity check failed' }
+          dotnet publish PGK.Desktop.Wpf/PGK.Desktop.Wpf.csproj -c Release -r win-x64 --self-contained false -o "$env:RUNNER_TEMP/pgk-capture-build"
+          if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
+      - name: Capture actual WPF screens
+        shell: pwsh
+        run: |
+          $out = Join-Path $env:RUNNER_TEMP 'product-snapshots'
+          New-Item -ItemType Directory -Force $out | Out-Null
+          $exe = Join-Path $env:RUNNER_TEMP 'pgk-capture-build/PGK.Desktop.Wpf.exe'
+          $p = Start-Process -FilePath $exe -ArgumentList @('--screenshots', ('"' + $out + '"')) -PassThru
+          if (!$p.WaitForExit(180000)) { Stop-Process -Id $p.Id -Force; throw 'Snapshot timeout' }
+          if ($p.ExitCode -ne 0) { throw "Snapshot failed: $($p.ExitCode)" }
+      - name: Validate and publish gallery
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $src = Join-Path $env:RUNNER_TEMP 'product-snapshots'
+          $files = @(Get-ChildItem $src -Recurse -File -Filter '*.png')
+          if ($files.Count -lt 2) { throw "Too few screenshots: $($files.Count)" }
+          Add-Type -AssemblyName System.Drawing
+          foreach ($file in $files) {
+            $image = [Drawing.Image]::FromFile($file.FullName)
+            try { if ($image.Width -lt 32 -or $image.Height -lt 32) { throw "Invalid image: $($file.Name)" } } finally { $image.Dispose() }
+          }
+          $dest = 'docs/product-snapshots'
+          if (Test-Path $dest) { Remove-Item $dest -Recurse -Force }
+          New-Item -ItemType Directory -Force $dest | Out-Null
+          $lines = @('# Application screenshots / Στιγμιότυπα εφαρμογής', '', "Source commit: $env:GITHUB_SHA", '', 'Actual WPF interface with the pinned, SHA-256 verified private offline library. Translation draft status is preserved; UI previews are not final editorial certification.', '')
+          foreach ($file in ($files | Sort-Object FullName)) {
+            $relative = [IO.Path]::GetRelativePath($src, $file.FullName).Replace('\','/')
+            $target = Join-Path $dest $relative
+            New-Item -ItemType Directory -Force (Split-Path $target) | Out-Null
+            Copy-Item $file.FullName $target
+            $lines += @("### $relative", '', "![$relative]($relative)", '')
+          }
+          $lines | Set-Content "$dest/README.md" -Encoding utf8
+          $readme = Get-Content README.md -Raw
+          if (!$readme.Contains('docs/product-snapshots/README.md')) {
+            $readme += "`n`n## Current screenshot gallery / Νέα στιγμιότυπα`n`n[Browse application screenshots / Προβολή στιγμιοτύπων](docs/product-snapshots/README.md)`n"
+            Set-Content README.md $readme -Encoding utf8
+          }
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- docs/product-snapshots README.md
+          git diff --cached --quiet
+          if ($LASTEXITCODE -eq 0) { exit 0 }
+          git commit -m 'docs: refresh application screenshots'
+          if ($LASTEXITCODE -ne 0) { throw 'Commit failed' }
+          git push origin HEAD:main
+          if ($LASTEXITCODE -ne 0) { throw 'Push rejected; no forced update' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: product-snapshots
+          path: ${{ runner.temp }}/product-snapshots/**/*.png
+          if-no-files-found: warn

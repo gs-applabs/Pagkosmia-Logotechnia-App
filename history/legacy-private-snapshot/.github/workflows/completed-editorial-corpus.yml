@@ -1,0 +1,58 @@
+name: Existing-book completion and editorial corpus access
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/completed-editorial-corpus.yml'
+      - 'tools/export_completed_editorial_corpus.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pgk-completed-editorial-corpus
+  cancel-in-progress: false
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+      - name: Verify private repository and export exact pinned texts
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh repo view "$GITHUB_REPOSITORY" --json visibility --jq .visibility)" = PRIVATE
+          rev=$(jq -er .corpus data/consolidated-manifest.json)
+          tag=$(jq -er .release data/consolidated-manifest.json)
+          asset="PGK-$rev-translations.zip"
+          gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "$asset" --dir "$RUNNER_TEMP"
+          phase=$(jq -er '.passPolicy.phase // "editorial"' data/github-translation-sync.json)
+          case "$phase" in
+            complete-existing-and-verify) scope=completion; output=data/completion-corpus ;;
+            editorial|final-literary-editing) scope=editorial; output=data/editorial-corpus ;;
+            *) echo "Unsupported pass policy phase: $phase"; exit 1 ;;
+          esac
+          python -m py_compile tools/export_completed_editorial_corpus.py tools/consolidate_recovery.py
+          python -m tools.export_completed_editorial_corpus --base "$RUNNER_TEMP/$asset" --scope "$scope" --output "$output"
+          snapshot=$(jq -er .revision "$output/index.json")
+          [[ "$snapshot" =~ ^R[0-9]+$ ]]
+          test "$(jq -er .exportScope "$output/index.json")" = "$scope"
+          branch="$scope-corpus-${snapshot,,}-$(git rev-parse --short=12 HEAD)"
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+            echo "Snapshot branch already exists; refusing overwrite"
+            exit 1
+          fi
+          git switch -c "$branch"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$output"
+          git commit -m "Export verified canonical text packets ($scope, $snapshot)"
+          git push origin "HEAD:refs/heads/$branch"
+          test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$(git rev-parse HEAD)"
+          echo "SCOPED_CORPUS_REMOTE_VERIFIED $branch"

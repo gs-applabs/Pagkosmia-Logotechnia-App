@@ -1,0 +1,73 @@
+name: Illustration text-anchor and coverage audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/illustration-text-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch small text archive and verify canonical book bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib,json,pathlib,subprocess,zipfile
+          root=pathlib.Path('.')
+          m=json.loads((root/'data/consolidated-manifest.json').read_text())
+          inv=json.loads((root/'data/visual-staging/pass30-work-inventory.json').read_text())
+          reg=json.loads((root/'data/visual-staging/interior-source-registry-pass29.json').read_text())
+          assert m['corpus']==inv['base']==reg['base']=='R260'
+          filename='PGK-R260-translations.zip'
+          subprocess.run(['gh','release','download',m['release'],'--pattern',filename,'--repo','gs-applabs/Pagkosmia-Logotechnia'],check=True)
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          works=[]; anchors=[]
+          with zipfile.ZipFile(filename) as z:
+              assert len(z.namelist())==len(set(z.namelist()))
+              for row in inv['works']:
+                  w=row['work']
+                  raw=z.read(w)
+                  if sha(raw)!=m['files'][w]:raise ValueError('Canonical book mismatch '+w)
+                  book=json.loads(raw); blocks=book['blocks']
+                  ids={b['id']:b for b in blocks}
+                  assert len(ids)==len(blocks)
+                  refs={}
+                  for b in blocks:
+                      a=b.get('asset')
+                      if b.get('kind') not in ('art','figure') or not isinstance(a,str):continue
+                      path=a if a.startswith('figures/') else 'figures/'+a
+                      h=m['files'].get(path)
+                      if not h:continue
+                      # Normalize sibling formats to one artwork family; do not certify narrative accuracy.
+                      stem=str(pathlib.PurePosixPath(path).with_suffix(''))
+                      refs.setdefault(stem,[]).append({'asset':path,'id':b['id'],'role':b.get('artRole'),'sha256':h})
+                  eligible=sum(any(b['role']=='narrative-scene' for b in group) for group in refs.values())
+                  works.append({'work':w,'title':book.get('title'),'target':5,'verifiedReferencedAssetFamilies':len(refs),'explicitNarrativeFamilies':eligible,'minimumGapIfAllReferencesQualify':max(0,5-len(refs)),'referenceGroups':refs,'finalEditorialGap':None})
+                  for j in reg['jobs']:
+                      if j['work']!=w:continue
+                      b=ids.get(j['anchor'],{})
+                      src=b.get('fr')
+                      greek=b.get('el')
+                      ok=isinstance(src,str) and src==j['source_evidence']['source_text'] and isinstance(greek,str) and bool(greek.strip()) and b.get('kind')=='paragraph'
+                      anchors.append({'work':w,'id':j['block_id'],'anchor':j['anchor'],'sourceMatches':src==j['source_evidence']['source_text'],'greekAnchorSha256':sha(greek.encode()) if ok else None,'bound':ok})
+          assert len(works)==117 and len(anchors)==12
+          out=pathlib.Path('illustration-audit');out.mkdir()
+          (out/'actual-text-audit.json').write_text(json.dumps({'base':'R260','canonicalBookHashesVerified':len(works),'works':works,'anchors':anchors,'actualBinaryAssetsInspected':False,'integrated':0,'finalEditorialCertification':False},ensure_ascii=False,indent=2))
+          print(json.dumps({'verifiedBooks':len(works),'boundAnchors':sum(a['bound'] for a in anchors),'minimumGap':sum(w['minimumGapIfAllReferencesQualify'] for w in works)}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PGK-R260-verified-text-and-illustration-audit
+          path: |
+            PGK-R260-translations.zip
+            illustration-audit/actual-text-audit.json
+          if-no-files-found: error
+          retention-days: 7

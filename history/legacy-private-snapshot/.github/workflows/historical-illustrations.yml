@@ -1,0 +1,104 @@
+name: Historical book illustration acquisition
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/historical-illustrations.yml'
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python -m pip install Pillow
+      - name: Acquire original public-domain scans (candidate staging only)
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, io, json, pathlib, re, time, urllib.parse, urllib.request
+          from PIL import Image, ImageChops
+          root = pathlib.Path('historical-illustration-candidates')
+          root.mkdir(exist_ok=True)
+          api = 'https://commons.wikimedia.org/w/api.php'
+          sources = [
+            ('verne/tour-du-monde.json', 'Illustrations from Around the World in Eighty Days by Neuville and Benett'),
+            ('verne/vingt-mille-lieues.json', 'Illustrations from Twenty Thousand Leagues Under the Sea by Neuville and Riou'),
+            ('verne/vingt-mille-lieues.json', 'Illustrations from Twenty Thousand Leagues Under the Sea by Alphonse de Neuville'),
+            ('verne/vingt-mille-lieues.json', 'Illustrations from Twenty Thousand Leagues Under the Sea by Édouard Riou'),
+            ('cases/gree.json', "Illustrations from 'The Adventure of the Greek Interpreter' by Sidney Paget"),
+            ('cases/fina.json', "Illustrations from 'The Adventure of the Final Problem' by Sidney Paget"),
+            ('cases/resi.json', "Illustrations from 'The Adventure of the Resident Patient' by Sidney Paget"),
+          ]
+          def get(url, limit=30_000_000):
+              if urllib.parse.urlsplit(url).hostname not in {'commons.wikimedia.org','upload.wikimedia.org'}:
+                  raise ValueError('Untrusted host')
+              for i in range(3):
+                  try:
+                      req=urllib.request.Request(url,headers={'User-Agent':'PGK historical edition research/1.0 (github.com/gs-applabs/Pagkosmia-Logotechnia)'})
+                      with urllib.request.urlopen(req,timeout=40) as r:
+                          if urllib.parse.urlsplit(r.geturl()).hostname not in {'commons.wikimedia.org','upload.wikimedia.org'}: raise ValueError('Untrusted redirect')
+                          b=r.read(limit+1)
+                          if len(b)>limit: raise ValueError('Size limit exceeded')
+                          return b
+                  except Exception:
+                      if i==2: raise
+                      time.sleep(2**i)
+          def query(p):
+              return json.loads(get(api+'?'+urllib.parse.urlencode(dict(p,format='json',formatversion=2)),8_000_000))
+          def digest(b):return hashlib.sha256(b).hexdigest()
+          base=json.loads(pathlib.Path('data/consolidated-manifest.json').read_text())
+          seen=set(base['files'].values())
+          rows=[]; errors=[]; counts={}
+          for work,category in sources:
+              try:
+                  cont={}; pages=[]
+                  while True:
+                      result=query(dict(action='query',generator='categorymembers',gcmtitle='Category:'+category,gcmtype='file',gcmlimit=50,prop='imageinfo',iiprop='url|size|mime|extmetadata|sha1',**cont))
+                      if 'error' in result: raise ValueError(str(result['error']))
+                      pages.extend(result.get('query',{}).get('pages',[]))
+                      cont=result.get('continue')
+                      if not cont: break
+                  pages.sort(key=lambda p: p.get('title',''))
+                  for p in pages:
+                      if counts.get(work,0)>=15: break
+                      try:
+                          i=p['imageinfo'][0]; meta=i.get('extmetadata',{})
+                          val=lambda k:meta.get(k,{}).get('value','')
+                          license=val('LicenseShortName').strip().lower()
+                          if license not in {'public domain','cc0','pdm','pd'}: continue
+                          title=p['title']
+                          if re.search(r'cover|frontispiece|poster|banner|collage|montage|map|portrait|title.page|couverture',title,re.I): continue
+                          if i.get('mime') not in {'image/jpeg','image/png','image/tiff','image/webp'} or min(i['width'],i['height'])<1000: continue
+                          if i['width']*i['height']>50_000_000 or i['size']>30_000_000: continue
+                          data=get(i['url'])
+                          rawsha=digest(data)
+                          if rawsha in seen: continue
+                          with Image.open(io.BytesIO(data)) as original:
+                              original.load()
+                              im=original.convert('RGB')
+                          if im.size!=(i['width'],i['height']): continue
+                          if min(im.size)<1000: continue
+                          out=io.BytesIO(); im.save(out,'WEBP',lossless=True,method=4,exact=True)
+                          wb=out.getvalue(); sha=digest(wb)
+                          if sha in seen: continue
+                          with Image.open(io.BytesIO(wb)) as check:
+                              if ImageChops.difference(im,check.convert('RGB')).getbbox() is not None: raise ValueError('Pixel mismatch')
+                          path=root/(str(p['pageid'])+'-'+sha[:12]+'.webp')
+                          path.write_bytes(wb); seen.update((rawsha,sha))
+                          counts[work]=counts.get(work,0)+1
+                          rows.append(dict(work=work,asset=path.name,title=title,source=i['descriptionurl'],original_url=i['url'],source_sha256=rawsha,sha256=sha,dimensions=list(im.size),license=val('LicenseShortName'),artist=val('Artist'),credit=val('Credit'),description=val('ImageDescription'),origin='historical-source-scan',approved=False,scene_accuracy_reviewed=False,layout_review=None,anchor=None,anchor_greek_sha256=None))
+                          time.sleep(0.5)
+                      except Exception as e: errors.append(dict(title=p.get('title'),error=str(e)))
+              except Exception as e: errors.append(dict(category=category,error=str(e)))
+          (root/'manifest.json').write_text(json.dumps(dict(status='STAGED_NOT_INTEGRATED',base=base['corpus'],counts=counts,jobs=rows,errors=errors),ensure_ascii=False,indent=2),encoding='utf-8')
+          print(json.dumps(dict(candidates=len(rows),counts=counts,errors=len(errors))))
+          if not rows: raise SystemExit('No historical candidates retrieved')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: PGK-historical-illustration-candidates
+          path: historical-illustration-candidates/
+          if-no-files-found: error

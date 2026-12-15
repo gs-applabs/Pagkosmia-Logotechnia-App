@@ -1,0 +1,104 @@
+name: Publish R82 translation corpus
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-r82-corpus.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pgk-corpus-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch pinned R81 data
+        run: gh release download data-r81 --pattern PGK-R81-data.zip
+      - name: Apply exact source-aligned patch
+        run: |
+          python - <<'PY'
+          import hashlib,json,zipfile
+          from pathlib import Path
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          dump=lambda x:(json.dumps(x,ensure_ascii=False,indent=2)+'\n').encode()
+          base=json.loads(Path('data/consolidated-manifest.json').read_text())
+          assert base['corpus']=='R81'
+          assert sha(Path(base['asset']).read_bytes())==base['sha256']
+          patch=json.loads(Path('data/translation-patches/R82.json').read_text())
+          p=patch['work']
+          with zipfile.ZipFile(base['asset']) as z:
+              assert set(z.namelist())==set(base['files'])
+              d=json.loads(z.read(p))
+              blocks={b['id']:b for b in d['blocks']}
+              assert len(patch['changes'])==276 and len({c['id'] for c in patch['changes']})==276
+              for c in patch['changes']:
+                  b=blocks[c['id']]
+                  assert b['chapter'] in (6,7) and not b.get('el') and c['el'].strip() and sha(b['fr'].encode())==c['fr_sha256']
+                  b['el']=c['el']
+              assert sum(bool(b.get('el')) for b in d['blocks'])==925
+              d['translationProgress']=patch['progress']
+              d['editorialNote']=patch['editorialNote']
+              changes={p:dump(d)}
+              c=json.loads(z.read('lupin/catalogue.json'))
+              next(x for x in c['works'] if x['id']=='demeure')['translationProgress']=patch['progress']
+              changes['lupin/catalogue.json']=dump(c)
+              i=json.loads(z.read('wpf-index.json'))
+              w=next(x for x in i['Works'] if x['Path']==p)
+              w['GreekAligned']=w['GreekBlocks']=925
+              assert len(i['Works'])==120 and sum(x['GreekAligned'] for x in i['Works'])==80366 and sum(x['OriginalBlocks'] for x in i['Works'])==128943
+              changes['wpf-index.json']=dump(i)
+              a=json.loads(z.read('wpf-inventory.json'))
+              a['Counts']['alignedGreekBlocks']+=276
+              a['Counts']['greekBlocks']+=276
+              a['BookHashes'][p]=sha(changes[p])
+              changes['wpf-inventory.json']=dump(a)
+              assert {n:sha(b) for n,b in changes.items()}==patch['expectedFiles']
+              hashes={}; texts={}
+              with zipfile.ZipFile('PGK-R82-data.zip','w',zipfile.ZIP_DEFLATED,compresslevel=6) as out, zipfile.ZipFile('PGK-R82-translations.zip','w',zipfile.ZIP_DEFLATED,compresslevel=6) as txt:
+                  for n in sorted(z.namelist()):
+                      old=z.read(n)
+                      assert sha(old)==base['files'][n],n
+                      new=changes.get(n,old)
+                      out.writestr(n,new);hashes[n]=sha(new)
+                      if n.endswith('.json') or n=='license.txt':
+                          txt.writestr(n,new);texts[n]=sha(new)
+                  txt.writestr('TRANSLATIONS-MANIFEST.json',dump({'revision':'R82','repository':'gs-applabs/Pagkosmia-Logotechnia','files':texts}))
+                  txt.writestr('README.md','# R82 translations only\n117 works; original texts and Greek translations; 80,366 of 128,943 aligned blocks. Drafts; no application code or artwork files.\n')
+          assert len(hashes)==549 and {n for n in hashes if hashes[n]!=base['files'][n]}==set(changes)
+          for name,expected in [('PGK-R82-data.zip',hashes),('PGK-R82-translations.zip',texts)]:
+              with zipfile.ZipFile(name) as z:
+                  assert z.testzip() is None and all(sha(z.read(n))==h for n,h in expected.items())
+          asset=Path('PGK-R82-data.zip')
+          with asset.open('rb') as f: digest=hashlib.file_digest(f,'sha256').hexdigest()
+          manifest={'corpus':'R82','release':'data-r82','asset':asset.name,'sha256':digest,'bytes':asset.stat().st_size,'files':hashes}
+          Path('consolidated-manifest-r82.json').write_bytes(dump(manifest))
+          print('PASS 549 library files, 276 new translations, 80,366 aligned blocks',digest)
+          PY
+      - name: Publish and re-download
+        run: |
+          gh release create data-r82 PGK-R82-data.zip PGK-R82-translations.zip consolidated-manifest-r82.json --target "$GITHUB_SHA" --title "Corpus R82" --notes "Chapters V–VI of La Demeure mystérieuse: 276 new source-aligned Greek blocks. Full offline data and translations-only archive. Draft translations." --prerelease --latest=false
+          mkdir verify
+          gh release download data-r82 --dir verify
+          for f in PGK-R82-data.zip PGK-R82-translations.zip consolidated-manifest-r82.json; do cmp "$f" "verify/$f"; done
+      - name: Pin verified R82 on main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$GITHUB_SHA"
+          cp consolidated-manifest-r82.json data/consolidated-manifest.json
+          python - <<'PY'
+          from pathlib import Path
+          for name in ['README.md','docs/BUILD-EL.md']:
+              p=Path(name);s=p.read_text()
+              s=s.replace('data-r81','data-r82').replace('PGK-R81-data.zip','PGK-R82-data.zip').replace('R81','R82').replace('80.090','80.366').replace('80,090','80,366')
+              p.write_text(s)
+          PY
+          git add data/consolidated-manifest.json README.md docs/BUILD-EL.md
+          git commit -m "Pin verified R82 translation corpus"
+          git push origin HEAD:main

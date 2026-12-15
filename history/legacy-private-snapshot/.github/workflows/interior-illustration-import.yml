@@ -1,0 +1,77 @@
+name: Apply staged interior illustrations to verified corpus
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/interior-illustration-import.yml'
+permissions:
+  contents: read
+concurrency:
+  group: pgk-interior-illustration-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - name: Fetch and verify exact base and staged binaries
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib,json,pathlib,subprocess,zipfile
+          m=json.loads(pathlib.Path('data/consolidated-manifest.json').read_text())
+          p=pathlib.Path('data/visual-staging/interior-pass31')
+          t=json.loads((p/'transfer-verified.json').read_text())
+          assert m['corpus']==t['originalCorpus']=='R260'
+          assert len(t['assets'])==25 and len({a['sha256'] for a in t['assets']})==25
+          for a in t['assets']:
+              b=(p/a['name']).read_bytes()
+              assert len(b)==a['bytes'] and hashlib.sha256(b).hexdigest()==a['sha256']
+          subprocess.run(['gh','release','download',m['release'],'--pattern',m['asset'],'--repo','gs-applabs/Pagkosmia-Logotechnia'],check=True)
+          with open(m['asset'],'rb') as f: assert hashlib.file_digest(f,'sha256').hexdigest()==m['sha256']
+          with zipfile.ZipFile(m['asset']) as z:
+              assert len(z.namelist())==len(set(z.namelist())) and set(z.namelist())==set(m['files'])
+              assert all(hashlib.sha256(z.read(n)).hexdigest()==v for n,v in m['files'].items())
+          PY
+      - name: Apply eligible illustrations to a separate actual corpus
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p illustration-output
+          python data/visual-staging/interior-pass31/pgk_import_pass30.py PGK-R260-data.zip --output actual-illustrated-corpus --prepare-script tools/prepare_corpus.py --apply --report illustration-output/actual-integration.json
+          python - <<'PY'
+          import json,hashlib,pathlib,zipfile,collections
+          p=pathlib.Path('actual-illustrated-corpus')
+          o=pathlib.Path('illustration-output')
+          r=json.loads((o/'actual-integration.json').read_text())
+          assert r['status']=='APPLIED_TO_NEW_CORPUS' and len(r['after'])==117
+          added=[a for a in r['images'] if a['status']=='INSERTED_IN_STAGING']
+          assert len(added)==r['insertedInStaging']<=11
+          def sha(b):return hashlib.sha256(b).hexdigest()
+          # Export a verified delta with only changed books, actual new art and regenerated index.
+          files={a['work'] for a in added}|{a['asset'] for a in added}|{'wpf-index.json','wpf-inventory.json'}
+          for a in added:
+              b=json.loads((p/a['work']).read_text())
+              block=[x for x in b['blocks'] if x['id']==a['id']]
+              assert len(block)==1 and sha((p/a['asset']).read_bytes())==block[0]['assetSha256']
+          with zipfile.ZipFile(o/'PGK-R260-interior-delta.zip','w',zipfile.ZIP_DEFLATED) as z:
+              for n in sorted(files):z.write(p/n,n)
+              z.writestr('delta-manifest.json',json.dumps({'base':'R260','status':'PROVISIONAL_NOT_PUBLISHED','inserted':len(added),'files':{n:sha((p/n).read_bytes()) for n in sorted(files)}},indent=2))
+          print(json.dumps({'actualInserted':len(added),'worksAudited':len(r['after']),'editorialCertification':False}))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: PGK-R260-actual-interior-integration
+          path: illustration-output/
+          if-no-files-found: warn
+          retention-days: 7

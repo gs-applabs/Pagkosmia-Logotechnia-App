@@ -1,0 +1,75 @@
+name: Private WPF 0.6.1 exact public candidate acceptance
+on:
+  push:
+    branches: [main, 'integration/opsis-wpf061-net11']
+    paths: ['.opsis/wpf061-candidate-lock.json', '.github/workflows/opsis-wpf061-private-acceptance.yml', 'PGK.Desktop.Wpf/libs/Opsis.UI.Wpf.dll', 'PGK.Desktop.Wpf/PGK.Desktop.Wpf.csproj']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: windows-2025
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 11.0.x
+      - name: Fetch and verify exact pinned public candidate
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $lock = Get-Content .opsis/wpf061-candidate-lock.json -Raw | ConvertFrom-Json
+          if ($lock.source -notmatch '^[a-f0-9]{40}$' -or $lock.zipSha256 -notmatch '^[a-fA-F0-9]{64}$' -or $lock.dllSha256 -notmatch '^[a-fA-F0-9]{64}$') { throw 'Invalid immutable candidate lock' }
+          if ($lock.run -ne 49213215909 -or $lock.artifact -ne 16716909385 -or $lock.deliveryCommit -ne '55271412f29883642949f5391263da029aaf33c5') { throw 'Wrong immutable provider pin' }
+          Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/gs-applabs/Opsis.UI-public/55271412f29883642949f5391263da029aaf33c5/delivery/unified-0.7.0-exact/Opsis.UI.Wpf-0.6.1-net11.zip' -OutFile wpf061.zip
+          if ((Get-FileHash wpf061.zip -Algorithm SHA256).Hash -ne $lock.zipSha256) { throw 'Wrong ZIP SHA256' }
+          Expand-Archive wpf061.zip candidate-wpf061
+          $manifest = Get-Content candidate-wpf061/manifest.json -Raw | ConvertFrom-Json
+          $dll = (Resolve-Path candidate-wpf061/Opsis.UI.Wpf.dll).Path
+          if ($manifest.source -ne $lock.source -or $manifest.version -ne '0.6.1' -or $manifest.targetFramework -ne 'net11.0-windows' -or $manifest.sha256 -ne $lock.dllSha256 -or (Get-FileHash $dll -Algorithm SHA256).Hash -ne $lock.dllSha256) { throw 'Wrong DLL provenance' }
+          if ((Get-FileHash 'PGK.Desktop.Wpf/libs/Opsis.UI.Wpf.dll' -Algorithm SHA256).Hash -ne $lock.dllSha256) { throw 'Committed WPF candidate differs' }
+          if ([Reflection.AssemblyName]::GetAssemblyName($dll).Name -ne 'Opsis.UI.Wpf' -or [Reflection.AssemblyName]::GetAssemblyName($dll).Version.ToString() -ne '0.6.1.0') { throw 'Wrong WPF assembly identity' }
+          "OPSIS_WPF_DLL=$dll" | Add-Content $env:GITHUB_ENV
+          New-Item -ItemType Directory -Force integration-evidence | Out-Null
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare existing synthetic fixture
+        shell: pwsh
+        run: |
+          python -m pip install -r tools/requirements-build.txt
+          if ($LASTEXITCODE -ne 0) { throw 'Dependencies failed' }
+          python tests/make_ci_fixture.py
+          if ($LASTEXITCODE -ne 0) { throw 'Fixture failed' }
+      - name: Build exact private application source and verify deployed DLL
+        shell: pwsh
+        run: |
+          dotnet build 'PGK.Desktop.Wpf/PGK.Desktop.Wpf.csproj' -c Release "-p:OpsisWpfDll=$env:OPSIS_WPF_DLL" -m:1 --nologo
+          if ($LASTEXITCODE -ne 0) { throw 'Consumer build failed' }
+          $dir = (Get-Item 'PGK.Desktop.Wpf/PGK.Desktop.Wpf.csproj').Directory.FullName
+          $hash = (Get-FileHash $env:OPSIS_WPF_DLL -Algorithm SHA256).Hash
+          $copies = @(Get-ChildItem "$dir/bin/Release" -Recurse -Filter Opsis.UI.Wpf.dll)
+          if ($copies.Count -eq 0) { throw 'Missing deployed WPF DLL' }
+          foreach ($copy in $copies) { if ((Get-FileHash $copy.FullName -Algorithm SHA256).Hash -ne $hash) { throw 'Deployed DLL differs' } }
+          [ordered]@{source=$env:GITHUB_SHA;sha256=$hash;copies=$copies.Count} | ConvertTo-Json | Set-Content integration-evidence/build.json
+      - name: Execute native reader smoke against synthetic fixture
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem PGK.Desktop.Wpf/bin/Release -Recurse -Filter PGK.Desktop.Wpf.exe | Select-Object -First 1
+          if (!$exe) { throw 'PGK executable missing' }
+          foreach ($gate in '--verify-corpus','--smoke-ui','--smoke-reader','--smoke-toc','--smoke-book-layout') {
+            $p = Start-Process $exe.FullName -ArgumentList $gate -PassThru
+            $null = $p.Handle
+            if (!$p.WaitForExit(300000)) { Stop-Process -Id $p.Id -Force; throw "PGK timeout: $gate" }
+            if ($p.ExitCode -ne 0) { throw "PGK failed: $gate" }
+            "$gate PASS" | Add-Content integration-evidence/pgk-smoke.txt
+          }
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: wpf061-private-acceptance
+          path: integration-evidence/
+          if-no-files-found: warn

@@ -1,0 +1,40 @@
+name: Verified illustration corpus transfer
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/illustration-corpus-transfer.yml']
+permissions:
+  contents: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and verify exact pinned corpus
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json, pathlib, subprocess, hashlib, zipfile
+          m=json.loads(pathlib.Path('data/consolidated-manifest.json').read_text())
+          subprocess.run(['gh','release','download',m['release'],'--pattern',m['asset'],'--repo', 'gs-applabs/Pagkosmia-Logotechnia'],check=True)
+          p=pathlib.Path(m['asset'])
+          with p.open('rb') as f: assert hashlib.file_digest(f,'sha256').hexdigest()==m['sha256']
+          with zipfile.ZipFile(p) as z:
+              assert set(z.namelist())==set(m['files'])
+              assert all(hashlib.sha256(z.read(n)).hexdigest()==v for n,v in m['files'].items())
+          pathlib.Path('transfer').mkdir()
+          p.rename(pathlib.Path('transfer')/p.name)
+          pathlib.Path('transfer/pinned-manifest.json').write_text(json.dumps(m))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PGK-verified-illustration-corpus
+          path: transfer/
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
