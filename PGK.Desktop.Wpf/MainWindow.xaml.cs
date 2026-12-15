@@ -533,15 +533,16 @@ public partial class MainWindow : Window
    throw new InvalidOperationException("Result filter regression");
   var modes=Mode.Items.OfType<string>().ToArray();foreach(var mode in modes){Mode.SelectedItem=mode;UpdateLayout();if(current!.Mode!=mode||Reading.Children.Count==0)throw new InvalidOperationException("Reading mode failed: "+mode);}
   var oldWidth=Width;var oldHeight=Height;var oldFocus=focus;
+  void SettleReaderLayout15(){UpdateLayout();var frame=new DispatcherFrame();Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle,new Action(()=>frame.Continue=false));Dispatcher.PushFrame(frame);UpdateLayout();}
   try
   {
-   focus=true;LibraryPanel.Visibility=Visibility.Collapsed;Width=Math.Max(MinWidth,1000);Height=Math.Max(MinHeight,650);UpdateLayout15(Width);UpdateLayout();
+   focus=true;LibraryPanel.Visibility=Visibility.Collapsed;Width=Math.Max(MinWidth,1000);Height=Math.Max(MinHeight,650);UpdateLayout15(Width);SettleReaderLayout15();
    foreach(var mode in modes.Where(m=>m.StartsWith("Πρωτότυπο +",StringComparison.Ordinal)||m=="Τρίγλωσσο"))
    {
-    Mode.SelectedItem=mode;UpdateLayout();
+    Mode.SelectedItem=mode;SettleReaderLayout15();
     var grid=Reading.Children.OfType<Border>().Select(b=>b.Child).OfType<Grid>().FirstOrDefault();
     int expected=mode=="Τρίγλωσσο"?3:2;
-    if(grid==null||grid.ColumnDefinitions.Count!=expected||grid.ColumnDefinitions.Any(c=>c.ActualWidth<35)||ReaderScroll.ActualHeight<150)throw new InvalidOperationException("Reader layout clipped: "+mode);
+    if(grid==null||grid.ColumnDefinitions.Count!=expected||grid.ColumnDefinitions.Any(c=>c.ActualWidth<35)||ReaderScroll.ActualHeight<150)throw new InvalidOperationException($"Reader layout clipped: {mode}; window={ActualWidth:F1}x{ActualHeight:F1}; viewport={ReaderScroll.ViewportWidth:F1}x{ReaderScroll.ViewportHeight:F1}; scrollHeight={ReaderScroll.ActualHeight:F1}; columns={(grid==null?"missing":string.Join(",",grid.ColumnDefinitions.Select(col=>col.ActualWidth.ToString("F1",System.Globalization.CultureInfo.InvariantCulture))))}");
    }
   }
   finally{Width=oldWidth;Height=oldHeight;focus=oldFocus;LibraryPanel.Visibility=focus?Visibility.Collapsed:Visibility.Visible;UpdateLayout15(ActualWidth);UpdateLayout();}
