@@ -1,0 +1,59 @@
+{
+  "revision": "E003-S69",
+  "date": "2026-12-15",
+  "previousStatus": {
+    "path": "data/editorial-certification/E003-S68-status.json",
+    "blob": "658300c1eb41a87f1ffd7d4643777f9e52b3d742"
+  },
+  "executionStrategy": "Complete one book before starting another: Barnett first, Theatre second. Finish review, reconcile canonical corpus, then validate integration and certification separately.",
+  "newReviewedRows": 322,
+  "newCorrectedRows": 123,
+  "combinedHistoricalReviewedRows": 3191,
+  "duplicateIdsAcrossS57S69": 0,
+  "works": [
+    {
+      "work": "lupin/barnett.json",
+      "knownBookRows": 1766,
+      "reviewedHistoricalRows": 1766,
+      "reviewRemaining": 0,
+      "cumulativeCandidateCorrections": 623,
+      "historicalReviewCompleteChapters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "remainingChapters": [],
+      "next": "resolve editorial residuals, reconcile canonical corpus and certify integration before proceeding to Theatre"
+    },
+    {
+      "work": "lupin/theatre.json",
+      "knownBookRows": 2263,
+      "reviewedHistoricalRows": 1425,
+      "reviewRemaining": 838,
+      "cumulativeCandidateCorrections": 405,
+      "next": "historical packet 020 index 0",
+      "status": "paused until Barnett closure"
+    }
+  ],
+  "hashAudit": {
+    "path": "data/editorial-certification/E003-S69-hash-audit.json",
+    "blob": "def69efdb9773ffc6e0db4dd891cce0b06bd3feb"
+  },
+  "coverageRegistry": {
+    "path": "data/editorial-certification/E003-S69-coverage-registry.json",
+    "blob": "9dd6f8afdbfcd4ef28dd41573b2558b5aa2e23a0"
+  },
+  "sourceAndGreekHashesRecomputedOnReadback": true,
+  "fullHistoricalIdCoverageVerified": true,
+  "canonicalNewCredits": 0,
+  "canonicalReplayVerified": false,
+  "productionIntegrated": false,
+  "ciExecuted": false,
+  "fullCertification": false,
+  "qualification": "322 individually compared new Barnett rows, 123 proposed corrections. All eight chapters covered in historical review; poetic rendering, specialized terminology, source discrepancies, canonical integration and certification remain pending."
+}
