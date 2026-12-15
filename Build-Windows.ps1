@@ -60,6 +60,7 @@ try {
         Invoke-Py 'tools\verify_application_corpus.py' $corpus
         if ($TriangleEditorial) { Invoke-Py 'tools\integrate_triangle_editorial.py' $corpus --report "$dist\triangle-editorial-integration.json" }
         if ($BarnettEditorial) { Invoke-Py 'tools\integrate_barnett_editorial.py' $corpus --report "$dist\barnett-editorial-integration.json" }
+        Invoke-Py 'tools\integrate_sholmes_editorial.py' $corpus --report "$dist\sholmes-editorial-integration.json"
         Invoke-Py 'tools\integrate_staged_interior.py' $corpus --report "$dist\interior-integration.json"
         Invoke-Py 'tools\prepare_corpus.py' $corpus
         Invoke-Py 'tools\integrate_synopses.py' $corpus --report "$stage\synopsis-integration.json"
@@ -68,6 +69,7 @@ try {
         Invoke-Py 'tools\verify_application_corpus.py' $corpus --report "$dist\translation-integration.json"
         if ($TriangleEditorial) { Invoke-Py 'tools\integrate_triangle_editorial.py' $corpus --verify-only }
         if ($BarnettEditorial) { Invoke-Py 'tools\integrate_barnett_editorial.py' $corpus --verify-only }
+        Invoke-Py 'tools\integrate_sholmes_editorial.py' $corpus --verify-only
         Invoke-Py 'tools\qa_all.py' $corpus
         if (!$EditorialQA) { Invoke-Py 'tools\verify_distribution_rights.py' $corpus $RightsManifest }
         Invoke-Py 'tools\test_static.py' $stage
@@ -83,6 +85,7 @@ try {
         Invoke-Py 'tools\verify_application_corpus.py' (Join-Path $publish 'Corpus')
         if ($TriangleEditorial) { Invoke-Py 'tools\integrate_triangle_editorial.py' (Join-Path $publish 'Corpus') --verify-only }
         if ($BarnettEditorial) { Invoke-Py 'tools\integrate_barnett_editorial.py' (Join-Path $publish 'Corpus') --verify-only }
+        Invoke-Py 'tools\integrate_sholmes_editorial.py' (Join-Path $publish 'Corpus') --verify-only
         Invoke-Py 'tools\integrate_synopses.py' (Join-Path $publish 'Corpus') --report "$stage\synopsis-integration.json" --verify-only
         Invoke-Py 'tools\integrate_staged_interior.py' (Join-Path $publish 'Corpus') --report "$dist\interior-integration.json" --verify-only
         if (!$EditorialQA) { Invoke-Py 'tools\verify_distribution_rights.py' (Join-Path $publish 'Corpus') $RightsManifest }
@@ -127,6 +130,7 @@ try {
             Invoke-Py 'tools\verify_application_corpus.py' (Join-Path $target 'Corpus')
             if ($TriangleEditorial) { Invoke-Py 'tools\integrate_triangle_editorial.py' (Join-Path $target 'Corpus') --verify-only }
             if ($BarnettEditorial) { Invoke-Py 'tools\integrate_barnett_editorial.py' (Join-Path $target 'Corpus') --verify-only }
+            Invoke-Py 'tools\integrate_sholmes_editorial.py' (Join-Path $target 'Corpus') --verify-only
         Invoke-Py 'tools\integrate_synopses.py' (Join-Path $target 'Corpus') --report "$stage\synopsis-integration.json" --verify-only
             Invoke-Py 'tools\integrate_staged_interior.py' (Join-Path $target 'Corpus') --report "$dist\interior-integration.json" --verify-only
             if (!$EditorialQA) { Invoke-Py 'tools\verify_distribution_rights.py' (Join-Path $target 'Corpus') $RightsManifest }
