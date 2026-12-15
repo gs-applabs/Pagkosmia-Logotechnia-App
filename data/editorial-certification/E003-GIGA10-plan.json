@@ -679,7 +679,7 @@
     "blocker": "Pinned release assets exist, but no raw archive available in runtime; direct download DNS failed, project/library search returned no matching file. No replay or new certification. Do not retranslate existing material.",
     "publicMainReconciliation": {
       "asOf": "2026-12-15",
-      "sourceCommit": "c143e0f392c2f9b4232086a1c4fb1c4348bd19d9",
+      "sourceCommit": "d3a0c88d2bf74d932ee56d53bffdc150a7bbc282",
       "legacyTranslationEditorialPaths": 344,
       "allPathsPresent": true,
       "exactBeforeMetadataUnion": 343,
@@ -724,9 +724,13 @@
         },
         {
           "session": 35,
-          "rows": 75,
-          "corrections": 32,
-          "commit": "c143e0f392c2f9b4232086a1c4fb1c4348bd19d9"
+          "rows": 150,
+          "corrections": 63,
+          "commit": "d3a0c88d2bf74d932ee56d53bffdc150a7bbc282",
+          "commits": [
+            "c143e0f392c2f9b4232086a1c4fb1c4348bd19d9",
+            "d3a0c88d2bf74d932ee56d53bffdc150a7bbc282"
+          ]
         }
       ],
       "newHistoricalCanonicalCredits": 0,
@@ -734,20 +738,20 @@
       "productionReplay": false,
       "latestHistoricalBatch": {
         "work": "lupin/barre.json",
-        "completedPacket": "013",
-        "nextPacket": "014",
+        "completedPacket": "014",
+        "nextPacket": "015",
         "readback": true,
         "canonicalCredits": 0
       },
       "historicalUniqueScope": {
         "ledgerUniqueIds": 229,
-        "candidateUniqueIds": 806,
+        "candidateUniqueIds": 881,
         "overlappingIds": 60,
-        "uniqueIds": 975,
+        "uniqueIds": 1050,
         "newSessions29to35": {
-          "reviewedCandidateRows": 450,
-          "corrections": 223,
-          "newUniqueAgainstLegacyLedger": 390
+          "reviewedCandidateRows": 525,
+          "corrections": 254,
+          "newUniqueAgainstLegacyLedger": 465
         },
         "qualification": "Unique historical IDs only, no canonical credit."
       }
@@ -803,6 +807,26 @@
       "persistence": {
         "id": 49458613970,
         "status": "success"
+      },
+      "currentS35": [
+        {
+          "id": 49459505931,
+          "head": "d3a0c88d2bf74d932ee56d53bffdc150a7bbc282",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 49459360435,
+          "head": "c143e0f392c2f9b4232086a1c4fb1c4348bd19d9",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ],
+      "historicalWorkbookIntegration": {
+        "id": 49458975870,
+        "head": "7517309fb566336fef502a3033a2a09d2ea2e4c9",
+        "status": "completed",
+        "conclusion": "success"
       }
     }
   },
