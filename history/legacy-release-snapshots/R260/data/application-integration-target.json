@@ -1,0 +1,102 @@
+{
+  "revision": "R202",
+  "scope": "Pinned R180 and R181–R202 canonical recovery; preserve all later external drafts, candidates and historical recovery in source without automatically applying unaligned texts.",
+  "pinnedBase": "R180",
+  "originalBlocks": 128943,
+  "minimumAlignedGreekBlocks": 108428,
+  "pendingRecoveryBlocks": 3189,
+  "works": {
+    "lupin/comtesse.json": 2767,
+    "lupin/sholmes.json": 2526
+  },
+  "editorialCertification": false,
+  "sourceCheckpoint": "1a8e5394a08baf187a2827685bb4632671dc930d",
+  "sourceTranslationInventory": {
+    "latestPass": "P002-V",
+    "externalDraftRevision": "R237",
+    "externalDraftRows": 7068,
+    "externalDrafts": [
+      {
+        "work": "lupin/sholmes.json",
+        "rows": 450,
+        "manifest": "data/translation-staging/R206-sholmes-review.json"
+      },
+      {
+        "work": "lupin/bouchon.json",
+        "rows": 3192,
+        "manifest": "data/translation-staging/R219-bouchon-completion-manifest.json"
+      },
+      {
+        "work": "lupin/cercueils.json",
+        "rows": 3426,
+        "manifest": "data/github-translation-sync.json"
+      }
+    ],
+    "historicalRecovery": {
+      "rows": 5256,
+      "pairedRows": 4151,
+      "manifest": "data/recovered-history/index.json"
+    },
+    "trackedTranslationSourceFiles": 141,
+    "sourceSnapshotIncludesAllTrackedTranslationData": true,
+    "sourceSnapshotRuntimeVerified": false,
+    "latestCorrections": {
+      "work": "lupin/cercueils.json",
+      "pass": "P002-U",
+      "structurallyCheckedEntries": 647,
+      "correctedEntries": 17,
+      "chapterBlobs": [
+        "f346c18a647196fcf5442c91924ff05ab26c8eb1",
+        "32fcc70be57f34466943908ae9f156b5ef200bdc",
+        "fcb5e6a774db21c572e76ddd9dd8a62fbdd7b97b"
+      ],
+      "sourceVersions": [
+        3244681,
+        3244682,
+        3244683
+      ],
+      "sourceVerifiedExcerptsOnly": true,
+      "fullChapterVerified": false,
+      "facsimileVerified": false,
+      "canonicalAlignmentVerified": false
+    },
+    "canonicalAlignmentVerified": false,
+    "autoApplyExternalDrafts": false,
+    "countsAreNotAdditiveToCanonicalCoverage": true,
+    "reviewEvidenceNote": "P002-U verified specific retrieved source excerpts, two duplicate tails and Bouchon XIII line 240; 647 Greek rows structurally checked, not fully bilingual recertified. No canonical integration or increased coverage.",
+    "applicationRepoCorpusInspection": {
+      "repository": "gs-applabs/Pagkosmia-Logotechnia-App",
+      "tree": "fffb1ab7d848f08f96764bafaa33c5cf4fff962e",
+      "entries": 82,
+      "manifestOnly": true,
+      "releases": 0,
+      "canonicalCorpusPresent": false
+    },
+    "historicalCorpusInspection": {
+      "commit": "53c0f170121ee1bc35a729d874307cda347b301b",
+      "r80DeltaParts": 6,
+      "fullCorpusLocated": false
+    },
+    "recoveryReadback": {
+      "packets": 22,
+      "entries": 3189,
+      "blobMatches": 22,
+      "emptyGreekRows": 0,
+      "duplicateIdsWithinPackets": 0,
+      "canonicalReplayVerified": false,
+      "sourceHashesIndependentlyRecomputed": false
+    },
+    "alignmentPlanner": {
+      "path": "tools/plan_external_alignment.py",
+      "blob": "e64ec8b9fb15b0dd3e6bcc99b509bdb50216eea7",
+      "localSyntheticTestsPassed": 9,
+      "liveCorpusEndToEndTested": false,
+      "requiresSourceWitnesses": true,
+      "autoApply": false
+    }
+  },
+  "backup": {
+    "branch": "backup/2026-11-30-pre-P001-I",
+    "sha": "1269b33aa37bee796dea6fce0ade5c221f523b91"
+  }
+}
