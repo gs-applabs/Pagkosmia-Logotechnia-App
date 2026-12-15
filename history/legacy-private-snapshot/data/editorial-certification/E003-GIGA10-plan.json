@@ -1,0 +1,605 @@
+{
+  "revision": "E003-GIGA10",
+  "baselineCommit": "8a021162c3719db14857cff0d7ca7ee0fe60dfee",
+  "scope": "Existing R376 canonical source inventory; no new books. Ten work packages, not a guarantee of ten chat turns.",
+  "baseline": {
+    "trackedOriginalBlocks": 128919,
+    "recordedReviewRows": 7102,
+    "recordedCorrections": 1224,
+    "boundPatches": 86,
+    "remainingSourceRows": 121817,
+    "fullCertification": false
+  },
+  "verifiedBase": {
+    "revision": "R260",
+    "archiveSha256": "95f8c9ba1c6e2c15f86b70544c8aba87c29ce949454ee4f07974f50ef10f12f7",
+    "textMembers": 129,
+    "bookFiles": 117,
+    "originalBlocks": 128919,
+    "alignedGreekBlocks": 118564,
+    "allPinnedTextHashesVerified": true,
+    "allBookCountsAndIdsVerified": true,
+    "recoverySourceRows": 10355,
+    "canonicalReplayExecuted": false
+  },
+  "passes": [
+    {
+      "pass": 1,
+      "targetNewUniqueSourceRows": 11998,
+      "works": [
+        "lupin/dents.json",
+        "lupin/triangle.json",
+        "lupin/gentleman.json",
+        "lupin/sholmes.json"
+      ],
+      "actualNewReviewedRows": 3253,
+      "status": "partial-editorial-review-canonical-replay-pending",
+      "gates": [
+        "distinct source IDs and source hashes",
+        "actual bilingual literary review",
+        "preserve previous edits and verify readback",
+        "record only measured progress"
+      ]
+    },
+    {
+      "pass": 2,
+      "targetNewUniqueSourceRows": 13199,
+      "works": [
+        "lupin/theatre.json",
+        "lupin/aiguille.json",
+        "lupin/aventure.json",
+        "lupin/bouchon.json",
+        "lupin/confidences.json",
+        "lupin/eclat.json"
+      ],
+      "actualNewReviewedRows": 0,
+      "status": "not-started",
+      "gates": [
+        "distinct source IDs and source hashes",
+        "actual bilingual literary review",
+        "preserve previous edits and verify readback",
+        "record only measured progress"
+      ]
+    },
+    {
+      "pass": 3,
+      "targetNewUniqueSourceRows": 11677,
+      "works": [
+        "lupin/cercueils.json",
+        "lupin/retour.json",
+        "lupin/horloge.json",
+        "lupin/comtesse.json",
+        "lupin/pardessus.json",
+        "lupin/yeux.json"
+      ],
+      "actualNewReviewedRows": 0,
+      "status": "not-started",
+      "gates": [
+        "distinct source IDs and source hashes",
+        "actual bilingual literary review",
+        "preserve previous edits and verify readback",
+        "record only measured progress"
+      ]
+    },
+    {
+      "pass": 4,
+      "targetNewUniqueSourceRows": 11230,
+      "works": [
+        "lupin/bique.json",
+        "lupin/barnett.json",
+        "lupin/demeure.json",
+        "lupin/cabochon.json",
+        "lupin/barre.json",
+        "lupin/femme.json",
+        "lupin/victor.json"
+      ],
+      "actualNewReviewedRows": 0,
+      "status": "not-started",
+      "gates": [
+        "distinct source IDs and source hashes",
+        "actual bilingual literary review",
+        "preserve previous edits and verify readback",
+        "record only measured progress"
+      ]
+    },
+    {
+      "pass": 5,
+      "targetNewUniqueSourceRows": 11946,
+      "works": [
+        "lupin/vengeance.json",
+        "lupin/milliards.json",
+        "cases/glor.json",
+        "cases/musg.json",
+        "cases/stud.json",
+        "cases/spec.json",
+        "cases/resi.json",
+        "cases/nobl.json",
+        "cases/seco.json",
+        "cases/reig.json",
+        "cases/twis.json",
+        "cases/five.json",
+        "cases/iden.json",
+        "cases/redh.json",
+        "cases/dyin.json",
+        "cases/blue.json",
+        "cases/vall.json",
+        "cases/scan.json",
+        "cases/yell.json",
+        "cases/gree.json",
+        "cases/sign.json",
+        "cases/houn.json"
+      ],
+      "actualNewReviewedRows": 0,
+      "status": "not-started",
+      "gates": [
+        "distinct source IDs and source hashes",
+        "actual bilingual literary review",
+        "preserve previous edits and verify readback",
+        "record only measured progress"
+      ]
+    },
+    {
+      "pass": 6,
+      "targetNewUniqueSourceRows": 12114,
+      "works": [
+        "cases/copp.json",
+        "cases/bosc.json",
+        "cases/stoc.json",
+        "cases/nava.json",
+        "cases/card.json",
+        "cases/engr.json",
+        "cases/croo.json",
+        "cases/wist.json",
+        "cases/silv.json",
+        "cases/bery.json",
+        "cases/fina.json",
+        "cases/empt.json",
+        "cases/gold.json",
+        "cases/3stu.json",
+        "cases/soli.json",
+        "cases/blac.json",
+        "cases/norw.json",
+        "cases/bruc.json",
+        "cases/veil.json",
+        "cases/suss.json",
+        "cases/miss.json",
+        "cases/abbe.json",
+        "cases/devi.json",
+        "cases/danc.json",
+        "cases/reti.json",
+        "cases/chas.json",
+        "cases/sixn.json",
+        "cases/thor.json",
+        "cases/prio.json",
+        "cases/shos.json",
+        "cases/3gar.json",
+        "cases/lady.json",
+        "cases/illu.json",
+        "cases/redc.json",
+        "cases/blan.json",
+        "cases/3gab.json",
+        "cases/maza.json",
+        "cases/cree.json",
+        "cases/lion.json",
+        "cases/last.json",
+        "verne/tour-du-monde.json",
+        "verne/centre-de-la-terre.json"
+      ],
+      "actualNewReviewedRows": 0,
+      "status": "not-started",
+      "gates": [
+        "distinct source IDs and source hashes",
+        "actual bilingual literary review",
+        "preserve previous edits and verify readback",
+        "record only measured progress"
+      ]
+    },
+    {
+      "pass": 7,
+      "targetNewUniqueSourceRows": 12407,
+      "works": [
+        "verne/cinq-semaines.json",
+        "verne/frritt-flacc.json",
+        "verne/vingt-mille-lieues.json",
+        "verne/archipel-en-feu.json",
+        "verne/de-la-terre-a-la-lune.json",
+        "verne/chateau-des-carpathes.json",
+        "verne/autour-de-la-lune.json",
+        "verne/bounty.json"
+      ],
+      "actualNewReviewedRows": 0,
+      "status": "not-started",
+      "gates": [
+        "distinct source IDs and source hashes",
+        "actual bilingual literary review",
+        "preserve previous edits and verify readback",
+        "record only measured progress"
+      ]
+    },
+    {
+      "pass": 8,
+      "targetNewUniqueSourceRows": 13269,
+      "works": [
+        "hugo/han-islande.json",
+        "hugo/bug-jargal.json",
+        "hugo/dernier-jour.json",
+        "hugo/notre-dame.json",
+        "hugo/claude-gueux.json",
+        "hugo/miserables-1.json"
+      ],
+      "actualNewReviewedRows": 0,
+      "status": "not-started",
+      "gates": [
+        "distinct source IDs and source hashes",
+        "actual bilingual literary review",
+        "preserve previous edits and verify readback",
+        "record only measured progress"
+      ]
+    },
+    {
+      "pass": 9,
+      "targetNewUniqueSourceRows": 10751,
+      "works": [
+        "hugo/miserables-2.json",
+        "hugo/miserables-3.json",
+        "hugo/miserables-4.json",
+        "hugo/miserables-5.json"
+      ],
+      "actualNewReviewedRows": 0,
+      "status": "not-started",
+      "gates": [
+        "distinct source IDs and source hashes",
+        "actual bilingual literary review",
+        "preserve previous edits and verify readback",
+        "record only measured progress"
+      ]
+    },
+    {
+      "pass": 10,
+      "targetNewUniqueSourceRows": 13226,
+      "works": [
+        "hugo/travailleurs.json",
+        "hugo/homme-rit.json",
+        "hugo/quatrevingt.json"
+      ],
+      "actualNewReviewedRows": 0,
+      "status": "not-started",
+      "gates": [
+        "distinct source IDs and source hashes",
+        "actual bilingual literary review",
+        "preserve previous edits and verify readback",
+        "record only measured progress"
+      ]
+    }
+  ],
+  "additionalUncountedGates": {
+    "works": [
+      "classics/wells-beautiful-suit.json",
+      "classics/chesterton-chalk.json",
+      "classics/kafka-before-law.json",
+      "classics/dumas-three-musketeers-preface.json",
+      "classics/wells-time-machine-opening.json",
+      "classics/chesterton-blue-cross-opening.json",
+      "classics/dumas-musketeers-opening.json",
+      "classics/kafka-metamorphosis-opening.json"
+    ],
+    "greekOnlyRows": 10250,
+    "catalogueOnlyRecords": 3,
+    "requirements": "Confirm source editions and scope; independently verify Greek-only material and excerpt/record status. No certification on counts alone. Final global check includes prior reviewed 813 and all prior pins."
+  },
+  "blockers": [
+    "Latest GitHub Actions failures unresolved; independent offline text verification is not application certification.",
+    "All missing bilingual rows recovered in private Git snapshot. Full canonical replay against the actual R260 ZIP remains unexecuted; preserve all existing Greek and metadata, and do not mark application or philological certification complete."
+  ],
+  "throughput": {
+    "meanTargetRowsPerPass": 12181.7,
+    "observedRollingMedianRowsPerSession": 708,
+    "qualification": "Work package may require multiple execution sessions; no invented completion or speed claim."
+  },
+  "completion": {
+    "completedPasses": 0,
+    "actualNewReviewedRows": 3253,
+    "fullCertification": false,
+    "actualNewCorrectedRows": 961,
+    "currentRecordedReviewRows": 10355,
+    "currentRemainingSourceRows": 118564
+  },
+  "recoveryStatus": {
+    "revision": "R376",
+    "snapshotCommit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+    "branch": "corpus/r376-813-recovered-9c7778a",
+    "verificationPath": "data/corpus-recovery/R376/verification.json",
+    "materializedMissingRows": 10355,
+    "recoveryRevisions": 116,
+    "allMissingSourceRangesMatchUploadedR260": true,
+    "applicationCorpusReplayed": false,
+    "editorialCertification": false,
+    "snapshotStaleForGreekPatches": [],
+    "qualification": "Current R376 recovered missing-row snapshot synchronized with all newer Greek changes. Source range hashes, packet hashes and readback checked; untouched packets preserved. Full application corpus replay still requires pinned R260 base; no independent editorial or installer certification.",
+    "session19ReplayAttempt": {
+      "status": "blocked-no-raw-archive",
+      "archive": "PGK-R260-translations.zip",
+      "release": "data-r260",
+      "assetId": 822254935,
+      "bytes": 24843460,
+      "sha256": "95f8c9ba1c6e2c15f86b70544c8aba87c29ce949454ee4f07974f50ef10f12f7",
+      "qualification": "Release metadata checked; project file raw-byte materialization denied; no canonical replay or installer certification claimed."
+    },
+    "session20ReplayAttempt": {
+      "status": "blocked-no-readable-base-or-ci-logs",
+      "snapshotCommit": "e9255b24c8c7750e85f0a8212015c520c7b984f1",
+      "verifiedMissingRows": 10355,
+      "applicationCorpusReplayed": false,
+      "failedCI": [
+        49201967389,
+        49201731303,
+        49201731352
+      ],
+      "logs": "404 BlobNotFound"
+    },
+    "session21ReplayAttempt": {
+      "status": "blocked-no-readable-base-or-ci-diagnostics",
+      "release": "data-r260",
+      "assetIds": [
+        822254935,
+        822254937
+      ],
+      "applicationCorpusReplayed": false,
+      "failedCI": [
+        49204888581,
+        49207884296,
+        49207884328
+      ],
+      "qualification": "Pinned archive release metadata and workflow definitions checked. No raw archive or successful runtime replay."
+    },
+    "recoveryEditorialReviewCompleted": true,
+    "reviewedRecoveryPatches": 116,
+    "reviewedRecoveryRows": 10355,
+    "session22ReplayAttempt": {
+      "status": "blocked-no-readable-pinned-base-and-ci-failure-before-steps",
+      "applicationCorpusReplayed": false,
+      "productionCorpusPublished": false,
+      "failedCI": 49210734679,
+      "runAttempt": 2,
+      "steps": 0,
+      "artifacts": 0,
+      "logs": "404 BlobNotFound",
+      "canonicalArchiveAvailableInRuntime": false,
+      "qualification": "All 116 recovery pins verified. R376 recovery branch has 10,355 rows, not remaining canonical aligned base; no successful materialization."
+    },
+    "previousSnapshotCommit": "e9255b24c8c7750e85f0a8212015c520c7b984f1",
+    "latestEditorialSync": {
+      "session": 23,
+      "sourceMainCommit": "3bda88e3bf0f74ffc826f59e29a56221217e0f00",
+      "sourcePatchesCompared": 116,
+      "changedSourcePatches": 30,
+      "verifiedPacketPatches": 32,
+      "verifiedPacketRows": 3427,
+      "updatedGreekRows": 961,
+      "updatedPackets": 4,
+      "unchangedPackets": 9,
+      "recoveredRows": 10355,
+      "readbackVerified": true,
+      "applicationCorpusReplayed": false,
+      "productionCorpusPublished": false
+    },
+    "session23ReplayAttempt": {
+      "status": "partial-recovered-snapshot-synchronized-canonical-replay-blocked",
+      "applicationCorpusReplayed": false,
+      "productionCorpusPublished": false,
+      "archive": "PGK-R260-translations.zip",
+      "assetId": 822254935,
+      "rawMaterialization": "no authorized raw-byte path",
+      "publicMirror": "no full corpus or release assets",
+      "failedCI": [
+        49211304332,
+        49213458889
+      ],
+      "diagnostic": "windows-build failed before steps; logs 404 BlobNotFound; check annotation endpoint unavailable",
+      "historicalCandidateRows": 204,
+      "canonicalCreditedRows": 0
+    },
+    "session24ReplayAttempt": {
+      "status": "blocked-no-readable-pinned-base",
+      "applicationCorpusReplayed": false,
+      "productionCorpusPublished": false,
+      "archive": "PGK-R260-translations.zip",
+      "assetId": 822254935,
+      "archiveBytes": 24843460,
+      "canonicalArchiveAvailableInRuntime": false,
+      "failedCI": 49214211978,
+      "failedJob": 151400736746,
+      "steps": 0,
+      "artifacts": 0,
+      "logs": "404 BlobNotFound",
+      "retryRequested": true,
+      "historicalCandidateRows": 60,
+      "canonicalCreditedRows": 0,
+      "qualification": "Release metadata and private recovery inputs verified; full base archive not available. CI retry accepted but success not established."
+    },
+    "session25ReplayAttempt": {
+      "status": "blocked-no-readable-pinned-base-ci-annotation-inaccessible",
+      "archiveAssetId": 822254935,
+      "archiveBytes": 24843460,
+      "canonicalArchiveAvailableInRuntime": false,
+      "applicationCorpusReplayed": false,
+      "productionCorpusPublished": false,
+      "latestFailedCI": 49222022991,
+      "jobId": 151425607912,
+      "steps": 0,
+      "logs": "404 BlobNotFound",
+      "checkAnnotationCount": 1,
+      "annotationRead": "endpoint unavailable",
+      "historicalReconciliationTool": "tools/reconcile_historical_editorial.py",
+      "tests": "tests/test_reconcile_historical_editorial.py",
+      "syntheticLocalTestsPassed": 10,
+      "uniqueHistoricalCorrectionIds": 229,
+      "rawHistoricalCorrectionRows": 238,
+      "uniqueHistoricalCandidateIds": 311,
+      "canonicalCreditedRows": 0,
+      "qualification": "Historical staging tool implemented and synthetic cases tested locally; no execution against actual R260, no new literary reviews, no CI or production certification."
+    },
+    "session26ReplayAttempt": {
+      "status": "blocked-no-readable-full-base",
+      "fullArchiveAssetId": 822254937,
+      "textArchiveAssetId": 822254935,
+      "applicationCorpusReplayed": false,
+      "productionCorpusPublished": false,
+      "failedCI": [
+        49226845888,
+        49226845962
+      ],
+      "failedJobs": [
+        151441179622,
+        151441179776
+      ],
+      "stepsRecorded": 0,
+      "ledgerRows": 238,
+      "uniqueHistoricalCorrectionIds": 229,
+      "duplicateChainIds": 9,
+      "brokenHistoricalChains": 0,
+      "sourceFragmentChangesInChains": 0,
+      "uniqueHistoricalCandidateIds": 311,
+      "canonicalCreditedRows": 0,
+      "localSyntheticTestsPassed": 15,
+      "newSyntheticTestsPassed": 5,
+      "localReplayTool": "tools/replay_editorial_r376.py",
+      "fullReplayExecuted": false,
+      "qualification": "New local full-archive review pipeline implemented; overlay unit tests executed on synthetic data. Full R260 byte stream unavailable; no actual R376 integration or CI certification."
+    },
+    "session27ReplayAttempt": {
+      "status": "historical-review-advanced-canonical-replay-blocked",
+      "historicalNewReviewRows": 45,
+      "historicalNewCorrections": 24,
+      "uniqueHistoricalCandidateIds": 356,
+      "uniqueHistoricalCorrectionIds": 229,
+      "sourceHashesVerified": 45,
+      "canonicalCreditedRows": 0,
+      "applicationCorpusReplayed": false,
+      "productionCorpusPublished": false,
+      "failedCI": [
+        49228737875,
+        49228737764
+      ],
+      "failedJobs": [
+        151447385094,
+        151447384905
+      ],
+      "stepsRecorded": 0,
+      "windowsJobLogs": "404 BlobNotFound",
+      "canonicalArchiveAvailableInRuntime": false,
+      "qualification": "Both newest CI runs failed before recorded steps. No code cause established. Historical work advanced; canonical archive unavailable."
+    },
+    "session28Recovery": {
+      "status": "partial-tool-remediation-external-input-and-ci-blocked",
+      "translationsPaused": true,
+      "textOnlyReplayImplemented": true,
+      "fullReplayExecuted": false,
+      "textReplayExecuted": false,
+      "applicationCorpusReplayed": false,
+      "productionCorpusPublished": false,
+      "archiveAssetIds": [
+        822254935,
+        822254937
+      ],
+      "textAssetBytes": 24843460,
+      "fullAssetBytes": 322818484,
+      "localIsolatedArchiveKindTestsPassed": 4,
+      "fullModuleTestSuiteExecuted": false,
+      "ciRun": 49241208479,
+      "ciJob": 151487918065,
+      "stepsRecorded": 0,
+      "log": "404 BlobNotFound",
+      "checkAnnotationCount": 1,
+      "annotationRead": "endpoint unavailable",
+      "canonicalCreditedRows": 0,
+      "qualification": "Text-only route implemented, input hash selection tested in isolation. No actual archive bytes or CI diagnostics received; no translation work credited."
+    }
+  },
+  "basePhasePreflight": {
+    "session": 27,
+    "status": "historical-candidates-prepared-not-canonical",
+    "additionalHistoricalReviewedRows": 45,
+    "additionalHistoricalCorrectedRows": 24,
+    "cumulativeHistoricalReviewedRows": 356,
+    "cumulativeHistoricalCorrectedRows": 119,
+    "canonicalCreditedRows": 0,
+    "paths": [
+      "data/editorial-certification/base-candidates/E003-S22-barre-001.json",
+      "data/editorial-certification/base-candidates/E003-S23-barre-002.json",
+      "data/editorial-certification/base-candidates/E003-S23-barre-003.json",
+      "data/editorial-certification/base-candidates/E003-S23-barre-004.json",
+      "data/editorial-certification/base-candidates/E003-S23-barre-005.json",
+      "data/editorial-certification/base-candidates/E003-S24-barre-006.json",
+      "data/editorial-certification/base-candidates/E003-S27-barre-007.json"
+    ],
+    "qualification": "356 unique historical review candidates, disjoint from 229 historical correction IDs. No canonical certification until source and Greek hashes match actual R260/R376.",
+    "reconciliation": {
+      "session": 27,
+      "uniqueIds": 585,
+      "ledgerRows": 238,
+      "ledgerUniqueIds": 229,
+      "candidateIds": 356,
+      "stagingOnly": true,
+      "canonicalExecution": false,
+      "fullReplayTool": "tools/replay_editorial_r376.py",
+      "fullReplayExecuted": false,
+      "priorSyntheticTestsPassed": 15,
+      "updatedReplayTestsExecuted": false
+    }
+  },
+  "progressDimensions": {
+    "asOf": "2026-12-15",
+    "scope": "PGK only; not HELLENIKA. Draft text coverage, editorial review, runtime integration and certification are separate and must not be averaged into a single global completion figure.",
+    "sourceBlocks": 128919,
+    "baseAlignedGreekBlocks": 118564,
+    "baseEvidence": "R260 historical verifiedBase; raw archive not available in this session",
+    "recoveredAlignedGreekBlocks": 10355,
+    "recoveredReadback": {
+      "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+      "files": 13,
+      "uniqueWorkAndBlockIds": 10355,
+      "blankOriginalOrGreekRows": 0,
+      "duplicateWorkAndBlockIds": 0,
+      "revisionMetadataEntries": 103,
+      "sourceHashesIndependentlyRecomputed": false,
+      "scope": "All consolidated packet JSON bodies parsed; work-qualified IDs and nonempty original/Greek checked. No independent base alignment or canonical replay in this session."
+    },
+    "historicalRecoveryRevisionFiles": {
+      "expected": 116,
+      "found": 116,
+      "missing": []
+    },
+    "draftTranslationCoverage": {
+      "rows": 128919,
+      "percent": 100,
+      "qualification": "Recorded R260 aligned blocks plus independently counted recovered packet rows; not a new verification of the full assembled corpus."
+    },
+    "editorialReview": {
+      "recordedRows": 10355,
+      "remainingRows": 118564,
+      "percent": 8.0322,
+      "qualification": "Recorded editorial ledger; historical candidates excluded pending canonical alignment. Not independent literary certification."
+    },
+    "productionIntegration": {
+      "replayed": false,
+      "published": false,
+      "pendingRecoveryRows": 10355,
+      "verifiedRuntimeCoveragePercent": null
+    },
+    "certification": {
+      "fullEditorial": false,
+      "installer": false,
+      "latestCheckedHead": "76d8be0233870a31d93c6a3814c9d9e4578e1a26",
+      "failedRuns": [
+        49393729700,
+        49393729796,
+        49393729788
+      ],
+      "realWindowsJob": 152024571466,
+      "recordedSteps": null,
+      "logs": "404 BlobNotFound"
+    },
+    "blocker": "Pinned release assets exist, but no raw archive available in runtime; direct download DNS failed, project/library search returned no matching file. No replay or new certification. Do not retranslate existing material."
+  }
+}
