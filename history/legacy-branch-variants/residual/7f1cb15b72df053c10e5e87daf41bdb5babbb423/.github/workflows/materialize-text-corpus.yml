@@ -1,0 +1,108 @@
+name: Materialize full literary corpus into Git
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/materialize-text-corpus.yml'
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/materialize-text-corpus.yml'
+permissions:
+  contents: write
+concurrency:
+  group: pgk-full-text-materialization
+  cancel-in-progress: false
+jobs:
+  extract:
+    if: github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'fix/corpus-materialization-diagnostic')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 1
+      - name: Download verified literary corpus
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh repo view "$GITHUB_REPOSITORY" --json visibility --jq .visibility)" = PRIVATE
+          rev=$(jq -er .corpus data/consolidated-manifest.json)
+          tag=$(jq -er .release data/consolidated-manifest.json)
+          test "$rev" = R180
+          cert=data/transfer-certification-r180-final.json
+          archive="$RUNNER_TEMP/pgk-verified-corpus.zip"
+          verified=false
+          for asset in "PGK-$rev-translations.zip" "PGK-$rev-data.zip"; do
+            expected=$(jq -er --arg asset "$asset" '.publishedSha256[$asset]' "$cert")
+            rm -f "$archive"
+            if ! gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "$asset" --output "$archive" || ! printf '%s  %s\n' "$expected" "$archive" | sha256sum --check --status; then
+              echo "::warning::Release download failed for $asset; trying authenticated REST asset endpoint"
+              rm -f "$archive"
+              asset_id=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" --jq ".assets[] | select(.name == \"$asset\") | .id") || continue
+              test -n "$asset_id" || continue
+              gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/$asset_id" > "$archive" || continue
+            fi
+            if printf '%s  %s\n' "$expected" "$archive" | sha256sum --check --status; then
+              verified=true
+              echo "Verified release asset: $asset" >> "$GITHUB_STEP_SUMMARY"
+              break
+            fi
+            echo "::warning::SHA-256 mismatch for $asset; refusing unverified bytes"
+          done
+          test "$verified" = true
+          echo "PGK_ARCHIVE=$archive" >> "$GITHUB_ENV"
+      - name: Extract and verify every original text and translation
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m tools.materialize_text_corpus --base "$PGK_ARCHIVE" --output data/corpus/R180
+          test "$(jq -er .rawTextFiles data/corpus/R180/manifest.json)" = 129
+          test "$(jq -er .counts.originalBlocks data/corpus/R180/manifest.json)" = 128943
+          test "$(jq -er .counts.alignedGreekBlocks data/corpus/R180/manifest.json)" = 105239
+      - name: Publish immutable base to private Git before recovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch=corpus/r180-text
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+            git fetch --depth=1 origin "$branch"
+            git diff --no-index data/corpus/R180/manifest.json <(git show FETCH_HEAD:data/corpus/R180/manifest.json)
+          else
+            git switch -c "$branch"
+            git add -f -- data/corpus/R180
+            git commit -m "Materialize all verified R180 literary text files into private Git"
+            git push origin "HEAD:refs/heads/$branch"
+            test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$(git rev-parse HEAD)"
+          fi
+          git fetch --depth=1 origin "$branch"
+          git show FETCH_HEAD:data/corpus/R180/manifest.json | cmp - data/corpus/R180/manifest.json
+          echo "R180_TEXT_CORPUS_REMOTE_VERIFIED"
+      - name: Replay saved canonical translations in separate working snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          git switch --detach "${{ github.event.pull_request.head.sha || github.sha }}"
+          python -m tools.materialize_text_corpus --base "$PGK_ARCHIVE" --output data/corpus/R202 --recovery
+          test "$(jq -er .revision data/corpus/R202/manifest.json)" = R202
+          test "$(jq -er .counts.alignedGreekBlocks data/corpus/R202/manifest.json)" = 108428
+          branch=corpus/r202-text
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+            git fetch --depth=1 origin "$branch"
+            git show FETCH_HEAD:data/corpus/R202/manifest.json | cmp - data/corpus/R202/manifest.json
+          else
+            git switch -c "$branch"
+            git add -f -- data/corpus/R202
+            git commit -m "Replay verified R181-R202 translations into readable corpus"
+            git push origin "HEAD:refs/heads/$branch"
+            test "$(git ls-remote origin "refs/heads/$branch" | cut -f1)" = "$(git rev-parse HEAD)"
+          fi
+          echo "R202_TEXT_CORPUS_REMOTE_VERIFIED"
