@@ -1,0 +1,49 @@
+name: Preserve verified public original recovery
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/preserve-public-originals.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  preserve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: pgk-exact-public-source-overlay
+          run-id: 49458168480
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/pinned-originals
+      - name: Validate all exact original hashes and preserve only public source JSON
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m tools.persist_public_originals --artifact "$RUNNER_TEMP/pinned-originals"
+          out=data/recovered-history/source-overlays/public-originals-R376.json
+          report=data/recovered-history/source-overlays/public-originals-R376-report.json
+          git add -- "$out" "$report"
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Preserve 1105 exact historical originals from verified public sources"
+            git push origin HEAD:main
+          fi
+          git fetch origin main
+          git show "FETCH_HEAD:$out" | cmp - "$out"
+          git show "FETCH_HEAD:$report" | cmp - "$report"
+          cat "$report" >> "$GITHUB_STEP_SUMMARY"
