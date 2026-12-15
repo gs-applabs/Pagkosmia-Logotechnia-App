@@ -461,7 +461,7 @@ public partial class MainWindow : Window
   void Go(){if(works.SelectedItem is Work w){dlg.Close();WorkDetails15(w);}}
   works.MouseDoubleClick+=(_,_)=>Go();works.KeyDown+=(_,e)=>{if(e.Key==Key.Enter){Go();e.Handled=true;}};kind.SelectionChanged+=(_,_)=>Refresh();filter.TextChanged+=(_,_)=>Refresh();Refresh();dlg.ShowDialog();
  }
- sealed record LiteraryContext15(string Movement,string Region,string Source,string[] Names);
+ sealed record LiteraryContext15(string Movement,string Region,string Source,string[] Names,string Relation="Λογοτεχνικό ρεύμα");
  static readonly LiteraryContext15[] LiteraryContexts15=[
   new("Ρομαντισμός","Γαλλική λογοτεχνία","https://maisonvictorhugo.besancon.fr/en/maison-victor-hugo-2/victor-hugo/",["Victor Hugo","Ουγκώ","Βίκτωρ Ουγκώ","Βικτόρ Ουγκώ","Βίκτορ Ουγκώ","Hugo, Victor"]),
   new("Ρεαλισμός","Γαλλική λογοτεχνία","https://www.cambridge.org/core/books/abs/cambridge-companion-to-european-novelists/honore-de-balzac-17991850-realism-and-authority/1607FF6DCBC5171CB6490B2DE34CF0E3",["Honoré de Balzac","Balzac, Honoré de","Ονορέ ντε Μπαλζάκ","Ονορέ Μπαλζάκ","Μπαλζάκ"]),
@@ -469,7 +469,12 @@ public partial class MainWindow : Window
   new("Ρομαντισμός","Αγγλική λογοτεχνία","https://academic.oup.com/reference/62337/reference-article-abstract/554116626?login=false",["William Wordsworth","Γουίλιαμ Γουόρντσγουορθ","Wordsworth, William"]),
   new("Ρομαντισμός","Αγγλική λογοτεχνία","https://www.poetryfoundation.org/poets/lord-byron",["Lord Byron","George Gordon Byron","Λόρδος Βύρων","Λόρδος Μπάιρον","Βύρων"]),
   new("Ρομαντισμός","Αγγλική λογοτεχνία","https://www.kcl.ac.uk/people/john-keats",["John Keats","Keats, John","Τζον Κητς","Τζον Κιτς"]),
-  new("Ρομαντισμός","Αγγλική λογοτεχνία","https://poets.org/poet/percy-bysshe-shelley",["Percy Bysshe Shelley","Shelley, Percy Bysshe","Πέρσι Μπις Σέλεϊ"])
+  new("Ρομαντισμός","Αγγλική λογοτεχνία","https://poets.org/poet/percy-bysshe-shelley",["Percy Bysshe Shelley","Shelley, Percy Bysshe","Πέρσι Μπις Σέλεϊ"]),
+  new("Μοντερνισμός","Γερμανόφωνη λογοτεχνία","https://www.rem.routledge.com/articles/kafka-franz-1883-1924",["Franz Kafka","Kafka, Franz","Φραντς Κάφκα","Φραντς Κάφκα"]),
+  new("Αστυνομική λογοτεχνία","Αγγλόφωνη λογοτεχνία","https://www.english-heritage.org.uk/visit/blue-plaques/arthur-conan-doyle/",["Arthur Conan Doyle","Sir Arthur Conan Doyle","Doyle, Arthur Conan","Άρθουρ Κόναν Ντόιλ","Αρθούρος Κόναν Ντόιλ","Άρθουρ Κόναν Ντόυλ","Arthur Ignatius Conan Doyle"],"Συγγραφική δραστηριότητα / είδος"),
+  new("Αστυνομική λογοτεχνία","Γαλλική λογοτεχνία","https://www.larousse.fr/encyclopedie/personnage/Maurice_Leblanc/129165",["Maurice Leblanc","Leblanc, Maurice","Μωρίς Λεμπλάν","Μορίς Λεμπλάν","Μωρίς Λεμπλάνκ"],"Συγγραφική δραστηριότητα / είδος"),
+  new("Αστυνομική λογοτεχνία","Αγγλόφωνη λογοτεχνία","https://www.rlf.org.uk/estate/gilbert-keith-g-k-chesterton/",["G. K. Chesterton","G.K. Chesterton","Gilbert Keith Chesterton","Chesterton, G. K.","Γκίλμπερτ Κιθ Τσέστερτον","Γ. Κ. Τσέστερτον"],"Συγγραφική δραστηριότητα / είδος"),
+  new("Επιστημονική φαντασία","Αγγλόφωνη λογοτεχνία","https://www.penguinrandomhouse.com/authors/2140115/h-g-wells/",["H. G. Wells","H.G. Wells","Herbert George Wells","Wells, H. G.","Χέρμπερτ Τζορτζ Γουέλς","Χ. Τζ. Γουέλς","Χ. Γ. Γουέλς"],"Συγγραφική δραστηριότητα / είδος")
  ];
  static LiteraryContext15? ContextFor15(string author)
  {
@@ -485,7 +490,12 @@ public partial class MainWindow : Window
   ["William Wordsworth"]=new("Κόκερμαουθ",54.66,-3.36,"https://www.poetryfoundation.org/poets/william-wordsworth"),
   ["Lord Byron"]=new("Λονδίνο",51.51,-.13,"https://www.poetryfoundation.org/poets/lord-byron"),
   ["John Keats"]=new("Λονδίνο",51.51,-.13,"https://keatsfoundation.com/about-keats/"),
-  ["Percy Bysshe Shelley"]=new("Χόρσαμ (περιοχή)",51.06,-.33,"https://poets.org/poet/percy-bysshe-shelley")
+  ["Percy Bysshe Shelley"]=new("Χόρσαμ (περιοχή)",51.06,-.33,"https://poets.org/poet/percy-bysshe-shelley"),
+  ["Franz Kafka"]=new("Πράγα",50.08,14.44,"https://kafkamuseum.cz/en/timeline"),
+  ["Arthur Conan Doyle"]=new("Εδιμβούργο",55.95,-3.19,"https://www.english-heritage.org.uk/visit/blue-plaques/arthur-conan-doyle/"),
+  ["Maurice Leblanc"]=new("Ρουέν",49.44,1.10,"https://catalogue.bnf.fr/ark%3A/12148/cb11911878f"),
+  ["G. K. Chesterton"]=new("Κένσινγκτον (Λονδίνο)",51.50,-.19,"https://www.rlf.org.uk/estate/gilbert-keith-g-k-chesterton/"),
+  ["H. G. Wells"]=new("Μπρόμλεϊ",51.40,.02,"https://www.penguinrandomhouse.com/authors/2140115/h-g-wells/")
  };
  sealed record GeoAuthor15(string Author,LiteraryPlace15 Place,Work[] Works)
  {
@@ -544,7 +554,7 @@ public partial class MainWindow : Window
   var all=repo.Works.Select(w=>new ContextWork15(w,ContextFor15(w.Author))).ToArray();
   var filter=new TextBox{MaxLength=120,Margin=new Thickness(0,8,0,8),ToolTip="Τίτλος, συγγραφέας, ρεύμα, παράδοση"};
   System.Windows.Automation.AutomationProperties.SetName(filter,"Αναζήτηση λογοτεχνικού πλαισίου");top.Children.Add(filter);
-  var category=new ComboBox{ItemsSource=new[]{"Όλες οι καταχωρίσεις","Ρομαντισμός","Ρεαλισμός","Νατουραλισμός","Γαλλική λογοτεχνία","Αγγλική λογοτεχνία","Χωρίς τεκμηρίωση"},SelectedIndex=0,Margin=new Thickness(0,0,0,6)};
+  var category=new ComboBox{ItemsSource=new[]{"Όλες οι καταχωρίσεις"}.Concat(LiteraryContexts15.Select(c=>c.Movement).Concat(LiteraryContexts15.Select(c=>c.Region)).Distinct().OrderBy(x=>x,StringComparer.CurrentCulture)).Append("Χωρίς τεκμηρίωση").ToArray(),SelectedIndex=0,Margin=new Thickness(0,0,0,6)};
   System.Windows.Automation.AutomationProperties.SetName(category,"Λογοτεχνικό ρεύμα ή παράδοση");top.Children.Add(category);
   var status=new TextBlock{TextWrapping=TextWrapping.Wrap};top.Children.Add(status);
   System.Windows.Automation.AutomationProperties.SetLiveSetting(status,System.Windows.Automation.AutomationLiveSetting.Polite);
@@ -557,14 +567,14 @@ public partial class MainWindow : Window
   {
    string selected=category.SelectedItem as string??"";
    var words=LibraryRepository.Fold(filter.Text).Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries);
-   var shown=all.Where(r=>(category.SelectedIndex<=0||(category.SelectedIndex==6?r.Context==null:r.Context?.Movement==selected||r.Context?.Region==selected))&&
+   var shown=all.Where(r=>(category.SelectedIndex<=0||(selected=="Χωρίς τεκμηρίωση"?r.Context==null:r.Context?.Movement==selected||r.Context?.Region==selected))&&
       words.All(q=>LibraryRepository.Fold(r.Caption+" "+r.Context?.Movement+" "+r.Context?.Region).Contains(q,StringComparison.Ordinal))).ToArray();
    list.ItemsSource=shown;
    status.Text=$"{shown.Length:N0} έργα · {all.Count(r=>r.Context!=null):N0}/{all.Length:N0} έργα με τεκμηριωμένο πλαίσιο συγγραφέα";
    detail.Text="";source.Clear();
   }
   void Go(){if(list.SelectedItem is ContextWork15 row){dlg.Close();WorkDetails15(row.Work);}}
-  list.SelectionChanged+=(_,_)=>{var c=(list.SelectedItem as ContextWork15)?.Context;detail.Text=c==null?"Δεν υπάρχει τεκμηριωμένη συσχέτιση":c.Movement+" · "+c.Region;source.Text=c?.Source??"";};
+  list.SelectionChanged+=(_,_)=>{var c=(list.SelectedItem as ContextWork15)?.Context;detail.Text=c==null?"Δεν υπάρχει τεκμηριωμένη συσχέτιση":c.Relation+": "+c.Movement+" · "+c.Region;source.Text=c?.Source??"";};
   open.Click+=(_,_)=>Go();list.MouseDoubleClick+=(_,_)=>Go();list.KeyDown+=(_,e)=>{if(e.Key==Key.Enter){Go();e.Handled=true;}};
   filter.TextChanged+=(_,_)=>Refresh();category.SelectionChanged+=(_,_)=>Refresh();Refresh();dlg.ShowDialog();
  }
