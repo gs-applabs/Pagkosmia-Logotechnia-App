@@ -1,0 +1,35 @@
+name: Recover public historical originals by exact source hashes
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/recover-public-originals.yml'
+      - 'tools/recover_public_originals.py'
+      - 'tools/recover_historical_text.py'
+      - 'data/recovered-history/source-overlays/**'
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install beautifulsoup4==4.13.4
+      - run: python -m unittest discover -s tests -p test_recover_public_originals.py -v
+      - name: Recover only exact public original text
+        run: |
+          python -m tools.recover_public_originals --output "$RUNNER_TEMP/pgk-originals"
+          cat "$RUNNER_TEMP/pgk-originals/report.json" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pgk-exact-public-source-overlay
+          path: ${{ runner.temp }}/pgk-originals/
+          retention-days: 7
+          if-no-files-found: error
