@@ -516,6 +516,7 @@ public partial class MainWindow : Window
   var bottom=new StackPanel();DockPanel.SetDock(bottom,Dock.Bottom);root.Children.Add(bottom);
   var source=new TextBox{IsReadOnly=true,TextWrapping=TextWrapping.Wrap};bottom.Children.Add(source);
   var map=new Button{Content="Άνοιγμα τόπου στο OpenStreetMap (διαδίκτυο)",IsEnabled=false};bottom.Children.Add(map);
+  Views.App15IconMotion.SetButtonCaption(map,"Άνοιγμα τόπου στο OpenStreetMap (διαδίκτυο)","Document","M12,2 A10,10 0 1 0 12,22 A10,10 0 1 0 12,2 M2,12 H22 M12,2 V22","Accent");
   var grid=new Grid();grid.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(2,GridUnitType.Star)});grid.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(3,GridUnitType.Star)});
   grid.RowDefinitions.Add(new RowDefinition{Height=new GridLength(3,GridUnitType.Star)});grid.RowDefinitions.Add(new RowDefinition{Height=new GridLength(2,GridUnitType.Star)});
   var list=new ListBox{DisplayMemberPath="Caption",Margin=new Thickness(0,6,6,6)};
@@ -562,6 +563,7 @@ public partial class MainWindow : Window
   var detail=new TextBlock{TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,6,0,4)};bottom.Children.Add(detail);
   var source=new TextBox{IsReadOnly=true,TextWrapping=TextWrapping.Wrap};System.Windows.Automation.AutomationProperties.SetName(source,"Πηγή λογοτεχνικής συσχέτισης");bottom.Children.Add(source);
   var open=new Button{Content="Στοιχεία έργου",Margin=new Thickness(0,6,0,0)};bottom.Children.Add(open);
+  Views.App15IconMotion.SetButtonCaption(open,"Στοιχεία έργου","Book","M12,6 Q8,3 3,5 V19 Q8,17 12,20 Q16,17 21,19 V5 Q16,3 12,6 V20","Accent");
   var list=new ListBox{DisplayMemberPath="Caption",Margin=new Thickness(0,8,0,0)};root.Children.Add(list);dlg.Content=root;
   void Refresh()
   {
