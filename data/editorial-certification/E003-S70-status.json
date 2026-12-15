@@ -1,0 +1,71 @@
+{
+  "revision": "E003-S70",
+  "date": "2026-12-15",
+  "previousStatus": {
+    "path": "data/editorial-certification/E003-S69-status.json",
+    "blob": "dd55dfe27864ad7bd7be96b9d993f893095dded7"
+  },
+  "executionStrategy": "Complete one book before starting another: Barnett first, Theatre second. Finish review, reconcile canonical corpus, then validate integration and certification separately.",
+  "newReviewedRows": 0,
+  "combinedHistoricalReviewedRows": 3191,
+  "duplicateIdsAcrossS57S70": 0,
+  "works": [
+    {
+      "work": "lupin/barnett.json",
+      "knownBookRows": 1766,
+      "reviewedHistoricalRows": 1766,
+      "reviewRemaining": 0,
+      "cumulativeCandidateCorrections": 623,
+      "historicalReviewCompleteChapters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "remainingChapters": [],
+      "next": "Run actual non-distributable R376/Windows build with -BarnettEditorial; verify source-edition and independent editorial acceptance. Do not equate exact-member replay with production/installer certification.",
+      "exactR260MemberAlignment": 1766,
+      "originalCandidateChanges": 623,
+      "finalEditorialOverrides": 23,
+      "finalChangedRows": 624,
+      "stagedBookComplete": true,
+      "stagedBookSha256": "1745decfb1f07c5981cceeaff2bb79a54a4efbdf10b0d2d592f02161570e8ddc",
+      "canonicalMemberReplayVerified": true,
+      "buildHookImplemented": true,
+      "productionIntegrated": false,
+      "editorialCertification": false
+    },
+    {
+      "work": "lupin/theatre.json",
+      "knownBookRows": 2263,
+      "reviewedHistoricalRows": 1425,
+      "reviewRemaining": 838,
+      "cumulativeCandidateCorrections": 405,
+      "next": "historical packet 020 index 0",
+      "status": "paused until Barnett closure"
+    }
+  ],
+  "memberReplayAudit": {
+    "path": "data/editorial-certification/E003-S70-member-replay-audit.json",
+    "blob": "a46973c96b1b9a548dbb8461555148c0b0f1c450"
+  },
+  "canonicalNewCredits": 0,
+  "canonicalMemberReplayVerified": true,
+  "canonicalReplayVerified": false,
+  "productionIntegrated": false,
+  "ci": [
+    {
+      "id": 49530275146,
+      "status": "queued",
+      "conclusion": null,
+      "name": "PGK WPF .NET 11 Windows CI"
+    }
+  ],
+  "pythonRuntimeExecuted": false,
+  "fullCertification": false,
+  "qualification": "Exact R260 Barnett member independently matched by SHA-256; all 1766 IDs reconciled; complete reviewed Greek candidate materialized and remote readback verified. Build hook is opt-in. Full R376 replay and Windows/installer verification not executed. Source discrepancies preserved; rank equivalence approximate and botanical interpretation contextual, not facsimile certification."
+}
