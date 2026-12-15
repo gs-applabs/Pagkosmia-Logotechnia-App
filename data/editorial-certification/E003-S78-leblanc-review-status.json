@@ -1,0 +1,140 @@
+{
+  "session": 78,
+  "date": "2026-12-15",
+  "scope": "Leblanc existing works only; philological editing, no publisher or external approval required",
+  "cercueils": {
+    "work": "lupin/cercueils.json",
+    "historicalSourceCount": 3213,
+    "duplicateSourceRowsRemovedByR223": 24,
+    "correctedSourceCount": 3189,
+    "reconciledPriorReviewRows": 3189,
+    "identicalToReviewedDraftAfterWhitespaceNormalization": 3171,
+    "additionalCanonicalHeadings": 18,
+    "stageBlobMatches": 18,
+    "stageTextDiscrepancies": 0,
+    "patches": [
+      [
+        "R219",
+        96
+      ],
+      [
+        "R220",
+        218
+      ],
+      [
+        "R221",
+        210
+      ],
+      [
+        "R222",
+        215
+      ],
+      [
+        "R223 aligned candidate",
+        203
+      ],
+      [
+        "R224",
+        148
+      ],
+      [
+        "R225",
+        160
+      ],
+      [
+        "R226",
+        163
+      ],
+      [
+        "R227",
+        153
+      ],
+      [
+        "R228",
+        199
+      ],
+      [
+        "R229",
+        118
+      ],
+      [
+        "R230",
+        223
+      ],
+      [
+        "R231",
+        219
+      ],
+      [
+        "R232",
+        201
+      ],
+      [
+        "R233",
+        266
+      ],
+      [
+        "R234",
+        65
+      ],
+      [
+        "R235",
+        125
+      ],
+      [
+        "R236",
+        207
+      ]
+    ],
+    "recoveredResidual203": {
+      "path": "data/translation-candidates/cercueils-chapter05-aligned.json",
+      "blob": "89823812c4cf0794c8f1c43d852a2d5dfbce8972",
+      "matchingRows": 202,
+      "headingRows": 1
+    },
+    "targetedReReview": {
+      "rows": 9,
+      "corrected": 5,
+      "retained": 4,
+      "overlay": "data/editorial-certification/cercueils-closure/E003-S78-residual-overrides.json",
+      "blob": "5ce69b038bf589739c275a893f12f14b352d6bb9",
+      "commit": "a4db7281d75a6a7f62bf456d600e4d5e643b044c",
+      "newUniqueReviewCredit": 0
+    },
+    "qualification": "Existing staged review records reconciled with archived aligned patches; no full installed-corpus readback, no new review credit for prior passages. Corrected source denominator 3189; remaining issues in digital source retained where uncertain. New residual corrections stored as overlay, not applied to actual current book."
+  },
+  "bouchon": {
+    "work": "lupin/bouchon.json",
+    "priorSession": 77,
+    "sourceRows": 3075,
+    "matchingRows": 3062,
+    "headings": 13,
+    "stageBlobMatches": 13,
+    "differences": 0,
+    "qualification": "Prior recorded correction coverage of 13 staged chapters, matched archived aligned patches R206–R218; not new bilingual review."
+  },
+  "leblanc": {
+    "historicalInventoryWorks": 26,
+    "historicalRowsBeforeSourceRepair": 59410,
+    "correctedRowsProvisional": 59386,
+    "fullHistoricalReviewReported": [
+      "813",
+      "barre",
+      "retour",
+      "dents",
+      "triangle",
+      "barnett",
+      "theatre"
+    ],
+    "priorFullNarrativeReview": [
+      "bique",
+      "cabochon"
+    ],
+    "reconciledStagedReviewCoverage": [
+      "bouchon",
+      "cercueils"
+    ],
+    "qualification": "11 works with full historical/narrative or staged-review evidence, distinct categories; do not infer 11 final integrated books or exact current corpus percentage."
+  },
+  "publisherCertificationRequired": false
+}
