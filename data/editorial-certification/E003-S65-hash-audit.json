@@ -1,0 +1,679 @@
+{
+  "revision": "E003-S65",
+  "date": "2026-12-15",
+  "algorithm": "SHA-256 UTF-8; standard abc known-answer test passed",
+  "candidateSourceReadbackVerified": true,
+  "sourceAndGreekHashesRecomputed": true,
+  "reviewed": 91,
+  "corrected": 31,
+  "combinedHistoricalReviewedRows": 2496,
+  "duplicateIdsAcrossS57S65": 0,
+  "canonicalReplayVerified": false,
+  "productionIntegrated": false,
+  "fullCertification": false,
+  "audits": [
+    {
+      "work": "lupin/barnett.json",
+      "candidatePath": "data/editorial-certification/barnett-candidates/E003-S65-R80-001.json",
+      "candidateBlob": "dd71475b74971ba14bcf4c06947e08612f4d0578",
+      "sourcePath": "data/recovered-history/barnett/R80-book.json",
+      "sourceBlob": "b482b40fdf8a116be32e2c5304b50332b42261cd",
+      "rangeStart": 980,
+      "rangeEndExclusive": 1031,
+      "reviewed": 51,
+      "corrected": 20,
+      "rows": [
+        {
+          "id": "chapter-05-185",
+          "sourceSha256": "31007d919f4982a302a12a8fcebf3715ec237d3ca9d07a7c771b33128ccb8c24",
+          "historicalGreekSha256": "1958c36c296ecb08d2d6347288eaa065893afef5cbd7eb9f549abc9dab383f8c",
+          "proposedGreekSha256": "1958c36c296ecb08d2d6347288eaa065893afef5cbd7eb9f549abc9dab383f8c",
+          "changed": false
+        },
+        {
+          "id": "chapter-05-186",
+          "sourceSha256": "380dd48d9d680b61006bd195a9fd55555ec02a0e75c9d23f6640a968264f865c",
+          "historicalGreekSha256": "9568dc44e5108df864de8736447d9382b55218b312d5c9380559ac1e9eef3137",
+          "proposedGreekSha256": "2d328dea3159f7e3cada57bbee3df093d80494cc977c28fa44b32d226fbbdf07",
+          "changed": true
+        },
+        {
+          "id": "chapter-05-187",
+          "sourceSha256": "ac641d7ffd6b132ddcd7d7944dc3ccc96acf3113cab60712c9516858cbfdaab2",
+          "historicalGreekSha256": "61ef739d09590bc2c93ad4b67e7610ef054844607ed6f39fd7950775fac90028",
+          "proposedGreekSha256": "61ef739d09590bc2c93ad4b67e7610ef054844607ed6f39fd7950775fac90028",
+          "changed": false
+        },
+        {
+          "id": "chapter-05-188",
+          "sourceSha256": "b0e42831b6a92b1164cb460cbe3ace9e9a25c788d9c169320c26831178507ea9",
+          "historicalGreekSha256": "46954e766d004176d90e185c1831a6d1e35d1ba08979f8fc51a5d2c5866ba6a1",
+          "proposedGreekSha256": "46954e766d004176d90e185c1831a6d1e35d1ba08979f8fc51a5d2c5866ba6a1",
+          "changed": false
+        },
+        {
+          "id": "chapter-05-189",
+          "sourceSha256": "6a1defdfd9407ef66eb61c6c599beaacab0f2bb95dd1ec4a37565e44de2034e0",
+          "historicalGreekSha256": "3bbd064fb88074fc12d0a489a4d271b532535af6edf4b6de8198fa4d98df421e",
+          "proposedGreekSha256": "521e1588bcd272e2b11fccf7c8605dac535e90240858c505447a830310f4bb72",
+          "changed": true
+        },
+        {
+          "id": "chapter-05-190",
+          "sourceSha256": "ec1a23978f42500748b7fea3cdf8b0ca2709275741eef5e073b643d91dfd02ec",
+          "historicalGreekSha256": "240f9862735b8c1b32a808e154ff7a6bacdc0f6078ac1beac9083664a62c2c84",
+          "proposedGreekSha256": "240f9862735b8c1b32a808e154ff7a6bacdc0f6078ac1beac9083664a62c2c84",
+          "changed": false
+        },
+        {
+          "id": "chapter-05-191",
+          "sourceSha256": "603974465c3722dd89310e375d841dc8e5c543e36c5469f7a6a7496b452a52ff",
+          "historicalGreekSha256": "980949c44c92f52d03526b460cdefe3cb53590a51e228d78f80dd01c310c0bed",
+          "proposedGreekSha256": "fc6cc47ea70e2295f7f280ef4d6a8133321b4bf92eebc7a3a3b15e2c0d4a9718",
+          "changed": true
+        },
+        {
+          "id": "chapter-05-192",
+          "sourceSha256": "a5b9a131b97fa62cd9646a607fea8fb62b59caf6d7f5663f8a5a77921dc6589f",
+          "historicalGreekSha256": "e8710f121bc4ea6e7c7d0401ba198d11c7afc8f9bb616a85a4ec633d4042afa3",
+          "proposedGreekSha256": "4c9a87a923f926af5cab39b676ef60e8451e83054e13bcb52bccf693382d138e",
+          "changed": true
+        },
+        {
+          "id": "chapter-05-193",
+          "sourceSha256": "eefc93dc14c6584d321761563e99a7192a6f9a8379379fc961f183e1c9f3b9d6",
+          "historicalGreekSha256": "c6052ced3ed5ab6285294a78446817f32448e789c461e35dedadd002ebcdbb2f",
+          "proposedGreekSha256": "aa2b67e90e95498869dbc3b3dbe1177dabd10f94fc9fefb07ba4e4643eb5e059",
+          "changed": true
+        },
+        {
+          "id": "chapter-05-194",
+          "sourceSha256": "1397be19a71baff8fe477df6393a31804e72069ad52ce7f03677814252fa4034",
+          "historicalGreekSha256": "7356c4469fe76b0b963995e6dd3853334683990335d3e26b3feed477e8957d6c",
+          "proposedGreekSha256": "7356c4469fe76b0b963995e6dd3853334683990335d3e26b3feed477e8957d6c",
+          "changed": false
+        },
+        {
+          "id": "chapter-05-195",
+          "sourceSha256": "a063283a15ac7819a5e455c0da3571b576ab67e371040a924ada523ea2c1ce10",
+          "historicalGreekSha256": "5395c7ebba7394379b7f289ace97a719be2ab5713d5a3ed7554ed570f3251c75",
+          "proposedGreekSha256": "e20307a79555ce01a4cded0db998f8cfb1d1ce37482b6bea9b5ba28393e6a221",
+          "changed": true
+        },
+        {
+          "id": "chapter-05-196",
+          "sourceSha256": "d776d03581b00a8715d11624a99053bdfc5af6dde5c8e9c1f2cb55124df7f789",
+          "historicalGreekSha256": "368380ac41b7628ba770ad4d4f4e08da6c6de3029b0c1aec5a7fd6495e3e7166",
+          "proposedGreekSha256": "368380ac41b7628ba770ad4d4f4e08da6c6de3029b0c1aec5a7fd6495e3e7166",
+          "changed": false
+        },
+        {
+          "id": "chapter-05-197",
+          "sourceSha256": "eb761c08c5bf9edfc2b0cf55ab107c0548880d6aa67d6e64c207a13373201cdc",
+          "historicalGreekSha256": "d011dcd997bc25e047234df8b766cda20deb8fed2355c165fac0d759abad1799",
+          "proposedGreekSha256": "d011dcd997bc25e047234df8b766cda20deb8fed2355c165fac0d759abad1799",
+          "changed": false
+        },
+        {
+          "id": "chapter-05-198",
+          "sourceSha256": "e457db79caa682163a44ee9647476a343547ec8a449fe3828e56180110a54971",
+          "historicalGreekSha256": "d576d629f34532e1de7aa210e867ce364be16fa27c3905481034ec5cca50f8f6",
+          "proposedGreekSha256": "6ba885158decf22f3e186b2c953e80ed261862f063268df941676fa746dd8c2d",
+          "changed": true
+        },
+        {
+          "id": "chapter-05-199",
+          "sourceSha256": "18779d3cdd36a3bf3562b7a0c12fbe848350fdd90d7a5100060f74f779618fe1",
+          "historicalGreekSha256": "3ed03cbca5ed7d8cd757786b522290e6f0f99dc4477b0580343a0531c9b2f732",
+          "proposedGreekSha256": "3ed03cbca5ed7d8cd757786b522290e6f0f99dc4477b0580343a0531c9b2f732",
+          "changed": false
+        },
+        {
+          "id": "chapter-05-200",
+          "sourceSha256": "6dd4cede6268058a023cffd9c7a46397c793ac38fcb256e0234a167e0d6b60eb",
+          "historicalGreekSha256": "bf7d0c172aee20e876810120fce60fe4c82dab4e23562138e03f61be6a910091",
+          "proposedGreekSha256": "bf7d0c172aee20e876810120fce60fe4c82dab4e23562138e03f61be6a910091",
+          "changed": false
+        },
+        {
+          "id": "chapter-05-201",
+          "sourceSha256": "fe93cea3d3d573e310734bae8c0d7a5d0cbbeb40113110709e8e570e8d9e3350",
+          "historicalGreekSha256": "1c541c606035c9af67e60e68298d4505e39080b231e565d0e4a2c01b849441d7",
+          "proposedGreekSha256": "c07be5c5f21875f522dd453cb1bf307326ae2e6e24152073c774332f0caf30fe",
+          "changed": true
+        },
+        {
+          "id": "chapter-05-202",
+          "sourceSha256": "dde0ce1a3788122b57626bb5676bf9aaae99474189531843b6cb5a09a2261254",
+          "historicalGreekSha256": "a639345fb1a38e9215cdbd5d31afc160c38037dc27a0e257faeb6bba4100daa1",
+          "proposedGreekSha256": "4749826b7c128cb6aa13944bb0771d63c3eca99d7feb4292aa5275b9cbae2045",
+          "changed": true
+        },
+        {
+          "id": "chapter-05-203",
+          "sourceSha256": "8383e19382a58c01d29f9ffe54e33b795e23ca4ff96a1403b36a30b183a537d5",
+          "historicalGreekSha256": "34d936f06ba6b7ab202abb8f506fd80adc0c8be3e930fabded5f8a3ca0a3e037",
+          "proposedGreekSha256": "be424bec6d723dfc9491a1f451787318851034340ece95af3b856d15812a06dd",
+          "changed": true
+        },
+        {
+          "id": "chapter-05-204",
+          "sourceSha256": "c029a6d54629d8bc2744170443371d889021d3a7effc042cb22ab58a54aa61a0",
+          "historicalGreekSha256": "2d020cb9b0be8777a52ea145cfb95784efc9b0de7e230ab56ff2add034c86e67",
+          "proposedGreekSha256": "62c199817e446b84f5ddd370b8ed92b063d4ebe5b134c39f1a5687f83a8921d6",
+          "changed": true
+        },
+        {
+          "id": "chapter-05-205",
+          "sourceSha256": "96d74662f349364785a2d13677f5c83feb68e75dfab2136943ec98c180443518",
+          "historicalGreekSha256": "90d53163caa854a01a97c789b633aab7c68849ac1326aa1c08606eb5240937a1",
+          "proposedGreekSha256": "90d53163caa854a01a97c789b633aab7c68849ac1326aa1c08606eb5240937a1",
+          "changed": false
+        },
+        {
+          "id": "chapter-05-206",
+          "sourceSha256": "872db445268a1f074f2659824cb12e2f035221f4644edacf332c37662d2362d9",
+          "historicalGreekSha256": "7278f8471d0d07e130bb1c35e16f3307b97333d1df4f90c3d0b8fe77e6ec5cda",
+          "proposedGreekSha256": "7278f8471d0d07e130bb1c35e16f3307b97333d1df4f90c3d0b8fe77e6ec5cda",
+          "changed": false
+        },
+        {
+          "id": "chapter-05-207",
+          "sourceSha256": "b602aaa410a4ac974e8a4fdbc50b9f44b3455f112eb499738f2d02df2d22a132",
+          "historicalGreekSha256": "45ce72c015f9df40013efa725fd6c9f36d8d4421d9cf691fb8a8527f179167da",
+          "proposedGreekSha256": "45ce72c015f9df40013efa725fd6c9f36d8d4421d9cf691fb8a8527f179167da",
+          "changed": false
+        },
+        {
+          "id": "chapter-05-208",
+          "sourceSha256": "40d640f026c88c739885ec7a0fc5ded141f7c6a1bf90fc28d2733021b6f8c87e",
+          "historicalGreekSha256": "950ceb9433ec780bade6473135aa2deef7f13433cf09132470c9646adff15e12",
+          "proposedGreekSha256": "9158898ba644038ea2213c4ac503339bd94849d6a9cc5ab2023f213d0ff07a6d",
+          "changed": true
+        },
+        {
+          "id": "chapter-05-209",
+          "sourceSha256": "1ddb8e1032d8191f9bff4f4a759620794812665433a641b21c34a592cd40826f",
+          "historicalGreekSha256": "f86ad12f86f9230617f3d516d901ca84e006380eb57084bd55813f93000534ef",
+          "proposedGreekSha256": "cb4bb989d81bfff91b78c45c25ebf8e6845abf2217bb4e6fb4e7821d5243c5b8",
+          "changed": true
+        },
+        {
+          "id": "chapter-05-210",
+          "sourceSha256": "abf6b13c05fdb64fb005e1d61a65bf209650f2fda6deda91ea212d12f198bf12",
+          "historicalGreekSha256": "0bf1af647a5c383280eca4ac33288088be55cc360892a0ae0dd46cf2914eef8c",
+          "proposedGreekSha256": "0bf1af647a5c383280eca4ac33288088be55cc360892a0ae0dd46cf2914eef8c",
+          "changed": false
+        },
+        {
+          "id": "chapter-05-211",
+          "sourceSha256": "4950a516c968f0619fb8b95afe126297c80c72d6fe6348e65ea081818635e18f",
+          "historicalGreekSha256": "8042647d4ab997766209767c1dbf6a92749a3566bf57979711c8ef7839a9b63c",
+          "proposedGreekSha256": "8042647d4ab997766209767c1dbf6a92749a3566bf57979711c8ef7839a9b63c",
+          "changed": false
+        },
+        {
+          "id": "chapter-05-212",
+          "sourceSha256": "40e32af8557488a0d562784899f50b7400e4c9e0fd175bf03eb03078f77805c9",
+          "historicalGreekSha256": "f31525d22041419d45b1b9870c1af9085255dc1b1da29069525c2aa5b1582322",
+          "proposedGreekSha256": "f31525d22041419d45b1b9870c1af9085255dc1b1da29069525c2aa5b1582322",
+          "changed": false
+        },
+        {
+          "id": "chapter-05-213",
+          "sourceSha256": "cb603aa779e37286cef19d91f9fcaa1d5222b183da1549dd6823d7acdaa0a452",
+          "historicalGreekSha256": "d539f681be07ec5224bce6b6830f576d8bdd738d0c4e3fbce6f7da12a90222c7",
+          "proposedGreekSha256": "d539f681be07ec5224bce6b6830f576d8bdd738d0c4e3fbce6f7da12a90222c7",
+          "changed": false
+        },
+        {
+          "id": "chapter-05-214",
+          "sourceSha256": "844c39156751b2245165f7296eb7242bb5e0efe6185edbbe4effa5c782a71e79",
+          "historicalGreekSha256": "183804c8843e2959988ee538c32c17cb112d89c74c51654884a48c7e9aef7fc9",
+          "proposedGreekSha256": "22cb118f7c0c39d34a9f021f2c1c8a2ff122c34b82b59ae6129799a694732ed2",
+          "changed": true
+        },
+        {
+          "id": "chapter-05-215",
+          "sourceSha256": "64bfd18bca9a8a957a7ff06ff6ab328d1880707c427705f4d392c2b1b09bb2bc",
+          "historicalGreekSha256": "954c8975a37faf24e0c96328560cd45b8536db58fa2c9affe522fa46e67202cc",
+          "proposedGreekSha256": "954c8975a37faf24e0c96328560cd45b8536db58fa2c9affe522fa46e67202cc",
+          "changed": false
+        },
+        {
+          "id": "chapter-05-216",
+          "sourceSha256": "489a4ec4b02e85a6647df4e4f83ac40831de380e019749575aadd720841fcefb",
+          "historicalGreekSha256": "200ecebd88d040b457bb9ac3825495c5ea611e7ffa60d3a014e64bf252e3223b",
+          "proposedGreekSha256": "acf347eab76ae14c2610c1ffbc3a470689c27ea71c0a17fdbe5790d66c6360ce",
+          "changed": true
+        },
+        {
+          "id": "chapter-05-217",
+          "sourceSha256": "8a53e9361ab080823786c916fe1968bc63608494392ab33b1b7e982c49b99204",
+          "historicalGreekSha256": "dacb5228ada23047b3364d1ee45afb9a0e73fa26c3ca1d041a371748c5789156",
+          "proposedGreekSha256": "dacb5228ada23047b3364d1ee45afb9a0e73fa26c3ca1d041a371748c5789156",
+          "changed": false
+        },
+        {
+          "id": "chapter-05-218",
+          "sourceSha256": "6d080416954c8df8ae1268bb5a62e95e747b89418e1b1e8c28cd48e5ecf4fe0f",
+          "historicalGreekSha256": "aab427af942a27bd07c191be3d0d28239c1d54ace72177a2fa1c6be2d588b08e",
+          "proposedGreekSha256": "aab427af942a27bd07c191be3d0d28239c1d54ace72177a2fa1c6be2d588b08e",
+          "changed": false
+        },
+        {
+          "id": "chapter-05-219",
+          "sourceSha256": "3a1b660fa989298b0687e8af9592513538bf1780b2d22b0e8135bc4a753d1977",
+          "historicalGreekSha256": "d2ced4a62f78f9229027d5d062f9f6636bd4d110224e699ab866525997ed4b22",
+          "proposedGreekSha256": "d2ced4a62f78f9229027d5d062f9f6636bd4d110224e699ab866525997ed4b22",
+          "changed": false
+        },
+        {
+          "id": "chapter-05-220",
+          "sourceSha256": "f505ce8b0136f23b3487fec3a9f523d4e237f252f6fccf8bf229e82c5e9b2ca3",
+          "historicalGreekSha256": "3d70cbb77a45c0d6ecbee581db5c22ee526b4af496f3b2627f9d7c9b452336db",
+          "proposedGreekSha256": "3d70cbb77a45c0d6ecbee581db5c22ee526b4af496f3b2627f9d7c9b452336db",
+          "changed": false
+        },
+        {
+          "id": "chapter-05-221",
+          "sourceSha256": "fcaa56d09a64dbf28b5ff056ce1a6512cbe7e1a1af6589cdba6b416438a9c10d",
+          "historicalGreekSha256": "cd36fdde8ab25e97e957dc3f4076167f7152148791f2847695bb5b693cf050c8",
+          "proposedGreekSha256": "cd36fdde8ab25e97e957dc3f4076167f7152148791f2847695bb5b693cf050c8",
+          "changed": false
+        },
+        {
+          "id": "chapter-05-222",
+          "sourceSha256": "7c886f312dde07c45ee999e677f3a73aceee83fda4877e77a2449205cfb07785",
+          "historicalGreekSha256": "c5e1fe96260555793a184399262f864735e1e60dd61d359bdd44f2a3102ad8e2",
+          "proposedGreekSha256": "c5e1fe96260555793a184399262f864735e1e60dd61d359bdd44f2a3102ad8e2",
+          "changed": false
+        },
+        {
+          "id": "chapter-05-223",
+          "sourceSha256": "4af11124107b07cd81cbc991f0bf30aa600fde3751d10c55d792bf48d28facf1",
+          "historicalGreekSha256": "6117ccced4c3109998a635adb4c025ec34f2215ce396e6041cc178995309f8e0",
+          "proposedGreekSha256": "709d86b8e1619dd66560954b01f1c0e663765db566ae3d55cf6282fd301a7789",
+          "changed": true
+        },
+        {
+          "id": "chapter-05-224",
+          "sourceSha256": "6dc693620d6d3de8b137a9a0011c6f2d1e0e6ae8904ed7b59739aa27abad5f0b",
+          "historicalGreekSha256": "cded7c5c7c2559bd01f2f1f7146db514d458e1371c7d805234688010d330f19d",
+          "proposedGreekSha256": "75a73788606eeae0b3e39b9e72885f1d72dbebcffdfdd12c036dd906f312450d",
+          "changed": true
+        },
+        {
+          "id": "chapter-05-225",
+          "sourceSha256": "8a57c805857c7ca93586e8ac0af55cf28b1a887f6323a2699d9331c81482c0ad",
+          "historicalGreekSha256": "25c3b9e949e805d0a45ba0b92f73880f8536fa5cda2cf976a0bdc8182eb7cec2",
+          "proposedGreekSha256": "25c3b9e949e805d0a45ba0b92f73880f8536fa5cda2cf976a0bdc8182eb7cec2",
+          "changed": false
+        },
+        {
+          "id": "chapter-05-226",
+          "sourceSha256": "d8596757fbbd5f0984ee62dede4e4728af54cc0f9478e5affdc73340f573db6b",
+          "historicalGreekSha256": "7d25a0a03fcb34e91d8745b034e935d5414178cc7f788d1a342ee22b7bbea1ea",
+          "proposedGreekSha256": "7d25a0a03fcb34e91d8745b034e935d5414178cc7f788d1a342ee22b7bbea1ea",
+          "changed": false
+        },
+        {
+          "id": "chapter-05-227",
+          "sourceSha256": "70825747e3dac0c97bcca76e0770fededde2907d90da6ff8826831a079751377",
+          "historicalGreekSha256": "31652fcd1c25d80a0ffaf652ea520679fd02ad58a5a29c5724e109de9ceb9244",
+          "proposedGreekSha256": "31652fcd1c25d80a0ffaf652ea520679fd02ad58a5a29c5724e109de9ceb9244",
+          "changed": false
+        },
+        {
+          "id": "chapter-05-228",
+          "sourceSha256": "5b31552dbd38c290f3ec79f7be5cc3ac04455be50ee8738431142081c4ddbcaf",
+          "historicalGreekSha256": "4a1965180fa2864498936383c8c9eab65e3b2572a91c95f30c889d284580d381",
+          "proposedGreekSha256": "4a1965180fa2864498936383c8c9eab65e3b2572a91c95f30c889d284580d381",
+          "changed": false
+        },
+        {
+          "id": "chapter-05-229",
+          "sourceSha256": "c41a8448d19dbbfb0d0bf30bfda4608f5584a1c5bff733b92c6706d34b481481",
+          "historicalGreekSha256": "c33c910e256b254ee1519117482f90680ff6dc58d6a56980a9b5933fe2c79382",
+          "proposedGreekSha256": "c33c910e256b254ee1519117482f90680ff6dc58d6a56980a9b5933fe2c79382",
+          "changed": false
+        },
+        {
+          "id": "chapter-05-230",
+          "sourceSha256": "fa3dd4dfca3bd0f46f56814ab60c8e98d354bee3d1a9e59b267112e8263d5f28",
+          "historicalGreekSha256": "08721758b0763a3acec359614e9aa0e312404aaf63544c013a40a47e64fe50f8",
+          "proposedGreekSha256": "eab41f3d82fdbc9aeaff203b3d28432ac27c6e862f066cf90450df1eb7eabb62",
+          "changed": true
+        },
+        {
+          "id": "chapter-05-231",
+          "sourceSha256": "2a71da59f938fcb8a36ac72da49ca1b327dfe5112c24d6434b08d8c61c76091b",
+          "historicalGreekSha256": "ae3f5b87b928f167b5fc05b1bcc9b7ec0ab3e7e305bfd11e0379fd954f76ee4d",
+          "proposedGreekSha256": "ae3f5b87b928f167b5fc05b1bcc9b7ec0ab3e7e305bfd11e0379fd954f76ee4d",
+          "changed": false
+        },
+        {
+          "id": "chapter-05-232",
+          "sourceSha256": "214ce560c9a41230d1f0d2460ccd066257c3ca89eddcf2ca498082a9ed93ea01",
+          "historicalGreekSha256": "f3f6905a1eb9354143af1ef13bda528e6ae9dcdf0e56efc5a4ac0eff86194040",
+          "proposedGreekSha256": "e45a7f6632ac84e0e3a967fcec0c058eb9482792760f7882e470da77a7258f9a",
+          "changed": true
+        },
+        {
+          "id": "chapter-05-233",
+          "sourceSha256": "1bf33e4fc9cd9b2e3332e22ea9fc9e6628322935142a1a844363692e3b82f843",
+          "historicalGreekSha256": "5c660477fba9667d60794b05b290e679ce967a4ea76657b686254294fc98152d",
+          "proposedGreekSha256": "1cdd85de83f34fbb9ed4a08cfc469cb03fcb1b3cd82b2e8e44944dd9cb4b3603",
+          "changed": true
+        },
+        {
+          "id": "chapter-05-234",
+          "sourceSha256": "a8871e332e81bb9e522c53e31852239b0927e6a98c7b8bc2c34fa42798da4b84",
+          "historicalGreekSha256": "9e58c67ef53b83b72a8b6ba5cfe939639eca26df54c9ea6c6f557157dcca8c1f",
+          "proposedGreekSha256": "9e58c67ef53b83b72a8b6ba5cfe939639eca26df54c9ea6c6f557157dcca8c1f",
+          "changed": false
+        },
+        {
+          "id": "chapter-05-235",
+          "sourceSha256": "29f3f20833d015a5514c4d54aa95f59270275a2b26537fbfe3fc861ccc99b37f",
+          "historicalGreekSha256": "98636ee6dde99a52028bb1d0660cc9b16c276dfbd4e64e33fd4f33d93ee94be6",
+          "proposedGreekSha256": "98636ee6dde99a52028bb1d0660cc9b16c276dfbd4e64e33fd4f33d93ee94be6",
+          "changed": false
+        }
+      ]
+    },
+    {
+      "work": "lupin/barnett.json",
+      "candidatePath": "data/editorial-certification/barnett-candidates/E003-S65-R80-002.json",
+      "candidateBlob": "1c817dfad29cbcdaba43abef7dae173a542ccf87",
+      "sourcePath": "data/recovered-history/barnett/R80-book.json",
+      "sourceBlob": "b482b40fdf8a116be32e2c5304b50332b42261cd",
+      "rangeStart": 1031,
+      "rangeEndExclusive": 1071,
+      "reviewed": 40,
+      "corrected": 11,
+      "rows": [
+        {
+          "id": "chapter-06",
+          "sourceSha256": "f784f0fa722d4ef7553ae4aa995574e4a2a2839b53be6c30430e717004e8f3e3",
+          "historicalGreekSha256": "ed0c5283b7c74f153425a4ecb4af5a0a6ce7233f3c0b3b04d2f5142682911f5c",
+          "proposedGreekSha256": "ed0c5283b7c74f153425a4ecb4af5a0a6ce7233f3c0b3b04d2f5142682911f5c",
+          "changed": false
+        },
+        {
+          "id": "chapter-06-001",
+          "sourceSha256": "dc7b94e12cffc1d23c55f1f9bf77857827d2148f12a8f010df361e3b2db05533",
+          "historicalGreekSha256": "3c102fabd92cfdead43421a41841238e64990ed5305e8a3169c1cb4a4fc84617",
+          "proposedGreekSha256": "3c102fabd92cfdead43421a41841238e64990ed5305e8a3169c1cb4a4fc84617",
+          "changed": false
+        },
+        {
+          "id": "chapter-06-002",
+          "sourceSha256": "f784f0fa722d4ef7553ae4aa995574e4a2a2839b53be6c30430e717004e8f3e3",
+          "historicalGreekSha256": "1231cd77dcde0e6817d975fcca3a56260c32e99fd16693138114d3ba158b1d76",
+          "proposedGreekSha256": "1231cd77dcde0e6817d975fcca3a56260c32e99fd16693138114d3ba158b1d76",
+          "changed": false
+        },
+        {
+          "id": "chapter-06-003",
+          "sourceSha256": "6dac381e7850e1bef9fec8b52cf54963afc3a38a528a899ecea80a00c8398da1",
+          "historicalGreekSha256": "bbc6fc8a0cc8a571c0b87a25e977c5e2783512e4f71e823ebb0d8032751e44d8",
+          "proposedGreekSha256": "bcaf0462bc3e4cb7a33aac1859e8ad496ee415a74fad24541815a109cfb80f5d",
+          "changed": true
+        },
+        {
+          "id": "chapter-06-004",
+          "sourceSha256": "7663dc66310fbba5211df411d530a9280a1d1835462a62ee226107c53df32ff9",
+          "historicalGreekSha256": "42f4eed28ec67c0125ba5446655eddf9d991f12424a4fb67e1185ed27e874c92",
+          "proposedGreekSha256": "42f4eed28ec67c0125ba5446655eddf9d991f12424a4fb67e1185ed27e874c92",
+          "changed": false
+        },
+        {
+          "id": "chapter-06-005",
+          "sourceSha256": "b735eaddb04bafa5d91c5bba5fc0ae4a615870d9b79ab9478ddb6805873c7431",
+          "historicalGreekSha256": "c3a456f696e6fdf8fbc528fdaa1ad1019b30e7cae349567c9b986390aa588c9d",
+          "proposedGreekSha256": "c3a456f696e6fdf8fbc528fdaa1ad1019b30e7cae349567c9b986390aa588c9d",
+          "changed": false
+        },
+        {
+          "id": "chapter-06-006",
+          "sourceSha256": "61003b83ab90f6851a8221e35b0cf59e94586932c548a95d3360997aabfafcba",
+          "historicalGreekSha256": "3da8d3179d7cf95681047b078fa65db3b0c311db398419be71038e7783e26385",
+          "proposedGreekSha256": "3da8d3179d7cf95681047b078fa65db3b0c311db398419be71038e7783e26385",
+          "changed": false
+        },
+        {
+          "id": "chapter-06-007",
+          "sourceSha256": "6dd7deff733a72bf602bbbe044a290da2acc790be1396959391ac54d0df97768",
+          "historicalGreekSha256": "136f6c15eb5d83f7665650e0ad22cbb3b8ff3309e9a5f951b30d97c7d9083a71",
+          "proposedGreekSha256": "44cf0b6b90c32dc93d31e11721d76f3d10b3cb59a7b43a6c9456a991edd67f6e",
+          "changed": true
+        },
+        {
+          "id": "chapter-06-008",
+          "sourceSha256": "0cb77ee48c5c0fedc95bebbd90ca2a3fd377b976f5c118cb39198f6470cf9ea1",
+          "historicalGreekSha256": "b22a53b38df3297486cefa2d1014e143104859059768267683fd9a34a185b899",
+          "proposedGreekSha256": "b22a53b38df3297486cefa2d1014e143104859059768267683fd9a34a185b899",
+          "changed": false
+        },
+        {
+          "id": "chapter-06-009",
+          "sourceSha256": "e88cc77c88094c436dc41effa8006583e8126f2be310b21ceab3493cb7bcac5c",
+          "historicalGreekSha256": "7a3f67650f3cda49869a311a0c20d97139346b18895088a547ff04f8067700b5",
+          "proposedGreekSha256": "7a3f67650f3cda49869a311a0c20d97139346b18895088a547ff04f8067700b5",
+          "changed": false
+        },
+        {
+          "id": "chapter-06-010",
+          "sourceSha256": "fe34742337dff0d77c10364b8f26dd8072a268a25cd9ebd371bc6e036858419e",
+          "historicalGreekSha256": "59664be47b7761a2cad0aca345bd538ec76df260914034b8aa29d228c4c98899",
+          "proposedGreekSha256": "59664be47b7761a2cad0aca345bd538ec76df260914034b8aa29d228c4c98899",
+          "changed": false
+        },
+        {
+          "id": "chapter-06-011",
+          "sourceSha256": "352077f3ab92cb857d2b3f8e1d191219b059ce40406383eff5f2b49fe355a0b7",
+          "historicalGreekSha256": "cf28c2979519095977bedab0f1cd0139ecddf03966a9ab5c4f166a8877fb5f9f",
+          "proposedGreekSha256": "c9f6ecc46a77a0115bf0a2c768e53aef29e1faf8013183f78f8a07fc339f27fb",
+          "changed": true
+        },
+        {
+          "id": "chapter-06-012",
+          "sourceSha256": "2d6ad18b0c056982f105f28a90fa0e1d29b232103ac353b5dcc57a8f607f005c",
+          "historicalGreekSha256": "e187e3a3fef784fa602723c3aa71226e656d1a379225e5a5c55ba77e82f77842",
+          "proposedGreekSha256": "70845aa16bab0fae3c089f6e2c830816ee61544b8cde9f6a9fd69ea302eeabc0",
+          "changed": true
+        },
+        {
+          "id": "chapter-06-013",
+          "sourceSha256": "ade12feffef10903a210e0cfe7151b609f06d8ff7947982554a92828843c1417",
+          "historicalGreekSha256": "fd179bb6c3d8a5f9d18da6549b3d9db94e5e211b722c8cdff160ac3256be3005",
+          "proposedGreekSha256": "fd179bb6c3d8a5f9d18da6549b3d9db94e5e211b722c8cdff160ac3256be3005",
+          "changed": false
+        },
+        {
+          "id": "chapter-06-014",
+          "sourceSha256": "8314cd80141767b67b4f50d3edb1b7a4347014a71357b812901956377444e44a",
+          "historicalGreekSha256": "b1a5de476277c29c14f0edeafb6ef6ca0b5982821ef077d04353a80180b396e0",
+          "proposedGreekSha256": "5b810444e6af2e587fcf9f8f213b2de76d0ba36a2a2f64acb491f345a98cb558",
+          "changed": true
+        },
+        {
+          "id": "chapter-06-015",
+          "sourceSha256": "387d17db2fad9f09ce7e2e5ddb35f55be1584d4f081b5ec98f5563c0950d0820",
+          "historicalGreekSha256": "ae5f6e1f42fda2a4172c11d816d10a6f279176a36a8f0fd80196715d803bf927",
+          "proposedGreekSha256": "ed8d2c21e89508b06898921d08a50b1bdcf005c49710f04a4b687d2b2f0116d4",
+          "changed": true
+        },
+        {
+          "id": "chapter-06-016",
+          "sourceSha256": "43b31c01b35044dfbd0210ff587e98c4a8ea8cd0c815a5580dd72ec7cc7693d0",
+          "historicalGreekSha256": "701f709e16392edef7486265cc1bf98a88b5a325029f639926c5c9dc7ec983fc",
+          "proposedGreekSha256": "701f709e16392edef7486265cc1bf98a88b5a325029f639926c5c9dc7ec983fc",
+          "changed": false
+        },
+        {
+          "id": "chapter-06-017",
+          "sourceSha256": "8c7150d96c58aa33298b6c7d6ae16215faa564575bd3c388120c429bd4ee88d7",
+          "historicalGreekSha256": "5846412cdf31101cf5d91a1f425ae6bdbd68f9122138a3213862677850b9ae75",
+          "proposedGreekSha256": "5846412cdf31101cf5d91a1f425ae6bdbd68f9122138a3213862677850b9ae75",
+          "changed": false
+        },
+        {
+          "id": "chapter-06-018",
+          "sourceSha256": "29186a2cca77cbebec759cff71f50c36728e4a8298c4762a0948e8c150c6b0df",
+          "historicalGreekSha256": "7258166551ced03eefdab3f4b8f27b357daac141de10f9341665278c2e6c976d",
+          "proposedGreekSha256": "3f7562b24a988e0b157b833af93c5bf09dee6d0bbf234471cd72a7f055ff2c98",
+          "changed": true
+        },
+        {
+          "id": "chapter-06-019",
+          "sourceSha256": "ec715f2fd2e8419a5772260a82cb1f0717b7d65064618def1d65b59082293851",
+          "historicalGreekSha256": "c3f8b9ac1613eca29fcdfed8d56696423b7c28de142b486de6238b18463211e0",
+          "proposedGreekSha256": "c3f8b9ac1613eca29fcdfed8d56696423b7c28de142b486de6238b18463211e0",
+          "changed": false
+        },
+        {
+          "id": "chapter-06-020",
+          "sourceSha256": "fd1295fed41cd678bce033e9ae7210fdc8f00d648193640f7581afed55eef298",
+          "historicalGreekSha256": "e0370f9bb7ce746dcc9a7ab5b4ec3460afb84adcbe200bf06a0b3996b302bfb8",
+          "proposedGreekSha256": "e0370f9bb7ce746dcc9a7ab5b4ec3460afb84adcbe200bf06a0b3996b302bfb8",
+          "changed": false
+        },
+        {
+          "id": "chapter-06-021",
+          "sourceSha256": "ae6f3ac5ffd79c15ec53db32bc253c9bc43045ac6a3ee98db0141aa574125f74",
+          "historicalGreekSha256": "e0bec544df8154b473271555e3e656ed0a6ad972dccaf578653e16a1ad94dcbc",
+          "proposedGreekSha256": "e0bec544df8154b473271555e3e656ed0a6ad972dccaf578653e16a1ad94dcbc",
+          "changed": false
+        },
+        {
+          "id": "chapter-06-022",
+          "sourceSha256": "6e92c63b14773c586635ddc864517b4c56c57d527c02190e4aec3900435ba88a",
+          "historicalGreekSha256": "599f47fa2d40d139e89b38fede8a6cbe9e608a9bda77509471aeeea98e5e96e9",
+          "proposedGreekSha256": "9cb078d41a25df735e214b95b79194bbc0ec2f752ec3be3805eab306323a9e4b",
+          "changed": true
+        },
+        {
+          "id": "chapter-06-023",
+          "sourceSha256": "c7ed5af26c72a8aa53e3ec292466bcf88581571d1f2d5525a251f7ca6209f983",
+          "historicalGreekSha256": "df4cbc2e0ab72bbad8e9db0841df2c7459993755b7e8b6b1d40d365ed2fb83fb",
+          "proposedGreekSha256": "df4cbc2e0ab72bbad8e9db0841df2c7459993755b7e8b6b1d40d365ed2fb83fb",
+          "changed": false
+        },
+        {
+          "id": "chapter-06-024",
+          "sourceSha256": "9f00e8235ca88619201624aa04c3f1ed2c1374d967338585b8348980bca07091",
+          "historicalGreekSha256": "c327e55414112b73383813d6639ffcbbb6a8b10c6ad5e37305abf51bb592cb76",
+          "proposedGreekSha256": "c327e55414112b73383813d6639ffcbbb6a8b10c6ad5e37305abf51bb592cb76",
+          "changed": false
+        },
+        {
+          "id": "chapter-06-025",
+          "sourceSha256": "a2cfdd93de72ab40b14f4c63a611090eb9194bc58e393fcbad59eb196b685786",
+          "historicalGreekSha256": "6ca9d19132b178bdca83f258012435fd533f2b1f85f3cc3c433d3a4e6dfee185",
+          "proposedGreekSha256": "6d05237020a61248290078279041c83922c3f62b523f7934deca616fdee7606c",
+          "changed": true
+        },
+        {
+          "id": "chapter-06-026",
+          "sourceSha256": "1bc65fe04ed16e15969bd043df19647a8989a3271c52a88de30bc8fb2b57112c",
+          "historicalGreekSha256": "143dd285bb0beefd5b5795cc543afdb25857bab944162197e6730b977f148bfe",
+          "proposedGreekSha256": "143dd285bb0beefd5b5795cc543afdb25857bab944162197e6730b977f148bfe",
+          "changed": false
+        },
+        {
+          "id": "chapter-06-027",
+          "sourceSha256": "5db1d0a9ee61f2e698f0ac3b98803f2d220f52985d1db494bd402b9d30aa6661",
+          "historicalGreekSha256": "0060d6bfce092fed1d1a8fe0708e70d9decc9163ea741c9c87e3ecb4f2b08cfe",
+          "proposedGreekSha256": "0060d6bfce092fed1d1a8fe0708e70d9decc9163ea741c9c87e3ecb4f2b08cfe",
+          "changed": false
+        },
+        {
+          "id": "chapter-06-028",
+          "sourceSha256": "2ce1e8475a6e26e0dbf25a865cd25a575bf823d2b6041012fef3f0f559939241",
+          "historicalGreekSha256": "9401e264ef5a35282257a5f9778891916ef9d8eef5afc5c0feed256a80da7bcd",
+          "proposedGreekSha256": "9401e264ef5a35282257a5f9778891916ef9d8eef5afc5c0feed256a80da7bcd",
+          "changed": false
+        },
+        {
+          "id": "chapter-06-029",
+          "sourceSha256": "6789627fdb3266b87a40ec58c5f4548322ea13a93b57eba9102af727ebd360f1",
+          "historicalGreekSha256": "9c4028dac32c1032ab297c82f5894b1b1d5e0a7baae6f91c75b153d84b780242",
+          "proposedGreekSha256": "71db1eb4386fbb5ccfe50e8045f1b36f8a0bcbfcdf5a3399b570c001cabaf288",
+          "changed": true
+        },
+        {
+          "id": "chapter-06-030",
+          "sourceSha256": "13a8be32c7fa560316da88f3fb13824ac3394356cb25edd4ae9aa1c1567033f9",
+          "historicalGreekSha256": "444e02411f8d28547da16b42b555f095435217e6c8a32af27397b3d7f14af479",
+          "proposedGreekSha256": "444e02411f8d28547da16b42b555f095435217e6c8a32af27397b3d7f14af479",
+          "changed": false
+        },
+        {
+          "id": "chapter-06-031",
+          "sourceSha256": "a4b70f57b1edb6c49b3f082b0e1bad4f81b1efa1b08aba049fff12114d9b2707",
+          "historicalGreekSha256": "65c95c9abc4fec5afe1b06a75503033eed0ce97585b5c6fd1bdd94950ca38aec",
+          "proposedGreekSha256": "65c95c9abc4fec5afe1b06a75503033eed0ce97585b5c6fd1bdd94950ca38aec",
+          "changed": false
+        },
+        {
+          "id": "chapter-06-032",
+          "sourceSha256": "809625d6db05a32604a2bf8bfdd0b9ea26fcb14525e3c23b8665fbd1ba6620b6",
+          "historicalGreekSha256": "b5b7b45899d8441a3ddbdbeaa04b47ffed39bdbeab8a51c03fdd2031f51e8956",
+          "proposedGreekSha256": "b5b7b45899d8441a3ddbdbeaa04b47ffed39bdbeab8a51c03fdd2031f51e8956",
+          "changed": false
+        },
+        {
+          "id": "chapter-06-033",
+          "sourceSha256": "7926782925b9354dc50787c787bbd54b9d3c4154c8a0be6003aed201add8eb26",
+          "historicalGreekSha256": "50ff3bfeb8a7911936d532d33a08336cb32eb0b2440cdb7d4366f75eba5d2088",
+          "proposedGreekSha256": "50ff3bfeb8a7911936d532d33a08336cb32eb0b2440cdb7d4366f75eba5d2088",
+          "changed": false
+        },
+        {
+          "id": "chapter-06-034",
+          "sourceSha256": "6b4a53f5079afad880d68953a2f7634de623325c672baed5908654311d5f65e8",
+          "historicalGreekSha256": "dd91242e601e7813778fd91ab4513488177d56750e4191a7831a765a3dc60853",
+          "proposedGreekSha256": "dd91242e601e7813778fd91ab4513488177d56750e4191a7831a765a3dc60853",
+          "changed": false
+        },
+        {
+          "id": "chapter-06-035",
+          "sourceSha256": "f69367776138daa643b423df3575dc0e5701598ad53df494802cb5ae3ba30935",
+          "historicalGreekSha256": "7532144adecd6a7cbafafe9d1694e8bb745c2be9b6845e1c74687f9dcbd1c737",
+          "proposedGreekSha256": "7532144adecd6a7cbafafe9d1694e8bb745c2be9b6845e1c74687f9dcbd1c737",
+          "changed": false
+        },
+        {
+          "id": "chapter-06-036",
+          "sourceSha256": "9fbf2649d83cd6cea98e2c4e51650770db65169afdeca5f857f99043088a7f33",
+          "historicalGreekSha256": "2d8fff1a11ddee4284f7f7bf1902d2a2e4163a235c1ab6c778bc96cb9d62daa3",
+          "proposedGreekSha256": "ac324ed10d0ae66ec9654eefe5a1ac3b3623dd93515d2e23cf06c590c028fe04",
+          "changed": true
+        },
+        {
+          "id": "chapter-06-037",
+          "sourceSha256": "4b5154ea331b0a88da96b0d95a9812f8ce55fa954dcfa4511479082dd555da57",
+          "historicalGreekSha256": "d5c8d48482650f72b947cf24d21651d26583067df899ed3514ab271713b2ad8c",
+          "proposedGreekSha256": "d5c8d48482650f72b947cf24d21651d26583067df899ed3514ab271713b2ad8c",
+          "changed": false
+        },
+        {
+          "id": "chapter-06-038",
+          "sourceSha256": "611535336f929256d197685eca3f497c2b51af85bc1d4a867eeedaa3bda97ff7",
+          "historicalGreekSha256": "f566dfe3c4775a5785a59f0501e65eaa1ea72ca102bb97c532b7ba11398c2488",
+          "proposedGreekSha256": "f566dfe3c4775a5785a59f0501e65eaa1ea72ca102bb97c532b7ba11398c2488",
+          "changed": false
+        },
+        {
+          "id": "chapter-06-039",
+          "sourceSha256": "64020b70a15f9cab08e4d635bbef2fd83fccf0133475696893e503316b49ee7f",
+          "historicalGreekSha256": "d653b7b0519a55da86498ee6401ba17db324551c7d97688daf7fa4e9ac308e8b",
+          "proposedGreekSha256": "d653b7b0519a55da86498ee6401ba17db324551c7d97688daf7fa4e9ac308e8b",
+          "changed": false
+        }
+      ]
+    }
+  ]
+}
