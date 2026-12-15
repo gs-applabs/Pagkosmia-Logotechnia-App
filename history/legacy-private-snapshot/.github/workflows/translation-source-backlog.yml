@@ -1,0 +1,93 @@
+name: Translation source backlog — GitHub only
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/translation-source-backlog.yml'
+      - 'tools/prepare_source_backlog.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pgk-source-backlog
+  cancel-in-progress: false
+jobs:
+  export-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+      - name: Export verified missing originals into Git
+        shell: bash
+        run: |
+          set -euo pipefail
+          start=$(git rev-parse HEAD)
+          if test -f data/source-backlog/index.json; then
+            echo "Source snapshot already present; no overwrite."
+            exit 0
+          fi
+          test -z "$(git status --porcelain --untracked-files=no)"
+          tag=$(jq -er .release data/consolidated-manifest.json)
+          rev=$(jq -er .corpus data/consolidated-manifest.json)
+          asset="PGK-$rev-translations.zip"
+          archive="$RUNNER_TEMP/$asset"
+          # Prefer the compact text release. Fall back to the pinned full release if
+          # that asset is unavailable or fails the same strict source verification.
+          if gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "$asset" --dir "$RUNNER_TEMP" &&
+             python -m tools.prepare_source_backlog --base "$archive" --max-chars 36000 --max-blocks 650; then
+            echo "Verified text asset and recovered source snapshot."
+          else
+            # A partial output must never be treated as a valid snapshot.
+            test ! -e data/source-backlog
+            full=$(jq -er .asset data/consolidated-manifest.json)
+            expected=$(jq -er .sha256 data/consolidated-manifest.json)
+            gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "$full" --dir "$RUNNER_TEMP"
+            printf '%s  %s\n' "$expected" "$RUNNER_TEMP/$full" | sha256sum --check --status
+            python -m tools.prepare_source_backlog --base "$RUNNER_TEMP/$full" --max-chars 36000 --max-blocks 650
+          fi
+          test -z "$(git status --porcelain --untracked-files=no)"
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          root=Path('data/source-backlog')
+          d=json.loads((root/'index.json').read_text(encoding='utf-8'))
+          expected={'index.json'}
+          count=0
+          for work,w in d['works'].items():
+              total=0
+              for p in w['packets']:
+                  path=root/p['path']
+                  raw=path.read_bytes()
+                  assert hashlib.sha256(raw).hexdigest()==p['sha256']
+                  data=json.loads(raw)
+                  assert data['work']==work
+                  assert len(data['blocks'])==p['blocks']
+                  assert all(b['source'].strip() and 'el' not in b for b in data['blocks'])
+                  assert len({b['id'] for b in data['blocks']})==len(data['blocks'])
+                  assert data['blocks'][0]['id']==p['firstId'] and data['blocks'][-1]['id']==p['lastId']
+                  lines='\n'.join(b['id']+':'+hashlib.sha256(b['source'].encode()).hexdigest() for b in data['blocks'])
+                  assert hashlib.sha256(lines.encode()).hexdigest()==p['rangeSha256']==data['sourceRangeSha256']
+                  expected.add(p['path'])
+                  total+=p['blocks']
+              assert total==w['remaining']
+              count+=total
+          assert count==d['untranslatedBlocksExported']
+          assert set(p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file())==expected
+          print('VERIFIED SOURCE SNAPSHOT',d['snapshotRevision'],count,len(expected)-1)
+          PY
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$start"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- data/source-backlog
+          git commit -m "Publish verified untranslated source snapshot for GitHub-only passes"
+          git push origin HEAD:main
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$(git rev-parse HEAD)"
+          echo "SOURCE_BACKLOG_REMOTE_VERIFIED"

@@ -1,0 +1,104 @@
+name: Publish R83 translation corpus
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-r83-corpus.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pgk-corpus-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch pinned R82 data
+        run: gh release download data-r82 --pattern PGK-R82-data.zip
+      - name: Apply exact source-aligned patch
+        run: |
+          python - <<'PY'
+          import hashlib,json,zipfile
+          from pathlib import Path
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          dump=lambda x:(json.dumps(x,ensure_ascii=False,indent=2)+'\n').encode()
+          base=json.loads(Path('data/consolidated-manifest.json').read_text())
+          assert base['corpus']=='R82'
+          assert sha(Path(base['asset']).read_bytes())==base['sha256']
+          patch=json.loads(Path('data/translation-patches/R83.json').read_text())
+          p=patch['work']
+          with zipfile.ZipFile(base['asset']) as z:
+              assert set(z.namelist())==set(base['files'])
+              d=json.loads(z.read(p))
+              blocks={b['id']:b for b in d['blocks']}
+              assert len(patch['changes'])==212 and len({c['id'] for c in patch['changes']})==212
+              for c in patch['changes']:
+                  b=blocks[c['id']]
+                  assert b['chapter']==8 and not b.get('el') and c['el'].strip() and sha(b['fr'].encode())==c['fr_sha256']
+                  b['el']=c['el']
+              assert sum(bool(b.get('el')) for b in d['blocks'])==1137
+              d['translationProgress']=patch['progress']
+              d['editorialNote']=patch['editorialNote']
+              changes={p:dump(d)}
+              c=json.loads(z.read('lupin/catalogue.json'))
+              next(x for x in c['works'] if x['id']=='demeure')['translationProgress']=patch['progress']
+              changes['lupin/catalogue.json']=dump(c)
+              i=json.loads(z.read('wpf-index.json'))
+              w=next(x for x in i['Works'] if x['Path']==p)
+              w['GreekAligned']=w['GreekBlocks']=1137
+              assert len(i['Works'])==120 and sum(x['GreekAligned'] for x in i['Works'])==80578 and sum(x['OriginalBlocks'] for x in i['Works'])==128943
+              changes['wpf-index.json']=dump(i)
+              a=json.loads(z.read('wpf-inventory.json'))
+              a['Counts']['alignedGreekBlocks']+=212
+              a['Counts']['greekBlocks']+=212
+              a['BookHashes'][p]=sha(changes[p])
+              changes['wpf-inventory.json']=dump(a)
+              assert {n:sha(b) for n,b in changes.items()}==patch['expectedFiles']
+              hashes={}; texts={}
+              with zipfile.ZipFile('PGK-R83-data.zip','w',zipfile.ZIP_DEFLATED,compresslevel=6) as out, zipfile.ZipFile('PGK-R83-translations.zip','w',zipfile.ZIP_DEFLATED,compresslevel=6) as txt:
+                  for n in sorted(z.namelist()):
+                      old=z.read(n)
+                      assert sha(old)==base['files'][n],n
+                      new=changes.get(n,old)
+                      out.writestr(n,new);hashes[n]=sha(new)
+                      if n.endswith('.json') or n=='license.txt':
+                          txt.writestr(n,new);texts[n]=sha(new)
+                  txt.writestr('TRANSLATIONS-MANIFEST.json',dump({'revision':'R83','repository':'gs-applabs/Pagkosmia-Logotechnia','files':texts}))
+                  txt.writestr('README.md','# R83 translations only\n117 works; original texts and Greek translations; 80,578 of 128,943 aligned blocks. Drafts; no application code or artwork files.\n')
+          assert len(hashes)==549 and {n for n in hashes if hashes[n]!=base['files'][n]}==set(changes)
+          for name,expected in [('PGK-R83-data.zip',hashes),('PGK-R83-translations.zip',texts)]:
+              with zipfile.ZipFile(name) as z:
+                  assert z.testzip() is None and all(sha(z.read(n))==h for n,h in expected.items())
+          asset=Path('PGK-R83-data.zip')
+          with asset.open('rb') as f: digest=hashlib.file_digest(f,'sha256').hexdigest()
+          manifest={'corpus':'R83','release':'data-r83','asset':asset.name,'sha256':digest,'bytes':asset.stat().st_size,'files':hashes}
+          Path('consolidated-manifest-r83.json').write_bytes(dump(manifest))
+          print('PASS 549 library files, 212 new translations, 80,578 aligned blocks',digest)
+          PY
+      - name: Publish and re-download
+        run: |
+          gh release create data-r83 PGK-R83-data.zip PGK-R83-translations.zip consolidated-manifest-r83.json --target "$GITHUB_SHA" --title "Corpus R83" --notes "Chapter VII of La Demeure mystérieuse: 212 new source-aligned Greek blocks. Full offline data and translations-only archive. Draft translations." --prerelease --latest=false
+          mkdir verify
+          gh release download data-r83 --dir verify
+          for f in PGK-R83-data.zip PGK-R83-translations.zip consolidated-manifest-r83.json; do cmp "$f" "verify/$f"; done
+      - name: Pin verified R83 on main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$GITHUB_SHA"
+          cp consolidated-manifest-r83.json data/consolidated-manifest.json
+          python - <<'PY'
+          from pathlib import Path
+          for name in ['README.md','docs/BUILD-EL.md']:
+              p=Path(name);s=p.read_text()
+              s=s.replace('data-r82','data-r83').replace('PGK-R82-data.zip','PGK-R83-data.zip').replace('R82','R83').replace('80.366','80.578').replace('80,366','80,578')
+              p.write_text(s)
+          PY
+          git add data/consolidated-manifest.json README.md docs/BUILD-EL.md
+          git commit -m "Pin verified R83 translation corpus"
+          git push origin HEAD:main

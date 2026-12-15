@@ -1,0 +1,50 @@
+name: PGK 0.8.0 BETA release
+# Manual only: builds from the pinned real library and leaves a DRAFT prerelease for review.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pgk-080-beta-release
+  cancel-in-progress: false
+jobs:
+  full:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r tools/requirements-build.txt
+      - name: Import manifest-pinned library asset
+        shell: pwsh
+        run: |
+          $manifest = Get-Content data/consolidated-manifest.json -Raw | ConvertFrom-Json
+          gh release download $manifest.release --pattern $manifest.asset --repo $env:GITHUB_REPOSITORY
+          if ($LASTEXITCODE -ne 0) { throw 'Real data asset unavailable' }
+          python tools/import_release_data.py $manifest.asset
+          if ($LASTEXITCODE -ne 0) { throw 'Data import failed' }
+      - name: Build, verify, install and uninstall the full release
+        shell: pwsh
+        run: |
+          if (!(Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
+            choco install innosetup -y --no-progress
+            if ($LASTEXITCODE -ne 0) { throw 'Inno Setup install failed' }
+          }
+          ./Build-Windows.ps1
+      - name: Create draft prerelease
+        shell: pwsh
+        run: |
+          gh release view v0.8.0-beta --repo $env:GITHUB_REPOSITORY *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create v0.8.0-beta --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title 'Παγκόσμια Λογοτεχνία 0.8.0 BETA (R76)' --draft --prerelease --notes-file docs/RELEASE-0.8.0-BETA.md
+            if ($LASTEXITCODE -ne 0) { throw 'Draft creation failed' }
+          }
+          gh release upload v0.8.0-beta dist/PGK-0.8.0-BETA-R76-Setup-x64.exe dist/PGK-0.8.0-BETA-R76-Setup-x64.exe.sha256 --repo $env:GITHUB_REPOSITORY --clobber
+          if ($LASTEXITCODE -ne 0) { throw 'Release upload failed' }

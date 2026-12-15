@@ -1,0 +1,50 @@
+name: Export standalone source snapshot
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/source-snapshot.yml'
+      - 'PGK.Desktop.Wpf/**'
+      - 'installer/**'
+      - 'docs/**'
+      - '!docs/TRANSLATION-WORKFLOW-EL.md'
+      - 'Build-Windows.ps1'
+      - 'data/application-integration-target.json'
+      - 'data/translation-queue.json'
+      - 'data/consolidated-manifest.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: git archive --format=zip --output=PGK-source.zip HEAD
+      - name: Verify all checked-in translation sources in the snapshot
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, subprocess, zipfile
+          from pathlib import Path
+          checkpoint = json.loads(Path("data/application-integration-target.json").read_text(encoding="utf-8"))
+          prefixes = ("data/translation-recovery/", "data/translation-staging/", "data/translation-candidates/", "data/translation-patches/", "data/recovered-history/")
+          metadata = {"data/application-integration-target.json", "data/github-translation-sync.json", "data/translation-queue.json", "data/consolidated-manifest.json"}
+          tracked = subprocess.check_output(["git", "ls-tree", "-r", "--name-only", "-z", "HEAD"]).decode("utf-8").split("\0")
+          expected = sorted(p for p in tracked if p.startswith(prefixes) or p in metadata)
+          if not metadata.issubset(expected):
+              raise SystemExit("Required translation metadata missing from source")
+          with zipfile.ZipFile("PGK-source.zip") as archive:
+              names = archive.namelist()
+              if len(names) != len(set(names)):
+                  raise SystemExit("Duplicate ZIP members")
+              for p in expected:
+                  if archive.read(p) != subprocess.check_output(["git", "show", "HEAD:" + p]):
+                      raise SystemExit("Source snapshot byte mismatch: " + p)
+          print(json.dumps({"verifiedTranslationSourceFiles":len(expected),"canonicalMinimumRevision":checkpoint["revision"],"canonicalAlignmentCertified":False}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PGK-source-snapshot
+          path: PGK-source.zip
+          retention-days: 1

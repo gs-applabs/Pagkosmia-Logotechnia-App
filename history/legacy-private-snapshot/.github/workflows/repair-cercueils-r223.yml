@@ -1,0 +1,64 @@
+name: R223 reviewed source repair
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/repair-cercueils-r223.yml'
+      - 'tools/repair_cercueils_r223.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pgk-translation-queue
+  cancel-in-progress: false
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and verify exact base, repair and replay
+        run: |
+          set -euo pipefail
+          test "$(jq -r .corpus data/consolidated-manifest.json)" = R222
+          gh release download data-r222 --pattern PGK-R222-data.zip
+          python -m tools.repair_cercueils_r223 --base PGK-R222-data.zip
+          cat translation-output/repair-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r223-repair-evidence
+          path: translation-output/repair-report.json
+      - name: Publish and pin exact repaired release
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$GITHUB_SHA"
+          gh release create data-r223 translation-output/PGK-R223-data.zip translation-output/PGK-R223-translations.zip translation-output/consolidated-manifest-r223.json --target "$GITHUB_SHA" --title "Corpus R223 — reviewed source repair" --notes "24 duplicate source blocks removed; 203 Greek blocks integrated. Editorial certification pending." --prerelease --latest=false
+          mkdir verified
+          gh release download data-r223 --dir verified
+          for f in PGK-R223-data.zip PGK-R223-translations.zip consolidated-manifest-r223.json; do cmp "translation-output/$f" "verified/$f"; done
+          cp translation-output/consolidated-manifest-r223.json data/consolidated-manifest.json
+          cp translation-output/repair-report.json data/cercueils-source-repair-r223.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          q=Path('data/translation-queue.json')
+          d=json.loads(q.read_text())
+          assert d['baseRevision']==d['workingRevision']=='R222' and not d['patches']
+          d.update(baseRevision='R223',workingRevision='R223',originalBlocks=128919,alignedGreekBlocks=112877)
+          d.pop('publishRevision',None)
+          q.write_text(json.dumps(d,indent=2)+'\n')
+          for path in ['README.md','docs/BUILD-EL.md']:
+              p=Path(path);s=p.read_text()
+              for old,new in [('R222','R223'),('r222','r223'),('128.943','128.919'),('128,943','128,919'),('112.674','112.877'),('112,674','112,877')]:
+                  s=s.replace(old,new)
+              p.write_text(s)
+          PY
+          python -m tools.prepare_translation_batch --base translation-output/PGK-R223-translations.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/consolidated-manifest.json data/translation-queue.json data/next-translation-batch.json data/cercueils-source-repair-r223.json README.md docs/BUILD-EL.md
+          git commit -m "Pin verified R223 source repair and chapter V"
+          git push origin HEAD:main

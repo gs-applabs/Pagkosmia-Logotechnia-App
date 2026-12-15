@@ -1,0 +1,102 @@
+name: Translation candidate validation
+on:
+  push:
+    branches: [main]
+    paths:
+      - data/translation-candidate.json
+      - .github/workflows/translation-candidate.yml
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: pgk-translation-queue
+  cancel-in-progress: false
+jobs:
+  verify-and-promote:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate candidate against pinned originals and promote verified delta
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! -f data/translation-candidate.json ]]; then
+            echo "No candidate to validate."
+            exit 0
+          fi
+          tag=$(jq -r .release data/consolidated-manifest.json)
+          rev=$(jq -r .corpus data/consolidated-manifest.json)
+          gh release download "$tag" --pattern "PGK-$rev-translations.zip" --dir "$RUNNER_TEMP"
+          python - "$RUNNER_TEMP/PGK-$rev-translations.zip" <<'PY'
+          import json, sys, zipfile
+          from pathlib import Path
+          from tools.apply_translation_queue import apply, digest, dump, require
+          from tools.prepare_translation_batch import prepare
+          manifest=Path('data/consolidated-manifest.json')
+          queue=Path('data/translation-queue.json')
+          candidate=Path('data/translation-candidate.json')
+          pinned=json.loads(manifest.read_text())
+          q=json.loads(queue.read_text())
+          p=json.loads(candidate.read_text())
+          require(q['baseRevision']==pinned['corpus'], 'Queue base mismatch')
+          require(not q.get('publishRevision'), 'Milestone publication must finish first')
+          require(p['baseRevision']==q['workingRevision'], 'Candidate parent mismatch')
+          require(p['revision']=='R'+str(int(q['workingRevision'][1:])+1), 'Unexpected candidate revision')
+          require('expectedFiles' not in p, 'Candidate already contains hashes')
+          ps=[json.loads(Path(x).read_text()) for x in q['patches']]
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              _, previous, old_n=apply(z,pinned,ps,check_expected=True)
+              require(previous==q['workingRevision'], 'Previous queue mismatch')
+              if 'sourceRangeSha256' in p:
+                  name=p['work']
+                  require(name in pinned['files'] and name.count('/')==1 and name.endswith('.json'),'Invalid source path')
+                  raw=z.read(name)
+                  require(digest(raw)==pinned['files'][name],'Pinned book hash mismatch')
+                  raw_index=z.read('wpf-index.json')
+                  require(digest(raw_index)==pinned['files']['wpf-index.json'],'Pinned index hash mismatch')
+                  lang=next(w['OriginalLanguage'] for w in json.loads(raw_index)['Works'] if w['Path']==name)
+                  by_id={b['id']:b for b in json.loads(raw)['blocks']}
+                  rows=[]
+                  for c in p['changes']:
+                      h=digest(by_id[c['id']][lang].encode())
+                      require('source_sha256' not in c or c['source_sha256']==h,'Source hash mismatch')
+                      rows.append(c['id']+':'+h)
+                      c['source_sha256']=h
+                  require(digest('\n'.join(rows).encode())==p['sourceRangeSha256'],'Ordered source range hash mismatch')
+              changed, revision, new_n=apply(z,pinned,ps+[p],check_expected=False)
+              require(revision==p['revision'] and new_n-old_n==len(p['changes']), 'Delta count mismatch')
+              touched=[p['work'],p['work'].split('/')[0]+'/catalogue.json','wpf-index.json','wpf-inventory.json']
+              p['expectedFiles']={k:digest(changed[k]) for k in touched}
+              verified, verified_revision, verified_n=apply(z,pinned,ps+[p],check_expected=True)
+              require(verified_revision==revision and verified_n==new_n and verified==changed,'Independent reapplication mismatch')
+              counts=json.loads(verified['wpf-inventory.json'])['Counts']
+              require(counts['alignedGreekBlocks']==q['alignedGreekBlocks']+len(p['changes']),'Global aligned count mismatch')
+              require(counts['originalBlocks']==q['originalBlocks'],'Global original count mismatch')
+              packet=prepare(z,pinned,verified,revision)
+          target=Path('data/translation-patches')/(revision+'.json')
+          require(not target.exists(), 'Patch already exists')
+          require(len(ps)<5, 'Consolidate existing patches before promoting')
+          target.parent.mkdir(parents=True,exist_ok=True)
+          target.write_bytes(dump(p))
+          q['workingRevision']=revision
+          q['patches'].append(target.as_posix())
+          q['alignedGreekBlocks']=counts['alignedGreekBlocks']
+          size=sum(Path(x).stat().st_size for x in q['patches'])
+          if len(q['patches'])>=5 or size>=2097152 or p['progress']['remainingSourceBlocks']==0:
+              q['publishRevision']=revision
+          Path('data/next-translation-batch.json').write_bytes(dump(packet))
+          queue.write_bytes(dump(q))
+          candidate.unlink()
+          print('VERIFIED',revision,len(p['changes']),counts['alignedGreekBlocks'])
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/translation-candidate.json data/translation-patches data/translation-queue.json data/next-translation-batch.json
+          git commit -m "Promote verified Greek translation candidate"
+          git push origin HEAD:main
+          if jq -e '.publishRevision != null' data/translation-queue.json >/dev/null; then
+            gh workflow run translation-corpus.yml --ref main -f publish=true
+          fi
