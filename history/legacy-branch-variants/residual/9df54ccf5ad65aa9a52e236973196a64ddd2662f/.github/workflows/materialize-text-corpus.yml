@@ -1,0 +1,89 @@
+name: Materialize full literary corpus into Git
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/materialize-text-corpus.yml'
+      - 'tools/materialize_text_corpus.py'
+      - 'tests/test_materialize_text_corpus.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pgk-full-text-materialization
+  cancel-in-progress: false
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+      - name: Test materialization invariants
+        run: python -m unittest discover -s tests -p test_materialize_text_corpus.py
+      - name: Download current pinned literary corpus
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(gh repo view "$GITHUB_REPOSITORY" --json visibility --jq .visibility)" = PRIVATE
+          rev=$(jq -er .corpus data/consolidated-manifest.json)
+          tag=$(jq -er .release data/consolidated-manifest.json)
+          [[ "$rev" =~ ^R[0-9]+$ ]]
+          archive="$RUNNER_TEMP/pgk-corpus.zip"
+          # The extraction tool checks every pinned member SHA-256.
+          downloaded=false
+          for asset in "PGK-$rev-translations.zip" "PGK-$rev-data.zip"; do
+            rm -f "$archive"
+            if gh release download "$tag" --repo "$GITHUB_REPOSITORY" --pattern "$asset" --output "$archive"; then
+              downloaded=true
+              break
+            fi
+            rm -f "$archive"
+            asset_id=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" --jq ".assets[] | select(.name == \"$asset\") | .id") || continue
+            test -n "$asset_id" || continue
+            if gh api -H 'Accept: application/octet-stream' "repos/$GITHUB_REPOSITORY/releases/assets/$asset_id" > "$archive"; then
+              if python -m zipfile -t "$archive"; then downloaded=true; break; fi
+            fi
+          done
+          test "$downloaded" = true
+          echo "PGK_ARCHIVE=$archive" >> "$GITHUB_ENV"
+          echo "PINNED_REV=$rev" >> "$GITHUB_ENV"
+      - name: Materialize and publish verified readable base and target
+        shell: bash
+        run: |
+          set -euo pipefail
+          target=$(jq -er .revision data/application-integration-target.json)
+          [[ "$target" =~ ^R[0-9]+$ ]]
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          publish_snapshot() {
+            local rev="$1" branch="$2" output="$3"
+            shift 3
+            python -m tools.materialize_text_corpus --base "$PGK_ARCHIVE" --output "$output" "$@"
+            test "$(jq -er .revision "$output/manifest.json")" = "$rev"
+            if ! git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+              git add -f -- "$output"
+              git commit -m "Materialize verified $rev literary text snapshot"
+              git push origin "HEAD:refs/heads/$branch"
+            fi
+            git fetch --depth=1 origin "$branch"
+            git show "FETCH_HEAD:$output/manifest.json" | cmp - "$output/manifest.json"
+            python - "$output" <<'PY'
+          import hashlib,json,subprocess,sys
+          from pathlib import Path
+          p=Path(sys.argv[1])
+          for name,expected in json.loads((p/'manifest.json').read_text())['files'].items():
+              raw=subprocess.check_output(['git','show','FETCH_HEAD:'+str(p/name)])
+              if hashlib.sha256(raw).hexdigest()!=expected:
+                  raise ValueError('Remote file hash mismatch: '+name)
+          PY
+            echo "Verified readable snapshot: $branch" >> "$GITHUB_STEP_SUMMARY"
+          }
+          publish_snapshot "$PINNED_REV" "corpus/${PINNED_REV,,}-text-${GITHUB_SHA:0:12}" "data/corpus/$PINNED_REV"
+          git switch --detach "$GITHUB_SHA"
+          publish_snapshot "$target" "corpus/${target,,}-replayed-${GITHUB_SHA:0:12}" "data/corpus/$target-recovered" --recovery

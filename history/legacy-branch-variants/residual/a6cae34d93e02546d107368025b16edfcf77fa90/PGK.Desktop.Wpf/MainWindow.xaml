@@ -1,0 +1,88 @@
+<Window x:Class="PGK.Desktop.Wpf.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="ΠΑΓΚΟΣΜΙΑ ΛΟΓΟΤΕΧΝΙΑ — 0.8.0 BETA · R76" Icon="Resources/pagkosmia-logotechnia.ico" Width="1450" Height="900" MinWidth="1000" MinHeight="600" Background="{DynamicResource Shell}" Foreground="{DynamicResource Ink}" FontFamily="Segoe UI" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display" KeyDown="OnKey" SizeChanged="WindowResized" Closing="OnClosing" WindowStartupLocation="CenterScreen">
+ <DockPanel>
+  <Border DockPanel.Dock="Top" Background="{DynamicResource Header}" Padding="18,10" BorderBrush="{DynamicResource Stroke}" BorderThickness="0,0,0,1">
+   <Grid>
+    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+     <Image Source="Resources/pagkosmia-logotechnia.ico" Width="40" Height="40" Margin="0,0,12,0"/>
+     <StackPanel x:Name="BrandText" VerticalAlignment="Center"><TextBlock Text="ΠΑΓΚΟΣΜΙΑ ΛΟΓΟΤΕΧΝΙΑ" FontFamily="Georgia" FontSize="20" Foreground="{DynamicResource HeaderInk}"/><TextBlock Text="Η ψηφιακή βιβλιοθήκη · Πλήρως offline" FontSize="12" Foreground="{DynamicResource HeaderMuted}"/></StackPanel>
+    </StackPanel>
+    <Grid Grid.Column="1" MaxWidth="720" Margin="22,0"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+     <TextBox x:Name="Search" MinHeight="38" TextChanged="FilterChanged" KeyDown="SearchKey" Tag="Τίτλος, συγγραφέας, σειρά · Enter: μέσα σε όλα τα κείμενα  (Ctrl+F)" ToolTip="Ο κατάλογος φιλτράρεται καθώς γράφετε. Με Enter γίνεται αναζήτηση στο πλήρες κείμενο." AutomationProperties.Name="Αναζήτηση καταλόγου και πλήρους κειμένου"/>
+     <Button Grid.Column="1" Click="FullSearchClick" Style="{StaticResource HeaderButton}"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE721;"/><TextBlock Text="Σε όλα τα κείμενα"/></StackPanel></Button>
+    </Grid>
+    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+     <Button Click="ThemeClick" Style="{StaticResource HeaderButton}" MinWidth="128" ToolTip="Εναλλαγή θέματος" AutomationProperties.Name="Θέμα"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE790;"/><TextBlock x:Name="ThemeName" Text="Θέμα"/></StackPanel></Button>
+     <Button Click="FocusClick" Style="{StaticResource HeaderButton}" ToolTip="Εστίαση στο αναγνωστήριο (F11)"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE740;"/><TextBlock Text="Εστίαση"/></StackPanel></Button>
+     <Button Click="PersonalClick" Style="{StaticResource HeaderButton}"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE77B;"/><TextBlock Text="Προσωπικά"/></StackPanel></Button>
+     <Button Click="HelpClick" ToolTip="Βοήθεια" AutomationProperties.Name="Βοήθεια" Style="{StaticResource HeaderButton}"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Margin="0" Text="&#xE897;"/></StackPanel></Button>
+    </StackPanel>
+   </Grid>
+  </Border>
+  <Border DockPanel.Dock="Bottom" Padding="16,6" Background="{DynamicResource Panel}" BorderBrush="{DynamicResource Stroke}" BorderThickness="0,1,0,0"><TextBlock x:Name="Status" Text="Έτοιμο" FontSize="12" Foreground="{DynamicResource Muted}" TextWrapping="Wrap"/></Border>
+  <Grid Margin="12">
+   <Grid.ColumnDefinitions><ColumnDefinition x:Name="LibraryColumn" Width="404"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+   <Border x:Name="LibraryPanel" Style="{StaticResource OpsisCardStyle}" Padding="10">
+    <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+     <StackPanel>
+      <DockPanel><Button DockPanel.Dock="Right" Click="AuthorsClick"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE716;"/><TextBlock Text="Συγγραφείς Α–Ω"/></StackPanel></Button><TextBlock Text="Βιβλιοθήκη" FontSize="21" FontFamily="Georgia" Margin="4,0" VerticalAlignment="Center"/></DockPanel>
+      <Expander x:Name="Filters" Header="Φίλτρα και ταξινόμηση" Foreground="{DynamicResource Ink}" Margin="3,8,3,2">
+       <StackPanel><UniformGrid Columns="2"><StackPanel><TextBlock Style="{StaticResource Caption}" Text="Συγγραφέας"/><ComboBox x:Name="Author" SelectionChanged="FilterChanged" AutomationProperties.Name="Συγγραφέας"/></StackPanel><StackPanel><TextBlock Style="{StaticResource Caption}" Text="Σειρά"/><ComboBox x:Name="Series" SelectionChanged="FilterChanged" AutomationProperties.Name="Σειρά"/></StackPanel><StackPanel><TextBlock Style="{StaticResource Caption}" Text="Είδος"/><ComboBox x:Name="Genre" SelectionChanged="FilterChanged" AutomationProperties.Name="Είδος"/></StackPanel><StackPanel><TextBlock Style="{StaticResource Caption}" Text="Κάλυψη"/><ComboBox x:Name="Coverage" SelectionChanged="FilterChanged" AutomationProperties.Name="Κάλυψη"/></StackPanel><StackPanel><TextBlock Style="{StaticResource Caption}" Text="Γλώσσα"/><ComboBox x:Name="LanguageFilter" SelectionChanged="FilterChanged" AutomationProperties.Name="Γλώσσα"/></StackPanel><StackPanel><TextBlock Style="{StaticResource Caption}" Text="Ταξινόμηση"/><ComboBox x:Name="Sort" SelectionChanged="FilterChanged" AutomationProperties.Name="Ταξινόμηση"/></StackPanel></UniformGrid><Button Click="ClearFiltersClick" HorizontalAlignment="Right" Style="{StaticResource GhostButton}"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE894;"/><TextBlock Text="Καθαρισμός φίλτρων"/></StackPanel></Button></StackPanel>
+      </Expander>
+      <WrapPanel Margin="5,6,0,0"><CheckBox x:Name="OnlyFavorites" Content="Αγαπημένα" Margin="0,0,16,0" Checked="FilterChanged" Unchecked="FilterChanged"/><CheckBox x:Name="ListMode" Content="Προβολή λίστας" Checked="FilterChanged" Unchecked="FilterChanged"/></WrapPanel>
+     </StackPanel>
+     <ListBox x:Name="Library" Grid.Row="1" Margin="0,8" ScrollViewer.HorizontalScrollBarVisibility="Disabled" MouseDoubleClick="OpenSelected" KeyDown="LibraryKey" AutomationProperties.Name="Έργα"/>
+     <TextBlock x:Name="NoResults" Grid.Row="1" Visibility="Collapsed" Text="Κανένα έργο με αυτά τα κριτήρια." Foreground="{DynamicResource Muted}" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" Margin="12"/>
+     <DockPanel Grid.Row="2"><Button Click="PrevPage" ToolTip="Προηγούμενη σελίδα καταλόγου" AutomationProperties.Name="Προηγούμενη σελίδα καταλόγου" DockPanel.Dock="Left"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Margin="0" Text="&#xE76B;"/></StackPanel></Button><Button Click="NextPage" ToolTip="Επόμενη σελίδα καταλόγου" AutomationProperties.Name="Επόμενη σελίδα καταλόγου" DockPanel.Dock="Right"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Margin="0" Text="&#xE76C;"/></StackPanel></Button><TextBlock x:Name="PageLabel" Foreground="{DynamicResource Muted}" HorizontalAlignment="Center" VerticalAlignment="Center"/></DockPanel>
+    </Grid>
+   </Border>
+   <GridSplitter Grid.Column="1" Width="12" HorizontalAlignment="Stretch" Background="Transparent"/>
+   <Border Grid.Column="2" Style="{StaticResource OpsisCardStyle}" Padding="12">
+    <Grid>
+     <Grid x:Name="ReaderArea" Visibility="Collapsed">
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+      <DockPanel><Button Click="CloseTab" ToolTip="Κλείσιμο καρτέλας (Ctrl+W)" AutomationProperties.Name="Κλείσιμο καρτέλας (Ctrl+W)" Style="{StaticResource GhostButton}" DockPanel.Dock="Right"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Margin="0" Text="&#xE711;"/></StackPanel></Button>
+       <ListBox x:Name="Tabs" Height="40" VerticalContentAlignment="Center" SelectionChanged="TabChanged" ScrollViewer.VerticalScrollBarVisibility="Disabled" AutomationProperties.Name="Ανοιχτά βιβλία"><ListBox.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate></ListBox.ItemsPanel></ListBox>
+      </DockPanel>
+      <DockPanel Grid.Row="1" Margin="4,2">
+       <TextBlock x:Name="Details" DockPanel.Dock="Right" Foreground="{DynamicResource Muted}" FontSize="12" Margin="14,0,0,0" VerticalAlignment="Bottom" MaxWidth="420" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+       <TextBlock x:Name="TitleText" FontFamily="Georgia" FontSize="21" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+      </DockPanel>
+      <DockPanel Grid.Row="2" Margin="0,2">
+       <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
+       <Button Click="PreviewClick"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE8A1;"/><TextBlock Text="Προεπισκόπηση Α5"/></StackPanel></Button>
+       <Button x:Name="ExportMenuButton" Click="ExportClick" Style="{StaticResource PrimaryButton}"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xEDE1;"/><TextBlock Text="Εξαγωγή ▾"/></StackPanel></Button>
+       </StackPanel>
+       <WrapPanel>
+       <Button Click="TocClick" ToolTip="Περιεχόμενα (Ctrl+T)" AutomationProperties.Name="Περιεχόμενα (Ctrl+T)" Style="{StaticResource GhostButton}" Padding="9,6" Margin="1"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Margin="0" Text="&#xE8FD;"/></StackPanel></Button>
+       <ComboBox x:Name="Mode" Width="170" SelectionChanged="ModeChanged" ToolTip="Γλώσσα ανάγνωσης" AutomationProperties.Name="Γλώσσα αναγνωστηρίου"/>
+       <TextBox x:Name="Find" Width="190" KeyDown="FindKey" Tag="Εύρεση στο έργο (Enter)" AutomationProperties.Name="Αναζήτηση εντός έργου"/>
+       <Button Click="FindClick" ToolTip="Εύρεση στο έργο (F3)" AutomationProperties.Name="Εύρεση στο έργο (F3)" Style="{StaticResource GhostButton}" Padding="9,6" Margin="1"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Margin="0" Text="&#xE721;"/></StackPanel></Button>
+       <Border Width="1" Height="22" Margin="5,0" Background="{DynamicResource Stroke}"/>
+       <Button Click="FavoriteClick" ToolTip="Αγαπημένο (Ctrl+D)" AutomationProperties.Name="Αγαπημένο (Ctrl+D)" Style="{StaticResource GhostButton}" Padding="9,6" Margin="1"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Margin="0" Text="&#xEB51;"/></StackPanel></Button>
+       <Button Click="BookmarkClick" ToolTip="Σελιδοδείκτης (Ctrl+B)" AutomationProperties.Name="Σελιδοδείκτης (Ctrl+B)" Style="{StaticResource GhostButton}" Padding="9,6" Margin="1"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Margin="0" Text="&#xE734;"/></StackPanel></Button>
+       <Button Click="SettingsClick" ToolTip="Ρυθμίσεις ανάγνωσης" AutomationProperties.Name="Ρυθμίσεις ανάγνωσης" Style="{StaticResource GhostButton}" Padding="9,6" Margin="1"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Margin="0" Text="&#xE8D2;"/></StackPanel></Button>
+       <Button Click="SpeakClick" ToolTip="Εκφώνηση παραγράφου" AutomationProperties.Name="Εκφώνηση παραγράφου" Style="{StaticResource GhostButton}" Padding="9,6" Margin="1"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Margin="0" Text="&#xE767;"/></StackPanel></Button>
+       <Button Click="StopSpeechClick" ToolTip="Διακοπή εκφώνησης" AutomationProperties.Name="Διακοπή εκφώνησης" Style="{StaticResource GhostButton}" Padding="9,6" Margin="1"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Margin="0" Text="&#xE71A;"/></StackPanel></Button>
+       <Button Click="SourcesClick" ToolTip="Πηγές και εκδοτική κατάσταση" AutomationProperties.Name="Πηγές και εκδοτική κατάσταση" Style="{StaticResource GhostButton}" Padding="9,6" Margin="1"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Margin="0" Text="&#xE946;"/></StackPanel></Button>
+       </WrapPanel>
+      </DockPanel>
+      <Grid Grid.Row="3" Margin="0,6"><Grid.ColumnDefinitions><ColumnDefinition x:Name="TocColumn" Width="210"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+       <ListBox x:Name="Toc" SelectionChanged="TocChanged" Margin="0,0,10,0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="Περιεχόμενα"><ListBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" TextWrapping="Wrap" FontSize="12"/></DataTemplate></ListBox.ItemTemplate></ListBox>
+       <Border Grid.Column="1" CornerRadius="10" Background="{DynamicResource Paper}" BorderBrush="{DynamicResource Stroke}" BorderThickness="1" Padding="2">
+        <ScrollViewer x:Name="ReaderScroll" VerticalScrollBarVisibility="Auto" ScrollChanged="ReaderScrolled" Padding="8"><StackPanel x:Name="Reading" MaxWidth="980"/></ScrollViewer>
+       </Border>
+      </Grid>
+      <DockPanel Grid.Row="4"><Button DockPanel.Dock="Left" Click="PrevSection" ToolTip="Ctrl+Page Up"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE76B;"/><TextBlock Text="Προηγούμενο"/></StackPanel></Button><Button DockPanel.Dock="Right" Click="NextSection" ToolTip="Ctrl+Page Down"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE76C;"/><TextBlock Text="Επόμενο"/></StackPanel></Button><TextBlock x:Name="Position" Foreground="{DynamicResource Muted}" HorizontalAlignment="Center" VerticalAlignment="Center"/></DockPanel>
+     </Grid>
+     <StackPanel x:Name="Welcome" VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="460">
+      <TextBlock Style="{StaticResource Icon}" Text="&#xE82D;" FontSize="64" Margin="0,0,0,14" HorizontalAlignment="Center" Foreground="{DynamicResource Accent}"/>
+      <TextBlock Text="Διαλέξτε ένα βιβλίο" FontFamily="Georgia" FontSize="28" HorizontalAlignment="Center"/>
+      <TextBlock Text="Διπλό κλικ σε εξώφυλλο της βιβλιοθήκης, ή Enter στο επιλεγμένο έργο." Foreground="{DynamicResource Muted}" TextAlignment="Center" TextWrapping="Wrap" Margin="0,8,0,0"/>
+      <Button x:Name="Resume" Click="ResumeClick" Visibility="Collapsed" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Center" Margin="0,18,0,0" MaxWidth="420"/>
+     </StackPanel>
+    </Grid>
+   </Border>
+  </Grid>
+ </DockPanel>
+</Window>
