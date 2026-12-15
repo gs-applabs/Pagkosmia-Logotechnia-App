@@ -164,7 +164,7 @@ public partial class MainWindow : Window
  void ResumeClick(object s,RoutedEventArgs e){if(LastRead() is Work last)Open(last);}
  void ChangeFontSize(double step){state.FontSize=Math.Clamp(state.FontSize+step,12,36);state.LineHeight=Math.Clamp(state.LineHeight,state.FontSize,70);if(current is Session s){s.Start=s.Visible;Render();}Status.Text="Μέγεθος γραμμάτων: "+state.FontSize;ScheduleSave();}
  // Narrow windows keep the icon only, so the search box stays usable.
- void WindowResized(object s,SizeChangedEventArgs e)=>BrandText.Visibility=e.NewSize.Width<1250?Visibility.Collapsed:Visibility.Visible;
+ void WindowResized(object s,SizeChangedEventArgs e)=>BrandText.Visibility=e.NewSize.Width<1100?Visibility.Collapsed:Visibility.Visible;
  void AuthorsClick(object s,RoutedEventArgs e){var names=repo.Works.GroupBy(w=>w.Author).OrderBy(g=>LibraryRepository.Fold(g.Key)).Select(g=>new AuthorEntry(g.Key,g.Count())).ToArray();var list=new ListBox{ItemsSource=names,Margin=new Thickness(10)};var choose=new Button{Content="Εμφάνιση έργων",IsDefault=true};var panel=new DockPanel();DockPanel.SetDock(choose,Dock.Bottom);panel.Children.Add(choose);panel.Children.Add(list);var dialog=new Window{Owner=this,Title="Συγγραφείς Α–Ω",Width=500,Height=520,Content=panel,WindowStartupLocation=WindowStartupLocation.CenterOwner};void Go(){if(list.SelectedItem is AuthorEntry entry){dialog.Close();Search.Clear();Author.SelectedItem=entry.Name;Series.SelectedIndex=Genre.SelectedIndex=Coverage.SelectedIndex=LanguageFilter.SelectedIndex=0;OnlyFavorites.IsChecked=false;page=0;RefreshLibrary();}}choose.Click+=(_,_)=>Go();list.MouseDoubleClick+=(_,_)=>Go();dialog.ShowDialog();}
  sealed record AuthorEntry(string Name,int Count){public override string ToString()=>Name+" · "+Count+" έργα";}
  void TocClick(object s,RoutedEventArgs e){TocColumn.Width=TocColumn.Width.Value>0?new GridLength(0):new GridLength(210);}
@@ -177,7 +177,21 @@ public partial class MainWindow : Window
  }
  if(e.Key==Key.F&&Keyboard.Modifiers==(ModifierKeys.Control|ModifierKeys.Shift)){Find.Focus();e.Handled=true;return;}if(e.Key==Key.F3){FindClick(s,e);e.Handled=true;return;}if(e.Key==Key.F11){FocusClick(s,e);e.Handled=true;}if(e.Key==Key.F&&Keyboard.Modifiers==ModifierKeys.Control){Search.Focus();e.Handled=true;}}
  void ApplyTheme(){var palette=ThemePalette.Named(state.Theme);state.Theme=palette.Name;palette.Apply(Application.Current.Resources);ThemeName.Text=palette.Name;}
- void ThemeClick(object s,RoutedEventArgs e){state.Theme=ThemePalette.Next(state.Theme);ApplyTheme();Status.Text="Θέμα: "+state.Theme;ScheduleSave();}
+ void SelectTheme(string name){state.Theme=ThemePalette.Named(name).Name;ApplyTheme();Status.Text="Θέμα: "+state.Theme;ScheduleSave();}
+ void ThemeClick(object s,RoutedEventArgs e)
+ {
+  var menu=new ContextMenu{PlacementTarget=s as FrameworkElement,Placement=System.Windows.Controls.Primitives.PlacementMode.Bottom};
+  foreach(var palette in ThemePalette.All)
+  {
+   Color C(string value)=>(Color)ColorConverter.ConvertFromString(value);
+   var swatches=new StackPanel{Orientation=Orientation.Horizontal};
+   foreach(var color in new[]{C(palette.Panel),C(palette.Paper),C(palette.Accent)})
+    swatches.Children.Add(new Border{Width=12,Height=16,CornerRadius=new CornerRadius(2),Margin=new Thickness(1,0,1,0),Background=new SolidColorBrush(color),BorderBrush=SystemColors.ControlDarkBrush,BorderThickness=new Thickness(1)});
+   var item=new MenuItem{Header=palette.Name,IsChecked=palette.Name==state.Theme,Icon=swatches};
+   item.Click+=(_,_)=>SelectTheme(palette.Name);menu.Items.Add(item);
+  }
+  menu.IsOpen=true;
+ }
  void SettingsClick(object s,RoutedEventArgs e){var dialog=new ReadingSettingsDialog(this,state);if(dialog.ShowDialog()!=true)return;dialog.Apply(state);ApplyTheme();if(current is Session active){active.Start=active.Visible;Render();}ScheduleSave();}
  void SpeakClick(object s,RoutedEventArgs e){if(current is not Session c||c.Blocks.Length==0)return;var b=c.Blocks[c.Visible];string mode=c.Mode;string lang=mode=="Πρωτότυπο"?c.Work.OriginalLanguage:mode=="English"||mode.EndsWith("EN",StringComparison.Ordinal)?"en":"el";string content=lang==c.Work.OriginalLanguage&&mode=="Πρωτότυπο"?b.Original:lang=="en"?b.English:b.Greek;speech.Speak(content,lang,out string message);Status.Text=message;}
  void StopSpeechClick(object s,RoutedEventArgs e){speech.Stop();Status.Text="Η εκφώνηση σταμάτησε.";}
@@ -256,7 +270,7 @@ public partial class MainWindow : Window
   Search.Text="κανένα-τέτοιο-έργο";RefreshLibrary();if(NoResults.Visibility!=Visibility.Visible)throw new InvalidOperationException("Empty result notice failed");
   ClearFiltersClick(this,new RoutedEventArgs());debounce.Stop();if(filtered.Length!=repo.Works.Count||NoResults.Visibility!=Visibility.Collapsed)throw new InvalidOperationException("Filter reset failed");
   var export=BuildExportMenu(w,s.Blocks);if(export.Items.Count!=5||export.Items.OfType<MenuItem>().Any(m=>m.Items.Count!=5))throw new InvalidOperationException("Export menu must offer five formats in five editions");
-  var themes=new HashSet<string>();for(int i=0;i<3;i++){ThemeClick(this,new RoutedEventArgs());themes.Add(state.Theme);}if(themes.Count!=3)throw new InvalidOperationException("Theme failed");
+  var themes=new HashSet<string>();for(int i=0;i<3;i++){SelectTheme(ThemePalette.Next(state.Theme));themes.Add(state.Theme);}if(themes.Count!=3)throw new InvalidOperationException("Theme failed");
   SaveState();var saved=ReaderState.LoadAt(statePath!);
   if(!saved.Favorites.Contains(w.Id)||!saved.Bookmarks.Contains(w.Id+"|"+block.Id)||saved.Notes.All(n=>n.Text!="PGK CI note")||saved.Highlights.Count!=1||!saved.Collections.ContainsKey("CI collection")||saved.Theme!=state.Theme)throw new InvalidOperationException("Profile persistence failed");
   return $"Search=OK;Tabs=OK;Modes={modes.Length};Favorites=OK;Bookmarks=OK;Notes=OK;Highlights=OK;Collections=OK;ExportMenu=OK;Themes=OK;work={w.Id}";
@@ -267,7 +281,7 @@ public partial class MainWindow : Window
   void Save(string name){Settle();var view=(FrameworkElement)Content;var bitmap=new RenderTargetBitmap((int)Math.Ceiling(view.ActualWidth),(int)Math.Ceiling(view.ActualHeight),96,96,PixelFormats.Pbgra32);bitmap.Render(view);var png=new PngBitmapEncoder();png.Frames.Add(BitmapFrame.Create(bitmap));using var file=File.Create(Path.Combine(directory,name+".png"));png.Save(file);}
   Save("00-welcome");Open(sample,0);Mode.SelectedItem="Πρωτότυπο + ΝΕ";
   for(int i=0;i<ThemePalette.All.Length;i++){state.Theme=ThemePalette.All[i].Name;ApplyTheme();Save($"{i+1:00}-{ThemePalette.All[i].Name}");}
-  state.Theme="Ιβουάρ";ApplyTheme();Filters.IsExpanded=true;ListMode.IsChecked=true;RefreshLibrary();Save("07-filters-list");
+  state.Theme="Ιβουάρ";ApplyTheme();Filters.IsExpanded=true;ListMode.IsChecked=true;RefreshLibrary();Save("filters-list");
   ListMode.IsChecked=false;Filters.IsExpanded=false;RefreshLibrary();Width=1000;Height=650;Save("08-narrow");Width=1450;Height=900;
   CloseTab(this,new RoutedEventArgs());Save("09-resume");saveTimer.Stop();debounce.Stop();
  }

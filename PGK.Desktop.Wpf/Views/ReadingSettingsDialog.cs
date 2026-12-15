@@ -10,6 +10,7 @@ internal sealed class ReadingSettingsDialog : Window
  readonly ComboBox font=new();
  readonly ComboBox theme=new();
  readonly Slider size=Range(12,36,1),line=Range(12,70,1),margin=Range(8,80,2);
+ readonly Border previewFrame=new(){CornerRadius=new CornerRadius(10),BorderThickness=new Thickness(1),Padding=new Thickness(12),Margin=new Thickness(0,10,0,10),Height=130};
  readonly TextBlock sample=new(){TextWrapping=TextWrapping.Wrap,Text="Ἄνδρα μοι ἔννεπε, Μοῦσα. Το δείγμα ακολουθεί τις ρυθμίσεις ανάγνωσης. The quick brown fox."};
  static Slider Range(double min,double max,double step)=>new(){Minimum=min,Maximum=max,TickFrequency=step,IsSnapToTickEnabled=true,VerticalAlignment=VerticalAlignment.Center};
  internal ReadingSettingsDialog(Window owner,ReaderState state)
@@ -27,13 +28,14 @@ internal sealed class ReadingSettingsDialog : Window
    System.Windows.Automation.AutomationProperties.SetName(control,label);row.Children.Add(control);panel.Children.Add(row);
   }
   Row("Θέμα",theme);Row("Γραμματοσειρά",font);Row("Μέγεθος",size,size);Row("Διάστιχο",line,line);Row("Περιθώριο",margin,margin);
-  var frame=new Border{CornerRadius=new CornerRadius(10),BorderThickness=new Thickness(1),Padding=new Thickness(12),Margin=new Thickness(0,10,0,10),Height=130,Child=sample};
-  frame.SetResourceReference(Border.BackgroundProperty,"Paper");frame.SetResourceReference(Border.BorderBrushProperty,"Stroke");panel.Children.Add(frame);
+  previewFrame.Child=sample;panel.Children.Add(previewFrame);
   var buttons=new StackPanel{Orientation=Orientation.Horizontal,HorizontalAlignment=HorizontalAlignment.Right};
   var cancel=new Button{Content="Ακύρωση",IsCancel=true};var ok=new Button{Content="Εφαρμογή",IsDefault=true,Style=(Style)Application.Current.FindResource("PrimaryButton")};
   ok.Click+=(_,_)=>DialogResult=true;buttons.Children.Add(cancel);buttons.Children.Add(ok);panel.Children.Add(buttons);Content=panel;
-  font.SelectionChanged+=(_,_)=>Preview();Preview();
+  font.SelectionChanged+=(_,_)=>Preview();theme.SelectionChanged+=(_,_)=>Preview();Preview();
  }
- void Preview(){sample.FontFamily=new FontFamily((string)font.SelectedItem);sample.FontSize=size.Value;sample.LineHeight=Math.Max(size.Value,line.Value);sample.Margin=new Thickness(margin.Value/2,0,margin.Value/2,0);}
+ void Preview(){var palette=ThemePalette.Named(theme.SelectedItem as string??"Ιβουάρ");
+  Brush BrushOf(string value)=>new SolidColorBrush((Color)ColorConverter.ConvertFromString(value));
+  previewFrame.Background=BrushOf(palette.Paper);previewFrame.BorderBrush=BrushOf(palette.Stroke);sample.Foreground=BrushOf(palette.Ink);sample.FontFamily=new FontFamily(font.SelectedItem as string??"Georgia");sample.FontSize=size.Value;sample.LineHeight=Math.Max(size.Value,line.Value);sample.Margin=new Thickness(margin.Value/2,0,margin.Value/2,0);}
  internal void Apply(ReaderState state){state.Theme=(string)theme.SelectedItem;state.Font=(string)font.SelectedItem;state.FontSize=size.Value;state.LineHeight=Math.Max(size.Value,line.Value);state.Margin=margin.Value;}
 }

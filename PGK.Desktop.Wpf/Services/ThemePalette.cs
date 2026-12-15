@@ -14,6 +14,9 @@ internal sealed record ThemePalette(string Name,string Shell,string Panel,string
   new("Μεσάνυχτα","#0B1020","#161F3A","#111933","#E8EEFF","#8F9CC0","#2D3A60","#6EA8FF","#07142B","#161F3A","#E8EEFF","#6EA8FF"),
   new("Δάσος","#0D1410","#18261E","#132019","#E8F5EC","#93AB9C","#30483A","#48D68C","#06200F","#18261E","#E8F5EC","#48D68C"),
   new("Αντίθεση","#000000","#0E0E0E","#000000","#FFFFFF","#C8C8C8","#FFFFFF","#FFDD00","#000000","#000000","#FFFFFF","#FFDD00"),
+  new("Βουργουνδία","#2D1C27","#39232F","#321D29","#F5EBDD","#D8C6C9","#765364","#E4C58C","#342218","#442537","#FAF0E2","#E4C58C"),
+  new("Σμαραγδί","#182F29","#203E34","#1B342D","#F2EBDD","#C0D4C5","#536E60","#D5BE84","#233629","#17352B","#F4EBDD","#D5BE84"),
+  new("Μάρμαρο","#F4F1EB","#FAF7F1","#FFFCF6","#383437","#645A60","#D2C7BD","#744253","#FFFFFF","#563243","#FBF2E5","#E8C994"),
  ];
  internal static ThemePalette Named(string name)=>All.FirstOrDefault(p=>p.Name==name)??All[0];
  internal static string Next(string name)=>All[(Array.FindIndex(All,p=>p.Name==Named(name).Name)+1)%All.Length].Name;
