@@ -1,7 +1,7 @@
 name: PGK WPF .NET 11 Windows CI
 on:
   push:
-    branches: [main, integration/public-unification-r3-next14]
+    branches: [main, integration/public-unification-r3-next14, chatgpt/app-1.5-uiux]
   pull_request:
     branches: [main]
   workflow_dispatch:
