@@ -7,7 +7,7 @@ public sealed record PersonalNote(string Work,string Block,string Hash,string Te
 public sealed record PersonalHighlight(string Work,string Block,string Hash,string Color);
 public sealed class ReaderState
 {
- public string Theme{get;set;}="Ιβουάρ";public double FontSize{get;set;}=19;public double Margin{get;set;}=32;public double LineHeight{get;set;}=28;public string Font{get;set;}="Georgia";
+ public string Theme{get;set;}="Ιβουάρ";public int ReaderPaperMode{get;set;}public bool ReduceMotion{get;set;}public double FontSize{get;set;}=19;public double Margin{get;set;}=32;public double LineHeight{get;set;}=28;public string Font{get;set;}="Georgia";
  public Dictionary<string,string> Positions{get;set;}=new();public HashSet<string> Favorites{get;set;}=new();public HashSet<string> Bookmarks{get;set;}=new();public List<string> History{get;set;}=new();public List<PersonalNote> Notes{get;set;}=new();public Dictionary<string,HashSet<string>> Collections{get;set;}=new();
  public string? ActiveWork{get;set;}
  public List<PersonalHighlight> Highlights{get;set;}=new();public List<string> OpenTabs{get;set;}=new();public Dictionary<string,string> Modes{get;set;}=new();
@@ -72,7 +72,7 @@ public sealed class ReaderState
    return new ReaderState{loadedPrimaryHash=primaryHash};
   }
  }
- void Normalize(){Positions??=new();Favorites??=new();Bookmarks??=new();History??=new();Notes??=new();Collections??=new();Highlights??=new();OpenTabs??=new();Modes??=new();Font=string.IsNullOrWhiteSpace(Font)?"Georgia":Font;FontSize=double.IsFinite(FontSize)?Math.Clamp(FontSize,12,36):19;LineHeight=double.IsFinite(LineHeight)?Math.Clamp(LineHeight,FontSize,70):28;Margin=double.IsFinite(Margin)?Math.Clamp(Margin,8,80):32;}
+ void Normalize(){ReaderPaperMode=Math.Clamp(ReaderPaperMode,0,3);Positions??=new();Favorites??=new();Bookmarks??=new();History??=new();Notes??=new();Collections??=new();Highlights??=new();OpenTabs??=new();Modes??=new();Font=string.IsNullOrWhiteSpace(Font)?"Georgia":Font;FontSize=double.IsFinite(FontSize)?Math.Clamp(FontSize,12,36):19;LineHeight=double.IsFinite(LineHeight)?Math.Clamp(LineHeight,FontSize,70):28;Margin=double.IsFinite(Margin)?Math.Clamp(Margin,8,80):32;}
  public void Save()=>SaveAt(PathName);
  internal void SaveAt(string path)
  {

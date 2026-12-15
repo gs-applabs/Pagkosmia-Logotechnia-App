@@ -9,6 +9,7 @@ internal sealed class ReadingSettingsDialog : Window
  static readonly string[] Fonts=["Georgia","Cambria","Palatino Linotype","Times New Roman","Constantia","Segoe UI","Calibri"];
  readonly ComboBox font=new();
  readonly ComboBox theme=new();
+ readonly ComboBox paper=new();
  readonly Slider size=Range(12,36,1),line=Range(12,70,1),margin=Range(8,80,2);
  readonly Border previewFrame=new(){CornerRadius=new CornerRadius(10),BorderThickness=new Thickness(1),Padding=new Thickness(12),Margin=new Thickness(0,10,0,10),Height=130};
  readonly TextBlock sample=new(){TextWrapping=TextWrapping.Wrap,Text="Ἄνδρα μοι ἔννεπε, Μοῦσα. Το δείγμα ακολουθεί τις ρυθμίσεις ανάγνωσης. The quick brown fox."};
@@ -19,6 +20,7 @@ internal sealed class ReadingSettingsDialog : Window
   SetResourceReference(BackgroundProperty,"Shell");SetResourceReference(ForegroundProperty,"Ink");
   font.ItemsSource=Fonts.Contains(state.Font)?Fonts:Fonts.Append(state.Font).ToArray();font.SelectedItem=state.Font;
   theme.ItemsSource=ThemePalette.All.Select(p=>p.Name).ToArray();theme.SelectedItem=ThemePalette.Named(state.Theme).Name;
+  paper.ItemsSource=new[]{"Όπως το θέμα","Ιβουάρ","Περγαμηνή","Νυχτερινό"};paper.SelectedIndex=Math.Clamp(state.ReaderPaperMode,0,3);
   size.Value=state.FontSize;line.Value=state.LineHeight;margin.Value=state.Margin;
   var panel=new StackPanel{Margin=new Thickness(18)};
   void Row(string label,FrameworkElement control,Slider? value=null)
@@ -27,15 +29,15 @@ internal sealed class ReadingSettingsDialog : Window
    if(value!=null){var number=new TextBlock{Width=34,TextAlignment=TextAlignment.Right,VerticalAlignment=VerticalAlignment.Center,Text=value.Value.ToString("0")};DockPanel.SetDock(number,Dock.Right);row.Children.Add(number);value.ValueChanged+=(_,_)=>{number.Text=value.Value.ToString("0");Preview();};}
    System.Windows.Automation.AutomationProperties.SetName(control,label);row.Children.Add(control);panel.Children.Add(row);
   }
-  Row("Θέμα",theme);Row("Γραμματοσειρά",font);Row("Μέγεθος",size,size);Row("Διάστιχο",line,line);Row("Περιθώριο",margin,margin);
+  Row("Θέμα",theme);Row("Χρώμα χαρτιού",paper);Row("Γραμματοσειρά",font);Row("Μέγεθος",size,size);Row("Διάστιχο",line,line);Row("Περιθώριο",margin,margin);
   previewFrame.Child=sample;panel.Children.Add(previewFrame);
   var buttons=new StackPanel{Orientation=Orientation.Horizontal,HorizontalAlignment=HorizontalAlignment.Right};
   var cancel=new Button{Content="Ακύρωση",IsCancel=true};var ok=new Button{Content="Εφαρμογή",IsDefault=true,Style=(Style)Application.Current.FindResource("PrimaryButton")};
   ok.Click+=(_,_)=>DialogResult=true;buttons.Children.Add(cancel);buttons.Children.Add(ok);panel.Children.Add(buttons);Content=panel;
-  font.SelectionChanged+=(_,_)=>Preview();theme.SelectionChanged+=(_,_)=>Preview();Preview();
+  font.SelectionChanged+=(_,_)=>Preview();theme.SelectionChanged+=(_,_)=>Preview();paper.SelectionChanged+=(_,_)=>Preview();Preview();
  }
  void Preview(){var palette=ThemePalette.Named(theme.SelectedItem as string??"Ιβουάρ");
   Brush BrushOf(string value)=>new SolidColorBrush((Color)ColorConverter.ConvertFromString(value));
-  previewFrame.Background=BrushOf(palette.Paper);previewFrame.BorderBrush=BrushOf(palette.Stroke);sample.Foreground=BrushOf(palette.Ink);sample.FontFamily=new FontFamily(font.SelectedItem as string??"Georgia");sample.FontSize=size.Value;sample.LineHeight=Math.Max(size.Value,line.Value);sample.Margin=new Thickness(margin.Value/2,0,margin.Value/2,0);}
- internal void Apply(ReaderState state){state.Theme=(string)theme.SelectedItem;state.Font=(string)font.SelectedItem;state.FontSize=size.Value;state.LineHeight=Math.Max(size.Value,line.Value);state.Margin=margin.Value;}
+  var reader=palette.ReaderColors(paper.SelectedIndex);previewFrame.Background=BrushOf(reader.Paper);previewFrame.BorderBrush=BrushOf(palette.Stroke);sample.Foreground=BrushOf(reader.Ink);sample.FontFamily=new FontFamily(font.SelectedItem as string??"Georgia");sample.FontSize=size.Value;sample.LineHeight=Math.Max(size.Value,line.Value);sample.Margin=new Thickness(margin.Value/2,0,margin.Value/2,0);}
+ internal void Apply(ReaderState state){state.Theme=(string)theme.SelectedItem;state.ReaderPaperMode=Math.Clamp(paper.SelectedIndex,0,3);state.Font=(string)font.SelectedItem;state.FontSize=size.Value;state.LineHeight=Math.Max(size.Value,line.Value);state.Margin=margin.Value;}
 }

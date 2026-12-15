@@ -20,10 +20,16 @@ internal sealed record ThemePalette(string Name,string Shell,string Panel,string
  ];
  internal static ThemePalette Named(string name)=>All.FirstOrDefault(p=>p.Name==name)??All[0];
  internal static string Next(string name)=>All[(Array.FindIndex(All,p=>p.Name==Named(name).Name)+1)%All.Length].Name;
- internal void Apply(ResourceDictionary resources)
+ internal (string Paper,string Ink) ReaderColors(int mode)
+ {
+  if(Name=="Αντίθεση"||SystemParameters.HighContrast)return("#000000","#FFFFFF");
+  return mode switch{1=>("#FFFCF6","#34322C"),2=>("#F2E8D1","#514330"),3=>("#20262D","#E8E3D8"),_=>(Paper,Ink)};
+ }
+ internal void Apply(ResourceDictionary resources,int readerPaperMode=0)
  {
   void Set(string value,params string[] keys){var brush=new SolidColorBrush((Color)ColorConverter.ConvertFromString(value));brush.Freeze();foreach(var key in keys)resources[key]=brush;}
   Set(Shell,"Shell","OpsisBackgroundBrush");Set(Panel,"Panel","OpsisSurfaceBrush");Set(Paper,"Paper");Set(Ink,"Ink","OpsisTextBrush");
+  var reader=ReaderColors(readerPaperMode);Set(reader.Paper,"ReaderPaper");Set(reader.Ink,"ReaderInk");
   Set(Muted,"Muted","OpsisTextMutedBrush");Set(Stroke,"Stroke","OpsisBorderBrush");Set(Accent,"Accent","OpsisAccentBrush");Set(AccentInk,"AccentInk");
   Set(Header,"Header");Set(HeaderInk,"HeaderInk");Set(HeaderMuted,"HeaderMuted");Set(HeaderMuted,"HeaderStroke");
  }
