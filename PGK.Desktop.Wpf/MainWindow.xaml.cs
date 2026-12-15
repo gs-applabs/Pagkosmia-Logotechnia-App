@@ -353,6 +353,13 @@ public partial class MainWindow : Window
  void SpeakClick(object s,RoutedEventArgs e){if(current is not Session c||c.Blocks.Length==0)return;var b=c.Blocks[c.Visible];string mode=c.Mode;string lang=mode=="Πρωτότυπο"?c.Work.OriginalLanguage:mode=="English"||mode.EndsWith("EN",StringComparison.Ordinal)?"en":"el";string content=lang==c.Work.OriginalLanguage&&mode=="Πρωτότυπο"?b.Original:lang=="en"?b.English:b.Greek;speech.Speak(content,lang,out string message);Status.Text=message;}
  void StopSpeechClick(object s,RoutedEventArgs e){speech.Stop();Status.Text="Η εκφώνηση σταμάτησε.";}
  void SourcesClick(object s,RoutedEventArgs e){if(current is Session c)MessageBox.Show(string.Join("\n\n",new[]{c.Work.Source,c.Work.SourceLabel,c.Work.Status}.Concat(c.Work.Intro)),"Πηγές και εκδοτική κατάσταση");}
+ internal static ReadingJournalEntry[] FilterJournal15(IEnumerable<ReadingJournalEntry> entries,string query,string? workId=null)
+ {
+  var words=LibraryRepository.Fold(query).Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries);
+  return entries.Where(e=>workId==null||e.WorkId==workId)
+   .Where(e=>words.All(word=>LibraryRepository.Fold(e.Title+" "+e.Note).Contains(word,StringComparison.Ordinal)))
+   .OrderByDescending(e=>e.CreatedUtc).ThenBy(e=>e.Id,StringComparer.Ordinal).ToArray();
+ }
  void ReadingJournal15()
  {
   var dlg=new Window{Owner=this,Title="Ημερολόγιο ανάγνωσης",Width=850,Height=550,MinWidth=480,MinHeight=350,WindowStartupLocation=WindowStartupLocation.CenterOwner};
@@ -363,13 +370,22 @@ public partial class MainWindow : Window
   var summary=new TextBlock{Margin=new Thickness(8),VerticalAlignment=VerticalAlignment.Center};
   var add=new Button{Content="Νέα καταχώριση τρέχοντος έργου",IsEnabled=current!=null};
   var remove=new Button{Content="Διαγραφή επιλεγμένης",IsEnabled=false};
-  top.Children.Add(add);top.Children.Add(remove);top.Children.Add(summary);root.Children.Add(list);dlg.Content=root;
-  void Refresh(){list.ItemsSource=state.Journal.OrderByDescending(x=>x.CreatedUtc).ToArray();summary.Text=$"{state.Journal.Count} καταχωρίσεις · αποθήκευση τοπικά";}
+  var edit=new Button{IsEnabled=false};Views.App15IconMotion.SetButtonCaption(edit,"Επεξεργασία","Document","M4,4 H16 V20 H4 Z M7,9 H13 M7,13 H13","Accent");
+  var filter=new TextBox{Width=190,MaxLength=120,Margin=new Thickness(3),Tag="Αναζήτηση ημερολογίου"};
+  System.Windows.Automation.AutomationProperties.SetName(filter,"Αναζήτηση τίτλου και σημειώσεων");
+  var onlyCurrent=new CheckBox{Content="Τρέχον έργο",IsEnabled=current!=null,VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(4)};
+  var open=new Button{Content="Άνοιγμα έργου",IsEnabled=false};
+  System.Windows.Automation.AutomationProperties.SetLiveSetting(summary,System.Windows.Automation.AutomationLiveSetting.Polite);
+  top.Children.Add(add);top.Children.Add(edit);top.Children.Add(remove);top.Children.Add(open);top.Children.Add(filter);top.Children.Add(onlyCurrent);top.Children.Add(summary);root.Children.Add(list);dlg.Content=root;
+  void Refresh(){string? selected=(list.SelectedItem as ReadingJournalEntry)?.Id;var matches=FilterJournal15(state.Journal,filter.Text,onlyCurrent.IsChecked==true?current?.Work.Id:null);list.ItemsSource=matches;list.SelectedItem=matches.FirstOrDefault(e=>e.Id==selected);summary.Text=$"{matches.Length:N0}/{state.Journal.Count:N0} καταχωρίσεις · τοπικά";}
+  filter.TextChanged+=(_,_)=>Refresh();onlyCurrent.Checked+=(_,_)=>Refresh();onlyCurrent.Unchecked+=(_,_)=>Refresh();
   void SaveJournal(){try{Persist();Refresh();}catch(Exception ex){Refresh();summary.Text="Δεν αποθηκεύτηκε: "+ex.Message;Status.Text=summary.Text;ScheduleSave();}}
   add.Click+=(_,_)=>{if(current is not Session c)return;var note=Prompt("Σημείωση ημερολογίου","");if(string.IsNullOrWhiteSpace(note))return;if(note.Length>2000||state.Journal.Count>=2000){MessageBox.Show(dlg,"Όριο 2.000 χαρακτήρων και 2.000 καταχωρίσεων.");return;}state.Journal.Add(new ReadingJournalEntry(Guid.NewGuid().ToString("N"),c.Work.Id,c.Work.Title,DateTimeOffset.UtcNow,note.Trim()));SaveJournal();};
-  list.SelectionChanged+=(_,_)=>remove.IsEnabled=list.SelectedItem is ReadingJournalEntry;
+  list.SelectionChanged+=(_,_)=>{edit.IsEnabled=remove.IsEnabled=open.IsEnabled=list.SelectedItem is ReadingJournalEntry;};
+  edit.Click+=(_,_)=>{if(list.SelectedItem is not ReadingJournalEntry entry)return;var note=Prompt("Επεξεργασία σημείωσης",entry.Note);if(string.IsNullOrWhiteSpace(note))return;if(note.Length>2000){MessageBox.Show(dlg,"Όριο 2.000 χαρακτήρων.");return;}int index=state.Journal.FindIndex(e=>e.Id==entry.Id);if(index>=0){state.Journal[index]=entry with{Note=note.Trim()};SaveJournal();}};
   remove.Click+=(_,_)=>{if(list.SelectedItem is ReadingJournalEntry entry&&MessageBox.Show(dlg,"Διαγραφή μόνο της επιλεγμένης καταχώρισης;","Ημερολόγιο",MessageBoxButton.YesNo)==MessageBoxResult.Yes){state.Journal.Remove(entry);SaveJournal();}};
-  void Go(){if(list.SelectedItem is ReadingJournalEntry entry&&repo.Works.FirstOrDefault(w=>w.Id==entry.WorkId) is Work work){dlg.Close();Open(work);}}
+  void Go(){if(list.SelectedItem is not ReadingJournalEntry entry)return;var works=repo.Works.Where(w=>w.Id==entry.WorkId).Take(2).ToArray();if(works.Length!=1){summary.Text="Το έργο λείπει ή έχει διπλό αναγνωριστικό.";return;}dlg.Close();Open(works[0]);}
+  open.Click+=(_,_)=>Go();
   list.MouseDoubleClick+=(_,_)=>Go();list.KeyDown+=(_,e)=>{if(e.Key==Key.Enter){Go();e.Handled=true;}};
   Refresh();dlg.ShowDialog();
  }
@@ -574,6 +590,7 @@ public partial class MainWindow : Window
   if(Tabs.Items.Count!=1)throw new InvalidOperationException("Reader tab failed");
   FavoriteClick(this,new RoutedEventArgs());BookmarkClick(this,new RoutedEventArgs());var block=s.Blocks[s.Visible];
   state.Journal.Add(new ReadingJournalEntry("ci-journal",w.Id,w.Title,DateTimeOffset.UtcNow,"CI journal note"));
+  if(FilterJournal15(state.Journal,"journal note",w.Id).Single().Id!="ci-journal"||FilterJournal15(state.Journal,"journal note","missing-work").Length!=0||FilterJournal15(state.Journal,"not-present").Length!=0)throw new InvalidOperationException("Journal filter contract");
   state.Notes.Add(new(w.Id,block.Id,ReaderState.Hash(block),"PGK CI note"));state.Highlights.Add(new(w.Id,block.Id,ReaderState.Hash(block),"Χρυσό"));state.Collections["CI collection"]=[w.Id];
   var size=state.FontSize;ChangeFontSize(1);ChangeFontSize(-1);if(state.FontSize!=size)throw new InvalidOperationException("Font size shortcut failed");
   Search.Text="κανένα-τέτοιο-έργο";RefreshLibrary();if(NoResults.Visibility!=Visibility.Visible)throw new InvalidOperationException("Empty result notice failed");
