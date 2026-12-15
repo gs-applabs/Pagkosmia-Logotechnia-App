@@ -679,7 +679,7 @@
     "blocker": "Pinned release assets exist, but no raw archive available in runtime; direct download DNS failed, project/library search returned no matching file. No replay or new certification. Do not retranslate existing material.",
     "publicMainReconciliation": {
       "asOf": "2026-12-15",
-      "sourceCommit": "d3a0c88d2bf74d932ee56d53bffdc150a7bbc282",
+      "sourceCommit": "6c47d9744e16ea9708376e319552b70f0fa54857",
       "legacyTranslationEditorialPaths": 344,
       "allPathsPresent": true,
       "exactBeforeMetadataUnion": 343,
@@ -731,6 +731,16 @@
             "c143e0f392c2f9b4232086a1c4fb1c4348bd19d9",
             "d3a0c88d2bf74d932ee56d53bffdc150a7bbc282"
           ]
+        },
+        {
+          "session": 36,
+          "rows": 150,
+          "corrections": 74,
+          "commits": [
+            "7a368ba1e4fece5dfd23a2c7fa983f460d2fb7eb",
+            "6c47d9744e16ea9708376e319552b70f0fa54857"
+          ],
+          "commit": "6c47d9744e16ea9708376e319552b70f0fa54857"
         }
       ],
       "newHistoricalCanonicalCredits": 0,
@@ -738,20 +748,20 @@
       "productionReplay": false,
       "latestHistoricalBatch": {
         "work": "lupin/barre.json",
-        "completedPacket": "014",
-        "nextPacket": "015",
+        "completedPacket": "016",
+        "nextPacket": "017",
         "readback": true,
         "canonicalCredits": 0
       },
       "historicalUniqueScope": {
         "ledgerUniqueIds": 229,
-        "candidateUniqueIds": 881,
+        "candidateUniqueIds": 1031,
         "overlappingIds": 60,
-        "uniqueIds": 1050,
-        "newSessions29to35": {
-          "reviewedCandidateRows": 525,
-          "corrections": 254,
-          "newUniqueAgainstLegacyLedger": 465
+        "uniqueIds": 1200,
+        "newSessions29to36": {
+          "reviewedCandidateRows": 675,
+          "corrections": 328,
+          "newUniqueAgainstLegacyLedger": 615
         },
         "qualification": "Unique historical IDs only, no canonical credit."
       }
@@ -810,16 +820,14 @@
       },
       "currentS35": [
         {
-          "id": 49459505931,
-          "head": "d3a0c88d2bf74d932ee56d53bffdc150a7bbc282",
-          "status": "queued",
-          "conclusion": null
+          "id": 49459360435,
+          "status": "completed",
+          "conclusion": "success"
         },
         {
-          "id": 49459360435,
-          "head": "c143e0f392c2f9b4232086a1c4fb1c4348bd19d9",
-          "status": "in_progress",
-          "conclusion": null
+          "id": 49459505931,
+          "status": "completed",
+          "conclusion": "success"
         }
       ],
       "historicalWorkbookIntegration": {
@@ -827,7 +835,21 @@
         "head": "7517309fb566336fef502a3033a2a09d2ea2e4c9",
         "status": "completed",
         "conclusion": "success"
-      }
+      },
+      "currentS36": [
+        {
+          "id": 49464274925,
+          "head": "6c47d9744e16ea9708376e319552b70f0fa54857",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 49464163137,
+          "head": "7a368ba1e4fece5dfd23a2c7fa983f460d2fb7eb",
+          "status": "in_progress",
+          "conclusion": null
+        }
+      ]
     }
   },
   "installedCorpusRecovery": {
