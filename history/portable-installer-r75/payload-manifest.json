@@ -1,0 +1,50 @@
+{
+  "binaryBase": "R68 Windows x64 CI artifact",
+  "corpusRevision": "R74",
+  "runtimeFiles": 408,
+  "corpusFiles": 579,
+  "changedCorpusFiles": [
+    "lupin/barnett.json",
+    "lupin/catalogue.json",
+    "wpf-index.json",
+    "wpf-inventory.json"
+  ],
+  "sha256": "92ddb04fa7311b4329d3f903c90d6c985f744e8776ec813a3a7f6e035207c30e",
+  "zipBytes": 485767395,
+  "uncompressedBytes": 661220791,
+  "scope": "byte verification only; complete corpus runtime QA not executed by this script",
+  "parts": [
+    {
+      "name": "PGK-R75-Portable.part01",
+      "bytes": 98000000,
+      "sha256": "a03e49a68a10bd195b0a9b5005f1cd6c1da6ca69741b35189f2c8b0906c05f6b"
+    },
+    {
+      "name": "PGK-R75-Portable.part02",
+      "bytes": 98000000,
+      "sha256": "12aeb6fc2d5133c2a88fa36644f03a8ede78eb488a5442ca64732cc61fcabbc2"
+    },
+    {
+      "name": "PGK-R75-Portable.part03",
+      "bytes": 98000000,
+      "sha256": "d0b9c421f432c41357bcad9ab6cab915c1bc5f439595c2fe923afbe788776e5d"
+    },
+    {
+      "name": "PGK-R75-Portable.part04",
+      "bytes": 98000000,
+      "sha256": "9250845210a5914f5c167a7434bb68994772906da6933ed58c7e57d2554bfce6"
+    },
+    {
+      "name": "PGK-R75-Portable.part05",
+      "bytes": 93767395,
+      "sha256": "df12b69c5178d1e750e87e8ba0602984610873c7a91dd8d626f3962ba982cce2"
+    }
+  ],
+  "installer": {
+    "name": "PGK-0.8.0-WPF-R75-Setup-x64.exe",
+    "bytes": 2097470,
+    "sha256": "47bed3720a323b7aa7b847b56e9727fc3dfbf0700e058f493a15331b73908fa0",
+    "windowsQaRun": "https://github.com/gs-applabs/Opsis.UI/actions/runs/45865025075",
+    "windowsQaScope": "same installer mechanism with two actual works; production payload SHA and corpus validated locally; R68 runtime unchanged"
+  }
+}
