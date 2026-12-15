@@ -461,6 +461,59 @@ public partial class MainWindow : Window
   void Go(){if(works.SelectedItem is Work w){dlg.Close();WorkDetails15(w);}}
   works.MouseDoubleClick+=(_,_)=>Go();works.KeyDown+=(_,e)=>{if(e.Key==Key.Enter){Go();e.Handled=true;}};kind.SelectionChanged+=(_,_)=>Refresh();filter.TextChanged+=(_,_)=>Refresh();Refresh();dlg.ShowDialog();
  }
+ sealed record LiteraryContext15(string Movement,string Region,string Source,string[] Names);
+ static readonly LiteraryContext15[] LiteraryContexts15=[
+  new("Ρομαντισμός","Γαλλική λογοτεχνία","https://www.cambridge.org/core/books/abs/romanticism-100-poems/victor-hugo-18021885-french/95D9E2AE276B431721BC982900012BB5",["Victor Hugo","Ουγκώ","Βίκτωρ Ουγκώ","Βικτόρ Ουγκώ","Βίκτορ Ουγκώ","Hugo, Victor"]),
+  new("Ρεαλισμός","Γαλλική λογοτεχνία","https://www.cambridge.org/core/books/abs/cambridge-companion-to-european-novelists/honore-de-balzac-17991850-realism-and-authority/1607FF6DCBC5171CB6490B2DE34CF0E3",["Honoré de Balzac","Balzac, Honoré de","Ονορέ ντε Μπαλζάκ","Ονορέ Μπαλζάκ","Μπαλζάκ"]),
+  new("Νατουραλισμός","Γαλλική λογοτεχνία","https://academic.oup.com/book/28444",["Émile Zola","Zola, Émile","Εμίλ Ζολά","Αιμίλιος Ζολά","Ζολά"]),
+  new("Ρομαντισμός","Αγγλική λογοτεχνία","https://academic.oup.com/reference/62337/reference-article-abstract/554123173",["William Wordsworth","Γουίλιαμ Γουόρντσγουορθ","Wordsworth, William"]),
+  new("Ρομαντισμός","Αγγλική λογοτεχνία","https://academic.oup.com/reference/62337/reference-article-abstract/554123173",["Lord Byron","George Gordon Byron","Λόρδος Βύρων","Λόρδος Μπάιρον","Βύρων"]),
+  new("Ρομαντισμός","Αγγλική λογοτεχνία","https://academic.oup.com/reference/62337/reference-article-abstract/554123173",["John Keats","Keats, John","Τζον Κητς","Τζον Κιτς"]),
+  new("Ρομαντισμός","Αγγλική λογοτεχνία","https://academic.oup.com/reference/62337/reference-article-abstract/554123173",["Percy Bysshe Shelley","Shelley, Percy Bysshe","Πέρσι Μπις Σέλεϊ"])
+ ];
+ static LiteraryContext15? ContextFor15(string author)
+ {
+  var key=LibraryRepository.Fold(author).Trim();
+  var matches=LiteraryContexts15.Where(c=>c.Names.Any(n=>LibraryRepository.Fold(n).Trim()==key)).Take(2).ToArray();
+  return matches.Length==1?matches[0]:null;
+ }
+ sealed record ContextWork15(Work Work,LiteraryContext15? Context)
+ {
+  public string Caption=>$"{Work.Title} — {Work.Author}";
+ }
+ void LiteraryContextBrowser15()
+ {
+  var dlg=new Window{Owner=this,Title="Λογοτεχνικά ρεύματα και γεωγραφικές παραδόσεις",Width=950,Height=640,MinWidth=520,MinHeight=350,WindowStartupLocation=WindowStartupLocation.CenterOwner};
+  dlg.SetResourceReference(BackgroundProperty,"Shell");dlg.SetResourceReference(ForegroundProperty,"Ink");
+  var root=new DockPanel{Margin=new Thickness(12)};var top=new StackPanel();DockPanel.SetDock(top,Dock.Top);root.Children.Add(top);
+  top.Children.Add(new TextBlock{Text="Αρχικές βιβλιογραφικές συσχετίσεις σε επίπεδο συγγραφέα, όχι ταξινόμηση κάθε έργου ούτε τόπος γέννησης ή πλοκής. Οι μη τεκμηριωμένες εγγραφές παραμένουν άγνωστες.",TextWrapping=TextWrapping.Wrap});
+  var all=repo.Works.Select(w=>new ContextWork15(w,ContextFor15(w.Author))).ToArray();
+  var filter=new TextBox{MaxLength=120,Margin=new Thickness(0,8,0,8),ToolTip="Τίτλος, συγγραφέας, ρεύμα, παράδοση"};
+  System.Windows.Automation.AutomationProperties.SetName(filter,"Αναζήτηση λογοτεχνικού πλαισίου");top.Children.Add(filter);
+  var category=new ComboBox{ItemsSource=new[]{"Όλες οι καταχωρίσεις","Ρομαντισμός","Ρεαλισμός","Νατουραλισμός","Γαλλική λογοτεχνία","Αγγλική λογοτεχνία","Χωρίς τεκμηρίωση"},SelectedIndex=0,Margin=new Thickness(0,0,0,6)};
+  System.Windows.Automation.AutomationProperties.SetName(category,"Λογοτεχνικό ρεύμα ή παράδοση");top.Children.Add(category);
+  var status=new TextBlock{TextWrapping=TextWrapping.Wrap};top.Children.Add(status);
+  System.Windows.Automation.AutomationProperties.SetLiveSetting(status,System.Windows.Automation.AutomationLiveSetting.Polite);
+  var bottom=new StackPanel();DockPanel.SetDock(bottom,Dock.Bottom);root.Children.Add(bottom);
+  var detail=new TextBlock{TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,6,0,4)};bottom.Children.Add(detail);
+  var source=new TextBox{IsReadOnly=true,TextWrapping=TextWrapping.Wrap};System.Windows.Automation.AutomationProperties.SetName(source,"Πηγή λογοτεχνικής συσχέτισης");bottom.Children.Add(source);
+  var open=new Button{Content="Στοιχεία έργου",Margin=new Thickness(0,6,0,0)};bottom.Children.Add(open);
+  var list=new ListBox{DisplayMemberPath="Caption",Margin=new Thickness(0,8,0,0)};root.Children.Add(list);dlg.Content=root;
+  void Refresh()
+  {
+   string selected=category.SelectedItem as string??"";
+   var words=LibraryRepository.Fold(filter.Text).Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries);
+   var shown=all.Where(r=>(category.SelectedIndex<=0||(category.SelectedIndex==6?r.Context==null:r.Context?.Movement==selected||r.Context?.Region==selected))&&
+      words.All(q=>LibraryRepository.Fold(r.Caption+" "+r.Context?.Movement+" "+r.Context?.Region).Contains(q,StringComparison.Ordinal))).ToArray();
+   list.ItemsSource=shown;
+   status.Text=$"{shown.Length:N0} έργα · {all.Count(r=>r.Context!=null):N0}/{all.Length:N0} έργα με τεκμηριωμένο πλαίσιο συγγραφέα";
+   detail.Text="";source.Clear();
+  }
+  void Go(){if(list.SelectedItem is ContextWork15 row){dlg.Close();WorkDetails15(row.Work);}}
+  list.SelectionChanged+=(_,_)=>{var c=(list.SelectedItem as ContextWork15)?.Context;detail.Text=c==null?"Δεν υπάρχει τεκμηριωμένη συσχέτιση":c.Movement+" · "+c.Region;source.Text=c?.Source??"";};
+  open.Click+=(_,_)=>Go();list.MouseDoubleClick+=(_,_)=>Go();list.KeyDown+=(_,e)=>{if(e.Key==Key.Enter){Go();e.Handled=true;}};
+  filter.TextChanged+=(_,_)=>Refresh();category.SelectionChanged+=(_,_)=>Refresh();Refresh();dlg.ShowDialog();
+ }
  sealed record TimelineRow15(Work Work){public string Caption=>$"{(Work.Year==0?"Άγνωστο":Work.Year.ToString())} · {Work.Title} — {Work.Author}";}
  void PersonalClick(object s,RoutedEventArgs e)
  {
@@ -472,6 +525,7 @@ public partial class MainWindow : Window
   Add("Ημερολόγιο ανάγνωσης…",ReadingJournal15);
   Add("Χρονολόγιο εκδόσεων…",PublicationTimeline15);
   Add("Εποχές, είδη και σειρές…",CatalogueAtlas15);
+  Add("Λογοτεχνικά ρεύματα και παραδόσεις…",LiteraryContextBrowser15);
   Add("Εξαγωγή προσωπικού αντιγράφου JSON…",()=>{var dlg=new SaveFileDialog{Filter="JSON (*.json)|*.json",FileName="pgk-reader-preview-backup.json",AddExtension=true};if(dlg.ShowDialog()!=true)return;try{state.ExportSnapshot(dlg.FileName,statePath??ReaderState.PathName);Status.Text="Το προσωπικό αντίγραφο αποθηκεύτηκε τοπικά.";}catch(Exception ex){Status.Text=ex.Message;}});
   Add("Ανάκτηση από προσωπικό αντίγραφο JSON…",()=>{var dlg=new OpenFileDialog{Filter="JSON (*.json)|*.json",CheckFileExists=true};if(dlg.ShowDialog()!=true)return;if(MessageBox.Show(this,"Προστίθενται μόνο μη υπάρχουσες καταχωρίσεις. Οι τρέχουσες τιμές υπερισχύουν. Συνέχεια;","Ανάκτηση",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;try{var r=state.MergeSnapshot(dlg.FileName);Saved($"{r.Added} προσθήκες · {r.Conflicts} συγκρούσεις διατηρήθηκαν");RefreshLibrary();UpdateResume();if(current!=null){current.Start=current.Visible;Render();}}catch(Exception ex){Status.Text=ex.Message;}});
   Add("Έλεγχος προσωπικών αναφορών…",ShowAnnotationAudit15);
@@ -606,6 +660,7 @@ public partial class MainWindow : Window
   var longRows=new[]{new[]{longQuery,"",""},new[]{new string('α',5000),"",""}};
   var longGrams=App15TrigramIndex.Build(longRows,CancellationToken.None)??throw new InvalidOperationException("Long query index failed");
   if(!App15TrigramIndex.Candidates(longGrams,longQuery,longRows.Length).Where(i=>longRows[i].Any(text=>text.Contains(longQuery,StringComparison.Ordinal))).SequenceEqual(new[]{0}))throw new InvalidOperationException("Bounded trigram planning lost exact match");
+  if(ContextFor15("Victor Hugo")?.Movement!="Ρομαντισμός"||ContextFor15("Émile Zola")?.Movement!="Νατουραλισμός"||ContextFor15("Unknown Hugo")!=null)throw new InvalidOperationException("Literary context exact-name contract");
   var atlasKnown=w with {Id=w.Id+"-atlas-known",Year=1856,Timeline=1924,OriginalLanguage="en"};
   var atlasUnknown=w with {Id=w.Id+"-atlas-unknown",Year=0,Timeline=0,OriginalLanguage=""};
   var atlasWorks=new[]{atlasKnown,atlasUnknown};
