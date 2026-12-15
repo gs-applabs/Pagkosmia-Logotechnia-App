@@ -558,7 +558,10 @@ public partial class MainWindow : Window
   var indexRoot=Path.Combine(Path.GetDirectoryName(statePath!)!,"index-contract");
   var disk=new App15DiskTextIndex(indexRoot);disk.Write("rev1",new[]{"αρετη"});
   if(new App15DiskTextIndex(indexRoot).Read<string[]>("rev1")?.Single()!="αρετη"||disk.Read<string[]>("rev2")!=null)throw new InvalidOperationException("Disk index revision contract");
-  var indexFile=Directory.GetFiles(indexRoot,"*.idx").Single();var indexBytes=File.ReadAllBytes(indexFile);indexBytes[^1]^=1;File.WriteAllBytes(indexFile,indexBytes);
+  var indexFile=Directory.GetFiles(indexRoot,"*.idx").Single();
+  File.SetLastWriteTimeUtc(indexFile,DateTime.UtcNow.AddDays(-7));
+  if(disk.Read<string[]>("rev1")?.Single()!="αρετη"||File.GetLastWriteTimeUtc(indexFile)<DateTime.UtcNow.AddDays(-1))throw new InvalidOperationException("Disk index LRU touch failed");
+  var indexBytes=File.ReadAllBytes(indexFile);indexBytes[^1]^=1;File.WriteAllBytes(indexFile,indexBytes);
   if(disk.Read<string[]>("rev1")!=null)throw new InvalidOperationException("Corrupt index accepted");
   var sample=new[]{new[]{"αρετη","friendship",""},new[]{"θαλασσα","",""},new[]{"αρε","ετη",""},new[]{"η αρετη😀","",""}};
   var grams=App15TrigramIndex.Build(sample,CancellationToken.None)??throw new InvalidOperationException("Trigram build failed");
