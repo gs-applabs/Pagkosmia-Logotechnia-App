@@ -233,8 +233,8 @@ public partial class MainWindow : Window
   Add("Πηγές",string.Join("\n",new[]{w.SourceLabel,w.Source}.Where(a=>!string.IsNullOrWhiteSpace(a))));
   var dialog=new Window{Owner=this,Title="Στοιχεία έργου",Width=640,Height=580,MinWidth=420,MinHeight=300,WindowStartupLocation=WindowStartupLocation.CenterOwner,Content=new ScrollViewer{Content=panel,VerticalScrollBarVisibility=ScrollBarVisibility.Auto}};
   dialog.SetResourceReference(BackgroundProperty,"Shell");dialog.SetResourceReference(ForegroundProperty,"Ink");
-  var actions=new WrapPanel();var read=new Button{Content="Άνοιγμα βιβλίου"};read.Click+=(_,_)=>{dialog.Close();Open(w);};actions.Children.Add(read);
-  var author=new Button{Content="Όλα τα έργα του συγγραφέα"};author.Click+=(_,_)=>{dialog.Close();FilterAuthor15(w.Author);};actions.Children.Add(author);panel.Children.Add(actions);dialog.ShowDialog();
+  var actions=new WrapPanel();var read=new Button();Views.App15IconMotion.SetButtonCaption(read,"Άνοιγμα βιβλίου","Book","M12,6 Q8,3 3,5 V19 Q8,17 12,20 Q16,17 21,19 V5 Q16,3 12,6 V20","Accent");read.Click+=(_,_)=>{dialog.Close();Open(w);};actions.Children.Add(read);
+  var author=new Button();Views.App15IconMotion.SetButtonCaption(author,"Όλα τα έργα του συγγραφέα","Authors","M12,12 A4,4 0 1 0 12,4 A4,4 0 1 0 12,12 M4,21 V19 Q4,14 12,14 Q20,14 20,19 V21","Accent");author.Click+=(_,_)=>{dialog.Close();FilterAuthor15(w.Author);};actions.Children.Add(author);panel.Children.Add(actions);dialog.ShowDialog();
  }
  void FilterAuthor15(string name)
  {
@@ -257,7 +257,7 @@ public partial class MainWindow : Window
   TocColumn.Width=new GridLength(showToc?(width-library<840?145:210):0);
  }
  void WindowResized(object s,SizeChangedEventArgs e)=>UpdateLayout15(e.NewSize.Width);
- void AuthorsClick(object s,RoutedEventArgs e){var names=repo.Works.GroupBy(w=>w.Author).OrderBy(g=>LibraryRepository.Fold(g.Key)).Select(g=>new AuthorEntry(g.Key,g.Count())).ToArray();var list=new ListBox{ItemsSource=names,Margin=new Thickness(10)};var choose=new Button{Content="Εμφάνιση έργων",IsDefault=true};var panel=new DockPanel();DockPanel.SetDock(choose,Dock.Bottom);panel.Children.Add(choose);panel.Children.Add(list);var dialog=new Window{Owner=this,Title="Συγγραφείς Α–Ω",Width=500,Height=520,Content=panel,WindowStartupLocation=WindowStartupLocation.CenterOwner};void Go(){if(list.SelectedItem is AuthorEntry entry){dialog.Close();FilterAuthor15(entry.Name);}}choose.Click+=(_,_)=>Go();list.MouseDoubleClick+=(_,_)=>Go();dialog.ShowDialog();}
+ void AuthorsClick(object s,RoutedEventArgs e){var names=repo.Works.GroupBy(w=>w.Author).OrderBy(g=>LibraryRepository.Fold(g.Key)).Select(g=>new AuthorEntry(g.Key,g.Count())).ToArray();var list=new ListBox{ItemsSource=names,Margin=new Thickness(10)};var choose=new Button{IsDefault=true};Views.App15IconMotion.SetButtonCaption(choose,"Εμφάνιση έργων","Next","M9,4 L17,12 L9,20","Accent");var panel=new DockPanel();DockPanel.SetDock(choose,Dock.Bottom);panel.Children.Add(choose);panel.Children.Add(list);var dialog=new Window{Owner=this,Title="Συγγραφείς Α–Ω",Width=500,Height=520,Content=panel,WindowStartupLocation=WindowStartupLocation.CenterOwner};void Go(){if(list.SelectedItem is AuthorEntry entry){dialog.Close();FilterAuthor15(entry.Name);}}choose.Click+=(_,_)=>Go();list.MouseDoubleClick+=(_,_)=>Go();dialog.ShowDialog();}
  sealed record AuthorEntry(string Name,int Count){public override string ToString()=>Name+" · "+Count+" έργα";}
  void TocClick(object s,RoutedEventArgs e){tocOverride15=TocColumn.Width.Value<=0;UpdateLayout15(ActualWidth);}
  void FocusClick(object s,RoutedEventArgs e){focus=!focus;LibraryPanel.Visibility=focus?Visibility.Collapsed:Visibility.Visible;UpdateLayout15(ActualWidth);}
@@ -294,7 +294,7 @@ public partial class MainWindow : Window
  void PersonalClick(object s,RoutedEventArgs e)
  {
   var menu=new ContextMenu();
-  MenuItem AddTo(ItemsControl parent,string title,Action action){var m=new MenuItem{Header=title};m.Click+=(_,args)=>{args.Handled=true;action();};parent.Items.Add(m);return m;}
+  MenuItem AddTo(ItemsControl parent,string title,Action action){var m=new MenuItem{Header=title,Icon=Views.App15IconMotion.CreateGlyph("Document","M5,3 H15 L19,7 V21 H5 Z M15,3 V8 H19 M8,12 H16 M8,16 H16","Accent")};m.Click+=(_,args)=>{args.Handled=true;action();};parent.Items.Add(m);return m;}
   void Add(string title,Action action)=>AddTo(menu,title,action);
   void Saved(string message){try{Persist();Status.Text=message;}catch(Exception ex){Status.Text="Οι αλλαγές παραμένουν στη μνήμη: "+ex.Message;ScheduleSave();}}
   Add("Ιστορικό ανάγνωσης",()=>ShowHits(state.History.Select(id=>repo.Works.FirstOrDefault(w=>w.Id==id)).OfType<Work>().Select(w=>new Hit(w,PositionFor(w),w.Author))));
@@ -350,8 +350,22 @@ public partial class MainWindow : Window
   if(anchors.Length!=Math.Max(1,headings))throw new InvalidOperationException("Reader TOC does not match real source headings");
   Toc.SelectedItem=anchors[^1];UpdateLayout();if(current!.Start!=anchors[^1].Index)throw new InvalidOperationException("TOC navigation failed");
  }
+ internal void VerifyApp15Chrome()
+ {
+  var width=ActualWidth;var paper=state.ReaderPaperMode;var reduced=state.ReduceMotion;var toc=tocOverride15;
+  try
+  {
+   UpdateLayout15(1450);if(Grid.GetRow(HeaderActions15)!=0||Grid.GetColumn(HeaderActions15)!=1)throw new InvalidOperationException("Wide header");
+   UpdateLayout15(1000);if(Grid.GetRow(HeaderActions15)!=2||Grid.GetColumnSpan(HeaderActions15)!=2)throw new InvalidOperationException("Compact header");
+   state.ReaderPaperMode=3;state.ReduceMotion=true;ApplyTheme();
+   var expected=ThemePalette.Named(state.Theme).ReaderColors(3);
+   if(Application.Current.Resources["ReaderPaper"] is not SolidColorBrush brush||brush.Color!=(Color)ColorConverter.ConvertFromString(expected.Paper)||!Views.App15IconMotion.UserReduced)throw new InvalidOperationException("Reader appearance");
+  }
+  finally{state.ReaderPaperMode=paper;state.ReduceMotion=reduced;tocOverride15=toc;ApplyTheme();UpdateLayout15(width);}
+ }
  internal string VerifyReaderFeatures(Work w)
  {
+  VerifyApp15Chrome();
   Open(w);UpdateLayout();if(current is not Session s||Reading.Children.Count==0)throw new InvalidOperationException("Reader selection failed");
   Search.Text=w.Title;RefreshLibrary();if(!filtered.Any(x=>x.Id==w.Id))throw new InvalidOperationException("Search returned no matches");Search.Clear();RefreshLibrary();debounce.Stop();
   var testHits=new[]{new Hit(w,0,"Αρετή και φιλία"),new Hit(w,1,"Ναυτιλία και θάλασσα")};
@@ -368,7 +382,7 @@ public partial class MainWindow : Window
   var themes=new HashSet<string>();for(int i=0;i<3;i++){SelectTheme(ThemePalette.Next(state.Theme));themes.Add(state.Theme);}if(themes.Count!=3)throw new InvalidOperationException("Theme failed");
   SaveState();var saved=ReaderState.LoadAt(statePath!);
   if(!saved.Favorites.Contains(w.Id)||!saved.Bookmarks.Contains(w.Id+"|"+block.Id)||saved.Notes.All(n=>n.Text!="PGK CI note")||saved.Highlights.Count!=1||!saved.Collections.ContainsKey("CI collection")||saved.Theme!=state.Theme)throw new InvalidOperationException("Profile persistence failed");
-  return $"Search=OK;Tabs=OK;Modes={modes.Length};Favorites=OK;Bookmarks=OK;Notes=OK;Highlights=OK;Collections=OK;ExportMenu=OK;Themes=OK;work={w.Id}";
+  return $"App15Chrome=OK;Search=OK;Tabs=OK;Modes={modes.Length};Favorites=OK;Bookmarks=OK;Notes=OK;Highlights=OK;Collections=OK;ExportMenu=OK;Themes=OK;work={w.Id}";
  }
  internal void CaptureThemes(string directory,Work sample)
  {

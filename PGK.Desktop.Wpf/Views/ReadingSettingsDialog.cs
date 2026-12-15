@@ -32,7 +32,8 @@ internal sealed class ReadingSettingsDialog : Window
   Row("Θέμα",theme);Row("Χρώμα χαρτιού",paper);Row("Γραμματοσειρά",font);Row("Μέγεθος",size,size);Row("Διάστιχο",line,line);Row("Περιθώριο",margin,margin);
   previewFrame.Child=sample;panel.Children.Add(previewFrame);
   var buttons=new StackPanel{Orientation=Orientation.Horizontal,HorizontalAlignment=HorizontalAlignment.Right};
-  var cancel=new Button{Content="Ακύρωση",IsCancel=true};var ok=new Button{Content="Εφαρμογή",IsDefault=true,Style=(Style)Application.Current.FindResource("PrimaryButton")};
+  var cancel=new Button{IsCancel=true};var ok=new Button{IsDefault=true,Style=(Style)Application.Current.FindResource("PrimaryButton")};
+  Views.App15IconMotion.SetButtonCaption(cancel,"Ακύρωση","Close","M5,5 L19,19 M19,5 L5,19","Ink");Views.App15IconMotion.SetButtonCaption(ok,"Εφαρμογή","Focus","M4,12 L9,17 L20,6","AccentInk");
   ok.Click+=(_,_)=>DialogResult=true;buttons.Children.Add(cancel);buttons.Children.Add(ok);panel.Children.Add(buttons);Content=panel;
   font.SelectionChanged+=(_,_)=>Preview();theme.SelectionChanged+=(_,_)=>Preview();paper.SelectionChanged+=(_,_)=>Preview();Preview();
  }
