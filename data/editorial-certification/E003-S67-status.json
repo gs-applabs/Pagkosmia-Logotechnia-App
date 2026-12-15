@@ -1,0 +1,61 @@
+{
+  "revision": "E003-S67",
+  "date": "2026-12-15",
+  "previousStatus": {
+    "path": "data/editorial-certification/E003-S66-status.json",
+    "blob": "fe6a2ddeef46d324d4617052c2d1758c45bc95d8"
+  },
+  "executionStrategy": "Complete one book before starting another: Barnett first, Theatre second. Finish review, reconcile canonical corpus, then validate integration and certification separately.",
+  "newReviewedRows": 163,
+  "newCorrectedRows": 64,
+  "combinedHistoricalReviewedRows": 2734,
+  "duplicateIdsAcrossS57S67": 0,
+  "works": [
+    {
+      "work": "lupin/barnett.json",
+      "knownBookRows": 1766,
+      "reviewedHistoricalRows": 1309,
+      "reviewRemaining": 457,
+      "cumulativeCandidateCorrections": 454,
+      "next": "R80-book.json index 1309, chapter-07",
+      "historicalReviewCompleteChapters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "remainingChapters": [
+        {
+          "chapter": 7,
+          "rows": 321
+        },
+        {
+          "chapter": 8,
+          "rows": 136
+        }
+      ]
+    },
+    {
+      "work": "lupin/theatre.json",
+      "knownBookRows": 2263,
+      "reviewedHistoricalRows": 1425,
+      "reviewRemaining": 838,
+      "cumulativeCandidateCorrections": 405,
+      "next": "historical packet 020 index 0",
+      "status": "paused until Barnett closure"
+    }
+  ],
+  "hashAudit": {
+    "path": "data/editorial-certification/E003-S67-hash-audit.json",
+    "blob": "d899312f3e49189c4dd160383919f632576c1c14"
+  },
+  "sourceAndGreekHashesRecomputedOnReadback": true,
+  "canonicalNewCredits": 0,
+  "canonicalReplayVerified": false,
+  "productionIntegrated": false,
+  "ciExecuted": false,
+  "fullCertification": false,
+  "qualification": "163 individually compared new Barnett rows, 64 proposed corrections. Chapter 06 historical review closed; all IDs of first six chapters checked against cumulative review registry. Botanical terminology ravenelle and earlier source discrepancies remain pending. No canonical credit or final certification."
+}
