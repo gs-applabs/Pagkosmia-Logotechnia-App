@@ -679,7 +679,7 @@
     "blocker": "Pinned release assets exist, but no raw archive available in runtime; direct download DNS failed, project/library search returned no matching file. No replay or new certification. Do not retranslate existing material.",
     "publicMainReconciliation": {
       "asOf": "2026-12-15",
-      "sourceCommit": "5dd757cb20da0fbcb8afde6fe9241417f811016c",
+      "sourceCommit": "c143e0f392c2f9b4232086a1c4fb1c4348bd19d9",
       "legacyTranslationEditorialPaths": 344,
       "allPathsPresent": true,
       "exactBeforeMetadataUnion": 343,
@@ -721,6 +721,12 @@
           "rows": 75,
           "corrections": 33,
           "commit": "5dd757cb20da0fbcb8afde6fe9241417f811016c"
+        },
+        {
+          "session": 35,
+          "rows": 75,
+          "corrections": 32,
+          "commit": "c143e0f392c2f9b4232086a1c4fb1c4348bd19d9"
         }
       ],
       "newHistoricalCanonicalCredits": 0,
@@ -728,22 +734,22 @@
       "productionReplay": false,
       "latestHistoricalBatch": {
         "work": "lupin/barre.json",
-        "completedPacket": "012",
-        "nextPacket": "013",
+        "completedPacket": "013",
+        "nextPacket": "014",
         "readback": true,
         "canonicalCredits": 0
       },
       "historicalUniqueScope": {
         "ledgerUniqueIds": 229,
-        "candidateUniqueIds": 731,
+        "candidateUniqueIds": 806,
         "overlappingIds": 60,
-        "uniqueIds": 900,
-        "newSessions29to34": {
-          "reviewedCandidateRows": 375,
-          "corrections": 191,
-          "newUniqueAgainstLegacyLedger": 315
+        "uniqueIds": 975,
+        "newSessions29to35": {
+          "reviewedCandidateRows": 450,
+          "corrections": 223,
+          "newUniqueAgainstLegacyLedger": 390
         },
-        "qualification": "Counts of historical IDs only. 60 overlapping IDs held or deduplicated during actual replay; no canonical certification."
+        "qualification": "Unique historical IDs only, no canonical credit."
       }
     }
   },
