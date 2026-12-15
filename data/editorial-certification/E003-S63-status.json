@@ -1,0 +1,41 @@
+{
+  "revision": "E003-S63",
+  "date": "2026-12-15",
+  "previousStatus": {
+    "path": "data/editorial-certification/E003-S62-status.json",
+    "blob": "322c5c9e4691edffb474e303be69c91f3e96d88e"
+  },
+  "newReviewedRows": 105,
+  "newCorrectedRows": 37,
+  "combinedHistoricalReviewedRows": 2290,
+  "duplicateIdsAcrossS57S63": 0,
+  "works": [
+    {
+      "work": "lupin/barnett.json",
+      "knownBookRows": 1766,
+      "reviewedHistoricalRows": 940,
+      "reviewRemaining": 826,
+      "cumulativeCandidateCorrections": 313,
+      "next": "R80-book.json index 940"
+    },
+    {
+      "work": "lupin/theatre.json",
+      "knownBookRows": 2263,
+      "reviewedHistoricalRows": 1350,
+      "reviewRemaining": 913,
+      "cumulativeCandidateCorrections": 377,
+      "next": "historical packet 019 index 0"
+    }
+  ],
+  "hashAudit": {
+    "path": "data/editorial-certification/E003-S63-hash-audit.json",
+    "blob": "1b7cf6c8a7f31402f2cbd684747169c8139fb623"
+  },
+  "sourceAndGreekHashesRecomputedOnReadback": true,
+  "canonicalNewCredits": 0,
+  "canonicalReplayVerified": false,
+  "productionIntegrated": false,
+  "ciExecuted": false,
+  "fullCertification": false,
+  "qualification": "105 individually compared new rows, 37 proposed corrections; packet 018 fully reviewed at historical level. No canonical credit or final certification."
+}
