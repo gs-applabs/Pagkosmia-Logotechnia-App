@@ -55,7 +55,8 @@ public partial class MainWindow : Window
  page=Math.Clamp(page,0,Math.Max(0,(filtered.Length-1)/LibraryPage));Library.Items.Clear();
  if(ListMode.IsChecked==true)Library.ItemsPanel=new ItemsPanelTemplate(new FrameworkElementFactory(typeof(VirtualizingStackPanel)));else Library.ItemsPanel=new ItemsPanelTemplate(new FrameworkElementFactory(typeof(WrapPanel)));
  foreach(var w in filtered.Skip(page*LibraryPage).Take(LibraryPage))Library.Items.Add(new ListBoxItem{Content=BookCard(w,ListMode.IsChecked==true),Tag=w,ToolTip=w.Title+" · "+w.Author+" · "+w.Coverage,Padding=new Thickness(4),HorizontalContentAlignment=HorizontalAlignment.Stretch});
- NoResults.Visibility=filtered.Length==0?Visibility.Visible:Visibility.Collapsed;PageLabel.Text=$"{filtered.Length} έργα · {page+1}/{Math.Max(1,(filtered.Length+LibraryPage-1)/LibraryPage)}";
+ NoResults.Visibility=filtered.Length==0?Visibility.Visible:Visibility.Collapsed;PageLabel.Text=filtered.Length==0?"0 έργα":$"{page*LibraryPage+1}–{Math.Min(filtered.Length,(page+1)*LibraryPage)} από {filtered.Length} έργα";
+ System.Windows.Automation.AutomationProperties.SetName(PageLabel,PageLabel.Text);
  }
  static T Themed<T>(T element,DependencyProperty property,string key) where T:FrameworkElement{element.SetResourceReference(property,key);return element;}
  static TextBlock Line(string text,double size,string brush="Ink")=>Themed(new TextBlock{Text=text,FontSize=size,TextWrapping=TextWrapping.Wrap,TextTrimming=TextTrimming.CharacterEllipsis,MaxHeight=size*2.8,Margin=new Thickness(0,2,0,0)},TextBlock.ForegroundProperty,brush);
@@ -71,9 +72,9 @@ public partial class MainWindow : Window
   System.Windows.Automation.AutomationProperties.SetName(grid,w.Coverage);return grid;
  }
  FrameworkElement BookCard(Work w,bool list){
-  var text=new StackPanel();var title=Line(w.Title,13);title.FontWeight=FontWeights.SemiBold;text.Children.Add(title);text.Children.Add(Line(w.Author,12,"Muted"));text.Children.Add(CoverageBar(w));text.Children.Add(Line(w.Coverage,11,"Muted"));
+  var text=new StackPanel();var title=Line(w.Title,list?15:14);title.FontFamily=new System.Windows.Media.FontFamily("Georgia");title.ToolTip=w.Title;title.FontWeight=FontWeights.SemiBold;text.Children.Add(title);var author=Line(w.Author,13,"Muted");author.ToolTip=w.Author;text.Children.Add(author);text.Children.Add(CoverageBar(w));text.Children.Add(Line(w.Coverage,11,"Muted"));
   var card=Themed(Themed(new Border{CornerRadius=new CornerRadius(10),BorderThickness=new Thickness(1),Padding=new Thickness(8)},Border.BackgroundProperty,"Paper"),Border.BorderBrushProperty,"Stroke");
-  if(list){var row=new DockPanel{Width=306};var cover=Cover(w,48,68);cover.Margin=new Thickness(0,0,10,0);row.Children.Add(cover);row.Children.Add(text);card.Child=row;}
+  if(list){var row=new DockPanel{LastChildFill=true};var cover=Cover(w,48,68);cover.Margin=new Thickness(0,0,10,0);row.Children.Add(cover);row.Children.Add(text);card.Child=row;}
   else{var column=new StackPanel{Width=148};column.Children.Add(Cover(w,132,187));text.Margin=new Thickness(0,6,0,0);text.MinHeight=100;column.Children.Add(text);card.Child=column;}
   return card;
  }
