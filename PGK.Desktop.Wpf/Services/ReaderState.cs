@@ -89,6 +89,22 @@ public sealed class ReaderState
   try{using(var f=new FileStream(tmp,FileMode.CreateNew,FileAccess.Write,FileShare.None)){f.Write(bytes);f.Flush(true);}File.Move(tmp,target);}
   finally{if(File.Exists(tmp))File.Delete(tmp);}
  }
+ public (int Added,int Conflicts) MergeSnapshot(string source)
+ {
+  var bytes=ReadBounded(source);
+  using(var doc=JsonDocument.Parse(bytes.AsMemory(bytes.AsSpan().StartsWith(new byte[]{0xEF,0xBB,0xBF})?3:0)))
+   if(doc.RootElement.ValueKind!=JsonValueKind.Object||!doc.RootElement.TryGetProperty("Theme",out _)||!doc.RootElement.TryGetProperty("Notes",out var notes)||notes.ValueKind!=JsonValueKind.Array)throw new InvalidDataException("Δεν αναγνωρίζεται αντίγραφο Παγκόσμιας Λογοτεχνίας.");
+  var from=Parse(bytes)??throw new InvalidDataException("Μη αναγνώσιμο αντίγραφο.");from.Normalize();
+  int added=0,conflicts=0;
+  void Map(Dictionary<string,string> target,Dictionary<string,string> input){foreach(var pair in input){if(string.IsNullOrWhiteSpace(pair.Key)||pair.Value==null)continue;if(target.TryAdd(pair.Key,pair.Value))added++;else if(target[pair.Key]!=pair.Value)conflicts++;}}
+  void Set(HashSet<string> target,IEnumerable<string> input){foreach(var x in input)if(!string.IsNullOrWhiteSpace(x)&&target.Add(x))added++;}
+  Map(Positions,from.Positions);Map(Modes,from.Modes);Set(Favorites,from.Favorites);Set(Bookmarks,from.Bookmarks);
+  foreach(var pair in from.Collections){if(string.IsNullOrWhiteSpace(pair.Key)||pair.Value==null)continue;if(!Collections.TryGetValue(pair.Key,out var set)||set==null){Collections[pair.Key]=set=new(StringComparer.Ordinal);added++;}Set(set,pair.Value);}
+  foreach(var n in from.Notes){if(n==null||string.IsNullOrWhiteSpace(n.Work)||string.IsNullOrWhiteSpace(n.Block))continue;var old=Notes.FirstOrDefault(x=>x!=null&&x.Work==n.Work&&x.Block==n.Block);if(old==null){Notes.Add(n);added++;}else if(old!=n)conflicts++;}
+  foreach(var n in from.Highlights){if(n==null||string.IsNullOrWhiteSpace(n.Work)||string.IsNullOrWhiteSpace(n.Block))continue;var old=Highlights.FirstOrDefault(x=>x!=null&&x.Work==n.Work&&x.Block==n.Block);if(old==null){Highlights.Add(n);added++;}else if(old!=n)conflicts++;}
+  foreach(var n in from.Journal){var old=Journal.FirstOrDefault(x=>x.Id==n.Id);if(old==null){Journal.Add(n);added++;}else if(old!=n)conflicts++;}
+  return (added,conflicts);
+ }
  public void Save()=>SaveAt(PathName);
  internal void SaveAt(string path)
  {
