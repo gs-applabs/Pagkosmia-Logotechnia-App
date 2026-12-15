@@ -1,0 +1,3 @@
+# R75 — current checkpoint
+
+R75 is a full available-content distribution, not an all-books-finished literary release. Code compiled in R68; corpus is R74. All 117 current book files and 120 catalog entries preserved. 78,470/128,943 aligned Greek blocks. Full offline payload and setup SHA256 recorded in portable-installer/payload-manifest.json. Windows installer smoke run 45865025075 passed with two real works. Full corpus runtime, Office rendering, DPI visual tests and incomplete translations/art remain outstanding. New one-pass source pipeline must be run on full Windows build before single-file installer can be certified.
