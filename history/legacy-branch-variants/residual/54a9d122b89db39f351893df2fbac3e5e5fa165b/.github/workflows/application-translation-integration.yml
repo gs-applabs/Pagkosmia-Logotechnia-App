@@ -1,0 +1,53 @@
+name: Real application translation integration
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/application-integration-target.json'
+      - '.github/workflows/application-translation-integration.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pgk-real-application-integration
+  cancel-in-progress: false
+jobs:
+  real-windows:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r tools/requirements-build.txt
+      - name: Import real pinned corpus, never a fixture
+        shell: pwsh
+        run: |
+          $m = Get-Content data/consolidated-manifest.json -Raw | ConvertFrom-Json
+          gh release download $m.release --pattern $m.asset --repo $env:GITHUB_REPOSITORY
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned corpus download failed' }
+          python tools/import_release_data.py $m.asset
+          if ($LASTEXITCODE -ne 0) { throw 'Pinned corpus import failed' }
+      - name: Build installer and verify the actual translations before and after install
+        shell: pwsh
+        run: |
+          if (!(Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) {
+            choco install innosetup -y --no-progress
+            if ($LASTEXITCODE -ne 0) { throw 'Inno Setup installation failed' }
+          }
+          ./Build-Windows.ps1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PGK-real-integrated-application
+          path: |
+            dist/*Setup-x64.exe
+            dist/*Setup-x64.exe.sha256
+            dist/translation-integration.json
+          if-no-files-found: error
+          retention-days: 7

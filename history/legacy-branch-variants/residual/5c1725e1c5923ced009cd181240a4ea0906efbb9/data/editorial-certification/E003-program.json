@@ -1,0 +1,205 @@
+{
+  "revision": "E003",
+  "scope": "20-session final editorial program; existing works only, no new titles; E002 eligibility retained for full certification",
+  "baselineCommit": "b409143908f76431959e08769c183d70d845c9b3",
+  "sourceTarget": {
+    "revision": "R376",
+    "trackedOriginalBlocks": 128919,
+    "trackedAlignedBlocks": 128919,
+    "workFiles": 117,
+    "certifiedWorksAtLastLedger": 0
+  },
+  "recentEvidenceBaseline": {
+    "reviewedRows": 368,
+    "correctedRows": 67,
+    "work": "lupin/813.json",
+    "patches": [
+      "R373",
+      "R374",
+      "R375",
+      "R376"
+    ],
+    "qualification": "Recent distinct draft rows only, not verified canonical replay or independent full book review."
+  },
+  "provisionalBudget": {
+    "trackedRows": 128919,
+    "remainingBeforeCycle": 128551,
+    "first19SessionTargets": 6428,
+    "lastSessionTarget": 6419,
+    "qualification": "Planning arithmetic only; subtract only verified previous block-level evidence, add Greek-only works where applicable, do not infer entire edition from coverage."
+  },
+  "sessions": [
+    {
+      "session": 1,
+      "targetNewOrPreviouslyVerifiedUniqueRows": 6428,
+      "actualNewReviewedRows": 85,
+      "status": "partial"
+    },
+    {
+      "session": 2,
+      "targetNewOrPreviouslyVerifiedUniqueRows": 6428,
+      "actualNewReviewedRows": 0,
+      "status": "not-started"
+    },
+    {
+      "session": 3,
+      "targetNewOrPreviouslyVerifiedUniqueRows": 6428,
+      "actualNewReviewedRows": 0,
+      "status": "not-started"
+    },
+    {
+      "session": 4,
+      "targetNewOrPreviouslyVerifiedUniqueRows": 6428,
+      "actualNewReviewedRows": 0,
+      "status": "not-started"
+    },
+    {
+      "session": 5,
+      "targetNewOrPreviouslyVerifiedUniqueRows": 6428,
+      "actualNewReviewedRows": 0,
+      "status": "not-started"
+    },
+    {
+      "session": 6,
+      "targetNewOrPreviouslyVerifiedUniqueRows": 6428,
+      "actualNewReviewedRows": 0,
+      "status": "not-started"
+    },
+    {
+      "session": 7,
+      "targetNewOrPreviouslyVerifiedUniqueRows": 6428,
+      "actualNewReviewedRows": 0,
+      "status": "not-started"
+    },
+    {
+      "session": 8,
+      "targetNewOrPreviouslyVerifiedUniqueRows": 6428,
+      "actualNewReviewedRows": 0,
+      "status": "not-started"
+    },
+    {
+      "session": 9,
+      "targetNewOrPreviouslyVerifiedUniqueRows": 6428,
+      "actualNewReviewedRows": 0,
+      "status": "not-started"
+    },
+    {
+      "session": 10,
+      "targetNewOrPreviouslyVerifiedUniqueRows": 6428,
+      "actualNewReviewedRows": 0,
+      "status": "not-started"
+    },
+    {
+      "session": 11,
+      "targetNewOrPreviouslyVerifiedUniqueRows": 6428,
+      "actualNewReviewedRows": 0,
+      "status": "not-started"
+    },
+    {
+      "session": 12,
+      "targetNewOrPreviouslyVerifiedUniqueRows": 6428,
+      "actualNewReviewedRows": 0,
+      "status": "not-started"
+    },
+    {
+      "session": 13,
+      "targetNewOrPreviouslyVerifiedUniqueRows": 6428,
+      "actualNewReviewedRows": 0,
+      "status": "not-started"
+    },
+    {
+      "session": 14,
+      "targetNewOrPreviouslyVerifiedUniqueRows": 6428,
+      "actualNewReviewedRows": 0,
+      "status": "not-started"
+    },
+    {
+      "session": 15,
+      "targetNewOrPreviouslyVerifiedUniqueRows": 6428,
+      "actualNewReviewedRows": 0,
+      "status": "not-started"
+    },
+    {
+      "session": 16,
+      "targetNewOrPreviouslyVerifiedUniqueRows": 6428,
+      "actualNewReviewedRows": 0,
+      "status": "not-started"
+    },
+    {
+      "session": 17,
+      "targetNewOrPreviouslyVerifiedUniqueRows": 6428,
+      "actualNewReviewedRows": 0,
+      "status": "not-started"
+    },
+    {
+      "session": 18,
+      "targetNewOrPreviouslyVerifiedUniqueRows": 6428,
+      "actualNewReviewedRows": 0,
+      "status": "not-started"
+    },
+    {
+      "session": 19,
+      "targetNewOrPreviouslyVerifiedUniqueRows": 6428,
+      "actualNewReviewedRows": 0,
+      "status": "not-started"
+    },
+    {
+      "session": 20,
+      "targetNewOrPreviouslyVerifiedUniqueRows": 6419,
+      "actualNewReviewedRows": 0,
+      "status": "not-started"
+    }
+  ],
+  "workOrderPolicy": "Finish 813, then complete each existing work with accessible aligned text; prefer shortest remaining complete works thereafter; reconcile historical evidence first; no retranslation merely to inflate counts.",
+  "gates": [
+    "verified complete original edition, exact paired text and source hashes",
+    "compare meaning, omissions, additions, syntax, style, names, notes, headings and continuity",
+    "record distinct IDs and final Greek version; re-review if text changes",
+    "replay corrected corpus and verify actual installed text",
+    "independent human sign-off only if actually provided"
+  ],
+  "blockers": [
+    "Pinned R260 translations ZIP exists but bytes have not been obtained in current connector; materialization/export CI previously failed.",
+    "No exact whole-library reviewed-row inventory and eight historical Greek-only entries need source verification.",
+    "No independent qualified human sign-off."
+  ],
+  "latestSession": {
+    "session": 1,
+    "patch": "R372",
+    "work": "lupin/813.json",
+    "sourcePacket": "data/source-backlog/lupin/813/0016.json",
+    "firstId": "chapter-15-253",
+    "lastId": "chapter-16-048",
+    "reviewedRows": 85,
+    "correctedRows": 25,
+    "correctedIds": [
+      "chapter-15-254",
+      "chapter-15-255",
+      "chapter-15-259",
+      "chapter-15-261",
+      "chapter-15-263",
+      "chapter-15-264",
+      "chapter-15-268",
+      "chapter-15-269",
+      "chapter-15-278",
+      "chapter-15-280",
+      "chapter-15-285",
+      "chapter-16-003",
+      "chapter-16-005",
+      "chapter-16-006",
+      "chapter-16-009",
+      "chapter-16-012",
+      "chapter-16-013",
+      "chapter-16-014",
+      "chapter-16-016",
+      "chapter-16-023",
+      "chapter-16-028",
+      "chapter-16-033",
+      "chapter-16-038",
+      "chapter-16-043",
+      "chapter-16-046"
+    ],
+    "fullCertification": false
+  },
+  "completion": false
+}

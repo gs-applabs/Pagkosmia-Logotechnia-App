@@ -1,0 +1,359 @@
+{
+  "revision": "R376",
+  "scope": "Pinned R260 plus canonical recovery R261–R376. Require actual replay and all staged recovery rows in application. Do not auto-apply unaligned external drafts or visual candidates.",
+  "pinnedBase": "R260",
+  "originalBlocks": 128919,
+  "minimumAlignedGreekBlocks": 128919,
+  "pendingRecoveryBlocks": 10355,
+  "works": {
+    "lupin/comtesse.json": 2767,
+    "lupin/sholmes.json": 2526,
+    "lupin/triangle.json": 3580,
+    "lupin/dents.json": 4457,
+    "lupin/813.json": 5758
+  },
+  "editorialCertification": false,
+  "sourceCheckpoint": "b6fa6a599f7031b85bdce33cec718e32b4c2ffa2",
+  "sourceTranslationInventory": {
+    "latestPass": "P002-V",
+    "externalDraftRevision": "R237",
+    "externalDraftRows": 7068,
+    "externalDrafts": [
+      {
+        "work": "lupin/sholmes.json",
+        "rows": 450,
+        "manifest": "data/translation-staging/R206-sholmes-review.json"
+      },
+      {
+        "work": "lupin/bouchon.json",
+        "rows": 3192,
+        "manifest": "data/translation-staging/R219-bouchon-completion-manifest.json"
+      },
+      {
+        "work": "lupin/cercueils.json",
+        "rows": 3426,
+        "manifest": "data/github-translation-sync.json"
+      }
+    ],
+    "historicalRecovery": {
+      "rows": 5256,
+      "pairedRows": 4151,
+      "manifest": "data/recovered-history/index.json"
+    },
+    "trackedTranslationSourceFiles": 141,
+    "sourceSnapshotIncludesAllTrackedTranslationData": true,
+    "sourceSnapshotRuntimeVerified": false,
+    "latestCorrections": {
+      "work": "lupin/cercueils.json",
+      "pass": "P002-U",
+      "structurallyCheckedEntries": 647,
+      "correctedEntries": 17,
+      "chapterBlobs": [
+        "f346c18a647196fcf5442c91924ff05ab26c8eb1",
+        "32fcc70be57f34466943908ae9f156b5ef200bdc",
+        "fcb5e6a774db21c572e76ddd9dd8a62fbdd7b97b"
+      ],
+      "sourceVersions": [
+        3244681,
+        3244682,
+        3244683
+      ],
+      "sourceVerifiedExcerptsOnly": true,
+      "fullChapterVerified": false,
+      "facsimileVerified": false,
+      "canonicalAlignmentVerified": false
+    },
+    "canonicalAlignmentVerified": false,
+    "autoApplyExternalDrafts": false,
+    "countsAreNotAdditiveToCanonicalCoverage": true,
+    "reviewEvidenceNote": "P002-U verified specific retrieved source excerpts, two duplicate tails and Bouchon XIII line 240; 647 Greek rows structurally checked, not fully bilingual recertified. No canonical integration or increased coverage.",
+    "applicationRepoCorpusInspection": {
+      "repository": "gs-applabs/Pagkosmia-Logotechnia-App",
+      "tree": "fffb1ab7d848f08f96764bafaa33c5cf4fff962e",
+      "entries": 82,
+      "manifestOnly": true,
+      "releases": 0,
+      "canonicalCorpusPresent": false
+    },
+    "historicalCorpusInspection": {
+      "commit": "53c0f170121ee1bc35a729d874307cda347b301b",
+      "r80DeltaParts": 6,
+      "fullCorpusLocated": false
+    },
+    "recoveryReadback": {
+      "packets": 22,
+      "entries": 3189,
+      "blobMatches": 22,
+      "emptyGreekRows": 0,
+      "duplicateIdsWithinPackets": 0,
+      "canonicalReplayVerified": false,
+      "sourceHashesIndependentlyRecomputed": false
+    },
+    "alignmentPlanner": {
+      "path": "tools/plan_external_alignment.py",
+      "blob": "e64ec8b9fb15b0dd3e6bcc99b509bdb50216eea7",
+      "localSyntheticTestsPassed": 9,
+      "liveCorpusEndToEndTested": false,
+      "requiresSourceWitnesses": true,
+      "autoApply": false
+    }
+  },
+  "backup": {
+    "branch": "backup/2026-11-30-pre-P001-I",
+    "sha": "1269b33aa37bee796dea6fce0ade5c221f523b91"
+  },
+  "priorIntegrationTarget": {
+    "revision": "R202",
+    "scope": "Pinned R180 and R181–R202 canonical recovery; preserve all later external drafts, candidates and historical recovery in source without automatically applying unaligned texts.",
+    "pinnedBase": "R180",
+    "originalBlocks": 128943,
+    "minimumAlignedGreekBlocks": 108428,
+    "pendingRecoveryBlocks": 3189,
+    "works": {
+      "lupin/comtesse.json": 2767,
+      "lupin/sholmes.json": 2526
+    },
+    "sourceCheckpoint": "1a8e5394a08baf187a2827685bb4632671dc930d"
+  },
+  "currentRecoveryEvidence": {
+    "first": "R261",
+    "last": "R376",
+    "packets": 116,
+    "expectedNewBlocks": 10355,
+    "canonicalReplayVerified": false,
+    "visualIntegrationVerified": false,
+    "countsBasis": "R369 plus 653 unique contiguous nonempty draft rows R370–R376 matched against backlog packets 0016–0018; final packet R376 source SHA256 recomputed before upload. Earlier packet hashes not independently recomputed in this session."
+  },
+  "bookCompletionEvidence": {
+    "lupin/dents.json": {
+      "sourceBlocks": 4457,
+      "historicalAlignedRows": 442,
+      "historicalPatches": [
+        {
+          "revision": "R254",
+          "commit": "0d068f7bce279e791823831e86df6c04cb8ac213",
+          "rows": 123
+        },
+        {
+          "revision": "R258",
+          "commit": "dc0f6299f55477d106ef27a0fa3fc61d9fb28572",
+          "rows": 119
+        },
+        {
+          "revision": "R259",
+          "commit": "17927c92f5f7f3dd44e704eff0291041e1d96131",
+          "rows": 200
+        }
+      ],
+      "historicalIdsMatchSourcePrefix": true,
+      "publishedBaseEvidence": "e72744cb84b821bd53e35d498e673fd91972ac5e",
+      "queuedAlignedRows": 4015,
+      "lastSourceId": "chapter-20-100",
+      "nextSourceId": null,
+      "productionReadbackVerified": false,
+      "editorialCertification": false
+    },
+    "lupin/813.json": {
+      "sourceBlocks": 5758,
+      "sourceBacklogCovered": true,
+      "lastSourceId": "chapter-17-139",
+      "nextSourceId": null,
+      "productionReadbackVerified": false,
+      "editorialCertification": false
+    }
+  },
+  "latestEditorialReview": {
+    "session": 19,
+    "work": "lupin/813.json",
+    "reviewedRows": 191,
+    "correctedRows": 35,
+    "patches": [
+      {
+        "patch": "R375",
+        "reviewedRows": 91,
+        "correctedRows": 16,
+        "commit": "2ef318d0cb523de51a614c50c97c5f3b3004634f"
+      },
+      {
+        "patch": "R374",
+        "reviewedRows": 100,
+        "correctedRows": 19,
+        "ids": [
+          "chapter-16-150",
+          "chapter-16-154",
+          "chapter-16-158",
+          "chapter-16-165",
+          "chapter-16-176",
+          "chapter-16-181",
+          "chapter-16-187",
+          "chapter-16-193",
+          "chapter-16-196",
+          "chapter-16-202",
+          "chapter-16-203",
+          "chapter-16-218",
+          "chapter-16-220",
+          "chapter-16-228",
+          "chapter-16-234",
+          "chapter-16-236",
+          "chapter-16-238",
+          "chapter-16-242",
+          "chapter-16-246"
+        ]
+      }
+    ],
+    "sourcePacket": "data/source-backlog/lupin/813/0017.json",
+    "fullCertification": false
+  },
+  "latestVisualAudit": {
+    "path": "data/visual-staging/R319-session04-audit.json",
+    "commit": "72120d9b5696446fdb9a3cdcbcc8a37826e49f81",
+    "gitCandidates": 81,
+    "localOnlyBackcovers": 32,
+    "missingFrontcoverCandidates": 11,
+    "sampleReviewed": 3,
+    "integrated": 0
+  },
+  "localVisualStagingTool": {
+    "path": "tools/stage_recovered_backcovers.py",
+    "commit": "a7eea5ef380ebd8fbe7fc68c2a260d9849e4c01d",
+    "candidateCount": 32,
+    "localFixtureTestsPassed": true,
+    "liveCheckoutTested": false,
+    "uploaded": false,
+    "integrated": false
+  },
+  "latestVisualTransferAudit": {
+    "path": "data/visual-staging/R327-session06-transfer-audit.json",
+    "commit": "1148e89757633083b1b780f1b7a9943cd70000a8",
+    "verifiedCandidates": 32,
+    "gitApplyTested": true,
+    "uploaded": false,
+    "integrated": false
+  },
+  "latestVisualLayoutReview": {
+    "path": "data/visual-staging/R332-session07-layout-review.json",
+    "commit": "f2102f8460bb11bf9dfba9aadf2a8c52cc7e81da",
+    "reviewed": 32,
+    "layoutPassed": 32,
+    "contentApproval": 0,
+    "uploaded": 0,
+    "integrated": 0
+  },
+  "latestVisualImportPreparation": {
+    "manifest": "data/visual-staging/R337-recovered-import-manifest.json",
+    "manifestCommit": "633b0380a4af50f52c0b328ec65d615afd9a8216",
+    "tool": "tools/prepare_recovered_visual_bundle.py",
+    "toolCommit": "10660dc21d53de941bc8f80ee3904588238016f3",
+    "candidateCount": 32,
+    "exactLiveManifestSubsetVerified": true,
+    "localToolBlobMatched": true,
+    "fixtureTestsWithRealImagesPassed": true,
+    "liveBundleBuilt": false,
+    "contentApproved": 0,
+    "uploaded": 0,
+    "integrated": 0
+  },
+  "latestVisualInventoryAudit": {
+    "path": "data/visual-staging/R342-session09-front-recovery-audit.json",
+    "commit": "d97ace53cf18baf3e85e4f220a72490b7670ae4f",
+    "gitPresent": 81,
+    "gitMissing": 43,
+    "backcoversRecoveredLocally": 32,
+    "frontcoversStillMissing": 11,
+    "localCandidatesSearched": 68,
+    "frontcoverMatches": 0,
+    "uploaded": 0,
+    "integrated": 0
+  },
+  "latestVisualBlobRecovery": {
+    "path": "data/visual-staging/R347-session10-blob-recovery.json",
+    "auditCommit": "5f41ea88a49886ea9b58baee73f4e19c50e18f20",
+    "restoreCommit": "f9ecfe17e0add2b5ac537f1a6cbf88d39ea77ff2",
+    "restoredToStaging": 4,
+    "gitPresent": 85,
+    "gitMissing": 39,
+    "backcoversPendingTransfer": 28,
+    "frontcoversStillMissing": 11,
+    "remainingPatchSha256": "4571113695d275823c63403e5184495002550f4536c0e352abb53ec5e8df3c32",
+    "remainingPatchVerifiedLocally": true,
+    "contentApproved": 0,
+    "productionIntegrated": 0
+  },
+  "latestIllustrationInventory": {
+    "path": "data/visual-staging/pass30-work-inventory.json",
+    "commit": "8545d681e8b611cf2902b7de75f5c32ea89f2714",
+    "works": 117,
+    "targetScenes": 585,
+    "worksWithVerifiedExistingCounts": 0,
+    "candidateFiles": 25,
+    "distinctCandidateScenes": 24,
+    "conditionalImport": 11,
+    "held": 14,
+    "integratedThisSession": 0,
+    "inventoryScope": "Parallel illustration workstream, not new artwork produced in session 11. Existing corpus count unknown; no additive claim with 124 cover candidates.",
+    "transferWorkflowRun": 47318892196,
+    "transferConclusion": "failure",
+    "windowsWorkflowRun": 47318892041,
+    "windowsConclusion": "failure"
+  },
+  "latestVisualTransferRecheck": {
+    "session": 11,
+    "gitPresent": 113,
+    "manifestAssets": 124,
+    "backcoversPresent": 113,
+    "backcoversPendingTransfer": 0,
+    "frontcoversStillMissing": 11,
+    "remainingPatchSha256": "4571113695d275823c63403e5184495002550f4536c0e352abb53ec5e8df3c32",
+    "localPatchHashVerified": true,
+    "directGit": "DNS resolution failure; resolved for this patch by exact Git blob upload via connector",
+    "newStagedFiles": 28,
+    "restoreCommit": "2fe7e66dc2531ef02e25aa7b768e077ff462d836",
+    "audit": "data/visual-staging/R352-session11-binary-transfer.json",
+    "auditCommit": "73e076c2881b0eb1f9b6d5740c1f2514a8a86927",
+    "retireLocalPatch": true,
+    "productionIntegrated": 0,
+    "contentApproved": 0
+  },
+  "latestTranslationSession": {
+    "session": 17,
+    "partial": false,
+    "previousSessionCompleted": true,
+    "previousSessionCarryover": 289,
+    "newBlocksSinceR369": 653,
+    "newBlocksCreditedToSession17": 364,
+    "plannedNewBlocks": 364,
+    "firstSourceId": "chapter-15-053",
+    "lastSourceId": "chapter-17-139",
+    "nextSourceId": null,
+    "sourceCheckpoint": "b6fa6a599f7031b85bdce33cec718e32b4c2ffa2",
+    "editorialCertification": false
+  },
+  "priorEditorialReview": {
+    "session": 18,
+    "work": "lupin/813.json",
+    "patch": "R376",
+    "reviewedRows": 77,
+    "correctedRows": 12,
+    "ids": [
+      "chapter-17-090",
+      "chapter-17-095",
+      "chapter-17-104",
+      "chapter-17-111",
+      "chapter-17-134",
+      "chapter-17-067",
+      "chapter-17-071",
+      "chapter-17-079",
+      "chapter-17-113",
+      "chapter-17-123",
+      "chapter-17-127",
+      "chapter-17-137"
+    ],
+    "sourcePacket": "data/source-backlog/lupin/813/0018.json",
+    "fullCertification": false
+  },
+  "coverageGateUpdate": {
+    "commit": "861b57e9b6f4399989dfa1a422b1d832704c1a46",
+    "localTestsPassed": 6,
+    "scope": "Exact shared helper and test blobs matched locally; real Windows and canonical corpus replay not yet verified."
+  }
+}
