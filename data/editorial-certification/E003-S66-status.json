@@ -1,0 +1,50 @@
+{
+  "revision": "E003-S66",
+  "date": "2026-12-15",
+  "previousStatus": {
+    "path": "data/editorial-certification/E003-S65-status.json",
+    "blob": "f1fe4377b33974ed8f3602cd7de6bd0267c364fb"
+  },
+  "executionStrategy": "Complete one book before starting another: Barnett first, Theatre second. Finish review, reconcile canonical corpus, then validate integration and certification separately.",
+  "newReviewedRows": 75,
+  "newCorrectedRows": 27,
+  "combinedHistoricalReviewedRows": 2571,
+  "duplicateIdsAcrossS57S66": 0,
+  "works": [
+    {
+      "work": "lupin/barnett.json",
+      "knownBookRows": 1766,
+      "reviewedHistoricalRows": 1146,
+      "reviewRemaining": 620,
+      "cumulativeCandidateCorrections": 390,
+      "next": "R80-book.json index 1146, chapter-06-115",
+      "historicalReviewCompleteChapters": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "work": "lupin/theatre.json",
+      "knownBookRows": 2263,
+      "reviewedHistoricalRows": 1425,
+      "reviewRemaining": 838,
+      "cumulativeCandidateCorrections": 405,
+      "next": "historical packet 020 index 0",
+      "status": "paused until Barnett closure"
+    }
+  ],
+  "hashAudit": {
+    "path": "data/editorial-certification/E003-S66-hash-audit.json",
+    "blob": "badb6afe86977bda213007ee683da46e8ae83dca"
+  },
+  "sourceAndGreekHashesRecomputedOnReadback": true,
+  "canonicalNewCredits": 0,
+  "canonicalReplayVerified": false,
+  "productionIntegrated": false,
+  "ciExecuted": false,
+  "fullCertification": false,
+  "qualification": "75 individually compared new Barnett rows, 27 proposed corrections. Chapter 06 remains open. No canonical credit or final certification."
+}
