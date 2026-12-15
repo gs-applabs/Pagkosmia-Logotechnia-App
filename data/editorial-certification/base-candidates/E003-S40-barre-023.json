@@ -1,0 +1,621 @@
+{
+  "session": 40,
+  "work": "lupin/barre.json",
+  "status": "historical-bilingual-review-awaiting-exact-canonical-alignment",
+  "sourceCommit": "aef036f5197d749ed484fb82869947e7ee25008d",
+  "historicalPacket": "data/recovered-history/barre/023.json",
+  "historicalPacketBlob": "0780c8298ebf13609496195d9bcafbdabf2ec40f",
+  "historicalCorrectionLedger": "data/recovered-history/barre/editorial-changes.json",
+  "historicalCorrectionLedgerBlob": "f3c14ea75d0bfa5bd887d26c8d46534df8b6e827",
+  "sourceOverlay": "data/recovered-history/source-overlays/public-originals-R376.json",
+  "sourceOverlayBlob": "6f48b96470a16394741ce42d4099d54c5319a692",
+  "canonicalBase": "R260",
+  "canonicalMemberSha256": "8045344e8d01cd4911017015610406f6b4af0f299752f835e3e86d0cd62f14ea",
+  "reviewedHistoricalRows": 75,
+  "correctedHistoricalRows": 35,
+  "canonicalCreditedRows": 0,
+  "fullCertification": false,
+  "qualification": "Bilingual review of packet 023: exact French hashes, narrative fidelity, hydraulic terminology, dialogue boundaries; no ledger overlap; canonical alignment pending.",
+  "rows": [
+    {
+      "id": "chapter-14-084",
+      "sourceSha256": "763f077e6842a1ff0a9482fed19bbb57b673ab78f88f393df3e8eb84810d47b2",
+      "historicalGreekSha256": "663e286bd5941a9c35bdb864b2005f8af21bc7e1ef5f9bbfa8e5ff49c26da12a",
+      "proposedGreekSha256": "260fa3552963ff5788377c8f959e25ead746321bd1a90b1ea09ce473d4fa2e17",
+      "changed": true,
+      "proposedEl": "— Το ψωμί τούς φτάνει, είπε ο Μπεσού με άγριο ύφος."
+    },
+    {
+      "id": "chapter-14-085",
+      "sourceSha256": "e38e84b6de85cc619ce22952f1f4486588bafb56d472e9fdbac84a6880a5f619",
+      "historicalGreekSha256": "a78e97d95621d8092bc6394f98c32c2186d9066e6e1d9aff677ac1d4fb8a3e88",
+      "proposedGreekSha256": "a78e97d95621d8092bc6394f98c32c2186d9066e6e1d9aff677ac1d4fb8a3e88",
+      "changed": false,
+      "proposedEl": "— Για δες, για δες, θα έλεγε κανείς πως έχεις χάσει κάπως τον ενθουσιασμό σου…"
+    },
+    {
+      "id": "chapter-14-086",
+      "sourceSha256": "608c1a9cd5e2c1881ae43934cf805d3238ec200f0e539a3347a49f914df9c0a0",
+      "historicalGreekSha256": "3658990f6e9950e1df6eb84c1904d72b334e449749d3b33759db30cffe025f28",
+      "proposedGreekSha256": "3658990f6e9950e1df6eb84c1904d72b334e449749d3b33759db30cffe025f28",
+      "changed": false,
+      "proposedEl": "— Δυο παλιάνθρωποι, μουρμούρισε. Τους έδεσα τους καρπούς, για μεγαλύτερη σιγουριά. Και κλείδωσα την πόρτα. Άλλωστε δεν μπορούν να περπατήσουν."
+    },
+    {
+      "id": "chapter-14-087",
+      "sourceSha256": "90ac423b9852b521fcd6a81118e09844c8af9d9fd0900715a0393841c26295e5",
+      "historicalGreekSha256": "9e1f281ff19a27f1e91b217c23f6441bf81ac3fe7e3334d4cc91f0bc5c71c0b1",
+      "proposedGreekSha256": "9e1f281ff19a27f1e91b217c23f6441bf81ac3fe7e3334d4cc91f0bc5c71c0b1",
+      "changed": false,
+      "proposedEl": "— Τους έβαλες κομπρέσες στα ευαίσθητα σημεία;"
+    },
+    {
+      "id": "chapter-14-088",
+      "sourceSha256": "c2194cbe5c75706acd3f0494889c9a959adb62e82eb85bf126dc9f52e58ecdea",
+      "historicalGreekSha256": "3d9b78702a234cb3802e3b1d0482f59ba16f2a758eec3d8ff128ce32b7c9a716",
+      "proposedGreekSha256": "3d9b78702a234cb3802e3b1d0482f59ba16f2a758eec3d8ff128ce32b7c9a716",
+      "changed": false,
+      "proposedEl": "— Τρελός είσαι; Ας τα βγάλουν πέρα μόνοι τους!"
+    },
+    {
+      "id": "chapter-14-089",
+      "sourceSha256": "ed768cb167f7f63a40fc81bc7c78bb5bfdc7f2350f958f5090b6baa9d13789c0",
+      "historicalGreekSha256": "3f9ac6d4199f260e6f0490e341f065208552b3e8e8e28441c47a12d04fde4e42",
+      "proposedGreekSha256": "3f9ac6d4199f260e6f0490e341f065208552b3e8e8e28441c47a12d04fde4e42",
+      "changed": false,
+      "proposedEl": "— Θα μας συνοδεύσεις λοιπόν;"
+    },
+    {
+      "id": "chapter-14-090",
+      "sourceSha256": "23791bf8d53b1170dd47aba1715e83c2bf0baaa55c53ac5fea24fb8851ac6f06",
+      "historicalGreekSha256": "8f82c7e34cae2ba9ab5ea53a137cf287ab926ae33b0f9c7e6176b93a89846a47",
+      "proposedGreekSha256": "8f82c7e34cae2ba9ab5ea53a137cf287ab926ae33b0f9c7e6176b93a89846a47",
+      "changed": false,
+      "proposedEl": "— Και βέβαια!"
+    },
+    {
+      "id": "chapter-14-091",
+      "sourceSha256": "4188ce05e874192e05ad6af7d897d0e81c5064ab0b7a1f644ee8c716635a7ce5",
+      "historicalGreekSha256": "b82864fb791826af0cd31986a812f433aa7cc1ab7420a7f1f7b87a17e7fe603b",
+      "proposedGreekSha256": "108bd052a1a715b45a69c64c6abc39022999d3a3e52ae881c0e4a61e72bb3c09",
+      "changed": true,
+      "proposedEl": "— Μπράβο! Γύρισες επιτέλους στη σωστή πλευρά του οδοφράγματος.»"
+    },
+    {
+      "id": "chapter-14-092",
+      "sourceSha256": "dbbabc209f22db08b393fec5706d218921455908295f9b62ad5cb88b950350f7",
+      "historicalGreekSha256": "4ce0e419a0d3b05caa9593b38e57a2bd206b0fa8e9ebb6dcc8ed2c4d77aaa415",
+      "proposedGreekSha256": "4ce0e419a0d3b05caa9593b38e57a2bd206b0fa8e9ebb6dcc8ed2c4d77aaa415",
+      "changed": false,
+      "proposedEl": "Έφαγαν όλοι με όρεξη."
+    },
+    {
+      "id": "chapter-14-093",
+      "sourceSha256": "232595bebf4c37610f388374c6d929558047428f39e1ed3136a61173accf4348",
+      "historicalGreekSha256": "22e922041014cfd0df9c468780988fd5ac0c63e2f6894c02e6f705870d105b5a",
+      "proposedGreekSha256": "1c44eaa79a8797c8ecc0d9b69c5514226e5421c24ba63c8dbef28112d404e341",
+      "changed": true,
+      "proposedEl": "Στις εννέα τόλμησαν να βγουν έξω, κάτω από μια βροχή τόσο σφοδρή που γινόταν ένα με τα χαμηλά σύννεφα που παρέσυρε η πνοή της καταιγίδας, μιας θύελλας κατακλυσμιαίων διαστάσεων που έμοιαζε να αναζητεί εμπόδια για να τα αφανίσει."
+    },
+    {
+      "id": "chapter-14-094",
+      "sourceSha256": "3cfc40e2588002b3d9e7ea21d1fa6cfa97f0d446107c6748b66803327990a612",
+      "historicalGreekSha256": "5be6c35d508ee2cc912f5e6aef7061da3d076fa44cd57e3020bab3072cb9ef31",
+      "proposedGreekSha256": "8bfc5a14bcf51303f1182936a396a01a04aae666acf5925fe217003ec03ef6ee",
+      "changed": true,
+      "proposedEl": "«Είναι η παλίρροια, είπε ο Ραούλ. Αναγγέλλεται με βροντές. Όταν περάσει η θύελλα μαζί με το μεγάλο κύμα της πλημμυρίδας, ίσως λιγοστέψει η βροχή.»"
+    },
+    {
+      "id": "chapter-14-095",
+      "sourceSha256": "8a873d453cf5ab3fa3a5fc35a022549c1c41ccec7ea2e1006c02d1fbc115e580",
+      "historicalGreekSha256": "a5d19c312e6878bae8c1f1e296c9909c5533469bd12739bc9bad1bb8275f5db8",
+      "proposedGreekSha256": "a5d19c312e6878bae8c1f1e296c9909c5533469bd12739bc9bad1bb8275f5db8",
+      "changed": false,
+      "proposedEl": "Πέρασαν τη γέφυρα και, στρίβοντας δεξιά στο νησί, έφτασαν στον περιστερώνα. Ο Ραούλ, με δική του πρωτοβουλία, είχε παραγγείλει πριν από έναν μήνα ένα κλειδί που δεν αποχωριζόταν ποτέ."
+    },
+    {
+      "id": "chapter-14-096",
+      "sourceSha256": "5cf8429ca7f098621efe026a5ff0ea7aa4152ae0c5723c7ffeb4816ef6caed70",
+      "historicalGreekSha256": "64a02e2b5bd65f3beab3ba6878dc88ccd2bb7e68b93c5aec54329e60c58dbf21",
+      "proposedGreekSha256": "28ef24bce420221eccfb3c44ed577a6a63c34bbd7d1c1dbbeee63dbaa924f762",
+      "changed": true,
+      "proposedEl": "Άνοιξε. Στο εσωτερικό λειτουργούσε η ηλεκτρική εγκατάσταση που είχε αποκαταστήσει ο ίδιος. Άναψε το φως."
+    },
+    {
+      "id": "chapter-14-097",
+      "sourceSha256": "d170bafd39f68db13f294c400ad9fea21fdff841d053ba524c39f1eed92dd807",
+      "historicalGreekSha256": "218b097de8df4f38f08b7ae00b211874a1e076ebebc0cbf18c822427c6a085ac",
+      "proposedGreekSha256": "dc3faa61c8c1d2f5cdb335d1115de370c7107fb1a4644f621889bcd569d2420e",
+      "changed": true,
+      "proposedEl": "Ένα γερό λουκέτο κρατούσε κλειστό το καπάκι της καταπακτής. Είχε και το κλειδί του λουκέτου."
+    },
+    {
+      "id": "chapter-14-098",
+      "sourceSha256": "a8665b8e97296fc8458f0594a9d3193a78cce7fc759b95dbf8943b33e8c10369",
+      "historicalGreekSha256": "70f03deb62c7d7f1dfc6b1c9f567c392fa83365a9f30f5da21a26f81cee7ad4a",
+      "proposedGreekSha256": "44c62185bd715cd58a0c210f6689b81800ecc47ba803fad795e4ee2e63a815bb",
+      "changed": true,
+      "proposedEl": "Το υπόγειο ήταν φωτισμένο. Όταν κατέβηκαν οι δύο αδελφές και ο Μπεσού, αντίκρισαν ένα μικρή φορητή σκάλα, και ο Ραούλ τούς έδειξε, στον απέναντι από τη σκάλα τοίχο, ένα συρμάτινο κόσκινο, με πλέγμα τόσο πυκνό όσο ο καμβάς ενός κεντήματος. Κάλυπτε σχεδόν όλο το μήκος του τοίχου, σε ύψος σαράντα εκατοστών το πολύ. Το περιέβαλλε ένα σιδερένιο πλαίσιο."
+    },
+    {
+      "id": "chapter-14-099",
+      "sourceSha256": "5bd51cef5258324c585ebdc17524c8ac7171f3d617af60393392fd267cb84efb",
+      "historicalGreekSha256": "a34439da9ee6c6aec1c0d007f99374bbb18e9dc02305f3c023b09ddca05819ef",
+      "proposedGreekSha256": "ec0654a04c99efedc69e80a2dd0eff32badee49463566fa831ca96a5b2fea73a",
+      "changed": true,
+      "proposedEl": "«Η ιδέα του κυρίου Άρνολντ, είπε, δεν ήταν κακή. Με δύο σεντόνια ραμμένα μεταξύ τους ώστε να σχηματίζουν σάκο, έφραζε το ποτάμι. Τα σεντόνια όμως επέπλεαν και δεν έφταναν στον βυθό, κι αυτό είναι το ουσιώδες. Το μειονέκτημα αυτό δεν υπάρχει με το πλαίσιο που κατασκεύασε ο κύριος Μοντεσιέ.»"
+    },
+    {
+      "id": "chapter-14-100",
+      "sourceSha256": "661dff8d764f4af3e68f085dac79fd873ebb5fe693a64c2c86f1edf21f822c63",
+      "historicalGreekSha256": "60a0087d6dd0b90f797a30f1677a76cbc1ccfbeeb2c3d53b5442d67f2005a29f",
+      "proposedGreekSha256": "10079943450bbf3ee76f75164f4ce24b3eba0c130774084368629016edeb66a7",
+      "changed": true,
+      "proposedEl": "Ανέβηκε στη μικρή σκάλα. Στο επάνω μέρος του υπογείου, ένα μέτρο πάνω από τη στάθμη του νερού, υπήρχε μια μακρόστενη πολεμίστρα, κλεισμένη με σκονισμένο τζάμι. Την άνοιξε. Ο άνεμος, η δροσιά του εξωτερικού αέρα και ο παφλασμός του νερού εισέβαλαν μονομιάς. Με τη βοήθεια του Μπεσού πέρασε το πλαίσιο από το άνοιγμα, εισάγοντας τις κατακόρυφες πλευρές του στις αυλακώσεις δύο πασσάλων μπηγμένων εκατέρωθεν της Ορέλ, και το άφησε να πέσει."
+    },
+    {
+      "id": "chapter-14-101",
+      "sourceSha256": "a62ef70f3697fbc5846a9196862a64a691e86750668f05e7904264ab93491dad",
+      "historicalGreekSha256": "dd6c3aa97dfa4425c59249a95e09e71ab130e5aa7f8c444bb631cb7db67ce502",
+      "proposedGreekSha256": "e511de26aeb60128afd5965f3c0e4d338fbe9c8c7a4b2d95813ca344934322d5",
+      "changed": true,
+      "proposedEl": "«Ωραία, είπε. Έτσι φράζεται ο ίδιος ο βυθός, σαν με δίχτυ ψαρέματος που παγιδεύει τα ψάρια. Σημειώστε, εξάλλου, πως αν το κόσκινο κατασκευάστηκε πρόσφατα, οι πάσσαλοι με τις αυλακώσεις είναι πολύ παλαιότεροι, ίσως ενός ή δύο αιώνων. Τον δέκατο όγδοο, τον δέκατο έβδομο αιώνα, οι επαρχιώτες ευγενείς του Μπαρ-ι-Βα έθεταν ήδη σε λειτουργία όλο αυτό το σύστημα, που θα ήταν πιο περίπλοκο απ’ αυτό που βλέπουμε.»"
+    },
+    {
+      "id": "chapter-14-102",
+      "sourceSha256": "2f312e6d3e6e818a90e3dc2923d6d650757ab3b338da665358a68afafc407287",
+      "historicalGreekSha256": "6ec033a68d5c2272757338954cd82f3dadd0812746a9557e63c63dc144f4338f",
+      "proposedGreekSha256": "6ec033a68d5c2272757338954cd82f3dadd0812746a9557e63c63dc144f4338f",
+      "changed": false,
+      "proposedEl": "Βγήκαν από τον πύργο. Έβρεχε λιγότερο. Στις όχθες, ανάμεσα στις πέτρες και τη λάσπη, πρόβαλλαν οι φθαρμένες κορυφές των δύο πασσάλων. Καθώς υπήρχαν κι άλλοι, δεν τραβούσαν ιδιαίτερα την προσοχή."
+    },
+    {
+      "id": "chapter-14-103",
+      "sourceSha256": "10512ff7ba10efc3c53e5e387ebf530c4e300665990cf17ed2cabea1447c4224",
+      "historicalGreekSha256": "54b30719ea300e6b1aa753321c87627d15a49638ea7c316106dd2eaa0b34d936",
+      "proposedGreekSha256": "6509ef1edfc95f4656ea810019086c16c201e240f60976ebd6afc04f494967b2",
+      "changed": true,
+      "proposedEl": "Εκείνη τη στιγμή, η Ορέλ, με τη στάθμη της πολύ χαμηλή, είχε πάψει να ρέει προς τον Σηκουάνα. Ύστερα από μια στιγμή ισορροπίας, άρχισε η πάλη ανάμεσα στο νερό που ήθελε να ακολουθήσει τη συνηθισμένη του πορεία και στο νερό που άρχιζε να εισρέει από τον μεγάλο ποταμό, απ’ όπου ακουγόταν ο αναβρασμός που προκαλούσε το παλιρροϊκό κύμα. Κάτω από την τρομακτική πίεση της πλημμυρίδας, που ο άνεμος ανύψωνε και δεκαπλασίαζε, το πελώριο κύμα θα ορμούσε στον Σηκουάνα, γεμίζοντας την κοιλάδα με δίνες, με υδάτινα βουνά που αναπηδούσαν και στροβιλίζονταν."
+    },
+    {
+      "id": "chapter-14-104",
+      "sourceSha256": "90f2aa3e908f25ae2a38ec1707e11f137ce42a42307ce5548599445443fdde58",
+      "historicalGreekSha256": "97fd0686ab3d386b0f3eb31bd4aa61f6c6a9ab8c0c40df5095a11db1cab638bf",
+      "proposedGreekSha256": "ef7c3b9b3f467406ff383a881eca2b7eec842486dacbe693adcadea920c56972",
+      "changed": true,
+      "proposedEl": "Και η Ορέλ, διστακτική, κυριευμένη με τη σειρά της από το ακατανίκητο ρεύμα όπου έσμιγαν η θάλασσα και ο Σηκουάνας, φουσκωμένη από το κύμα που ήταν ισχυρότερο από την ίδια, παραχώρησε έδαφος, υποχώρησε, νικήθηκε, απορροφήθηκε και, ξαφνικά, σαν φυγάς, ανέβηκε προς την πηγή της."
+    },
+    {
+      "id": "chapter-14-105",
+      "sourceSha256": "bb6959afcf442f5d2608b81c14c8bef2bd19abdf47b24e5a7bb3a48de2815f63",
+      "historicalGreekSha256": "d7c46473610fd3c387bcb3cd4e28313eb1ae276a5f96c353efbd6d1c89e85e77",
+      "proposedGreekSha256": "9c2f53de9828d9349b5391c6c8f20cf4afa0c1e9e98f67672b741c68db898701",
+      "changed": true,
+      "proposedEl": "«Τι παράξενο φαινόμενο! αναφώνησε ο Ραούλ. Είμαστε τυχεροί. Σπάνια, είμαι βέβαιος, συμβαίνει με τέτοια ένταση και με τέτοια ορμή. Δεν πρέπει να μας ξεφύγει ούτε μία λεπτομέρεια, αν θέλουμε να καταλάβουμε τα πάντα.»"
+    },
+    {
+      "id": "chapter-14-106",
+      "sourceSha256": "cdeb8bfd0ad80b990dc21b30003bd8d62da00a75a15e7dec13068de927c63bf9",
+      "historicalGreekSha256": "c911414ab202ea55674c2ba950ce4174ca54dfea03acdf06e3003095831c3bee",
+      "proposedGreekSha256": "c911414ab202ea55674c2ba950ce4174ca54dfea03acdf06e3003095831c3bee",
+      "changed": false,
+      "proposedEl": "Επανέλαβε:"
+    },
+    {
+      "id": "chapter-14-107",
+      "sourceSha256": "fa88e5b67947c5e4c97e21d3b575ee796e12f3fcc54c1637ed3c010ff876db2a",
+      "historicalGreekSha256": "61a11b6f20abe40d10c53fc450432fa08b6f96cdea0bb6740f6a313fdac0a270",
+      "proposedGreekSha256": "6aae625988956dc506add233d281190cefda22c7a5400d769afaeff5bb0ea450",
+      "changed": true,
+      "proposedEl": "«Να καταλάβουμε τα πάντα! Θα υπάρξουν πράγματι λίγα λεπτά κατά τα οποία όλα τα καθοριστικά αίτια θα γίνουν ορατά με γυμνό μάτι.»"
+    },
+    {
+      "id": "chapter-14-108",
+      "sourceSha256": "eff6257ee5d90916be76a4760514f2375b49fb5b1955232811609f3cbf2b69e6",
+      "historicalGreekSha256": "4ae059fc1dc4ce55719228c22b7c93b4f9c6e3852aa841bff3331a728ee17889",
+      "proposedGreekSha256": "4ae059fc1dc4ce55719228c22b7c93b4f9c6e3852aa841bff3331a728ee17889",
+      "changed": false,
+      "proposedEl": "Διέσχισε το νησί τρέχοντας και, περνώντας στην άλλη όχθη, σκαρφάλωσε στην πλαγιά που οδηγούσε στην κορυφή των βράχων. Σταμάτησε στο σημείο όπου ο κύριος Άρνολντ τού είχε γλιστρήσει από τα χέρια και έσκυψε πάνω από το στενό πέρασμα. Στριμωγμένη ανάμεσα στους βράχους και στον Λόφο των Ρωμαίων, η μάζα του νερού είχε ανεβεί ως τα μισά του γκρεμού, περιέβαλλε κατά το ήμισυ τον λόφο και αναδευόταν μέσα σ’ αυτή τη λεκάνη, απ’ όπου μπορούσε να διαφύγει μονάχα από μια στενή δίοδο που την άφηνε να πέφτει σαν λεπτός καταρράκτης στο λιβάδι με τις τρεις ιτιές."
+    },
+    {
+      "id": "chapter-14-109",
+      "sourceSha256": "2ba317bcc5a70e0fc0f74637dbdd352301f228767c2486e4773b6d7214cb9360",
+      "historicalGreekSha256": "b7c0b0357ce12c18891635c784a16b148073d001adb579ab456032647c61d515",
+      "proposedGreekSha256": "b7c0b0357ce12c18891635c784a16b148073d001adb579ab456032647c61d515",
+      "changed": false,
+      "proposedEl": "Κι άλλες μάζες νερού ορμούσαν στην επίθεση, ωθούμενες από τον άνεμο και διογκωμένες από τις ριπές της βροχής που εξαπέλυαν κατά κύματα τα αφηνιασμένα σύννεφα."
+    },
+    {
+      "id": "chapter-14-110",
+      "sourceSha256": "f9759d5069b0bdd8732bc04bd1157d3588f1f23d039ebef8d18cf35dedfb5902",
+      "historicalGreekSha256": "1ae3b2bf5ac327151c8be95208abdc6d3fd906d9367a1b35840cd7337fc4a308",
+      "proposedGreekSha256": "e8113b385579706bd9bca3311e095b34f622c1b2200129fa8acbb46ec9208030",
+      "changed": true,
+      "proposedEl": "Ο Μπεσού και οι δύο αδελφές συνωστίζονταν γύρω από τον Ραούλ και κοιτούσαν όπως κι εκείνος. Μουρμούριζε σύντομες φράσεις, εκφράζοντας αποσπασματικά τη σκέψη του."
+    },
+    {
+      "id": "chapter-14-111",
+      "sourceSha256": "c87fbbb800d133a1c3baa9832043c0a6ba40064488cb21bab3b62688d02de7ff",
+      "historicalGreekSha256": "536915431fa7dfe1c7dff0d1eec88c4a9725fca372f91d0ecf81d5a45f9ab91d",
+      "proposedGreekSha256": "87a54aff22f9f796aa073fe24cb6755dab89c263003295c836cf14b88f6ad224",
+      "changed": true,
+      "proposedEl": "«Αυτό είναι, αυτό ακριβώς υπέθετα. Αν τα γεγονότα συνεχιστούν σύμφωνα με την υπόθεσή μου, όλα θα εξηγηθούν. Και δεν μπορεί να γίνει διαφορετικά… Αν γινόταν διαφορετικά, δεν θα υπήρχε πια λογική.»"
+    },
+    {
+      "id": "chapter-14-112",
+      "sourceSha256": "c14dd932190ce9e2a8af4abbcbdba84df952576d6a142b47b0e63e3b9a649423",
+      "historicalGreekSha256": "e005b500451dd4fd6d4a647f250f9c0469b0b8a0cab7a3935396ee61420377df",
+      "proposedGreekSha256": "cc4858c97766c3da818603f3e6e3ba606c766c4cc3ae8cc03732f30d4199c198",
+      "changed": true,
+      "proposedEl": "Πέρασε μισή ώρα. Μακριά, στον Σηκουάνα, του οποίου διέκριναν την τεράστια καμπή, η μεγάλη μάχη απομακρυνόταν, παρασύροντας τη συνοδεία της από θύελλα και μπόρες και αφήνοντας πίσω της έναν ποταμό πλατύτερο, που τον διέτρεχαν ρίγη, αλλά η ορμητική του κίνηση επιβραδυνόταν."
+    },
+    {
+      "id": "chapter-14-113",
+      "sourceSha256": "be93e46b28fb2083d88ea5530cf50be1c4d4d6b0511461cdf0c85abed67736e2",
+      "historicalGreekSha256": "b707b8c00418a48a94df5f761cb54e6712c15c1781ec8cce414cbe9e6792b799",
+      "proposedGreekSha256": "b707b8c00418a48a94df5f761cb54e6712c15c1781ec8cce414cbe9e6792b799",
+      "changed": false,
+      "proposedEl": "Άλλη μισή ώρα. Το μικρό ποτάμι γαλήνευε γρηγορότερα. Ακινητοποιούνταν κάτω από τη δειλή ακόμη αντεπίθεση της πηγής που προσπαθούσε να επαναφέρει τη φυσιολογική ροή. Ο σχεδόν περικυκλωμένος Λόφος των Ρωμαίων άδειαζε από το νερό που τον είχε κατακλύσει, το οποίο έτρεχε σε εκατό αυλάκια, πάνω στη χορταριασμένη γη του και ανάμεσα στις σχισμές των θεμελίων του. Η στάθμη έπεσε γρήγορα, η Ορέλ επιτάχυνε τη ροή της, σαν να την τραβούσε ξανά ο μεγάλος ποταμός όπου θα χανόταν."
+    },
+    {
+      "id": "chapter-14-114",
+      "sourceSha256": "af1266a21365e977f6ca428882cbfcce76f2e316bff0782f19a723485f42c59b",
+      "historicalGreekSha256": "026dc09caade0155884c927d65220315910c1136022a2ea46369a42fa0cef564",
+      "proposedGreekSha256": "026dc09caade0155884c927d65220315910c1136022a2ea46369a42fa0cef564",
+      "changed": false,
+      "proposedEl": "Και όλα ξαναπήραν την καθημερινή τους όψη. Η βροχή είχε σταματήσει."
+    },
+    {
+      "id": "chapter-14-115",
+      "sourceSha256": "811d7f9361b2a41be4901264ab5befa3e4e3e592445a67ba71296d09f4d44500",
+      "historicalGreekSha256": "d5d4db3db24413204b2c7d4552d657174d97277bec350be390a8d4389e2522f7",
+      "proposedGreekSha256": "43e244dd9051c1f7f894c3ba4c4eaefd098ede057349d43994695168c5dd03ce",
+      "changed": true,
+      "proposedEl": "«Ορίστε, είπε ο Ραούλ. Δεν έκανα λάθος.»"
+    },
+    {
+      "id": "chapter-14-116",
+      "sourceSha256": "e51e747e4b6b0f124280cdf918b1ffd13d37af7af2d5ca5d8ab04e858f50b90d",
+      "historicalGreekSha256": "623285b41ea364b2bdbdcbaa18160da206d6efe7a792793f4193f200afcdc1d7",
+      "proposedGreekSha256": "623285b41ea364b2bdbdcbaa18160da206d6efe7a792793f4193f200afcdc1d7",
+      "changed": false,
+      "proposedEl": "Ο Μπεσού, που δεν είχε αρθρώσει λέξη, αντέτεινε:"
+    },
+    {
+      "id": "chapter-14-117",
+      "sourceSha256": "7469688cc1f2711eda69f547ff88609dab17e7035e538dffaf8ea8be1a76b70c",
+      "historicalGreekSha256": "d51edcf698bae95c8de4ed1a37365842ecca8b3e13fd9338a3ab617ca480ac1d",
+      "proposedGreekSha256": "01101dbcb906d21a5685ccfeed926ee8ca96eb01f6e117157b5e6c10aafd0b17",
+      "changed": true,
+      "proposedEl": "«Για να μην έχεις κάνει λάθος, θα έπρεπε να υπάρχει χρυσόσκονη. Άπλωσες τα δίχτυα σου, επανέλαβες την απόπειρα του Άρνολντ με τον τρόπο που έπρεπε να γίνει και ισχυρίζεσαι ότι τα στοιχεία της φύσης σε ευνόησαν. Μαθηματικό επακόλουθο: χρυσός. Πού είναι λοιπόν αυτός ο χρυσός;»"
+    },
+    {
+      "id": "chapter-14-118",
+      "sourceSha256": "e968c963753bf0aa6dc1de61198d5f331d4d412c78745252d442dd832c7d8e3d",
+      "historicalGreekSha256": "2001f6315ca6cbf0b7ec460fcf6f9c3cf70f3464469955022d948ae3412ca685",
+      "proposedGreekSha256": "2001f6315ca6cbf0b7ec460fcf6f9c3cf70f3464469955022d948ae3412ca685",
+      "changed": false,
+      "proposedEl": "Ο Ραούλ τον ειρωνεύτηκε."
+    },
+    {
+      "id": "chapter-14-119",
+      "sourceSha256": "ebe8ff9f628d5357e676ce814cf82172469974987df68e8b339f663e30b42317",
+      "historicalGreekSha256": "de8d2d8c6c626381aabc5f7efca92a492d33a78fb0fab3688e5d68efdf50e349",
+      "proposedGreekSha256": "c1bbda99dc2c0042800a4652bb24185f91a64c49a1248fdf4707bcf42748e6bc",
+      "changed": true,
+      "proposedEl": "«Αυτό είναι που σε ενδιαφέρει περισσότερο, ε;"
+    },
+    {
+      "id": "chapter-14-120",
+      "sourceSha256": "2b2e3e1cb8a8c705c454bcb26a4f1ee0c8499e0ad5ece36eb5ebdb8f4cbbb7f6",
+      "historicalGreekSha256": "68e4935c5163f0e4dae7532a5cb605758d46fa087ad501489b28b15de55c3a48",
+      "proposedGreekSha256": "68e4935c5163f0e4dae7532a5cb605758d46fa087ad501489b28b15de55c3a48",
+      "changed": false,
+      "proposedEl": "— Φυσικά! Εσένα όχι;"
+    },
+    {
+      "id": "chapter-14-121",
+      "sourceSha256": "9130a55cd4a21879d90b4dedf1f982411ded5361f23525365c93eaa999d4221d",
+      "historicalGreekSha256": "e202130919f0a73219568e71604cec47e70efc9d6786000564061255778c384d",
+      "proposedGreekSha256": "c6b71687a068377a3fc4a6f941e66091fdea24441e4fed957ff104eb3a02b4a1",
+      "changed": true,
+      "proposedEl": "— Εμένα όχι. Παραδέχομαι όμως απολύτως ότι βλέπεις τα πράγματα από αυτή την πλευρά.»"
+    },
+    {
+      "id": "chapter-14-122",
+      "sourceSha256": "6776478dda220a15a20473c40a2d9aeb1fcff25a152a19813acb30fa7ca66375",
+      "historicalGreekSha256": "6c68d818ac7d42769d523ec8873241497cab3386d4004c2ad9ece0e4220b4187",
+      "proposedGreekSha256": "6c68d818ac7d42769d523ec8873241497cab3386d4004c2ad9ece0e4220b4187",
+      "changed": false,
+      "proposedEl": "Κατέβηκαν ξανά το μονοπάτι των βράχων και γύρισαν στο νησί, πλάι στον περιστερώνα."
+    },
+    {
+      "id": "chapter-14-123",
+      "sourceSha256": "248f848f446e99f07825647d94f10d68e56114abfd9955c3d851b46b7a8a4e9f",
+      "historicalGreekSha256": "449f9942336cd2cf18f610e84e842abba0d61f6ec2bdc5935c072c53ec7ed177",
+      "proposedGreekSha256": "449f9942336cd2cf18f610e84e842abba0d61f6ec2bdc5935c072c53ec7ed177",
+      "changed": false,
+      "proposedEl": "Ο Ραούλ ομολόγησε:"
+    },
+    {
+      "id": "chapter-14-124",
+      "sourceSha256": "85ce0923f78d73d7b2aa5c5021e394d4d2ddc5b38820727af6174fb61c426c0f",
+      "historicalGreekSha256": "1b541df0e0af93f2483ab9dc35a4a7fecd06d7ffe9f018895bff233902704fe0",
+      "proposedGreekSha256": "83336a85a1affbcb02e08a4dcf36429ef3f4124dd6c16d432d441bef461a1294",
+      "changed": true,
+      "proposedEl": "«Δεν ξέρω πολύ καλά πώς συνέλεγε τον χρυσό του ο κύριος Μοντεσιέ ούτε αν μπορούσε να τον συλλέγει όλον. Φαντάζομαι, άλλωστε, ότι οι συγκομιδές του θα ήταν λίγες, δεδομένης της πολυπλοκότητας των αναγκαίων συνθηκών. Πάντως, σίγουρα διέθετε τα μέσα που υπήρχαν ήδη, υδατοφράκτες, σωλήνες απορροής και λοιπά, τα οποία ο χρόνος δεν μου επέτρεψε να ξαναβρώ και να τελειοποιήσω. Το μόνο που κατάφερα ήταν να βρω το κόσκινο για να στήσω το φράγμα και, στη σοφίτα του αρχοντικού, αυτό που ονομάζουμε απόχη. Δώσ’ τη μου, Μπεσού. Είναι εκεί, καταγής, στη ρίζα αυτού του δέντρου.»"
+    },
+    {
+      "id": "chapter-14-125",
+      "sourceSha256": "3771e48ed1b7304f169b852c3c13a9369e2960462a002ae6af96525fc16b24b7",
+      "historicalGreekSha256": "3bd689b992855c9bd53b7008d71ddbbca32053fd6577116873dc3b5ef2fdb059",
+      "proposedGreekSha256": "43c4dc4783c496e1505270cb179d1320128137d88a71114108f9f6ac8530cfe7",
+      "changed": true,
+      "proposedEl": "Ήταν πράγματι μια απόχη με σιδερένιο στεφάνι και δίχτυ, αλλά δίχτυ μεταλλικό, με σχεδόν αόρατες οπές σαν εκείνα του κόσκινου."
+    },
+    {
+      "id": "chapter-14-126",
+      "sourceSha256": "43e44d20c6358799c9d29f84ea9491bcd88d71dacdb42cfe7f820eab0200069e",
+      "historicalGreekSha256": "581fb92802bb5744903f6e5ca674d3ab2ff54b112620cd1a9fcc9d3cbd1b7be6",
+      "proposedGreekSha256": "9695067bfe509b592c3d881e6ca580ac99b24ae1ae4eba4ebf6a3effeb90b301",
+      "changed": true,
+      "proposedEl": "«Μπεσού, δεν θα προτιμούσες να κατέβεις στο ποτάμι; Όχι; Τότε ψάρεψε, φίλε μου, και ξύσε τον βυθό, σε όλο το μήκος του κόσκινου που φράζει το νερό."
+    },
+    {
+      "id": "chapter-14-127",
+      "sourceSha256": "e1599eb682b9fb93f6ebf92c4d4ec7c7cf5628a539404b3d25d95d5b315fbebc",
+      "historicalGreekSha256": "c5587f83361ce1f491ac9d4556a51718cfdf7bbfaeefea1f1cb472ad30c77eea",
+      "proposedGreekSha256": "c5587f83361ce1f491ac9d4556a51718cfdf7bbfaeefea1f1cb472ad30c77eea",
+      "changed": false,
+      "proposedEl": "— Από την πλευρά της πηγής;"
+    },
+    {
+      "id": "chapter-14-128",
+      "sourceSha256": "44e66c27d3195911029f2dae15a9d6bbd2cffe9323943b108486c1819c3372ff",
+      "historicalGreekSha256": "4f7733f4f6dbbaa6711a6b0fcda1a282c0c27a36a43c3bfdb45997016f390a97",
+      "proposedGreekSha256": "39e68b134e12b62f58f5bfa6e263f4a4b88d651cb76cd8734b73cf7bf790ba44",
+      "changed": true,
+      "proposedEl": "— Ναι, σαν να είχε παρασύρει το ποτάμι, ρέοντας προς τη φυσική του κατεύθυνση, χρυσόσκονη που θα είχε κολλήσει στο κόσκινο.»"
+    },
+    {
+      "id": "chapter-14-129",
+      "sourceSha256": "5139187ec044bf613075b0faeffacd52b1d20d7326ac9a585a6f7bbdeaf650d3",
+      "historicalGreekSha256": "748c62d027eb327d9fed41feb711fddcb37ae7fbc223227f26eb8f5a3259c9b9",
+      "proposedGreekSha256": "748c62d027eb327d9fed41feb711fddcb37ae7fbc223227f26eb8f5a3259c9b9",
+      "changed": false,
+      "proposedEl": "Ο Μπεσού υπάκουσε. Το κοντάρι ήταν μακρύ. Πατώντας σε μια μεγάλη πέτρα της όχθης, μπορούσε να φτάσει στα τρία τέταρτα του πλάτους του ποταμού."
+    },
+    {
+      "id": "chapter-14-130",
+      "sourceSha256": "e881dbbec787481d6aebe54440531707ce2f582118bfe89d30fdcfd301e77c3e",
+      "historicalGreekSha256": "7caf88fe469f2ef287582353ef81297f7c94847342723b18122d7230b4560d87",
+      "proposedGreekSha256": "7caf88fe469f2ef287582353ef81297f7c94847342723b18122d7230b4560d87",
+      "changed": false,
+      "proposedEl": "Μόλις έφτασε εκεί, τράβηξε πίσω το δίχτυ, σέρνοντας το σιδερένιο στεφάνι στον πυθμένα."
+    },
+    {
+      "id": "chapter-14-131",
+      "sourceSha256": "ea4ff86dfeef006765441cc9e9b0bb8f0fe8046c2938b5818e40aa4fabefd6cf",
+      "historicalGreekSha256": "f1075ef6f840135a0cf887a43905df36e8495286c5c43c6eb197bfb277b04e69",
+      "proposedGreekSha256": "e8ade190c4b5e251bb1bd0cd2acb26c157fa7f420ebaf0311e1a2ef91901e771",
+      "changed": true,
+      "proposedEl": "Σώπαιναν όλοι. Η στιγμή ήταν βαρυσήμαντη. Ήταν άραγε σωστές οι προβλέψεις του Ραούλ; Ήταν πράγματι σ’ αυτή την κοίτη από ψιλό χαλίκι και υδρόβια φυτά που ο κύριος Μοντεσιέ είχε συλλέξει την πολύτιμη σκόνη του;"
+    },
+    {
+      "id": "chapter-14-132",
+      "sourceSha256": "f9967f2cec88709e7b24b46f00cdf51eacd91e64662d7d6e83cda0f9d4fba05a",
+      "historicalGreekSha256": "d96d5a775eb15c1cd2362f2ca6e90e9ec18012635fd39c45f208928be86424c6",
+      "proposedGreekSha256": "d96d5a775eb15c1cd2362f2ca6e90e9ec18012635fd39c45f208928be86424c6",
+      "changed": false,
+      "proposedEl": "Ο Μπεσού τελείωσε τη δουλειά του και σήκωσε την απόχη."
+    },
+    {
+      "id": "chapter-14-133",
+      "sourceSha256": "9ed295efae8cdd6c533e3cc4f2f0751244cd7bf41d2bc0fd56bc8ab6f68507fe",
+      "historicalGreekSha256": "2e16e69a8cb5d6c0f283bb90ba96a2b9edb20c77863b5ebb79004d0e11669d4e",
+      "proposedGreekSha256": "380055355d0da9cb074cc34c219fe5507dc0bd7ac169044bb53805e4ef71a3f5",
+      "changed": true,
+      "proposedEl": "Μέσα στο μεταλλικό δίχτυ υπήρχαν χαλίκια, υδρόβια φυτά, αλλά και σημεία που λαμπύριζαν. Ήταν σκόνη και μερικές ψηφίδες χρυσού."
+    },
+    {
+      "id": "chapter-15",
+      "sourceSha256": "13f92ba1dfac722f5838815e7ca31d2e45ae9965bcad6917466d7cf3f0eb17c9",
+      "historicalGreekSha256": "fc75f4cffd5db80a8e4ddbc86314815b80aa3811cad8117e95e1d9713e81f514",
+      "proposedGreekSha256": "fc75f4cffd5db80a8e4ddbc86314815b80aa3811cad8117e95e1d9713e81f514",
+      "changed": false,
+      "proposedEl": "Τα πλούτη του ανθύπατου"
+    },
+    {
+      "id": "chapter-15-001",
+      "sourceSha256": "cddc3895eb025399ffa7ea885ad307323375c0892660ee787d82992f75bfb23f",
+      "historicalGreekSha256": "93df7808650cf2d9fa4d32e4c7caf0eb79009a4ac6a98a56576f960dbfe3edce",
+      "proposedGreekSha256": "93df7808650cf2d9fa4d32e4c7caf0eb79009a4ac6a98a56576f960dbfe3edce",
+      "changed": false,
+      "proposedEl": "ΙΕ΄"
+    },
+    {
+      "id": "chapter-15-002",
+      "sourceSha256": "dd9c166b6d48faafdd3cdbf6c92fd20e6159ce2db25aa666adaf527506a14b3b",
+      "historicalGreekSha256": "27676db56f9d3d3f6e6205a87e838eb2b2edaa85dbc9e7b9f9fb7659fe88713d",
+      "proposedGreekSha256": "27676db56f9d3d3f6e6205a87e838eb2b2edaa85dbc9e7b9f9fb7659fe88713d",
+      "changed": false,
+      "proposedEl": "ΤΑ ΠΛΟΥΤΗ ΤΟΥ ΑΝΘΥΠΑΤΟΥ"
+    },
+    {
+      "id": "chapter-15-003",
+      "sourceSha256": "a063cb898728d95120d21e23d605bba18a29181a09a3ef0c0889342944bc2d17",
+      "historicalGreekSha256": "ed2c285200a0e3e038901b7841a93ec2051a7314cdc16569d413fc06ecd0dbda",
+      "proposedGreekSha256": "bbfdf1c8f5d794a9d9513d032c74d770ef4b9edf6eff501e8bc205633fffce8b",
+      "changed": true,
+      "proposedEl": "«Ορίστε, είπε ο Ραούλ μπαίνοντας στο σαλόνι του αρχοντικού, όπου ο υπηρέτης και η Σαρλότ, δεμένοι σε δύο καναπέδες μακριά ο ένας από τον άλλον, δεν έδειχναν να αισθάνονται και τόσο άνετα. Ορίστε, κύριε Άρνολντ, ένα μέρος από όσα σου υποσχέθηκα, αρκετό για να γεμίσει το μισό καπέλο σου. Για τα υπόλοιπα, δεν έχεις παρά να ξύσεις τον βυθό του ποταμού στο σημείο που θα σου δείξει ο φίλος σου ο Μπεσού, και θα γεμίσεις και τα μικρά χριστουγεννιάτικα τσόκαρά σου.»"
+    },
+    {
+      "id": "chapter-15-004",
+      "sourceSha256": "7306132a45504aae3a348d510e691959737cb6fccb7484cefbe42eb20759db6b",
+      "historicalGreekSha256": "18eb5579c757bab043796c51e128fa320f4c2cd9656bcfd214f149bda04eb809",
+      "proposedGreekSha256": "18eb5579c757bab043796c51e128fa320f4c2cd9656bcfd214f149bda04eb809",
+      "changed": false,
+      "proposedEl": "Τα μάτια του υπηρέτη άστραψαν. Φανταζόταν ήδη τον εαυτό του μόνο στο κτήμα, να συνεχίζει τις επικερδείς συγκομιδές, αφού κατείχε το μυστικό του κυρίου Μοντεσιέ."
+    },
+    {
+      "id": "chapter-15-005",
+      "sourceSha256": "6fe54ae27a052055f97ca077aee4822fee8863b53e1b373cbd83260fcf23f8a7",
+      "historicalGreekSha256": "7c2805818a876a85bfbb0732f18bc308372e5e03c5bd042d78bc94242685cf83",
+      "proposedGreekSha256": "4f30d3ee43f2fe36b95821d6a92914970236be9cca0223cd527017a9470a4424",
+      "changed": true,
+      "proposedEl": "«Μη χαίρεσαι υπερβολικά, είπε ο Ραούλ. Αύριο… απόψε… θα έχω στερέψει την πολύτιμη πηγή, και θα πρέπει να αρκεστείς στο δώρο που συμφωνήσαμε.»"
+    },
+    {
+      "id": "chapter-15-006",
+      "sourceSha256": "ec08309f879f244040c81ced119a47676478ec482a5a4dafcda4121f182b809e",
+      "historicalGreekSha256": "d5f22f834cc3977eb3935e8bddf9e538842a598bf55f8cec44d3e58f3faf997b",
+      "proposedGreekSha256": "d5f22f834cc3977eb3935e8bddf9e538842a598bf55f8cec44d3e58f3faf997b",
+      "changed": false,
+      "proposedEl": "Αποσύρθηκαν στα δωμάτιά τους για να αλλάξουν τα μουσκεμένα ρούχα τους. Το μεσημεριανό τούς έφερε πάλι κοντά. Ο Ραούλ μιλούσε εύθυμα για κάθε λογής πράγματα. Ο Μπεσού όμως, που καιγόταν να μάθει περισσότερα, τον βομβάρδιζε με ερωτήσεις."
+    },
+    {
+      "id": "chapter-15-007",
+      "sourceSha256": "a8bc33990237da04b159e0c6c042d685c21f0a03a94f3e64911d1f6289d9d300",
+      "historicalGreekSha256": "455a97f80f023e9b2f882a1a4dff3dc8960d73f97adacbafa5bef0cb52ead2ea",
+      "proposedGreekSha256": "207bc6393c91e7d801832bf1e4acdce8c3b29540fc1478e78a8b0aaf0324dabf",
+      "changed": true,
+      "proposedEl": "«Έτσι, τα γεγονότα φέρνουν στο φως μια διαπίστωση που μπορεί να συνοψιστεί σε λίγες λέξεις: το ποτάμι περιέχει χρυσό διαρκώς, αλλά σε απειροελάχιστες ποσότητες. Υπό την επίδραση ορισμένων στοιχείων και σε ορισμένες ημερομηνίες, μεταφέρει μεγαλύτερους κόκκους χρυσού που συσσωρεύονται κυρίως γύρω από τον πύργο. Έτσι δεν είναι;"
+    },
+    {
+      "id": "chapter-15-008",
+      "sourceSha256": "d6d06866bf38aad56b90003a7af06f967c2a7888190cf76f0acd20ec046a8764",
+      "historicalGreekSha256": "1b568554110c92cb49285a26c4df57811ced6393f2060ba95c0826cc5a54b622",
+      "proposedGreekSha256": "83390a1ab03042c417fe632672e8c6655f85c91d068572c938ae102d52da7b68",
+      "changed": true,
+      "proposedEl": "— Καθόλου, φίλε μου. Δεν κατάλαβες ούτε λέξη. Αυτή είναι η αρχική πεποίθηση των ιδιοκτητών του Μπαρ-ι-Βα, πεποίθηση που μεταδόθηκε στον Μοντεσιέ ή που ανακάλυψε ξανά ο ίδιος. Αυτή είναι η πεποίθηση του κυρίου Άρνολντ. Όταν όμως διαθέτεις δημιουργικό μυαλό, πράγμα που δεν συμβαίνει στη δική σου περίπτωση, δεν σταματάς στα μισά του δρόμου, αλλά προχωράς ως τα απώτατα όρια της αλήθειας. Εγώ λοιπόν διαθέτω τέτοιο μυαλό και είμαι ο πρώτος που δεν σταμάτησε στα μισά του δρόμου σ’ αυτή την υπόθεση. Ας προχωρήσουμε μαζί ως το τέλος, θέλεις, Μπεσού;»"
+    },
+    {
+      "id": "chapter-15-009",
+      "sourceSha256": "3a7a87775c4123b7370e42c58a011e9eedee5a6027eb4b35d5badafb65f58f3c",
+      "historicalGreekSha256": "dc06bf6165e776a9b154f3e31e521e220064dc801c2cf467b4a67926e5c7aad1",
+      "proposedGreekSha256": "dc06bf6165e776a9b154f3e31e521e220064dc801c2cf467b4a67926e5c7aad1",
+      "changed": false,
+      "proposedEl": "Ο Ραούλ έβγαλε από την τσέπη του ένα φύλλο χαρτί όπου ήταν γραμμένα τα ψηφία που είχε παρατάξει ο κύριος Μοντεσιέ και τα διάβασε μεγαλόφωνα:"
+    },
+    {
+      "id": "chapter-15-010",
+      "sourceSha256": "954c0a6dc263d304e98c9725e25575dbf5081c364fe762a40750c167cb495379",
+      "historicalGreekSha256": "f7eefb20757bdf0d73160280a64cbb7db8499e9a439d312cc23e74a9c5219c3e",
+      "proposedGreekSha256": "f7eefb20757bdf0d73160280a64cbb7db8499e9a439d312cc23e74a9c5219c3e",
+      "changed": false,
+      "proposedEl": "«3141516913141531011129121314"
+    },
+    {
+      "id": "chapter-15-011",
+      "sourceSha256": "110f2ec0d2fd5fee15a9de1108c4b7797ee616624f5405465918bd4577661b9e",
+      "historicalGreekSha256": "17a72fd7f58e6acccae741336fb1310f42f3d31864f6cec64edb4febb8a9f140",
+      "proposedGreekSha256": "17a72fd7f58e6acccae741336fb1310f42f3d31864f6cec64edb4febb8a9f140",
+      "changed": false,
+      "proposedEl": "«Αν εξετάσει κανείς προσεκτικά αυτό το έγγραφο, αντιλαμβάνεται — ο κύριος Γκερσέν και ο Άρνολντ χρειάστηκαν μήνες ολόκληρους για να το αντιληφθούν — ότι το ψηφίο ένα επανέρχεται κάθε δεύτερη θέση και ότι μπορούμε έτσι να σχηματίσουμε τέσσερις σειρές διψήφιων αριθμών, σε αύξουσα σειρά, που χωρίζονται δύο φορές από ένα 3 και δύο φορές από ένα 9. Αφαίρεσε αυτά τα ενδιάμεσα ψηφία και παίρνεις:"
+    },
+    {
+      "id": "chapter-15-012",
+      "sourceSha256": "4f4aa01e400daf91d35d0f1694381a470eaf39226ff02e16275446ec313828ec",
+      "historicalGreekSha256": "4d09ebf15265d30f514ef66c0b6fc18ab8e469047c6c4be076a629f1b21c8ab2",
+      "proposedGreekSha256": "4d09ebf15265d30f514ef66c0b6fc18ab8e469047c6c4be076a629f1b21c8ab2",
+      "changed": false,
+      "proposedEl": "«14.15.16.-13.14.15.-10.11.12.-12.13.14."
+    },
+    {
+      "id": "chapter-15-013",
+      "sourceSha256": "85808f042589dc5827fceb6c0216cf6cbfb922b54bcd537ca8c527cfa9e6f333",
+      "historicalGreekSha256": "fd7a6bb1fb679871a606ae9dec2e67b604a29aab27e5f1375fcecd20d0680577",
+      "proposedGreekSha256": "54fef392e5b0eb67d9d013c8752803ab71907892de57c67c14769bf6ba5c6600",
+      "changed": true,
+      "proposedEl": "«Πολύ φυσικά, ανάμεσα στις υποθέσεις που έρχονται στον νου, τείνει κανείς να πιστέψει πως αυτοί οι αριθμοί είναι ημερομηνίες και πως τα 3 και τα 9 που τις χωρίζουν αντιπροσωπεύουν συγκεκριμένους μήνες, τον Μάρτιο και τον Σεπτέμβριο. Αυτοί όμως ήταν οι μήνες κατά τους οποίους βρισκόταν τακτικά εδώ ο κύριος Μοντεσιέ. Κάθε χρόνο περνούσε μέρος του Μαρτίου στο Μπαρ-ι-Βα και κάθε χρόνο δεν έφευγε παρά στο δεύτερο δεκαπενθήμερο του Σεπτεμβρίου. Μπορούμε λοιπόν να δεχτούμε ότι, προτού αναχωρήσει, πριν από δύο χρόνια, ο κύριος Μοντεσιέ σημείωσε, για να τις θυμάται, τις τέσσερις επόμενες ομάδες ημερομηνιών κατά τις οποίες το ποτάμι θα έδινε ή θα μπορούσε να δώσει λίγο από τον χρυσό του, δηλαδή τις 14, 15 και 16 Μαρτίου και τις 13, 14 και 15 Σεπτεμβρίου του περασμένου έτους, τις 10, 11, 12 Μαρτίου και τις 12, 13 και 14 Σεπτεμβρίου του φετινού. Η 12η Σεπτεμβρίου ήταν χθες, η 13η είναι σήμερα, και πάνω σ’ αυτό ο κύριος Άρνολντ έχτισε ολόκληρο το σχέδιό του. Κατά τη γνώμη του, ο κύριος Μοντεσιέ, στηριζόμενος σε παλαιά δεδομένα, σε παραδόσεις αιώνων, ενεργούσε σε καθορισμένες ημερομηνίες, επαληθευμένες από την πείρα. Από τη στιγμή που συνέλεξε χρυσό σε μια συγκεκριμένη ημερομηνία και ξέρει ότι θα συλλέξει χρυσό στις ίδιες ημερομηνίες, ο Άρνολντ δεν αμφιβάλλει. Θα ενεργήσει κι αυτός με τη σειρά του»."
+    },
+    {
+      "id": "chapter-15-014",
+      "sourceSha256": "53ce6dbeb88faa433125a17a2da91f4caee36696c1ecb44ea80f2e8817fc5234",
+      "historicalGreekSha256": "f3f07ef79d465b679d74aad8b9d486dd6736e6e7b969ffb5453afb311f575f66",
+      "proposedGreekSha256": "f3f07ef79d465b679d74aad8b9d486dd6736e6e7b969ffb5453afb311f575f66",
+      "changed": false,
+      "proposedEl": "Ο Μπεσού παρατήρησε:"
+    },
+    {
+      "id": "chapter-15-015",
+      "sourceSha256": "e1c87a69cc98252a8b59b2f1776c145e015499edd4af3cc1ca4f327da0a20ef6",
+      "historicalGreekSha256": "ecb20fc13298814fea669078163e3e71eec306c36df71554c089366481d04364",
+      "proposedGreekSha256": "9c4b07ef2cd85cd73185d1e2cb7d501b5ad6aeb402a244304c9ac5861c5abc85",
+      "changed": true,
+      "proposedEl": "«Λοιπόν, ο Άρνολντ δεν έκανε λάθος. Οι ημερομηνίες που σημείωσε ο κύριος Μοντεσιέ είναι οι σωστές."
+    },
+    {
+      "id": "chapter-15-016",
+      "sourceSha256": "075944ffba04f2b1057c741711c2e9ba781799fb12b3e48e40e9e04f023eb4c9",
+      "historicalGreekSha256": "04469949e886431c47f04b58d50204b4f09108ea0c4ad2d662ca4de5645f4f18",
+      "proposedGreekSha256": "04469949e886431c47f04b58d50204b4f09108ea0c4ad2d662ca4de5645f4f18",
+      "changed": false,
+      "proposedEl": "— Γιατί είναι οι σωστές;"
+    },
+    {
+      "id": "chapter-15-017",
+      "sourceSha256": "c77d912546f427761ef833147084737b55da8274b6909e5d0ba75182f405cf62",
+      "historicalGreekSha256": "5dd1afe9d3bc87567d8d72a74ce7e20cb5ec153655201dacbd45139e3822bb87",
+      "proposedGreekSha256": "5dd1afe9d3bc87567d8d72a74ce7e20cb5ec153655201dacbd45139e3822bb87",
+      "changed": false,
+      "proposedEl": "— Για λόγους που αγνοώ."
+    },
+    {
+      "id": "chapter-15-018",
+      "sourceSha256": "97790a582e94ec85e104fd4ec7b9652db3869228ca2d46fb4ddb1eca80dcd23a",
+      "historicalGreekSha256": "0b6451ea046a7f8ee9e646ff2e98a3b4f7159830e367289bf4804aad70c3d99f",
+      "proposedGreekSha256": "0b6451ea046a7f8ee9e646ff2e98a3b4f7159830e367289bf4804aad70c3d99f",
+      "changed": false,
+      "proposedEl": "— Ανόητε! Για λόγους που ξέρεις όσο κι εγώ. Για λόγους που διαισθάνθηκα από την αρχή."
+    },
+    {
+      "id": "chapter-15-019",
+      "sourceSha256": "ef3c9e709025f08764ce39db6a5f5dfde5aa82a2df0a69ff67d41525e9ac9de9",
+      "historicalGreekSha256": "0f7e52d2cca009334d7abeca8a00abc0237b26f4713bb6dac2f2368687b939fd",
+      "proposedGreekSha256": "0f7e52d2cca009334d7abeca8a00abc0237b26f4713bb6dac2f2368687b939fd",
+      "changed": false,
+      "proposedEl": "— Ποιους;"
+    },
+    {
+      "id": "chapter-15-020",
+      "sourceSha256": "fbe57694728a8db6d12c806c82b8e8aa011efc7bd7dce9f16911fa24a43995fe",
+      "historicalGreekSha256": "9dfe1f83050db46e3e943e792ec77e685e8e75d4f82f4b78dc847afd84bfac75",
+      "proposedGreekSha256": "9dfe1f83050db46e3e943e792ec77e685e8e75d4f82f4b78dc847afd84bfac75",
+      "changed": false,
+      "proposedEl": "— Είναι οι ημερομηνίες των μεγάλων παλιρροιών, τρισανόητε. Είναι η εαρινή ισημερία και η φθινοπωρινή ισημερία. Δύο φορές τον χρόνο, το παλιρροϊκό κύμα ανεβαίνει τον Σηκουάνα με μεγαλύτερη βιαιότητα, πρωί και βράδυ, επί πολλές ημέρες. Πρόσθεσε σ’ αυτό ότι ορισμένες παλίρροιες της ισημερίας είναι ισχυρότερες από άλλες, ότι ο άνεμος μπορεί να αυξήσει ακόμη περισσότερο το μέγεθος του κύματος, και θα καταλάβεις πως, για να πετύχει κανείς, απαιτούνται ειδικές περιστάσεις που σπάνια παρουσιάζονται."
+    },
+    {
+      "id": "chapter-15-021",
+      "sourceSha256": "15bf8b9126f60fb6c3a0907f6763a38d369bd08ee1d80a9679a8f59f56834584",
+      "historicalGreekSha256": "9d59d927febd75df84ce39603e0da25becc914d3289d1e0eb6b874516718b3ed",
+      "proposedGreekSha256": "a46590b76dbce36ba2af973b1217c56acc97b44427f44be8a35debeba4255935",
+      "changed": true,
+      "proposedEl": "— Και όταν παρουσιάζονται, είπε ο Μπεσού, αφού το συλλογίστηκε καλά, τα ψήγματα χρυσού που επιπλέουν στο ποτάμι ή κείτονται σε κάποια κοιλότητα αναταράσσονται και αποτίθενται σε συγκεκριμένο, γνωστό σημείο.»"
+    },
+    {
+      "id": "chapter-15-022",
+      "sourceSha256": "26e3ec8e511b5a0f7772cb30fe39510817d4864fbc71359b6ebd020409cbf8a4",
+      "historicalGreekSha256": "c3d769ebe5c5b85904217465f32ddf26b6017c0daf6f4661467e04eece4185ce",
+      "proposedGreekSha256": "c3d769ebe5c5b85904217465f32ddf26b6017c0daf6f4661467e04eece4185ce",
+      "changed": false,
+      "proposedEl": "Ο Ραούλ χτύπησε το τραπέζι με τη γροθιά του."
+    },
+    {
+      "id": "chapter-15-023",
+      "sourceSha256": "0cb300108eb3a13ec39749dc387904a342de59930e56983d0f0bee5fb267b067",
+      "historicalGreekSha256": "d44f9ef55b254d0c58f68db36c303d62087e0b4c11418685799b6273cf6b75b8",
+      "proposedGreekSha256": "51836732a119656a9d3dd92fe3715d374c44f5e2df7ea9c7f01b6f61169d3732",
+      "changed": true,
+      "proposedEl": "«Όχι, όχι, χίλιες φορές όχι. Δεν είναι αυτό. Αυτό είναι το λάθος όσων γνώρισαν το μυστικό και επωφελήθηκαν από αυτό. Η αλήθεια βρίσκεται αλλού."
+    },
+    {
+      "id": "chapter-15-024",
+      "sourceSha256": "1d7883b3d4859b63381f86fb37e90ff823d46ab22363683d8991180f25596b0b",
+      "historicalGreekSha256": "fff40f6830c2ee43f8f4b08820fc5854a97ca3f6ca5fcfc630ee3ca89b9bbc70",
+      "proposedGreekSha256": "fff40f6830c2ee43f8f4b08820fc5854a97ca3f6ca5fcfc630ee3ca89b9bbc70",
+      "changed": false,
+      "proposedEl": "— Εξηγήσου."
+    }
+  ]
+}
