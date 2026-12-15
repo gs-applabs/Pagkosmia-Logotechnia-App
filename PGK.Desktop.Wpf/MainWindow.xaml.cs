@@ -83,8 +83,8 @@ public partial class MainWindow : Window
  void PrevPage(object s,RoutedEventArgs e){page=Math.Max(0,page-1);RefreshLibrary();}void NextPage(object s,RoutedEventArgs e){page++;RefreshLibrary();}
  void OpenSelected(object s,MouseButtonEventArgs e){if(Library.SelectedItem is ListBoxItem {Tag:Work w})Open(w);}
  void LibraryKey(object s,KeyEventArgs e){if(e.Key==Key.Enter&&Library.SelectedItem is ListBoxItem {Tag:Work w}){Open(w);e.Handled=true;}}
- void Open(Work w,int? index=null,string? blockId=null){try{if(current!=null)Remember();if(!sessions.TryGetValue(w.Id,out var sess)){if(sessions.Count>=MaxTabs){Status.Text="Όριο 12 ανοιχτών βιβλίων. Κλείστε μια καρτέλα.";return;}var blocks=repo.Read(w);if(blockId!=null&&!blocks.Any(b=>b.Id==blockId)){Status.Text="Η ενότητα δεν βρέθηκε στην τρέχουσα έκδοση.";return;}sess=new Session(w,blocks);if(state.Modes.TryGetValue(w.Id,out var savedMode))sess.Mode=savedMode;if(state.Positions.TryGetValue(w.Id,out var id)){int i=Array.FindIndex(blocks,b=>b.Id==id);if(i>=0)sess.Start=sess.Visible=i;}sessions[w.Id]=sess;Tabs.Items.Add(w);}
- if(blockId!=null){int resolved=Array.FindIndex(sess.Blocks,b=>b.Id==blockId);if(resolved<0){Status.Text="Η ενότητα δεν βρέθηκε στην τρέχουσα έκδοση.";return;}index=resolved;}
+ void Open(Work w,int? index=null,string? blockId=null){try{if(repo.Works.Count(candidate=>candidate.Id==w.Id)!=1){Status.Text="Αμφίσημη ταυτότητα έργου. Δεν άλλαξε η θέση ανάγνωσης.";return;}if(current!=null)Remember();if(!sessions.TryGetValue(w.Id,out var sess)){if(sessions.Count>=MaxTabs){Status.Text="Όριο 12 ανοιχτών βιβλίων. Κλείστε μια καρτέλα.";return;}var blocks=repo.Read(w);if(blockId!=null&&blocks.Count(b=>b.Id==blockId)!=1){Status.Text="Η ενότητα λείπει ή έχει αμφίσημη ταυτότητα στην τρέχουσα έκδοση.";return;}sess=new Session(w,blocks);if(state.Modes.TryGetValue(w.Id,out var savedMode))sess.Mode=savedMode;if(state.Positions.TryGetValue(w.Id,out var id)){int i=Array.FindIndex(blocks,b=>b.Id==id);if(i>=0&&blocks.Count(b=>b.Id==id)==1)sess.Start=sess.Visible=i;}sessions[w.Id]=sess;Tabs.Items.Add(w);}
+ if(blockId!=null){int resolved=Array.FindIndex(sess.Blocks,b=>b.Id==blockId);if(resolved<0||sess.Blocks.Count(b=>b.Id==blockId)!=1){Status.Text="Η ενότητα λείπει ή έχει αμφίσημη ταυτότητα στην τρέχουσα έκδοση.";return;}index=resolved;}
  current=sess;sess.Start=index??sess.Visible;state.History.Remove(w.Id);state.History.Insert(0,w.Id);if(state.History.Count>200)state.History.RemoveAt(200);Welcome.Visibility=Visibility.Collapsed;ReaderArea.Visibility=Visibility.Visible;updating=true;Tabs.SelectedItem=w;TitleText.Text=w.Title;Details.Text=$"{w.Author} · {w.Coverage} · {w.Status}";
  var modes=new List<string>();if(w.GreekBlocks>0)modes.Add("Νέα ελληνικά");if(w.OriginalBlocks>0)modes.Add("Πρωτότυπο");if(w.OriginalLanguage!="en"&&w.Languages.Contains("en"))modes.Add("English");if(w.GreekAligned>0)modes.Add("Πρωτότυπο + ΝΕ");if(w.OriginalLanguage!="en"&&sess.Blocks.Any(b=>b.Original.Length>0&&b.English.Length>0))modes.Add("Πρωτότυπο + EN");if(w.OriginalLanguage is not ("en" or "el")&&sess.Blocks.Any(b=>b.Original.Length>0&&b.Greek.Length>0&&b.English.Length>0))modes.Add("Τρίγλωσσο");Mode.ItemsSource=modes;Mode.SelectedItem=modes.Contains(sess.Mode)?sess.Mode:modes.FirstOrDefault();sess.Mode=Mode.SelectedItem as string??"";
  var toc=sess.Blocks.Select((b,i)=>(b,i)).Where(x=>x.b.Kind=="heading").Select(x=>new Anchor(x.i,Preferred(x.b))).ToList();if(toc.Count==0&&sess.Blocks.Length>0)toc.Add(new Anchor(0,"Αρχή κειμένου"));Toc.ItemsSource=toc;updating=false;Render();}catch(Exception ex){updating=false;Status.Text=ex.Message;}}
@@ -531,7 +531,7 @@ public partial class MainWindow : Window
   ["John Keats"]=new("Λονδίνο",51.51,-.13,"https://keatsfoundation.com/about-keats/"),
   ["Percy Bysshe Shelley"]=new("Χόρσαμ (περιοχή)",51.06,-.33,"https://poets.org/poet/percy-bysshe-shelley"),
   ["Edgar Allan Poe"]=new("Βοστώνη",42.36,-71.06,"https://www.poetryfoundation.org/articles/69390/the-philosophy-of-composition"),
-  ["Emily Dickinson"]=new("Άμχερστ",42.37,-72.52,"https://www.poetryfoundation.org/articles/162413/eternity-only-will-answer"),
+  ["Emily Dickinson"]=new("Άμχερστ",42.37,-72.52,"https://www.emilydickinsonmuseum.org/emily-dickinson/biography/emily-dickinson-her-childhood-and-youth-1830-1855/"),
   ["Franz Kafka"]=new("Πράγα",50.08,14.44,"https://kafkamuseum.cz/en/timeline"),
   ["Arthur Conan Doyle"]=new("Εδιμβούργο",55.95,-3.19,"https://www.english-heritage.org.uk/visit/blue-plaques/arthur-conan-doyle/"),
   ["Maurice Leblanc"]=new("Ρουέν",49.44,1.10,"https://catalogue.bnf.fr/ark%3A/12148/cb11911878f"),
@@ -563,6 +563,7 @@ public partial class MainWindow : Window
   System.Windows.Automation.AutomationProperties.SetLiveSetting(status,System.Windows.Automation.AutomationLiveSetting.Polite);
   var bottom=new StackPanel();DockPanel.SetDock(bottom,Dock.Bottom);root.Children.Add(bottom);
   var source=new TextBox{IsReadOnly=true,TextWrapping=TextWrapping.Wrap};bottom.Children.Add(source);
+  System.Windows.Automation.AutomationProperties.SetName(source,"Βιβλιογραφική πηγή επιλεγμένου τόπου");
   var map=new Button{Content="Άνοιγμα τόπου στο OpenStreetMap (διαδίκτυο)",IsEnabled=false};bottom.Children.Add(map);
   Views.App15IconMotion.SetButtonCaption(map,"Άνοιγμα τόπου στο OpenStreetMap (διαδίκτυο)","Document","M12,2 A10,10 0 1 0 12,22 A10,10 0 1 0 12,2 M2,12 H22 M12,2 V22","Accent");
   var grid=new Grid();grid.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(2,GridUnitType.Star)});grid.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(3,GridUnitType.Star)});
@@ -613,6 +614,7 @@ public partial class MainWindow : Window
   var open=new Button{Content="Στοιχεία έργου",Margin=new Thickness(0,6,0,0)};bottom.Children.Add(open);
   Views.App15IconMotion.SetButtonCaption(open,"Στοιχεία έργου","Book","M12,6 Q8,3 3,5 V19 Q8,17 12,20 Q16,17 21,19 V5 Q16,3 12,6 V20","Accent");
   var list=new ListBox{DisplayMemberPath="Caption",Margin=new Thickness(0,8,0,0)};root.Children.Add(list);dlg.Content=root;
+  System.Windows.Automation.AutomationProperties.SetName(list,"Έργα και λογοτεχνικό πλαίσιο");open.IsEnabled=false;
   void Refresh()
   {
    string selected=category.SelectedItem as string??"";
@@ -624,7 +626,7 @@ public partial class MainWindow : Window
    detail.Text="";source.Clear();
   }
   void Go(){if(list.SelectedItem is ContextWork15 row){dlg.Close();WorkDetails15(row.Work);}}
-  list.SelectionChanged+=(_,_)=>{var c=(list.SelectedItem as ContextWork15)?.Context;detail.Text=c==null?"Δεν υπάρχει τεκμηριωμένη συσχέτιση":c.Relation+": "+c.Movement+" · "+c.Region;source.Text=c?.Source??"";};
+  list.SelectionChanged+=(_,_)=>{open.IsEnabled=list.SelectedItem is ContextWork15;var c=(list.SelectedItem as ContextWork15)?.Context;detail.Text=c==null?"Δεν υπάρχει τεκμηριωμένη συσχέτιση":c.Relation+": "+c.Movement+" · "+c.Region;source.Text=c?.Source??"";};
   open.Click+=(_,_)=>Go();list.MouseDoubleClick+=(_,_)=>Go();list.KeyDown+=(_,e)=>{if(e.Key==Key.Enter){Go();e.Handled=true;}};
   filter.TextChanged+=(_,_)=>Refresh();category.SelectionChanged+=(_,_)=>Refresh();Refresh();dlg.ShowDialog();
  }
