@@ -409,32 +409,46 @@ public partial class MainWindow : Window
  }
  int PositionFor(Work w){if(!state.Positions.TryGetValue(w.Id,out var id))return 0;return Math.Max(0,Array.FindIndex(repo.Read(w),b=>b.Id==id));}
  Hit? ResolveHit(string workId,string blockId,string? note=null,string? hash=null){var w=repo.Works.FirstOrDefault(x=>x.Id==workId);if(w==null)return null;var blocks=repo.Read(w);int i=Array.FindIndex(blocks,b=>b.Id==blockId);if(i<0)return null;return new(w,i,(hash!=null&&hash!=ReaderState.Hash(blocks[i])?"[Το κείμενο άλλαξε] ":"")+(note??Excerpt(Preferred(blocks[i]))),blockId);}
- void ShowAnnotationAudit15()
+ async void ShowAnnotationAudit15()
  {
-  var rows=new List<string>();var works=repo.Works.ToDictionary(w=>w.Id,StringComparer.Ordinal);
   var refs=state.Notes.Select(n=>(n.Work,n.Block,Hash:(string?)n.Hash,Kind:"Σημείωση"))
    .Concat(state.Highlights.Select(n=>(n.Work,n.Block,Hash:(string?)n.Hash,Kind:"Επισήμανση")))
    .Concat(state.Positions.Select(p=>(Work:p.Key,Block:p.Value,Hash:(string?)null,Kind:"Θέση")))
-   .Concat(state.Bookmarks.Select(k=>{int i=k.IndexOf('|');return (Work:i<0?k:k[..i],Block:i<0?"":k[(i+1)..],Hash:(string?)null,Kind:"Σελιδοδείκτης");}));
-  int checkedCount=0,issues=0;
-  foreach(var group in refs.GroupBy(r=>r.Work))
-  {
-   Dictionary<string,Block>? blocks=null;string? reason=null;
-   if(!works.TryGetValue(group.Key,out var work))reason="Το έργο δεν υπάρχει στον κατάλογο";
-   else try{blocks=repo.Read(work).GroupBy(b=>b.Id).Where(g=>g.Count()==1).ToDictionary(g=>g.Key,g=>g.Single(),StringComparer.Ordinal);}
-   catch(Exception ex) when(ex is IOException or System.Text.Json.JsonException or UnauthorizedAccessException){reason="Το έργο δεν διαβάστηκε";}
-   foreach(var r in group)
-   {
-    checkedCount++;string? issue=reason;
-    if(issue==null){if(!blocks!.TryGetValue(r.Block,out var b))issue="Λείπει ή είναι διπλό το αναγνωριστικό";else if(r.Hash!=null&&r.Hash!=ReaderState.Hash(b))issue="Το κείμενο έχει αλλάξει";}
-    if(issue!=null){issues++;if(rows.Count<500)rows.Add($"{r.Kind} · {r.Work} / {r.Block} — {issue}");}
-   }
-  }
+   .Concat(state.Bookmarks.Where(k=>k!=null).Select(k=>{int i=k.IndexOf('|');return (Work:i<0?k:k[..i],Block:i<0?"":k[(i+1)..],Hash:(string?)null,Kind:"Σελιδοδείκτης");})).ToArray();
   var panel=new DockPanel{Margin=new Thickness(12)};
-  var label=new TextBlock{Text=$"{checkedCount} αναφορές · {issues} εκκρεμότητες (εμφάνιση έως 500). Καμία καταχώριση δεν διαγράφηκε ή μετακινήθηκε.",TextWrapping=TextWrapping.Wrap,Margin=new Thickness(4)};
+  var label=new TextBlock{Text="Έλεγχος αναφορών…",TextWrapping=TextWrapping.Wrap,Margin=new Thickness(4)};
   DockPanel.SetDock(label,Dock.Top);panel.Children.Add(label);
-  var list=new ListBox{ItemsSource=rows,Margin=new Thickness(4)};System.Windows.Automation.AutomationProperties.SetName(list,"Έλεγχος προσωπικών αναφορών");panel.Children.Add(list);
-  new Window{Owner=this,Title="Έλεγχος προσωπικών αναφορών",Width=800,Height=480,Content=panel,WindowStartupLocation=WindowStartupLocation.CenterOwner}.ShowDialog();
+  var cancel=new Button{Content="Διακοπή"};DockPanel.SetDock(cancel,Dock.Bottom);panel.Children.Add(cancel);
+  var list=new ListBox{Margin=new Thickness(4)};System.Windows.Automation.AutomationProperties.SetName(list,"Έλεγχος προσωπικών αναφορών");panel.Children.Add(list);
+  var dialog=new Window{Owner=this,Title="Έλεγχος προσωπικών αναφορών",Width=800,Height=480,Content=panel,WindowStartupLocation=WindowStartupLocation.CenterOwner};
+  using var cts=new CancellationTokenSource();bool closed=false;
+  EventHandler onClosed=(_,_)=>{closed=true;cts.Cancel();};dialog.Closed+=onClosed;cancel.Click+=(_,_)=>cts.Cancel();dialog.Show();
+  try
+  {
+   var result=await Task.Run(()=>{
+    var local=repo.Fork();var works=local.Works.GroupBy(w=>w.Id).Where(g=>g.Count()==1).ToDictionary(g=>g.Key,g=>g.Single(),StringComparer.Ordinal);
+    var rows=new List<string>();int checkedCount=0,issues=0;
+    foreach(var group in refs.GroupBy(r=>r.Work))
+    {
+     cts.Token.ThrowIfCancellationRequested();
+     Dictionary<string,Block>? blocks=null;string? reason=null;
+     if(!works.TryGetValue(group.Key,out var work))reason="Λείπει ή είναι διπλό το έργο";
+     else try{blocks=local.Read(work).GroupBy(b=>b.Id).Where(g=>g.Count()==1).ToDictionary(g=>g.Key,g=>g.Single(),StringComparer.Ordinal);}
+     catch(Exception ex) when(ex is IOException or System.Text.Json.JsonException or UnauthorizedAccessException or InvalidOperationException){reason="Το έργο δεν διαβάστηκε";}
+     foreach(var r in group)
+     {
+      cts.Token.ThrowIfCancellationRequested();checkedCount++;string? issue=reason;
+      if(issue==null){if(!blocks!.TryGetValue(r.Block??"",out var b))issue="Λείπει ή είναι διπλό το αναγνωριστικό";else if(r.Hash!=null&&r.Hash!=ReaderState.Hash(b))issue="Το κείμενο έχει αλλάξει";}
+      if(issue!=null){issues++;if(rows.Count<500)rows.Add($"{r.Kind} · {r.Work} / {r.Block} — {issue}");}
+     }
+    }
+    return (Rows:rows,Checked:checkedCount,Issues:issues);
+   },cts.Token);
+   if(!closed){list.ItemsSource=result.Rows;label.Text=$"{result.Checked} αναφορές · {result.Issues} εκκρεμότητες (εμφάνιση έως 500). Καμία καταχώριση δεν διαγράφηκε ή μετακινήθηκε.";}
+  }
+  catch(OperationCanceledException){if(!closed)label.Text="Ο έλεγχος ακυρώθηκε.";}
+  catch(Exception ex){if(!closed)label.Text="Αποτυχία ελέγχου: "+ex.Message;}
+  finally{dialog.Closed-=onClosed;cancel.IsEnabled=false;}
  }
  void HelpClick(object s,RoutedEventArgs e)=>MessageBox.Show("1.5.0 ALPHA · UI/UX preview\nF11: εστίαση (Esc: έξοδος) · Ctrl+F: αναζήτηση · Enter: σε όλα τα κείμενα\nCtrl+Shift+F / F3: εύρεση στο έργο · Ctrl+Page Up/Down: προηγούμενο/επόμενο\nCtrl+T: περιεχόμενα · Ctrl+D: αγαπημένο · Ctrl+B: σελιδοδείκτης · Ctrl+W: κλείσιμο\nCtrl + / −: μέγεθος γραμμάτων\nΔιπλό κλικ: άνοιγμα έργου\nΔεξί κλικ σε παράγραφο: σημείωση/σελιδοδείκτης\nΟι παλαιές εξαγωγές δεν έχουν ανανεωθεί.\nΔεν έχει πιστοποιηθεί η τελική εκδοτική διάταξη.","Βοήθεια");
  void PreviewClick(object s,RoutedEventArgs e){if(current is not Session c||c.Blocks.Length==0)return;try{new A5Preview(this,repo,new Edition(c.Work,c.Blocks,c.Mode)).ShowDialog();}catch(Exception ex){Status.Text=ex.Message;}}
@@ -494,6 +508,19 @@ public partial class MainWindow : Window
   if(FilterHits(testHits,"αρετη φιλια").Single().Index!=0||FilterHits(testHits,"ανυπαρκτο").Length!=0||FilterHits(testHits,"").Length!=2)
    throw new InvalidOperationException("Result filter regression");
   var modes=Mode.Items.OfType<string>().ToArray();foreach(var mode in modes){Mode.SelectedItem=mode;UpdateLayout();if(current!.Mode!=mode||Reading.Children.Count==0)throw new InvalidOperationException("Reading mode failed: "+mode);}
+  var oldWidth=Width;var oldHeight=Height;var oldFocus=focus;
+  try
+  {
+   focus=true;LibraryPanel.Visibility=Visibility.Collapsed;Width=Math.Max(MinWidth,1000);Height=Math.Max(MinHeight,650);UpdateLayout15(Width);UpdateLayout();
+   foreach(var mode in modes.Where(m=>m.StartsWith("Πρωτότυπο +",StringComparison.Ordinal)||m=="Τρίγλωσσο"))
+   {
+    Mode.SelectedItem=mode;UpdateLayout();
+    var grid=Reading.Children.OfType<Border>().Select(b=>b.Child).OfType<Grid>().FirstOrDefault();
+    int expected=mode=="Τρίγλωσσο"?3:2;
+    if(grid==null||grid.ColumnDefinitions.Count!=expected||grid.ColumnDefinitions.Any(c=>c.ActualWidth<35)||ReaderScroll.ActualHeight<150)throw new InvalidOperationException("Reader layout clipped: "+mode);
+   }
+  }
+  finally{Width=oldWidth;Height=oldHeight;focus=oldFocus;LibraryPanel.Visibility=focus?Visibility.Collapsed:Visibility.Visible;UpdateLayout15(ActualWidth);UpdateLayout();}
   if(Tabs.Items.Count!=1)throw new InvalidOperationException("Reader tab failed");
   FavoriteClick(this,new RoutedEventArgs());BookmarkClick(this,new RoutedEventArgs());var block=s.Blocks[s.Visible];
   state.Journal.Add(new ReadingJournalEntry("ci-journal",w.Id,w.Title,DateTimeOffset.UtcNow,"CI journal note"));
