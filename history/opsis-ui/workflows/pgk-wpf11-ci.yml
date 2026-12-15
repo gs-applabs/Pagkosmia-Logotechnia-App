@@ -1,0 +1,119 @@
+name: PGK R68 Windows reader and export QA (2 real works)
+on:
+  push:
+    branches: [ci/pgk-wpf11-r67]
+    paths: ['pgk-ci/**', '.github/workflows/pgk-wpf11-ci.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.x'
+      - name: Reconstruct exact R67 source
+        shell: pwsh
+        run: |
+          $zip = Join-Path $pwd 'pgk-code.zip'
+          [IO.File]::WriteAllBytes($zip, [Convert]::FromBase64String((Get-Content pgk-ci/R67.b64 -Raw)))
+          if ((Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant() -ne '76a89836b1f9150bd458525a28c55a2d780a3aebb78b65c4eed8961e184090a0') { throw 'Source hash mismatch' }
+          Expand-Archive $zip -DestinationPath pgk-build
+      - name: Apply two verified compiler fixes (R68)
+        shell: pwsh
+        run: |
+          $dir = 'pgk-build/Wpf/PGK.Desktop.Wpf'
+          $xaml = Join-Path $dir 'MainWindow.xaml'
+          $cs = Join-Path $dir 'MainWindow.xaml.cs'
+          $edition = Join-Path $dir 'EditionExport.cs'
+          $x = [IO.File]::ReadAllText($xaml)
+          if (!$x.Contains('x:Name="Language"')) { throw 'Expected XAML field missing' }
+          [IO.File]::WriteAllText($xaml, $x.Replace('x:Name="Language"', 'x:Name="LanguageFilter"'))
+          $c = [IO.File]::ReadAllText($cs)
+          [IO.File]::WriteAllText($cs, [regex]::Replace($c, '\bLanguage\b', 'LanguageFilter'))
+          $e = [IO.File]::ReadAllText($edition)
+          $start = $e.IndexOf('int first=body.Count;')
+          $end = $e.IndexOf('continue;', $start)
+          if ($start -lt 0 -or $end -lt $start) { throw 'Expected Word group missing' }
+          $block = $e.Substring($start, $end-$start)
+          $fixed = [regex]::Replace($block, '\bfirst\b', 'groupStart')
+          [IO.File]::WriteAllText($edition, $e.Substring(0,$start)+$fixed+$e.Substring($end))
+      - name: Build and publish self-contained executable
+        shell: pwsh
+        run: |
+          $p = 'pgk-build/Wpf/PGK.Desktop.Wpf/PGK.Desktop.Wpf.csproj'
+          dotnet --info
+          dotnet build $p -c Release -warnaserror
+          if ($LASTEXITCODE -ne 0) { throw 'Build failed' }
+          dotnet publish $p -c Release -r win-x64 --self-contained true -warnaserror -o pgk-dist
+          if ($LASTEXITCODE -ne 0) { throw 'Publish failed' }
+          if (!(Test-Path pgk-dist/PGK.Desktop.Wpf.exe)) { throw 'Missing EXE' }
+      - name: Windows runtime state recovery smoke (no corpus)
+        shell: pwsh
+        run: |
+          $exe = Join-Path (Resolve-Path pgk-dist) 'PGK.Desktop.Wpf.exe'
+          $p = Start-Process $exe -ArgumentList '--verify-state' -PassThru -RedirectStandardError state-error.txt
+          if (!$p.WaitForExit(60000)) { Stop-Process -Id $p.Id -Force; throw 'State smoke timed out' }
+          $p.WaitForExit()
+          Get-Content state-error.txt
+          if ($p.ExitCode -ne 0) { throw "State smoke failed: $($p.ExitCode)" }
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Load two real works with reduced test artwork
+        shell: pwsh
+        run: |
+          [IO.File]::WriteAllBytes("$pwd/pgk-fixture.zip", [Convert]::FromBase64String((Get-Content pgk-ci/R68-fixture.b64 -Raw)))
+          if ((Get-FileHash pgk-fixture.zip -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'e966f7179daff549bd95b80f8e2bb0f4316a8397d3a62dbb8f7254da70c21071') { throw 'Fixture hash mismatch' }
+          Expand-Archive pgk-fixture.zip -DestinationPath pgk-fixture
+          Copy-Item pgk-fixture/Corpus pgk-dist/Corpus -Recurse
+          python -m pip install pypdf==5.4.0
+          if ($LASTEXITCODE -ne 0) { throw 'Python dependencies failed' }
+      - name: Execute actual reader and edition tests
+        shell: pwsh
+        run: |
+          $exe = Join-Path (Resolve-Path pgk-dist) 'PGK.Desktop.Wpf.exe'
+          New-Item -ItemType Directory -Path pgk-qa,pgk-exports -Force | Out-Null
+          $out = (Resolve-Path pgk-exports).Path
+          $qa = (Resolve-Path pgk-qa).Path
+          function Verify([string]$name,[string[]]$arguments) {
+            $p = Start-Process $exe -ArgumentList $arguments -PassThru -RedirectStandardError "$qa/$name.stderr.txt" -RedirectStandardOutput "$qa/$name.stdout.txt"
+            if (!$p.WaitForExit(300000)) { Stop-Process -Id $p.Id -Force; throw "$name timeout" }
+            $p.WaitForExit()
+            Get-Content "$qa/$name.stderr.txt"
+            if ($p.ExitCode -ne 0) { throw "$name failed: $($p.ExitCode)" }
+            Write-Host "PASS $name"
+          }
+          Verify corpus @('--verify-corpus')
+          Verify reader @('--verify-reader')
+          Verify performance @('--verify-performance',('"' + $qa + '"'))
+          Verify exports @('--verify-exports',('"' + $out + '"'))
+          python pgk-fixture/qa/tools/verify_exports.py $out
+          if ($LASTEXITCODE -ne 0) { throw 'EPUB/Word/HTML/TXT validation failed' }
+          python pgk-fixture/qa/tools/verify_pdf.py $out
+          if ($LASTEXITCODE -ne 0) { throw 'PDF validation failed' }
+      - name: Compile sample installer (NOT production library)
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (!(Test-Path $iscc)) { choco install innosetup -y --no-progress; if ($LASTEXITCODE -ne 0) { throw 'Inno install failed' } }
+          $pub = (Resolve-Path pgk-dist).Path
+          & $iscc "/DPublishDir=$pub" '/FPGK-R68-QA-TWO-WORKS-NOT-RELEASE' pgk-fixture/qa/installer.iss
+          if ($LASTEXITCODE -ne 0) { throw 'Inno compile failed' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: PGK-R68-TWO-WORKS-QA-EVIDENCE
+          path: |
+            pgk-qa/
+            pgk-exports/
+            pgk-fixture/qa/installer-output/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PGK-R68-WINDOWS-x64-TWO-WORKS-QA-ONLY
+          path: pgk-dist/
+          retention-days: 3

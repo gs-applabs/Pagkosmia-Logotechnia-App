@@ -1,0 +1,65 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <AssemblyName>PGK.Desktop.Wpf</AssemblyName>
+    <RootNamespace>PGK.Desktop.Wpf</RootNamespace>
+    <Version>0.8.0-beta</Version>
+    <AssemblyVersion>0.8.0.76</AssemblyVersion>
+    <FileVersion>0.8.0.76</FileVersion>
+    <Product>Παγκόσμια Λογοτεχνία BETA</Product>
+    <Company>GS App Labs</Company>
+    <ApplicationIcon>Resources\pagkosmia-logotechnia.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Resources\pagkosmia-logotechnia.ico" />
+  </ItemGroup>
+  <!-- Installer intro: the player page lives here, the approved video is pinned in tools/intro. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
+    <None Include="Intro\**\*" Link="assets\intro\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Import Project="..\tools\intro\IntroAssets.targets" />
+  <!-- The offline library is data, not source: see tools/import_release_data.py. -->
+  <ItemGroup>
+    <Content Include="Data\Corpus\**\*" Link="Corpus\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <!-- Direct IDE builds use the same checked-in recovery data as the full release builder.
+       Production staging materializes it into the books and excludes this duplicate payload. -->
+  <ItemGroup>
+    <_PGKRecovery Include="..\data\translation-recovery\R*.json" />
+  </ItemGroup>
+  <ItemGroup Condition="'@(_PGKRecovery)' != '' And '$(PGKCorpusMaterialized)' != 'true' And !Exists('Data\Corpus\CI-FIXTURE.txt')">
+    <Content Include="@(_PGKRecovery)" Link="Corpus\TranslationUpdates\%(Filename)%(Extension)" CopyToOutputDirectory="Always" CopyToPublishDirectory="Always" />
+    <Content Include="..\data\github-translation-sync.json" Link="Corpus\TranslationUpdates\checkpoint.json" CopyToOutputDirectory="Always" CopyToPublishDirectory="Always" />
+  </ItemGroup>
+  <Target Name="RequireCorpus" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('Data\Corpus\wpf-index.json')" Text="Missing Data\Corpus. Run tools/import_release_data.py (real library) or tests/make_ci_fixture.py (CI only)." />
+  </Target>
+  <PropertyGroup>
+    <OpsisWpfDll Condition="'$(OpsisWpfDll)' == ''">$(MSBuildProjectDirectory)/libs/Opsis.UI.Wpf.dll</OpsisWpfDll>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Opsis.UI.Wpf"><HintPath>$(OpsisWpfDll)</HintPath><Private>true</Private></Reference>
+  </ItemGroup>
+  <Target Name="RequireOpsisWpf061" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(OpsisWpfDll)')" Text="Supply the certified .NET 11 Opsis.UI.Wpf 0.6.1 DLL using -p:OpsisWpfDll=path. No WinForms or .NET 10 DLL substitution." />
+    <GetFileHash Files="$(OpsisWpfDll)" Algorithm="SHA256"><Output TaskParameter="Hash" PropertyName="_OpsisWpfActualHash"/></GetFileHash>
+    <Error Condition="'$(OpsisWpfCertification)' != 'true' And '$(OpsisWpfExpectedSha256)' != ''" Text="An alternative hash is allowed only in explicit candidate certification mode." />
+    <Error Condition="'$(OpsisWpfCertification)' == 'true' And '$(GITHUB_ACTIONS)' != 'true'" Text="Candidate certification requires GitHub Actions." />
+    <Error Condition="'$(OpsisWpfCertification)' == 'true' And !$([System.Text.RegularExpressions.Regex]::IsMatch('$(OpsisWpfExpectedSha256)', '^[A-Fa-f0-9]{64}$'))" Text="Candidate certification requires a valid expected SHA256." />
+    <Error Condition="'$(OpsisWpfCertification)' != 'true' And '$(_OpsisWpfActualHash)' != '7DBA792BC8721780EF1F405CE485A4E7798D7AE316D3DFBFE58B5049A9C086AB'" Text="WPF binary differs from the pinned 0.6.1 package." />
+    <Error Condition="'$(OpsisWpfCertification)' == 'true' And '$(_OpsisWpfActualHash)' != '$(OpsisWpfExpectedSha256)'" Text="WPF binary differs from the verified CI candidate." />
+    <GetAssemblyIdentity AssemblyFiles="$(OpsisWpfDll)"><Output TaskParameter="Assemblies" ItemName="_OpsisWpfIdentity"/></GetAssemblyIdentity>
+    <Error Condition="'%(_OpsisWpfIdentity.Name)' != 'Opsis.UI.Wpf' Or '%(_OpsisWpfIdentity.Version)' != '0.6.1.0'" Text="Wrong WPF assembly identity." />
+  </Target>
+  <Target Name="RejectUnpromotedWpfCandidatePublish" BeforeTargets="PrepareForPublish" Condition="'$(OpsisWpfCertification)' == 'true'">
+    <Error Text="Candidate certification builds cannot be published. Promote the verified DLL and update the production pin first." />
+  </Target>
+</Project>

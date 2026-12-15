@@ -1,0 +1,71 @@
+name: PGK R68 full payload installer
+on:
+  push:
+    branches: [ci/pgk-wpf11-r67]
+    paths: ['pgk-installer/**','.github/workflows/pgk-installer.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  installer:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: PGK-R68-WINDOWS-x64-TWO-WORKS-QA-ONLY
+          run-id: 45615038466
+          github-token: ${{ github.token }}
+          path: qa-app
+      - name: Compile production payload installer
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (!(Test-Path $iscc)) { choco install innosetup -y --no-progress; if ($LASTEXITCODE -ne 0) { throw 'Inno setup unavailable' } }
+          & $iscc pgk-installer/setup.iss
+          if ($LASTEXITCODE -ne 0) { throw 'Production compile failed' }
+          Get-FileHash pgk-installer/installer-output/*.exe -Algorithm SHA256
+      - name: Compile and exercise identical installer with real two-work test payload
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          Compress-Archive -Path qa-app/* -DestinationPath qa-payload.zip
+          $hash=(Get-FileHash qa-payload.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          $size=(Get-ChildItem qa-app -Recurse -File | Measure-Object Length -Sum).Sum
+          $bytes=[IO.File]::ReadAllBytes((Resolve-Path qa-payload.zip))
+          $mid=[int][Math]::Floor($bytes.Length/2)
+          $folder=New-Item -ItemType Directory -Path qa-install-input
+          [IO.File]::WriteAllBytes((Join-Path $folder.FullName 'PGK-R68-Portable.part01'), [byte[]]$bytes[0..($mid-1)])
+          [IO.File]::WriteAllBytes((Join-Path $folder.FullName 'PGK-R68-Portable.part02'), [byte[]]$bytes[$mid..($bytes.Length-1)])
+          # Validate exactly the two test parts with the same Windows PowerShell engine used by setup.
+          $stage=Join-Path $pwd 'preflight-payload'
+          & "$env:WINDIR/System32/WindowsPowerShell/v1.0/powershell.exe" -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File pgk-installer/assemble-payload.ps1 -Source $folder.FullName -Stage $stage -ExpectedHash $hash -Count 2
+          if($LASTEXITCODE -ne 0){Get-Content pgk-install-error.txt -ErrorAction SilentlyContinue;throw 'Payload preflight failed'}
+          Remove-Item -LiteralPath $stage -Recurse -Force
+          & $iscc "/DPayloadHash=$hash" "/DPayloadCount=2" "/DPayloadSize=$size" "/DBuildName=PGK-QA-Installer" "/DAppIdentity=PGK.WPF.InstallQA" pgk-installer/setup.iss
+          if ($LASTEXITCODE -ne 0) { throw 'Test compile failed' }
+          Copy-Item pgk-installer/installer-output/PGK-QA-Installer.exe qa-install-input/
+          $dest=Join-Path $pwd 'qa-installed'
+          $log=Join-Path $pwd 'qa-install.log'
+          $exe=Join-Path $folder.FullName 'PGK-QA-Installer.exe'
+          $p=Start-Process $exe -ArgumentList @('/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART',('/DIR="'+$dest+'"'),('/LOG="'+$log+'"')) -Wait -PassThru
+          if($p.ExitCode -ne 0){Get-Content $log -Tail 50;throw "Install failed: $($p.ExitCode)"}
+          $p=Start-Process (Join-Path $dest 'PGK.Desktop.Wpf.exe') -ArgumentList '--verify-corpus' -Wait -PassThru
+          if($p.ExitCode -ne 0){throw 'Installed corpus verification failed'}
+          $p=Start-Process (Join-Path $dest 'unins000.exe') -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait -PassThru
+          if($p.ExitCode -ne 0){throw 'Uninstall failed'}
+          if(Test-Path (Join-Path $dest 'PGK.Desktop.Wpf.exe')){throw 'Uninstall left executable'}
+          Write-Host 'PASS install, corpus verify and uninstall with test payload'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PGK-R68-FULL-PAYLOAD-SETUP
+          path: pgk-installer/installer-output/PGK-0.8.0-WPF-R68-Setup-x64.exe
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: PGK-R68-SETUP-QA-LOG
+          path: qa-install.log
+          if-no-files-found: warn
