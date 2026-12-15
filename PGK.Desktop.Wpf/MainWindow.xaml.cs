@@ -305,9 +305,14 @@ public partial class MainWindow : Window
  {
   if(HeaderBrand15==null||HeaderActions15==null||LibraryColumn==null||TocColumn==null)return;
   bool compact=width<1140;
-  Grid.SetColumnSpan(HeaderBrand15,compact?2:1);Grid.SetRow(HeaderActions15,compact?2:0);Grid.SetColumn(HeaderActions15,compact?0:1);Grid.SetColumnSpan(HeaderActions15,compact?2:1);
-  HeaderActions15.HorizontalAlignment=compact?HorizontalAlignment.Left:HorizontalAlignment.Right;
-  HeaderActions15.Margin=compact?new Thickness(0,5,0,0):new Thickness(0);
+  // In focused reading, recover the catalogue header's third row without hiding commands.
+  bool stacked=compact&&!focus;
+  Grid.SetColumnSpan(HeaderBrand15,stacked?2:1);Grid.SetRow(HeaderActions15,stacked?2:0);Grid.SetColumn(HeaderActions15,stacked?0:1);Grid.SetColumnSpan(HeaderActions15,stacked?2:1);
+  HeaderActions15.HorizontalAlignment=stacked?HorizontalAlignment.Left:HorizontalAlignment.Right;
+  HeaderActions15.Margin=stacked?new Thickness(0,5,0,0):new Thickness(0);
+  BrandText.Visibility=compact&&focus?Visibility.Collapsed:Visibility.Visible;
+  if(compact&&focus)System.Windows.Automation.AutomationProperties.SetName(HeaderBrand15,"Παγκόσμια Λογοτεχνία");
+  else System.Windows.Automation.AutomationProperties.SetName(HeaderBrand15,"Παγκόσμια Λογοτεχνία — ψηφιακή βιβλιοθήκη");
   double library=focus?0:width<1240?344:404;
   LibraryColumn.Width=new GridLength(library);
   bool showToc=tocOverride15??(width-library>=840);
@@ -514,16 +519,17 @@ public partial class MainWindow : Window
  }
  internal void VerifyApp15Chrome()
  {
-  var width=ActualWidth;var paper=state.ReaderPaperMode;var reduced=state.ReduceMotion;var toc=tocOverride15;
+  var width=ActualWidth;var paper=state.ReaderPaperMode;var reduced=state.ReduceMotion;var toc=tocOverride15;var wasFocused=focus;
   try
   {
-   UpdateLayout15(1450);if(Grid.GetRow(HeaderActions15)!=0||Grid.GetColumn(HeaderActions15)!=1)throw new InvalidOperationException("Wide header");
+   focus=false;UpdateLayout15(1450);if(Grid.GetRow(HeaderActions15)!=0||Grid.GetColumn(HeaderActions15)!=1)throw new InvalidOperationException("Wide header");
    UpdateLayout15(1000);if(Grid.GetRow(HeaderActions15)!=2||Grid.GetColumnSpan(HeaderActions15)!=2)throw new InvalidOperationException("Compact header");
+   focus=true;UpdateLayout15(1000);if(Grid.GetRow(HeaderActions15)!=0||BrandText.Visibility!=Visibility.Collapsed)throw new InvalidOperationException("Compact focus header must recover reading space");
    state.ReaderPaperMode=3;state.ReduceMotion=true;ApplyTheme();
    var expected=ThemePalette.Named(state.Theme).ReaderColors(3);
    if(Application.Current.Resources["ReaderPaper"] is not SolidColorBrush brush||brush.Color!=(Color)ColorConverter.ConvertFromString(expected.Paper)||!Views.App15IconMotion.UserReduced)throw new InvalidOperationException("Reader appearance");
   }
-  finally{state.ReaderPaperMode=paper;state.ReduceMotion=reduced;tocOverride15=toc;ApplyTheme();UpdateLayout15(width);}
+  finally{focus=wasFocused;state.ReaderPaperMode=paper;state.ReduceMotion=reduced;tocOverride15=toc;ApplyTheme();UpdateLayout15(width);}
  }
  internal string VerifyReaderFeatures(Work w)
  {
