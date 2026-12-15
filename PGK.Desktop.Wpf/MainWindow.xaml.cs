@@ -96,6 +96,25 @@ public partial class MainWindow : Window
  void TocChanged(object s,SelectionChangedEventArgs e){if(!updating&&current!=null&&Toc.SelectedItem is Anchor a){current.Start=a.Index;Render();}}
  void PrevSection(object s,RoutedEventArgs e){if(current!=null){current.Start=Math.Max(0,current.Start-ReaderPage);Render();}}
  void NextSection(object s,RoutedEventArgs e){if(current!=null&&current.Start+ReaderPage<current.Blocks.Length){current.Start+=ReaderPage;Render();}}
+ void JumpReader15(object sender,RoutedEventArgs e)
+ {
+  if(current is not {Blocks.Length:>0} session)return;
+  var dialog=new Window{Owner=this,Title="Μετάβαση σε θέση ανάγνωσης",Width=390,SizeToContent=SizeToContent.Height,ResizeMode=ResizeMode.NoResize,WindowStartupLocation=WindowStartupLocation.CenterOwner};
+  dialog.SetResourceReference(BackgroundProperty,"Shell");dialog.SetResourceReference(ForegroundProperty,"Ink");
+  var panel=new StackPanel{Margin=new Thickness(18)};
+  panel.Children.Add(new TextBlock{Text=$"Ενότητα 1–{session.Blocks.Length:N0} · τρέχουσα {session.Visible+1:N0}",TextWrapping=TextWrapping.Wrap});
+  var input=new TextBox{Text=(session.Visible+1).ToString(System.Globalization.CultureInfo.InvariantCulture),MaxLength=10,Margin=new Thickness(0,10,0,8)};
+  System.Windows.Automation.AutomationProperties.SetName(input,"Αριθμός ενότητας ανάγνωσης");panel.Children.Add(input);
+  var status=new TextBlock{TextWrapping=TextWrapping.Wrap};System.Windows.Automation.AutomationProperties.SetLiveSetting(status,System.Windows.Automation.AutomationLiveSetting.Polite);panel.Children.Add(status);
+  var row=new StackPanel{Orientation=Orientation.Horizontal,HorizontalAlignment=HorizontalAlignment.Right};
+  var cancel=new Button{Content="Ακύρωση",IsCancel=true};var go=new Button{IsDefault=true};
+  Views.App15IconMotion.SetButtonCaption(go,"Μετάβαση","Next","M9,4 L17,12 L9,20","Accent");
+  row.Children.Add(cancel);row.Children.Add(go);panel.Children.Add(row);dialog.Content=panel;
+  int target=0;
+  go.Click+=(_,_)=>{if(!int.TryParse(input.Text,out int n)||n<1||n>session.Blocks.Length){status.Text="Εισαγάγετε αριθμό εντός του διαθέσιμου εύρους.";return;}target=n-1;dialog.DialogResult=true;};
+  dialog.Loaded+=(_,_)=>{input.Focus();input.SelectAll();};
+  if(dialog.ShowDialog()==true&&ReferenceEquals(current,session)){session.Start=target;Render();}
+ }
  string TextFor(Block b,string mode)=>mode switch{"Πρωτότυπο"=>b.Original,"English"=>b.English,_=>b.Greek};
  TextBlock TextView(string text,bool heading=false){var t=new TextBlock{Text=text,TextWrapping=TextWrapping.Wrap,FontFamily=new FontFamily(state.Font),FontSize=heading?state.FontSize+3:state.FontSize,LineHeight=state.LineHeight,Margin=new Thickness(0,5,0,heading?16:10)};if(heading)t.FontWeight=FontWeights.Bold;t.SetResourceReference(TextBlock.ForegroundProperty,"ReaderInk");return t;}
  void Render(){if(current is not Session s)return;speech.Stop();rendering=true;try{s.Start=Math.Clamp(s.Start,0,Math.Max(0,s.Blocks.Length-1));s.Visible=s.Start;Reading.Children.Clear();Reading.Margin=new Thickness(state.Margin,15,state.Margin,15);var tri=s.Mode=="Τρίγλωσσο";var pair=tri||s.Mode.StartsWith("Πρωτότυπο +",StringComparison.Ordinal);if(s.Blocks.Length==0){Reading.Children.Add(TextView("Δεν υπάρχει διαθέσιμο ενσωματωμένο κείμενο."));UpdatePosition(s);return;}
@@ -113,8 +132,8 @@ public partial class MainWindow : Window
   Reading.Children.Add(headers);
  }
  foreach(var b in s.Blocks.Skip(s.Start).Take(ReaderPage)){
-  if(b.Kind=="art"){try{if(repo.Art("figures/"+b.Asset,900) is BitmapSource art)Reading.Children.Add(new Image{Source=art,Stretch=Stretch.Uniform,MaxHeight=520,Margin=new Thickness(0,10,0,6)});else Reading.Children.Add(TextView("Εκκρεμεί εικόνα"));}catch(Exception){Reading.Children.Add(TextView("Η εικόνα δεν είναι διαθέσιμη."));}if(b.Caption.Length>0)Reading.Children.Add(TextView(b.Caption));continue;}
-  if(b.Kind=="separator"){Reading.Children.Add(new Separator());continue;}
+  if(b.Kind=="art"){var illustration=new StackPanel{Tag=b.Id};try{if(repo.Art("figures/"+b.Asset,900) is BitmapSource art)illustration.Children.Add(new Image{Source=art,Stretch=Stretch.Uniform,MaxHeight=520,Margin=new Thickness(0,10,0,6)});else illustration.Children.Add(TextView("Εκκρεμεί εικόνα"));}catch(Exception){illustration.Children.Add(TextView("Η εικόνα δεν είναι διαθέσιμη."));}if(b.Caption.Length>0)illustration.Children.Add(TextView(b.Caption));System.Windows.Automation.AutomationProperties.SetName(illustration,string.IsNullOrWhiteSpace(b.Caption)?"Εικόνα βιβλίου":b.Caption);Reading.Children.Add(illustration);continue;}
+  if(b.Kind=="separator"){Reading.Children.Add(new Separator{Tag=b.Id});continue;}
   bool heading=b.Kind=="heading";FrameworkElement visual;
   if(pair){var g=new Grid();g.ColumnDefinitions.Add(new ColumnDefinition());g.ColumnDefinitions.Add(new ColumnDefinition());var a=TextView(b.Original.Length>0?b.Original:"[Δεν υπάρχει πρωτότυπο]",heading);var tr=s.Mode.EndsWith("EN")?b.English:b.Greek;var t=TextView(tr.Length>0?tr:"[Αμετάφραστο]",heading);a.Margin=new Thickness(0,5,14,10);t.Margin=new Thickness(14,5,0,10);Grid.SetColumn(t,1);g.Children.Add(a);g.Children.Add(t);if(tri){g.ColumnDefinitions.Add(new ColumnDefinition());var third=TextView(Edition.Visible(b.English),heading);third.Margin=new Thickness(12,5,0,10);Grid.SetColumn(third,2);g.Children.Add(third);}visual=g;}else{var text=TextFor(b,s.Mode);visual=TextView(text.Length>0?text:"[Δεν υπάρχει κείμενο στη γλώσσα αυτή]",heading);}
   var highlight=state.Highlights.LastOrDefault(n=>n.Work==s.Work.Id&&n.Block==b.Id&&n.Hash==ReaderState.Hash(b));
@@ -124,7 +143,7 @@ public partial class MainWindow : Window
   if(state.Bookmarks.Contains(s.Work.Id+"|"+b.Id)){wrapper.SetResourceReference(Border.BorderBrushProperty,"Accent");wrapper.BorderThickness=new Thickness(3,0,0,0);}
   var menu=new ContextMenu();var mark=new MenuItem{Header="Σελιδοδείκτης στην παράγραφο"};mark.Click+=(_,_)=>{if(!state.Bookmarks.Add(s.Work.Id+"|"+b.Id))state.Bookmarks.Remove(s.Work.Id+"|"+b.Id);ScheduleSave();wrapper.SetResourceReference(Border.BorderBrushProperty,"Accent");wrapper.BorderThickness=state.Bookmarks.Contains(s.Work.Id+"|"+b.Id)?new Thickness(3,0,0,0):new Thickness(0);Status.Text="Ενημερώθηκε σελιδοδείκτης";UpdateAnnotationState15(s);};var note=new MenuItem{Header="Προσωπική σημείωση"};note.Click+=(_,_)=>AddNote(s,b);menu.Items.Add(mark);menu.Items.Add(note);
   var colors=new MenuItem{Header="Επισήμανση παραγράφου"};foreach(var color in new[]{"Χρυσό","Πράσινο","Μπλε","Αφαίρεση"}){var choice=new MenuItem{Header=color};choice.Click+=(_,_)=>{state.Highlights.RemoveAll(x=>x.Work==s.Work.Id&&x.Block==b.Id);if(color!="Αφαίρεση")state.Highlights.Add(new(s.Work.Id,b.Id,ReaderState.Hash(b),color));ApplyHighlight(wrapper,color);UpdateAnnotationState15(s);ScheduleSave();};colors.Items.Add(choice);}menu.Items.Add(colors);wrapper.ContextMenu=menu;Reading.Children.Add(wrapper);
-  foreach(var n in b.Notes){var t=TextView("Σημείωση: "+n);t.FontSize=Math.Max(11,state.FontSize-4);Reading.Children.Add(t);}
+  foreach(var n in b.Notes){var t=TextView("Σημείωση: "+n);t.FontSize=Math.Max(11,state.FontSize-4);t.Tag=b.Id;Reading.Children.Add(t);}
  }
  if(s.Start+ReaderPage>=s.Blocks.Length){try{if(repo.Art(s.Work.BackCover,700) is BitmapSource back)Reading.Children.Add(new Image{Source=back,MaxHeight=420,Stretch=Stretch.Uniform});else Reading.Children.Add(TextView("Εκκρεμεί εξώφυλλο/οπισθόφυλλο"));}catch(Exception){Reading.Children.Add(TextView("Μη αναγνώσιμο οπισθόφυλλο"));}}
  ReaderScroll.ScrollToTop();Remember();ScheduleSave();UpdatePosition(s);
@@ -152,7 +171,25 @@ public partial class MainWindow : Window
  {
   if(current is {Blocks.Length:>0} s)AddNote(s,s.Blocks[Math.Clamp(s.Visible,0,s.Blocks.Length-1)]);
  }
- void ReaderScrolled(object sender,ScrollChangedEventArgs e){if(rendering||updating||current is not Session s||s.Blocks.Length==0||e.VerticalChange==0)return; foreach(var child in Reading.Children.OfType<FrameworkElement>()){if(child.Tag is not string id)continue;var point=child.TranslatePoint(new Point(0,0),ReaderScroll);if(point.Y+child.ActualHeight<=0)continue;int index=Array.FindIndex(s.Blocks,s.Start,Math.Min(ReaderPage,s.Blocks.Length-s.Start),b=>b.Id==id);if(index>=0&&s.Visible!=index){s.Visible=index;UpdatePosition(s);ScheduleSave();}break;}}
+ void ReaderScrolled(object sender,ScrollChangedEventArgs e)
+ {
+  if(rendering||updating||current is not Session s||s.Blocks.Length==0||e.VerticalChange==0||ReaderScroll.ViewportHeight<=0)return;
+  int end=Math.Min(s.Blocks.Length,s.Start+ReaderPage);
+  int index=-1;
+  // At the actual end of a scrollable batch, retain the final block even when
+  // a trailing illustration or back cover occupies the viewport.
+  if(ReaderScroll.ScrollableHeight>0&&ReaderScroll.VerticalOffset>=ReaderScroll.ScrollableHeight-1)index=end-1;
+  else foreach(var child in Reading.Children.OfType<FrameworkElement>())
+  {
+   if(child.Tag is not string id)continue;
+   var point=child.TranslatePoint(new Point(0,0),ReaderScroll);
+   if(point.Y+child.ActualHeight<=0)continue;
+   if(point.Y>=ReaderScroll.ViewportHeight)break;
+   index=Array.FindIndex(s.Blocks,s.Start,end-s.Start,b=>b.Id==id);
+   if(index>=0)break;
+  }
+  if(index>=0&&index!=s.Visible){s.Visible=index;Remember();UpdatePosition(s);ScheduleSave();}
+ }
  static void ApplyHighlight(Border b,string color){b.Background=color switch{"Χρυσό"=>new SolidColorBrush(Color.FromArgb(58,184,154,101)),"Πράσινο"=>new SolidColorBrush(Color.FromArgb(58,73,164,102)),"Μπλε"=>new SolidColorBrush(Color.FromArgb(58,68,143,220)),_=>Brushes.Transparent};}
  void FavoriteClick(object s,RoutedEventArgs e){if(current==null)return;var id=current.Work.Id;if(!state.Favorites.Add(id))state.Favorites.Remove(id);Status.Text=state.Favorites.Contains(id)?"Στα αγαπημένα":"Αφαιρέθηκε από τα αγαπημένα";UpdateAnnotationState15(current);RefreshLibrary();ScheduleSave();}
  void BookmarkClick(object s,RoutedEventArgs e)
@@ -332,7 +369,7 @@ public partial class MainWindow : Window
  void OnKey(object s,KeyEventArgs e){
  if(e.Key==Key.Escape&&focus){FocusClick(s,e);e.Handled=true;return;}
  if(Keyboard.Modifiers==ModifierKeys.Control){
-  Action? action=e.Key switch{Key.PageDown=>()=>NextSection(s,e),Key.PageUp=>()=>PrevSection(s,e),Key.W=>()=>CloseTab(s,e),Key.D=>()=>FavoriteClick(s,e),Key.B=>()=>BookmarkClick(s,e),Key.T=>()=>TocClick(s,e),Key.OemPlus or Key.Add=>()=>ChangeFontSize(1),Key.OemMinus or Key.Subtract=>()=>ChangeFontSize(-1),_=>null};
+  Action? action=e.Key switch{Key.PageDown=>()=>NextSection(s,e),Key.PageUp=>()=>PrevSection(s,e),Key.W=>()=>CloseTab(s,e),Key.D=>()=>FavoriteClick(s,e),Key.B=>()=>BookmarkClick(s,e),Key.T=>()=>TocClick(s,e),Key.G=>()=>JumpReader15(s,e),Key.OemPlus or Key.Add=>()=>ChangeFontSize(1),Key.OemMinus or Key.Subtract=>()=>ChangeFontSize(-1),Key.D0 or Key.NumPad0=>()=>ChangeFontSize(20-state.FontSize),_=>null};
   if(action!=null&&current!=null){action();e.Handled=true;return;}
  }
  if(e.Key==Key.F&&Keyboard.Modifiers==(ModifierKeys.Control|ModifierKeys.Shift)){Find.Focus();e.Handled=true;return;}if(e.Key==Key.F3){FindClick(s,e);e.Handled=true;return;}if(e.Key==Key.F11){FocusClick(s,e);e.Handled=true;}if(e.Key==Key.F&&Keyboard.Modifiers==ModifierKeys.Control){Search.Focus();e.Handled=true;}}
