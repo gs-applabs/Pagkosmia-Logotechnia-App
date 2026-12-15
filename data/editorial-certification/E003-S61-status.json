@@ -1,0 +1,152 @@
+{
+  "revision": "E003-S61",
+  "date": "2026-12-15",
+  "previousStatus": "data/editorial-certification/E003-S60-status.json",
+  "minimumNewReviews": 500,
+  "minimumTargetMet": true,
+  "newReviewedRows": 500,
+  "newCorrectedRows": 171,
+  "priorIssueResolutions": 2,
+  "priorCorrectionDelta": 1,
+  "combinedHistoricalReviewedRows": 2119,
+  "duplicateIdsAcrossS57S61": 0,
+  "priorInventory": {
+    "path": "data/editorial-certification/E003-S61-prior-ids.json",
+    "blob": "cc6104394e42cc14479aee9ac59d127285a57627",
+    "rows": 1619
+  },
+  "works": [
+    {
+      "work": "lupin/barnett.json",
+      "knownBookRows": 1766,
+      "recoveredRows": 1766,
+      "reviewedHistoricalRows": 894,
+      "reviewRemaining": 872,
+      "newReviewedRows": 200,
+      "newCorrectedRows": 80,
+      "cumulativeCandidateCorrections": 291,
+      "next": "R80-book.json index 894"
+    },
+    {
+      "work": "lupin/theatre.json",
+      "knownBookRows": 2263,
+      "recoveredRows": 2263,
+      "reviewedHistoricalRows": 1225,
+      "reviewRemaining": 1038,
+      "newReviewedRows": 300,
+      "newCorrectedRows": 91,
+      "cumulativeCandidateCorrections": 329,
+      "next": "historical packet 017 index 25"
+    }
+  ],
+  "reviewPackets": [
+    {
+      "work": "lupin/barnett.json",
+      "path": "data/editorial-certification/barnett-candidates/E003-S61-R80-001.json",
+      "blob": "1a412c668b6e257ec3308216ccafa631947bc16c",
+      "sourcePath": "data/recovered-history/barnett/R80-book.json",
+      "sourceBlob": "b482b40fdf8a116be32e2c5304b50332b42261cd",
+      "reviewed": 120,
+      "corrected": 45,
+      "first": "chapter-04-080",
+      "last": "chapter-05-018"
+    },
+    {
+      "work": "lupin/barnett.json",
+      "path": "data/editorial-certification/barnett-candidates/E003-S61-R80-002.json",
+      "blob": "ea1e8f45f3a7c7a8f57ea346a92cfc585e4b95cc",
+      "sourcePath": "data/recovered-history/barnett/R80-book.json",
+      "sourceBlob": "b482b40fdf8a116be32e2c5304b50332b42261cd",
+      "reviewed": 80,
+      "corrected": 35,
+      "first": "chapter-05-019",
+      "last": "chapter-05-098"
+    },
+    {
+      "work": "lupin/theatre.json",
+      "path": "data/editorial-certification/theatre-candidates/E003-S61-013.json",
+      "blob": "ac474da07658c025fc1b9c7f12639dd51ab22c6f",
+      "sourcePath": "data/recovered-history/theatre/013.json",
+      "sourceBlob": "afa777e0384d968a7ae005fd85dd14d5726ca995",
+      "reviewed": 50,
+      "corrected": 17,
+      "first": "chapter-03-203",
+      "last": "chapter-03-252"
+    },
+    {
+      "work": "lupin/theatre.json",
+      "path": "data/editorial-certification/theatre-candidates/E003-S61-014.json",
+      "blob": "d440e5c71e2722036743ae19449bb34d44445c05",
+      "sourcePath": "data/recovered-history/theatre/014.json",
+      "sourceBlob": "4658e3b28d9e16b6337e954f4163e45a45509f2b",
+      "reviewed": 75,
+      "corrected": 20,
+      "first": "chapter-03-253",
+      "last": "chapter-03-327"
+    },
+    {
+      "work": "lupin/theatre.json",
+      "path": "data/editorial-certification/theatre-candidates/E003-S61-015.json",
+      "blob": "6a552802b4f0d843610e42b581457d13a538014b",
+      "sourcePath": "data/recovered-history/theatre/015.json",
+      "sourceBlob": "96455e2e2605705dcc7ab347b977023d1f19dedd",
+      "reviewed": 75,
+      "corrected": 24,
+      "first": "chapter-03-328",
+      "last": "chapter-03-402"
+    },
+    {
+      "work": "lupin/theatre.json",
+      "path": "data/editorial-certification/theatre-candidates/E003-S61-016.json",
+      "blob": "fa212ab066e46383f82269aaa45ed07a45a84304",
+      "sourcePath": "data/recovered-history/theatre/016.json",
+      "sourceBlob": "607e32467f30c34d2bb96f815a056c9e0975da18",
+      "reviewed": 75,
+      "corrected": 20,
+      "first": "chapter-03-403",
+      "last": "chapter-04-003"
+    },
+    {
+      "work": "lupin/theatre.json",
+      "path": "data/editorial-certification/theatre-candidates/E003-S61-017.json",
+      "blob": "1f32d9eccdf06a3ee8d0487139d0009dd33d9d72",
+      "sourcePath": "data/recovered-history/theatre/017.json",
+      "sourceBlob": "1b59e43546c450ca179c1783c369a4898bcaa074",
+      "reviewed": 25,
+      "corrected": 10,
+      "first": "chapter-04-004",
+      "last": "chapter-04-028"
+    }
+  ],
+  "coverageAudit": {
+    "path": "data/editorial-certification/E003-S61-coverage.json",
+    "blob": "0d9cd1d9ee7bff31363e232d8f4339569e48e930"
+  },
+  "hashAudits": [
+    {
+      "path": "data/editorial-certification/E003-S61-barnett-hash-audit.json",
+      "blob": "54b2a110c00c8fdf679b0c57cbe1393de7f3faf7",
+      "rows": 200
+    },
+    {
+      "path": "data/editorial-certification/E003-S61-theatre-hash-audit.json",
+      "blob": "40b8e5b950926dc20c53d9ea9a079cff7b5a7735",
+      "rows": 300
+    }
+  ],
+  "editionResolutions": {
+    "path": "data/editorial-certification/theatre-candidates/E003-S61-S60-edition-resolutions.json",
+    "blob": "cae9c69367739f07e316d941d0d9663151e81ed2",
+    "rows": 2,
+    "duplicateReviewCredits": 0,
+    "hashesVerifiedOnReadback": true,
+    "facsimileVerified": false
+  },
+  "sourceAndGreekHashesRecomputedOnReadback": true,
+  "canonicalNewCredits": 0,
+  "canonicalReplayVerified": false,
+  "productionIntegrated": false,
+  "ciExecuted": false,
+  "fullCertification": false,
+  "qualification": "500 new historical bilingual comparisons, 200 Barnett and 300 Theatre, unique against 1619 earlier work-qualified IDs. Two prior S60 issues resolved linguistically by corroborating digital edition and lexicographic/literary sources; no printed facsimile certification, no double review credits. Separate hash audits verified after combined audit call failed. Production integration and CI not executed."
+}
