@@ -566,6 +566,10 @@ public partial class MainWindow : Window
   var sample=new[]{new[]{"αρετη","friendship",""},new[]{"θαλασσα","",""},new[]{"αρε","ετη",""},new[]{"η αρετη😀","",""}};
   var grams=App15TrigramIndex.Build(sample,CancellationToken.None)??throw new InvalidOperationException("Trigram build failed");
   if(!App15TrigramIndex.Valid(grams,sample.Length)||!App15TrigramIndex.Candidates(grams,"αρετη",sample.Length).Where(i=>sample[i].Any(t=>t.Contains("αρετη",StringComparison.Ordinal))).SequenceEqual(new[]{0,3})||App15TrigramIndex.Candidates(grams,"α",sample.Length).Count()!=sample.Length||App15TrigramIndex.Candidates(grams,"η😀",sample.Length).Count()!=sample.Length)throw new InvalidOperationException("Trigram exact verification contract");
+  var longQuery=new string('α',5000)+"β";
+  var longRows=new[]{new[]{longQuery,"",""},new[]{new string('α',5000),"",""}};
+  var longGrams=App15TrigramIndex.Build(longRows,CancellationToken.None)??throw new InvalidOperationException("Long query index failed");
+  if(!App15TrigramIndex.Candidates(longGrams,longQuery,longRows.Length).Where(i=>longRows[i].Any(text=>text.Contains(longQuery,StringComparison.Ordinal))).SequenceEqual(new[]{0}))throw new InvalidOperationException("Bounded trigram planning lost exact match");
   var alias=w with {Id=w.Id+"-ci-alias",Title="CI alias"};
   var alternate=w with {Id=w.Id+"-ci-language",OriginalLanguage=w.OriginalLanguage=="en"?"fr":"en"};
   var absent=w with {Id=w.Id+"-ci-empty",Path=""};
