@@ -88,20 +88,25 @@
       </Grid>
       <DockPanel Grid.Row="4"><Button DockPanel.Dock="Left" Click="PrevSection" MinHeight="36" AutomationProperties.Name="Προηγούμενη ενότητα" AutomationProperties.AcceleratorKey="Ctrl+PageUp" ToolTip="Ctrl+Page Up"><StackPanel Orientation="Horizontal"><Viewbox Width="16" Height="16" Margin="0,0,8,0" VerticalAlignment="Center" IsHitTestVisible="False" motion:App15IconMotion.Mode="Previous"><Canvas Width="24" Height="24"><Path Data="{StaticResource App15Icon8}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/></Canvas></Viewbox><TextBlock Text="Προηγούμενο"/></StackPanel></Button><Button DockPanel.Dock="Right" Click="NextSection" MinHeight="36" AutomationProperties.Name="Επόμενη ενότητα" AutomationProperties.AcceleratorKey="Ctrl+PageDown" ToolTip="Ctrl+Page Down"><StackPanel Orientation="Horizontal"><Viewbox Width="16" Height="16" Margin="0,0,8,0" VerticalAlignment="Center" IsHitTestVisible="False" motion:App15IconMotion.Mode="Next"><Canvas Width="24" Height="24"><Path Data="{StaticResource App15Icon9}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/></Canvas></Viewbox><TextBlock Text="Επόμενο"/></StackPanel></Button><TextBlock x:Name="Position" Margin="8,4" TextWrapping="Wrap" TextAlignment="Center" Foreground="{DynamicResource Muted}" HorizontalAlignment="Center" VerticalAlignment="Center"/></DockPanel>
      </Grid>
-     <StackPanel x:Name="Welcome" VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="460">
-      <Viewbox Width="156" Height="106" Margin="0,0,0,18" IsHitTestVisible="False">
-       <Canvas Width="156" Height="106">
-        <Ellipse Width="150" Height="18" Canvas.Left="3" Canvas.Top="87" Fill="{DynamicResource Accent}" Opacity="0.11"/>
-        <Path Fill="{DynamicResource Accent}" Opacity="0.16" Data="M6,27 Q42,15 78,36 Q114,15 150,27 L150,90 Q114,81 78,99 Q42,81 6,90 Z"/>
-        <Path Stroke="{DynamicResource Accent}" StrokeThickness="2.5" StrokeLineJoin="Round" Fill="{DynamicResource Paper}" Data="M14,18 Q46,9 78,31 Q110,9 142,18 L142,80 Q110,71 78,93 Q46,71 14,80 Z M78,31 V93"/>
-        <Path Stroke="{DynamicResource Accent}" StrokeThickness="2" Opacity=".68" Data="M25,33 Q44,29 66,42 M25,44 Q44,40 66,53 M25,55 Q44,51 57,59 M90,42 Q110,29 131,33 M90,53 Q110,40 131,44 M90,64 Q101,56 113,56"/>
-        <Path Fill="{DynamicResource Accent}" Data="M115,15 L127,14 V44 L121,38 L115,45 Z M78,0 L81,9 L89,12 L81,15 L78,23 L75,15 L67,12 L75,9 Z"/>
-       </Canvas>
-      </Viewbox>
-      <TextBlock Text="Διαλέξτε ένα βιβλίο" FontFamily="Georgia" FontSize="30" HorizontalAlignment="Center"/>
-      <TextBlock Text="Διπλό κλικ σε εξώφυλλο της βιβλιοθήκης, ή Enter στο επιλεγμένο έργο." Foreground="{DynamicResource Muted}" TextAlignment="Center" TextWrapping="Wrap" Margin="0,8,0,0"/>
-      <Button x:Name="Resume" Click="ResumeClick" Visibility="Collapsed" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Center" Margin="0,18,0,0" MaxWidth="420"/>
-     </StackPanel>
+     <ScrollViewer x:Name="Welcome" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel Margin="18,16,18,24">
+       <Border Background="{DynamicResource Header}" CornerRadius="12" Padding="22,18">
+        <StackPanel>
+         <TextBlock Text="Η ΒΙΒΛΙΟΘΗΚΗ ΣΑΣ" Foreground="{DynamicResource HeaderMuted}" FontSize="11" FontWeight="SemiBold"/>
+         <TextBlock Text="Ένας κόσμος βιβλίων" FontFamily="Georgia" FontSize="30" Foreground="{DynamicResource HeaderInk}" TextWrapping="Wrap" Margin="0,6"/>
+         <TextBlock x:Name="HomeCatalogCaption" Foreground="{DynamicResource HeaderInk}" TextWrapping="Wrap" FontSize="13"/>
+         <Button x:Name="Resume" Click="ResumeClick" Visibility="Collapsed" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Left" Margin="0,14,0,0" MaxWidth="420"/>
+        </StackPanel>
+       </Border>
+       <TextBlock x:Name="HomeShelfTitle" Text="Ανακαλύψτε έργα" FontFamily="Georgia" FontSize="23" Margin="0,20,0,8"/>
+       <WrapPanel x:Name="HomeShelf" AutomationProperties.Name="Επιλογές βιβλιοθήκης"/>
+       <TextBlock Text="Εξερεύνηση" FontFamily="Georgia" FontSize="23" Margin="0,20,0,8"/>
+       <WrapPanel>
+        <Button Click="AuthorsClick" AutomationProperties.Name="Συγγραφείς"><StackPanel Orientation="Horizontal"><Viewbox Width="16" Height="16" Margin="0,0,8,0" IsHitTestVisible="False" motion:App15IconMotion.Mode="Authors"><Canvas Width="24" Height="24"><Path Data="{StaticResource App15Icon4}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.8" StrokeLineJoin="Round"/></Canvas></Viewbox><TextBlock Text="Συγγραφείς"/></StackPanel></Button>
+        <Button Click="PersonalClick" AutomationProperties.Name="Προσωπική βιβλιοθήκη"><StackPanel Orientation="Horizontal"><Viewbox Width="16" Height="16" Margin="0,0,8,0" IsHitTestVisible="False" motion:App15IconMotion.Mode="Heart"><Canvas Width="24" Height="24"><Path Data="{StaticResource App15Icon13}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.8" StrokeLineJoin="Round"/></Canvas></Viewbox><TextBlock Text="Προσωπική βιβλιοθήκη"/></StackPanel></Button>
+       </WrapPanel>
+      </StackPanel>
+     </ScrollViewer>
     </Grid>
    </Border>
   </Grid>

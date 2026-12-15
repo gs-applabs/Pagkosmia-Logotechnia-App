@@ -72,7 +72,7 @@ public partial class MainWindow : Window
   System.Windows.Automation.AutomationProperties.SetName(grid,w.Coverage);return grid;
  }
  FrameworkElement BookCard(Work w,bool list){
-  var text=new StackPanel();var title=Line(w.Title,list?15:14);title.FontFamily=new System.Windows.Media.FontFamily("Georgia");title.ToolTip=w.Title;title.FontWeight=FontWeights.SemiBold;text.Children.Add(title);var author=Line(w.Author,13,"Muted");author.ToolTip=w.Author;text.Children.Add(author);text.Children.Add(CoverageBar(w));text.Children.Add(Line(w.Coverage,11,"Muted"));
+  var text=new StackPanel();var title=Line(w.Title,list?15:14);title.FontFamily=new System.Windows.Media.FontFamily("Georgia");title.ToolTip=w.Title;title.FontWeight=FontWeights.SemiBold;text.Children.Add(title);var author=Line(w.Author,13,"Muted");author.ToolTip=w.Author;text.Children.Add(author);text.Children.Add(CoverageBar(w));text.Children.Add(Line(w.Coverage,11,"Muted"));if(!string.IsNullOrWhiteSpace(w.Genre))text.Children.Add(Line(w.Genre,11,"Muted"));
   var card=Themed(Themed(new Border{CornerRadius=new CornerRadius(10),BorderThickness=new Thickness(1),Padding=new Thickness(8)},Border.BackgroundProperty,"Paper"),Border.BorderBrushProperty,"Stroke");
   if(list){var row=new DockPanel{LastChildFill=true};var cover=Cover(w,48,68);cover.Margin=new Thickness(0,0,10,0);row.Children.Add(cover);row.Children.Add(text);card.Child=row;}
   else{var column=new StackPanel{Width=148};column.Children.Add(Cover(w,132,187));text.Margin=new Thickness(0,6,0,0);text.MinHeight=100;column.Children.Add(text);card.Child=column;}
@@ -160,12 +160,50 @@ public partial class MainWindow : Window
  void FindKey(object s,KeyEventArgs e){if(e.Key==Key.Enter){FindClick(s,e);e.Handled=true;}}
  void ClearFiltersClick(object s,RoutedEventArgs e){Search.Clear();Author.SelectedIndex=Series.SelectedIndex=Genre.SelectedIndex=Coverage.SelectedIndex=LanguageFilter.SelectedIndex=Sort.SelectedIndex=0;OnlyFavorites.IsChecked=false;page=0;RefreshLibrary();Status.Text="Καθαρίστηκαν τα φίλτρα.";}
  Work? LastRead()=>state.History.Select(id=>repo.Works.FirstOrDefault(w=>w.Id==id)).FirstOrDefault(w=>w!=null);
- void UpdateResume(){var last=LastRead();Resume.Visibility=last==null?Visibility.Collapsed:Visibility.Visible;if(last!=null)Resume.Content=new TextBlock{Text="Συνέχεια ανάγνωσης: "+last.Title,TextTrimming=TextTrimming.CharacterEllipsis};}
+ void UpdateResume()
+ {
+  var last=LastRead();Resume.Visibility=last==null?Visibility.Collapsed:Visibility.Visible;
+  if(last!=null)Resume.Content=new TextBlock{Text="Συνέχεια ανάγνωσης: "+last.Title,TextTrimming=TextTrimming.CharacterEllipsis};
+  HomeCatalogCaption.Text=$"{repo.Works.Count:N0} έργα · {repo.Works.Select(w=>w.Author).Where(a=>!string.IsNullOrWhiteSpace(a)).Distinct().Count():N0} συγγραφείς";
+  var history=state.History.Select(id=>repo.Works.FirstOrDefault(w=>w.Id==id)).OfType<Work>().DistinctBy(w=>w.Id).Take(4).ToArray();
+  var shelf=history.Length>0?history:repo.Works.Where(w=>w.Path.Length>0).Take(4).ToArray();
+  HomeShelfTitle.Text=history.Length>0?"Πρόσφατη ανάγνωση":"Ανακαλύψτε έργα";
+  HomeShelf.Children.Clear();
+  foreach(var w in shelf)
+  {
+   var tile=new StackPanel{Width=158,Margin=new Thickness(0,0,8,8)};
+   var open=new Button{Content=BookCard(w,false),Padding=new Thickness(0),Margin=new Thickness(0),ToolTip=w.Title};
+   System.Windows.Automation.AutomationProperties.SetName(open,"Άνοιγμα: "+w.Title);
+   open.Click+=(_,_)=>Open(w);tile.Children.Add(open);
+   var details=new Button{Content="Στοιχεία έργου",Margin=new Thickness(0,3,0,0)};
+   details.Click+=(_,_)=>WorkDetails15(w);tile.Children.Add(details);HomeShelf.Children.Add(tile);
+  }
+ }
+ void WorkDetails15(Work w)
+ {
+  var panel=new StackPanel{Margin=new Thickness(20)};
+  var hero=new DockPanel{LastChildFill=true,Margin=new Thickness(0,0,0,16)};
+  var cover=Cover(w,100,142);cover.Margin=new Thickness(0,0,14,0);hero.Children.Add(cover);
+  var title=new StackPanel();var heading=Line(w.Title,24);heading.FontFamily=new FontFamily("Georgia");heading.FontWeight=FontWeights.SemiBold;title.Children.Add(heading);
+  title.Children.Add(Line(w.Author,17));title.Children.Add(Line(w.Coverage,12,"Muted"));hero.Children.Add(title);panel.Children.Add(hero);
+  void Add(string label,string value){if(string.IsNullOrWhiteSpace(value))return;var h=Line(label,15);h.FontWeight=FontWeights.SemiBold;panel.Children.Add(h);var t=Themed(new TextBlock{Text=value,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,4,0,14),FontSize=14},TextBlock.ForegroundProperty,"Ink");panel.Children.Add(t);}
+  Add("Είδος",w.Genre);Add("Σειρά",w.Series);Add("Πρωτότυπος τίτλος",w.OriginalTitle);Add("Εκδοτική κατάσταση",w.Status);
+  Add("Σύνοψη",w.HasSynopsis?string.Join("\n\n",w.Synopsis!):"Δεν έχει καταχωριστεί επιβεβαιωμένη σύνοψη.");
+  Add("Πηγές",string.Join("\n",new[]{w.SourceLabel,w.Source}.Where(a=>!string.IsNullOrWhiteSpace(a))));
+  var dialog=new Window{Owner=this,Title="Στοιχεία έργου",Width=640,Height=580,MinWidth=420,MinHeight=300,WindowStartupLocation=WindowStartupLocation.CenterOwner,Content=new ScrollViewer{Content=panel,VerticalScrollBarVisibility=ScrollBarVisibility.Auto}};
+  dialog.SetResourceReference(BackgroundProperty,"Shell");dialog.SetResourceReference(ForegroundProperty,"Ink");
+  var actions=new WrapPanel();var read=new Button{Content="Άνοιγμα βιβλίου"};read.Click+=(_,_)=>{dialog.Close();Open(w);};actions.Children.Add(read);
+  var author=new Button{Content="Όλα τα έργα του συγγραφέα"};author.Click+=(_,_)=>{dialog.Close();FilterAuthor15(w.Author);};actions.Children.Add(author);panel.Children.Add(actions);dialog.ShowDialog();
+ }
+ void FilterAuthor15(string name)
+ {
+  Search.Clear();Author.SelectedItem=name;Series.SelectedIndex=Genre.SelectedIndex=Coverage.SelectedIndex=LanguageFilter.SelectedIndex=0;OnlyFavorites.IsChecked=false;page=0;RefreshLibrary();
+ }
  void ResumeClick(object s,RoutedEventArgs e){if(LastRead() is Work last)Open(last);}
  void ChangeFontSize(double step){state.FontSize=Math.Clamp(state.FontSize+step,12,36);state.LineHeight=Math.Clamp(state.LineHeight,state.FontSize,70);if(current is Session s){s.Start=s.Visible;Render();}Status.Text="Μέγεθος γραμμάτων: "+state.FontSize;ScheduleSave();}
  // Narrow windows keep the icon only, so the search box stays usable.
  void WindowResized(object s,SizeChangedEventArgs e)=>BrandText.Visibility=e.NewSize.Width<1100?Visibility.Collapsed:Visibility.Visible;
- void AuthorsClick(object s,RoutedEventArgs e){var names=repo.Works.GroupBy(w=>w.Author).OrderBy(g=>LibraryRepository.Fold(g.Key)).Select(g=>new AuthorEntry(g.Key,g.Count())).ToArray();var list=new ListBox{ItemsSource=names,Margin=new Thickness(10)};var choose=new Button{Content="Εμφάνιση έργων",IsDefault=true};var panel=new DockPanel();DockPanel.SetDock(choose,Dock.Bottom);panel.Children.Add(choose);panel.Children.Add(list);var dialog=new Window{Owner=this,Title="Συγγραφείς Α–Ω",Width=500,Height=520,Content=panel,WindowStartupLocation=WindowStartupLocation.CenterOwner};void Go(){if(list.SelectedItem is AuthorEntry entry){dialog.Close();Search.Clear();Author.SelectedItem=entry.Name;Series.SelectedIndex=Genre.SelectedIndex=Coverage.SelectedIndex=LanguageFilter.SelectedIndex=0;OnlyFavorites.IsChecked=false;page=0;RefreshLibrary();}}choose.Click+=(_,_)=>Go();list.MouseDoubleClick+=(_,_)=>Go();dialog.ShowDialog();}
+ void AuthorsClick(object s,RoutedEventArgs e){var names=repo.Works.GroupBy(w=>w.Author).OrderBy(g=>LibraryRepository.Fold(g.Key)).Select(g=>new AuthorEntry(g.Key,g.Count())).ToArray();var list=new ListBox{ItemsSource=names,Margin=new Thickness(10)};var choose=new Button{Content="Εμφάνιση έργων",IsDefault=true};var panel=new DockPanel();DockPanel.SetDock(choose,Dock.Bottom);panel.Children.Add(choose);panel.Children.Add(list);var dialog=new Window{Owner=this,Title="Συγγραφείς Α–Ω",Width=500,Height=520,Content=panel,WindowStartupLocation=WindowStartupLocation.CenterOwner};void Go(){if(list.SelectedItem is AuthorEntry entry){dialog.Close();FilterAuthor15(entry.Name);}}choose.Click+=(_,_)=>Go();list.MouseDoubleClick+=(_,_)=>Go();dialog.ShowDialog();}
  sealed record AuthorEntry(string Name,int Count){public override string ToString()=>Name+" · "+Count+" έργα";}
  void TocClick(object s,RoutedEventArgs e){TocColumn.Width=TocColumn.Width.Value>0?new GridLength(0):new GridLength(210);}
  void FocusClick(object s,RoutedEventArgs e){focus=!focus;LibraryColumn.Width=focus?new GridLength(0):new GridLength(404);LibraryPanel.Visibility=focus?Visibility.Collapsed:Visibility.Visible;}
