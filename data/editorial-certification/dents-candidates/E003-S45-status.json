@@ -1,0 +1,65 @@
+{
+  "revision": "DENTS-EDITORIAL-CLOSURE-01",
+  "date": "2026-12-15",
+  "work": "lupin/dents.json",
+  "status": "historical-bilingual-review-complete-pending-canonical-replay",
+  "recoveryIndexBlob": "dca26724b7ea47d5999fc6328833dcdd5b39ea2b",
+  "previousReviewedRows": 4015,
+  "newReviewedRows": 442,
+  "newCorrectedRows": 109,
+  "combinedRecordedReviewedRows": 4457,
+  "totalSourceRows": 4457,
+  "remainingHistoricalReviewRows": 0,
+  "passes": [
+    {
+      "session": 44,
+      "reviewed": 242,
+      "corrected": 50
+    },
+    {
+      "session": 45,
+      "reviewed": 200,
+      "corrected": 59
+    }
+  ],
+  "packets": [
+    {
+      "revision": "R254",
+      "session": 44,
+      "commit": "3bcb0161a3da424c2a655166d3caace43f0ea724",
+      "path": "data/editorial-certification/dents-candidates/E003-S44-R254.json",
+      "blob": "f4f56fea6da07bf80225ba939c57fc0cd2eb986c",
+      "reviewed": 123,
+      "corrected": 26,
+      "first": "chapter-01",
+      "last": "chapter-01-122"
+    },
+    {
+      "revision": "R258",
+      "session": 44,
+      "commit": "0557f51bc952a686fba435b2b6bf58dc79a94838",
+      "path": "data/editorial-certification/dents-candidates/E003-S44-R258.json",
+      "blob": "91d32ac675ba9bacd519a1270bd2899c08fd29d4",
+      "reviewed": 119,
+      "corrected": 24,
+      "first": "chapter-01-123",
+      "last": "chapter-01-241"
+    },
+    {
+      "revision": "R259",
+      "session": 45,
+      "commit": "1bea9071198764743c50117fb7b3b8e58ceb5e82",
+      "path": "data/editorial-certification/dents-candidates/E003-S45-R259.json",
+      "blob": "9a814822acbb146ab1990ea6031002d40a618e2f",
+      "reviewed": 200,
+      "corrected": 59,
+      "first": "chapter-01-242",
+      "last": "chapter-02-095"
+    }
+  ],
+  "canonicalNewCredits": 0,
+  "canonicalReplayVerified": false,
+  "productionIntegrated": false,
+  "fullCertification": false,
+  "qualification": "442 recovered bilingual rows reviewed, original and previous Greek SHA-256 verified per packet, readback matched and IDs distinct. Combined 4457/4457 is historical recorded review coverage based on earlier 4015 E003 evidence, not a fully replayed R260 production book. Original source contradiction concerning Ermeline at chapter-02-057 preserved pending edition review."
+}
