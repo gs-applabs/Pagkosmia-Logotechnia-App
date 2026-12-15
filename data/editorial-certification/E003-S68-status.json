@@ -1,0 +1,61 @@
+{
+  "revision": "E003-S68",
+  "date": "2026-12-15",
+  "previousStatus": {
+    "path": "data/editorial-certification/E003-S67-status.json",
+    "blob": "0bc6df7ce77075a1c6fb715f0bfdd1f58630970f"
+  },
+  "executionStrategy": "Complete one book before starting another: Barnett first, Theatre second. Finish review, reconcile canonical corpus, then validate integration and certification separately.",
+  "newReviewedRows": 135,
+  "newCorrectedRows": 46,
+  "combinedHistoricalReviewedRows": 2869,
+  "duplicateIdsAcrossS57S68": 0,
+  "works": [
+    {
+      "work": "lupin/barnett.json",
+      "knownBookRows": 1766,
+      "reviewedHistoricalRows": 1444,
+      "reviewRemaining": 322,
+      "cumulativeCandidateCorrections": 500,
+      "next": "R80-book.json index 1444, chapter-07-135",
+      "historicalReviewCompleteChapters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "remainingChapters": [
+        {
+          "chapter": 7,
+          "rows": 186
+        },
+        {
+          "chapter": 8,
+          "rows": 136
+        }
+      ]
+    },
+    {
+      "work": "lupin/theatre.json",
+      "knownBookRows": 2263,
+      "reviewedHistoricalRows": 1425,
+      "reviewRemaining": 838,
+      "cumulativeCandidateCorrections": 405,
+      "next": "historical packet 020 index 0",
+      "status": "paused until Barnett closure"
+    }
+  ],
+  "hashAudit": {
+    "path": "data/editorial-certification/E003-S68-hash-audit.json",
+    "blob": "c2931dfd9c5a7215a578ccfbb232bc06e829d204"
+  },
+  "sourceAndGreekHashesRecomputedOnReadback": true,
+  "canonicalNewCredits": 0,
+  "canonicalReplayVerified": false,
+  "productionIntegrated": false,
+  "ciExecuted": false,
+  "fullCertification": false,
+  "qualification": "135 individually compared new Barnett rows, 46 proposed corrections. Chapter 07 remains open, 186 rows pending. Earlier editorial issues and verse 026/060 poetic rendering remain pending. No canonical credit or final certification."
+}
