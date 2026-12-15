@@ -1,0 +1,2654 @@
+{
+  "session": 79,
+  "work": "lupin/sholmes.json",
+  "status": "prior-editorial-coverage-reconciled-partial-book",
+  "totalSourceRows": 2958,
+  "reconciledPriorReviewRows": 432,
+  "remainingUnreconciledRows": 2526,
+  "sourceHashVerification": {
+    "algorithm": "SHA-256",
+    "knownAnswerTest": "abc",
+    "matched": 432,
+    "mismatches": 0
+  },
+  "comparison": {
+    "exactAfterWhitespaceNormalization": 429,
+    "headings": 2,
+    "grammaticalImprovementPreserved": 1,
+    "details": "chapter-07-445: archived Σαν άνθρωποι corrects staging Σαν ανθρώπους, consistent with French Comme des gens."
+  },
+  "sources": [
+    {
+      "path": "data/source-backlog/lupin/sholmes/0001.json",
+      "blob": "5d771ff6ef2100451082fd2f33f158ab9db174ba",
+      "rows": 263
+    },
+    {
+      "path": "data/source-backlog/lupin/sholmes/0002.json",
+      "blob": "c8a990b375cafbcfd95dd81c8a1281fb41355cff",
+      "rows": 169
+    }
+  ],
+  "patches": [
+    {
+      "revision": "R203",
+      "path": "history/legacy-release-snapshots/by-blob/568ca45b52f56784288aba2e0fc02fedb585c289/R203.json",
+      "blob": "568ca45b52f56784288aba2e0fc02fedb585c289",
+      "rows": 126,
+      "staging": "data/translation-staging/R203-wikisource-draft.json",
+      "stagingBlob": "b37660c7d875f299cdfa0a40a305abec6f269610"
+    },
+    {
+      "revision": "R204",
+      "path": "history/legacy-release-snapshots/by-blob/82725205a30823cd2da668cfc0768fed37a86e99/R204.json",
+      "blob": "82725205a30823cd2da668cfc0768fed37a86e99",
+      "rows": 93,
+      "staging": "data/translation-staging/R204-wikisource-draft.json",
+      "stagingBlob": "d7c53342da2b7e24031c01a89687d9c1eb482ce5"
+    },
+    {
+      "revision": "R205",
+      "path": "history/legacy-release-snapshots/by-blob/11c92e1fd854ff17cdbbd438300e48d6c2aa4c09/R205.json",
+      "blob": "11c92e1fd854ff17cdbbd438300e48d6c2aa4c09",
+      "rows": 213,
+      "staging": "data/translation-staging/R205-wikisource-draft.json",
+      "stagingBlob": "04cd0312a54ffcb678105c202396049bb03495bf"
+    }
+  ],
+  "newReviewCredit": 0,
+  "appliedToCurrentCorpus": false,
+  "rows": [
+    {
+      "id": "chapter-07-411",
+      "sourceSha256": "550df68b1e3dc86a15a7d3c6ac998ad40d7f18dd543f665a03ec0a71c9f3138a",
+      "greekSha256": "2c7c73a6af06a0e676673c52b8b152042c7eb33b5e7928fa318028af88eaa4a4",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-412",
+      "sourceSha256": "63421b065cf521b47e38e21c443a92269fe6dcca85f479ea7b17b2e4808393e6",
+      "greekSha256": "14ba2633915431ec4aeff06759f2c1ba0afef7800620ca1055e6d570dc776457",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-413",
+      "sourceSha256": "ebfbf9f3b081ba574c3222e50929274a1b366cb489f0d993c45665168a3ec028",
+      "greekSha256": "114144a31d5edb8ed0244f030604ea47cb6ff5951c6ce10417aa8f06b56617cf",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-414",
+      "sourceSha256": "7494db6c43db8d3ece154f0e7674f72fa4068a3b27c183d3503c37faa5bf57aa",
+      "greekSha256": "ec1564c46ac2241ae0cb6a3ed08d42b15cd1f844d4ec538f815b3ff00df25f71",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-415",
+      "sourceSha256": "ac59da54f0c890d27a91bfea8a40e04c3050e771743cc84ef5828a0ac0c57b78",
+      "greekSha256": "ab87ec2839d83904d0cdd03286714c68231356aa0715d0e22071247675bbd2da",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-416",
+      "sourceSha256": "2a321475e4cf53f64f97e11452044ce43ebdff2375380f3d556a73362b1c153c",
+      "greekSha256": "40926be0b3031f339d29a32041769a12ed01f10cd6b9168b00dbf918aed25761",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-417",
+      "sourceSha256": "bc5e6da32820355fe58c19b82bc1f846b9d7d8b32642a3af7eda6c8ee1e6aa62",
+      "greekSha256": "e9270aebd74dc0ab9135e4d31ae40b5071eddd33e4e7a1f804491143c5a8c232",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-418",
+      "sourceSha256": "290c47771a9f47c29fd5effd5e1fe50319c6cfb5eb5fbcf9815af9dc843d404c",
+      "greekSha256": "3c38bbbf9a9183180af2843a3ec26f53c50bb4737d256826140ad5419d6c07bc",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-419",
+      "sourceSha256": "d7c7b25992c835a04195f4cf24b5e6d7c5071f58d2d7c6889287a2445af9dbb1",
+      "greekSha256": "be1e9b0d30eb33d192eadaef75e95caf2ad79fa82cde03db40d75580b3512676",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-420",
+      "sourceSha256": "520f3c926ee39dcd4d98752d5222e0a4fdd1f212a30af6dd8fc9c8e39f52e4ec",
+      "greekSha256": "2f5f070308932f6cf0ec622f128b5d4c15f708f0086ffae7eba9b81a6e346561",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-421",
+      "sourceSha256": "38d7fb58d2ba75e55b027442b4a0100941a9553c2af9ed091d4dbd195cb315b6",
+      "greekSha256": "4e2bdb9f77d6a45a40292b6c250595e1722bea03e21966bb3416a015bbb12967",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-422",
+      "sourceSha256": "a76e9139c54312fb831e82678cc129cdbe987a948f6bac51812302dc7f4d33d1",
+      "greekSha256": "82b8a6b4de36f4a0f1f166cdba66da8dc20529a3b29ea31553d637981f19b7d6",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-423",
+      "sourceSha256": "109045024545e6d6f9de4c52e6e0986da9e22256b22f6372affa35cfec49b241",
+      "greekSha256": "8aa44f09f690e812ebab558177a011ba611e94d4273ee05a8f3c929c8cc5085b",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-424",
+      "sourceSha256": "bb6c87469bff0874aa902a7723695b642504f6f97c791a9dc75906a76a2fcd8d",
+      "greekSha256": "46ac59b40bb325073f04b91b48933056be187919077e6a4e5957c19aacb70fa2",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-425",
+      "sourceSha256": "b1902c119e9f4ce057504d3aeec21f03fc1a205dba59e7970df1e084e6455d35",
+      "greekSha256": "ff30683dfed379ed87dde6116a1528b6be685261e3f48f650576475cc5d4e69b",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-426",
+      "sourceSha256": "c75cc49224b8046ff7a1a694e430b374757c34eb959b2b0c2f4711ecf00f4a33",
+      "greekSha256": "a2823fa951eea19788eab26e6db23855265ca55c0635a885c63cb8a6eeaa0bb6",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-427",
+      "sourceSha256": "b4a2bf1c2c53dff1f45e78201d91aace4b88d890941e87ace979b3d4421c36a7",
+      "greekSha256": "5a16dde63cae4efd21f0c4597d0cd458fb18e55254af96c9796fa357120c95cd",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-428",
+      "sourceSha256": "3fc5e249d324e726eb80f1ea28335b7285361778b7f6d480fdb8413df48c8391",
+      "greekSha256": "bbf4e7869c84be87886b370a2e083507890c1cbb08cc92ccfef80dc20d58def5",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-429",
+      "sourceSha256": "65d83d7876eceb051d4dc10c523d7187ec4f58469512eb256e08264b89489405",
+      "greekSha256": "d4d9ed4b9292c9fa4120e138ef727be1a001ff5b7124870c102a1f783ca2c8ee",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-430",
+      "sourceSha256": "dd88db321e4b2972cf5495b76d1dba45cc6a1734512bd5f54eb6a1e6ef6b637f",
+      "greekSha256": "c4a5ed379c3950517e041448ac100a1bc4df34ed2c776ffc6e6ea129564f8d1c",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-431",
+      "sourceSha256": "ac641d7ffd6b132ddcd7d7944dc3ccc96acf3113cab60712c9516858cbfdaab2",
+      "greekSha256": "61ef739d09590bc2c93ad4b67e7610ef054844607ed6f39fd7950775fac90028",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-432",
+      "sourceSha256": "ebf589a8d0a6b9d47eb9dcd8503fe4f1cf090594cd74d7b6273cea00664518b6",
+      "greekSha256": "6d379ecbb93fad3c01f55bd9c1a03a3ccefe8d167de687a9cce1cf4d652eac60",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-433",
+      "sourceSha256": "47a0e418fcf7c5cdf8f1c0f4dece59ff08a73e27584e9fa4c4845a014e34139f",
+      "greekSha256": "8ab92e5ad71fa1badf58eb50797b4d6cb224389e640d8189a389c1bb8422c628",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-434",
+      "sourceSha256": "106eafae4c742ce2db89ce20193d4401ceaac015fee7dbe8f2fc93da6b4e1c59",
+      "greekSha256": "1d1a494432b89bd0dcf6e4f8d89600afe739c5d2f0f9330ee8d1d7125fb5356d",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-435",
+      "sourceSha256": "ce2ea839b28c5987eb6e22c86751e5e811ef21ecb363536397415ec4cc89e507",
+      "greekSha256": "eac16a0b8a41a5c2425c11e08eb6272ab394ade60d5a727051dbe44b27e0e517",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-436",
+      "sourceSha256": "e1e9fb1e7a1207081d55ea004979610657de52d81ab32c46363b62e4664f2b76",
+      "greekSha256": "fe71f3176dc13057eb8c2952ef6cd2424f41ec6d566a5ca2723049f9c090f710",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-437",
+      "sourceSha256": "b99da8ecbea311e47ada794cfeefb0cee2bf148f111f79bcde6a4f7a76af0786",
+      "greekSha256": "61bc7ac7d6000a8f5bd6873611e7c7b67f48cfb6544a5853d073356681548345",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-438",
+      "sourceSha256": "aa20c5333a11f0e70248f620ed8d6f5bca4302d3f725785f11509c2163abd909",
+      "greekSha256": "eafeaca7856f964c631818e6c2615aafb48289370b7631a801488c45e4023b1c",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-439",
+      "sourceSha256": "5919dc2cf1580276faa06bef06f9f73e2fc526f04ed55a721aa53093f0b3ad8b",
+      "greekSha256": "c5c0b5c4297972a61358d36d3c146db208ebbd9613c46eb7862976306bf5a841",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-440",
+      "sourceSha256": "9c48e3306db3bd871ca17998f08ab4831715d6b0c0d284c3fcc45e9685215756",
+      "greekSha256": "50a0e00f215f39ecd45476913b28993aa7f5cad37341320ae23745d6d4ab4a19",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-441",
+      "sourceSha256": "95b4a5ebbe23aa07c6b024473f3d31c54e10ecaac7d0418f07f811180f919a13",
+      "greekSha256": "c4edcef5e11e8a544f28d6d0ab434ad27c00906d2c595700a4c3b20bdd8a757a",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-442",
+      "sourceSha256": "8147b2748087e0b65c69659c95aacedb60c80de389fcd0839091e485e42456d0",
+      "greekSha256": "cab17896c1cd36d3b61ecda95619c764b73b0319b9e29d8f7fcc08a1bc9ab8ee",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-443",
+      "sourceSha256": "f395b1ce7858e006b9746d5e7249e7bd17e78b1dd3027e09ff9cfdd849d0261b",
+      "greekSha256": "71aaf00d42e59538b3c103d285a208286a5511bc636c40971e6f383017b40bec",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-444",
+      "sourceSha256": "3027991e829b4404921de520a95ead415b1d4825e495037c5759c6a55a637692",
+      "greekSha256": "c5f54aeadc767710c06578b9e3b38bc89d7631bc706bea208c24d8d44cdd2639",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-445",
+      "sourceSha256": "e490738d6c4c22d2ac1db46cbfe79d95e8c134b16d39255cbafb5a9cf60e9762",
+      "greekSha256": "0b8a3c478e2595464adf3d5c7662a7f561b4762121c5da108bae043cd098eeb0",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-446",
+      "sourceSha256": "b8827898611df8c3f7f1e0e81ade51531f3f22e1fb550f89317497c2685d0ac6",
+      "greekSha256": "4857c95b241e6abece84891d4e5e9b30636d3ab48c7112ffa79bb5704082c187",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-447",
+      "sourceSha256": "d6b76b8106cde83338cab8b2322a22ac440e689be9294088dcbfeab81463d4bb",
+      "greekSha256": "0a1a4833c86a0dbc64886eae3404157fb8b555aec20c3a19db55daa4a12c4b70",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-448",
+      "sourceSha256": "206eb37fceb6a06caefb954f45e8083087b081521f480b6a1ae19ff3d71469a3",
+      "greekSha256": "ec117a57fe1455e698731df2a5256dc6fe1d896224e49c89b7b61ceb69f0fadf",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-449",
+      "sourceSha256": "0716b50c0b2c96a2be797c549849af9b03a3f178658ada31e7cf3dca8fa0ac50",
+      "greekSha256": "eda5e8fdcc100c7a7ce01a69fa877528a5265c38f6423bfb0fb5f5ae90dcde0b",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-450",
+      "sourceSha256": "76293d13b65f6f6f60ebaee171558882635d3a5c0b479fa8303611c4853fa25f",
+      "greekSha256": "66e6572f431faa7d31a0939900c4ce0bee44e940b4bbe91027c8491f85cd53f7",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-451",
+      "sourceSha256": "15972e50ba9a491909041e53a48558abab0ba823ae57ba205a472240ed5242c7",
+      "greekSha256": "531fdcd5bf76a0f610c61543af9a963ba91597b6a3a3c83c22a92095d603eea0",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-452",
+      "sourceSha256": "3c8c4df8098ed16811cbc95aa10aedd7c6ece50e0d999e3ad829bbe59a56d756",
+      "greekSha256": "5448dea75de21016f368ec07038bdda773e6cefde2a99dc72a15266f42c312c8",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-453",
+      "sourceSha256": "7d6590436e352397dc7dd99de67b25ff056110607ef0861c62313986da2b7bf9",
+      "greekSha256": "fb80aceefa6f63c90e32ac51191729f36fd9be749bb472b079a7df29f27039f5",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-454",
+      "sourceSha256": "0603ac46aafdf7a042295f5727b2dad1fd1ad9e6d0cee5655d5d7ed196494a3a",
+      "greekSha256": "876011beb4aa742ce3319a0dcb7ab15bb243ee6b16a72815a977df010af29385",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-455",
+      "sourceSha256": "e879f860236458fd92bc7ec2cb1130f5b257bddef4576e6c2715b5e95387f153",
+      "greekSha256": "fd3d761f2b31835f0b2a9434fff5a511d7e076f9e0756d5cfb3460006bb66974",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-456",
+      "sourceSha256": "3f3a4dd47658a669da95506de07fc5374fb19822bb3a3e978c5c73b0972f18ac",
+      "greekSha256": "08e2655455a5c431863f975805c5978e9917e91ffd75fffc3bab2a2e089ce7c1",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-457",
+      "sourceSha256": "d28e64990287adc4464e89ddd9161cfd637aa3cf41abcba7383d13ccc34d6d33",
+      "greekSha256": "c927a1e7a7a5fc8f35ae7457371f78c33e90683f17d4d986577354ba25d554b5",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-458",
+      "sourceSha256": "c208f29471b615ddb40ba1bcc832c92beb0f29bf6b3faded7bc13b9240e9f9fb",
+      "greekSha256": "e6c366b9a7034a04e70def65118f44c406663b8e84924fe04307710a9aff0754",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-459",
+      "sourceSha256": "316eae25971d5298a24924de34b16d26aaec78ca46ee44007c80176971cb0549",
+      "greekSha256": "2bc137bd1f7e5cd4248bc4f569dfb9629f34926fce48f34eb5d4f187901e96e7",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-460",
+      "sourceSha256": "e03def811eba742027948f742dea9c0de41151be82cc1e73835d0568c08c4919",
+      "greekSha256": "f61f34e94cda6e01fdd5be8745f939965ff9430753011068c417492958d00953",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-461",
+      "sourceSha256": "492fb2b8a7e79d88ac2e69a157d181c238cf77a03b2a878e6921be87a71b1895",
+      "greekSha256": "d0a3bd791dc898dd1909da1a06596ca453749885a5b5054996c563d1096fcdf0",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-462",
+      "sourceSha256": "e89d32fc4a86f1bd9f2cac8c47dc981ebee341b54f056ad32afbb521f452f0eb",
+      "greekSha256": "d73ad3496c06b5aa3fb27eedf76177d1c0c088b12ae26cd0ff3c7c057b4e380e",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-463",
+      "sourceSha256": "f3db52d8a061959356fe8618f1f33516748c963cdbe3682530c43c50e0beaf8c",
+      "greekSha256": "430bdf52c9fe3502178127ec87bf58f1c615afc2007e1bb0933958115d067a6d",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-464",
+      "sourceSha256": "bb62b81e21236dff38efd2beb4266e0e9b3877ed0848c68e0f259720e972fb14",
+      "greekSha256": "31c5f38641d1aa7f184ae71368dc9eaf25264bb6f6c95b738d8f10d2158a95b2",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-465",
+      "sourceSha256": "a92d0353099c2e4d2b9104b9d62ffcd75e93d05e361cbad4ba51521dae019e7f",
+      "greekSha256": "9a79a5f35a274ba8cb0ededd86801f49ab87b2c45778abcab87e10d353818e19",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-466",
+      "sourceSha256": "72f8bc3bffd8f9ea68da65fc1aac531e3ab512ce7bfdbff5f191a1058aea7df0",
+      "greekSha256": "eb9b5c55c4dd9148c4d543ac7b18e58b7f709151a4896f0872b7adba504b3ada",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-467",
+      "sourceSha256": "54059fbfdd806bda3656018fd8eceaa5dbab06e9cba843269b8b877dd0438786",
+      "greekSha256": "b74e9c033318b68a4d172f3dccad5d4a7ed01e2a38cb02cc4dfa76badb033c89",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-469",
+      "sourceSha256": "8111c683e9718879ec693fa97975cb0de913aed862446c294015059850774db0",
+      "greekSha256": "1da40908a0c0a806aefb330e483f83cb286ca4731106ca9d2983477b6ca5853f",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-07-470",
+      "sourceSha256": "ea668f016ed06506ed93fc71677bf4eac482f7fb38d690e7c9a48843452ecd34",
+      "greekSha256": "c4968d108f27bac0f8f846dbef5002f2e7a8f3a197b02a64b4f862d5609561ff",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08",
+      "sourceSha256": "68b94566b798372b00f9553b631a052ce2d9e5a803bcd9531decd9cb97368f11",
+      "greekSha256": "0efdb1d4f81f2f7f33e38eeab3ef9b5ca703d1af511f61b0c5118f89d1c311e8",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-001",
+      "sourceSha256": "2e561ff2355c06484efc416619b5b7f7fc055acdb4e5b6db7a4bc0a5016b19e3",
+      "greekSha256": "2e561ff2355c06484efc416619b5b7f7fc055acdb4e5b6db7a4bc0a5016b19e3",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-002",
+      "sourceSha256": "0cd63d4f12b8184f2f23d0ab7f0148aed35b6ba0a550ad9821a14111279ebdc2",
+      "greekSha256": "088cd0dca0c93fd7c009d0c37a55370e255f021f0a46fdf0a07b3c3a650d1523",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-003",
+      "sourceSha256": "b903ff25e62806d8b6b510a11863a958b77c55c8b6d83a695db7747b3107f9d2",
+      "greekSha256": "a367de6b5b09cc74debeda9274b2939a2c7524a16821d39b37c4102f2ee53c51",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-004",
+      "sourceSha256": "5574e8217d411be3845609bbce0fc06282ef0f392af46440b7efe278ea2b64ed",
+      "greekSha256": "9fcc8b9701638fff434e610433127934999e56c8b4d1111536b3c239b3ea5138",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-005",
+      "sourceSha256": "7e4aff22ba0ef3bfc450efeaeeb56af2db31bc9480a43db5b2302b22be4c131a",
+      "greekSha256": "1bbb23752701a599f831e7989d1a2964c507079ad407d6545186908346ce9f30",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-006",
+      "sourceSha256": "baa395c988db3efd6cf9755d1e04f4000fc6819254f0c67fc5aeb16c9c63fffd",
+      "greekSha256": "16de58e541a4fc20d3875be922ffe44c779d5777aee14f5813941338353fceec",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-007",
+      "sourceSha256": "f1ff8949d1ba6f413d68c06e726a6927cd8b72123cea7e52905975644aa7169b",
+      "greekSha256": "97c83273a9bc487961eba698b18558fccd24a9398470617e1a7b98e51bf95207",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-008",
+      "sourceSha256": "2cf404fb0d2f96864415abe755299b5111ab1c15020fbc0f95ba525d2aa4bf01",
+      "greekSha256": "39a80cb0bf6b32795f8890de56aaf566587355e0bfc0d4e770440e7609b35e6e",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-009",
+      "sourceSha256": "79d975718f89ac051ac8f470a8e9d539f3845b9a615021982d10313e87cb3ebe",
+      "greekSha256": "4dc2d13dbef6539009e10c6f534d263d06e889006152502655c4cea57a501234",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-010",
+      "sourceSha256": "24547550082845bc5206ccb39351aab2a9f3a7cbc094d539112dc1407bb80c0e",
+      "greekSha256": "4cd1fef9d613ee65dd2b6de056b71cc8f37b2a7ac8fdd73eafbb8775a7576c03",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-011",
+      "sourceSha256": "bd2813c520b0ecf312445a2525b37da312b48574a370c31c37ff912c48dc1a8a",
+      "greekSha256": "81a0836356fab5e2876dddda9075cd96071098e9e0ca44b02dae4864163d671d",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-012",
+      "sourceSha256": "09d360563e2ffa12ac8a35ba0643431edcfe79990353b0943b163e37143e4dfb",
+      "greekSha256": "b5715466a641b5844fd504bcbae686d2c1d29ce7128ee2aba5de105fe4943873",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-013",
+      "sourceSha256": "531e51bcf4c1ac221b509590eb7e2524fe8580d7ba9b3332dcda23bd8a01e8fb",
+      "greekSha256": "84ff9217c73721ca3c599d08f3f93583481cb4e046e148097309376303fbf0c7",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-014",
+      "sourceSha256": "9948ab9a32650e95ecb7ee5cb43619071c6b3083be9089b2bee9a88fe964ccf8",
+      "greekSha256": "dcb74d1189c726bef3b330703997254503ed2cccbc5e0e406486e4e2e8e4932f",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-015",
+      "sourceSha256": "a7f2e460c83a038250107b36b658106625a6e09f3b68467e815e96f22380c894",
+      "greekSha256": "5fe0cb010c96380c09faab838bfba2a7f478a231399abae986deab21e8b73cdd",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-016",
+      "sourceSha256": "62b137087037ed78abb418ecf6415d7c8d932b9b187de9d444b48ea75491884e",
+      "greekSha256": "67dd9b1d4a272edc87404fc939e7bebc8313dffaf7a57a080ffe3dff240f41bc",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-017",
+      "sourceSha256": "09eede88e904aa8f469c4276a97fbe0fb4c1738842eaf9742d9d82581588d0c3",
+      "greekSha256": "9dc01fe3a17fa3bf0941dd0cf85e19cd8231ecd48aefa1b76aa41e8f0ba55c0d",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-018",
+      "sourceSha256": "fc0131d0c400262f68b9e326b7fefede68e36421f18fe48bb0e937bda3869d98",
+      "greekSha256": "3b707fc69626e0bb4a5e79150c6daf82e1bc1b45ad9f29e7a2fa2dfe21c36c26",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-019",
+      "sourceSha256": "795699735722df2d0c2334b24f40ce7731003f56fc3312c3b9f6ba9279c0550c",
+      "greekSha256": "23fd2ed9c2cfb8ffca39f4c1b3b37aae5c297a17abacf3ea332f4ba2039dc057",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-020",
+      "sourceSha256": "694dcb22b8436e855b694dd87b99161a221eee0ea0567b482d3060203fa34370",
+      "greekSha256": "c0d70c17737bd1237f0dd958ac883ebe97220070e437c3eedfec3543b45a4a84",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-021",
+      "sourceSha256": "aeb0540febf5df0cfdba7cb49cd2602af9af36a91fc1c898c5a5a574b165cc13",
+      "greekSha256": "c3945f967dc4ee7b457807447eb93bd9748ad65a07fe7072df93c662d1f95032",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-022",
+      "sourceSha256": "91f34b32dd2684cb45af1034ce8b807907585c326b3b2b4f731f4683793145aa",
+      "greekSha256": "20e36d396ff0fc5e723f8f5daf9df7b29a34dc53bd5e217d10909c839e7daca0",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-023",
+      "sourceSha256": "bb00e192e9e14e4dcbc2c58de2d4c3e9e4d33a917df27c6247d20dcec69b3d85",
+      "greekSha256": "f6751ad1e2147b03ade186f90f73483056e7d01655d1ed42925a58a225ffc4ac",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-024",
+      "sourceSha256": "78a7250ada59c8303e58efbee71e2d747b5adb6c77951e3a577a4e8a77ce84d9",
+      "greekSha256": "682671727c7053b4613a9589f8871a13ec1b15ecdd83cbb33ec0662540e52a0d",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-025",
+      "sourceSha256": "ae39ff343a340a14540935eeabded5724269a296e2a91c95f018aae6465b6f33",
+      "greekSha256": "9da16652eae9c913e9fcf97b24dd63e6a2b5fea3f9aee11a4d6184befcbccc3d",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-026",
+      "sourceSha256": "8c5c465ddc4301147af19642faefcf88a85c70acbb3391364e66eca561d4917d",
+      "greekSha256": "786add11fb48f4457c9f526e6e869ab3d3fd5204a054fb455d365c794cb84cf2",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-027",
+      "sourceSha256": "5cc4e059ae2e02e34db7ce3f3ed678ed2f5f9466198c7f46f139432ddb497eef",
+      "greekSha256": "df9e4eabf185d14c89a1409fd4e229e10f9f1c274ebd4e08e4d72a059e6466f9",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-028",
+      "sourceSha256": "7d70f00adc85ce3c75836439a310f06b2d69cccfc7809437084e35adfdb67168",
+      "greekSha256": "7a97d8e363bd0c105492615befb2fbf61f84f0a398b2cf642407f01a0b043821",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-029",
+      "sourceSha256": "a86fbafc905adbc9e49aa86929e17130b9a18613e14dc513c128e8e054d86754",
+      "greekSha256": "c14d962f2022ee7ce2059df4992d5efa4490fcc4c64a94eb38ffd2354aa55e0e",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-030",
+      "sourceSha256": "9c17ca15bf30390ec7fc1e7605a3e904323189e76bf1b3233967198a3d3ac8b4",
+      "greekSha256": "45ee32c8fa39f4fbbd0c70439f5af3b054f16341c1ebca9e3a01b3c62bdce81b",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-031",
+      "sourceSha256": "dd28478810470915fb8f1044547c71a2204b45695e48fe55243eb88ba81a190c",
+      "greekSha256": "808e36ff97c36f0e106ad429788f1eede872b6d11543803536483b11db66e622",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-032",
+      "sourceSha256": "9836e88862e74f275e9c0a362e46b244ea2ed9bf81b823713b013e267415d279",
+      "greekSha256": "1a28e0fdd743f6c70d6c2a4463e64b634e8fc42b91e05e0b810707805f780269",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-033",
+      "sourceSha256": "eef89e0b4ad0ebfd2487ff6e2a3e6fa1e0bc6faf9012d9dd28e8714d90020976",
+      "greekSha256": "c238da83673cc3fdcd54e12d340242d506012a7ce8fcbcf151b8b131c4aeb485",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-034",
+      "sourceSha256": "40599ccdc41cb4464a6282ba2a1824050e94fd602fb11d22268044123fd903a2",
+      "greekSha256": "a84b1f2e0af902a35868b06f39cf14fcb9a15aec1f7017a52d4971652c6cf9ae",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-035",
+      "sourceSha256": "068c7b9dbc14fda379b95b3fda3f4072267ca9494b0575b7421a20ed8c016839",
+      "greekSha256": "75a07b784bc9b5570293595b2d2f8ac3462eb570dabf540b1fab5064bca8b724",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-036",
+      "sourceSha256": "886e33ec7f006fa581d708a291300e390852eed115550259e8ebd247e04d38ea",
+      "greekSha256": "9c03816eadef92cefb0a40e31957ec4360c473039640fdec22ddec270ab58db9",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-037",
+      "sourceSha256": "e909e4f9f0aead02d685d9473d1bca035576e3bbee5cd32e238842412d3bd018",
+      "greekSha256": "ce98a72c5b9762899950a8a82a7faee969ed70e9b4d1b3ce63245b2029c1e240",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-038",
+      "sourceSha256": "9ddd809db80a703812678b3eeb6cf2319193c2bad54720d8e3a8159c22eb5802",
+      "greekSha256": "f6e311336d4508c2504a80ec22dbd7185d6bc42fc6c3b2b08b118843aeeebbcf",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-039",
+      "sourceSha256": "33bdc9aa6a20426471620e53c5164de9bacde878dd6d486e07f48b2baa08a50a",
+      "greekSha256": "f9c1ec632fa587d4046afb7dae0553831b0c1bba7003a4423c3ab61bff85c82f",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-040",
+      "sourceSha256": "54cf540526f08845bebfd083e41b39bb74bf4f56b520439511a08c1122f05c99",
+      "greekSha256": "181b1626440ea42fded64a67da4f4a84cc2bccb8cff4d06dff7ec560b441afb5",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-041",
+      "sourceSha256": "124408fc533c5ddc73ccf625315f11c176c9ab6c7134462cc83855e183311b08",
+      "greekSha256": "ec70970a2790fe1013b9b92a5fec36e9a55984165d8dda6d5b24523aefa1fff5",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-042",
+      "sourceSha256": "13cc84c8227f8b0c9d35bfcd1a94d6eb0717392c31da848c368e928917dcc43a",
+      "greekSha256": "fd1a02ae2acc1aa6ef1d48f41d3c5bf31b5689488fb406c7f324ed1e63093e25",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-043",
+      "sourceSha256": "cab6087a29227a7a9a2970f11b5fa816f735bb360ca4b8ce51bf798b6173ab7e",
+      "greekSha256": "29f386cdad5073f2f48faa993b648cf7023b914b8ae495e604673cee8ddce22f",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-044",
+      "sourceSha256": "a9f39a0b8edbf9954514a68eee8f7dc15a49104a87183b5a0fc4620e96bf7c1d",
+      "greekSha256": "b75c5fe5ae045e7d4570b2bfeaa59c9e31b23d73d82ee22ad2aeafc4ccc18e5a",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-045",
+      "sourceSha256": "8aa7d5c635ec96fa1fe69a2ce02835e242692bd44a3a4b2fb040911b69857637",
+      "greekSha256": "ca08a85031f6435ecd8bf8f69a2dbb00922da5414b326f5542153890662f492b",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-046",
+      "sourceSha256": "eb77ae7b3a7f0b2035e9dfd5cf75f8ede58c00fef8293c4efe68c2375c95d29a",
+      "greekSha256": "ed072b217a5b1fda7ba5146e8195891a9cf6b3369e9da5de18aa815db9482b65",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-047",
+      "sourceSha256": "af53fbb967c1526ef27f8ba37e8379dafcb370bd3bda87be5be769972e19f540",
+      "greekSha256": "780507523005d948a54ca7b70f32ea2123b1bd9db298de6c8aad34817c39076a",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-048",
+      "sourceSha256": "cc5ec56fe8a7ac198c87db25948feca5a426f733da2db73ec62f79138db85fd8",
+      "greekSha256": "acb2c010559a0a8acb31102cd3c43e3a5b53f635f51b47554c25e62e4af5cd21",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-049",
+      "sourceSha256": "473adbdefb8e5d6bb9a91ada42c25ed6ea16ad9adc1f819b30ba32edd1850544",
+      "greekSha256": "5662d7c14439355b6e21692433fba3ea0eed2f5229a6e7ae1a31cc629f65bd2f",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-050",
+      "sourceSha256": "60feac90b9d0e7bdd32c03a37d5a2bb0501d388393776688981082b25c6fff49",
+      "greekSha256": "f43974ee9389ae9c4edc6f899e185c70fcd127429d5fdfe7581ef9103d7eac1a",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-051",
+      "sourceSha256": "db814d19a0abfc943bcddd19cd58e5aadcff2af3101093753f10f70b5600c809",
+      "greekSha256": "a48a8055092b598b43770665c5da915fd0b4c8510f61fb446fc09e9d6016201c",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-052",
+      "sourceSha256": "e66937e0b6395871e755d0e837a66476d1384bc4869e5bae8576eaacb1ed406b",
+      "greekSha256": "0305d313b64576971643a84df6d27d5af6407cde3ea176a1d77d9f5e8c342951",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-053",
+      "sourceSha256": "7a77d51d6dc82311546069e0e9db1eb7e65817626956451bcdfb3d2b602f5828",
+      "greekSha256": "0abd4abbc97f2c3470f7ba58f9f56f825233bc7b44948b07cefda2cdc09ec0d3",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-054",
+      "sourceSha256": "01bb54e6188c396cdaac6b380d49d523b2ba9e129b6d2da42146ce32bf0ff712",
+      "greekSha256": "76520130b96f6b31c85b8c634f958299012fe23b90136f300363c1e424fbb69b",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-055",
+      "sourceSha256": "1f04201fa650564273273e2d72bcd329f73db46ad6df488cd92891385af36814",
+      "greekSha256": "8f75a2e15723693618c1c360be50ddd7fbb5ccaffc68be6f4ad5741d522f66ad",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-056",
+      "sourceSha256": "515504b85718b134af4b1906872bd8f37788f0eb78b8cbdade00c934b8b9bc39",
+      "greekSha256": "6afb4a3ffabf86ee3970403596a1f98bb9252d1e10a81630a066d476da89d781",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-057",
+      "sourceSha256": "cd67a99308532296db9a3be938a2c9e5a90078fb518d9522bbceeb605ea91f24",
+      "greekSha256": "7a33b69aeb9a6199a10c9b3594b8a461021933ebbe2e10b4f72cc960180b3fb3",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-058",
+      "sourceSha256": "7ebac5c4bbfcc872a3ceeb5913067f7c0522cbb5142ee2db8d23254dfb6d962b",
+      "greekSha256": "ad7b0a861e195fa79c9c5b2dafca6ec0a0d1724b8fbe1bc9eff46c16ed09ca8e",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-059",
+      "sourceSha256": "2df7a35c42b835c8a28e8033b201deb0a79ae12d8a9ff9469055e7edc7e1d166",
+      "greekSha256": "c9a61201cd5f33d9d4193da3bed67b8976da6fdff3a2640df6798c8d13fcfc3f",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-060",
+      "sourceSha256": "e437ebfc90399b319d1652ee9809c1d8114870a13a9230b11d7da2fdbb38fa50",
+      "greekSha256": "e61dcaa932c4d3929212b8648ed87e8f6f20e8782a18d38f63dcb9a50da885d6",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-061",
+      "sourceSha256": "a6ce3356f35e09fce6b0daedfce40e8d71b3bf0263c0c0c64b98f9eaf0071559",
+      "greekSha256": "53dd2c3cc934371697e31b6cd9600fed82ba15611e41916f2b2d91bb4106311e",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-062",
+      "sourceSha256": "269c7b6e1b9f3d9a0c1836123418b64a32b99246195834cabcc12e26f57f95ef",
+      "greekSha256": "36a49045cffd15cb36493ab9e4b536ba0be82b0d94fa444bb6b6970b65007bbe",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-063",
+      "sourceSha256": "4afcf2203187be46358877c0396db4178385e3c9a150bd942d9b0a6a98b8c5f9",
+      "greekSha256": "6ed5ee20bc3bc42ddd0a60415aff84d76a0a427a1a9fe08a2a01f2d677dde463",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-064",
+      "sourceSha256": "df604229ab9838e7b8ce781f503fa26df8b3409894a3e0ab06a6f0b4fb061c4b",
+      "greekSha256": "4c7abd61c55d806b63c84a5f968b7000acd67e8f066e03647a2329dc1a61acba",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-065",
+      "sourceSha256": "eace591d9f667812900c0d19db74cbc5649c418d2edb98815493f9212be0f93e",
+      "greekSha256": "ecc3345adfbac5f0d90acacbe3bd6a39d06e9fc05aa5ecdadc19a7206d9d94da",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-066",
+      "sourceSha256": "bb76501cd58cbffa4031646de548422e1c11b1e731ea40778a27debe606dc0a5",
+      "greekSha256": "e7619ae13c5acb853ddf03594731b045343f42072f2be3f153f9a0c541831515",
+      "historicalRevision": "R203"
+    },
+    {
+      "id": "chapter-08-067",
+      "sourceSha256": "463269638efa206abdd555422af0823a325849a161f7e61361cc2752ffbdede0",
+      "greekSha256": "9e34db013cef07fa154bdfacba3bb48fcd348ed863a47ee583e50f785cb10428",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-068",
+      "sourceSha256": "350837c7b2515f2d8778e3efee44f10200a624c2fdc39c8992ae095e6dbd1551",
+      "greekSha256": "dca1be1e80f0ebd9108c624ec51a89c5a9ea01872cc80e6dd103f8593ff62fc2",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-069",
+      "sourceSha256": "7e0043b7988dd571a87e703e2a6dde2df4d10664556ac30e1f600e34a6b012f1",
+      "greekSha256": "9bb8532d2fc7fd258b9206db8c48fd165e1f9ecdaab0112ca0968097b5de6c23",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-070",
+      "sourceSha256": "5c82afe72758a851576ceb11d6c11910ccfa62d8dab64861a4628afabb7f0e1b",
+      "greekSha256": "8c3928682fa8404828569fb4fa7e71eea43c0fef5dc637258c721d88886d1cc8",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-071",
+      "sourceSha256": "916966a2b0704dc10156cbe5ba063ddbe1bb6a717d27a1936e52c336233cfa7c",
+      "greekSha256": "46d140dd67452c519715d3334924d15d2ab49ec952e52030163c301564acbfd4",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-072",
+      "sourceSha256": "f53ef4784dfdddef10805df66f9a92ab6114c2391db70f5db844964b75bc1f14",
+      "greekSha256": "f0bdb8dd12494045240a2548d3c9d1af6211f97bec68d9afb863265d16b23b04",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-073",
+      "sourceSha256": "175a9e89deb4b4b4ffad4fd5f717da4e376d101c186135920bf506c8f0fc6bb6",
+      "greekSha256": "2727fe1b421ac9f0d71b1fddb5dc3d5b10faf47cb60f31da7807adf383b4013a",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-074",
+      "sourceSha256": "b7e08f209a122ffd8ccdd844645e3f5537bdcdbd581c35a0e7581562f4903b9e",
+      "greekSha256": "8e80696cb34b600d5f0937a6a2fee6523a7d90a763d6e19bbde6b11c98942735",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-075",
+      "sourceSha256": "83934c2f36a11ee73e3931e83db1e78b7cc3803b417bc30df6444af309f846fe",
+      "greekSha256": "79bda20d9c7db23f807180153fced87aa7043ded222cf56421576df769581257",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-076",
+      "sourceSha256": "939c6cfdb2848f2ae3aec263569907186432b12788466e0c129a292a254f7a52",
+      "greekSha256": "5e876e906ec38deb7c519b722b93f62fcfaac427a932f9facb83240453838f05",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-077",
+      "sourceSha256": "8408025c73154111e408a7b98ff78f6b6f8686ba66330a33fc2742464604ec76",
+      "greekSha256": "e1b876de9a2bf6711d83aa11dd5c296cbe9e4619937e0935cb36b17ac884e416",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-078",
+      "sourceSha256": "3d21aba65f32ed387264ca3c2389a3557431ac79b9dcdc7f6caa861bd7244a7c",
+      "greekSha256": "676a7fc5bedc8d2c3f0602f5dbad331b2b16e0efc0509af6619d2f1ce23fa1e3",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-079",
+      "sourceSha256": "624e954091fac94f74eb7c980ac1da562fed65c1542e81e95a0ae81b28359e99",
+      "greekSha256": "88e017853e63ff217744987c155bbadcfe22e114328751c9b417bc2b732bf4e2",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-080",
+      "sourceSha256": "5111c6d6436d0bc36b8b15af4ab4fb4e4955bcc85e927eef1fa763ac05837fdb",
+      "greekSha256": "a4760cf59b3a7281f1b657827554a4c99a5404105e8e593827999fac1060aa5e",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-081",
+      "sourceSha256": "1c19ddd67c3949cafcc2dee365362277bf59ba7933598a2cd41e8d6272596d99",
+      "greekSha256": "5b42d6e4ce3f780d64782183bfce3d8a514774cd6bcb365413a16849141198ea",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-082",
+      "sourceSha256": "ce33294cfe03a49a064db57e0d13ed840e194a83d797613b7ebeb0b921d2b4a0",
+      "greekSha256": "d788badcc3e3f2b1cb90200a581dfa710f0f5fbb266f7fb20a1db10ca5ff8e1d",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-083",
+      "sourceSha256": "3fd11917809ca5a0b316af5240f7f03f5d1c29cb657e895cbe6b34ce76849820",
+      "greekSha256": "fb7ddcff745175ddc8aa5ab048a0b0e1313ced50e7cb01cdc3afce4650dce512",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-084",
+      "sourceSha256": "ff29bada0fa6c040ad67fe88a9f72d8e0bb0a23eb6cf395dc697c317156de39d",
+      "greekSha256": "e1e0418e4e0972180530b40b80f3c8b7b65c54bca10eae770696c2a39a1d477f",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-085",
+      "sourceSha256": "9b12ddcbd8d64be4689b3b4f5d6addb202a4d947f306a07c08a772075ae8eabf",
+      "greekSha256": "9b12ddcbd8d64be4689b3b4f5d6addb202a4d947f306a07c08a772075ae8eabf",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-087",
+      "sourceSha256": "24c926d4fc1b1d7091ad457b2f45d8016fd92048c4f5912132c3904ddef818ce",
+      "greekSha256": "4ce26760785a0bc52048fc48dcfb20b7981846ed56f24b6185df9ff549bbb856",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-088",
+      "sourceSha256": "8c12313e8f22a36df4d0f3a7748511f45001c9a64c07a4a861667abbc4c5eb42",
+      "greekSha256": "3550d3eadd9a07a8bdfcb5f745eee5347dbd92943b7b911a51294222519009de",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-089",
+      "sourceSha256": "0fbf825d28922034a2a76661bdd3718f66cfa93cb4dee70416cf0c9c870632e6",
+      "greekSha256": "8c13a8b27840b924f3598d52cbc0be832ce69d5467b268db47163d2ea6f35167",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-090",
+      "sourceSha256": "00050de2d674e4e0144a4e7cffa9d9536fe5b9213e4f53553d0966e46259f135",
+      "greekSha256": "e4904f19efae28a638217bbc77fde88549f1b3dff4e5e7580d43c2e0a7d7ff0b",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-091",
+      "sourceSha256": "c7b21d07c90c2040a7b71fcca4f5ad6975db75e8424b2b2843bb58d5bcdfb5ea",
+      "greekSha256": "1244ca2ff30121c3a35f8a15012a16fd8098d3e3d3acc2b04bf739911458fed2",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-092",
+      "sourceSha256": "6a319c62532c0defc0685c113b96efd3a74088f4d1fdc8a87b0fef07c1118386",
+      "greekSha256": "009cfe350da583c0151210e37e63d79ccba1c56eaa7008c22aa02e0c64fbcea1",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-093",
+      "sourceSha256": "b26ea37a05c37e0fb361f5e02a5a9720060d6128dfc6619e445425b7c1f3b554",
+      "greekSha256": "50ecb3ae034c5ec694c300a9bb9908e8a8187c6cfaf7f20ce21a2cf306694e92",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-094",
+      "sourceSha256": "393de02b671c9361109eb2c67bab1b19ed1b7cd65115aced54b58b4c9709efa7",
+      "greekSha256": "88cd2146561ae8a58e41bd1c7e607fd8eb09b51f50a66e431b70ecad3b42a732",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-095",
+      "sourceSha256": "6cc8cb76168cdcc7a0dccea4b01d88a43c1b8af26c8242f83ceff59428ef1f2d",
+      "greekSha256": "959f650b23fd5323ea83f42215eb9662b5b65635f0ab9308a1ec7f394f55e86f",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-096",
+      "sourceSha256": "8d03922ec7debe93c504b2c645549546ff5f86ea5426342a9defe962c49b015f",
+      "greekSha256": "b129933a3b27da5de00d8f3398a7336d701b9e3525a825f70fc5929146f09a18",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-097",
+      "sourceSha256": "1ad7dad032221223e052e9d706b2b20ec902f7cf39fff835f3d01b1c56c4a692",
+      "greekSha256": "63aa08c14c89e876cc380867eb6da4c5fdccba09a73b6e795d1c65e15f9544ea",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-098",
+      "sourceSha256": "11ac2136fb9383e58753ec38898d965d2fe12c5fe0e35869b5a1cca2b81ded74",
+      "greekSha256": "f85ba7b75a555a7a38962808081b91ea1f1f43e92ef568da3b2dcd5385b906c8",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-099",
+      "sourceSha256": "1852f43766560ed2f3c78c5c4d07fe879f3d460148b81b7f0c6b06ece87e9df7",
+      "greekSha256": "7b194eee3f9c8f59cc53a488f6a663539d0465c5a2ca230c3098fc7b0e44b680",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-100",
+      "sourceSha256": "1cc45171116d621092365a7388b74fbf6d8a33ac69fcf8fc6434eff28c834427",
+      "greekSha256": "c4d836f9b15b4c9c83b31b5b08fa62e560c3641cf7ec77bf4ecf9f38690b5236",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-101",
+      "sourceSha256": "205ade93209d6d1c1aa7c313041892decb7a4cba612ccec4a121c5b84e828622",
+      "greekSha256": "af602846f73df4e5adb26d60acff50a8606f530b4edd17ceba6d79b16efaf71e",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-102",
+      "sourceSha256": "71efa110a3cfb41020eb6978115fd0969f44159c85ea4c3363a83714c917e545",
+      "greekSha256": "2c031324f9b4cdcf8f2a76e6f04250ed51b6dbbf2838a0447961952db73f3a0b",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-103",
+      "sourceSha256": "b34f3bce8e06b2b9b9fc0493022763d20346c9ec6ca7af0f9a74967e9c4c847d",
+      "greekSha256": "931777cb792380861a77487b2f03083c281903d6e2cf37d3d65fce0a7e1b2f60",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-104",
+      "sourceSha256": "31020ea3f7f551a0176e8a232c1bc42f0190d4119e6a0701e0d320631bf69d70",
+      "greekSha256": "e9f27346487480d79bc1324dfbf84a43f71a7a988d4a754e5901dfb386742e08",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-105",
+      "sourceSha256": "8142a664a03487405803945d75b288e574a94906c9aeb5c01dcf88c07228d17d",
+      "greekSha256": "b9a2201cc105411e3e89feee1e6e3826b6875fc0f60b6a1b1e6e7d0de4bc5143",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-106",
+      "sourceSha256": "0612281bab70ec75568b6683b775e9825dca1d7641bd0c34cde784e6f881315a",
+      "greekSha256": "536907233901c322ddb10f46e180ebb44acfe649e072b960da356f24c6555ec4",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-107",
+      "sourceSha256": "eb99261af3901ba23e42daf34ef89d7fdadda214f6e57880953af0894f68379c",
+      "greekSha256": "d8f9c3bb8e6752fb43a29bd5a7453d95e4d23d7029dc430592f63fd3ddd6548a",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-108",
+      "sourceSha256": "b0eb3aa3d300c0cbc65f2fd66ae7c25a164e85ff079c9b1b48490bffb9c4e035",
+      "greekSha256": "503eee0717a261ebb5db9691c1e65d30926b8729aded589cc9d4877590b4e107",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-109",
+      "sourceSha256": "7aa33123eda14ff35308e3ba7e12b2b98de26365c761e457b0d71c0266c07f22",
+      "greekSha256": "f2a8c71bf874c5b9cfe5c01034fc12b264810f5821215be382fdbdbe4021a839",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-110",
+      "sourceSha256": "b0c39ead54029fdb13ca9e21befb56bc00015d03d0e88e6cd6d11897e907f041",
+      "greekSha256": "d638b3faeb0b2e1a7cd0f543653d2a43fae3e53f426eb07e9684d2a6b8365691",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-111",
+      "sourceSha256": "96290a848ff6dc528fdf7d5070af1fa05a939fb0c96ebe91e2a97470a3d2b89c",
+      "greekSha256": "86d5bcb0100ffc1caecd5dd821ad4858fe414090afec0a992adaf9ef2a6d298d",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-112",
+      "sourceSha256": "856dac5e2ed9f280011e299aa797f72e7985544143f3875a9d6be91f72404ded",
+      "greekSha256": "e751fa3a61f5cdb065b8fe09ec8f4ecf512aa2db08cab5f0a3734efc53fe70ee",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-113",
+      "sourceSha256": "e2dc584049d05824fdcc758a26fbfedbdedede3079fb7856a3db771827a29ad8",
+      "greekSha256": "97775e757df490338077899325bd9d5a399eb4e1e75844e6b742107f442c7ca7",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-114",
+      "sourceSha256": "bf924ce3f1d3d04c12c0ee747d61fd8d7ecaaa73d80ad9026efed6b00685a658",
+      "greekSha256": "a0cfca0fdfec2cbca59f4ceafae8565c3990b8628aec99746660990361d7a583",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-115",
+      "sourceSha256": "6886b58107c014412efb2099ac21c54adf2948a18f8e89cb1a9d8cd661ec29f0",
+      "greekSha256": "d7bfc161225302fd6050b4d7dc73206fef1b74a98592ed8cb608a98fce683408",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-116",
+      "sourceSha256": "0e8ebea1c65a83044a1be7c562fcf1e91eb2f2bb809d05d2c9459eb97dfbba48",
+      "greekSha256": "7773a38764893cd9caa3703b0758bc03027fcfafb85e320302d46ef848879991",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-117",
+      "sourceSha256": "5ca00486fa09b54d713dc6f1c3c70becaed148a2ea0d6021c8d256118880ba3d",
+      "greekSha256": "37889abf25147d53abd646a5da65a04c0dd8f9246f113cb18f9845b1c300aeec",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-118",
+      "sourceSha256": "ac641d7ffd6b132ddcd7d7944dc3ccc96acf3113cab60712c9516858cbfdaab2",
+      "greekSha256": "61ef739d09590bc2c93ad4b67e7610ef054844607ed6f39fd7950775fac90028",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-119",
+      "sourceSha256": "b15aa759c99ae921c183a43c68f05aa9d44b4a449f2f303650d9b91289b049bc",
+      "greekSha256": "fe00f4cedaee9fcfa0db8e52cdd49c7ba443cc83212412c9b060c3f62cf976f7",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-120",
+      "sourceSha256": "3defb250c9cd846c3c885f65daba5f49082b3381571e44ef81ff6bf1feec8e2c",
+      "greekSha256": "5214796a7e61ecdd0a7b22442791b8c22f5628f25f75554235643794500ba17c",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-121",
+      "sourceSha256": "ac641d7ffd6b132ddcd7d7944dc3ccc96acf3113cab60712c9516858cbfdaab2",
+      "greekSha256": "61ef739d09590bc2c93ad4b67e7610ef054844607ed6f39fd7950775fac90028",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-122",
+      "sourceSha256": "5f6283ad49b699a3ac6b28e8c5339d4dbcfc1006322d717d3138dc52c3ab7883",
+      "greekSha256": "eedca5f2534d912a32ec18e48c25a6190f3912f6c8e009de3ac3de8c94883fd6",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-123",
+      "sourceSha256": "45a78284ae02b51cbb34ff578ccff8cdd18f244876b63158fab7ce3664ca644f",
+      "greekSha256": "e1f99f98e5cb96379c93637064808a741a5802b6f19354217fadb307b6d17ac1",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-124",
+      "sourceSha256": "dc7b850ff022f8e10762696fc809435509732d7d13c36746d4fbdcf560df9840",
+      "greekSha256": "30a600da766f530d1b073867b19f2382cbc1fe0e262e0b349b03554362d56d93",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-125",
+      "sourceSha256": "d549d14b4295c1d115086c76127b44e57f399bf0ba9d71ee3e04614dab294b11",
+      "greekSha256": "9c52eb1e01d0835fec6d738c91407b08d5977b5b0ee84b4d14900c1b718f5051",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-126",
+      "sourceSha256": "726b430088fac2dc0687c9bb3dc4f4d0172973641ad78e4f5867cc0ebecb6e23",
+      "greekSha256": "431e7fbbc739b5f5b61132a73982ea45c99f4ef8681a2cef55be9c34c424e9fd",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-127",
+      "sourceSha256": "a46b508df40410c963228033244247fc0514055292b576dbb036d3b4b5beafd1",
+      "greekSha256": "9603958832752085a56a7e6afca4a5458474d53bd23ab10bf9cc33b2e492e740",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-128",
+      "sourceSha256": "fff8e024112c8c5b3381e6e131661a755787ab22b2c932abb2d80fa85c6bda48",
+      "greekSha256": "e2c6d4d47463e2c8a82ccc0c0f31f7d97f905996c3b61a85d2702b9734577a5e",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-129",
+      "sourceSha256": "30b769c39c24d305f3ba825da4e562cd8565f9d936213ac708e31bfb14667b76",
+      "greekSha256": "c671e738399b1fa50b3294d28684121e0b8823af2600c1f557309cc1e67abcc1",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-130",
+      "sourceSha256": "b840aea4258f8ae96e85c808e642fe9afb8d62400b71fad956949419fe5c412e",
+      "greekSha256": "1501f999431651f41e992ccfddf6533c8b02d6ebdd11f5a0cd28ade77c070acd",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-131",
+      "sourceSha256": "b434ff15cd41405661e6b10bc7af82ac2784296f3f52b941b573fc31191be04d",
+      "greekSha256": "3cd39bd4dd02e056a2b104fd3756ea0c90372f5bbde846836eed0c9b73c54068",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-132",
+      "sourceSha256": "f37203d7da235acaf240dbdb451a04b8ce16ef83129d69e7020830905708fd52",
+      "greekSha256": "e108dceb13f38e2ece787907ab6e82e0d83795b3d06f1b9d4a45fb0134db2335",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-133",
+      "sourceSha256": "ef75e18f3016fdc003d9e5b085a9fdf4a4e5c5d5abcc7a8bac7ba14ab613f08b",
+      "greekSha256": "58264e5aedaf9fcc04f4f83b0c1837fedcdfadcf28a24af88dcebf1cad82c313",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-134",
+      "sourceSha256": "b335827e6a9befdebf64b7a8ee86bd8105d0d47e7d8e1b9b301d748504ac06b5",
+      "greekSha256": "25c10bea5a106b24c1522db8d7fc147232c21cb5db7ef06884d68b50d984dbb9",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-135",
+      "sourceSha256": "3b69148611fa0a53d53e96ea0e9ed26590bd2934de88980597f886d56dce01c9",
+      "greekSha256": "304ad8d9b9cde4c971cd6267c075dca4926237756362ea6db67fb92c6d5fbad9",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-136",
+      "sourceSha256": "c6a5790abd5c70de2ce7c1e4670e6d216c4e9f60f4fba509e67a9d742e088e45",
+      "greekSha256": "5efff130f0ca812f46f8730747b112aa891609d6c2071d1cee6cc4c8385033ce",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-137",
+      "sourceSha256": "5d6d8ab74f6eeb22557db60b5e7748f0d92312e53b20300c2038e7a612f31bf5",
+      "greekSha256": "c45d0a4446ca07f02dc28b3bb2cb18d08a0b12238cffb7553cf159900a968679",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-138",
+      "sourceSha256": "8d84cb6f90988fa943e9aa944985977a4e0aa2853192b645e1ea51ba9a8f5119",
+      "greekSha256": "6ec07fd97198ff9c855333c7ea0b0e7e201e59ffc00e06510bee447194d80966",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-139",
+      "sourceSha256": "f2388f6423216de0c4b5a44bd3b6c802a7b7af65c2454338b77c134062b7ed21",
+      "greekSha256": "59d9c05f6f14ae348df09d1833be633d4ce21afd3bc13a37376b6614a14d02fb",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-140",
+      "sourceSha256": "723bc34913e5efead2e99cffa376e02c24d002e2859231b507faa64708a8f2d2",
+      "greekSha256": "9af27c881ea71fb04a9aa5a77050735f00e0e14c50681dc9d1459192668f6417",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-141",
+      "sourceSha256": "a5d43762ab006f8cf12dbdb09da626bd2614c301c70da257c0d3041b0350a619",
+      "greekSha256": "31a32695311a97c732dc3dc0c45f4d86d8dd468ea609204f87e541cf2c6996e3",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-142",
+      "sourceSha256": "98d81e3f7a8f34668c8f9e4da0135759c33622ae46418e7728b46ae93e39c5f1",
+      "greekSha256": "a962ed373b3dc2fa52084638b098fb75486d1a3d2b5b399967d3a5be318b0c84",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-143",
+      "sourceSha256": "5da9ba116c660ec638ad298b387c3ecf747d4db3d7bff2fc4afeb52c52e2c03f",
+      "greekSha256": "69152ef9af55d210c4f6289efd9ccf433d7e68f17120354d9151c0295677d917",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-144",
+      "sourceSha256": "254e41d60a8aa4649e19cf34c64cae5f19d1c7fa1867a78deb4f20df025cfe88",
+      "greekSha256": "4f7c5af5c66180b706bf86fa9011489cf63f4bd2dec6ca23bdf3d1633dfbe89e",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-145",
+      "sourceSha256": "5cfd603cce5ee5bbf7e614ab51762a6379dda22eb1d751905a8d70237fdaaa03",
+      "greekSha256": "9ea2bf496bdd7b0a745180914ec77ba4916d5a314b64ee6f8c7262efd57c5b0c",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-146",
+      "sourceSha256": "438e9fa53736202a6f70594d382fdde23de88bb43c68d97dff585b1f5b43bbc1",
+      "greekSha256": "beb835ca6d158d06864205518deb7b59f17b2dee990decd74f1195e1f57ff11c",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-147",
+      "sourceSha256": "f2c2519d77564ea96cd6a6e3c92aba58b5aae0f0e9f544f6f940d72c6ecced7e",
+      "greekSha256": "e2fc4fedb8de42a42581cb74b0125251cc2d572f597fdb8d09290c08fb426166",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-148",
+      "sourceSha256": "9afc5d37758cd06681b7f1e1c71803310c5d87c933448a3d28e5a6078afd36df",
+      "greekSha256": "281a1d6c505b69e230c54879cd7c5566ae8a218de0e5e2b32646702903c00d9b",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-149",
+      "sourceSha256": "056159910ba699b1391722dcbe5fdd48d83bccf6202d1a38a50465eb6b077f21",
+      "greekSha256": "4b267dd415404bc0d08e02e9d791ea757de393844e7e4e413f18337fff234573",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-150",
+      "sourceSha256": "7f925f7a586d33ec5b1ed7fffac761ae9c255c754f7e89d9d4f4c70ebcddc221",
+      "greekSha256": "da4bb29372eefcc7376b7894cded030b1e5abd05c5cffa0f30008d4dbb18a0f8",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-151",
+      "sourceSha256": "e7a212ab091dbd712dee486409b73a1c69bb583962cb435d54b3216db1a9cbd6",
+      "greekSha256": "7009ac90e8371541e03e5ef583bdd6a36488b33c42faf740a93eccb355425c8a",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-152",
+      "sourceSha256": "cb1c7a37804e9cf641547059cdb672646b8fd6d7ebf1023d510f1cdcc4b5697b",
+      "greekSha256": "8311a4445ccb4b37df17c6f59ebb1be2dcdb4d3fe3a1c2a782a2efee54412487",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-153",
+      "sourceSha256": "c32e9013ddfa8e95c75e4f56abc54b4c008c5598b3161c2ed9e9b37065df2552",
+      "greekSha256": "d04bd937ef57264b6520af72579a3c5e1d6a235266957090d4f79862c1826271",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-154",
+      "sourceSha256": "153c8bae95083cb89acdf1dee21fde1c4449bb68d576a1040b3ee0c3d88e5895",
+      "greekSha256": "ca80dd45aaddb6a27c0b6e4e1ee864e4c9159180294ede83d4d545a32575b587",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-155",
+      "sourceSha256": "8275581d444b9788aff7abe3214364988c2b17c0716e312bfdac15dc5db8514c",
+      "greekSha256": "380a15a2190199988550da810c3d5f1a32377658c73b8e60babd2d0330376624",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-156",
+      "sourceSha256": "f6db9e689699b5a1a780cb232ed9f7c2eaa37ac3f700411c932f7279e31b5997",
+      "greekSha256": "d6286ac822304f6f5bee80c9696eddb720bf32e24425efbb83ce09253331b5a8",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-157",
+      "sourceSha256": "f22221fcba265820c90e85f2dc3f0d31f18e386db2dfb43df90c64fcb75f23fd",
+      "greekSha256": "ca70e55eaa9fa2d87980997098cfe3ed8258ace78bf5d10f5455bb577b3d2ef9",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-158",
+      "sourceSha256": "89bb17a80b15e6304b861910400adfeba1ca46d3d9e357c88a7ff61a65f0edc1",
+      "greekSha256": "e7dd0d16d48826f03565608aaf9ec4881995b58c8e66dbfa8b6502d5ba29f584",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-159",
+      "sourceSha256": "f5a9ec4ed620f5a393d8ffd88a1d398cb7e3ef5029590457348ed0a0ccba6c7b",
+      "greekSha256": "d963beab5ae42fe62629e2cfcda2d558778544a882945df8921336043c5531f2",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-160",
+      "sourceSha256": "89bb17a80b15e6304b861910400adfeba1ca46d3d9e357c88a7ff61a65f0edc1",
+      "greekSha256": "e7dd0d16d48826f03565608aaf9ec4881995b58c8e66dbfa8b6502d5ba29f584",
+      "historicalRevision": "R204"
+    },
+    {
+      "id": "chapter-08-161",
+      "sourceSha256": "bd13f56d1e69847df51b52629b25751c50f8c4c2860555b9fbd9ad3a49891981",
+      "greekSha256": "b374587fe06164b569e0b1369251d7294e23fbcde193e5c831063d81e65381da",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-162",
+      "sourceSha256": "29374a6a5ee57b107876d065704d47934c11284af251922cb4d787bcf32609fc",
+      "greekSha256": "7342d53271011412aaac4d96618d4c82c592181ccdea1c8f5a26f1f154e4b81f",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-163",
+      "sourceSha256": "2dbc77d01e3cbf80f46080ee5d4dfe1014882fbd8e9eac4e423c15e2a342569e",
+      "greekSha256": "fca717808f8cf47a4629aad7e74507315e0308f619058066f0fb14df23c7bef3",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-164",
+      "sourceSha256": "9e15dfffc3597e3a0e9b53ca779af67b5e14651f824a1240fb6413b2d56213b2",
+      "greekSha256": "d2143fea5bab28414cb4ed71c5f6c09a0cacbb8798e57fcff53ae1ec406926bf",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-165",
+      "sourceSha256": "88ab9507d638e9d34189ebdd3143739eefa214e4bfe36462395ffc5fb22536ff",
+      "greekSha256": "44cf67f60fe44b03cba89de2d274e33e60db54bbae08d922b978362bd450fe31",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-167",
+      "sourceSha256": "a7310cc0b12b398c4a8bd21059efccbe90a54d9e676a4d7bee34fcd6b0a970f4",
+      "greekSha256": "5aa996ccca0fb5c6c6f1fff402f79499cba450488e4ce6c71bd23c6c0824b864",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-168",
+      "sourceSha256": "5819d02a46ecbf384e6378aa955089329d24b0773bf805a659511600942939f1",
+      "greekSha256": "ab04a5eb35517ec0fce012d65fb2be9cbcce3ec613423424b196df1cff03e4f9",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-169",
+      "sourceSha256": "7c1c99b972629248b9f7c9bd99f2a923a125b13b3636795e4afa0f1e01d6b0a4",
+      "greekSha256": "5eda196c6e0ccc208b98c2681157733be4ce64a8151c95da901f938e075c0ec5",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-170",
+      "sourceSha256": "4b52790eee4778cd2652f760ee5f1f6d05c9b2b0fc48d1491a0d2bbcec6233d4",
+      "greekSha256": "dd22d28410354fbde11177f212a053d1c25a78e43a8fee296515a65542cd081f",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-171",
+      "sourceSha256": "db368e7eec64f057d95620efc9dc0a9108ae9678bcf3c0cbbc7dd11d778c1fe2",
+      "greekSha256": "2f60d9abbbe0cad702083042fa95e99a1ddca7b8171ba7bce94cda4cbbccb02d",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-172",
+      "sourceSha256": "1fc389746baf638a38a7df72a3c167be9eea4f9f5ee28e07a095473e9c1451b9",
+      "greekSha256": "2d9b44cf1ca0f734ec2cde2c7ee448510b38f0ac6506ecff5a610dc59919f810",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-173",
+      "sourceSha256": "afa7c073f9050ef0fcfd5db122f0b5661493b25d5eb02754f1162a0d113d7a0b",
+      "greekSha256": "4eb13917bf913af42962ea7976cd4fbce771e4f8ab5e5787d42f78702dfefeae",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-174",
+      "sourceSha256": "a857ce688aaf2c7064c72d460bdbb30965c7155e26bb3a5e8e6e740980ca1d54",
+      "greekSha256": "8703c7d61438a728066bb80bfbb11fe801e507ca1490678364cc267e20a61fc5",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-175",
+      "sourceSha256": "f87930c7fe4beb045e387083c1653956659e3f473c928ebdeb445e0696a59139",
+      "greekSha256": "5ceba75e7481b4db2ea3d5c69dcdc81ca80f9a70b3e466302cd60da4d1b44681",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-176",
+      "sourceSha256": "fc5ec4784730b34bfa0b9c9aafda09db69b5c72976543a2e4d5b6d34d0ce6529",
+      "greekSha256": "2d0a32dc78c347e6610e5a05d55128a7d00060e173ab4484a40ec9cb13f4b3e1",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-177",
+      "sourceSha256": "ac8d7879dec243086f71f11231ad61d97100b701f6f780c93fdc50465d45a38e",
+      "greekSha256": "400ba73c10956859a68b21f741e68ece0c0ad771100779df7d1cf89c8d031dd5",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-178",
+      "sourceSha256": "bf7057ae1bbf31330b0565774ddae8adf81874a8790d6678d229730dfcaa44bf",
+      "greekSha256": "1d00fa0237a675c69033ffb8330a44b697be940237b05e51b6fc8357fd613d9f",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-179",
+      "sourceSha256": "1d8413baee1828ce12383ca74543f527b795faa15a8ead3173af18d3f327b5ab",
+      "greekSha256": "047b42bee3445d004f93b1fd29611dddd591bd2bf7705741ed1868dee605681c",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-180",
+      "sourceSha256": "ee1ef6708fb0bb2dad6bce9ca6dc9421bbed5a5fe73b09a388b11d48baf2ad92",
+      "greekSha256": "4ccd0a169cfdee62491613b861382b7791d8c3f0ab1bada4442d03e654cba537",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-181",
+      "sourceSha256": "5c8fe1025efed4357be36e68c9d778e6f92cda8c93e35bd2bbe9ac68fabedb3f",
+      "greekSha256": "8e8618d22434d1ed339cd63575b3b6df3150daa42bda566789b72364647ec861",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-182",
+      "sourceSha256": "9bf8efd431d229e9e310a02874229902e31c76eff08afb4fed66996314bca6ea",
+      "greekSha256": "00708f673c6958fdea375ba1c8f9629e01d2afca8ef22c3dd7752f6b9de16f97",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-183",
+      "sourceSha256": "8db67774df3f15e7f9fc52703e4616f17b4bfc768f54d3f5fa817609855b617b",
+      "greekSha256": "ea7af73708223ac21d1ff85afa00931fab30bca011849ee5736e802adf92e1b5",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-184",
+      "sourceSha256": "f6b3cb83ae3f9801522ca919f2896f0e3dd65530c5e6d87c07022d86ce881690",
+      "greekSha256": "f7d8e290735e13db084107ae8b46fccff9f66acedea14c6cd14414448fa1242d",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-185",
+      "sourceSha256": "07e6d2a72790f0db2c021da523ed2720037c55a28b51e2381e13a05566d59fab",
+      "greekSha256": "2d813f18d26d20a7a5d606a3056d029e75c2161722da8bf140c3e84a4dfc532f",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-186",
+      "sourceSha256": "0cf1db888f3f8466a2d04db0f6572568ea53e48252d611f30fba831e013b5299",
+      "greekSha256": "4ae6ea0af03df792104c7c417f9e7ce5d5f050f4e5864249f31e62bd3a92947e",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-187",
+      "sourceSha256": "5efb3a2ce40bc82c8bb90dc25225bac90070cb44e499f60a899f3eea335156dd",
+      "greekSha256": "f2446633c43295c4fed3f01dee9c1e51c55a86c4dc5f5a628df9665115a02cc8",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-188",
+      "sourceSha256": "3efcd2b9d746d1d135fc44e293f9ccc90bb0d6286e6b4b00f8376161ad7cd7e4",
+      "greekSha256": "2f192c5cd1c119773ecd1f8c160207a76d2c65ab3ebcfe8e94a8ce4cd4c6040e",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-189",
+      "sourceSha256": "37c791cc06b863cd1c63fe9d5e2e719c35919c010c69e63af83be513ddfaa738",
+      "greekSha256": "d3837e57fad9e158380c6b705db3100b98fe52d8f14178ae9e81c43a23da3145",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-190",
+      "sourceSha256": "c1949fe95c19e3450dba9dbbcbded51032ee9eb14f9d31787de164395b9af827",
+      "greekSha256": "9b7f6bec1fdf2c054a311a6fb0800da51da5de372f4cbc6906fac0b0ef0227c4",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-191",
+      "sourceSha256": "df691c728145d634d8164cbef5758ad2569788450a5b132ec716ac48fcb6ac60",
+      "greekSha256": "37b8848ab90ef162e3e1e237bf32dda098da4dc440a1a71292bf4b4d1c7105de",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-192",
+      "sourceSha256": "44f48cb0db83380f901a76aaecf465223df8701f5f0e63fc2f7a51abb1b4f31e",
+      "greekSha256": "3fd31d7bec31d8c56a0cd603a9e83ea829f9242b275c833c37c2b12940ee851a",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-193",
+      "sourceSha256": "77ed49a4f5bceddb705606f05114bcb692228a37e1733bda98a476e7a1a54281",
+      "greekSha256": "e094fbdebe8be79928431a2b8fa2c3a6353a5f5e934c49f6c7a095c2993c859d",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-194",
+      "sourceSha256": "354ef07d0d64df7399ec33505816cd83b6841a8d3bc1a06e4423af699a71ba06",
+      "greekSha256": "ecbab90c1321777571a9932986c0b7d47021fc1315bf02ce92251f9bca0f2f89",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-195",
+      "sourceSha256": "f118852227d53d27bf252597355517d78f47a70f2d99b85186a21c96f66e8ff1",
+      "greekSha256": "ef4989efc73b3fc1b5cfa9870346509c00317d7420e75bcafe5f41f9f39014e3",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-196",
+      "sourceSha256": "956d1f7d53d3c5ca7b52e5fbbf84bd019deb9fa9fc96d70a1e3c328e40390061",
+      "greekSha256": "0b15238fc5a688df68f1a211f3be27490841a860fa597284e7a03849e636f86e",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-197",
+      "sourceSha256": "bc70211baea6e1ec41198279732a7adb7c9799c3caf937025d2786a6e3a9c7fa",
+      "greekSha256": "0069964e1bc7cc0920d19b7ac9ec044ac8e0360a5500e1ee15a783af2e4f9ce3",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-198",
+      "sourceSha256": "6d94a7e099f425e69f113ca425fb453912082e0e6438c6ba8ac29a1a3ce6a86d",
+      "greekSha256": "69ba1d0d7baf4f45384cb7933f7a398a63ef25b2087c5c57eb618a5f64facc7c",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-199",
+      "sourceSha256": "457b0b78fcb97b70605160a28aad26e9e508f0dd2de290427ec7b2c57171e792",
+      "greekSha256": "1520599da86849cf1ab0864271e05bc6ee316f0ee2b03f8790d0ff3e9ac92f00",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-200",
+      "sourceSha256": "4ed3eaf523a787a838fa3a689a64c6277d627d30a68e5ec7a46cb4b2b8be73be",
+      "greekSha256": "4ed3eaf523a787a838fa3a689a64c6277d627d30a68e5ec7a46cb4b2b8be73be",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-201",
+      "sourceSha256": "c856ccaa9528b6b8db11450ffafc8992a8f7760cd3df2616b660443359fbd128",
+      "greekSha256": "cff938b90c0ea75ccf456d7b33ec6ec61988b9278ac969c8068edb0698bbc0c6",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-202",
+      "sourceSha256": "2c97005b33dfa2bcbcda769f3ab7fdd1704f4e4e0bac555f8d1730d1120e1d66",
+      "greekSha256": "a1df393b0de66e802c0c5b3326413a0f569a9943a92ea375c789f6cc5526dc22",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-203",
+      "sourceSha256": "cf58fc2bc19f4b9f4544cbc329bf9874b76f26eae9421192b6dc3a8cce3a87fc",
+      "greekSha256": "c95ca66b3e97a426856a528aa9d39e61dec14a12e7d45487222cbc3cc5ba77c0",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-204",
+      "sourceSha256": "00cc0ae7e3dd0a87afdae189639601228859d7cb4d8d0415f5d1a71643dfaaa0",
+      "greekSha256": "390a4035e839111e6c4da7ef0443943d5d2b3c082c004e509d06efb12677dec5",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-205",
+      "sourceSha256": "76ba92a244b8cf4946048c11d8d88e94b67871c91acb604650dc42657042aafb",
+      "greekSha256": "0f64829d6f781bce1e6e14850645dcfe1a5b63e6797e829f2b87316633d89732",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-206",
+      "sourceSha256": "e925a929cf6c94c519519210f5d0ebcae42a543a7aa6d6e48321aef3c8f38fcc",
+      "greekSha256": "5501ade01a89c8ac9af82cd5d84be0b431fa7f223170212388aa1df86bfd6d9b",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-207",
+      "sourceSha256": "07f055878b77f6b53102689876518433ef868697412810ddf11cdf4a508b5a7d",
+      "greekSha256": "88fc2ca363e31b531798f0a758baa0a0907cac7fc6b4610f9533371988716fca",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-208",
+      "sourceSha256": "69538160b9da9e7328dfd8eeda1f8bd8f6cc7d595935f52c433dac647a1cbb90",
+      "greekSha256": "8b3d6352a36c2c679b50aa6960b680ca6854d2308015c59a40e589c6e4249e7e",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-209",
+      "sourceSha256": "9406c10eb4d675e130b43955e279983959bfc9e9c1ad77e6ec60ac15850edc61",
+      "greekSha256": "a732deeaba330a8fabb4b5e7b568c0f65b7fbd9b418b06902f8a569b670f2b0c",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-210",
+      "sourceSha256": "4a801b26337afd199a07155b47c44dcef80f0428db91f3dd35a227edb70815a4",
+      "greekSha256": "9526a9899a26bc7bd4b111b47215f5eccf2a898ff96f0b223ee59d36e67f606f",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-211",
+      "sourceSha256": "9ba48267f1e6ed838f8cd4f54c793b1194b83ab7eb3a0fbc4c84d6369a92bd7d",
+      "greekSha256": "0f872fe04537ab92885c510a5ec330749be099e7eeb376bfadd358439635eeb4",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-212",
+      "sourceSha256": "f8571cbe1788c4bb21bd866962c23800b55f4761ca2e55b01e0cbbb1f4bc3cc2",
+      "greekSha256": "c1fa3bbf46315e08f64151fc973b08c2f33ef2873b12d6b945c0e165d8fbc1b1",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-213",
+      "sourceSha256": "9c8ead563e1673b491dd2d83a1cb0cf85442612f42a2a7d7fae6234c4a903707",
+      "greekSha256": "5a04ae7d8beef4d973a44a240d6f083648f208c1498d893464edb136879b592a",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-214",
+      "sourceSha256": "0da24e05ca10478ff203ac93720d47a152f3c3cd00b439c43bced7f03c23f97e",
+      "greekSha256": "1f8f0ea64a1c6d57660a5cf0a3aa714bb0293fcad84faf8101ec1c424d55ccff",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-215",
+      "sourceSha256": "bfed0195030ae5ba2e007310056c674be581381557cddec34879d49d33f8701a",
+      "greekSha256": "e06d622df0c80e873370314fd28361e0b7ac701f0978b6251456d873499ed373",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-216",
+      "sourceSha256": "cb1aa4c531b03509429f1b5ce42e68ac8e3295364e00f4f8e49e50a1bb274344",
+      "greekSha256": "a038f05126880d961da97518408046f82de2fde9a39361579f198bfffda48d05",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-217",
+      "sourceSha256": "e937deae76dbe2039f821339ad740d6f47d60a377d38f213bd5835b6dd6d3e7a",
+      "greekSha256": "2d2ca69240939668105c1244cb66d7ea7a0ad807bd33c3fbcca0af7db5bc2cdb",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-218",
+      "sourceSha256": "ead60416fbb2975ea8f080e6c57a0897b1843f0f7da7ac39cfa8070c9fcd09e0",
+      "greekSha256": "cd3b61640ed300522ebfe4703f2dc52da5c0392d1bac699d2a49dde7f383d9c2",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-219",
+      "sourceSha256": "99f778c9919986c4a6f589edcd5ca9b4237ca611864b53b901e8b0e52b8764b6",
+      "greekSha256": "aa4c4f5d13f0e64402bac37ecd4897c36d132902fd07bad7594367dd33838939",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-220",
+      "sourceSha256": "1f6efdfb7188af775dd5bacfb410f9b012ed25dab778ecacf0bb9d8bbd7b7120",
+      "greekSha256": "464bb514bf55dfc44c6603fb2dfef71538a0c5671cae0a04990e11e7ebb6c6d5",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-221",
+      "sourceSha256": "caf68e7b486277b5a73ec58f35fbc34b7c3e7ef3fb5e7720859a69e571a4a522",
+      "greekSha256": "0b55560166d330f22f3e4efc664fdb8614af08d4ac91aa200f8614b700767349",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-222",
+      "sourceSha256": "061654c9224438848ce3c5120e0660df15aed393ff6b62023a9e6bc17ebcdd90",
+      "greekSha256": "817e788d346a6ed536adedda34ac6a1261e878c80b3637e74d8c4ddf5647c2d5",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-223",
+      "sourceSha256": "f3db52d8a061959356fe8618f1f33516748c963cdbe3682530c43c50e0beaf8c",
+      "greekSha256": "430bdf52c9fe3502178127ec87bf58f1c615afc2007e1bb0933958115d067a6d",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-224",
+      "sourceSha256": "88c21880c00f1a86c712ec89183a58114d1558abbb1c549ca72110dc0ae4d97b",
+      "greekSha256": "b3e53f74c1e469e3fa24b87b65f05d82ef49ee6b3469f7b385ca2afaf48d12ce",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-225",
+      "sourceSha256": "01c6e222cfb9db023b64d4ce4d617119e8387569f0d2cbb1d453cc065576f741",
+      "greekSha256": "f6a5dc8d337f652eb196748344abf87cf162c5deb0170f5673df7586b6a066c9",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-226",
+      "sourceSha256": "eb6f802c7434e5da66f13c8d0b5c52e1febc9a4210c3e60c7ccef9afa0299cab",
+      "greekSha256": "2a07d3a11cdefa47daa84b66752a9967a15de87b148410f9eee42ffa7d5a298b",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-227",
+      "sourceSha256": "f8ca7a802f12e6150d994dce3dd3d684e3a1db7e4197ad73e03e79967e169a9e",
+      "greekSha256": "4a1a8e5929b095a62dc9415c57dd0b78ae41281b80f09157cbd054ac02db5a87",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-228",
+      "sourceSha256": "721358c119df567f88f2d40c18d2e45700c2b50840f0aff2ad6a09e3244fbea7",
+      "greekSha256": "317cc678c364429c02d6dfd2476ac9f2c6ad0eb3b3e57747b1f387d60dc4054d",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-229",
+      "sourceSha256": "4ae78523add05e190913f92f552febb8b28f5e8f0d442d836129d84e260fea0d",
+      "greekSha256": "d19ed8362c3e0aeaacf7095412d065861ade750cfda8c695695420342ff7f3bb",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-230",
+      "sourceSha256": "6180d2a6285b2e632ebd9e5c90038b915a4c9c005a40bbcbe4e8baa114f64e9a",
+      "greekSha256": "5ff4138d901c397dec23a777a206c10e41d7072abcb7748fec0c2e0e1fdaea4c",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-231",
+      "sourceSha256": "6963edda94340c55d217fddadfc1ee04f77d2e64f1245b6191bd5a3b65f53f86",
+      "greekSha256": "973f676625438e070ce237020ca54c8bb27250fc92fb23c9d7c6b68e3f820bae",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-232",
+      "sourceSha256": "44e8b7cc4363fde0887756c0ca7be59341a92a9760876b72fff4d37f54e9766d",
+      "greekSha256": "2d825dcff9378ae890393cc3379d16781c6227b71fc10d6b9f00c98f0795b532",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-233",
+      "sourceSha256": "59b174b7ff7475ba69c7704f14b8e6dc4e3a70ff694385ff5c83056a63c73133",
+      "greekSha256": "dffc216a0a138da4900f75d980807ab9ad86de4082889d752562109097fc4a4b",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-234",
+      "sourceSha256": "b36877c948d760b3f0cfad50afc521aea2c4b0d64c66c21e8d62f751fe694331",
+      "greekSha256": "dab185112ce9bd17b73de1fd7f226877dfb43ac966f5de8caabd47f8799d760d",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-235",
+      "sourceSha256": "91110a24fd58f022649c274de14480b9039452421d42fe7c6268b3c0773c7945",
+      "greekSha256": "d86e521803c693e3dc6ba173c20227fdcffca3158af05c2ca963740fdcfaac29",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-236",
+      "sourceSha256": "2eaf32028b067f3dd5e08998e132335bc0f7c4cd9887e04d7d8f94600192c2ae",
+      "greekSha256": "4ca21c11c6cc2ebebae2aa304a64e8efdd277c73e6f7a90ff91fc007957c4ec5",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-238",
+      "sourceSha256": "31caec7a4adf9f8fb94de80ceb77c437af91a728821df91c46644b1748a75d0c",
+      "greekSha256": "0080ecb6bf5e56f43e58aacce1f1871938401e69055150c6543d3cb9c33eea21",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-239",
+      "sourceSha256": "1b3b9f073dd82ce8065d4a6ec1088cb1c3ab7dd998f67d08f8b17c11358bfacc",
+      "greekSha256": "c15003ed5e416e474a2318d94ab724b22b45ce142f069f091aad677d066aa823",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-240",
+      "sourceSha256": "405e1a5bc9195a8f7cf8be6181189ee344cd52ce2cf6462c55bb89d3b740fcba",
+      "greekSha256": "0a84b647dab2439716725c97766577b3e50aaaa2b1d9ab27ed8decc43471c2c4",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-241",
+      "sourceSha256": "3db20f91c311f63be4164a244817f20f5d6be0f0cb9c902a8c888a45abc02892",
+      "greekSha256": "30d5bdb13d439b23843ddf7e17c835258a24775ca9b6ccfea9c07b36d8471e39",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-242",
+      "sourceSha256": "dcc743962315a649fa971a731e44a77d63f8902bb55af0d87fc4db116662ca7a",
+      "greekSha256": "61f8a41799d857af90ad4deaf0a41583356121df337802f68e9ad49f781e9150",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-243",
+      "sourceSha256": "abaf8a21310071ee1f7341be5e69bc1063011f0a4ba2ce1b9f6cc654cdf542b5",
+      "greekSha256": "3813eafd1d66584044a865eddea77a95a06a9576a08be2bd8b30792f74eb3217",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-244",
+      "sourceSha256": "0a85d78ea81aa0b0de6179cf138d83ad3e6d055a3c7420a26c61219d5ecaed41",
+      "greekSha256": "613fb3e0a26d4d66a182d2f7de1b30f07a6ec9f04123360644f88448a735fc0a",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-245",
+      "sourceSha256": "d54643a27ec00a9ee7972fe802ec00307d5cb267bb247109776a825ba0222349",
+      "greekSha256": "8e900b083ca8611372023fe81375a7092de2f95d4bec90ec9c1210aecc44bb95",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-246",
+      "sourceSha256": "dae931b43250154b673cff2b048c6a1d81c7434eb81c000338eee846ad2b6534",
+      "greekSha256": "2e03e5017ba8f1092009b95eedb27ce13a790578ab3fc5d0f3f3cfcc9ad1f4d8",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-247",
+      "sourceSha256": "efefd6ba1e23adf231e8d4094785046f3e6f5bb1fddfebf883d0a32744705851",
+      "greekSha256": "8821fef60c1ba527ecf1855f8b58d71aacf6d66c1861aeb79802fc5bd65376cb",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-248",
+      "sourceSha256": "feb38f55ea624142bed00ddaf70ce230a0efbcddf221040db027d727d206e17c",
+      "greekSha256": "16b911a578482fe1d212bf3c178978477ceccd15b833345d527bbc20ca482487",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-249",
+      "sourceSha256": "e67b54fd317c19cb3ec9b9a4ac8ff1e41ebdc8651acdd1115517bf3388dfda8f",
+      "greekSha256": "3d1e24c71f2ec7553afa4bcfe7b900848469a305950a6273555ff5b4b4024871",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-250",
+      "sourceSha256": "4119434b1aa773af3bde7079240c7a721936759b59b8111dfc16fd2878880c53",
+      "greekSha256": "c423d472dbab32ff806b0fcc5ed35496b9bb7a5621baa27e124ce397cf917ec8",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-251",
+      "sourceSha256": "d3a0ad48779d982e738c4441c11820a7857f544a0e7fe100796ba2a31ea1044d",
+      "greekSha256": "80b4ee7326f7447b15dab47be4b552884dd970f9c4a3cafcd4e5e3fc92d4cb09",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-252",
+      "sourceSha256": "b75984784fa8db1003c95e95e366650ecb587976aa33eebcd1a4ef3c72784033",
+      "greekSha256": "8d0a62e31c0439aa686bc25313e6747eb4a7e85b0baac328f8c4c7182c8f9714",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-253",
+      "sourceSha256": "e0783070674628ae7d0b9c1af366497bacb752b1a00997e4eabc8e543000558e",
+      "greekSha256": "70743402fe88d114f63c5adf8014d03c8934060de529345ce20143566ff9605c",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-254",
+      "sourceSha256": "c22c270f088ed5367e941763b507cc9a45500d81bbf3c38e60b351a8fdab5fd5",
+      "greekSha256": "b0f524e75e611bc05026962fa8de75f0f16c57620be025b3894d9226374249f2",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-255",
+      "sourceSha256": "a9353bebbff852cd53263e0f4bc081a1e042345629556b8bc57d458fcc99ea05",
+      "greekSha256": "edea2cf0bc18667d89606a91d6d86dd978eea91cec8dbe657147c32fcc0a1b17",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-256",
+      "sourceSha256": "c4829ad810dbfb649be135fd027878076b01a9c45dfb8498886445aa08b2b912",
+      "greekSha256": "d31c4af5402f249d8df849bca7a06d127062c816f5301ba510a12004770a7cae",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-257",
+      "sourceSha256": "0b313536cc40dea823b217f546af906ac10a3738dd833e5eb13e5a54f33fcf86",
+      "greekSha256": "3cc592afc4b8865822ab98af08842bfa969350fe98470160539bea811c03abb4",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-258",
+      "sourceSha256": "be769fa811f925710bd43e93bbe554eab97143e0d1ab147d874f7d8e59e95a10",
+      "greekSha256": "182e40a0067aa8be1e75c963ff665ff8c314ed6ea86e3a54f847d285867bbbc5",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-259",
+      "sourceSha256": "b5971e38d26c30b9ed5c4e91812fe92b4f5770b5606620d4248ed6c64b369783",
+      "greekSha256": "680c29ed246a656666b8308f617ce2d4a12f88ecca4376806da1bc48b8ae8d3d",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-260",
+      "sourceSha256": "73c4c5ef489f627eb2798482064e034d9f29ecab672358c3efa15a860dffb161",
+      "greekSha256": "4471c9d2bfa41d92f8e1ae7677f94f31694b0cfd7d55abfa0c6419d7722b995b",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-261",
+      "sourceSha256": "1e62d57d57038210940176ad1321b6db3158299157c50de14690832e16f318ae",
+      "greekSha256": "0988621817d7bd709dfc8f43c1b93b3cf3d4d15d8671341ccbd413dec08cb120",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-262",
+      "sourceSha256": "c31c5bf0733f492e0c800997e82490dd7758b1b93cff9e223acdd50d22b8ba12",
+      "greekSha256": "0c3214d7a8179e9afaf563a1f6f9c8957e26ae4accaa016d0f537518901bf07e",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-263",
+      "sourceSha256": "da7e3002be2d60df5adc3049958c8cfc5bc0696f4537a2ab8b38a32e35c11996",
+      "greekSha256": "bddce0830d13ca081731de4de247248ae04f6f20ecbdf8d7a2b47e94a50a394c",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-264",
+      "sourceSha256": "7a6a3265b59680a2ac158f45ddcf883c1d26465dcff3fba6002d524ee38c00f5",
+      "greekSha256": "7533f630f5ae593307db6836bd610e6130f4875fc1b86a080b192b75ecb6d81f",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-265",
+      "sourceSha256": "ab6d72804da8c7fef241a73600b533a9f1053630e1f680703f62e07044f185db",
+      "greekSha256": "569bf9a3d9ffbcf7c36dbf484aa8e2b0b93a6c8994d2c33b58e5853ad12fc401",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-266",
+      "sourceSha256": "cb695c86d6de02ba434d123f4d3ab1eebedf7e3176fbe0ec9dd07afbbd49f5a0",
+      "greekSha256": "1cea113bce6e2e439ac23b8cbcffea5b0334e351c34ecf4a949f698b4e5c9f96",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-267",
+      "sourceSha256": "c5051b6cf171c6e62602606e56d3e2d14bf0a9e9a130a2f5e73f3ac601d41884",
+      "greekSha256": "ecfb6c33ca689da83e3100646090d2a6d37c2194ceb9c78b93d1b544a4197ba0",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-268",
+      "sourceSha256": "60f1fc0ffc817a61fe159f9ae0a3d224c00044be8999c714c1c0becd4a492939",
+      "greekSha256": "c36e7179ffaf04a52a5c802ef42a8e28317433a5685e6266a412c35f4cdb51c1",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-269",
+      "sourceSha256": "2d401ae306f30e57df2f8bdb0839bcf59a5cc4cbd054d99d7cbb617809f5083f",
+      "greekSha256": "c272568572d0401ac9a2766bbe4f9c8ac047d98f124d80abde6ccc291e417285",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-270",
+      "sourceSha256": "6bfd5c52c149b1a2a90609c2b82905a3c70d0d80a6283b9e6e4def4480d7d4ce",
+      "greekSha256": "0d6e64c7bea88040ab48fd64ec7b8bd93cbc1d6d972923a597b90665df207224",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-271",
+      "sourceSha256": "e78795341ad49418d2cc0a3a37853107f44816be7a59b0fbab4c466704cf3382",
+      "greekSha256": "d63f1bbe5f939e711d80944ce190e32d04a2e78e63a1c06acbcd45a8da86fff4",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-272",
+      "sourceSha256": "990725fff8106463302f22d98a54122a5290550ef884a3214411918b8fa4c340",
+      "greekSha256": "a2e813f6162ff86f3034d957888cde29e09868b2a955ee215aad51923dc0e278",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-273",
+      "sourceSha256": "a0416c5bb5d26ed7beadb1b26e4d3c87e3b3784a30d8d8d8f10ce1e0b00343f4",
+      "greekSha256": "c6c637b1bdd6bb3c0c013f23ff29118e4eb6a727b8a3c0cf4d062d53d076961d",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-274",
+      "sourceSha256": "81631043be07bc535ef226196e33a6fc1e066fe3a46bcfcbb6aadbeb2a09f229",
+      "greekSha256": "59af7501ada2d0bdf494c60fd7e23b43de0282df7f8a9cb5bffe348824906028",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-275",
+      "sourceSha256": "7eb261f955059eeb6b755bf9eeba87849d6f61717441b47dc5d473d7400ba8de",
+      "greekSha256": "d75f391104b5755a11483ce38d3a05d21e1ac5ab6000c1378e88139e0a5833d7",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-276",
+      "sourceSha256": "a60aa1ee42912b4372c7f7ad60c4cdb0c8c23695dc63ad6bdfbbbb2d3eb61e87",
+      "greekSha256": "398eca211d0dea5a73040fcc24bded4dd686a1fdb565a7be603ace636734fa50",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-277",
+      "sourceSha256": "e7aaf462fb1d9be27514984d370581044d6ee0ee2d91e5b322b679cb103ea1b3",
+      "greekSha256": "e7b6d7763b7c7b787c24ea45eda472af6e0ea972e4ae0f739da9fc93767af1f8",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-278",
+      "sourceSha256": "f66e2ef9d429d8c623fe0239971c7237f3e35c5ab40db3477beee4ea2df0763e",
+      "greekSha256": "94c219426e6210c042e443e24a2f199f817e5c34be9ec976a9009af43e851474",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-279",
+      "sourceSha256": "97ea75312d98bd94f059e3f08a1411ab9d21be7ff806f23a811c6d512334815e",
+      "greekSha256": "99edcdb825f13e4788820420b31975cf22af2f671db73ec808ae38e353c7bb52",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-280",
+      "sourceSha256": "51cc2308bb809b56fc0af8694e694135548b4c5ede9ef69c3c17b75a309c707a",
+      "greekSha256": "06ee84412484224c1b94a8eca5f5ab0af9c5d96ea2d8662cca1ca7e0e6c8ad09",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-281",
+      "sourceSha256": "4300110c18330d59785083efab9e8bc982a97e1d053de57a0833dd5f2d60ebc9",
+      "greekSha256": "1b390eb152329f39cae9e3a16bffe32fb601b3a8c7f96b1da968b8c1ecb8a7f2",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-282",
+      "sourceSha256": "2b9be640024e52e37255081c0108f49450927e0e8ed071694e20b7495aa5936c",
+      "greekSha256": "be3451f0d1cc8da0d1443ccacb1a3c9d52eacadf1c95c3371acd4a09b6a00b3a",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-283",
+      "sourceSha256": "0c5da9c30a322ba28032297376355c9b2c4d9b400e0a392bb53aec9af0ae5ced",
+      "greekSha256": "517c96ec715ef226ae8207492bec3bad7a00acb5717d3bc71a3b7f1a23fd6cdc",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-284",
+      "sourceSha256": "fd54568ca4e2707196a4a035652ec43086f66681fa46a82bd8c09dd594b211e2",
+      "greekSha256": "10fbe82998543342a66e54b9e5e191ce026573a00a6c6be87c191c14a16daae8",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-285",
+      "sourceSha256": "0ca5bfe388bed85f1be2dc16dc710deffb6698c979f355ba3634f7835ca48c92",
+      "greekSha256": "d68aae424e3208f231f8acb291e679cacba545fb395a3e9851944648b542dac2",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-286",
+      "sourceSha256": "06a55242c3892ee12494c926c521cf2e29b7f761dc92706c9ed0573a68e6616c",
+      "greekSha256": "369773efa88facda59f4e61cc3a8a674aeb62d69a91819c70ea1f4edc8ac48ce",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-287",
+      "sourceSha256": "358e043aa04200b84bc80bf12ff4109f680691f51b35256a41afcc1967c7293f",
+      "greekSha256": "d8c2fcfc5d01ff8474ed63cde2004e51abb893eca179c4d985cd660d0abf05a5",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-288",
+      "sourceSha256": "86c9dc0754f0d36b67de6a34199ce50cd06d76cb6646c966a4685bf84714ba8c",
+      "greekSha256": "71eb421d95d49bfe5173fb9c92bae5102659bb3ae16d0a2a23d1ed4716710520",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-289",
+      "sourceSha256": "13978f3cfbe932aee6e7e3f68234eb3caa791e01d7b8c88d78238bd6b8fc6fa4",
+      "greekSha256": "98192b01ce3ab4e1025f3ec75cff387138d49a33a3cc618c636ea5fab1b4e226",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-290",
+      "sourceSha256": "3bd0e2515b7ebc5cc445533bf216fe6d00612e97e528add89a47cade18fd5be0",
+      "greekSha256": "566df6f5b6d53b0331349047d62c336f5ff550f67d53cf39fac6e1558555cd56",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-291",
+      "sourceSha256": "2aca911fe927397d0bffdfe94a99038f8199e1c3666a86c4b8662a36f4d67bb8",
+      "greekSha256": "27426153395de9ce48ef2f76595326ef91c6f88e5385c9f6f8180902e29fafe9",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-292",
+      "sourceSha256": "a7853ef0ce55e5231a3d7665be2b6e59cc003ce9c022fbb841a99b341ee43d9d",
+      "greekSha256": "0d35956b3239edc7ed0f85eda2f53e972395ed2a93af2c8fbf1c66e0a951fc09",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-293",
+      "sourceSha256": "30dd8fcafc72051f4220660caa07c26fe9390cee1ad815a0277b29d852707199",
+      "greekSha256": "a13ef7a1df4f8be8112b6e19a731409e08464e05753effc0c78f239958d6e921",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-294",
+      "sourceSha256": "0b00a74b32303beb8c2f2e3bbf66d540280e6138fae4483a14f2f102a8e0e2cd",
+      "greekSha256": "d70de155c4ce7f2691f8439c3a29516fd9142424d30a29ba150a3c6a8ff5f4ef",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-296",
+      "sourceSha256": "48a6c678108ffc255b31162547260345d67167e97bd8971ee5744025f661da13",
+      "greekSha256": "402e522cd613e781807ab37564f1b934b5b9773edaf5f5a7877382720fac2714",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-297",
+      "sourceSha256": "d95aa9f757356d2daddad856d1ddfde5a5007806ab2885c8cc0aed55ab3cd262",
+      "greekSha256": "7499d87fd901b1042b250ae2f0393901d1d7326f2282ffc84d02d664044efa5a",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-298",
+      "sourceSha256": "64e7cf3c91aba945b65cd94d032444665f20da45c59b9185b2cfdf8cd3f9a991",
+      "greekSha256": "023da17ad268765debd72ad115f1c4fb47261adb5accdf2d9432c4f02757d070",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-299",
+      "sourceSha256": "67b40d86e6899c5e97d279afd991e7a7652ca79e9312149c372b80f3a0110560",
+      "greekSha256": "b2fb6d7519d59b02b3483a893f462853bdd6f15d2dbe910e271944f9bb110e63",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-300",
+      "sourceSha256": "43d872abdebfea842f5886b2db8dfff89393402c9de6afdb5f7357f1b159be54",
+      "greekSha256": "995e61bc3a82b3392590d5512aea81bfd036c7fa6ccbf3ff4bd774ec2a515854",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-301",
+      "sourceSha256": "22d3c586a0274e47082d2bb35f2b2006f5a23449992ffb1f55bb19935f1d76a0",
+      "greekSha256": "289fec8c726462e93f0a41ab07b63a5fdae2e20256dd9b1aed6f3a6578f23fee",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-302",
+      "sourceSha256": "0cdd2a5ea11446d7fe6fa1d64067290ad7105101b339b5558e2913512ac0ecc8",
+      "greekSha256": "52109b5210beecff637f87d0cedc793a66739071f2c8936bcfc2c643ff346f9f",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-303",
+      "sourceSha256": "68da033bf42ba38641da4948cc827768ec42f1d772167a116a9028631b7785b6",
+      "greekSha256": "920f9adc0445bbcdf6f50f03622b72dd78e375981587d072492e1e10aa244e6f",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-304",
+      "sourceSha256": "276a492370caaca12bc9ea319a4e6719907ed5d5807eb45a58609cd4fe3d24f1",
+      "greekSha256": "f332cbc68611abdd5786b44e4b1689558fc4f960bc21a2492ce3c5c0efae885b",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-305",
+      "sourceSha256": "50fec63cbce261cd2f9e6a45276e7ae569d42c78231a5b3953a23839feb9f6f1",
+      "greekSha256": "11704f97992ffb5e23a0611bee4a6606682436dca91aaa8a67c39c9126c4a444",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-306",
+      "sourceSha256": "c4a72249d57a87239598620522fb8cdd037f4bc534a497aa96b0a4062a0442fb",
+      "greekSha256": "f94adae1bc2c63cbadaef9e8da2b0f65acaff624cf3d36584157690720372881",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-307",
+      "sourceSha256": "7a8a56cd15097667046694b526e222d9a9102e1a0ae66c92dfe7fee86516459e",
+      "greekSha256": "76d6b2e9d73c4e31f9261985d7dae2c8e7bf6db6b138cb9c8fe48b78aab0ca21",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-308",
+      "sourceSha256": "3845e42ee07b997b1a5293e8f4e7ab551123c9262a0bfd1d3d111bff234c2f52",
+      "greekSha256": "de6ffe94177dca58a36f0f02c9eddb62d547477ea98d220b398a571aae6b3f93",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-309",
+      "sourceSha256": "ac5b2167b3cdbe3d289679977f8270d5c2d17dd5e53dc90ad8cc46a14e479e4d",
+      "greekSha256": "441e76e5e7514de8efc5bc45c8030283a4ce898dee89a7f08c242170e58d2ae1",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-310",
+      "sourceSha256": "a4887d530c17469f24af7869c5553d89d557dfb833b6732f70626ecfd84f7e1b",
+      "greekSha256": "605c05ec8c9276bbd197ec1f0d888307e8ef6eb2cb473df53a7dd60ea10e3aee",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-311",
+      "sourceSha256": "87d82faea951af0be53e6a87eb81c515bc85ce7f52bbff28108cc26364ec8267",
+      "greekSha256": "fe2e144b1324d6a2419bdec7e6da4f266d029040427d404de4e5789832bb5e73",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-312",
+      "sourceSha256": "ea11f96e74c9256e72685eb6e3b380898eb13d2dbf96ab0777b781b2e9d385be",
+      "greekSha256": "f3dff4b49cd6f66705709af51c0b872b217c062c9391128cc34f2d4345ae7d1d",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-313",
+      "sourceSha256": "30edddf2631cf8671fc59e1f6ed4b8990247230bab62a7c9f0cec77f8bfa50eb",
+      "greekSha256": "075899d87e462958ece63d2e775c4316fb35d6400ce7ce51359a516da0f6ac75",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-314",
+      "sourceSha256": "5d366273e181607e821e9797f5f3c8fd44f3d44db6b6af0391e8c9c3ed6a35f2",
+      "greekSha256": "314a780ede7b35d4a6ea844c4796b8f4c667babf647513afa108b2ff35b28f37",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-315",
+      "sourceSha256": "7395f3bd30bc79f3c56fb842d15ef5517f8163b209b856220163ffd24cd98a04",
+      "greekSha256": "48f98161e5f1914cc9aae1d7fd7e6d35c0c615efbcf47b938bfbfe28531b5de7",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-316",
+      "sourceSha256": "9079aa52e415e5f494e3ef12a597214de60fe07d9e9f1a511894ec5a45982ecb",
+      "greekSha256": "dff2d2e76fa06fb82b58f07d445b236dab37d38259d50679039bee7bc132fdfa",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-317",
+      "sourceSha256": "650c8b17f25620527b3fd01151c7300d4b19d91fc62bc95297264fcbda7f4cce",
+      "greekSha256": "ea31db0e395cda7a1e01c16543f5d9238dcc016ee318b744339771eb2f5cf373",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-318",
+      "sourceSha256": "6f009da63b4c44a08bea7b3cebf0f598ba5f2553b7965216cedcb156437ecdf0",
+      "greekSha256": "c4a030a06840c8b09c7e304f0b5329fa611e3b16e86eccf8e3f91feda35b6a5e",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-319",
+      "sourceSha256": "62fa94748a295a62f7ed6c5d96df53fd0db64ff75d3bac1a8ff9d12bad234fb6",
+      "greekSha256": "cc88f7eb7c1dc0c2b3d3aa414b8a67f43646d85c18e868c12d93622d620143ed",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-320",
+      "sourceSha256": "0fe6e0ca7cf15dc32a75666adc467d6a15b1f7c3d5beb8909efa4a2e07ad8903",
+      "greekSha256": "c2fcf957126a997663f2abfaa2cb38553776e09eabe56c351858bb7064985af5",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-321",
+      "sourceSha256": "87a536ced9484cf4c666f5e614b40b020abf1c5a497f159e541d2af38c695411",
+      "greekSha256": "0432e3b7d21704348bbb5be96cc590e6ea6d7be9e5aa8591ecba1cb3662e8f1d",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-322",
+      "sourceSha256": "05ba54532e4fff9b4b5c709b41f47b23e5274cf26c7e87c271223435f17c5274",
+      "greekSha256": "ef5b920ecd6f06f39812eb4746a191d402615d57550ec072f11420e0bbc0cc32",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-323",
+      "sourceSha256": "363a3657f414f6b880cf7edd5a183179962230f99e4cc8944af724e58c1bea2d",
+      "greekSha256": "f3124a56f67ce2e09682f2af6737168570d0f34b8b391768b5410faba6430be7",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-324",
+      "sourceSha256": "43c933a898c3a0e70ead99d42c27cdc1096eaf17b693119b77a78003d5c52601",
+      "greekSha256": "d485b661a1aa7077ec69dd5181f02534306b86d815dccebd7b8539847698152b",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-325",
+      "sourceSha256": "7b65e030da0c4836fadef8e8c64ca7b6d14157158df5de01f11f882c5aebe021",
+      "greekSha256": "86964f0a1aa4a6d881e6220ac119a9cf6835765c4dd87cf6c37cca5b85d45e4f",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-326",
+      "sourceSha256": "e13490279651fa2ff748c3715164febd9b954ba36a1d03183a2a41da54d0628a",
+      "greekSha256": "55c852a763a7e3e36327d9a9d3df394a44060073519a22532c2e8283a1bf41c0",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-327",
+      "sourceSha256": "c6cd71a3156e9c67c4ced4e551eafaf53c29710a4f8df1fc587255fa7983f5ba",
+      "greekSha256": "d2d7f002a84903b8a923685b99957571dff012ab520076771affd8610a2abec1",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-328",
+      "sourceSha256": "831030fac8406f8616fdea88402ccbaf75319dae85cebb87aa0b982a0ac8dc1b",
+      "greekSha256": "e7a31c881930c42f7ae3c8abb3be5ea0f7412178d6b6f049128cb4415f4d7723",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-329",
+      "sourceSha256": "c519295fe3cbe83636c013f29e0b66140644d503dca240e565bd9ca70dbed47e",
+      "greekSha256": "6654ab9208c8de81552aee6f0b8c48014627970e7af9cff726edd754aaed860a",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-330",
+      "sourceSha256": "d8bb151cb5ff19cbf3fb3010eede4e9ad2cd5899a46c87305c674a3e492933c4",
+      "greekSha256": "1af6abbbfcb1a0bd30aec9d5ce539aed73843951537e3ef72c296fab3670ad62",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-331",
+      "sourceSha256": "e62750933bd6524630eed700ff1d2bc10e35201613e86cb8e88848f891391299",
+      "greekSha256": "f73f1453d3785468c879041909ba48c0dceb2b518e1f693b585863eaa5359e61",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-332",
+      "sourceSha256": "e10b90936a7665c9413b61d99e83a6b742e77663e6859318b0d03e828fdde59a",
+      "greekSha256": "286bed2469b58e45c3facd870046a4654959de5b191059fd05e1bba977d985a8",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-333",
+      "sourceSha256": "1600e0b828f55e1f50ae12fad4702c79832410207714d49f60b3af2094d3aa29",
+      "greekSha256": "802c87d433e813ea5cf82e4ce1a39276227234c0080ec27f9b20cc821823c846",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-334",
+      "sourceSha256": "7b03ac2f597a5741bd9d3899072ced08b41ce0f32d6c949df2a5816cab170b4d",
+      "greekSha256": "b76ecdb35dc6952c1c3f118f770e5c3f84720a884e5b5f48b955598b6c8a3c88",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-335",
+      "sourceSha256": "4fca7ee8b7a52443aaefaa6415fc2353aa4941c3aa0fcca00b9548d8070e6b45",
+      "greekSha256": "fa6b2fe9f54c98ab0ae980fbbd6500a2bd509d59a2ca0f52ed9f1c53ced0d788",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-336",
+      "sourceSha256": "46a2a0284438fa091aed891b974243701465851b14c31966ffcfcc36be5a4b8c",
+      "greekSha256": "3b4d2d33004eb90b5284ffd38c98eda44195609b26d77b5166859aeaa7ed311f",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-337",
+      "sourceSha256": "ed0f6558d16359a65afa3d4e0b1aa138c37145549b487936c837049d8af23682",
+      "greekSha256": "bff7bc450fdb4ccc4251cbfbeffc6fe6496574d5c14f7862d52dbeddcf214d75",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-338",
+      "sourceSha256": "a46fa2dec3cad731e9abdf6cc9546dcea9668068ed1e37083fde7f0783c2f6de",
+      "greekSha256": "e29183574e77da9fef3a12fc2328c0c91287952a8929206080a3b4b3a6cfbb61",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-339",
+      "sourceSha256": "98c97ee1e9490e82feb573474b530f36db36c6193064243b7ce39d08f8326b36",
+      "greekSha256": "213c2500c57963049edbaeb5a1cb333443b884c1046db33aeb66ca6d084b6d4c",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-340",
+      "sourceSha256": "09886989c8472439a2c94b36b39cf47e09991edb1752368d2f209c1035c7c1fc",
+      "greekSha256": "a4dc75feef3e41735a0a8dce76b030d65f70d2f0c05b87277e17f9bec61af772",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-341",
+      "sourceSha256": "592dfeb72d1319095819ad9141e46f05d00fa28274d2a8d777d041bb223aa853",
+      "greekSha256": "1a8fb704b5c96b360e80cbf50f0526e072d88d3403178d22a3be14c4dfc25586",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-342",
+      "sourceSha256": "8b8dd947fef87ed52645090705ae59bd878b9e59e9c186948e2b2ddb553a2ae9",
+      "greekSha256": "100d10b248ccf94f481299f86f87e837eb287f344f122ae34aa3bf12be5abdef",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-343",
+      "sourceSha256": "9132d29aeb2cc2768baf3724cd99e37c96bb9d78e0b3319c406bfc85a1ec42d5",
+      "greekSha256": "cd10c68d5f126b030ecbb455e68b40624237cb74fec9185b02e4774e442107eb",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-344",
+      "sourceSha256": "e5b5665ac114eae449b5e5783bd9177bd9b0d5746f0feffccc45dea5220739f7",
+      "greekSha256": "d3573390919824155fd1f00f6ff3bafd68f7369aa6048300062eb21e4f7b9960",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-345",
+      "sourceSha256": "b75af3172cb2020dc05866625bd90d04cd6dc19702f0a3bdce3927c25106ad2b",
+      "greekSha256": "3810191fdfa01464e5a3cc480114fbac3d0b9202d8ea4187252e60ee01444de1",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-346",
+      "sourceSha256": "1e3116e3fe19cd78ce481385226284d57a4306a88fd7685714a6a2cf3e450879",
+      "greekSha256": "c0f52fb4e6abcd1e356bb5aca548d7ceae7e29c15506352d201d1c93d7961def",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-347",
+      "sourceSha256": "cb2fa21c700d80b159c07f9850ed8fb343e8a4706d79612fb86070b2f1565f26",
+      "greekSha256": "8a0949b692c874a4d32fb209c61159e9cd898bb0e89826248f05e2d6eb91ee09",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-348",
+      "sourceSha256": "9b52de00142aebb27aaff73a7dc6eda3166ec3b845ed8f3bd277a5bada2594aa",
+      "greekSha256": "92f3dda7d97649a648130cf4f18547bf496301974d98c3aa91fc19369e8eb792",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-349",
+      "sourceSha256": "38bd1bc0cc96b21b83b3f1b8d4f0eeda0221a35d5cf51e4daa3ec74f426bbff7",
+      "greekSha256": "60a34c90607ec6898a06b0b0b260f90d22b9cf8e6330d79e90ee581f33a94428",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-350",
+      "sourceSha256": "b0bf4298bcddb41732fddb0cb88006a9f02636164d118d7e289a5a7f1fe75d04",
+      "greekSha256": "7e11c842eb82f3830827972a0aa6f4e6bafb9336d3fbe02418d05747303dd509",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-351",
+      "sourceSha256": "0947599b02765851b917b2001aa73af34f690360e80573435ee05e1a780ffc59",
+      "greekSha256": "edb1499707c17020bf8c8dec393a88373dc99787e1303c2bf7099afd93650eb3",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-352",
+      "sourceSha256": "72478c37bc6e5d74967aa7c4147b0f4ac351e2d3c31810aece91a8fdad600aa8",
+      "greekSha256": "af3d52e2f982f56490a731608f057249bb33e74f0266576b60010fbf59e725d8",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-353",
+      "sourceSha256": "a7f70a8a5dbd990bd4a4517b604fa45b5c2835fa4e3a73b529012c8cf941154d",
+      "greekSha256": "893733f7047da835c233c4a4a09d15bf31dcbeb615442814e5d2f9266452eac4",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-354",
+      "sourceSha256": "0762f26836e35d0eac05d45d07c6af5e76653be3c20cf92862d80e28b6ee7c2e",
+      "greekSha256": "5c7980d400c07f979fdf122e326708ee4bf8cc424d76f5a01eac0df50b388fb1",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-355",
+      "sourceSha256": "4d7003fc12007570171502eb04bb4074e0d5af40f587a5fdb9e6591989dab28e",
+      "greekSha256": "86fc501e6197d852fc958c40c25554353421fae8114869f7ea29d43277072bd4",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-356",
+      "sourceSha256": "5f93e1a2133c027886348d3204e4676540898dff847131c00a2a6c55deecbe02",
+      "greekSha256": "4578327f6e9c93de8653b8686ac34e7a295534581cce6364213daf37c493a1f3",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-357",
+      "sourceSha256": "848775d535e2ef8bb8796930be9009055463a35f1755499985bfbb619796c975",
+      "greekSha256": "ebbcd4610532f26be1a8febb7c934a630d4b7709cb2dab9bdc944054fdf52e73",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-358",
+      "sourceSha256": "c0b7f0111bb178c74c57169d3b9d372c22706e06bbbe038cca09ab50f08afd25",
+      "greekSha256": "a29237a511d8edb38eeb5824c325f8f3aec1cd6d564a91bbfe5826a7bf6acb83",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-359",
+      "sourceSha256": "e2e8f0a5198587284ef614227072ca270cad7be18d5877e1452621c681582bb8",
+      "greekSha256": "3f7471517e0a3d1d9ad9278701fc5fff4e453f0ff8568b6d23f03193d8077eb6",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-360",
+      "sourceSha256": "6aab157bf6a02287c577e68fcdb68a7f54cc45d1df5d0cfc357ada08083e9cbe",
+      "greekSha256": "45a3b1faf45d2ee2958c05a9d0a8cdadd1d1117883ec7f2060fee4466178ea1d",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-361",
+      "sourceSha256": "010d4abd4746b8cd12245d83474b464ae2e279164589ca19b8ddc8e1d7b562b5",
+      "greekSha256": "e8aca1aa965e66dce929a9f4b288e8eaa10b6ab502fdae8524cdefb90ac71a90",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-362",
+      "sourceSha256": "25798641ef294a97b3e3408d885443ad8cdbfc5b8c3244f7efedf81b99dce26a",
+      "greekSha256": "0cac135b8ba99854e38cb95214b7cd3d28389b18059f068563a419b69b8a6f96",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-364",
+      "sourceSha256": "faf2551379af0ac10584bc5b38cbc8faf0d699912921df14d88647386a254d39",
+      "greekSha256": "6baa3a80b353e97d1935dc8a597c8a3e54f5564ba7c0d699cbc4ed0dbffd6574",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-365",
+      "sourceSha256": "23f661e55e0ac0f4b6d2b9d39cdf2d5b5ed44d8d07ceab65293a7ee3baa91522",
+      "greekSha256": "a0e91f41b1dd8eef4841d0b0d789d5179c6021ed886947bd7b3eb4a8ffa9a0f5",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-366",
+      "sourceSha256": "5ba0c7866ae85e74abb4ea6984a485a62b802c3e13631d911862a8b391a00724",
+      "greekSha256": "fcec7b9133060b634b5cf2c1be92717651e2abbaab5a8e4ac817e1f86d93ad44",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-367",
+      "sourceSha256": "52973600dd21b8e156065a5dc69ae73275c84e618e5d2941d6edc82ce804ffaf",
+      "greekSha256": "c335ea74b10bb6c9ce87fc1e566c85bad8ccce8555e0d6919fadc219a2e5a721",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-368",
+      "sourceSha256": "a39a45f473a4618e8f3e835d99eece55eb025866c9aa52f32a2295d070557b04",
+      "greekSha256": "e6bca427161aa548cbb8555ea2147e06c8143d1ec8fbd597d24a918211cd11a7",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-369",
+      "sourceSha256": "046173d9312fa1353534f135fb551361942da4276006d5dcaf12c983c6867225",
+      "greekSha256": "5a4edd3929d10e81a9b11ede4c3a620c450076e39f12ea97a8d25b1bc832aeca",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-370",
+      "sourceSha256": "3b6858ab056897ea32df76dcc3549b5e8819768ce70e5733efaceb5a7863a8e2",
+      "greekSha256": "2247987550277a022bbe2636b5a14069cfe5d95f233e4435cd5897f431c0ed39",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-371",
+      "sourceSha256": "4030ca80f7ec95f538ad369bf46b7310357c03b95c36c3ba1a4cd8d077b44437",
+      "greekSha256": "904bc0f0ebfe63a4f3b62a8a54592f973151f492e06d2129322a5d4d2655bb44",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-372",
+      "sourceSha256": "256e969746fc3fe08ac4ba0cfda5a01cbfce30f70f52e734137f1f0b11f4348b",
+      "greekSha256": "a1c8815771996f2f3684254d698b8ef7bb109685283333d87a471a0c81a33a54",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-373",
+      "sourceSha256": "273cbc40778dc792f73b5dc59fd3c3b6be51eae80b2da3649bf3e60e1cb2c930",
+      "greekSha256": "52a859513d64b6565d07de696c1d8687b4bfb68caeb0cb99606fa510bbf03690",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-374",
+      "sourceSha256": "7772429d9aef875d12ee3d2c731869d02270de4c802d0e6c103f6fac4004a69d",
+      "greekSha256": "dbc751536953202ae0f08fc359acdea91a706d13b5edf748091ee11f25ba4da3",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-375",
+      "sourceSha256": "8940dcb965bfbe9d7096d802da40e354e9c205ab0a84e987ce5082c162dfcc3f",
+      "greekSha256": "310e2b348c16fd83f3f87d65467e179c6970c5c88a23fbd0900d73a7bc093c28",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-376",
+      "sourceSha256": "acc27672db6e2cfe024289cdfcd20aef483efb38513722d92e167c9eaec07b47",
+      "greekSha256": "f077f5c7dde2730c3c78c97c1eb78dbccd89608b634396ff3d42631a0af61bdc",
+      "historicalRevision": "R205"
+    },
+    {
+      "id": "chapter-08-377",
+      "sourceSha256": "7ab4f62d323b0ca788f8742708674044b518eb6ca1a508ba4ef0e38adb8579e7",
+      "greekSha256": "61472f52ec6c7f058835666ed1e60975b7c0e5f1a6f51f40ee467b44cb327d57",
+      "historicalRevision": "R205"
+    }
+  ]
+}
