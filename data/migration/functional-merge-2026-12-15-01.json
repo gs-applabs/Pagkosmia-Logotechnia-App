@@ -1,0 +1,11 @@
+{
+  "sourceCommit": "af33c70c854ea1935c88b19210e9311338184a61",
+  "publicBefore": "c46f5ff30d14de1a7470be685850562cdc6eccbe",
+  "merged": [
+    "tools/editorial-adaptive-core.mjs",
+    "tools/editorial-adaptive.mjs",
+    "tests/editorial-adaptive.test.mjs"
+  ],
+  "method": "Public active core and tests are strict subsets of historical versions; CLI merges archived revision paths, unique review validation, deferred pin writes and duplicate block rejection. Retain newer public build, WPF, export and corpus path-security changes.",
+  "certification": false
+}

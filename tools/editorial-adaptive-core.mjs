@@ -1,3 +1,36 @@
+export function validateReviewRows(program,pins,blobs,patches){
+  const byRevision=new Map();
+  for(const q of patches){
+    if(byRevision.has(q.revision))throw Error("Duplicate patch revision: "+q.revision);
+    byRevision.set(q.revision,q);
+  }
+  const baseline=program.recentEvidenceBaseline;
+  const valid=rev=>typeof pins[rev]==="string"&&pins[rev]===blobs[rev];
+  const known=new Set(), seen=new Set();
+  const add=(rev,e)=>{
+    if(known.has(rev))throw Error("Duplicate review patch: "+rev);
+    known.add(rev);
+    const q=byRevision.get(rev);
+    if(!q||!Array.isArray(q.changes)||!q.changes.length||typeof q.work!=="string")throw Error("Missing review patch: "+rev);
+    if(e&&(q.work!==e.work||q.changes.length!==e.reviewedRows||q.changes[0].id!==e.firstId||q.changes.at(-1).id!==e.lastId))throw Error("Review scope mismatch: "+rev);
+    const local=new Set();
+    for(const c of q.changes){
+      if(typeof c.id!=="string"||!c.id||typeof c.el!=="string"||!c.el.trim())throw Error("Invalid reviewed row: "+rev);
+      const key=q.work+"\0"+c.id;
+      if(seen.has(key))throw Error("Duplicate reviewed work/block: "+key);
+      seen.add(key);local.add(c.id);
+    }
+    if(e&&e.correctedIds.some(id=>!local.has(id)))throw Error("Correction outside review scope: "+rev);
+    return q.changes.length;
+  };
+  if(baseline.patches.every(valid)){
+    const count=baseline.patches.reduce((n,rev)=>n+add(rev),0);
+    if(count!==baseline.reviewedRows)throw Error("Baseline review count mismatch");
+  }
+  for(const e of program.sessionEvidence||[])if(valid(e.patch))add(e.patch,e);
+  return seen;
+}
+
 export function adaptive(program,pins,blobs,candidates=[]){
   const validInt=n=>Number.isSafeInteger(n)&&n>=0;
   const evidence=program.sessionEvidence||[], baseline=program.recentEvidenceBaseline;

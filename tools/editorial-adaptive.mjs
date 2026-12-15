@@ -3,7 +3,7 @@ import {resolve,dirname} from "node:path";
 import {fileURLToPath} from "node:url";
 import {execFileSync} from "node:child_process";
 import {createHash} from "node:crypto";
-import {adaptive} from "./editorial-adaptive-core.mjs";
+import {adaptive,validateReviewRows} from "./editorial-adaptive-core.mjs";
 const root=resolve(dirname(fileURLToPath(import.meta.url)),"..");
 const read=p=>JSON.parse(readFileSync(resolve(root,p),"utf8"));
 const sha=s=>createHash("sha256").update(s,"utf8").digest("hex");
@@ -14,7 +14,14 @@ const statusPath="data/editorial-certification/E003-adaptive-status.json";
 const program=read(planPath), pinRecord=read(pinsPath);
 const tree=git("ls-tree","-r","HEAD").split("\n");
 const paths=new Map(tree.map(s=>{const [meta,path]=s.split("\t");return [path,meta.split(" ").at(-1)]}));
-const blobs=Object.fromEntries([...paths].filter(([p])=>/^data\/translation-recovery\/R\d+\.json$/.test(p)).map(([p,b])=>[p.split("/").at(-1).slice(0,-5),b]));
+const recoveryPaths=new Map();
+for(const [p,b] of paths){
+  if(!/^data\/(?:translation-recovery|editorial-certification\/archived-patches)\/R\d+\.json$/.test(p))continue;
+  const rev=p.split("/").at(-1).slice(0,-5);
+  if(recoveryPaths.has(rev))throw Error("Duplicate active/archived revision: "+rev);
+  recoveryPaths.set(rev,p);
+}
+const blobs=Object.fromEntries([...recoveryPaths].map(([rev,p])=>[rev,paths.get(p)]));
 const pin=pinRecord.patches;
 const args=process.argv.slice(2);
 const save=(path,obj)=>writeFileSync(resolve(root,path),JSON.stringify(obj,null,2)+"\n","utf8");
@@ -31,11 +38,13 @@ const bind=args.indexOf("--bind");
 if(bind>=0){
   const rev=args[bind+1],e=program.sessionEvidence.find(x=>x.patch===rev);
   if(!e||!blobs[rev]||pin[rev])throw Error("Bind only new reviewed revision; existing pins require explicit re-review evidence.");
-  const q=readCommitted("data/translation-recovery/"+rev+".json");
+  const q=readCommitted(recoveryPaths.get(rev));
   if(q.changes.length!==e.reviewedRows||q.work!==e.work||q.changes[0].id!==e.firstId||q.changes.at(-1).id!==e.lastId)throw Error("Review scope mismatch");
-  pin[rev]=blobs[rev];save(pinsPath,pinRecord);
+  pin[rev]=blobs[rev];
 }
-const patches=Object.keys(blobs).sort((a,b)=>Number(b.slice(1))-Number(a.slice(1))).map(rev=>readCommitted("data/translation-recovery/"+rev+".json"));
+const patches=Object.keys(blobs).sort((a,b)=>Number(b.slice(1))-Number(a.slice(1))).map(rev=>readCommitted(recoveryPaths.get(rev)));
+const reviewedKeys=validateReviewRows(program,pin,blobs,patches);
+if(bind>=0)save(pinsPath,pinRecord);
 const baselineValid=program.recentEvidenceBaseline.patches.every(rev=>pin[rev]===blobs[rev]&&typeof pin[rev]==="string");
 const baselineSet=new Set(program.recentEvidenceBaseline.patches);
 const pending=patches.filter(q=>!known.has(q.revision)||pin[q.revision]!==blobs[q.revision]||(!baselineValid&&baselineSet.has(q.revision)));
@@ -67,8 +76,8 @@ if(batchArg>=0){
     const map=sourceCache.get(q.work);
     for(const c of q.changes){
       const witness=map.get(c.id),key=q.work+"\0"+c.id;
-      if(ids.has(key)||!witness||sha(witness.source)!==c.source_sha256||!c.el.trim())throw Error("Invalid bilingual row: "+key);
-      ids.add(key);rows.push({patch:q.revision,work:q.work,id:c.id,source:witness.source,sourcePacket:witness.packet,sourceSha256:c.source_sha256,greek:c.el,greekSha256:sha(c.el)});
+      if(reviewedKeys.has(key)||ids.has(key)||!witness||sha(witness.source)!==c.source_sha256||!c.el.trim())throw Error("Invalid bilingual row: "+key);
+      ids.add(key);rows.push({patch:q.revision,patchPath:recoveryPaths.get(q.revision),archived:recoveryPaths.get(q.revision).includes("/archived-patches/"),work:q.work,id:c.id,source:witness.source,sourcePacket:witness.packet,sourceSha256:c.source_sha256,greek:c.el,greekSha256:sha(c.el)});
     }
   }
   mkdirSync(dirname(target),{recursive:true});writeFileSync(target,JSON.stringify({status:"prepared-for-review-not-reviewed",rows},null,2)+"\n","utf8");
