@@ -1,0 +1,99 @@
+{
+  "session": 88,
+  "work": "lupin/sholmes.json",
+  "status": "complete-mixed-review-evidence-not-production",
+  "totalRows": 2958,
+  "distinctRows": 2958,
+  "externalWitnessRows": 2526,
+  "greekBaselineAndAfterHashReadback": 2526,
+  "historicalReconciledRows": 432,
+  "canonicalSourceReconciliationPending": 2526,
+  "productionIntegrated": false,
+  "publisherCertificationRequired": false,
+  "newSessionRows": 806,
+  "newSessionCorrected": 156,
+  "targetSessionRows": 1500,
+  "remainingSessionTarget": 694,
+  "reviewEvidence": [
+    {
+      "path": "data/editorial-certification/sholmes-closure/E003-S83-opening-review-and-recovery-audit.json",
+      "blob": "390ea5767a02e5f4e252b16fba76edc4005f66dd",
+      "rows": 65,
+      "corrected": 19
+    },
+    {
+      "path": "data/editorial-certification/sholmes-closure/E003-S84-chapter01-review-066-222.json",
+      "blob": "2c7ea429b7944f8eb69494877665e06f32061463",
+      "rows": 155,
+      "corrected": 44
+    },
+    {
+      "path": "data/editorial-certification/sholmes-closure/E003-S85-review-500.json",
+      "blob": "3f3b195457dacd4463528c17c9d5d70713d4b1f6",
+      "rows": 500,
+      "corrected": 115
+    },
+    {
+      "path": "data/editorial-certification/sholmes-closure/E003-S86-review-500.json",
+      "blob": "c02561df34974d19551d1d98fa8f6d6a34bc9f75",
+      "rows": 500,
+      "corrected": 92
+    },
+    {
+      "path": "data/editorial-certification/sholmes-closure/E003-S87-review-500.json",
+      "blob": "846ed7542fa1a1b76639ee2b47f1837660f31432",
+      "rows": 500,
+      "corrected": 85
+    },
+    {
+      "path": "data/editorial-certification/sholmes-closure/E003-S88A-review-215.json",
+      "blob": "20e8d4a2d014fedddfa5da81929a280993771084",
+      "rows": 215,
+      "corrected": 41
+    },
+    {
+      "path": "data/editorial-certification/sholmes-closure/E003-S88B-review-150.json",
+      "blob": "e552a0ecb428fd4ef826fc34000e62f38f2eabc3",
+      "rows": 150,
+      "corrected": 32
+    },
+    {
+      "path": "data/editorial-certification/sholmes-closure/E003-S88C-review-150.json",
+      "blob": "21f562ea98adbf0ae7b1ae5f3d6ed6fa2f588385",
+      "rows": 150,
+      "corrected": 31
+    },
+    {
+      "path": "data/editorial-certification/sholmes-closure/E003-S88D-review-150.json",
+      "blob": "365426ca7849edff32051f5d486cf6e75ad00853",
+      "rows": 150,
+      "corrected": 26
+    },
+    {
+      "path": "data/editorial-certification/sholmes-closure/E003-S88E-review-141.json",
+      "blob": "cc3592985ecf70d47614ea0dc899e1da41e38824",
+      "rows": 141,
+      "corrected": 26
+    }
+  ],
+  "inputs": [
+    {
+      "path": "data/editorial-certification/E003-S79-sholmes-reconciliation.json",
+      "blob": "ee8a254055de70dcf0ee5a93c2c9cb091ab427c8"
+    },
+    {
+      "path": "data/editorial-certification/sholmes-closure/E003-S83-recovered-R184-R190.json",
+      "blob": "a7731a1c9c0229649704d1bab8226b06a612abbe"
+    },
+    {
+      "path": "data/editorial-certification/sholmes-closure/E003-S83-recovered-R191-R197.json",
+      "blob": "faded932b50484a6ee8e0919d519feb537fceed5"
+    },
+    {
+      "path": "data/editorial-certification/sholmes-closure/E003-S83-recovered-R198-R202.json",
+      "blob": "c81efcdc357e698fb8e842e3bd349491b63f7141"
+    }
+  ],
+  "endingOverride": "data/editorial-certification/sholmes-closure/E003-S79-ending-overrides.json (six corrections; ending hashes above represent historical baseline)",
+  "rowLedgerSha256": "2d9eba7e37ba2a48118bd84d75dff14201a218840f5bae933365ce45ca12e01d"
+}
