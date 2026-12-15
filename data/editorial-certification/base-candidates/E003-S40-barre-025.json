@@ -1,0 +1,621 @@
+{
+  "session": 40,
+  "work": "lupin/barre.json",
+  "status": "historical-bilingual-review-awaiting-exact-canonical-alignment",
+  "sourceCommit": "e1c6e5635fca238ed191864c6012bcd51475bc05",
+  "historicalPacket": "data/recovered-history/barre/025.json",
+  "historicalPacketBlob": "f9263771797d60676ff704be90ce85b5658bafc5",
+  "historicalCorrectionLedger": "data/recovered-history/barre/editorial-changes.json",
+  "historicalCorrectionLedgerBlob": "f3c14ea75d0bfa5bd887d26c8d46534df8b6e827",
+  "sourceOverlay": "data/recovered-history/source-overlays/public-originals-R376.json",
+  "sourceOverlayBlob": "6f48b96470a16394741ce42d4099d54c5319a692",
+  "canonicalBase": "R260",
+  "canonicalMemberSha256": "8045344e8d01cd4911017015610406f6b4af0f299752f835e3e86d0cd62f14ea",
+  "reviewedHistoricalRows": 75,
+  "correctedHistoricalRows": 21,
+  "canonicalCreditedRows": 0,
+  "fullCertification": false,
+  "qualification": "Bilingual review of packet 025: exact source hashes, dialogue, period terminology, fidelity and idiom; no ledger overlap; canonical alignment pending.",
+  "rows": [
+    {
+      "id": "chapter-16-004",
+      "sourceSha256": "d80cbe8b08b998aa3e3d5aceb6ebf686a60b84bb1aa37f257ad5c3019c38cb61",
+      "historicalGreekSha256": "d83b09612b1ad74d916d65294d8eee7801134a21cf1f0121cb6cc2db675b389a",
+      "proposedGreekSha256": "d83b09612b1ad74d916d65294d8eee7801134a21cf1f0121cb6cc2db675b389a",
+      "changed": false,
+      "proposedEl": "«Είναι εδώ ο κύριος ντ’ Αβενάκ;"
+    },
+    {
+      "id": "chapter-16-005",
+      "sourceSha256": "4096efa51640674355f510e30f1ee3489e5c49ca75295e9dca7a9514c4a7e66d",
+      "historicalGreekSha256": "d74b2184f75196fa16e85694bdf9f115842242c7239f59e18f8cd9dd1c7c55d6",
+      "proposedGreekSha256": "d74b2184f75196fa16e85694bdf9f115842242c7239f59e18f8cd9dd1c7c55d6",
+      "changed": false,
+      "proposedEl": "— Ποια να αναγγείλω, δεσποινίς;»"
+    },
+    {
+      "id": "chapter-16-006",
+      "sourceSha256": "6c64c3ac62addabd6ea250c97eaf57c4323a2940be37d1ff313f3ae244796ed1",
+      "historicalGreekSha256": "c33e58b311093f11a683c9ffe6ee9eb370ede92228ded4e8623bcc20044ab921",
+      "proposedGreekSha256": "c33e58b311093f11a683c9ffe6ee9eb370ede92228ded4e8623bcc20044ab921",
+      "changed": false,
+      "proposedEl": "Η Κατρίν μόλις πρόλαβε να αναρωτηθεί αν θα έλεγε ή όχι το όνομά της. Ο Ραούλ εμφανίστηκε και αναφώνησε:"
+    },
+    {
+      "id": "chapter-16-007",
+      "sourceSha256": "95bf1ca4c42903bb98174e050e4a234020c9f9c73dd7e2e6a930ac7bd82f5434",
+      "historicalGreekSha256": "eb93ccbd760fc4a573dee3cac4d79c5a71c9825fe96fdb9adf89d920b27a016c",
+      "proposedGreekSha256": "d85e2de376e5f223514e5eb3141b9514848330c135cea3144d5ec76975c334a4",
+      "changed": true,
+      "proposedEl": "«Α, εσείς, Κατρίν! Τι ευχάριστη έκπληξη! Μα τι νέα έχετε; Χθες, στο σπίτι σας, δεν μου είχατε πει τίποτα για την επίσκεψη αυτή."
+    },
+    {
+      "id": "chapter-16-008",
+      "sourceSha256": "8b24f2d07edb8a258b35f88588e9b436e2a60c9299f9c602bcc93d29ca78f426",
+      "historicalGreekSha256": "eac9986d3a893bb0c2aea0b97f30110aa31a68e7f5f76633e3dcd3f24ddaaae3",
+      "proposedGreekSha256": "d3be9c8027a3f2c4fdd61a65633f84b534c002d0dd072c6f2c2e0bb8fdaa5ccf",
+      "changed": true,
+      "proposedEl": "— Τίποτα καινούργιο, είπε εκείνη… Δυο λόγια θέλω να σας πω… Πέντε λεπτά κουβέντας»."
+    },
+    {
+      "id": "chapter-16-009",
+      "sourceSha256": "eab673dedabea2e4ad0c9418717c2a837c1d0727e98b5cbd63b7ecb627d5f4dc",
+      "historicalGreekSha256": "e7e16a7c3862c96931b249ea649c749970f9eca7892312311db36edcaf34ec50",
+      "proposedGreekSha256": "0baf9e3c5b713c139f2915f57a387da33ab6ac813653eb9f3d4eee2899881be3",
+      "changed": true,
+      "proposedEl": "Την οδήγησε στο γραφείο όπου, πριν από έξι μήνες, είχε έρθει διστακτική και απόμακρη να ικετεύσει για τη βοήθειά του. Βέβαια, δεν είχε πια την όψη καταδιωγμένου ζώου που είχε συγκινήσει τον Ραούλ, φαινόταν όμως εξίσου διστακτική. Κι άρχισε να λέει πράγματα που ολοφάνερα δεν είχαν σχέση με τον λόγο της επίσκεψής της."
+    },
+    {
+      "id": "chapter-16-010",
+      "sourceSha256": "dc938284a8f9290c00c1e56b56b25c198ef78abc9211dd8871b9b4134288bd45",
+      "historicalGreekSha256": "09fe233ca7dfbe03d7b066e7ef75ddefb428a1e513f825bc89fb5ea61ce37e6e",
+      "proposedGreekSha256": "09fe233ca7dfbe03d7b066e7ef75ddefb428a1e513f825bc89fb5ea61ce37e6e",
+      "changed": false,
+      "proposedEl": "Ο Ραούλ τής έπιασε τα δυο χέρια και την κοίταξε βαθιά στα μάτια. Ήταν γοητευτική, ευτυχισμένη που βρισκόταν κοντά του, χαμογελαστή και σοβαρή συνάμα."
+    },
+    {
+      "id": "chapter-16-011",
+      "sourceSha256": "ff2cd7bc93e088aa039ff48f15f1694e710193491eac79c00b29d3a0c08477be",
+      "historicalGreekSha256": "d091bedd02db119d503bea95dee07952ec22c58de753f482c56e4f73f2252e38",
+      "proposedGreekSha256": "d091bedd02db119d503bea95dee07952ec22c58de753f482c56e4f73f2252e38",
+      "changed": false,
+      "proposedEl": "«Μιλήστε λοιπόν, αγαπητή μου μικρή Κατρίν. Ξέρετε πόσο μπορείτε να με εμπιστεύεστε και πως είμαι φίλος σας… κάτι περισσότερο από φίλος σας."
+    },
+    {
+      "id": "chapter-16-012",
+      "sourceSha256": "dee665e8f22e5d4401e4b481b6888ada8632719e9549403b30e1c2c6315931cc",
+      "historicalGreekSha256": "df3374431c82ae437eee8a6c69c74621989d3debfd6375af078d7521308deacf",
+      "proposedGreekSha256": "df3374431c82ae437eee8a6c69c74621989d3debfd6375af078d7521308deacf",
+      "changed": false,
+      "proposedEl": "— Κάτι περισσότερο από φίλος μου, τι σημαίνει αυτό;» ψιθύρισε κοκκινίζοντας."
+    },
+    {
+      "id": "chapter-16-013",
+      "sourceSha256": "d18de63618ab847be06a89d092eee7e5143275017f29612e0e47f9eee8cab7c1",
+      "historicalGreekSha256": "761fa841a191189a4c1ba7d9ed095fb6e7f786ad6a40bed36fceb00131040194",
+      "proposedGreekSha256": "761fa841a191189a4c1ba7d9ed095fb6e7f786ad6a40bed36fceb00131040194",
+      "changed": false,
+      "proposedEl": "Εκείνος, με τη σειρά του, βρέθηκε σε αμηχανία. Διαισθανόταν πόσο βαθιά ταραγμένη ήταν, έτοιμη να του ανοίξει την καρδιά της, αλλά και να το βάλει στα πόδια."
+    },
+    {
+      "id": "chapter-16-014",
+      "sourceSha256": "20ff857f53ffd0afcb6cb1627ba260bd4abaebf1a8af1fc83fe552fdd8985a54",
+      "historicalGreekSha256": "379e9fd227b3abeb1723b2a0526019d1df7173881cf110f254e07889b83152e5",
+      "proposedGreekSha256": "379e9fd227b3abeb1723b2a0526019d1df7173881cf110f254e07889b83152e5",
+      "changed": false,
+      "proposedEl": "«Κάτι περισσότερο από φίλος σας… είπε, σημαίνει πως είμαι δεμένος μαζί σας περισσότερο απ’ ό,τι με οποιονδήποτε άλλον στον κόσμο."
+    },
+    {
+      "id": "chapter-16-015",
+      "sourceSha256": "f8ffe650b56de65159a01a721e44e7509e75449e871e044291058f7c82bba6b9",
+      "historicalGreekSha256": "6d0414a71c4f30ec078d09de8b4155be2ffa5c6ba82150774c851a580f001eba",
+      "proposedGreekSha256": "422c1923098f714b6c5b872a2e0514a115891544e0c3a2db6a2b2238e62cfcb3",
+      "changed": true,
+      "proposedEl": "— Περισσότερο απ’ ό,τι με οποιονδήποτε άλλον στον κόσμο; επανέλαβε εκείνη, με εκείνο το αθώο και συνάμα πεισματικό ύφος της."
+    },
+    {
+      "id": "chapter-16-016",
+      "sourceSha256": "4c5e47c1c3607e30fa8cce9bf243c1a42178c2d94e5cb33429f3c95fbe6b29c7",
+      "historicalGreekSha256": "2c12e0f9e246f509bbcd0fbd3a1d055725961ca30ced807501b0ede2663de061",
+      "proposedGreekSha256": "2c12e0f9e246f509bbcd0fbd3a1d055725961ca30ced807501b0ede2663de061",
+      "changed": false,
+      "proposedEl": "— Ναι, βέβαια ναι», απάντησε."
+    },
+    {
+      "id": "chapter-16-017",
+      "sourceSha256": "20ed00ab806057329407ff1631fbf0c6f4b1476d45ad77e219e485f8c6be94c4",
+      "historicalGreekSha256": "f0ac5c72dc6327d49eae2cf2feec9d98a13fc3e275d49f891d8e0809255cafce",
+      "proposedGreekSha256": "f0ac5c72dc6327d49eae2cf2feec9d98a13fc3e275d49f891d8e0809255cafce",
+      "changed": false,
+      "proposedEl": "Εκείνη δήλωσε κατηγορηματικά:"
+    },
+    {
+      "id": "chapter-16-018",
+      "sourceSha256": "2bd58ec63a80f7f521e301de107336c2ddbdabede8f480b897c9aad5d0e671af",
+      "historicalGreekSha256": "ab45ad77ee551b4aa1206e3d1b0156e6254562ea8a3614749e41a91eaf79d91f",
+      "proposedGreekSha256": "ab45ad77ee551b4aa1206e3d1b0156e6254562ea8a3614749e41a91eaf79d91f",
+      "changed": false,
+      "proposedEl": "«Εξίσου ίσως, αλλά όχι περισσότερο»."
+    },
+    {
+      "id": "chapter-16-019",
+      "sourceSha256": "af6392e5de7870d4de8fe05ad9f586c029ad2c3577f93e46e5c08c75b54f24a2",
+      "historicalGreekSha256": "b839fbe4a442186104771414583a8586970c554f2beb754a3c240daf4ccc3c9b",
+      "proposedGreekSha256": "b839fbe4a442186104771414583a8586970c554f2beb754a3c240daf4ccc3c9b",
+      "changed": false,
+      "proposedEl": "Ακολούθησε μια σιωπή ανάμεσά τους και η Κατρίν, που ξαφνικά πήρε την απόφασή της, είπε χαμηλόφωνα:"
+    },
+    {
+      "id": "chapter-16-020",
+      "sourceSha256": "5d0b90bbbeb009c7ce4b6e3d7a7e9f3a59460ddd0877e970d5a93558ac0b24d6",
+      "historicalGreekSha256": "bec16bc856f84092f610a16f11f555b81c824a2a0023a29677c35904d7e1f760",
+      "proposedGreekSha256": "bec16bc856f84092f610a16f11f555b81c824a2a0023a29677c35904d7e1f760",
+      "changed": false,
+      "proposedEl": "«Τον τελευταίο καιρό μιλήσαμε πολύ, η Μπερτράντ κι εγώ… Ως τότε αγαπιόμασταν πολύ… μα η ζωή… η διαφορά της ηλικίας μας… ο γάμος της Μπερτράντ μάς είχαν απομακρύνει. Αυτοί οι έξι μήνες δοκιμασίας μάς έφεραν πολύ κοντά τη μία στην άλλη… κι ας υπάρχει ανάμεσά μας κάτι… που θα έπρεπε, αντίθετα…»"
+    },
+    {
+      "id": "chapter-16-021",
+      "sourceSha256": "09a22d779901cb2923bb9ad73296a522e80975f84a491b252906dc6d1f745ed2",
+      "historicalGreekSha256": "06ed3ada8da02dd4c2bbbf3433689efb521bccc18b43d8d6b1dedd9f76c2c736",
+      "proposedGreekSha256": "06ed3ada8da02dd4c2bbbf3433689efb521bccc18b43d8d6b1dedd9f76c2c736",
+      "changed": false,
+      "proposedEl": "Είχε χαμηλώσει τα μάτια, όλο αμηχανία, μα ξαφνικά τα σήκωσε και ολοκλήρωσε θαρραλέα:"
+    },
+    {
+      "id": "chapter-16-022",
+      "sourceSha256": "c4e19b0ef2939d53b7e99aa0b80f8f5abbcb838e24e52497a0e238ba5a337ae8",
+      "historicalGreekSha256": "9e0cf62a8377306b254f385cb167f02b5f571fe7c29a2b262555a8d4c08f8cfc",
+      "proposedGreekSha256": "9e0cf62a8377306b254f385cb167f02b5f571fe7c29a2b262555a8d4c08f8cfc",
+      "changed": false,
+      "proposedEl": "«Ανάμεσά μας, Ραούλ, ήσασταν εσείς… ναι, εσείς»."
+    },
+    {
+      "id": "chapter-16-023",
+      "sourceSha256": "cb2ff841814f3e052b089b5fbaa298b5e8e458604535960f35c248fd92fdef24",
+      "historicalGreekSha256": "37d0a0bfe3ecdb03c284d02040ca6c49830815d4b8abca65ee351f6e6240bf14",
+      "proposedGreekSha256": "37d0a0bfe3ecdb03c284d02040ca6c49830815d4b8abca65ee351f6e6240bf14",
+      "changed": false,
+      "proposedEl": "Σώπασε. Ο Ραούλ έμενε αναποφάσιστος και ανήσυχος. Φοβόταν μήπως την πληγώσει ή μήπως, πληγώνοντάς την, πληγώσει και την Μπερτράντ, και ξαφνικά ο ρόλος του τού φαινόταν οδυνηρός, σχεδόν απεχθής. Ψιθύρισε:"
+    },
+    {
+      "id": "chapter-16-024",
+      "sourceSha256": "426ef7cf5f3579176f0d3eac3f7e358c48fdc6e210789356388879746316c7c5",
+      "historicalGreekSha256": "5ea4a3600a240de5e7d736f7c415ab4d09b895b2f334336e68e1191ee251de96",
+      "proposedGreekSha256": "5ea4a3600a240de5e7d736f7c415ab4d09b895b2f334336e68e1191ee251de96",
+      "changed": false,
+      "proposedEl": "«Σας αγαπώ και τις δύο."
+    },
+    {
+      "id": "chapter-16-025",
+      "sourceSha256": "2de11f1870b66d5222fb9af824981c08d7531a6bb897d55f767a493c231d5bd3",
+      "historicalGreekSha256": "49454cf76d2d315a6ea65cd3359b5f731e27a9d9dff6c7c0d5561bfb4e04e024",
+      "proposedGreekSha256": "49454cf76d2d315a6ea65cd3359b5f731e27a9d9dff6c7c0d5561bfb4e04e024",
+      "changed": false,
+      "proposedEl": "— Αυτό ακριβώς, είπε ζωηρά εκείνη, και τις δύο… τη μία όσο και την άλλη, δηλαδή καμιά περισσότερο από την άλλη»."
+    },
+    {
+      "id": "chapter-16-026",
+      "sourceSha256": "4e271a32c0c802035afb14286fd54a14c5b966999bbc0b892684fb25a4256a91",
+      "historicalGreekSha256": "b735c68ed73de45ce605dd0cd6702c1bf94520fd6ae0e63a8ea5551c9e8c5d28",
+      "proposedGreekSha256": "b735c68ed73de45ce605dd0cd6702c1bf94520fd6ae0e63a8ea5551c9e8c5d28",
+      "changed": false,
+      "proposedEl": "Εκείνος έκανε μια χειρονομία διαμαρτυρίας."
+    },
+    {
+      "id": "chapter-16-027",
+      "sourceSha256": "61c09f4f63761999fb63eacb817e89e86df1d9311e353e0f43b8627a40bbe826",
+      "historicalGreekSha256": "28f10426f66ecd53504757d86ec2b9f8ee567403a26342581d20fc284dff4d5b",
+      "proposedGreekSha256": "28f10426f66ecd53504757d86ec2b9f8ee567403a26342581d20fc284dff4d5b",
+      "changed": false,
+      "proposedEl": "«Όχι, όχι, είπε η Κατρίν… δεχθείτε τα πράγματα όπως είναι. Δεν μπορεί να μη γνωρίζετε τα αισθήματα που τρέφουμε για σας η Μπερτράντ κι εγώ… μα ανταποκρίνεστε σ’ αυτά με αισθήματα που απευθύνονται μόνο σ’ εμάς τις δύο μαζί… Εκεί, στην έπαυλη, αγωνιστήκατε για εκείνη και για μένα, για τον κοινό μας σκοπό, και σας είναι αδύνατον να ξεχωρίσετε τη μία από την άλλη. Κι έτσι δεν μπορείτε πια να κάνετε δίχως καμιά μας. Όμως, όταν αγαπά κανείς αληθινά, δεν συμβαίνει αυτό… Από τότε που γυρίσαμε, έρχεστε να μας δείτε καθημερινά, κι εμείς περιμέναμε, χωρίς ψεύτικη περηφάνια και χωρίς ζήλια, την απόφασή σας. Τώρα όμως ξέρουμε πως δεν θα υπάρξει απόφαση. Θα μας αγαπάτε πάντα τη μία όσο και την άλλη. Γι’ αυτό…"
+    },
+    {
+      "id": "chapter-16-028",
+      "sourceSha256": "80a4c7b285fa98ee21b4fc20ef98d0b22203850b0c6ff7e7c65063a1d341634a",
+      "historicalGreekSha256": "f878e34f673a1202664c6bd32380c4d5720cd2fe2db67d51d05ac957ab3d00f5",
+      "proposedGreekSha256": "37ad2ae09b74c44ec0971bfa18c07f1054b0dc7afd6f3c770f4ad0c142fb872e",
+      "changed": true,
+      "proposedEl": "— Γι’ αυτό; ρώτησε ο Ραούλ με κόμπο στον λαιμό."
+    },
+    {
+      "id": "chapter-16-029",
+      "sourceSha256": "3c04c8b37cab586edc1808e1b05df5e51108414218ebc71b12db50e9c2bd65ea",
+      "historicalGreekSha256": "c8167a78f951ae4b38c915705bf2c902234f0d9765f03acce405bbcdfbbbf645",
+      "proposedGreekSha256": "08da267b7025f79cbbf59a93ada5ab92045f220318972adb16fdecd6c8703871",
+      "changed": true,
+      "proposedEl": "— Γι’ αυτό ήρθα να σας ανακοινώσω τη δική μας απόφαση, αφού εσείς δεν μπορέσατε να πάρετε τη δική σας."
+    },
+    {
+      "id": "chapter-16-030",
+      "sourceSha256": "7a450f25f5ac3de7a1c0aa9a9e6d17a8917bf67d506a1446f701733e0d4a3085",
+      "historicalGreekSha256": "db013fb840729bb0c38eda591b60f13cdf9332b31dea80b82824653d6197bcfb",
+      "proposedGreekSha256": "db013fb840729bb0c38eda591b60f13cdf9332b31dea80b82824653d6197bcfb",
+      "changed": false,
+      "proposedEl": "— Και ποια είναι αυτή η απόφαση;"
+    },
+    {
+      "id": "chapter-16-031",
+      "sourceSha256": "4455b3ba697c91e14557639960e6a30e88c761ecbfa58742774b007612165ca1",
+      "historicalGreekSha256": "928c86f734bc365ae26e85369c475d3cb6ee5f4e5e75cb8ca534becc5496ae88",
+      "proposedGreekSha256": "928c86f734bc365ae26e85369c475d3cb6ee5f4e5e75cb8ca534becc5496ae88",
+      "changed": false,
+      "proposedEl": "— Να φύγουμε»."
+    },
+    {
+      "id": "chapter-16-032",
+      "sourceSha256": "e8e88e9e3e1a99b905137b7b7007cc0ad746e546551d6c49741da99a7f3d9f4a",
+      "historicalGreekSha256": "4aea071fb0c5972d5d8717d588e9195fbd149f8b5a887f765a03ff6e8b6c805e",
+      "proposedGreekSha256": "4aea071fb0c5972d5d8717d588e9195fbd149f8b5a887f765a03ff6e8b6c805e",
+      "changed": false,
+      "proposedEl": "Τινάχτηκε."
+    },
+    {
+      "id": "chapter-16-033",
+      "sourceSha256": "dc3882e1db0159b67973605558d4ca8b6d57df84338963b5b04163b6440737b4",
+      "historicalGreekSha256": "934c43d84f0f89686ea2375ade2c9229819f13a23005eb3bd566aa756326e067",
+      "proposedGreekSha256": "0ac8df7e346a2f2429c9d3b103234e98be4e222d9012f5ececd1c8bf8d49060a",
+      "changed": true,
+      "proposedEl": "«Μα είναι παράλογο!… Δεν έχετε το δικαίωμα… Μα πώς, Κατρίν; Θέλετε να με εγκαταλείψετε;"
+    },
+    {
+      "id": "chapter-16-034",
+      "sourceSha256": "653b009d8e7458f21baeddf9c15291616630657dd7e56968610c4ccf8177e275",
+      "historicalGreekSha256": "a7d554e2dd46e37c04f7770c638189ca644536cbc35984d30a7b8bd97d2800cc",
+      "proposedGreekSha256": "a7d554e2dd46e37c04f7770c638189ca644536cbc35984d30a7b8bd97d2800cc",
+      "changed": false,
+      "proposedEl": "— Πρέπει."
+    },
+    {
+      "id": "chapter-16-035",
+      "sourceSha256": "897efd5ab51ebe3abe218514bd3103dbbe901b8265daceb27bb7afa99ede44f3",
+      "historicalGreekSha256": "b43feb2c1688d71641abde9e2f06f116434e629d5982a77fc3714031c029eb41",
+      "proposedGreekSha256": "7a4f1848678dd07350d8f75e3da977f1cd2d978f87227397d46bca685dbfb610",
+      "changed": true,
+      "proposedEl": "— Με κανέναν τρόπο, διαμαρτυρήθηκε ο Ραούλ. Δεν το θέλω."
+    },
+    {
+      "id": "chapter-16-036",
+      "sourceSha256": "e3334af764ea7c87c72c3307b73e607cf75b14a36e5bac966aedef6b6a13a726",
+      "historicalGreekSha256": "615283782e7c3e8e4b440c60746957120aaf7231732011ee13af38cc89d71ebc",
+      "proposedGreekSha256": "615283782e7c3e8e4b440c60746957120aaf7231732011ee13af38cc89d71ebc",
+      "changed": false,
+      "proposedEl": "— Γιατί δεν το θέλετε;"
+    },
+    {
+      "id": "chapter-16-037",
+      "sourceSha256": "628fb8a15ee395785729742b289141fa74457a0d873d28c7f545f698179dedd3",
+      "historicalGreekSha256": "ba5f007afffd50c5309d786f489970161405f8f44742de319b6f2b24a6a54958",
+      "proposedGreekSha256": "ba5f007afffd50c5309d786f489970161405f8f44742de319b6f2b24a6a54958",
+      "changed": false,
+      "proposedEl": "— Επειδή σας αγαπώ»."
+    },
+    {
+      "id": "chapter-16-038",
+      "sourceSha256": "7ff8d3e8e181347c6415c3449baf13a9dea666f377266595e7c8da8c8d755644",
+      "historicalGreekSha256": "1796dee1c8748739429a86fe0b15cc5dc623aad140c7742c2b15f2b4c6c7717b",
+      "proposedGreekSha256": "1796dee1c8748739429a86fe0b15cc5dc623aad140c7742c2b15f2b4c6c7717b",
+      "changed": false,
+      "proposedEl": "Του έκλεισε το στόμα με μια γρήγορη κίνηση."
+    },
+    {
+      "id": "chapter-16-039",
+      "sourceSha256": "2e810d59024e9d919957a1d8278c718d7e4a5133181f110cb86adc6c323cbefc",
+      "historicalGreekSha256": "1db456e4bb481d5b3f4a3b62a24fa69636041ac320c794cb5b819c53d7e80d54",
+      "proposedGreekSha256": "1db456e4bb481d5b3f4a3b62a24fa69636041ac320c794cb5b819c53d7e80d54",
+      "changed": false,
+      "proposedEl": "«Μην το λέτε αυτό… δεν σας το επιτρέπω. Για να με αγαπάτε, θα έπρεπε να με αγαπάτε περισσότερο από την Μπερτράντ, κι αυτό δεν συμβαίνει."
+    },
+    {
+      "id": "chapter-16-040",
+      "sourceSha256": "7e8623e0ccb80274aad12bc3212c76a34d15cadefbb3e655320c982fc5c68ba6",
+      "historicalGreekSha256": "1b056f4559b377e1d5274e19bd6ce65b57ff9ed72413ceb09822d2ade0bdc30f",
+      "proposedGreekSha256": "1b056f4559b377e1d5274e19bd6ce65b57ff9ed72413ceb09822d2ade0bdc30f",
+      "changed": false,
+      "proposedEl": "— Σας ορκίζομαι…"
+    },
+    {
+      "id": "chapter-16-041",
+      "sourceSha256": "32f381dce87ca5f3daaa51f9b8ba457dd31032d7d2a69d19b8e24e670ea3d063",
+      "historicalGreekSha256": "48aa00118e6ccdb2c291fb731f2b3cc6df5fa8c189c1dec0d657adab2446ef9b",
+      "proposedGreekSha256": "48aa00118e6ccdb2c291fb731f2b3cc6df5fa8c189c1dec0d657adab2446ef9b",
+      "changed": false,
+      "proposedEl": "— Σας απαγορεύω να μιλάτε έτσι… Ακόμα κι αν δεχτούμε πως είναι αλήθεια, θα ήταν πια αργά."
+    },
+    {
+      "id": "chapter-16-042",
+      "sourceSha256": "9999e097d4cbd249e455e97fe056b53ef04bbff20371bc32d4b3544eec90f09b",
+      "historicalGreekSha256": "7f313b561b76b4066288c0d57988aec7f3364773b91c974aa1b62fa16af0c6cf",
+      "proposedGreekSha256": "7f313b561b76b4066288c0d57988aec7f3364773b91c974aa1b62fa16af0c6cf",
+      "changed": false,
+      "proposedEl": "— Δεν είναι αργά…"
+    },
+    {
+      "id": "chapter-16-043",
+      "sourceSha256": "79af1f2498111aa5ed5a94b31b045e3d67657bedafd0d71d4084f3954935775e",
+      "historicalGreekSha256": "632b42ea1a9c310020425d487a66f06129b315ac9e8ad3c8b48602f16c7e164a",
+      "proposedGreekSha256": "632b42ea1a9c310020425d487a66f06129b315ac9e8ad3c8b48602f16c7e164a",
+      "changed": false,
+      "proposedEl": "— Είναι, αφού βρίσκομαι εδώ και σας έκανα την εξομολόγησή μου… και την εξομολόγηση της Μπερτράντ. Τέτοια πράγματα τα λέει κανείς μόνο όταν έχει πάρει οριστικά την απόφασή του… Αντίο, φίλε μου»."
+    },
+    {
+      "id": "chapter-16-044",
+      "sourceSha256": "6e4d7ca1c2bc63b0b4036cee54d5fc3b210bad47e00ca73c646afbf6798c45be",
+      "historicalGreekSha256": "a979c3a4e4320dae1f3b478ac3afc82ee1b1450f18abfd887325e1db5a960878",
+      "proposedGreekSha256": "1abf0e2a051a6657c4d61e1029c4f9993f26cd885292b3ba52ddfc21cf2414c8",
+      "changed": true,
+      "proposedEl": "Ένιωθε πως, ό,τι κι αν έκανε, δεν θα μπορούσε να τη μεταπείσει, και το ένιωθε τόσο καθαρά, ώστε δεν τολμούσε ούτε να αντιταχθεί ούτε να προσπαθήσει να την κρατήσει."
+    },
+    {
+      "id": "chapter-16-045",
+      "sourceSha256": "8e17110a65f84c4f33722b78843b879f2f490b7fe78064f0012eace7e7ebca74",
+      "historicalGreekSha256": "c218c262404f27eb57b8656b834ae923c395e31b8a17982a3bab941a18aea859",
+      "proposedGreekSha256": "c218c262404f27eb57b8656b834ae923c395e31b8a17982a3bab941a18aea859",
+      "changed": false,
+      "proposedEl": "«Αντίο, φίλε μου, επανέλαβε εκείνη. Κι η θλίψη μου είναι τόσο μεγάλη, που θέλω… θέλω να υπάρχει ανάμεσά μας… μια ανάμνηση…»"
+    },
+    {
+      "id": "chapter-16-046",
+      "sourceSha256": "ba57dfd94fb0e8d51b5b66299c8ac9cb9db887f0797d653c480ecfe2ca566d0d",
+      "historicalGreekSha256": "a283e8db0f7474df9a7ddb2131b1bd9f1e3a36214fe0a0f49413e431309a2f3f",
+      "proposedGreekSha256": "a283e8db0f7474df9a7ddb2131b1bd9f1e3a36214fe0a0f49413e431309a2f3f",
+      "changed": false,
+      "proposedEl": "Η Κατρίν είχε ακουμπήσει τα χέρια της στους ώμους του Ραούλ. Πλησίασε το πρόσωπό της στο δικό του και του πρόσφερε τα χείλη της."
+    },
+    {
+      "id": "chapter-16-047",
+      "sourceSha256": "7c59e83190583f1ce858cf7700a63317c627762e9d23c2464625d9abbc3ec9c5",
+      "historicalGreekSha256": "e46ef509d126ab8c58807f56601690d73c112e61242214a720904f3f136b025b",
+      "proposedGreekSha256": "736ba12f514e23c19ca4267ca13797cc62287d2657b407ea1c9c24c16b0f8cbd",
+      "changed": true,
+      "proposedEl": "Για μια στιγμή λύγισε μέσα στην παράφορη αγκαλιά του καθώς τα χείλη του φιλούσαν τα δικά της. Έπειτα, με μια κίνηση, ελευθερώθηκε και έφυγε τρέχοντας."
+    },
+    {
+      "id": "chapter-16-048",
+      "sourceSha256": "659d6c98c05fdfaec6c6aef00ecd5a4f8f0e5bacc0178a6b6f0e1f2d19a770b6",
+      "historicalGreekSha256": "b7a38350cc56845ad2af3af36bb568a5df8b66c2103a9587367356d6081720da",
+      "proposedGreekSha256": "b7a38350cc56845ad2af3af36bb568a5df8b66c2103a9587367356d6081720da",
+      "changed": false,
+      "proposedEl": "Μια ώρα αργότερα, ο Ραούλ έτρεχε στο σπίτι των δύο αδελφών. Ήθελε να ξαναδεί την Κατρίν. Ήθελε να της πει πόσο την αγαπούσε, χωρίς καν να σκέφτεται πού θα τον οδηγούσε μια τέτοια ενέργεια."
+    },
+    {
+      "id": "chapter-16-049",
+      "sourceSha256": "e255967989f60f9825cc47916290b139c1a9d3c35b61a186542a4d1008913a08",
+      "historicalGreekSha256": "84d127b3a93e46747c210389b0f7f78a216f925e1ff2fc268e35a384fced405a",
+      "proposedGreekSha256": "84d127b3a93e46747c210389b0f7f78a216f925e1ff2fc268e35a384fced405a",
+      "changed": false,
+      "proposedEl": "Η Κατρίν δεν είχε επιστρέψει. Ούτε την Μπερτράντ κατάφερε να δει."
+    },
+    {
+      "id": "chapter-16-050",
+      "sourceSha256": "4deacd94c7ccd5f7efe22792e5ef82dc35e6e2d3101bcd50579a9204367673ad",
+      "historicalGreekSha256": "b7d9b284b16ba7cb97cb87de50a7704efd6a2818f7732fa3f0d1ec8846395348",
+      "proposedGreekSha256": "b7d9b284b16ba7cb97cb87de50a7704efd6a2818f7732fa3f0d1ec8846395348",
+      "changed": false,
+      "proposedEl": "Την επομένη, η επίσκεψη στάθηκε εξίσου άκαρπη."
+    },
+    {
+      "id": "chapter-16-051",
+      "sourceSha256": "76c947cec48d57fedccbb7fcceff7236c9ecf6d5c782a0b1b672c49d6832e5e8",
+      "historicalGreekSha256": "aec5c9d0a19b65208b76dedb5298362a45094b3d45fe1a1ff7dc073ee61da105",
+      "proposedGreekSha256": "aec5c9d0a19b65208b76dedb5298362a45094b3d45fe1a1ff7dc073ee61da105",
+      "changed": false,
+      "proposedEl": "Μα τη μεθεπομένη, η Μπερτράντ Γκερσέν χτύπησε το κουδούνι της πόρτας του και, όπως η Κατρίν, οδηγήθηκε στο γραφείο του."
+    },
+    {
+      "id": "chapter-16-052",
+      "sourceSha256": "6bd93a5df6c8bf4231e2c5305cf8b5361bb53af0a80732de9e77d13ef05aabdc",
+      "historicalGreekSha256": "4a6787493009039d8ed4651c17c5d065f33ed497723083ee9c26b94daba0ad4d",
+      "proposedGreekSha256": "4b8fe1f2ef0352028614576c31a1d33720a3993d2cccc2f6e98385488c2e8634",
+      "changed": true,
+      "proposedEl": "Μπήκε με το ίδιο διστακτικό ύφος με την αδελφή της, αλλά ανέκτησε την αυτοκυριαρχία της πολύ πιο γρήγορα από εκείνη, και, ενώ αυτός της κρατούσε τα χέρια και την κοίταζε όπως είχε κοιτάξει την Κατρίν, ψιθύρισε:"
+    },
+    {
+      "id": "chapter-16-053",
+      "sourceSha256": "c1aaca334603b87662c2d8dbf4727f5983b7460b3f2588f0fde97b282051f044",
+      "historicalGreekSha256": "4aa2639435f171c4121b6fa41723c1d32d7a5e9802a51224ddf0f364454b8ef6",
+      "proposedGreekSha256": "4aa2639435f171c4121b6fa41723c1d32d7a5e9802a51224ddf0f364454b8ef6",
+      "changed": false,
+      "proposedEl": "«Σας τα είπε όλα… Είχαμε υποσχεθεί η μία στην άλλη να έρθουμε μια τελευταία φορά… Τώρα είναι η σειρά μου… Ήρθα να σας αποχαιρετήσω, Ραούλ, και να σας ευχαριστήσω για όλα όσα κάνατε και για τις δυο μας… για όλα όσα κάνατε για μένα, που ήμουν ένοχη, και με σώσατε από τις τύψεις και την ντροπή»."
+    },
+    {
+      "id": "chapter-16-054",
+      "sourceSha256": "a8224f0ead9525695925f7cd2a9c8770ddf5882803eecefecc67af33a2adc183",
+      "historicalGreekSha256": "a03808ddb4dbecb54dd8a68e1cf83ad5a5ae96ca3b543cf929fdfb5aa94a0e4d",
+      "proposedGreekSha256": "c928dd15e67c7d062261fed6cedecc8c46a39d1724680adce705ab2e504176b4",
+      "changed": true,
+      "proposedEl": "Δεν απάντησε αμέσως. Ήταν συγκλονισμένος, και η Μπερτράντ, αμήχανη εξαιτίας της σιωπής, ξανάρχισε να μιλά, λέγοντας ό,τι της ερχόταν στον νου:"
+    },
+    {
+      "id": "chapter-16-055",
+      "sourceSha256": "55d79c60e57957dcef6e73cfa62cdfb2e26cfbdbbee34e55be6ac480a76e8135",
+      "historicalGreekSha256": "e889a7b64bfb2fd1def2f2cf5c21fc70d1798a3a28735fff3f9ed57291faf46d",
+      "proposedGreekSha256": "e889a7b64bfb2fd1def2f2cf5c21fc70d1798a3a28735fff3f9ed57291faf46d",
+      "changed": false,
+      "proposedEl": "«Της τα διηγήθηκα όλα. Με συγχώρεσε… είναι τόσο καλή! Το ίδιο και με εκείνα τα πλούτη, που ανήκουν αποκλειστικά σ’ εκείνη, αφού έτσι το ήθελε ο παππούς μας: αρνείται να τα κρατήσει… θέλει να τα μοιραστούμε…»"
+    },
+    {
+      "id": "chapter-16-056",
+      "sourceSha256": "767ebd0c3c4e3a071e657de8fd454303d45424dc57d103f98c5ef99c04a532b6",
+      "historicalGreekSha256": "bfcd6d3a69232f0e54a7260b0eb522fc7319c0c318419a9545567ee1c75c12c1",
+      "proposedGreekSha256": "bfcd6d3a69232f0e54a7260b0eb522fc7319c0c318419a9545567ee1c75c12c1",
+      "changed": false,
+      "proposedEl": "Ο Ραούλ δεν άκουγε. Παρατηρούσε την κίνηση των χειλιών της και το ωραίο, φλογερό πρόσωπό της, που έτρεμε ολόκληρο από συγκρατημένο πάθος."
+    },
+    {
+      "id": "chapter-16-057",
+      "sourceSha256": "efd5c3dd864c8807bb1b257070f1fb113d8959b6a4ffbc2b07bffe243aa19d53",
+      "historicalGreekSha256": "e36ac8e2351fe6b729f4962b22e0490fafdf0cc9de5621416e4cf18ac50fa9a0",
+      "proposedGreekSha256": "e36ac8e2351fe6b729f4962b22e0490fafdf0cc9de5621416e4cf18ac50fa9a0",
+      "changed": false,
+      "proposedEl": "«Δεν θα φύγετε, Μπερτράντ… δεν θέλω να φύγετε…"
+    },
+    {
+      "id": "chapter-16-058",
+      "sourceSha256": "daf988a6c8052a5967b010cdea61c342a64e3be982f0d36ae78cafd362e8cfb3",
+      "historicalGreekSha256": "009a67ff410944932eb8d1c3b3d03a0b5bff66e09f2d6bc7d2f7d6cc1fe8bbec",
+      "proposedGreekSha256": "009a67ff410944932eb8d1c3b3d03a0b5bff66e09f2d6bc7d2f7d6cc1fe8bbec",
+      "changed": false,
+      "proposedEl": "— Πρέπει…» είπε εκείνη, όπως είχε πει και η αδελφή της."
+    },
+    {
+      "id": "chapter-16-059",
+      "sourceSha256": "684b90b786451bcbda1364a17011ca208a8fb7efdc15c061d4481e4eacea64d9",
+      "historicalGreekSha256": "6d5b6581e6b1b751b85ebd851aa89b3baaf7fb76f8717cfe336e30bca8731a6b",
+      "proposedGreekSha256": "2de372c9e74d95938cd8438bf74cef2e65a6d2b1fc89a98d555b41ee95811d62",
+      "changed": true,
+      "proposedEl": "Κι εκείνος επανέλαβε:"
+    },
+    {
+      "id": "chapter-16-060",
+      "sourceSha256": "627934ea18aea499801c28f2fb1aa5b45e21d6a0b63d5272903a231f218e570f",
+      "historicalGreekSha256": "2b3996e90cbd932b692aae45dcb9156e072f0103aaf9b61aee1b52db09b931c8",
+      "proposedGreekSha256": "2b3996e90cbd932b692aae45dcb9156e072f0103aaf9b61aee1b52db09b931c8",
+      "changed": false,
+      "proposedEl": "«Όχι, δεν το θέλω… σας αγαπώ, Μπερτράντ»."
+    },
+    {
+      "id": "chapter-16-061",
+      "sourceSha256": "197fff368ef82c049ee0d60e3f0992596c9821513dfdf5c3318ceb49461d5650",
+      "historicalGreekSha256": "45d6bd65b4a9892c190a54401cdd99168c281287e342528b430d885d6b39bc9a",
+      "proposedGreekSha256": "45d6bd65b4a9892c190a54401cdd99168c281287e342528b430d885d6b39bc9a",
+      "changed": false,
+      "proposedEl": "Εκείνη χαμογέλασε θλιμμένα."
+    },
+    {
+      "id": "chapter-16-062",
+      "sourceSha256": "adcac87c4165ec7af4eacae0330f51065e044936d250764fcecb1372b9b45fb5",
+      "historicalGreekSha256": "0958016232636a49f87e03f55e558c7025b4683e17bd4eeb9c377d6b334c161b",
+      "proposedGreekSha256": "0958016232636a49f87e03f55e558c7025b4683e17bd4eeb9c377d6b334c161b",
+      "changed": false,
+      "proposedEl": "«Αχ! Και στην Κατρίν είπατε πως την αγαπάτε… κι είναι αλήθεια… όπως είναι αλήθεια και ότι αγαπάτε εμένα… και πως δεν μπορείτε να διαλέξετε… Είναι πάνω από τις δυνάμεις σας…»"
+    },
+    {
+      "id": "chapter-16-063",
+      "sourceSha256": "3c08dede4f30ab753c243092ac23877a3c05ad398f1dc87d253beadd185fda66",
+      "historicalGreekSha256": "67314dea8c77c1519b950118ad12f1fd968e55c44a95491a6bfb061c88f9ad49",
+      "proposedGreekSha256": "67314dea8c77c1519b950118ad12f1fd968e55c44a95491a6bfb061c88f9ad49",
+      "changed": false,
+      "proposedEl": "Και πρόσθεσε:"
+    },
+    {
+      "id": "chapter-16-064",
+      "sourceSha256": "5cf5f7f0e75e709fb52f545df5cd5634d7be5ce0b130068a47a009a773c4b4b8",
+      "historicalGreekSha256": "4d2310c255ba687e40714ad72cc65c09ff6c417b09755f5c9f95f7496a9117bb",
+      "proposedGreekSha256": "4d2310c255ba687e40714ad72cc65c09ff6c417b09755f5c9f95f7496a9117bb",
+      "changed": false,
+      "proposedEl": "«Ίσως όμως να ήταν και πάνω από τις δικές μας δυνάμεις, Ραούλ, αν αγαπούσατε τη μία από τις δυο μας. Η άλλη θα υπέφερε υπερβολικά. Έτσι είμαστε πιο ευτυχισμένες."
+    },
+    {
+      "id": "chapter-16-065",
+      "sourceSha256": "f306cba4acbf9d97af648acf2bc9ffcfd8f62a7b33dbcc935ef8fce032cda35a",
+      "historicalGreekSha256": "69f0ddf52726994b9b974d2860228cc2ba3f6b794ce1d46e7ae795f66d1275ea",
+      "proposedGreekSha256": "7aa1fab085005fc6fcff758852cd544702b402d1e02db5e450ab4e176bb9609e",
+      "changed": true,
+      "proposedEl": "— Μα εγώ είμαι πιο δυστυχισμένος… δυστυχισμένος για δύο έρωτες που έχασα…"
+    },
+    {
+      "id": "chapter-16-066",
+      "sourceSha256": "132226b7f890fe5440f04e6aaeaacafd4fb341cc3c1fd8337b228a80dcbe8d94",
+      "historicalGreekSha256": "ef552211687b98ae35ae55517af724f30c637b2956a3a00e35eaa34aa76db60c",
+      "proposedGreekSha256": "e75baaf68cfaad278860ffb3906129de000fcf27da1d847179a6e234dd9d22c3",
+      "changed": true,
+      "proposedEl": "— Που χάσατε;»"
+    },
+    {
+      "id": "chapter-16-067",
+      "sourceSha256": "c2bb742880c03c27b5b5e2edcbbeaf247a99d83856700f2050a3b5d52a8e9728",
+      "historicalGreekSha256": "3216c10b17fe3eba009cabe3371620e9deafc5a817df6c86460d5ad79dba2fec",
+      "proposedGreekSha256": "3216c10b17fe3eba009cabe3371620e9deafc5a817df6c86460d5ad79dba2fec",
+      "changed": false,
+      "proposedEl": "Στην αρχή δεν κατάλαβε την ερώτησή της. Τα μάτια τους ρωτούσαν το ένα το άλλο. Εκείνη χαμογέλασε, μυστηριώδης και σαγηνευτική. Κι αυτός την τράβηξε κοντά του, δίχως εκείνη να αντισταθεί…"
+    },
+    {
+      "id": "chapter-16-068",
+      "sourceSha256": "6a7449322f409adf8a4466d6621cfbb85e04dd171b138c19ab10da547dd60360",
+      "historicalGreekSha256": "76e1e475986e23d673c84901f66792217c2c6e10720e570c1cbedde7f70fd5b2",
+      "proposedGreekSha256": "44907101225ff098eec76d29ad4bbf04f7d7b8926ed242d1de68b49bd4c34391",
+      "changed": true,
+      "proposedEl": "Δύο ώρες αργότερα, συνόδεψε τη νεαρή γυναίκα ως το σπίτι της και της απέσπασε την υπόσχεση ότι θα ερχόταν να τον ξαναδεί την επομένη, στις τέσσερις το απόγευμα. Κι εκείνος περίμενε, ευτυχισμένος και γεμάτος σιγουριά, μα και μελαγχολικός όταν σκεφτόταν την Κατρίν."
+    },
+    {
+      "id": "chapter-16-069",
+      "sourceSha256": "50e0ad4e21ad6c7e64e2d0598dfe2f17c71405d715fa5b0a26a4be9ec6637360",
+      "historicalGreekSha256": "5108400dd779e4bd2b52386293e66182a72212955b2a2e11d08eb33a8e074d37",
+      "proposedGreekSha256": "5108400dd779e4bd2b52386293e66182a72212955b2a2e11d08eb33a8e074d37",
+      "changed": false,
+      "proposedEl": "Η υπόσχεση, όμως, δεν ήταν παρά μια παγίδα. Την επομένη σήμαναν τέσσερις, έπειτα πέντε…"
+    },
+    {
+      "id": "chapter-16-070",
+      "sourceSha256": "37c583323efdfcc844a6be0dba1be2fa69c02665448f0728b32958525201477b",
+      "historicalGreekSha256": "868ed2d36ba4194f18baa5196a63be1614b08c07452556b8a01a39f367d00dbb",
+      "proposedGreekSha256": "868ed2d36ba4194f18baa5196a63be1614b08c07452556b8a01a39f367d00dbb",
+      "changed": false,
+      "proposedEl": "Η Μπερτράντ δεν ήρθε."
+    },
+    {
+      "id": "chapter-16-071",
+      "sourceSha256": "32f5488a4e8a41b31265a688cc738a102bc46957030f3baacfb528ae3b9ef0fe",
+      "historicalGreekSha256": "cfdfd36fe39f16aaee93dcc8d3187f4867af772a4b82bba3e172573919ba4680",
+      "proposedGreekSha256": "78967319e26502a95c857d92ba91bcb01662e530d7a77150d0eb515a15e77ca5",
+      "changed": true,
+      "proposedEl": "Στις επτά έλαβε ένα μήνυμα μέσω του ταχυδρομείου πεπιεσμένου αέρα. Οι δύο αδελφές τού ανακοίνωναν πως είχαν φύγει από το Παρίσι."
+    },
+    {
+      "id": "chapter-16-072",
+      "sourceSha256": "7468a7c8937df6deb34cc98cfefb6158a281af677fe9997c73d7a5ff8648f23b",
+      "historicalGreekSha256": "5ea627ec6299d6e643756deec31e67dbaf0af0b5936549be2b1eeef3877f9b56",
+      "proposedGreekSha256": "20208e5518295f25bad188fa36bc1bd09be95091edffcee4dc26dd5fd7b67e8c",
+      "changed": true,
+      "proposedEl": "Ο Ραούλ δεν ήταν άνθρωπος που θα παραδινόταν στην απελπισία ή στον θυμό. Παρέμεινε κύριος του εαυτού του, ήρεμος, σαν να μην είχε δεχτεί από τη μοίρα το πιο οδυνηρό χτύπημα. Πήγε να δειπνήσει σ’ ένα μεγάλο εστιατόριο, παρήγγειλε ένα καλό δείπνο, την απόλαυση του οποίου παρέτεινε μ’ ένα εξαίρετο πούρο Αβάνας, κι έπειτα περιπλανήθηκε στις λεωφόρους, με το κεφάλι ψηλά και αμέριμνο βήμα."
+    },
+    {
+      "id": "chapter-16-073",
+      "sourceSha256": "3737b6796481476caf35b92bbb909ded8f9772a64149283fa7df2e44734a9e78",
+      "historicalGreekSha256": "de9744c068a4fc6c45e4b01ca19b31b088e68e6a4aff00e55e58b52f32715285",
+      "proposedGreekSha256": "b331c92aaf23ff20932eca959d3cdbd3ef84c216c8dc89292909a3b928ae4ed3",
+      "changed": true,
+      "proposedEl": "Κατά τις δέκα μπήκε, χωρίς ιδιαίτερο λόγο, σε μια λαϊκή αίθουσα χορού της Μονμάρτρης και, μόλις πέρασε το κατώφλι, σταμάτησε κατάπληκτος. Ανάμεσα στα ζευγάρια που στροβιλίζονταν, διέκρινε τη Σαρλότ και τον Μπεσού, που χόρευαν φοξ τροτ, στριφογυρίζοντας, γεμάτοι κέφι και ζωντάνια."
+    },
+    {
+      "id": "chapter-16-074",
+      "sourceSha256": "3d3e39a9573a0f5c8784978e70bf543efeeebb309b1dfe288f743a8722820d02",
+      "historicalGreekSha256": "5aa63684040fa52ba273bf6c015d6e283af2c804484de8344d8756d32a1ed40a",
+      "proposedGreekSha256": "5aa63684040fa52ba273bf6c015d6e283af2c804484de8344d8756d32a1ed40a",
+      "changed": false,
+      "proposedEl": "«Να πάρει η ευχή, γρύλισε, τι θράσος έχουν αυτοί οι δύο»."
+    },
+    {
+      "id": "chapter-16-075",
+      "sourceSha256": "f86dbf5f03c48a3ddcf16ff84249b9f13860d6d99481265c11d488d7812d6e6d",
+      "historicalGreekSha256": "1669a1e2bb38a789bd899ca5697bd6d0e1aa95a1fa106074b8b7569cb509c8d3",
+      "proposedGreekSha256": "1669a1e2bb38a789bd899ca5697bd6d0e1aa95a1fa106074b8b7569cb509c8d3",
+      "changed": false,
+      "proposedEl": "Η ορχήστρα της τζαζ σώπασε. Οι δύο χορευτές επέστρεψαν στο τραπέζι τους. Και στο τραπέζι εκείνο, μπροστά σε τρία ποτήρια κι ένα ανοιγμένο μπουκάλι σαμπάνιας, καθόταν ο κύριος Άρνολντ."
+    },
+    {
+      "id": "chapter-16-076",
+      "sourceSha256": "11a2e3631b1ca402cb1342195470ea3f81d7e554b560a5b20b2bda464c9606f4",
+      "historicalGreekSha256": "52508f96c7b5a9ea842e7feb6e16c375752fbc3e8cf750256185f2d8dcbc5274",
+      "proposedGreekSha256": "65e49d71b8bd378849e4c8edf09fe05c03954ebab5bdd01d420b0ecd0e3f92fb",
+      "changed": true,
+      "proposedEl": "Μόνο τότε όλη η οργή που τόσο καιρό έπνιγε μέσα του ο Ραούλ τού ανέβηκε στο κεφάλι. Κατακόκκινος, έξαλλος, εκτός εαυτού, κι ας συγκρατιόταν ακόμα, προχώρησε με απότομα βήματα προς τους τρεις ενόχους. Μόλις τον είδαν, και οι τρεις τραβήχτηκαν πίσω στις καρέκλες τους. Ο Άρνολντ, ξαναβρίσκοντας αμέσως την ψυχραιμία του, προσποιήθηκε ένα αλαζονικό χαμόγελο. Η Σαρλότ ήταν χλωμή κι έτοιμη να λιποθυμήσει. Ο Μπεσού σηκώθηκε απότομα, σαν να ήθελε να υπερασπιστεί τους συντρόφους του."
+    },
+    {
+      "id": "chapter-16-077",
+      "sourceSha256": "1848959de361d0717aba7c57feb5019fe8bf17d44fc1bd37d369966db103e798",
+      "historicalGreekSha256": "c9904faf1ea62bc2e518f7b6849a4281b4879ad9eca05027ee25d1da2caaf42e",
+      "proposedGreekSha256": "c9904faf1ea62bc2e518f7b6849a4281b4879ad9eca05027ee25d1da2caaf42e",
+      "changed": false,
+      "proposedEl": "Ο Ραούλ τον πλησίασε και, φέρνοντας το πρόσωπό του πολύ κοντά στο δικό του, διέταξε:"
+    },
+    {
+      "id": "chapter-16-078",
+      "sourceSha256": "8c56134914df57f00bee40217df7c7bd04b38f6844b45d0b96dfa222623f037d",
+      "historicalGreekSha256": "4100e59fcf8a55cc06f208e58469c5330faf2ee618652b88fa87b987c488080e",
+      "proposedGreekSha256": "dbaabdc94592fed894937f84ba40a5fa29b5740b87d525ce138b9e53b0ba94af",
+      "changed": true,
+      "proposedEl": "«Γρήγορα… ξεκουμπίσου»."
+    }
+  ]
+}
