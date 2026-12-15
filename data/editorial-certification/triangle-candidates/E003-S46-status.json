@@ -1,0 +1,58 @@
+{
+  "revision": "TRIANGLE-S46",
+  "date": "2026-12-15",
+  "work": "lupin/triangle.json",
+  "totalSourceRows": 3580,
+  "previousReviewedRows": 582,
+  "newReviewedRows": 208,
+  "newCorrectedRows": 57,
+  "combinedRecordedReviewedRows": 790,
+  "remainingHistoricalReviewRows": 2790,
+  "newRecoveredRows": 313,
+  "availableRecordedRows": 895,
+  "remainingRecoveryRows": 2685,
+  "recoveredAwaitingReview": 105,
+  "packets": [
+    {
+      "revision": "R237",
+      "recoveryBlob": "da0a18d3cc71dd4e4ebe67ae96c8d272dc0221ff",
+      "reviewBlob": "b9083233a96f9a721989d32886c5cc50f7f82ef6",
+      "recovered": 110,
+      "reviewed": 110,
+      "corrected": 27,
+      "remaining": 0,
+      "first": "chapter-01",
+      "last": "chapter-01-109"
+    },
+    {
+      "revision": "R238",
+      "recoveryBlob": "d27361c8498245e277f15c709611a46819d584b2",
+      "reviewBlob": "4bfd382b7f10145d54b301dcc0b520546a2a0d83",
+      "recovered": 54,
+      "reviewed": 54,
+      "corrected": 13,
+      "remaining": 0,
+      "first": "chapter-01-110",
+      "last": "chapter-01-163"
+    },
+    {
+      "revision": "R239",
+      "recoveryBlob": "3c92e2a4ae3abcb4aa5d939dee7cfc9900db61b9",
+      "reviewBlob": "13304269150aa0a21672786b65899f5e50385da3",
+      "recovered": 149,
+      "reviewed": 44,
+      "corrected": 17,
+      "remaining": 105,
+      "first": "chapter-02",
+      "last": "chapter-02-043"
+    }
+  ],
+  "recoveryCommit": "e1fc53c03090be10a0e557fc9cb5429ccae7107e",
+  "reviewCommit": "923c2632751f7916a67081ad4642be7c56ada917",
+  "next": "R239 chapter-02-044; 105 remaining; combine with at least 95 newly recovered units",
+  "canonicalNewCredits": 0,
+  "canonicalReplayVerified": false,
+  "productionIntegrated": false,
+  "fullCertification": false,
+  "qualification": "313 historical drafts restored, 208 manually compared French/Greek and recorded with source and Greek SHA256 verified; readback and unique IDs confirmed; 582 prior snapshot reviews retained. Other historical commit candidates identified but not yet restored. No production certification."
+}
