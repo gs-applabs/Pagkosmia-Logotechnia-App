@@ -1,0 +1,61 @@
+{
+  "revision": "E003-S70",
+  "work": "lupin/barnett.json",
+  "date": "2026-12-15",
+  "base": {
+    "path": "data/recovered-history/barnett/R80-book.json",
+    "blob": "b482b40fdf8a116be32e2c5304b50332b42261cd",
+    "sha256": "335039b0957181c03d06799431b5a0884d71b7dd341f7adbd325ea91d4d2aa0a",
+    "matchesR260PinnedMember": true
+  },
+  "staged": {
+    "path": "data/editorial-certification/barnett-closure/barnett.staged.json",
+    "blob": "2bd2e832d1c510cfb0619944271d243bb26a2b01",
+    "sha256": "1745decfb1f07c5981cceeaff2bb79a54a4efbdf10b0d2d592f02161570e8ddc"
+  },
+  "historicalReviewedRows": 1766,
+  "canonicalMemberAlignedRows": 1766,
+  "originalCandidateChanges": 623,
+  "finalOverrides": 23,
+  "finalChangedRows": 624,
+  "unchangedGreekRows": 1142,
+  "perChapter": {
+    "1": 64,
+    "2": 61,
+    "3": 64,
+    "4": 60,
+    "5": 104,
+    "6": 102,
+    "7": 108,
+    "8": 61
+  },
+  "remoteReadbackVerified": true,
+  "allOriginalRowsUnchanged": true,
+  "allNonGreekFieldsUnchanged": true,
+  "completeSourceIdSetVerified": true,
+  "integrationTool": {
+    "path": "tools/integrate_barnett_editorial.py",
+    "blob": "55c9869fdaac3680de8f9d362cf5fb5188cb534d"
+  },
+  "buildIntegration": {
+    "path": "Build-Windows.ps1",
+    "blob": "e446cd888f739f58ceba42e6a5d8627fea34d4ed",
+    "optIn": "-BarnettEditorial",
+    "hooks": 4,
+    "pythonRuntimeExecuted": false,
+    "fullR376ReplayExecuted": false,
+    "windowsInstallerVerified": false
+  },
+  "ci": [
+    {
+      "id": 49530275146,
+      "status": "queued",
+      "conclusion": null,
+      "name": "PGK WPF .NET 11 Windows CI"
+    }
+  ],
+  "canonicalMemberReplayVerified": true,
+  "productionIntegrated": false,
+  "editorialCertification": false,
+  "fullCertification": false
+}
