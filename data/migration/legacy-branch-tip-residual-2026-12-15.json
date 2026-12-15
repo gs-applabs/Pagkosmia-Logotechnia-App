@@ -1,0 +1,5698 @@
+{
+  "schema": 1,
+  "source": "gs-applabs/Pagkosmia-Logotechnia",
+  "public": "gs-applabs/Pagkosmia-Logotechnia-App",
+  "publicHead": "11b6d358265088500f3d5acffd565656af8fab27",
+  "scope": "legacy branch tips only; excludes prior commit history, tags, release assets and rights/backup certification",
+  "branches": [
+    {
+      "branch": "backup/2026-11-30-pre-P001-I",
+      "sha": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+      "files": 432,
+      "missingPublic": 88
+    },
+    {
+      "branch": "corpus/r376-813-recovered-9c7778a",
+      "sha": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+      "files": 833,
+      "missingPublic": 57
+    },
+    {
+      "branch": "fix/corpus-materialization-diagnostic",
+      "sha": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+      "files": 432,
+      "missingPublic": 88
+    },
+    {
+      "branch": "fix/gearwin-release-updater",
+      "sha": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+      "files": 813,
+      "missingPublic": 91
+    },
+    {
+      "branch": "integration/opsis-wpf061-net11",
+      "sha": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+      "files": 772,
+      "missingPublic": 126
+    },
+    {
+      "branch": "main",
+      "sha": "af33c70c854ea1935c88b19210e9311338184a61",
+      "files": 832,
+      "missingPublic": 1
+    },
+    {
+      "branch": "pgk-cover-review-aiguille",
+      "sha": "f95ae60068c931221e61ff663651baaf7002062a",
+      "files": 729,
+      "missingPublic": 131
+    },
+    {
+      "branch": "pgk-illustration-pass35",
+      "sha": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+      "files": 764,
+      "missingPublic": 125
+    },
+    {
+      "branch": "transfer/r376-replay-inputs-5a1c350",
+      "sha": "487eab0acefae20788cf148a573fe32b7ac471dc",
+      "files": 157,
+      "missingPublic": 34
+    },
+    {
+      "branch": "translations/staging-r169-r170",
+      "sha": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+      "files": 185,
+      "missingPublic": 41
+    }
+  ],
+  "distinctMissing": 286,
+  "missing": [
+    {
+      "sha": "005b098e3405c0faff4a86df8fe69882b3843124",
+      "size": 105834,
+      "locations": [
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": "data/translation-patches/R166.json"
+        }
+      ]
+    },
+    {
+      "sha": "02d90c7dded6620a44663e40f02457e32e8f4628",
+      "size": 57634,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-staging/R227-cercueils-chapter08.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-staging/R227-cercueils-chapter08.json"
+        }
+      ]
+    },
+    {
+      "sha": "05aa345d5adf4bfd1a780f54acc042d75c2356da",
+      "size": 52321,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-staging/R220-cercueils-prologue-chapter01.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-staging/R220-cercueils-prologue-chapter01.json"
+        }
+      ]
+    },
+    {
+      "sha": "05c67cc2cea834562f339bd0ba68e8b87e00021a",
+      "size": 3487,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "docs/EDITORIAL-20-PASSES-EL.md"
+        }
+      ]
+    },
+    {
+      "sha": "066f8c264effaa77dddc0e08c953a2bbb4f19dce",
+      "size": 1313,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "PGK.Desktop.Wpf/App.xaml"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "PGK.Desktop.Wpf/App.xaml"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "PGK.Desktop.Wpf/App.xaml"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "PGK.Desktop.Wpf/App.xaml"
+        },
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": "PGK.Desktop.Wpf/App.xaml"
+        }
+      ]
+    },
+    {
+      "sha": "067892d1c6a3ccc9fdfc64e82483189d351e2622",
+      "size": 86531,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-staging/R211-bouchon-chapter05.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-staging/R211-bouchon-chapter05.json"
+        }
+      ]
+    },
+    {
+      "sha": "06b7004338aeda3c29da4eb76138270a50ca3415",
+      "size": 112607,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-recovery/R184.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-recovery/R184.json"
+        }
+      ]
+    },
+    {
+      "sha": "07507f7ba3b5a6570d9490c8390a3c26f6af2c3e",
+      "size": 33680,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/translation-recovery/R286.json"
+        },
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R286.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R286.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R286.json"
+        },
+        {
+          "ref": "transfer/r376-replay-inputs-5a1c350",
+          "commit": "487eab0acefae20788cf148a573fe32b7ac471dc",
+          "path": "data/translation-recovery/R286.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R286.json"
+        }
+      ]
+    },
+    {
+      "sha": "083645e525ecc57463565fc82a38ef098c2404e6",
+      "size": 44389,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/translation-recovery/R281.json"
+        },
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R281.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R281.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R281.json"
+        },
+        {
+          "ref": "transfer/r376-replay-inputs-5a1c350",
+          "commit": "487eab0acefae20788cf148a573fe32b7ac471dc",
+          "path": "data/translation-recovery/R281.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R281.json"
+        }
+      ]
+    },
+    {
+      "sha": "08b941aa72c45693c4eccc5b68db0e92e3cc9a29",
+      "size": 5102,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": ".github/workflows/opsis-wpf061-private-acceptance.yml"
+        }
+      ]
+    },
+    {
+      "sha": "09b50a1766fc3b5edf4bec98e70b09cf26eecb04",
+      "size": 2526,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "installer/PGK.iss"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "installer/PGK.iss"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "installer/PGK.iss"
+        }
+      ]
+    },
+    {
+      "sha": "0cadf3d5073f0121da3201012e2fbe4608e8f6e5",
+      "size": 18135,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R354.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R354.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R354.json"
+        }
+      ]
+    },
+    {
+      "sha": "0d315a2e1ec9febc1bcf8b981ddce7a315c34205",
+      "size": 60957,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/translation-recovery/R271.json"
+        },
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R271.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R271.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R271.json"
+        },
+        {
+          "ref": "transfer/r376-replay-inputs-5a1c350",
+          "commit": "487eab0acefae20788cf148a573fe32b7ac471dc",
+          "path": "data/translation-recovery/R271.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R271.json"
+        }
+      ]
+    },
+    {
+      "sha": "0e0f36865039026c8e1eaac8adc24554af0a2d0a",
+      "size": 69623,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/translation-recovery/R263.json"
+        },
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R263.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R263.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R263.json"
+        },
+        {
+          "ref": "transfer/r376-replay-inputs-5a1c350",
+          "commit": "487eab0acefae20788cf148a573fe32b7ac471dc",
+          "path": "data/translation-recovery/R263.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R263.json"
+        }
+      ]
+    },
+    {
+      "sha": "0e4ac16a354c51bc3542212bbc82636679821cf7",
+      "size": 28569,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-recovery/R185.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-recovery/R185.json"
+        }
+      ]
+    },
+    {
+      "sha": "0efd081dbb0273b28505374602b25753ca06f790",
+      "size": 79812,
+      "locations": [
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": "data/staged/R174.json"
+        }
+      ]
+    },
+    {
+      "sha": "0f2eececcd50cf3cf52143a0d3cc2da8fae322b9",
+      "size": 29577,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R311.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R311.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R311.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R311.json"
+        }
+      ]
+    },
+    {
+      "sha": "104b1337d4d6cb79b0f6686a03c14ac121fc8f73",
+      "size": 68640,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-staging/R213-bouchon-chapter07.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-staging/R213-bouchon-chapter07.json"
+        }
+      ]
+    },
+    {
+      "sha": "10e1d330f00f41e382e57fe1f44b2a380604e6b0",
+      "size": 29783,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-recovery/R195.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-recovery/R195.json"
+        }
+      ]
+    },
+    {
+      "sha": "11f0d6e78b06aba572dce82884ec486e4dcf4349",
+      "size": 480613,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/corpus-recovery/R376/lupin/813/R316-R327.json"
+        }
+      ]
+    },
+    {
+      "sha": "12b93e08122ec6a111c160a1ccb1cd416aa36901",
+      "size": 29655,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/translation-recovery/R288.json"
+        },
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R288.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R288.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R288.json"
+        },
+        {
+          "ref": "transfer/r376-replay-inputs-5a1c350",
+          "commit": "487eab0acefae20788cf148a573fe32b7ac471dc",
+          "path": "data/translation-recovery/R288.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R288.json"
+        }
+      ]
+    },
+    {
+      "sha": "13033ad4265e6e93c70caab99779a14ae16bebc4",
+      "size": 68259,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/translation-recovery/R269.json"
+        },
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R269.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R269.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R269.json"
+        },
+        {
+          "ref": "transfer/r376-replay-inputs-5a1c350",
+          "commit": "487eab0acefae20788cf148a573fe32b7ac471dc",
+          "path": "data/translation-recovery/R269.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R269.json"
+        }
+      ]
+    },
+    {
+      "sha": "131c48be8d2a65791c271566351fb1c8162f7d53",
+      "size": 3695,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "tests/check_visual_contract.py"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "tests/check_visual_contract.py"
+        },
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "tests/check_visual_contract.py"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "tests/check_visual_contract.py"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "tests/check_visual_contract.py"
+        },
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": "tests/check_visual_contract.py"
+        }
+      ]
+    },
+    {
+      "sha": "13b1f5cacb8b4ffda2d209749132e7965a0554a4",
+      "size": 45490,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R305.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R305.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R305.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R305.json"
+        }
+      ]
+    },
+    {
+      "sha": "13ea572894953c0ecf301514afd112fa8c9b30d5",
+      "size": 37745,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R292.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R292.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R292.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R292.json"
+        }
+      ]
+    },
+    {
+      "sha": "164541120a9d846c8f02d21f1959ce1ffc5be021",
+      "size": 16179,
+      "locations": [
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "PGK.Desktop.Wpf/MainWindow.xaml"
+        }
+      ]
+    },
+    {
+      "sha": "1703cdbd4ac4088456283343f2157cdc46d7ea5c",
+      "size": 43489,
+      "locations": [
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/editorial-certification/E003-program.json"
+        }
+      ]
+    },
+    {
+      "sha": "17a25f79c55a61bb08a74566367b28a7cfef46a7",
+      "size": 24041,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R350.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R350.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R350.json"
+        }
+      ]
+    },
+    {
+      "sha": "1978f41d86be63dc5419ce208bda6fdfe9d1e132",
+      "size": 26019,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R320.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R320.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R320.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R320.json"
+        }
+      ]
+    },
+    {
+      "sha": "19f76a5b9be6d0fe9726cd8409eab1ff5c8b7a30",
+      "size": 53676,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-staging/R221-cercueils-chapter02.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-staging/R221-cercueils-chapter02.json"
+        }
+      ]
+    },
+    {
+      "sha": "1a7d2c6fa01a2ea078e90c0863927bed3a8b4ee4",
+      "size": 29710,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-recovery/R201.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-recovery/R201.json"
+        }
+      ]
+    },
+    {
+      "sha": "1bc5aa4dfd54b448fb9b5bd006d33e2fd9040322",
+      "size": 42466,
+      "locations": [
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R373.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R373.json"
+        }
+      ]
+    },
+    {
+      "sha": "1c38e0522a6741dca24eb9161ae8f055a5e4e0f9",
+      "size": 4916,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "PGK.Desktop.Wpf/PGK.Desktop.Wpf.csproj"
+        }
+      ]
+    },
+    {
+      "sha": "1c49fefd7f0cb745f1b4b742a116cdf8ba93cf29",
+      "size": 39801,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/translation-recovery/R284.json"
+        },
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R284.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R284.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R284.json"
+        },
+        {
+          "ref": "transfer/r376-replay-inputs-5a1c350",
+          "commit": "487eab0acefae20788cf148a573fe32b7ac471dc",
+          "path": "data/translation-recovery/R284.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R284.json"
+        }
+      ]
+    },
+    {
+      "sha": "1e947184ca8ce7bb2c7459e1e8eb08a761712ef4",
+      "size": 62173,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-staging/R214-bouchon-chapter08.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-staging/R214-bouchon-chapter08.json"
+        }
+      ]
+    },
+    {
+      "sha": "1ee6096461398f41b5e218189be7fb92ad9e7be7",
+      "size": 74022,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-staging/R205-wikisource-draft.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-staging/R205-wikisource-draft.json"
+        }
+      ]
+    },
+    {
+      "sha": "210ffcb30c79e0dc8b1a3e70edc16fb30358c8d2",
+      "size": 58762,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/consolidated-manifest.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/consolidated-manifest.json"
+        }
+      ]
+    },
+    {
+      "sha": "218cb36c91b8c781bbd933b029658479e190373b",
+      "size": 2225,
+      "locations": [
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": "docs/BUILD-EL.md"
+        }
+      ]
+    },
+    {
+      "sha": "21eae76f6a10a9b48738e02ca35bdc48882207ef",
+      "size": 368642,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/corpus-recovery/R376/lupin/dents/R293-R299.json"
+        }
+      ]
+    },
+    {
+      "sha": "22d1c275a2f15c2a128ceb9e620b74b481a91539",
+      "size": 28280,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R352.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R352.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R352.json"
+        }
+      ]
+    },
+    {
+      "sha": "22e91e85916de3b5288b1c224f9354443c7c0eac",
+      "size": 83843,
+      "locations": [
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": "data/staged/R169.json"
+        }
+      ]
+    },
+    {
+      "sha": "239752851404ea6a21c2abd9f4f24a73303287a4",
+      "size": 178,
+      "locations": [
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": ".gitattributes"
+        }
+      ]
+    },
+    {
+      "sha": "259e1edae88bfdd2dd215cc671938cf8075e3dfc",
+      "size": 30487,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R335.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R335.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R335.json"
+        }
+      ]
+    },
+    {
+      "sha": "26fbeead673b992fd78985b9e5788539e488ef93",
+      "size": 45563,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/translation-recovery/R274.json"
+        },
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R274.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R274.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R274.json"
+        },
+        {
+          "ref": "transfer/r376-replay-inputs-5a1c350",
+          "commit": "487eab0acefae20788cf148a573fe32b7ac471dc",
+          "path": "data/translation-recovery/R274.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R274.json"
+        }
+      ]
+    },
+    {
+      "sha": "27e8632e13d9def86c69f5f6c0a6fb12030a3537",
+      "size": 34174,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R365.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R365.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R365.json"
+        }
+      ]
+    },
+    {
+      "sha": "28a613a976d0a42b0b619abd7d8d4730332e2129",
+      "size": 32241,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R301.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R301.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R301.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R301.json"
+        }
+      ]
+    },
+    {
+      "sha": "29c15df4d91a0c91d63b29661f0eb5368881a74a",
+      "size": 58122,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-recovery/R186.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-recovery/R186.json"
+        }
+      ]
+    },
+    {
+      "sha": "2add074177a9d4bb5392405e6bb67ea1cfddf137",
+      "size": 85248,
+      "locations": [
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": "data/staged/R170.json"
+        }
+      ]
+    },
+    {
+      "sha": "2b4a80caf3301edfd44cfd6b8bf9d46fabf4033f",
+      "size": 8040,
+      "locations": [
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": ".github/workflows/translation-corpus.yml"
+        }
+      ]
+    },
+    {
+      "sha": "2b9dd5566f4122c188f9355467c949c1aef7193e",
+      "size": 47845,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R300.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R300.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R300.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R300.json"
+        }
+      ]
+    },
+    {
+      "sha": "2c78ffc975a9510a8f2d775534cd7bac2c0769ae",
+      "size": 27771,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R342.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R342.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R342.json"
+        }
+      ]
+    },
+    {
+      "sha": "2d8d1bc2c6bff49b035cb1dce2457554c416f406",
+      "size": 3855,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "docs/BUILD-EL.md"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "docs/BUILD-EL.md"
+        }
+      ]
+    },
+    {
+      "sha": "2f1ff1e790a490fcd2f87b0f08cdbd3a102d490f",
+      "size": 47840,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-staging/R226-cercueils-chapter07.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-staging/R226-cercueils-chapter07.json"
+        }
+      ]
+    },
+    {
+      "sha": "2f858e89f67af7e7506e5ccc1ba284dc8646b776",
+      "size": 450016,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/corpus-recovery/R376/lupin/813/R367-R376.json"
+        }
+      ]
+    },
+    {
+      "sha": "2fbe28b6ffb32272f329444c925b65283f21d43b",
+      "size": 59055,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-staging/R232-cercueils-chapter13.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-staging/R232-cercueils-chapter13.json"
+        }
+      ]
+    },
+    {
+      "sha": "300d89bdfa9926bc44b6f8fbfc89807a590c7c54",
+      "size": 5042,
+      "locations": [
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "tools/editorial-adaptive.mjs"
+        }
+      ]
+    },
+    {
+      "sha": "310dcb669d69883dfd7edb9b693dcf348ec63a45",
+      "size": 66896,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-staging/R231-cercueils-chapter12.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-staging/R231-cercueils-chapter12.json"
+        }
+      ]
+    },
+    {
+      "sha": "342c3e05d07cb46ee651e9ab8f9ae74128804e90",
+      "size": 6710760,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "history/work-history/consolidated-history.json"
+        },
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "history/work-history/consolidated-history.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "history/work-history/consolidated-history.json"
+        },
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "history/work-history/consolidated-history.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "history/work-history/consolidated-history.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "history/work-history/consolidated-history.json"
+        },
+        {
+          "ref": "main",
+          "commit": "af33c70c854ea1935c88b19210e9311338184a61",
+          "path": "history/work-history/consolidated-history.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "history/work-history/consolidated-history.json"
+        },
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": "history/work-history/consolidated-history.json"
+        }
+      ]
+    },
+    {
+      "sha": "343f6742a604bd581559f671b967292d57e1e02c",
+      "size": 55888,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R304.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R304.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R304.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R304.json"
+        }
+      ]
+    },
+    {
+      "sha": "34b439377003713f2ffcef5c0a6c668ef275cb1d",
+      "size": 9288,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": ".github/workflows/translation-corpus.yml"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": ".github/workflows/translation-corpus.yml"
+        }
+      ]
+    },
+    {
+      "sha": "34bf41b765eccb1938e9b5aa1ce9dda6a35cc0d4",
+      "size": 55009,
+      "locations": [
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "docs/COMPLETION-20-PASSES-EL.md"
+        }
+      ]
+    },
+    {
+      "sha": "36bc7e473726db9a2612b5600d0eb47837281889",
+      "size": 2934,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "PGK.Desktop.Wpf/Services/ReaderState.cs"
+        },
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "PGK.Desktop.Wpf/Services/ReaderState.cs"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "PGK.Desktop.Wpf/Services/ReaderState.cs"
+        },
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "PGK.Desktop.Wpf/Services/ReaderState.cs"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "PGK.Desktop.Wpf/Services/ReaderState.cs"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "PGK.Desktop.Wpf/Services/ReaderState.cs"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "PGK.Desktop.Wpf/Services/ReaderState.cs"
+        },
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": "PGK.Desktop.Wpf/Services/ReaderState.cs"
+        }
+      ]
+    },
+    {
+      "sha": "383128b1519c6d6708d493b40459b3b6d23a6352",
+      "size": 361256,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/corpus-recovery/R376/lupin/triangle-missing.json"
+        }
+      ]
+    },
+    {
+      "sha": "38fb6d811722b46d9e6f397c5c20b93435f64b1a",
+      "size": 2600,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "tools/test_static.py"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "tools/test_static.py"
+        },
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": "tools/test_static.py"
+        }
+      ]
+    },
+    {
+      "sha": "3924770c3331c88306c7a50152108ad18c0d1e5f",
+      "size": 33161,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R334.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R334.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R334.json"
+        }
+      ]
+    },
+    {
+      "sha": "3cd6abfb26d7c018befc0d1109dd894744f9dd94",
+      "size": 30496,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-recovery/R192.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-recovery/R192.json"
+        }
+      ]
+    },
+    {
+      "sha": "3e2bb887a234692a3cadedfba854d5da1d6a10d5",
+      "size": 32620,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-recovery/R182.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-recovery/R182.json"
+        }
+      ]
+    },
+    {
+      "sha": "3ea14e5898cd8ab7e649a708e3b146e9264dd767",
+      "size": 3207,
+      "locations": [
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "tools/editorial-adaptive-core.mjs"
+        }
+      ]
+    },
+    {
+      "sha": "3ea914fb26a9d587f45c1ac9836eb96794f58651",
+      "size": 42313,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/translation-recovery/R262.json"
+        },
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R262.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R262.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R262.json"
+        },
+        {
+          "ref": "transfer/r376-replay-inputs-5a1c350",
+          "commit": "487eab0acefae20788cf148a573fe32b7ac471dc",
+          "path": "data/translation-recovery/R262.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R262.json"
+        }
+      ]
+    },
+    {
+      "sha": "3eef155c535e2fc8796db30d15ed63da9265a634",
+      "size": 3701,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": ".github/workflows/translation-source-backlog.yml"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": ".github/workflows/translation-source-backlog.yml"
+        }
+      ]
+    },
+    {
+      "sha": "40495ffa92e0aafc3d166d9e6d002c0541184823",
+      "size": 19205,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R313.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R313.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R313.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R313.json"
+        }
+      ]
+    },
+    {
+      "sha": "4078edf8d1af42dc71276e8071d87baca7fe51d2",
+      "size": 9281,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "README.md"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "README.md"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "README.md"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "README.md"
+        }
+      ]
+    },
+    {
+      "sha": "43419d55103286bfc9552c5be84b4681c0b30c86",
+      "size": 6619,
+      "locations": [
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": "PGK.Desktop.Wpf/App.xaml.cs"
+        }
+      ]
+    },
+    {
+      "sha": "446a416e5875f559d5ba980bdb71a112d2cd0f83",
+      "size": 64885,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/translation-recovery/R276.json"
+        },
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R276.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R276.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R276.json"
+        },
+        {
+          "ref": "transfer/r376-replay-inputs-5a1c350",
+          "commit": "487eab0acefae20788cf148a573fe32b7ac471dc",
+          "path": "data/translation-recovery/R276.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R276.json"
+        }
+      ]
+    },
+    {
+      "sha": "450c8e7045dd83ab58bcdc4ae09e6975a54c9935",
+      "size": 35354,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R324.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R324.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R324.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R324.json"
+        }
+      ]
+    },
+    {
+      "sha": "4534fdcd12d1a66d8d3eaf2fdd0dad369983324e",
+      "size": 24677,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R341.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R341.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R341.json"
+        }
+      ]
+    },
+    {
+      "sha": "45d8420d08a5d7b64fe88a7042d04f64ce3be92a",
+      "size": 33772,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R295.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R295.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R295.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R295.json"
+        }
+      ]
+    },
+    {
+      "sha": "47fee722fbbb945c0f9f9eb2b8c018bbbc721f3a",
+      "size": 28872,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-recovery/R200.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-recovery/R200.json"
+        }
+      ]
+    },
+    {
+      "sha": "4807580c512eb32b93179813756d5058093ffa0b",
+      "size": 4724,
+      "locations": [
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "tools/verify_application_corpus.py"
+        }
+      ]
+    },
+    {
+      "sha": "482310e6e220fb3df55d39c7ed0d126a7d8fda81",
+      "size": 3685,
+      "locations": [
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": "docs/TRANSLATION-WORKFLOW-EL.md"
+        }
+      ]
+    },
+    {
+      "sha": "48613064f9a2abec3648e0f1591396c410fe9e53",
+      "size": 39412,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R298.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R298.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R298.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R298.json"
+        }
+      ]
+    },
+    {
+      "sha": "4a659639a2f4440dc491107be3def397517e35ed",
+      "size": 311886,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/corpus-recovery/R376/lupin/813/R328-R337.json"
+        }
+      ]
+    },
+    {
+      "sha": "4a6e68e67783344cb4daaf0e788e911dae59391d",
+      "size": 51069,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R299.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R299.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R299.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R299.json"
+        }
+      ]
+    },
+    {
+      "sha": "4b3f8355e2b9ce6009324b520d3ae0b3bedd92e9",
+      "size": 12136,
+      "locations": [
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/application-integration-target.json"
+        }
+      ]
+    },
+    {
+      "sha": "4d96f65f80cfadd2130290c39a51ba0811a06f54",
+      "size": 65205,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-staging/R230-cercueils-chapter11.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-staging/R230-cercueils-chapter11.json"
+        }
+      ]
+    },
+    {
+      "sha": "4da09ef04b1f1f473bf28efaaaaba54e5af5e8e9",
+      "size": 421,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/application-integration-target.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/application-integration-target.json"
+        }
+      ]
+    },
+    {
+      "sha": "4e5e5eb5fa88f7350e8bd049d6e58d305560eed2",
+      "size": 21781,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R338.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R338.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R338.json"
+        }
+      ]
+    },
+    {
+      "sha": "4fbac61f722386b1361d687c5f4dd7ae0fad8366",
+      "size": 6301,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "tools/prepare_corpus.py"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "tools/prepare_corpus.py"
+        },
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": "tools/prepare_corpus.py"
+        }
+      ]
+    },
+    {
+      "sha": "5140baba48c6bae720dd9b7f6c268691c6208242",
+      "size": 617495,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/corpus-recovery/R376/lupin/dents/R262-R273.json"
+        }
+      ]
+    },
+    {
+      "sha": "517d8a5ba443f0a3e729af9e09bf6f3ff2bd6477",
+      "size": 60138,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-staging/R210-bouchon-chapter04.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-staging/R210-bouchon-chapter04.json"
+        }
+      ]
+    },
+    {
+      "sha": "51af89df66e0031c9a80a572c968faaf76d61953",
+      "size": 15066,
+      "locations": [
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "PGK.Desktop.Wpf/Smoke.cs"
+        }
+      ]
+    },
+    {
+      "sha": "51de928b600aefa86e7e4342ba81564e34aa775b",
+      "size": 30690,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R364.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R364.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R364.json"
+        }
+      ]
+    },
+    {
+      "sha": "51e951e82371b8d454af01be16824bdf163860c1",
+      "size": 31599,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R349.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R349.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R349.json"
+        }
+      ]
+    },
+    {
+      "sha": "53ec11a9b2faa5e141cf01f3b6ef41cee1ba5b23",
+      "size": 26888,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R336.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R336.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R336.json"
+        }
+      ]
+    },
+    {
+      "sha": "54a9d122b89db39f351893df2fbac3e5e5fa165b",
+      "size": 1899,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": ".github/workflows/application-translation-integration.yml"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": ".github/workflows/application-translation-integration.yml"
+        }
+      ]
+    },
+    {
+      "sha": "54ca50cf5b8e19c9e34be089cf7b22dd039f5b18",
+      "size": 56127,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/translation-recovery/R261.json"
+        },
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R261.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R261.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R261.json"
+        },
+        {
+          "ref": "transfer/r376-replay-inputs-5a1c350",
+          "commit": "487eab0acefae20788cf148a573fe32b7ac471dc",
+          "path": "data/translation-recovery/R261.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R261.json"
+        }
+      ]
+    },
+    {
+      "sha": "552b8f1d067e1aeed675acbfdcb20f5a6beb0b77",
+      "size": 70833,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-staging/R215-bouchon-chapter09.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-staging/R215-bouchon-chapter09.json"
+        }
+      ]
+    },
+    {
+      "sha": "553c7f69bb9678c6432755e7480c54bdd35dbd13",
+      "size": 64791,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R303.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R303.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R303.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R303.json"
+        }
+      ]
+    },
+    {
+      "sha": "57f4b6159ce241697b6e7f860f64dd9612ec24a9",
+      "size": 32833,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R297.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R297.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R297.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R297.json"
+        }
+      ]
+    },
+    {
+      "sha": "582c6a3d4f42512a0aa08721502e64cc6e93af89",
+      "size": 32614,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R293.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R293.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R293.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R293.json"
+        }
+      ]
+    },
+    {
+      "sha": "5873f9f762ac71c831b1ed6e7ffb77bcb0e94aa8",
+      "size": 3802,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-staging/R219-bouchon-completion-manifest.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-staging/R219-bouchon-completion-manifest.json"
+        }
+      ]
+    },
+    {
+      "sha": "592a2cb5677c64dde898cdd05fd4947e94e0c196",
+      "size": 2659,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "PGK.Desktop.Wpf/PGK.Desktop.Wpf.csproj"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "PGK.Desktop.Wpf/PGK.Desktop.Wpf.csproj"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "PGK.Desktop.Wpf/PGK.Desktop.Wpf.csproj"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "PGK.Desktop.Wpf/PGK.Desktop.Wpf.csproj"
+        }
+      ]
+    },
+    {
+      "sha": "5a1060a205ab777aaa1090639a49b97103d32f1a",
+      "size": 289684,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/corpus-recovery/R376/lupin/813/R307-R315.json"
+        }
+      ]
+    },
+    {
+      "sha": "5a19dc8e18d66446b2c966b6d488a1810cba97e8",
+      "size": 4802,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "docs/SHOWCASE.md"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "docs/SHOWCASE.md"
+        },
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": "docs/SHOWCASE.md"
+        }
+      ]
+    },
+    {
+      "sha": "5a5364a5502a4e1a3ae2a7f2a691db982b7ec7d8",
+      "size": 78209,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-staging/R224-cercueils-chapter05.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-staging/R224-cercueils-chapter05.json"
+        }
+      ]
+    },
+    {
+      "sha": "5af2b07bdfd65b9957aeb3ca0efd0b8b499d1985",
+      "size": 62908,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-staging/R235-cercueils-chapter16.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-staging/R235-cercueils-chapter16.json"
+        }
+      ]
+    },
+    {
+      "sha": "5c104deef5830829f1b55855db9e031b7d5e7cf5",
+      "size": 93988,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/translation-recovery/R268.json"
+        },
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R268.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R268.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R268.json"
+        },
+        {
+          "ref": "transfer/r376-replay-inputs-5a1c350",
+          "commit": "487eab0acefae20788cf148a573fe32b7ac471dc",
+          "path": "data/translation-recovery/R268.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R268.json"
+        }
+      ]
+    },
+    {
+      "sha": "5c1725e1c5923ced009cd181240a4ea0906efbb9",
+      "size": 6042,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/editorial-certification/E003-program.json"
+        }
+      ]
+    },
+    {
+      "sha": "5d7017c23c21dcf089e7db29ead2bf1621ff0ab0",
+      "size": 25124,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-recovery/R190.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-recovery/R190.json"
+        }
+      ]
+    },
+    {
+      "sha": "5ee0c31ff0dc6269b99ca6b3f7a13a9f4b397b0e",
+      "size": 2622,
+      "locations": [
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "docs/RECOVER-CORPUS-LOCAL-EL.md"
+        }
+      ]
+    },
+    {
+      "sha": "60d9de357eb70b28d720add7eb3c573f7ac64f56",
+      "size": 22073,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R337.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R337.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R337.json"
+        }
+      ]
+    },
+    {
+      "sha": "612d63a878349b60683e9786f6a22c83f54e5df7",
+      "size": 34522,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R325.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R325.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R325.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R325.json"
+        }
+      ]
+    },
+    {
+      "sha": "625085e1c3d8c55ed2986b053485f0bdef63c193",
+      "size": 73010,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/editorial-certification/E003-program.json"
+        },
+        {
+          "ref": "transfer/r376-replay-inputs-5a1c350",
+          "commit": "487eab0acefae20788cf148a573fe32b7ac471dc",
+          "path": "data/editorial-certification/E003-program.json"
+        }
+      ]
+    },
+    {
+      "sha": "62c41adb415499ffb2b9043c937fb497e0bc0823",
+      "size": 90560,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-staging/R212-bouchon-chapter06.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-staging/R212-bouchon-chapter06.json"
+        }
+      ]
+    },
+    {
+      "sha": "6338b15a1b2e547a6d28721e4e1fbd190ac54110",
+      "size": 587,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": ".opsis/unified-ui-development.json"
+        }
+      ]
+    },
+    {
+      "sha": "6537052b5dc3136e31b96eda1f44d4d54ef1e742",
+      "size": 8588,
+      "locations": [
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": "README.md"
+        }
+      ]
+    },
+    {
+      "sha": "65ff2a21ae7d51a158cf5e1bf674d79c075b505e",
+      "size": 2058,
+      "locations": [
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "tests/editorial-adaptive.test.mjs"
+        }
+      ]
+    },
+    {
+      "sha": "66888c057dfaedf2bacce6a5e5bdc257fecc41a9",
+      "size": 28214,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R344.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R344.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R344.json"
+        }
+      ]
+    },
+    {
+      "sha": "68236d3865a08a4d9dfd12b449e18c9106d43a5c",
+      "size": 29129,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R319.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R319.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R319.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R319.json"
+        }
+      ]
+    },
+    {
+      "sha": "68444cfec92e7a5a4ab5e2132f3b6d0f9bd42780",
+      "size": 498327,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/corpus-recovery/R376/lupin/dents/R284-R292.json"
+        }
+      ]
+    },
+    {
+      "sha": "68a6fea17ea69768284b64d0136ffda5d4e5dbe5",
+      "size": 105561,
+      "locations": [
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": "data/staged/R175.json"
+        }
+      ]
+    },
+    {
+      "sha": "6b4e93fd779e543e0cc0cd43d5847b06e0812bfd",
+      "size": 12098,
+      "locations": [
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "tools/recover_corpus_local.py"
+        }
+      ]
+    },
+    {
+      "sha": "6b7ac993ab9a19ef361ee15eda39ebb9f2e94b05",
+      "size": 42685,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-staging/R228-cercueils-chapter09.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-staging/R228-cercueils-chapter09.json"
+        }
+      ]
+    },
+    {
+      "sha": "6c40c8a3cec3fca869728b7c8c1c7946e2e8301b",
+      "size": 28212,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R362.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R362.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R362.json"
+        }
+      ]
+    },
+    {
+      "sha": "6d008b7f0e479413d441e9f11ccd704199ba42c6",
+      "size": 58141,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-staging/R229-cercueils-chapter10.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-staging/R229-cercueils-chapter10.json"
+        }
+      ]
+    },
+    {
+      "sha": "6f3ce7ec81d6c5aa4f6ccbeecce3fb7f43a55a6d",
+      "size": 12179,
+      "locations": [
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": "PGK.Desktop.Wpf/Smoke.cs"
+        }
+      ]
+    },
+    {
+      "sha": "7025b06c952b15c38b94e7b864f94dcc62798d58",
+      "size": 2127,
+      "locations": [
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": ".github/workflows/application-translation-integration.yml"
+        }
+      ]
+    },
+    {
+      "sha": "708523a4b851076b8a3240e1b421dbaef6d2ee29",
+      "size": 55307,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/translation-recovery/R278.json"
+        },
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R278.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R278.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R278.json"
+        },
+        {
+          "ref": "transfer/r376-replay-inputs-5a1c350",
+          "commit": "487eab0acefae20788cf148a573fe32b7ac471dc",
+          "path": "data/translation-recovery/R278.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R278.json"
+        }
+      ]
+    },
+    {
+      "sha": "70ac7ba57451e0bbe1d2a3772ac36aa83eae68d3",
+      "size": 40167,
+      "locations": [
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-staging/R204-wikisource-draft.json"
+        }
+      ]
+    },
+    {
+      "sha": "71810fdb5eef9d49264f2a1f502fe5924f21546e",
+      "size": 36280,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R356.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R356.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R356.json"
+        }
+      ]
+    },
+    {
+      "sha": "71b2a903aae74648f9605e31a8e5c9125e2fc507",
+      "size": 26154,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R312.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R312.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R312.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R312.json"
+        }
+      ]
+    },
+    {
+      "sha": "71ccea13ab997068236bcc7805a536a76efe05c4",
+      "size": 9622,
+      "locations": [
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-staging/R206-sholmes-review.json"
+        }
+      ]
+    },
+    {
+      "sha": "731f045e7efa93dc9dc777ee51ca0b4d85975654",
+      "size": 30935,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/translation-recovery/R289.json"
+        },
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R289.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R289.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R289.json"
+        },
+        {
+          "ref": "transfer/r376-replay-inputs-5a1c350",
+          "commit": "487eab0acefae20788cf148a573fe32b7ac471dc",
+          "path": "data/translation-recovery/R289.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R289.json"
+        }
+      ]
+    },
+    {
+      "sha": "7325b071259fbd8c0157478f6644beb1fd8bda74",
+      "size": 22762,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-recovery/R198.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-recovery/R198.json"
+        }
+      ]
+    },
+    {
+      "sha": "73bf44e5b462ce6ad519262d4d3ce9efb79e81ac",
+      "size": 19552,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/translation-recovery/R277.json"
+        },
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R277.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R277.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R277.json"
+        },
+        {
+          "ref": "transfer/r376-replay-inputs-5a1c350",
+          "commit": "487eab0acefae20788cf148a573fe32b7ac471dc",
+          "path": "data/translation-recovery/R277.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R277.json"
+        }
+      ]
+    },
+    {
+      "sha": "73db80a8976bfb5506f0467c37fa988417e192fd",
+      "size": 57512,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-staging/R218-bouchon-chapter12.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-staging/R218-bouchon-chapter12.json"
+        }
+      ]
+    },
+    {
+      "sha": "756bc11ece14b9c9707a5639fcbd1dd25c187549",
+      "size": 55472,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/translation-recovery/R282.json"
+        },
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R282.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R282.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R282.json"
+        },
+        {
+          "ref": "transfer/r376-replay-inputs-5a1c350",
+          "commit": "487eab0acefae20788cf148a573fe32b7ac471dc",
+          "path": "data/translation-recovery/R282.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R282.json"
+        }
+      ]
+    },
+    {
+      "sha": "7591bfbdc932e138378dca813d2ca223ece85da7",
+      "size": 111408,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-recovery/R183.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-recovery/R183.json"
+        }
+      ]
+    },
+    {
+      "sha": "7609b50d159e727587ce93131ab5e994fd559ddf",
+      "size": 4351,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": ".github/workflows/opsis-wpf061-private-acceptance.yml"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": ".github/workflows/opsis-wpf061-private-acceptance.yml"
+        }
+      ]
+    },
+    {
+      "sha": "7865a874ec77500eadba1f2ed9fa76ce61e59c89",
+      "size": 37106,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-recovery/R194.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-recovery/R194.json"
+        }
+      ]
+    },
+    {
+      "sha": "798bb786414091aa8f2be36600fb62ee87b65ff1",
+      "size": 10338,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/translation-recovery/R270.json"
+        },
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R270.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R270.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R270.json"
+        },
+        {
+          "ref": "transfer/r376-replay-inputs-5a1c350",
+          "commit": "487eab0acefae20788cf148a573fe32b7ac471dc",
+          "path": "data/translation-recovery/R270.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R270.json"
+        }
+      ]
+    },
+    {
+      "sha": "7a8ecb3a04cbc6d67cb366b56ae36630104d7acf",
+      "size": 6736,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "Build-Windows.ps1"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "Build-Windows.ps1"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "Build-Windows.ps1"
+        }
+      ]
+    },
+    {
+      "sha": "7c14c84279ea916b8931ccc853581ba37c8fd421",
+      "size": 24463,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R329.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R329.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R329.json"
+        }
+      ]
+    },
+    {
+      "sha": "7d03f5e5604278cafa603b20dee1bf762ff87a7c",
+      "size": 30756,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R302.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R302.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R302.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R302.json"
+        }
+      ]
+    },
+    {
+      "sha": "7d34465098e631154a6c69d9398e173ee330179e",
+      "size": 18997,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R333.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R333.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R333.json"
+        }
+      ]
+    },
+    {
+      "sha": "7d9c46d8357158bd713b91e0fb0b0422599cadc8",
+      "size": 37540,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R294.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R294.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R294.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R294.json"
+        }
+      ]
+    },
+    {
+      "sha": "7dac3095bb49e1aea4ac8349fd77af29a57675a2",
+      "size": 78416,
+      "locations": [
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": "data/staged/R173.json"
+        }
+      ]
+    },
+    {
+      "sha": "7f1cb15b72df053c10e5e87daf41bdb5babbb423",
+      "size": 5461,
+      "locations": [
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": ".github/workflows/materialize-text-corpus.yml"
+        }
+      ]
+    },
+    {
+      "sha": "7f87a4a0f2c8076239e6bdff1941511465ed55cf",
+      "size": 5101,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/editorial-certification/E003-review-pins.json"
+        },
+        {
+          "ref": "transfer/r376-replay-inputs-5a1c350",
+          "commit": "487eab0acefae20788cf148a573fe32b7ac471dc",
+          "path": "data/editorial-certification/E003-review-pins.json"
+        }
+      ]
+    },
+    {
+      "sha": "8002f30b416b09f8f504df0150119a637d79c8e9",
+      "size": 23903,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-recovery/R196.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-recovery/R196.json"
+        }
+      ]
+    },
+    {
+      "sha": "819edf0a71f6fa9310c392ea683337198e5b98a9",
+      "size": 8588,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "README.md"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "README.md"
+        }
+      ]
+    },
+    {
+      "sha": "830489e8966eab522efe0d7142aab1f758eb28a6",
+      "size": 36546,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R371.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R371.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R371.json"
+        }
+      ]
+    },
+    {
+      "sha": "831804ffba5da47817e916a563cdf99782e9e140",
+      "size": 42746,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-recovery/R191.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-recovery/R191.json"
+        }
+      ]
+    },
+    {
+      "sha": "840089bf9c9c8ff2bcfd83c573e3210bcc1c57f3",
+      "size": 80976,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-staging/R234-cercueils-chapter15.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-staging/R234-cercueils-chapter15.json"
+        }
+      ]
+    },
+    {
+      "sha": "85a035c29ce800e6cf70af6dd5710b410eecd0cb",
+      "size": 1462,
+      "locations": [
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": "PGK.Desktop.Wpf/PGK.Desktop.Wpf.csproj"
+        }
+      ]
+    },
+    {
+      "sha": "85d29d72382f9c70def96c65d226f802d2d40a89",
+      "size": 10536,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "tools/illustration_batch_integrator.py"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "tools/illustration_batch_integrator.py"
+        },
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": "tools/illustration_batch_integrator.py"
+        }
+      ]
+    },
+    {
+      "sha": "865d336a6933b4adf951cbf7d00b5db4c7a43d63",
+      "size": 1890,
+      "locations": [
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": "installer/PGK.iss"
+        }
+      ]
+    },
+    {
+      "sha": "880ba9a06bf0f37741915ce7c33588091b044479",
+      "size": 36140,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R323.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R323.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R323.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R323.json"
+        }
+      ]
+    },
+    {
+      "sha": "88ab951a8424ff604eb17df753c004aab78dc39d",
+      "size": 30305,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R339.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R339.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R339.json"
+        }
+      ]
+    },
+    {
+      "sha": "89caef6b18bc61f0b35e0d92cd51d29e6c4b7846",
+      "size": 83127,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-staging/R217-bouchon-chapter11.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-staging/R217-bouchon-chapter11.json"
+        }
+      ]
+    },
+    {
+      "sha": "8a3a16edd21fa993fcdce20b6f112e9a0ef80546",
+      "size": 40165,
+      "locations": [
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/github-translation-sync.json"
+        }
+      ]
+    },
+    {
+      "sha": "8b38715b261c71b4ca7d4277c0faa6abe07d1757",
+      "size": 34722,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/translation-recovery/R280.json"
+        },
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R280.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R280.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R280.json"
+        },
+        {
+          "ref": "transfer/r376-replay-inputs-5a1c350",
+          "commit": "487eab0acefae20788cf148a573fe32b7ac471dc",
+          "path": "data/translation-recovery/R280.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R280.json"
+        }
+      ]
+    },
+    {
+      "sha": "8bb53fc0108bda36ce2ec72f1bad3bbf7a76b1d0",
+      "size": 491917,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/corpus-recovery/R376/lupin/dents/R300-R306.json"
+        }
+      ]
+    },
+    {
+      "sha": "8c1ad5800fab06ed091672df6d7093cbe276ce89",
+      "size": 56667,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-staging/R216-bouchon-chapter10.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-staging/R216-bouchon-chapter10.json"
+        }
+      ]
+    },
+    {
+      "sha": "8e727fbfe5e05e9161dab36f47b7c3048fa06c20",
+      "size": 589,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": ".github/workflows/source-snapshot.yml"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": ".github/workflows/source-snapshot.yml"
+        },
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": ".github/workflows/source-snapshot.yml"
+        }
+      ]
+    },
+    {
+      "sha": "902991aff69eacf396d75580bcbd5d5baded7d34",
+      "size": 63157,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-staging/R233-cercueils-chapter14.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-staging/R233-cercueils-chapter14.json"
+        }
+      ]
+    },
+    {
+      "sha": "9170ecd1b6236bd316ccd3874778a96ded0cac17",
+      "size": 23901,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R340.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R340.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R340.json"
+        }
+      ]
+    },
+    {
+      "sha": "934142e9e45a737286a86fb2839e23f2a2b6dc66",
+      "size": 53400,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/next-translation-batch.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/next-translation-batch.json"
+        }
+      ]
+    },
+    {
+      "sha": "93867ded92a26c3dd54a2c1c868b47c712d59ca9",
+      "size": 4906,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "PGK.Desktop.Wpf/PGK.Desktop.Wpf.csproj"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "PGK.Desktop.Wpf/PGK.Desktop.Wpf.csproj"
+        }
+      ]
+    },
+    {
+      "sha": "93cd8817bbbd3b335329b254bcf9bb5b26b87ae8",
+      "size": 22095,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R366.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R366.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R366.json"
+        }
+      ]
+    },
+    {
+      "sha": "9463ad7605adbfa7354387de9e2c3b905768a98b",
+      "size": 9203,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "tools/apply_translation_queue.py"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "tools/apply_translation_queue.py"
+        },
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": "tools/apply_translation_queue.py"
+        }
+      ]
+    },
+    {
+      "sha": "95d6129c69d02f2851dab765010f9eab3589a5d6",
+      "size": 69623,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-staging/R209-bouchon-chapter03.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-staging/R209-bouchon-chapter03.json"
+        }
+      ]
+    },
+    {
+      "sha": "9663394f29a376d2c8d0e71a717f6318f652e8ec",
+      "size": 23044,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R343.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R343.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R343.json"
+        }
+      ]
+    },
+    {
+      "sha": "96c0c3cf248c3360e060b57e9946ac6552ce80d8",
+      "size": 43971,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-recovery/R187.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-recovery/R187.json"
+        }
+      ]
+    },
+    {
+      "sha": "97542ddd40a97a287eb8aa40d68ebf2f8f610b49",
+      "size": 9803,
+      "locations": [
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/visual-staging/interior-pass31/pgk_import_pass30.py"
+        }
+      ]
+    },
+    {
+      "sha": "97f458b6503d19dc854d57f07bf0625c6aa44e44",
+      "size": 302158,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/corpus-recovery/R376/lupin/813/R359-R366.json"
+        }
+      ]
+    },
+    {
+      "sha": "987f40ab831c3d93b48387331d2fb691482451cd",
+      "size": 4985,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": ".github/workflows/materialize-text-corpus.yml"
+        },
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": ".github/workflows/materialize-text-corpus.yml"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": ".github/workflows/materialize-text-corpus.yml"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": ".github/workflows/materialize-text-corpus.yml"
+        }
+      ]
+    },
+    {
+      "sha": "9a1ad1249af99a60eb221b506bc8abb20054cbea",
+      "size": 34264,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R367.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R367.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R367.json"
+        }
+      ]
+    },
+    {
+      "sha": "9a4f8335da18573c3ba37047bd26ee38eabc4948",
+      "size": 66586,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-staging/R236-cercueils-chapter17.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-staging/R236-cercueils-chapter17.json"
+        }
+      ]
+    },
+    {
+      "sha": "9af683e735630e1e17c027f0068db8e063ffcd3e",
+      "size": 54910,
+      "locations": [
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": "data/next-translation-batch.json"
+        }
+      ]
+    },
+    {
+      "sha": "9b69a94fb46faf77fd4828f7a1ef8e0f1e1ae4e5",
+      "size": 22521,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R308.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R308.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R308.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R308.json"
+        }
+      ]
+    },
+    {
+      "sha": "9c13c687fa891da8c113cd9a01e2dbee75e18616",
+      "size": 22496,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R346.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R346.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R346.json"
+        }
+      ]
+    },
+    {
+      "sha": "9df54ccf5ad65aa9a52e236973196a64ddd2662f",
+      "size": 4088,
+      "locations": [
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": ".github/workflows/materialize-text-corpus.yml"
+        }
+      ]
+    },
+    {
+      "sha": "9eef3b23d8488aeffee3805dfd5e43f560de6e4f",
+      "size": 37343,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R318.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R318.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R318.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R318.json"
+        }
+      ]
+    },
+    {
+      "sha": "a010af03a9bf84f735d862f74920017fe6deb616",
+      "size": 305,
+      "locations": [
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": "data/translation-queue.json"
+        }
+      ]
+    },
+    {
+      "sha": "a0a8dab7081b3e660ea450f6a0ed3d5f5874717d",
+      "size": 31743,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/translation-recovery/R283.json"
+        },
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R283.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R283.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R283.json"
+        },
+        {
+          "ref": "transfer/r376-replay-inputs-5a1c350",
+          "commit": "487eab0acefae20788cf148a573fe32b7ac471dc",
+          "path": "data/translation-recovery/R283.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R283.json"
+        }
+      ]
+    },
+    {
+      "sha": "a1372b9b6bfd7c7fe1083a72a14624ed318fdda2",
+      "size": 68291,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-staging/R207-bouchon-chapter01.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-staging/R207-bouchon-chapter01.json"
+        }
+      ]
+    },
+    {
+      "sha": "a51d3a2d7220d746e515ff9ff285fe1fafe7f8c0",
+      "size": 25145,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-recovery/R199.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-recovery/R199.json"
+        }
+      ]
+    },
+    {
+      "sha": "a5b69437f04957abfaa00b7f9f56e52c8d6e762f",
+      "size": 135,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-queue.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-queue.json"
+        }
+      ]
+    },
+    {
+      "sha": "a690f4c4c66f997d4993dfce3a0e0e638d22cda9",
+      "size": 45398,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-recovery/R188.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-recovery/R188.json"
+        }
+      ]
+    },
+    {
+      "sha": "a6cae34d93e02546d107368025b16edfcf77fa90",
+      "size": 15849,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "PGK.Desktop.Wpf/MainWindow.xaml"
+        },
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "PGK.Desktop.Wpf/MainWindow.xaml"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "PGK.Desktop.Wpf/MainWindow.xaml"
+        },
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "PGK.Desktop.Wpf/MainWindow.xaml"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "PGK.Desktop.Wpf/MainWindow.xaml"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "PGK.Desktop.Wpf/MainWindow.xaml"
+        },
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": "PGK.Desktop.Wpf/MainWindow.xaml"
+        }
+      ]
+    },
+    {
+      "sha": "a6d3e494811afbeb1f76037c3212c28c3a46ceae",
+      "size": 23864,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R331.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R331.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R331.json"
+        }
+      ]
+    },
+    {
+      "sha": "a6ea4d48b79e535f5f4168dd92c7da74c9a93425",
+      "size": 35493,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R370.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R370.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R370.json"
+        }
+      ]
+    },
+    {
+      "sha": "a743340458a2ca7f598a51e77679d007c31ee0d7",
+      "size": 1552,
+      "locations": [
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": ".github/workflows/pgk-wpf11-ci.yml"
+        }
+      ]
+    },
+    {
+      "sha": "a7d31841f592326a31a332e28c3be902c6ffe591",
+      "size": 29715,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R321.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R321.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R321.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R321.json"
+        }
+      ]
+    },
+    {
+      "sha": "a8aa843721d47786d871f0c309e92f02668c22c2",
+      "size": 19858,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R347.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R347.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R347.json"
+        }
+      ]
+    },
+    {
+      "sha": "a8e1e08848a3e0464337cabbb3a1956e228ba1a0",
+      "size": 31288,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R359.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R359.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R359.json"
+        }
+      ]
+    },
+    {
+      "sha": "ac022e01ac8b9dce45954c7a277e4c453ffb41a9",
+      "size": 339302,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/corpus-recovery/R376/lupin/813/R338-R348.json"
+        }
+      ]
+    },
+    {
+      "sha": "acd990128bd34dd0194d217ea15c345020b1e591",
+      "size": 109862,
+      "locations": [
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": "data/translation-patches/R167.json"
+        }
+      ]
+    },
+    {
+      "sha": "ae04dded73ec4977907ca8270136bab3d135c102",
+      "size": 1002,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "docs/product-snapshots/README.md"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "docs/product-snapshots/README.md"
+        },
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": "docs/product-snapshots/README.md"
+        }
+      ]
+    },
+    {
+      "sha": "afd64b17f8642285cfa7a1b8baf1c0ec9a466b91",
+      "size": 3705,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "tools/verify_application_corpus.py"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "tools/verify_application_corpus.py"
+        }
+      ]
+    },
+    {
+      "sha": "b1f92c81a711aee51149655755819beb550f6623",
+      "size": 78543,
+      "locations": [
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": "data/staged/R172.json"
+        }
+      ]
+    },
+    {
+      "sha": "b22e64f383ddcb8477be56104d9327f2618e008b",
+      "size": 2973,
+      "locations": [
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/editorial-certification/E003-review-pins.json"
+        }
+      ]
+    },
+    {
+      "sha": "b2b667253bf627f267f94ff802232539252801ef",
+      "size": 40960,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "PGK.Desktop.Wpf/libs/Opsis.UI.Wpf.dll"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "PGK.Desktop.Wpf/libs/Opsis.UI.Wpf.dll"
+        }
+      ]
+    },
+    {
+      "sha": "b382205d1849bef50833e19e40cedee9ea4f76ed",
+      "size": 95444,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-staging/R219-bouchon-chapter13.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-staging/R219-bouchon-chapter13.json"
+        }
+      ]
+    },
+    {
+      "sha": "b5978a6a624156bd1ab6a6832744f4419024f132",
+      "size": 8539,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "tools/consolidate_recovery.py"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "tools/consolidate_recovery.py"
+        }
+      ]
+    },
+    {
+      "sha": "b5f8b4e92c4518be317da88a8585564c3adffa19",
+      "size": 18149,
+      "locations": [
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "PGK.Desktop.Wpf/ReleaseUpdateWindow.cs"
+        }
+      ]
+    },
+    {
+      "sha": "b7c15eb3df66e015ebfa8724c0b62ac55f16d7b6",
+      "size": 28071,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R315.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R315.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R315.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R315.json"
+        }
+      ]
+    },
+    {
+      "sha": "b998ccfddbab8b3fc4bc334c309c75842d9d7bb8",
+      "size": 274,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": ".opsis/wpf061-candidate-lock.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": ".opsis/wpf061-candidate-lock.json"
+        }
+      ]
+    },
+    {
+      "sha": "ba2a2abca446c0cfe7437980c0ddda4f6f09fbe6",
+      "size": 58762,
+      "locations": [
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": "data/consolidated-manifest.json"
+        }
+      ]
+    },
+    {
+      "sha": "bb3a39278d5b3efc035c91ec0ffed2214912ddb4",
+      "size": 47462,
+      "locations": [
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": "data/staged/R171.json"
+        }
+      ]
+    },
+    {
+      "sha": "bbe02cae8d202f2815dd9c3d0538951241c6dcf3",
+      "size": 9236,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/editorial-certification/E003-GIGA10-plan.json"
+        }
+      ]
+    },
+    {
+      "sha": "bc38bdf3df2df5124b404193b37cfd44efb00a43",
+      "size": 10122,
+      "locations": [
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": ".github/workflows/translation-corpus.yml"
+        }
+      ]
+    },
+    {
+      "sha": "bdf8dd6e5d9851edd65e5e2d7588e89c54d61e51",
+      "size": 341941,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/corpus-recovery/R376/lupin/813/R349-R358.json"
+        }
+      ]
+    },
+    {
+      "sha": "be6994424fa15a2ecd7c391d545fc8db313ec52f",
+      "size": 32040,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/translation-recovery/R275.json"
+        },
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R275.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R275.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R275.json"
+        },
+        {
+          "ref": "transfer/r376-replay-inputs-5a1c350",
+          "commit": "487eab0acefae20788cf148a573fe32b7ac471dc",
+          "path": "data/translation-recovery/R275.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R275.json"
+        }
+      ]
+    },
+    {
+      "sha": "bfa57d33ad911811fecb3236f15ee94bdc5de7d9",
+      "size": 2096,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/editorial-certification/E003-adaptive-status.json"
+        },
+        {
+          "ref": "transfer/r376-replay-inputs-5a1c350",
+          "commit": "487eab0acefae20788cf148a573fe32b7ac471dc",
+          "path": "data/editorial-certification/E003-adaptive-status.json"
+        }
+      ]
+    },
+    {
+      "sha": "c17e8721dc5ab06117fd89b398d1d1743cdf550e",
+      "size": 73728,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-staging/R208-bouchon-chapter02.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-staging/R208-bouchon-chapter02.json"
+        }
+      ]
+    },
+    {
+      "sha": "c1f1bc47e3ea00cca6e0e340d709cee77953183a",
+      "size": 41587,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "PGK.Desktop.Wpf/MainWindow.xaml.cs"
+        },
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "PGK.Desktop.Wpf/MainWindow.xaml.cs"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "PGK.Desktop.Wpf/MainWindow.xaml.cs"
+        },
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "PGK.Desktop.Wpf/MainWindow.xaml.cs"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "PGK.Desktop.Wpf/MainWindow.xaml.cs"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "PGK.Desktop.Wpf/MainWindow.xaml.cs"
+        },
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": "PGK.Desktop.Wpf/MainWindow.xaml.cs"
+        }
+      ]
+    },
+    {
+      "sha": "c46bb4ab77123684b6c245c35759f663b89f2c7d",
+      "size": 5055,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "tools/materialize_text_corpus.py"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "tools/materialize_text_corpus.py"
+        },
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "tools/materialize_text_corpus.py"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "tools/materialize_text_corpus.py"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "tools/materialize_text_corpus.py"
+        }
+      ]
+    },
+    {
+      "sha": "c4b741b05cbe2eb15c66b6c99f806188be8448e2",
+      "size": 1470,
+      "locations": [
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": ".github/workflows/pgk-wpf11-ci.yml"
+        }
+      ]
+    },
+    {
+      "sha": "c585b22c40cef3654f1f9f72a2c504c9c1290d8d",
+      "size": 69465,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/translation-recovery/R265.json"
+        },
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R265.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R265.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R265.json"
+        },
+        {
+          "ref": "transfer/r376-replay-inputs-5a1c350",
+          "commit": "487eab0acefae20788cf148a573fe32b7ac471dc",
+          "path": "data/translation-recovery/R265.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R265.json"
+        }
+      ]
+    },
+    {
+      "sha": "c6f0d552227637b85301fd1140c8b20bcf5fbd33",
+      "size": 83343,
+      "locations": [
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": "data/translation-candidate.json"
+        }
+      ]
+    },
+    {
+      "sha": "c7b47f65a79d16e531060ea0413885bab9c7fc79",
+      "size": 32310,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/translation-recovery/R287.json"
+        },
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R287.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R287.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R287.json"
+        },
+        {
+          "ref": "transfer/r376-replay-inputs-5a1c350",
+          "commit": "487eab0acefae20788cf148a573fe32b7ac471dc",
+          "path": "data/translation-recovery/R287.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R287.json"
+        }
+      ]
+    },
+    {
+      "sha": "c8adf527120cc6beee406077f35f157ed15b7f50",
+      "size": 666,
+      "locations": [
+        {
+          "ref": "transfer/r376-replay-inputs-5a1c350",
+          "commit": "487eab0acefae20788cf148a573fe32b7ac471dc",
+          "path": "README.md"
+        }
+      ]
+    },
+    {
+      "sha": "c9a822aaa13c70e1fcdbe847ef3fe0354575870d",
+      "size": 9678,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": ".github/workflows/translation-corpus.yml"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": ".github/workflows/translation-corpus.yml"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": ".github/workflows/translation-corpus.yml"
+        }
+      ]
+    },
+    {
+      "sha": "c9d65a0955de961a3c781d16acbceb85c9dfd776",
+      "size": 31151,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-recovery/R197.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-recovery/R197.json"
+        }
+      ]
+    },
+    {
+      "sha": "cae74fe2d4ffd1f0b648f8f00f86b7e4d1c20dd2",
+      "size": 39597,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R368.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R368.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R368.json"
+        }
+      ]
+    },
+    {
+      "sha": "cf03b6382fa56fe043b6d39a54e3378ce0b388a2",
+      "size": 10308,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "tools/export_completed_editorial_corpus.py"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "tools/export_completed_editorial_corpus.py"
+        }
+      ]
+    },
+    {
+      "sha": "cf6415cd94df009d1a0ee09c9487d6a2361212ee",
+      "size": 23256,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R353.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R353.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R353.json"
+        }
+      ]
+    },
+    {
+      "sha": "cfb8370622a53e3014b3ca5cd82a065673a428bc",
+      "size": 36330,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R296.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R296.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R296.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R296.json"
+        }
+      ]
+    },
+    {
+      "sha": "d04bfbe81d1e826d6f1f7706d6044fd984c80352",
+      "size": 35253,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R355.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R355.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R355.json"
+        }
+      ]
+    },
+    {
+      "sha": "d0d1e96e519d72ad1c343f33778f407767ade59f",
+      "size": 40776,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/translation-recovery/R266.json"
+        },
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R266.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R266.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R266.json"
+        },
+        {
+          "ref": "transfer/r376-replay-inputs-5a1c350",
+          "commit": "487eab0acefae20788cf148a573fe32b7ac471dc",
+          "path": "data/translation-recovery/R266.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R266.json"
+        }
+      ]
+    },
+    {
+      "sha": "d1ecc6aed7a76ac59820216e11c0d747d3483891",
+      "size": 40782,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-staging/R204-wikisource-draft.json"
+        }
+      ]
+    },
+    {
+      "sha": "d4958b8130e9017b3fed87486b89f19e21dc4823",
+      "size": 59606,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/translation-recovery/R267.json"
+        },
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R267.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R267.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R267.json"
+        },
+        {
+          "ref": "transfer/r376-replay-inputs-5a1c350",
+          "commit": "487eab0acefae20788cf148a573fe32b7ac471dc",
+          "path": "data/translation-recovery/R267.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R267.json"
+        }
+      ]
+    },
+    {
+      "sha": "d558a8e04edb8648305f72ebf7e2bd2976b4e933",
+      "size": 58949,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-staging/R223-cercueils-chapter04.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-staging/R223-cercueils-chapter04.json"
+        }
+      ]
+    },
+    {
+      "sha": "d88c9d3f56a4fc967ae88dc512e3a523009e3cf0",
+      "size": 42840,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/translation-recovery/R285.json"
+        },
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R285.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R285.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R285.json"
+        },
+        {
+          "ref": "transfer/r376-replay-inputs-5a1c350",
+          "commit": "487eab0acefae20788cf148a573fe32b7ac471dc",
+          "path": "data/translation-recovery/R285.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R285.json"
+        }
+      ]
+    },
+    {
+      "sha": "d9c5167693bca8dc15ce3ed5ec421d8e1884a43f",
+      "size": 3913,
+      "locations": [
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": "PGK.Desktop.Wpf/Services/LibraryRepository.cs"
+        }
+      ]
+    },
+    {
+      "sha": "dbb745315a2f53bf120521e1e9727f7c0f2e5055",
+      "size": 30286,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/translation-recovery/R273.json"
+        },
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R273.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R273.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R273.json"
+        },
+        {
+          "ref": "transfer/r376-replay-inputs-5a1c350",
+          "commit": "487eab0acefae20788cf148a573fe32b7ac471dc",
+          "path": "data/translation-recovery/R273.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R273.json"
+        }
+      ]
+    },
+    {
+      "sha": "dc2cf1dd707f781c7e58a93031e08d04fc160bdb",
+      "size": 60739,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-staging/R225-cercueils-chapter06.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-staging/R225-cercueils-chapter06.json"
+        }
+      ]
+    },
+    {
+      "sha": "dda0fa9150efd40485c5be6884e4064f394364f7",
+      "size": 36727,
+      "locations": [
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R372.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R372.json"
+        }
+      ]
+    },
+    {
+      "sha": "de8d94dac3f332889b89fd5b2f3da4ec8b198cde",
+      "size": 35545,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R316.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R316.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R316.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R316.json"
+        }
+      ]
+    },
+    {
+      "sha": "dea5d78dc2d7095f4611e94ec71643e81df2fe42",
+      "size": 65556,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R306.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R306.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R306.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R306.json"
+        }
+      ]
+    },
+    {
+      "sha": "df0ce231fcfd71610ff4a05945a0b71e4e64eb80",
+      "size": 42095,
+      "locations": [
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "PGK.Desktop.Wpf/MainWindow.xaml.cs"
+        }
+      ]
+    },
+    {
+      "sha": "e040319537ae29bddd407b6af0c978a3632639c6",
+      "size": 27515,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R348.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R348.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R348.json"
+        }
+      ]
+    },
+    {
+      "sha": "e05908616b25c6744fb461621bdb994a8d6d9630",
+      "size": 34770,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-recovery/R193.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-recovery/R193.json"
+        }
+      ]
+    },
+    {
+      "sha": "e1a8da6efdfa28c0ce884287fe7397a18e693013",
+      "size": 24251,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R358.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R358.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R358.json"
+        }
+      ]
+    },
+    {
+      "sha": "e2d2cd13b61d32fa14390975ff909a508d65c561",
+      "size": 31574,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R317.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R317.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R317.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R317.json"
+        }
+      ]
+    },
+    {
+      "sha": "e3386ee631550c4b247404e6c27fe6f275eb79d1",
+      "size": 10230,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-staging/R206-sholmes-review.json"
+        }
+      ]
+    },
+    {
+      "sha": "e3d40152dac65117561db5d19fc95f22481d267a",
+      "size": 49682,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/translation-recovery/R264.json"
+        },
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R264.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R264.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R264.json"
+        },
+        {
+          "ref": "transfer/r376-replay-inputs-5a1c350",
+          "commit": "487eab0acefae20788cf148a573fe32b7ac471dc",
+          "path": "data/translation-recovery/R264.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R264.json"
+        }
+      ]
+    },
+    {
+      "sha": "e46b2e7acb3e1f8e320eaef4ba7652b66db7233e",
+      "size": 27461,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R345.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R345.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R345.json"
+        }
+      ]
+    },
+    {
+      "sha": "e48bf9325462c83806f53c9c68af4e94ce83435f",
+      "size": 115497,
+      "locations": [
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": "data/translation-patches/R165.json"
+        }
+      ]
+    },
+    {
+      "sha": "e4af5d365e430b62e07c6b869379777ea25b4406",
+      "size": 31837,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R363.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R363.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R363.json"
+        }
+      ]
+    },
+    {
+      "sha": "e55ccd7e3f7e3adcc1bd6f593f5aff9607266d33",
+      "size": 26788,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R357.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R357.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R357.json"
+        }
+      ]
+    },
+    {
+      "sha": "e6e9f52d0dab6f15233226d16c01a96946282858",
+      "size": 26526,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R309.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R309.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R309.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R309.json"
+        }
+      ]
+    },
+    {
+      "sha": "e7f33f7c682ad74ef9bfe193ce551f7ea495a99a",
+      "size": 12899,
+      "locations": [
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": "CHANGELOG.md"
+        }
+      ]
+    },
+    {
+      "sha": "ea9832176d4f7307622e4fb8df192b6510168af9",
+      "size": 35040,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R360.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R360.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R360.json"
+        }
+      ]
+    },
+    {
+      "sha": "eb63bfc07404176c475a79518dc16f9800956545",
+      "size": 23484,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R332.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R332.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R332.json"
+        }
+      ]
+    },
+    {
+      "sha": "eb70ee6e0fa42b624fb4df947e4f40e09df6f5f9",
+      "size": 30123,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R322.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R322.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R322.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R322.json"
+        }
+      ]
+    },
+    {
+      "sha": "eb7fab718c8151aeac1849a1a6910c7a36034c8e",
+      "size": 80207,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-staging/R237-cercueils-chapter18.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-staging/R237-cercueils-chapter18.json"
+        }
+      ]
+    },
+    {
+      "sha": "ed00feec7c900cf3f2cac7d130e18768fe8948ba",
+      "size": 72623,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-staging/R222-cercueils-chapter03.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-staging/R222-cercueils-chapter03.json"
+        }
+      ]
+    },
+    {
+      "sha": "ed07777cb484fb1f626bcbabad24c65096ed1040",
+      "size": 58282,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/translation-recovery/R272.json"
+        },
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R272.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R272.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R272.json"
+        },
+        {
+          "ref": "transfer/r376-replay-inputs-5a1c350",
+          "commit": "487eab0acefae20788cf148a573fe32b7ac471dc",
+          "path": "data/translation-recovery/R272.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R272.json"
+        }
+      ]
+    },
+    {
+      "sha": "ed36c32c8bd7fd5e368008cf92538872471e2608",
+      "size": 26976,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-recovery/R189.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-recovery/R189.json"
+        }
+      ]
+    },
+    {
+      "sha": "ed4506fabc2005936e7eb54156b1506a98bbf68d",
+      "size": 28180,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R307.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R307.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R307.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R307.json"
+        }
+      ]
+    },
+    {
+      "sha": "ee704d21c55b0cff022d730c5369b795bc4f7349",
+      "size": 31139,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R327.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R327.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R327.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R327.json"
+        }
+      ]
+    },
+    {
+      "sha": "eec59b7e447ee291afe15b30eecef9ce4cbef7e5",
+      "size": 25678,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R314.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R314.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R314.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R314.json"
+        }
+      ]
+    },
+    {
+      "sha": "eeeff072d31385197f5a8a13f34aa524f2b0b2f5",
+      "size": 607901,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/corpus-recovery/R376/lupin/dents/R274-R283.json"
+        }
+      ]
+    },
+    {
+      "sha": "ef529673e9e47d65aff8842a38b29c4b708f7f10",
+      "size": 46420,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/translation-recovery/R279.json"
+        },
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R279.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R279.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R279.json"
+        },
+        {
+          "ref": "transfer/r376-replay-inputs-5a1c350",
+          "commit": "487eab0acefae20788cf148a573fe32b7ac471dc",
+          "path": "data/translation-recovery/R279.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R279.json"
+        }
+      ]
+    },
+    {
+      "sha": "ef5905e2cb5b298f52119198d97eff3beff8636e",
+      "size": 6292,
+      "locations": [
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": "Build-Windows.ps1"
+        }
+      ]
+    },
+    {
+      "sha": "ef6e812e3b1f1db422e175ea76f2fed992192324",
+      "size": 15647,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/application-integration-target.json"
+        }
+      ]
+    },
+    {
+      "sha": "f08f1aa368b658a8e20eb47df2c5f8c5b9898ebc",
+      "size": 27595,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R310.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R310.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R310.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R310.json"
+        }
+      ]
+    },
+    {
+      "sha": "f093d4974f43752aa1d6240bfd44ea440be67767",
+      "size": 1877,
+      "locations": [
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/editorial-certification/E003-adaptive-status.json"
+        }
+      ]
+    },
+    {
+      "sha": "f1d7abbb2af1d165492ee443e55baee05f2a9f95",
+      "size": 29768,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R351.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R351.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R351.json"
+        }
+      ]
+    },
+    {
+      "sha": "f2dec5780b01e9be9a0e637ca1d0a2e959ce3f0b",
+      "size": 27479,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R330.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R330.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R330.json"
+        }
+      ]
+    },
+    {
+      "sha": "f3b19dbf747146aadadcf8492e9890cde012c60f",
+      "size": 27754,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-recovery/R202.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-recovery/R202.json"
+        }
+      ]
+    },
+    {
+      "sha": "f54039160baf05b3e88aa8a67a012d7d166f863e",
+      "size": 40980,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/github-translation-sync.json"
+        }
+      ]
+    },
+    {
+      "sha": "f55620645bc8f0ea233c92719dde058363280d85",
+      "size": 41657,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/translation-recovery/R290.json"
+        },
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R290.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R290.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R290.json"
+        },
+        {
+          "ref": "transfer/r376-replay-inputs-5a1c350",
+          "commit": "487eab0acefae20788cf148a573fe32b7ac471dc",
+          "path": "data/translation-recovery/R290.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R290.json"
+        }
+      ]
+    },
+    {
+      "sha": "f56f54a0ccd1450a6e419d9793d85330d77d647a",
+      "size": 33596,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R361.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R361.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R361.json"
+        }
+      ]
+    },
+    {
+      "sha": "f6916d535cf8da04de94a3346481fa8757069feb",
+      "size": 34198,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R369.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R369.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R369.json"
+        }
+      ]
+    },
+    {
+      "sha": "f6c4b26e23b539a37bf75ca0a148b438f8b7ac92",
+      "size": 104511,
+      "locations": [
+        {
+          "ref": "translations/staging-r169-r170",
+          "commit": "05eca4bd8f3902b3ce5182d84efe3defad78de30",
+          "path": "data/translation-patches/R164.json"
+        }
+      ]
+    },
+    {
+      "sha": "f78a54e0f684778f82d5be85a5b7b8bd25a38f2c",
+      "size": 5855,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "data/corpus-recovery/R376/verification.json"
+        }
+      ]
+    },
+    {
+      "sha": "f9b110018f0b641a0b8f665a3ae622529768a428",
+      "size": 22343,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R328.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R328.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R328.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R328.json"
+        }
+      ]
+    },
+    {
+      "sha": "fa71f5614bd7fc2e11133daaa0fe0a8179b63bb8",
+      "size": 542,
+      "locations": [
+        {
+          "ref": "corpus/r376-813-recovered-9c7778a",
+          "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
+          "path": "PGK.Desktop.Wpf/libs/Opsis.UI.Wpf.manifest.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "PGK.Desktop.Wpf/libs/Opsis.UI.Wpf.manifest.json"
+        }
+      ]
+    },
+    {
+      "sha": "fba4ca603ed1f6612b79a3bd1922eabad5b24b4a",
+      "size": 31293,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R326.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R326.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R326.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R326.json"
+        }
+      ]
+    },
+    {
+      "sha": "fc44b4cb177b3d265d62bebeb95d02105a57ca4d",
+      "size": 81087,
+      "locations": [
+        {
+          "ref": "backup/2026-11-30-pre-P001-I",
+          "commit": "1269b33aa37bee796dea6fce0ade5c221f523b91",
+          "path": "data/translation-recovery/R181.json"
+        },
+        {
+          "ref": "fix/corpus-materialization-diagnostic",
+          "commit": "82c2a34d22b666dbd510443d9d2d289d7656d5d8",
+          "path": "data/translation-recovery/R181.json"
+        }
+      ]
+    },
+    {
+      "sha": "fce759086398388eca9fdd974eff8dbf215fe824",
+      "size": 64167,
+      "locations": [
+        {
+          "ref": "integration/opsis-wpf061-net11",
+          "commit": "bdf83899827dc6f177fa320ca41f3e7ebd47b5d2",
+          "path": "data/translation-recovery/R291.json"
+        },
+        {
+          "ref": "fix/gearwin-release-updater",
+          "commit": "90295e7fc032b3d4750cf8023023daaf5cbe8ea6",
+          "path": "data/translation-recovery/R291.json"
+        },
+        {
+          "ref": "pgk-cover-review-aiguille",
+          "commit": "f95ae60068c931221e61ff663651baaf7002062a",
+          "path": "data/translation-recovery/R291.json"
+        },
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/translation-recovery/R291.json"
+        }
+      ]
+    },
+    {
+      "sha": "feb1c76098fd1d0067b3ecbca5a522cd6fcec6e5",
+      "size": 12987,
+      "locations": [
+        {
+          "ref": "pgk-illustration-pass35",
+          "commit": "f69e42dc92e0b13de0382bf2d6d4e7af2403c504",
+          "path": "data/application-integration-target.json"
+        }
+      ]
+    }
+  ]
+}
