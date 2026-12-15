@@ -38,7 +38,7 @@ public partial class MainWindow : Window
  public MainWindow(LibraryRepository repo):this(repo,null){}
  internal MainWindow(LibraryRepository repo,string? testStatePath)
  {
-  this.repo=repo;statePath=testStatePath;searchIndex=new App15SearchCache(testStatePath==null?null:Path.Combine(Path.GetDirectoryName(testStatePath)!,"search-index"));state=statePath is null?ReaderState.Load():ReaderState.LoadAt(statePath);searchKeys=repo.Works.ToDictionary(w=>w.Id,w=>LibraryRepository.Fold(w.Title+" "+w.Author+" "+w.Series+" "+w.OriginalTitle+" "+w.Genre));InitializeComponent();
+  this.repo=repo;statePath=testStatePath;searchIndex=new App15SearchCache(testStatePath==null?null:Path.Combine(Path.GetDirectoryName(testStatePath)!,"search-index"));state=statePath is null?ReaderState.Load():ReaderState.LoadAt(statePath);searchKeys=repo.Works.GroupBy(w=>w.Id,StringComparer.Ordinal).Where(g=>g.Count()==1).ToDictionary(g=>g.Key,g=>MetadataKey15(g.Single()),StringComparer.Ordinal);InitializeComponent();
   debounce=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(250)};debounce.Tick+=(_,_)=>{debounce.Stop();RefreshLibrary();};
   saveTimer=new DispatcherTimer{Interval=TimeSpan.FromSeconds(3)};saveTimer.Tick+=(_,_)=>{saveTimer.Stop();SaveState();};
   SetOptions(Author,repo.Works.Select(x=>x.Author));SetOptions(Series,repo.Works.Select(x=>x.Series));SetOptions(Genre,repo.Works.Select(x=>x.Genre));
@@ -49,10 +49,12 @@ public partial class MainWindow : Window
   if(previous is string last && sessions.TryGetValue(last,out var active))Open(active.Work);
   UpdateResume();
  }
+ static string MetadataKey15(Work w)=>LibraryRepository.Fold(w.Title+" "+w.Author+" "+w.Series+" "+w.OriginalTitle+" "+w.Genre);
+ string SearchKey15(Work w)=>searchKeys.TryGetValue(w.Id,out var key)?key:MetadataKey15(w);
  static void SetOptions(ComboBox b,IEnumerable<string> options){b.ItemsSource=new[]{"Όλα"}.Concat(options.Where(x=>x.Length>0).Distinct().OrderBy(LibraryRepository.Fold)).ToArray();b.SelectedIndex=0;}
  void FilterChanged(object sender,RoutedEventArgs e){if(!ready)return;page=0;debounce.Stop();debounce.Start();}
  static bool Is(ComboBox b,string value)=>b.SelectedIndex<=0||Equals(b.SelectedItem,value);
- void RefreshLibrary(){var words=LibraryRepository.Fold(Search.Text).Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries);var items=repo.Works.Where(w=>words.All(q=>searchKeys[w.Id].Contains(q,StringComparison.Ordinal))&&Is(Author,w.Author)&&Is(Series,w.Series)&&Is(Genre,w.Genre)&&(LanguageFilter.SelectedIndex<=0||w.Languages.Contains((string)LanguageFilter.SelectedItem))&&(!OnlyFavorites.IsChecked.GetValueOrDefault()||state.Favorites.Contains(w.Id))&&(Coverage.SelectedIndex switch{1=>w.OriginalBlocks>0&&w.GreekAligned==w.OriginalBlocks,2=>w.GreekAligned>0&&w.GreekAligned<w.OriginalBlocks,3=>w.GreekBlocks==0,4=>w.OriginalBlocks==0&&w.GreekBlocks>0,_=>true}));
+ void RefreshLibrary(){var words=LibraryRepository.Fold(Search.Text).Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries);var items=repo.Works.Where(w=>words.All(q=>SearchKey15(w).Contains(q,StringComparison.Ordinal))&&Is(Author,w.Author)&&Is(Series,w.Series)&&Is(Genre,w.Genre)&&(LanguageFilter.SelectedIndex<=0||w.Languages.Contains((string)LanguageFilter.SelectedItem))&&(!OnlyFavorites.IsChecked.GetValueOrDefault()||state.Favorites.Contains(w.Id))&&(Coverage.SelectedIndex switch{1=>w.OriginalBlocks>0&&w.GreekAligned==w.OriginalBlocks,2=>w.GreekAligned>0&&w.GreekAligned<w.OriginalBlocks,3=>w.GreekBlocks==0,4=>w.OriginalBlocks==0&&w.GreekBlocks>0,_=>true}));
  filtered=(Sort.SelectedIndex switch{1=>items.OrderBy(w=>LibraryRepository.Fold(w.Author)).ThenBy(w=>w.SortKey),2=>items.OrderBy(w=>w.Timeline==0?int.MaxValue:w.Timeline).ThenBy(w=>w.SortKey),3=>items.OrderBy(w=>w.Year==0?int.MaxValue:w.Year).ThenBy(w=>w.SortKey),_=>items.OrderBy(w=>w.SortKey)}).ToArray();
  page=Math.Clamp(page,0,Math.Max(0,(filtered.Length-1)/LibraryPage));Library.Items.Clear();
  if(ListMode.IsChecked==true)Library.ItemsPanel=new ItemsPanelTemplate(new FrameworkElementFactory(typeof(VirtualizingStackPanel)));else Library.ItemsPanel=new ItemsPanelTemplate(new FrameworkElementFactory(typeof(WrapPanel)));
@@ -255,7 +257,7 @@ public partial class MainWindow : Window
   try
   {
    var result=await Task.Run(()=>{
-    var local=repo.Fork();var groups=SearchGroups15(local.Works,w=>searchKeys[w.Id].Contains(q,StringComparison.Ordinal));int total=groups.Sum(g=>g.Length);
+    var local=repo.Fork();var groups=SearchGroups15(local.Works,w=>SearchKey15(w).Contains(q,StringComparison.Ordinal));int total=groups.Sum(g=>g.Length);
     var ranked=new App15TopResults<(Work Work,int Index,Block Block)>(300);int done=0,failed=0;
     foreach(var group in groups)
     {
@@ -362,7 +364,28 @@ public partial class MainWindow : Window
   TocColumn.Width=new GridLength(showToc?(width-library<840?145:210):0);
  }
  void WindowResized(object s,SizeChangedEventArgs e)=>UpdateLayout15(e.NewSize.Width);
- void AuthorsClick(object s,RoutedEventArgs e){var names=repo.Works.GroupBy(w=>w.Author).OrderBy(g=>LibraryRepository.Fold(g.Key)).Select(g=>new AuthorEntry(g.Key,g.Count())).ToArray();var list=new ListBox{ItemsSource=names,Margin=new Thickness(10)};var choose=new Button{IsDefault=true};Views.App15IconMotion.SetButtonCaption(choose,"Εμφάνιση έργων","Next","M9,4 L17,12 L9,20","Accent");var panel=new DockPanel();DockPanel.SetDock(choose,Dock.Bottom);panel.Children.Add(choose);panel.Children.Add(list);var dialog=new Window{Owner=this,Title="Συγγραφείς Α–Ω",Width=500,Height=520,Content=panel,WindowStartupLocation=WindowStartupLocation.CenterOwner};void Go(){if(list.SelectedItem is AuthorEntry entry){dialog.Close();FilterAuthor15(entry.Name);}}choose.Click+=(_,_)=>Go();list.MouseDoubleClick+=(_,_)=>Go();dialog.ShowDialog();}
+ void AuthorsClick(object s,RoutedEventArgs e)
+ {
+  var names=repo.Works.GroupBy(w=>w.Author).OrderBy(g=>LibraryRepository.Fold(g.Key)).Select(g=>new AuthorEntry(g.Key,g.Count())).ToArray();
+  var list=new ListBox{Margin=new Thickness(0,6,0,6)};
+  var filter=new TextBox{MaxLength=120,Margin=new Thickness(0,4,0,4)};
+  var count=new TextBlock{TextWrapping=TextWrapping.Wrap};
+  var choose=new Button{IsDefault=true,IsEnabled=false};
+  Views.App15IconMotion.SetButtonCaption(choose,"Εμφάνιση έργων","Next","M9,4 L17,12 L9,20","Accent");
+  System.Windows.Automation.AutomationProperties.SetName(filter,"Αναζήτηση συγγραφέα");
+  System.Windows.Automation.AutomationProperties.SetName(list,"Συγγραφείς και πλήθος έργων");
+  System.Windows.Automation.AutomationProperties.SetLiveSetting(count,System.Windows.Automation.AutomationLiveSetting.Polite);
+  var panel=new DockPanel{Margin=new Thickness(12)};
+  var top=new StackPanel();top.Children.Add(filter);top.Children.Add(count);DockPanel.SetDock(top,Dock.Top);panel.Children.Add(top);
+  DockPanel.SetDock(choose,Dock.Bottom);panel.Children.Add(choose);panel.Children.Add(list);
+  var dialog=new Window{Owner=this,Title="Συγγραφείς Α–Ω",Width=500,Height=520,MinWidth=360,MinHeight=300,Content=panel,WindowStartupLocation=WindowStartupLocation.CenterOwner};
+  dialog.SetResourceReference(BackgroundProperty,"Shell");dialog.SetResourceReference(ForegroundProperty,"Ink");
+  void Refresh(){var words=LibraryRepository.Fold(filter.Text).Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries);var shown=names.Where(n=>words.All(q=>LibraryRepository.Fold(n.Name).Contains(q,StringComparison.Ordinal))).ToArray();list.ItemsSource=shown;choose.IsEnabled=false;count.Text=$"{shown.Length:N0}/{names.Length:N0} συγγραφείς";}
+  void Go(){if(list.SelectedItem is AuthorEntry entry){dialog.Close();FilterAuthor15(entry.Name);}}
+  filter.TextChanged+=(_,_)=>Refresh();list.SelectionChanged+=(_,_)=>choose.IsEnabled=list.SelectedItem is AuthorEntry;
+  choose.Click+=(_,_)=>Go();list.MouseDoubleClick+=(_,_)=>Go();list.KeyDown+=(_,e)=>{if(e.Key==Key.Enter){Go();e.Handled=true;}};
+  dialog.Loaded+=(_,_)=>filter.Focus();Refresh();dialog.ShowDialog();
+ }
  sealed record AuthorEntry(string Name,int Count){public override string ToString()=>Name+" · "+Count+" έργα";}
  void TocClick(object s,RoutedEventArgs e){tocOverride15=TocColumn.Width.Value<=0;UpdateLayout15(ActualWidth);}
  void FocusClick(object s,RoutedEventArgs e){focus=!focus;LibraryPanel.Visibility=focus?Visibility.Collapsed:Visibility.Visible;UpdateLayout15(ActualWidth);}
@@ -440,7 +463,9 @@ public partial class MainWindow : Window
   top.Children.Add(new TextBlock{Text="Έτη έκδοσης από τον κατάλογο, όχι χρονολογία πλοκής ή υποθετική ταξινόμηση σε λογοτεχνικά κινήματα.",TextWrapping=TextWrapping.Wrap});
   var filter=new TextBox{MaxLength=120,Margin=new Thickness(0,8,0,8)};System.Windows.Automation.AutomationProperties.SetName(filter,"Φίλτρο χρονολογίου εκδόσεων");top.Children.Add(filter);
   var count=new TextBlock{Margin=new Thickness(0,0,0,8)};top.Children.Add(count);
+  System.Windows.Automation.AutomationProperties.SetLiveSetting(count,System.Windows.Automation.AutomationLiveSetting.Polite);
   var list=new ListBox{DisplayMemberPath="Caption"};root.Children.Add(list);dlg.Content=root;
+  System.Windows.Automation.AutomationProperties.SetName(list,"Έργα κατά έτος έκδοσης");
   var rows=repo.Works.OrderBy(w=>w.Year==0?int.MaxValue:w.Year).ThenBy(w=>w.SortKey).Select(w=>new TimelineRow15(w)).ToArray();
   void Refresh(){var words=LibraryRepository.Fold(filter.Text).Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries);var shown=rows.Where(r=>words.All(q=>LibraryRepository.Fold(r.Caption).Contains(q,StringComparison.Ordinal))).ToArray();list.ItemsSource=shown;count.Text=$"{shown.Length} έργα · {shown.Count(r=>r.Work.Year==0)} χωρίς καταγεγραμμένο έτος";}
   void Go(){if(list.SelectedItem is TimelineRow15 row){dlg.Close();Open(row.Work);}}
