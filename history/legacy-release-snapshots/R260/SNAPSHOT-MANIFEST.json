@@ -1,0 +1,3708 @@
+{
+  "sourceRepository": "gs-applabs/Pagkosmia-Logotechnia",
+  "sourceTag": "data-r260",
+  "sourceCommit": "f892e6ed41d462b1dcb7a263eb87ed43ad02577f",
+  "sourceTree": "79f7583ddcd733ff5bee0edf77a8c7ab0a66fc63",
+  "publicVerificationCommit": "3454747f074eec3ae5632100e7c8a8dea64af754",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "mode": "100644",
+      "bytes": 192,
+      "gitBlob": "211b45bbe8c617a4b7f84bfa91e44bb1849e558b",
+      "publicPath": "history/legacy-private-snapshot/.gitattributes"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug_report.yml",
+      "mode": "100644",
+      "bytes": 1038,
+      "gitBlob": "4c637f619717b71188a7625be348c8c2ada3dea9",
+      "publicPath": "history/legacy-private-snapshot/.github/ISSUE_TEMPLATE/bug_report.yml"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature_request.yml",
+      "mode": "100644",
+      "bytes": 473,
+      "gitBlob": "73f36e0be4157981738cc3e0e9c3ba408d1a22ec",
+      "publicPath": "history/legacy-private-snapshot/.github/ISSUE_TEMPLATE/feature_request.yml"
+    },
+    {
+      "path": ".github/workflows/application-translation-integration.yml",
+      "mode": "100644",
+      "bytes": 1899,
+      "gitBlob": "54a9d122b89db39f351893df2fbac3e5e5fa165b",
+      "publicPath": "history/legacy-branch-variants/residual/54a9d122b89db39f351893df2fbac3e5e5fa165b/.github/workflows/application-translation-integration.yml"
+    },
+    {
+      "path": ".github/workflows/completed-editorial-corpus.yml",
+      "mode": "100644",
+      "bytes": 2666,
+      "gitBlob": "f3719e5bbe12fb271158a3a062545f1043c83c7f",
+      "publicPath": "history/legacy-private-snapshot/.github/workflows/completed-editorial-corpus.yml"
+    },
+    {
+      "path": ".github/workflows/materialize-text-corpus.yml",
+      "mode": "100644",
+      "bytes": 4985,
+      "gitBlob": "987f40ab831c3d93b48387331d2fb691482451cd",
+      "publicPath": "history/legacy-branch-variants/residual/987f40ab831c3d93b48387331d2fb691482451cd/.github/workflows/materialize-text-corpus.yml"
+    },
+    {
+      "path": ".github/workflows/pgk-wpf11-ci.yml",
+      "mode": "100644",
+      "bytes": 1554,
+      "gitBlob": "e85743d11d3304ed8ea6ec7c654f94c913a073ec",
+      "publicPath": "history/legacy-private-snapshot/.github/workflows/pgk-wpf11-ci.yml"
+    },
+    {
+      "path": ".github/workflows/presentation-webp.yml",
+      "mode": "100644",
+      "bytes": 1165,
+      "gitBlob": "89cfea50a4e1b1064afde3278bdef7fe1e6ce3b8",
+      "publicPath": "history/legacy-private-snapshot/.github/workflows/presentation-webp.yml"
+    },
+    {
+      "path": ".github/workflows/product-snapshots.yml",
+      "mode": "100644",
+      "bytes": 4723,
+      "gitBlob": "85286b82ed5e0e8d323d2490dd4f5cbbc9c28f04",
+      "publicPath": "history/legacy-private-snapshot/.github/workflows/product-snapshots.yml"
+    },
+    {
+      "path": ".github/workflows/publish-r81-corpus.yml",
+      "mode": "100644",
+      "bytes": 6044,
+      "gitBlob": "2459c62f3a41d460c0a68eebb8258867ee807d87",
+      "publicPath": "history/legacy-private-snapshot/.github/workflows/publish-r81-corpus.yml"
+    },
+    {
+      "path": ".github/workflows/publish-r82-corpus.yml",
+      "mode": "100644",
+      "bytes": 6055,
+      "gitBlob": "1882590b7aea5b0a67153db34a14efef1ba9709b",
+      "publicPath": "history/legacy-private-snapshot/.github/workflows/publish-r82-corpus.yml"
+    },
+    {
+      "path": ".github/workflows/publish-r83-corpus.yml",
+      "mode": "100644",
+      "bytes": 6047,
+      "gitBlob": "3fb2583e777697806aa4cb2466bbb3f4a26f5255",
+      "publicPath": "history/legacy-private-snapshot/.github/workflows/publish-r83-corpus.yml"
+    },
+    {
+      "path": ".github/workflows/release-beta.yml",
+      "mode": "100644",
+      "bytes": 2206,
+      "gitBlob": "8da436c7770f051706ff2837bff5f4a8b1368fa3",
+      "publicPath": "history/legacy-private-snapshot/.github/workflows/release-beta.yml"
+    },
+    {
+      "path": ".github/workflows/repair-cercueils-r223.yml",
+      "mode": "100644",
+      "bytes": 3273,
+      "gitBlob": "ad895c5b37ef8a6982fecc7caa42f1fb84753080",
+      "publicPath": "history/legacy-private-snapshot/.github/workflows/repair-cercueils-r223.yml"
+    },
+    {
+      "path": ".github/workflows/source-snapshot.yml",
+      "mode": "100644",
+      "bytes": 2363,
+      "gitBlob": "29e75e790340bbbedc5377d13c8e807ab9ee00d7",
+      "publicPath": "history/legacy-private-snapshot/.github/workflows/source-snapshot.yml"
+    },
+    {
+      "path": ".github/workflows/translation-candidate.yml",
+      "mode": "100644",
+      "bytes": 5830,
+      "gitBlob": "b4f8504dd77ceabe74e06f2443af321145740025",
+      "publicPath": "history/legacy-private-snapshot/.github/workflows/translation-candidate.yml"
+    },
+    {
+      "path": ".github/workflows/translation-corpus.yml",
+      "mode": "100644",
+      "bytes": 9288,
+      "gitBlob": "34b439377003713f2ffcef5c0a6c668ef275cb1d",
+      "publicPath": "history/legacy-branch-variants/residual/34b439377003713f2ffcef5c0a6c668ef275cb1d/.github/workflows/translation-corpus.yml"
+    },
+    {
+      "path": ".github/workflows/translation-source-backlog.yml",
+      "mode": "100644",
+      "bytes": 4404,
+      "gitBlob": "4b3e3e1e6bea2ba2fff7979cd66cfc31c0d6a887",
+      "publicPath": "history/legacy-private-snapshot/.github/workflows/translation-source-backlog.yml"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "bytes": 95,
+      "gitBlob": "609c01281d70f29f87e37b1508ffdc91e48e9d41",
+      "publicPath": "history/legacy-private-snapshot/.gitignore"
+    },
+    {
+      "path": "Build-Windows.ps1",
+      "mode": "100644",
+      "bytes": 6736,
+      "gitBlob": "7a8ecb3a04cbc6d67cb366b56ae36630104d7acf",
+      "publicPath": "history/legacy-branch-variants/residual/7a8ecb3a04cbc6d67cb366b56ae36630104d7acf/Build-Windows.ps1"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "mode": "100644",
+      "bytes": 13264,
+      "gitBlob": "c2690d6a8f9368871ca44633dc941d51e43e897b",
+      "publicPath": "CHANGELOG.md"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "bytes": 1227,
+      "gitBlob": "05b879889d50a3abd5e929043be2af844833f613",
+      "publicPath": "LICENSE"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/App.xaml",
+      "mode": "100644",
+      "bytes": 1313,
+      "gitBlob": "066f8c264effaa77dddc0e08c953a2bbb4f19dce",
+      "publicPath": "history/legacy-branch-variants/residual/066f8c264effaa77dddc0e08c953a2bbb4f19dce/PGK.Desktop.Wpf/App.xaml"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/App.xaml.cs",
+      "mode": "100644",
+      "bytes": 6967,
+      "gitBlob": "a017405688c700ba82388ddab5cbba53f910f4c8",
+      "publicPath": "PGK.Desktop.Wpf/App.xaml.cs"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Intro/index.html",
+      "mode": "100644",
+      "bytes": 734,
+      "gitBlob": "846eeb5a7320ff5105315e2fa828d00ff544a454",
+      "publicPath": "PGK.Desktop.Wpf/Intro/index.html"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Intro/intro.css",
+      "mode": "100644",
+      "bytes": 774,
+      "gitBlob": "04e2e6ab1d39821dc3d84e81261447177ed87cc9",
+      "publicPath": "PGK.Desktop.Wpf/Intro/intro.css"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Intro/intro.js",
+      "mode": "100644",
+      "bytes": 1617,
+      "gitBlob": "431eca3a4b0cabdfe876925809f7dbe7cf23bfe0",
+      "publicPath": "PGK.Desktop.Wpf/Intro/intro.js"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Intro/poster-clean.png",
+      "mode": "100644",
+      "bytes": 371530,
+      "gitBlob": "702d12be288089c483cd33e9a8311832fc6f6cbe",
+      "publicPath": "PGK.Desktop.Wpf/Intro/poster-clean.png"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/MainWindow.xaml",
+      "mode": "100644",
+      "bytes": 15849,
+      "gitBlob": "a6cae34d93e02546d107368025b16edfcf77fa90",
+      "publicPath": "history/legacy-branch-variants/residual/a6cae34d93e02546d107368025b16edfcf77fa90/PGK.Desktop.Wpf/MainWindow.xaml"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/MainWindow.xaml.cs",
+      "mode": "100644",
+      "bytes": 41587,
+      "gitBlob": "c1f1bc47e3ea00cca6e0e340d709cee77953183a",
+      "publicPath": "history/legacy-branch-variants/residual/c1f1bc47e3ea00cca6e0e340d709cee77953183a/PGK.Desktop.Wpf/MainWindow.xaml.cs"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/PGK.Desktop.Wpf.csproj",
+      "mode": "100644",
+      "bytes": 2659,
+      "gitBlob": "592a2cb5677c64dde898cdd05fd4947e94e0c196",
+      "publicPath": "history/legacy-branch-variants/residual/592a2cb5677c64dde898cdd05fd4947e94e0c196/PGK.Desktop.Wpf/PGK.Desktop.Wpf.csproj"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Resources/Controls.xaml",
+      "mode": "100644",
+      "bytes": 17580,
+      "gitBlob": "5f9aef0cb23b52149f6a2ff4390202d491d3d977",
+      "publicPath": "history/legacy-private-snapshot/PGK.Desktop.Wpf/Resources/Controls.xaml"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Resources/Opsis/LICENSE",
+      "mode": "100644",
+      "bytes": 1067,
+      "gitBlob": "6a9cf496a1a6e5047a738afdc64e44dd31a3b31d",
+      "publicPath": "PGK.Desktop.Wpf/Resources/Opsis/LICENSE"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Resources/Opsis/SOURCE.md",
+      "mode": "100644",
+      "bytes": 194,
+      "gitBlob": "12bcd050d91e66575025369d4c41367b0d4751a3",
+      "publicPath": "PGK.Desktop.Wpf/Resources/Opsis/SOURCE.md"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Resources/Opsis/opsis-ui6-light.xaml",
+      "mode": "100644",
+      "bytes": 2968,
+      "gitBlob": "744f4c539283081e67c8b7a5dcabaefff4127d18",
+      "publicPath": "PGK.Desktop.Wpf/Resources/Opsis/opsis-ui6-light.xaml"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Resources/Opsis/opsis-ui6-tokens.json",
+      "mode": "100644",
+      "bytes": 1429,
+      "gitBlob": "4155bc5dd8f5e0ae3bc4033fd5f445ea82067b7d",
+      "publicPath": "PGK.Desktop.Wpf/Resources/Opsis/opsis-ui6-tokens.json"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Resources/pagkosmia-logotechnia.ico",
+      "mode": "100644",
+      "bytes": 35437,
+      "gitBlob": "0477968467b1e19a1a0cefe1a297661e21f7cf24",
+      "publicPath": "PGK.Desktop.Wpf/Resources/pagkosmia-logotechnia.ico"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Services/A5BookLayout.cs",
+      "mode": "100644",
+      "bytes": 13400,
+      "gitBlob": "1114d8dbb176c63c264d882690d3344df70a5bdf",
+      "publicPath": "history/legacy-private-snapshot/PGK.Desktop.Wpf/Services/A5BookLayout.cs"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Services/EditionExport.cs",
+      "mode": "100644",
+      "bytes": 25246,
+      "gitBlob": "4772e0169450ff0b34feb646f48a0a410e21bb00",
+      "publicPath": "history/legacy-private-snapshot/PGK.Desktop.Wpf/Services/EditionExport.cs"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Services/ExportDraft.cs",
+      "mode": "100644",
+      "bytes": 4249,
+      "gitBlob": "7ac5bf85962383fb64a96bed3b6961adf35173d0",
+      "publicPath": "PGK.Desktop.Wpf/Services/ExportDraft.cs"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Services/LibraryRepository.cs",
+      "mode": "100644",
+      "bytes": 4206,
+      "gitBlob": "48a776e7b63566fd2826a2d9281e57a0667a39e5",
+      "publicPath": "history/legacy-private-snapshot/PGK.Desktop.Wpf/Services/LibraryRepository.cs"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Services/LocalSpeech.cs",
+      "mode": "100644",
+      "bytes": 2315,
+      "gitBlob": "f77fe80c50ff804102d4617fb9bf61d78dc98c23",
+      "publicPath": "PGK.Desktop.Wpf/Services/LocalSpeech.cs"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Services/PdfTextLayer.cs",
+      "mode": "100644",
+      "bytes": 5056,
+      "gitBlob": "28ae5c4d6680a0105fbfd94ef80a8daf4d42c594",
+      "publicPath": "PGK.Desktop.Wpf/Services/PdfTextLayer.cs"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Services/RasterPdfEdition.cs",
+      "mode": "100644",
+      "bytes": 4599,
+      "gitBlob": "b4df8a7d589b7d218332b312d037a1d2aee45fc0",
+      "publicPath": "PGK.Desktop.Wpf/Services/RasterPdfEdition.cs"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Services/ReaderState.cs",
+      "mode": "100644",
+      "bytes": 2934,
+      "gitBlob": "36bc7e473726db9a2612b5600d0eb47837281889",
+      "publicPath": "history/legacy-branch-variants/residual/36bc7e473726db9a2612b5600d0eb47837281889/PGK.Desktop.Wpf/Services/ReaderState.cs"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Services/ThemePalette.cs",
+      "mode": "100644",
+      "bytes": 2230,
+      "gitBlob": "a7f934e14df3e9c4c9ec7102389875cac71768be",
+      "publicPath": "PGK.Desktop.Wpf/Services/ThemePalette.cs"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Services/TranslationOverlay.cs",
+      "mode": "100644",
+      "bytes": 8307,
+      "gitBlob": "de5f265ea34546eebe8240991807f6073bd400af",
+      "publicPath": "history/legacy-private-snapshot/PGK.Desktop.Wpf/Services/TranslationOverlay.cs"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Smoke.cs",
+      "mode": "100644",
+      "bytes": 15026,
+      "gitBlob": "ebb130a2afd4d36846950356d6275e6b99fd4e26",
+      "publicPath": "history/legacy-private-snapshot/PGK.Desktop.Wpf/Smoke.cs"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Views/A5Preview.cs",
+      "mode": "100644",
+      "bytes": 3959,
+      "gitBlob": "6ce148b9da5ace044d1f457ccecd42d5aa35ae86",
+      "publicPath": "PGK.Desktop.Wpf/Views/A5Preview.cs"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Views/InstallerIntro.cs",
+      "mode": "100644",
+      "bytes": 4942,
+      "gitBlob": "a1f46694f08838fc60377e5b1a596de98f519c76",
+      "publicPath": "PGK.Desktop.Wpf/Views/InstallerIntro.cs"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Views/PdfExportDialog.cs",
+      "mode": "100644",
+      "bytes": 2331,
+      "gitBlob": "00d7ec3742c88317cdb3a8f883a59b665f509008",
+      "publicPath": "PGK.Desktop.Wpf/Views/PdfExportDialog.cs"
+    },
+    {
+      "path": "PGK.Desktop.Wpf/Views/ReadingSettingsDialog.cs",
+      "mode": "100644",
+      "bytes": 3748,
+      "gitBlob": "ec808d3c503146c429d21e47a87d03c813d3a72e",
+      "publicPath": "PGK.Desktop.Wpf/Views/ReadingSettingsDialog.cs"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "bytes": 9281,
+      "gitBlob": "1eb9e3b8bb540cef80b9225284038a71e28e4e56",
+      "publicPath": "history/legacy-release-snapshots/R260/README.md"
+    },
+    {
+      "path": "data/application-integration-target.json",
+      "mode": "100644",
+      "bytes": 3483,
+      "gitBlob": "34bdc382d16efc1684a1e90a0de248f952167855",
+      "publicPath": "history/legacy-release-snapshots/R260/data/application-integration-target.json"
+    },
+    {
+      "path": "data/cercueils-source-integrity-r221.json",
+      "mode": "100644",
+      "bytes": 7764,
+      "gitBlob": "c65ec4fc64ede6ffb1d44ba1e8e41c2c50be43b3",
+      "publicPath": "data/cercueils-source-integrity-r221.json"
+    },
+    {
+      "path": "data/cercueils-source-repair-r223.json",
+      "mode": "100644",
+      "bytes": 1183,
+      "gitBlob": "4cad031b722cd01d0b9cd93a0ce5749022fee1e7",
+      "publicPath": "data/cercueils-source-repair-r223.json"
+    },
+    {
+      "path": "data/consolidated-manifest.json",
+      "mode": "100644",
+      "bytes": 58762,
+      "gitBlob": "25355f374ce726208243d8544e6d568544697ae3",
+      "publicPath": "history/legacy-release-snapshots/R260/data/consolidated-manifest.json"
+    },
+    {
+      "path": "data/consolidation-audit-r180.json",
+      "mode": "100644",
+      "bytes": 1704,
+      "gitBlob": "2fa11f18f058a430c4ffb442f8d7dd1f681fcd32",
+      "publicPath": "data/consolidation-audit-r180.json"
+    },
+    {
+      "path": "data/editorial-certification/E001-ledger.json",
+      "mode": "100644",
+      "bytes": 34881,
+      "gitBlob": "3129db008f71290cb034e5788a5032411a99f45f",
+      "publicPath": "data/editorial-certification/E001-ledger.json"
+    },
+    {
+      "path": "data/editorial-certification/E002-scope.json",
+      "mode": "100644",
+      "bytes": 1234,
+      "gitBlob": "70d20245bf5ad4d9920bcd831e6edc1809accbe0",
+      "publicPath": "data/editorial-certification/E002-scope.json"
+    },
+    {
+      "path": "data/github-translation-sync.json",
+      "mode": "100644",
+      "bytes": 117661,
+      "gitBlob": "ae4f9718c43f891eb9af12f0e280893e1f62dda4",
+      "publicPath": "data/github-translation-sync.json"
+    },
+    {
+      "path": "data/integration-verification-r202-20261202.json",
+      "mode": "100644",
+      "bytes": 1599,
+      "gitBlob": "f7f0b6e95a6b8b3d183cf5c60ec39f1e8bcbb512",
+      "publicPath": "data/integration-verification-r202-20261202.json"
+    },
+    {
+      "path": "data/next-translation-batch.json",
+      "mode": "100644",
+      "bytes": 58444,
+      "gitBlob": "cbb788a117561246e9e8d1d457e8ab20f371b341",
+      "publicPath": "history/legacy-release-snapshots/R260/data/next-translation-batch.json"
+    },
+    {
+      "path": "data/recovered-history/barnett/001.json",
+      "mode": "100644",
+      "bytes": 37029,
+      "gitBlob": "9e4e44874dd72169a93b06f98daf731e1ef9b765",
+      "publicPath": "data/recovered-history/barnett/001.json"
+    },
+    {
+      "path": "data/recovered-history/barnett/002.json",
+      "mode": "100644",
+      "bytes": 56693,
+      "gitBlob": "32553b3c3408af064e9370cc08084fe561756624",
+      "publicPath": "data/recovered-history/barnett/002.json"
+    },
+    {
+      "path": "data/recovered-history/barnett/003.json",
+      "mode": "100644",
+      "bytes": 56542,
+      "gitBlob": "27879696061abcfb06b0a3f93c39983540385c05",
+      "publicPath": "data/recovered-history/barnett/003.json"
+    },
+    {
+      "path": "data/recovered-history/barnett/004.json",
+      "mode": "100644",
+      "bytes": 55673,
+      "gitBlob": "a0a8bdff144d3dff68ba77e35a50d4bde94b244b",
+      "publicPath": "data/recovered-history/barnett/004.json"
+    },
+    {
+      "path": "data/recovered-history/barnett/005.json",
+      "mode": "100644",
+      "bytes": 34092,
+      "gitBlob": "0c54c348610f2e8ccaa57b2bbb573320eb779226",
+      "publicPath": "data/recovered-history/barnett/005.json"
+    },
+    {
+      "path": "data/recovered-history/barre/001.json",
+      "mode": "100644",
+      "bytes": 50908,
+      "gitBlob": "df4d6a6d4d2f2edaa432273ad1bbd266ccf36448",
+      "publicPath": "data/recovered-history/barre/001.json"
+    },
+    {
+      "path": "data/recovered-history/barre/002.json",
+      "mode": "100644",
+      "bytes": 47143,
+      "gitBlob": "d0af828967e63cdfbdb3309d3bcb1040a43a8d5c",
+      "publicPath": "data/recovered-history/barre/002.json"
+    },
+    {
+      "path": "data/recovered-history/barre/003.json",
+      "mode": "100644",
+      "bytes": 53486,
+      "gitBlob": "39297f67fa0d89167ed5725f1ae83329d32d86ad",
+      "publicPath": "data/recovered-history/barre/003.json"
+    },
+    {
+      "path": "data/recovered-history/barre/004.json",
+      "mode": "100644",
+      "bytes": 47341,
+      "gitBlob": "5afbf2139979ebd7d1e14fd158c8884c2f8e3f73",
+      "publicPath": "data/recovered-history/barre/004.json"
+    },
+    {
+      "path": "data/recovered-history/barre/005.json",
+      "mode": "100644",
+      "bytes": 76910,
+      "gitBlob": "e713a0ed59499f982e852b81def8d3248d115b8e",
+      "publicPath": "data/recovered-history/barre/005.json"
+    },
+    {
+      "path": "data/recovered-history/barre/006.json",
+      "mode": "100644",
+      "bytes": 44609,
+      "gitBlob": "91fe92c7844701e778f48aed987fdebd860c8634",
+      "publicPath": "data/recovered-history/barre/006.json"
+    },
+    {
+      "path": "data/recovered-history/barre/007.json",
+      "mode": "100644",
+      "bytes": 62296,
+      "gitBlob": "306a70374ce0cc4c89006b9dd831e6cf2d3053ff",
+      "publicPath": "data/recovered-history/barre/007.json"
+    },
+    {
+      "path": "data/recovered-history/barre/008.json",
+      "mode": "100644",
+      "bytes": 67843,
+      "gitBlob": "d497a743340c6787af6ef2149a641dbb0defd3d8",
+      "publicPath": "data/recovered-history/barre/008.json"
+    },
+    {
+      "path": "data/recovered-history/barre/009.json",
+      "mode": "100644",
+      "bytes": 70587,
+      "gitBlob": "5dae9ec5b85dfa718a38b5120c1ab25fa4920236",
+      "publicPath": "data/recovered-history/barre/009.json"
+    },
+    {
+      "path": "data/recovered-history/barre/010.json",
+      "mode": "100644",
+      "bytes": 51264,
+      "gitBlob": "1c24c836239c173ea77edd2e008344bd70981071",
+      "publicPath": "data/recovered-history/barre/010.json"
+    },
+    {
+      "path": "data/recovered-history/barre/011.json",
+      "mode": "100644",
+      "bytes": 51887,
+      "gitBlob": "3fdbc4b11beb26df41c9973056d963f6eab55649",
+      "publicPath": "data/recovered-history/barre/011.json"
+    },
+    {
+      "path": "data/recovered-history/barre/012.json",
+      "mode": "100644",
+      "bytes": 62125,
+      "gitBlob": "2e937c9018d91d5790ccc2dcdca1cb95d4ac2a15",
+      "publicPath": "data/recovered-history/barre/012.json"
+    },
+    {
+      "path": "data/recovered-history/barre/013.json",
+      "mode": "100644",
+      "bytes": 36852,
+      "gitBlob": "73a892a8d17f3d43db497ce1e07ee5d62d556861",
+      "publicPath": "data/recovered-history/barre/013.json"
+    },
+    {
+      "path": "data/recovered-history/barre/014.json",
+      "mode": "100644",
+      "bytes": 32098,
+      "gitBlob": "fe30daccf9eeb19e1897303461660b91b511bf98",
+      "publicPath": "data/recovered-history/barre/014.json"
+    },
+    {
+      "path": "data/recovered-history/barre/015.json",
+      "mode": "100644",
+      "bytes": 33052,
+      "gitBlob": "91c4e354a6731f4f8a448da5cf341b6824621216",
+      "publicPath": "data/recovered-history/barre/015.json"
+    },
+    {
+      "path": "data/recovered-history/barre/016.json",
+      "mode": "100644",
+      "bytes": 31809,
+      "gitBlob": "a26685ddad66a305f304615c3c61ed2b76994306",
+      "publicPath": "data/recovered-history/barre/016.json"
+    },
+    {
+      "path": "data/recovered-history/barre/017.json",
+      "mode": "100644",
+      "bytes": 47179,
+      "gitBlob": "234b25ad984c43a35e1a8f9e656b4348dd6a4989",
+      "publicPath": "data/recovered-history/barre/017.json"
+    },
+    {
+      "path": "data/recovered-history/barre/018.json",
+      "mode": "100644",
+      "bytes": 47170,
+      "gitBlob": "1a90e2210a64254d5a4764271720276638f47b1b",
+      "publicPath": "data/recovered-history/barre/018.json"
+    },
+    {
+      "path": "data/recovered-history/barre/019.json",
+      "mode": "100644",
+      "bytes": 38505,
+      "gitBlob": "b26aaf72fcc0c695dbd2e86c773358990a796db5",
+      "publicPath": "data/recovered-history/barre/019.json"
+    },
+    {
+      "path": "data/recovered-history/barre/020.json",
+      "mode": "100644",
+      "bytes": 37065,
+      "gitBlob": "21fffb7ba0a7812d1f1ca7af628514aa985c6957",
+      "publicPath": "data/recovered-history/barre/020.json"
+    },
+    {
+      "path": "data/recovered-history/barre/021.json",
+      "mode": "100644",
+      "bytes": 48868,
+      "gitBlob": "8547362f31a60bd96589b643bc110b9a586af1f7",
+      "publicPath": "data/recovered-history/barre/021.json"
+    },
+    {
+      "path": "data/recovered-history/barre/022.json",
+      "mode": "100644",
+      "bytes": 30799,
+      "gitBlob": "14b42eb4612d915ba015a86de13fd9f88f1cae36",
+      "publicPath": "data/recovered-history/barre/022.json"
+    },
+    {
+      "path": "data/recovered-history/barre/023.json",
+      "mode": "100644",
+      "bytes": 41994,
+      "gitBlob": "0780c8298ebf13609496195d9bcafbdabf2ec40f",
+      "publicPath": "data/recovered-history/barre/023.json"
+    },
+    {
+      "path": "data/recovered-history/barre/024.json",
+      "mode": "100644",
+      "bytes": 45702,
+      "gitBlob": "b306828f1afef602f10dab626eb24c8edfdd660c",
+      "publicPath": "data/recovered-history/barre/024.json"
+    },
+    {
+      "path": "data/recovered-history/barre/025.json",
+      "mode": "100644",
+      "bytes": 34312,
+      "gitBlob": "f9263771797d60676ff704be90ce85b5658bafc5",
+      "publicPath": "data/recovered-history/barre/025.json"
+    },
+    {
+      "path": "data/recovered-history/barre/026.json",
+      "mode": "100644",
+      "bytes": 12404,
+      "gitBlob": "23869a00377552244469ed3d5fff4a33cd97b08e",
+      "publicPath": "data/recovered-history/barre/026.json"
+    },
+    {
+      "path": "data/recovered-history/barre/editorial-changes.json",
+      "mode": "100644",
+      "bytes": 440541,
+      "gitBlob": "f3c14ea75d0bfa5bd887d26c8d46534df8b6e827",
+      "publicPath": "data/recovered-history/barre/editorial-changes.json"
+    },
+    {
+      "path": "data/recovered-history/index.json",
+      "mode": "100644",
+      "bytes": 24047,
+      "gitBlob": "91742fba0af9cc1c3f6855b44a4139bfbf4aa2d5",
+      "publicPath": "data/recovered-history/index.json"
+    },
+    {
+      "path": "data/recovered-history/retour/001.json",
+      "mode": "100644",
+      "bytes": 47327,
+      "gitBlob": "55920b9bfcf929f4002130d8042cf3f9740d32eb",
+      "publicPath": "data/recovered-history/retour/001.json"
+    },
+    {
+      "path": "data/recovered-history/retour/002.json",
+      "mode": "100644",
+      "bytes": 46627,
+      "gitBlob": "339fbd08249d2bed8f3f6962396f14a9a140d584",
+      "publicPath": "data/recovered-history/retour/002.json"
+    },
+    {
+      "path": "data/recovered-history/retour/003.json",
+      "mode": "100644",
+      "bytes": 43493,
+      "gitBlob": "c49747b95084efb8e5147c05c3e1d0d2f268d4fe",
+      "publicPath": "data/recovered-history/retour/003.json"
+    },
+    {
+      "path": "data/recovered-history/retour/004.json",
+      "mode": "100644",
+      "bytes": 50937,
+      "gitBlob": "21f5709d8af8701f919ecc68314fc668ee1394fa",
+      "publicPath": "data/recovered-history/retour/004.json"
+    },
+    {
+      "path": "data/recovered-history/retour/005.json",
+      "mode": "100644",
+      "bytes": 40751,
+      "gitBlob": "d89fa9746a824cadc1bcb352ef5113e4a7f63517",
+      "publicPath": "data/recovered-history/retour/005.json"
+    },
+    {
+      "path": "data/recovered-history/retour/006.json",
+      "mode": "100644",
+      "bytes": 36695,
+      "gitBlob": "666d5bcb814bf31add69c7b979407c7739b8bda5",
+      "publicPath": "data/recovered-history/retour/006.json"
+    },
+    {
+      "path": "data/recovered-history/retour/007.json",
+      "mode": "100644",
+      "bytes": 39678,
+      "gitBlob": "89e369b15fc42d095682d37412c95cf473742755",
+      "publicPath": "data/recovered-history/retour/007.json"
+    },
+    {
+      "path": "data/recovered-history/retour/008.json",
+      "mode": "100644",
+      "bytes": 38235,
+      "gitBlob": "600c9c10503c6b39e1b55f1149c6ddc2ebace610",
+      "publicPath": "data/recovered-history/retour/008.json"
+    },
+    {
+      "path": "data/recovered-history/retour/009.json",
+      "mode": "100644",
+      "bytes": 48839,
+      "gitBlob": "858ed2d98efb01ca6749a03d91c9b9d3a1fba161",
+      "publicPath": "data/recovered-history/retour/009.json"
+    },
+    {
+      "path": "data/recovered-history/retour/010.json",
+      "mode": "100644",
+      "bytes": 44834,
+      "gitBlob": "4d02362758d1bbab2551ed07c15a15c206e80955",
+      "publicPath": "data/recovered-history/retour/010.json"
+    },
+    {
+      "path": "data/recovered-history/theatre/001.json",
+      "mode": "100644",
+      "bytes": 37523,
+      "gitBlob": "a95189c03687e72cf8ee8b37e34d7b439343bc45",
+      "publicPath": "data/recovered-history/theatre/001.json"
+    },
+    {
+      "path": "data/recovered-history/theatre/002.json",
+      "mode": "100644",
+      "bytes": 46814,
+      "gitBlob": "04cbc9bd31f4472b8a0076798141ba7ab6a7350e",
+      "publicPath": "data/recovered-history/theatre/002.json"
+    },
+    {
+      "path": "data/recovered-history/theatre/003.json",
+      "mode": "100644",
+      "bytes": 43919,
+      "gitBlob": "fe6c8de9c7bc8ebf916496a8a1b512d4a52fb27a",
+      "publicPath": "data/recovered-history/theatre/003.json"
+    },
+    {
+      "path": "data/recovered-history/theatre/004.json",
+      "mode": "100644",
+      "bytes": 42206,
+      "gitBlob": "9d51cd895d40effa700349b78f32ee387da57cf8",
+      "publicPath": "data/recovered-history/theatre/004.json"
+    },
+    {
+      "path": "data/recovered-history/theatre/005.json",
+      "mode": "100644",
+      "bytes": 44567,
+      "gitBlob": "822c0669614c91f2cb9ff0a94edddd9ee7a9d9ba",
+      "publicPath": "data/recovered-history/theatre/005.json"
+    },
+    {
+      "path": "data/recovered-history/theatre/006.json",
+      "mode": "100644",
+      "bytes": 42330,
+      "gitBlob": "2250fdfe93c9c914fdf2dde24031d3d00ddc9105",
+      "publicPath": "data/recovered-history/theatre/006.json"
+    },
+    {
+      "path": "data/recovered-history/theatre/007.json",
+      "mode": "100644",
+      "bytes": 47428,
+      "gitBlob": "77caf15cca5e5dfb44832d479fb5d2191e340229",
+      "publicPath": "data/recovered-history/theatre/007.json"
+    },
+    {
+      "path": "data/recovered-history/theatre/008.json",
+      "mode": "100644",
+      "bytes": 41488,
+      "gitBlob": "5a9490d5038d475d7fdf1be0617e0446f6aa8d10",
+      "publicPath": "data/recovered-history/theatre/008.json"
+    },
+    {
+      "path": "data/recovered-history/theatre/009.json",
+      "mode": "100644",
+      "bytes": 41259,
+      "gitBlob": "b37083d733e348da5adf48c6d3333b83a8fe4e36",
+      "publicPath": "data/recovered-history/theatre/009.json"
+    },
+    {
+      "path": "data/recovered-history/theatre/010.json",
+      "mode": "100644",
+      "bytes": 48308,
+      "gitBlob": "109ba7c8b0bcb5d935d50139e15575e1b0609a59",
+      "publicPath": "data/recovered-history/theatre/010.json"
+    },
+    {
+      "path": "data/recovered-history/theatre/011.json",
+      "mode": "100644",
+      "bytes": 46377,
+      "gitBlob": "c9776041e788730a47cf7ff824f53ee0214f05da",
+      "publicPath": "data/recovered-history/theatre/011.json"
+    },
+    {
+      "path": "data/recovered-history/theatre/012.json",
+      "mode": "100644",
+      "bytes": 45367,
+      "gitBlob": "2230d8b0a014887129ffc6401a301e5bd4a3391c",
+      "publicPath": "data/recovered-history/theatre/012.json"
+    },
+    {
+      "path": "data/recovered-history/theatre/013.json",
+      "mode": "100644",
+      "bytes": 44773,
+      "gitBlob": "afa777e0384d968a7ae005fd85dd14d5726ca995",
+      "publicPath": "data/recovered-history/theatre/013.json"
+    },
+    {
+      "path": "data/recovered-history/theatre/014.json",
+      "mode": "100644",
+      "bytes": 41984,
+      "gitBlob": "4658e3b28d9e16b6337e954f4163e45a45509f2b",
+      "publicPath": "data/recovered-history/theatre/014.json"
+    },
+    {
+      "path": "data/recovered-history/theatre/015.json",
+      "mode": "100644",
+      "bytes": 39435,
+      "gitBlob": "96455e2e2605705dcc7ab347b977023d1f19dedd",
+      "publicPath": "data/recovered-history/theatre/015.json"
+    },
+    {
+      "path": "data/recovered-history/theatre/016.json",
+      "mode": "100644",
+      "bytes": 46433,
+      "gitBlob": "607e32467f30c34d2bb96f815a056c9e0975da18",
+      "publicPath": "data/recovered-history/theatre/016.json"
+    },
+    {
+      "path": "data/recovered-history/theatre/017.json",
+      "mode": "100644",
+      "bytes": 43705,
+      "gitBlob": "1b59e43546c450ca179c1783c369a4898bcaa074",
+      "publicPath": "data/recovered-history/theatre/017.json"
+    },
+    {
+      "path": "data/recovered-history/theatre/018.json",
+      "mode": "100644",
+      "bytes": 38908,
+      "gitBlob": "f58adf0ebc02e5920e3a051cbe153dbd160fb6fe",
+      "publicPath": "data/recovered-history/theatre/018.json"
+    },
+    {
+      "path": "data/recovered-history/theatre/019.json",
+      "mode": "100644",
+      "bytes": 41043,
+      "gitBlob": "5c159e1fa2eb967f1b43593764422fe1e433ee51",
+      "publicPath": "data/recovered-history/theatre/019.json"
+    },
+    {
+      "path": "data/recovered-history/theatre/020.json",
+      "mode": "100644",
+      "bytes": 42671,
+      "gitBlob": "a930ddb29e3e2049d3e9154747ad008771d5bbfb",
+      "publicPath": "data/recovered-history/theatre/020.json"
+    },
+    {
+      "path": "data/recovered-history/theatre/021.json",
+      "mode": "100644",
+      "bytes": 39843,
+      "gitBlob": "1f6a270e9ea51e08c98306fc5c01590bc32e71ac",
+      "publicPath": "data/recovered-history/theatre/021.json"
+    },
+    {
+      "path": "data/recovered-history/theatre/022.json",
+      "mode": "100644",
+      "bytes": 40200,
+      "gitBlob": "b7941edf446d22184f2aeeb0d5548ba7e30aa698",
+      "publicPath": "data/recovered-history/theatre/022.json"
+    },
+    {
+      "path": "data/recovered-history/theatre/023.json",
+      "mode": "100644",
+      "bytes": 42789,
+      "gitBlob": "355bbaa533242ed68ef0b80022375fdfb1d5b85e",
+      "publicPath": "data/recovered-history/theatre/023.json"
+    },
+    {
+      "path": "data/recovered-history/theatre/024.json",
+      "mode": "100644",
+      "bytes": 43713,
+      "gitBlob": "4a321808226fb2fa69694d3c8f02f67b005d68bf",
+      "publicPath": "data/recovered-history/theatre/024.json"
+    },
+    {
+      "path": "data/recovered-history/theatre/025.json",
+      "mode": "100644",
+      "bytes": 52771,
+      "gitBlob": "ef60a374ed26fe4184e4e3207b7276cb7ce285cf",
+      "publicPath": "data/recovered-history/theatre/025.json"
+    },
+    {
+      "path": "data/recovered-history/theatre/026.json",
+      "mode": "100644",
+      "bytes": 48202,
+      "gitBlob": "b3341a46a0caf76f4b2978a01749dc6882d16de6",
+      "publicPath": "data/recovered-history/theatre/026.json"
+    },
+    {
+      "path": "data/recovered-history/theatre/027.json",
+      "mode": "100644",
+      "bytes": 40379,
+      "gitBlob": "a3ae77f46e52f26222796c210f946da70b6f5ed0",
+      "publicPath": "data/recovered-history/theatre/027.json"
+    },
+    {
+      "path": "data/recovered-history/theatre/028.json",
+      "mode": "100644",
+      "bytes": 39428,
+      "gitBlob": "9072932ebdfacb189288388b3e5dee6c3576dc3b",
+      "publicPath": "data/recovered-history/theatre/028.json"
+    },
+    {
+      "path": "data/recovered-history/theatre/029.json",
+      "mode": "100644",
+      "bytes": 43457,
+      "gitBlob": "bb833fd97f7d599516344300bf98f44cc603a076",
+      "publicPath": "data/recovered-history/theatre/029.json"
+    },
+    {
+      "path": "data/recovered-history/theatre/030.json",
+      "mode": "100644",
+      "bytes": 65465,
+      "gitBlob": "7493d0c12bf7de6839fa77a4de98e5f09e19eb9f",
+      "publicPath": "data/recovered-history/theatre/030.json"
+    },
+    {
+      "path": "data/recovered-history/theatre/031.json",
+      "mode": "100644",
+      "bytes": 23525,
+      "gitBlob": "b64f2554e139591d5f096bd99939698bd708d8f4",
+      "publicPath": "data/recovered-history/theatre/031.json"
+    },
+    {
+      "path": "data/recovery-bundles/PGK-R164-R180-delta.zip",
+      "mode": "100644",
+      "bytes": 660553,
+      "gitBlob": "c18c7959679b0dcca92526f02685fba0c3df213b",
+      "publicPath": "data/recovery-bundles/PGK-R164-R180-delta.zip"
+    },
+    {
+      "path": "data/recovery-bundles/README.md",
+      "mode": "100644",
+      "bytes": 442,
+      "gitBlob": "d83c776477e415b9bf11a3bd04b2b1358bc56760",
+      "publicPath": "data/recovery-bundles/README.md"
+    },
+    {
+      "path": "data/recovery-bundles/TRANSFER-CERTIFICATION-R180.json",
+      "mode": "100644",
+      "bytes": 1931,
+      "gitBlob": "6355ab7876a73049907a1af90d46207bb0ccb6b6",
+      "publicPath": "data/recovery-bundles/TRANSFER-CERTIFICATION-R180.json"
+    },
+    {
+      "path": "data/source-backlog/index.json",
+      "mode": "100644",
+      "bytes": 30623,
+      "gitBlob": "d328b9d6f24c9ddb7c5f7ab4fe5db3e22f8051b3",
+      "publicPath": "data/source-backlog/index.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/813/0001.json",
+      "mode": "100644",
+      "bytes": 59477,
+      "gitBlob": "404f40bacda476362d4639bf8b70a2a75625b91f",
+      "publicPath": "data/source-backlog/lupin/813/0001.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/813/0002.json",
+      "mode": "100644",
+      "bytes": 58217,
+      "gitBlob": "acc01902983b81e6ff40a13cbc36f03b1e505f47",
+      "publicPath": "data/source-backlog/lupin/813/0002.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/813/0003.json",
+      "mode": "100644",
+      "bytes": 58475,
+      "gitBlob": "be84a0528d32cf3788ef4242b626b955e4ca2179",
+      "publicPath": "data/source-backlog/lupin/813/0003.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/813/0004.json",
+      "mode": "100644",
+      "bytes": 61392,
+      "gitBlob": "1e50315c8b51ed57ecf73d4401e8aeac9d376693",
+      "publicPath": "data/source-backlog/lupin/813/0004.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/813/0005.json",
+      "mode": "100644",
+      "bytes": 57718,
+      "gitBlob": "96ed50e61500311184cfa886bb094e2c4684d3f0",
+      "publicPath": "data/source-backlog/lupin/813/0005.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/813/0006.json",
+      "mode": "100644",
+      "bytes": 61532,
+      "gitBlob": "fca705acb178d1b52e5ae0383b2e2cf80ad63f3f",
+      "publicPath": "data/source-backlog/lupin/813/0006.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/813/0007.json",
+      "mode": "100644",
+      "bytes": 59867,
+      "gitBlob": "36adbe348d3ee6c4ecd12c0774aabd77ebea908a",
+      "publicPath": "data/source-backlog/lupin/813/0007.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/813/0008.json",
+      "mode": "100644",
+      "bytes": 60082,
+      "gitBlob": "315efb9683c7602482cc95d14773b7c47f67df96",
+      "publicPath": "data/source-backlog/lupin/813/0008.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/813/0009.json",
+      "mode": "100644",
+      "bytes": 59094,
+      "gitBlob": "49db98e60343e2eedf89b2b63a615ba9eea5515d",
+      "publicPath": "data/source-backlog/lupin/813/0009.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/813/0010.json",
+      "mode": "100644",
+      "bytes": 61772,
+      "gitBlob": "89a503c083ab00e5ad92a917ff2d6284c9247075",
+      "publicPath": "data/source-backlog/lupin/813/0010.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/813/0011.json",
+      "mode": "100644",
+      "bytes": 59518,
+      "gitBlob": "e965d2d9c0bb1d1d576eca64839c5e02d97428ed",
+      "publicPath": "data/source-backlog/lupin/813/0011.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/813/0012.json",
+      "mode": "100644",
+      "bytes": 61426,
+      "gitBlob": "5f28ed1d9f378e285f37b299911a66c8548f926f",
+      "publicPath": "data/source-backlog/lupin/813/0012.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/813/0013.json",
+      "mode": "100644",
+      "bytes": 63269,
+      "gitBlob": "75ddc3e2856ce1ec95eca2e55f1347bb24ac1d41",
+      "publicPath": "data/source-backlog/lupin/813/0013.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/813/0014.json",
+      "mode": "100644",
+      "bytes": 60251,
+      "gitBlob": "e87518f19bb7987ef84dc108f754e2eee21a3a9f",
+      "publicPath": "data/source-backlog/lupin/813/0014.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/813/0015.json",
+      "mode": "100644",
+      "bytes": 55349,
+      "gitBlob": "0fc13460efc38a12112060718618bfaf001a24c2",
+      "publicPath": "data/source-backlog/lupin/813/0015.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/813/0016.json",
+      "mode": "100644",
+      "bytes": 56259,
+      "gitBlob": "08c0ce419d70a7a89f987dc0c7658a34d43dcde5",
+      "publicPath": "data/source-backlog/lupin/813/0016.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/813/0017.json",
+      "mode": "100644",
+      "bytes": 56876,
+      "gitBlob": "0067b3d3a732d58f9805f46e78e15cfac101ef75",
+      "publicPath": "data/source-backlog/lupin/813/0017.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/813/0018.json",
+      "mode": "100644",
+      "bytes": 12935,
+      "gitBlob": "a367606ae3e5282196b67ea52fdd9afe3d6a9617",
+      "publicPath": "data/source-backlog/lupin/813/0018.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/bouchon/0001.json",
+      "mode": "100644",
+      "bytes": 54738,
+      "gitBlob": "5afbde80bf5e1639e60bee918c402e51c9c6fafe",
+      "publicPath": "data/source-backlog/lupin/bouchon/0001.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/bouchon/0002.json",
+      "mode": "100644",
+      "bytes": 56316,
+      "gitBlob": "b43eb4fc011d2969324444fb2164c5663aef8242",
+      "publicPath": "data/source-backlog/lupin/bouchon/0002.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/bouchon/0003.json",
+      "mode": "100644",
+      "bytes": 54336,
+      "gitBlob": "c048dc5aa25c83eca43d563fed2f1219b72d99fa",
+      "publicPath": "data/source-backlog/lupin/bouchon/0003.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/bouchon/0004.json",
+      "mode": "100644",
+      "bytes": 52290,
+      "gitBlob": "19b2e4636734d17bc105931c0bec7d248755be70",
+      "publicPath": "data/source-backlog/lupin/bouchon/0004.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/bouchon/0005.json",
+      "mode": "100644",
+      "bytes": 55612,
+      "gitBlob": "2021a73a411e1d64a19ff857d82e3e17b41bd256",
+      "publicPath": "data/source-backlog/lupin/bouchon/0005.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/bouchon/0006.json",
+      "mode": "100644",
+      "bytes": 51653,
+      "gitBlob": "4e75b2851500be71b3ae4eeee0c73c8de29a724c",
+      "publicPath": "data/source-backlog/lupin/bouchon/0006.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/bouchon/0007.json",
+      "mode": "100644",
+      "bytes": 51956,
+      "gitBlob": "79bb3fa571485e77467239814be0411d395e6fd2",
+      "publicPath": "data/source-backlog/lupin/bouchon/0007.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/bouchon/0008.json",
+      "mode": "100644",
+      "bytes": 57923,
+      "gitBlob": "a461c559ef48b6f28d1f349c2a4579ab218c04b7",
+      "publicPath": "data/source-backlog/lupin/bouchon/0008.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/bouchon/0009.json",
+      "mode": "100644",
+      "bytes": 52078,
+      "gitBlob": "fe26c7470d56a0cd0c9be00feea86d6078c80eb5",
+      "publicPath": "data/source-backlog/lupin/bouchon/0009.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/bouchon/0010.json",
+      "mode": "100644",
+      "bytes": 56767,
+      "gitBlob": "f812640539940ddbb4c0fc2707a6963751333416",
+      "publicPath": "data/source-backlog/lupin/bouchon/0010.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/bouchon/0011.json",
+      "mode": "100644",
+      "bytes": 57750,
+      "gitBlob": "9e144792e9356050a9f3962d07937650c515b336",
+      "publicPath": "data/source-backlog/lupin/bouchon/0011.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/bouchon/0012.json",
+      "mode": "100644",
+      "bytes": 36746,
+      "gitBlob": "0b6a4f2e5dec75568d84d439851c3220b1d4f741",
+      "publicPath": "data/source-backlog/lupin/bouchon/0012.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/cercueils/0001.json",
+      "mode": "100644",
+      "bytes": 50540,
+      "gitBlob": "d7155efa186f25f6a9b9977954f1e7c7d9d930c9",
+      "publicPath": "data/source-backlog/lupin/cercueils/0001.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/cercueils/0002.json",
+      "mode": "100644",
+      "bytes": 55302,
+      "gitBlob": "fa8fc41ee8c36f1a556ee56ebeb270324974eb99",
+      "publicPath": "data/source-backlog/lupin/cercueils/0002.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/cercueils/0003.json",
+      "mode": "100644",
+      "bytes": 56859,
+      "gitBlob": "f9ac9c857f6483faf87c4ced11ba8c4e6982314f",
+      "publicPath": "data/source-backlog/lupin/cercueils/0003.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/cercueils/0004.json",
+      "mode": "100644",
+      "bytes": 50390,
+      "gitBlob": "955f6d147fbe3960236c19df9aa88124f7bde0b4",
+      "publicPath": "data/source-backlog/lupin/cercueils/0004.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/cercueils/0005.json",
+      "mode": "100644",
+      "bytes": 50974,
+      "gitBlob": "73c85cca69e4c99f1c0d6e8aed2572ea395fb023",
+      "publicPath": "data/source-backlog/lupin/cercueils/0005.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/cercueils/0006.json",
+      "mode": "100644",
+      "bytes": 53637,
+      "gitBlob": "f09ecb680850453b9bbd2768039b59a7795e3e1f",
+      "publicPath": "data/source-backlog/lupin/cercueils/0006.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/cercueils/0007.json",
+      "mode": "100644",
+      "bytes": 55637,
+      "gitBlob": "77275d8dc86fd64e6fcbee9f570c46e7145ca899",
+      "publicPath": "data/source-backlog/lupin/cercueils/0007.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/cercueils/0008.json",
+      "mode": "100644",
+      "bytes": 49551,
+      "gitBlob": "cbc6fd25163bb56e85737723706f1a837ad577c1",
+      "publicPath": "data/source-backlog/lupin/cercueils/0008.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/cercueils/0009.json",
+      "mode": "100644",
+      "bytes": 49751,
+      "gitBlob": "f1c59f14f371d8e787b438f1cc87041a0ebf46d8",
+      "publicPath": "data/source-backlog/lupin/cercueils/0009.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/cercueils/0010.json",
+      "mode": "100644",
+      "bytes": 58293,
+      "gitBlob": "54cee695db16d2448f8c54f8c624ca6ee8cdf273",
+      "publicPath": "data/source-backlog/lupin/cercueils/0010.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/cercueils/0011.json",
+      "mode": "100644",
+      "bytes": 55099,
+      "gitBlob": "b6e7b2b29e051c17db1f587254f5659141f6f33a",
+      "publicPath": "data/source-backlog/lupin/cercueils/0011.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/cercueils/0012.json",
+      "mode": "100644",
+      "bytes": 51065,
+      "gitBlob": "9cd795ece90e403077847538362ecffb979809f6",
+      "publicPath": "data/source-backlog/lupin/cercueils/0012.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/cercueils/0013.json",
+      "mode": "100644",
+      "bytes": 43422,
+      "gitBlob": "3d7226c002c09cd294f0c1a8e331bf3d349184e4",
+      "publicPath": "data/source-backlog/lupin/cercueils/0013.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/cercueils/0014.json",
+      "mode": "100644",
+      "bytes": 52728,
+      "gitBlob": "b30be75dd25fca6cba8ad302d97d1439632198d8",
+      "publicPath": "data/source-backlog/lupin/cercueils/0014.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/cercueils/0015.json",
+      "mode": "100644",
+      "bytes": 18621,
+      "gitBlob": "e5908fb3af94cc929e55db7bd93a8eba91a18458",
+      "publicPath": "data/source-backlog/lupin/cercueils/0015.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0001.json",
+      "mode": "100644",
+      "bytes": 53730,
+      "gitBlob": "a1a56acafabe5099e98e09974b4eb6df4b372516",
+      "publicPath": "data/source-backlog/lupin/dents/0001.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0002.json",
+      "mode": "100644",
+      "bytes": 58500,
+      "gitBlob": "6eb1dae2956e0b0a2ece40a05e93d18d40cc36cf",
+      "publicPath": "data/source-backlog/lupin/dents/0002.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0003.json",
+      "mode": "100644",
+      "bytes": 59717,
+      "gitBlob": "a52339896695179ed0d31555153a8b7279248f6a",
+      "publicPath": "data/source-backlog/lupin/dents/0003.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0004.json",
+      "mode": "100644",
+      "bytes": 58007,
+      "gitBlob": "84cbb4485155db80ce2fc6a3a69aeb6001954251",
+      "publicPath": "data/source-backlog/lupin/dents/0004.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0005.json",
+      "mode": "100644",
+      "bytes": 55140,
+      "gitBlob": "539bf2e5e644d4fde7cbcd9828c05d1daf51891f",
+      "publicPath": "data/source-backlog/lupin/dents/0005.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0006.json",
+      "mode": "100644",
+      "bytes": 54152,
+      "gitBlob": "eeade74b1ef7dbb1ead14a76460549dc72104214",
+      "publicPath": "data/source-backlog/lupin/dents/0006.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0007.json",
+      "mode": "100644",
+      "bytes": 53042,
+      "gitBlob": "1a295d8ca4bb13db106960dfdfa4656b30c80fca",
+      "publicPath": "data/source-backlog/lupin/dents/0007.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0008.json",
+      "mode": "100644",
+      "bytes": 50984,
+      "gitBlob": "6622fe86de99cc53addbec4c08c3a9d88ff869db",
+      "publicPath": "data/source-backlog/lupin/dents/0008.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0009.json",
+      "mode": "100644",
+      "bytes": 51653,
+      "gitBlob": "3f9b939aa839ae55844c2d2faf79948bad048f25",
+      "publicPath": "data/source-backlog/lupin/dents/0009.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0010.json",
+      "mode": "100644",
+      "bytes": 48234,
+      "gitBlob": "cdb846be1fa5f3377ed3c8a3a24c42728631230e",
+      "publicPath": "data/source-backlog/lupin/dents/0010.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0011.json",
+      "mode": "100644",
+      "bytes": 50776,
+      "gitBlob": "e74e4203ab66a58717c22c105890aea4c83de993",
+      "publicPath": "data/source-backlog/lupin/dents/0011.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0012.json",
+      "mode": "100644",
+      "bytes": 54003,
+      "gitBlob": "1e3a4524047de6a0a47af0012e0d8827b7ddbda3",
+      "publicPath": "data/source-backlog/lupin/dents/0012.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0013.json",
+      "mode": "100644",
+      "bytes": 46571,
+      "gitBlob": "d9932f475b5650704f365b27e2e7f61bed9dcc6c",
+      "publicPath": "data/source-backlog/lupin/dents/0013.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0014.json",
+      "mode": "100644",
+      "bytes": 51378,
+      "gitBlob": "f3227f730b8c355cc0844ef7ba50e32395f0512f",
+      "publicPath": "data/source-backlog/lupin/dents/0014.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0015.json",
+      "mode": "100644",
+      "bytes": 51768,
+      "gitBlob": "0adab9d79fb112fa5edd092aec40bc8c9232951b",
+      "publicPath": "data/source-backlog/lupin/dents/0015.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0016.json",
+      "mode": "100644",
+      "bytes": 53580,
+      "gitBlob": "1cff57c278e1315f1d394ec80e8792ef6e29fd82",
+      "publicPath": "data/source-backlog/lupin/dents/0016.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0017.json",
+      "mode": "100644",
+      "bytes": 49359,
+      "gitBlob": "79a9ad33714348f8a8e71399983ffff20e48b7b3",
+      "publicPath": "data/source-backlog/lupin/dents/0017.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0018.json",
+      "mode": "100644",
+      "bytes": 50441,
+      "gitBlob": "25e1138d8e90e8985ba3d7ec03f098a5f1d1f615",
+      "publicPath": "data/source-backlog/lupin/dents/0018.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0019.json",
+      "mode": "100644",
+      "bytes": 45114,
+      "gitBlob": "2bb415077892bf6d7874c899c4df669662716832",
+      "publicPath": "data/source-backlog/lupin/dents/0019.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0020.json",
+      "mode": "100644",
+      "bytes": 46307,
+      "gitBlob": "ef44b924844eae31437b5531a15f18657696cbdf",
+      "publicPath": "data/source-backlog/lupin/dents/0020.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/dents/0021.json",
+      "mode": "100644",
+      "bytes": 4247,
+      "gitBlob": "87b74c049cb8dcb03d4f07b8cd8d0a1ac60fc470",
+      "publicPath": "data/source-backlog/lupin/dents/0021.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/sholmes/0001.json",
+      "mode": "100644",
+      "bytes": 54859,
+      "gitBlob": "5d771ff6ef2100451082fd2f33f158ab9db174ba",
+      "publicPath": "data/source-backlog/lupin/sholmes/0001.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/sholmes/0002.json",
+      "mode": "100644",
+      "bytes": 35430,
+      "gitBlob": "c8a990b375cafbcfd95dd81c8a1281fb41355cff",
+      "publicPath": "data/source-backlog/lupin/sholmes/0002.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/triangle/0001.json",
+      "mode": "100644",
+      "bytes": 51174,
+      "gitBlob": "0efc0252074e72f539cbc0910666ce0edd0151f2",
+      "publicPath": "data/source-backlog/lupin/triangle/0001.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/triangle/0002.json",
+      "mode": "100644",
+      "bytes": 52580,
+      "gitBlob": "55cc970bee72225aa15df8b8e24d78f5ca43c393",
+      "publicPath": "data/source-backlog/lupin/triangle/0002.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/triangle/0003.json",
+      "mode": "100644",
+      "bytes": 53712,
+      "gitBlob": "b36c614b4d1b7741e3ec60bdb31a6ba28a7cc32f",
+      "publicPath": "data/source-backlog/lupin/triangle/0003.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/triangle/0004.json",
+      "mode": "100644",
+      "bytes": 54102,
+      "gitBlob": "776ad2dd0d1545aae04d9deec41f31823846beec",
+      "publicPath": "data/source-backlog/lupin/triangle/0004.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/triangle/0005.json",
+      "mode": "100644",
+      "bytes": 52313,
+      "gitBlob": "e4d5b5af2cadf5c5c47733fa68cd6316fc7a179e",
+      "publicPath": "data/source-backlog/lupin/triangle/0005.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/triangle/0006.json",
+      "mode": "100644",
+      "bytes": 49559,
+      "gitBlob": "263d703f01b1ec3ee0c4885c668679f30b800600",
+      "publicPath": "data/source-backlog/lupin/triangle/0006.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/triangle/0007.json",
+      "mode": "100644",
+      "bytes": 54771,
+      "gitBlob": "f4103205e354a30faf2c500b733adee68a699c0c",
+      "publicPath": "data/source-backlog/lupin/triangle/0007.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/triangle/0008.json",
+      "mode": "100644",
+      "bytes": 53536,
+      "gitBlob": "a2c9e7b9b942263de58a0d95efae3ecff1c0d1f2",
+      "publicPath": "data/source-backlog/lupin/triangle/0008.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/triangle/0009.json",
+      "mode": "100644",
+      "bytes": 55119,
+      "gitBlob": "b531e4cec329f5026fd4c0ada97c5546b05dc9fb",
+      "publicPath": "data/source-backlog/lupin/triangle/0009.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/triangle/0010.json",
+      "mode": "100644",
+      "bytes": 57485,
+      "gitBlob": "0c29d34edddce60bd132861d8dfd101283f98c9a",
+      "publicPath": "data/source-backlog/lupin/triangle/0010.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/triangle/0011.json",
+      "mode": "100644",
+      "bytes": 58658,
+      "gitBlob": "944284f4d75f3f29e24e9be13440cb99a60dd7a0",
+      "publicPath": "data/source-backlog/lupin/triangle/0011.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/triangle/0012.json",
+      "mode": "100644",
+      "bytes": 62142,
+      "gitBlob": "96b4390c710d9e83605202fa7dbd05735ae168a9",
+      "publicPath": "data/source-backlog/lupin/triangle/0012.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/triangle/0013.json",
+      "mode": "100644",
+      "bytes": 51841,
+      "gitBlob": "29f96dc21a24bbd2eb6d0682df45ce981972d233",
+      "publicPath": "data/source-backlog/lupin/triangle/0013.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/triangle/0014.json",
+      "mode": "100644",
+      "bytes": 49214,
+      "gitBlob": "88691f27078a81737964e9be3dc06c111fe9268f",
+      "publicPath": "data/source-backlog/lupin/triangle/0014.json"
+    },
+    {
+      "path": "data/source-backlog/lupin/triangle/0015.json",
+      "mode": "100644",
+      "bytes": 11763,
+      "gitBlob": "ac7c4d98eba5503fedfa9b88d604fb290221b547",
+      "publicPath": "data/source-backlog/lupin/triangle/0015.json"
+    },
+    {
+      "path": "data/transfer-certification-r180-final.json",
+      "mode": "100644",
+      "bytes": 1567,
+      "gitBlob": "de9104a3caca6d1d02f8e88ba258fb166c2ec0e8",
+      "publicPath": "data/transfer-certification-r180-final.json"
+    },
+    {
+      "path": "data/translation-candidates/R182-comtesse-XIII.json",
+      "mode": "100644",
+      "bytes": 32163,
+      "gitBlob": "44d384bae4420a49b24398aa89b2073b1367d6d0",
+      "publicPath": "data/translation-candidates/R182-comtesse-XIII.json"
+    },
+    {
+      "path": "data/translation-candidates/R183-comtesse-XIV-opening.json",
+      "mode": "100644",
+      "bytes": 14050,
+      "gitBlob": "62502c8c44ee1fc45ac1a5cb94fe8bf647f402f9",
+      "publicPath": "data/translation-candidates/R183-comtesse-XIV-opening.json"
+    },
+    {
+      "path": "data/translation-candidates/R183-comtesse-XIV-part1.json",
+      "mode": "100644",
+      "bytes": 43841,
+      "gitBlob": "d95b9d3d5a9b1cdb7ac5e8336b8baf86f37fa7a0",
+      "publicPath": "data/translation-candidates/R183-comtesse-XIV-part1.json"
+    },
+    {
+      "path": "data/translation-candidates/R183-comtesse-XIV-part2.json",
+      "mode": "100644",
+      "bytes": 54455,
+      "gitBlob": "555e9c97d803e5cbd311f311dae1dd3f245f24aa",
+      "publicPath": "data/translation-candidates/R183-comtesse-XIV-part2.json"
+    },
+    {
+      "path": "data/translation-candidates/R183-comtesse-epilogue.json",
+      "mode": "100644",
+      "bytes": 17365,
+      "gitBlob": "5c6e5f8b00b32e9ca0e7d158863a99029e098f76",
+      "publicPath": "data/translation-candidates/R183-comtesse-epilogue.json"
+    },
+    {
+      "path": "data/translation-candidates/R184-comtesse-XIV-continuation.json",
+      "mode": "100644",
+      "bytes": 15866,
+      "gitBlob": "ccf16a1bc13b529da99786d3c411960bf3ec95b7",
+      "publicPath": "data/translation-candidates/R184-comtesse-XIV-continuation.json"
+    },
+    {
+      "path": "data/translation-candidates/R184-sholmes-I-1-part1.json",
+      "mode": "100644",
+      "bytes": 43698,
+      "gitBlob": "54f73378e0e721f2a27b4e0785e1ec0e279b00ce",
+      "publicPath": "data/translation-candidates/R184-sholmes-I-1-part1.json"
+    },
+    {
+      "path": "data/translation-candidates/R184-sholmes-I-1-part2.json",
+      "mode": "100644",
+      "bytes": 68106,
+      "gitBlob": "7afbbe13c78df83b4e97695412aeb68769b630d8",
+      "publicPath": "data/translation-candidates/R184-sholmes-I-1-part2.json"
+    },
+    {
+      "path": "data/translation-candidates/R185-comtesse-XIV-part-three.json",
+      "mode": "100644",
+      "bytes": 17914,
+      "gitBlob": "6acb78843b313d62db07dc107622d2c11a6dd438",
+      "publicPath": "data/translation-candidates/R185-comtesse-XIV-part-three.json"
+    },
+    {
+      "path": "data/translation-candidates/R186-comtesse-XIV-part-four.json",
+      "mode": "100644",
+      "bytes": 23992,
+      "gitBlob": "3a4e5d7463cf87327f9808accd5d2860a9ce7e5c",
+      "publicPath": "data/translation-candidates/R186-comtesse-XIV-part-four.json"
+    },
+    {
+      "path": "data/translation-candidates/R187-comtesse-XIV-ending.json",
+      "mode": "100644",
+      "bytes": 24467,
+      "gitBlob": "f6daff561ca61b88f06171ac42ce01110b7d82fa",
+      "publicPath": "data/translation-candidates/R187-comtesse-XIV-ending.json"
+    },
+    {
+      "path": "data/translation-candidates/R188-comtesse-epilogue.json",
+      "mode": "100644",
+      "bytes": 12755,
+      "gitBlob": "fff1e6fae346bb52dc0b98244541016235c6d867",
+      "publicPath": "data/translation-candidates/R188-comtesse-epilogue.json"
+    },
+    {
+      "path": "data/translation-candidates/cercueils-chapter05-aligned.json",
+      "mode": "100644",
+      "bytes": 116288,
+      "gitBlob": "89823812c4cf0794c8f1c43d852a2d5dfbce8972",
+      "publicPath": "data/translation-candidates/cercueils-chapter05-aligned.json"
+    },
+    {
+      "path": "data/translation-coverage-audit.json",
+      "mode": "100644",
+      "bytes": 8734,
+      "gitBlob": "4d1f91e97dcc78078a2771476804eee2d6523f78",
+      "publicPath": "data/translation-coverage-audit.json"
+    },
+    {
+      "path": "data/translation-glossaries/leblanc.md",
+      "mode": "100644",
+      "bytes": 1170,
+      "gitBlob": "dce888d224657202f67a2c343b72ce6b2eb06a4f",
+      "publicPath": "data/translation-glossaries/leblanc.md"
+    },
+    {
+      "path": "data/translation-patches/R81.json",
+      "mode": "100644",
+      "bytes": 80094,
+      "gitBlob": "c80fab0e15d3d6d6ad5ed7b5855d1180dfad4b5a",
+      "publicPath": "data/translation-patches/R81.json"
+    },
+    {
+      "path": "data/translation-patches/R82.json",
+      "mode": "100644",
+      "bytes": 114033,
+      "gitBlob": "5c782b0137b560af6753ba42ed4dab767a508f05",
+      "publicPath": "data/translation-patches/R82.json"
+    },
+    {
+      "path": "data/translation-patches/R83.json",
+      "mode": "100644",
+      "bytes": 77979,
+      "gitBlob": "af9a12cb05a50166b8904e6ce67b62fc1940c7a0",
+      "publicPath": "data/translation-patches/R83.json"
+    },
+    {
+      "path": "data/translation-queue.json",
+      "mode": "100644",
+      "bytes": 135,
+      "gitBlob": "d12132b8344488dc051a35ff24285fd21db04601",
+      "publicPath": "history/legacy-release-snapshots/R260/data/translation-queue.json"
+    },
+    {
+      "path": "data/translation-reconciliation-r173.json",
+      "mode": "100644",
+      "bytes": 13781,
+      "gitBlob": "23f6ef3c5e6787c04c1da70aa9c48e96dbb00f1f",
+      "publicPath": "data/translation-reconciliation-r173.json"
+    },
+    {
+      "path": "data/translation-recovery/R260.json",
+      "mode": "100644",
+      "bytes": 26634,
+      "gitBlob": "fbb073694e89f52f37fa5cf9e416a8600d7bd925",
+      "publicPath": "history/legacy-release-snapshots/R260/data/translation-recovery/R260.json"
+    },
+    {
+      "path": "data/translation-staging/R203-wikisource-draft.json",
+      "mode": "100644",
+      "bytes": 39661,
+      "gitBlob": "b37660c7d875f299cdfa0a40a305abec6f269610",
+      "publicPath": "data/translation-staging/R203-wikisource-draft.json"
+    },
+    {
+      "path": "data/translation-staging/R204-wikisource-draft.json",
+      "mode": "100644",
+      "bytes": 41499,
+      "gitBlob": "d7c53342da2b7e24031c01a89687d9c1eb482ce5",
+      "publicPath": "data/translation-staging/R204-wikisource-draft.json"
+    },
+    {
+      "path": "data/translation-staging/R205-wikisource-draft.json",
+      "mode": "100644",
+      "bytes": 76069,
+      "gitBlob": "04cd0312a54ffcb678105c202396049bb03495bf",
+      "publicPath": "data/translation-staging/R205-wikisource-draft.json"
+    },
+    {
+      "path": "data/translation-staging/R206-sholmes-review.json",
+      "mode": "100644",
+      "bytes": 13751,
+      "gitBlob": "3193fde62d5ff3fc479ff5481823f26a33aca58c",
+      "publicPath": "data/translation-staging/R206-sholmes-review.json"
+    },
+    {
+      "path": "data/translation-staging/R207-bouchon-chapter01.json",
+      "mode": "100644",
+      "bytes": 70871,
+      "gitBlob": "d72b881ce80b1a51deaab56860938ed828870f76",
+      "publicPath": "data/translation-staging/R207-bouchon-chapter01.json"
+    },
+    {
+      "path": "data/translation-staging/R208-bouchon-chapter02.json",
+      "mode": "100644",
+      "bytes": 75750,
+      "gitBlob": "55f4de0a8e2be9f624fe84b8a89d05c5c72c3e3e",
+      "publicPath": "data/translation-staging/R208-bouchon-chapter02.json"
+    },
+    {
+      "path": "data/translation-staging/R209-bouchon-chapter03.json",
+      "mode": "100644",
+      "bytes": 72301,
+      "gitBlob": "a781e294e1ae20fab736d781abd263bfb068cea7",
+      "publicPath": "data/translation-staging/R209-bouchon-chapter03.json"
+    },
+    {
+      "path": "data/translation-staging/R210-bouchon-chapter04.json",
+      "mode": "100644",
+      "bytes": 61208,
+      "gitBlob": "e517626f116f8412c07cce18769a14e86da58696",
+      "publicPath": "data/translation-staging/R210-bouchon-chapter04.json"
+    },
+    {
+      "path": "data/translation-staging/R211-bouchon-chapter05.json",
+      "mode": "100644",
+      "bytes": 89054,
+      "gitBlob": "c8f4a5e6d43d435b55b555bc6c0dad1d26fe66a7",
+      "publicPath": "data/translation-staging/R211-bouchon-chapter05.json"
+    },
+    {
+      "path": "data/translation-staging/R212-bouchon-chapter06.json",
+      "mode": "100644",
+      "bytes": 92717,
+      "gitBlob": "57adfec2350113a4a97f489598d0535dd16ac42c",
+      "publicPath": "data/translation-staging/R212-bouchon-chapter06.json"
+    },
+    {
+      "path": "data/translation-staging/R213-bouchon-chapter07.json",
+      "mode": "100644",
+      "bytes": 70109,
+      "gitBlob": "489855eb256b623821976d775bde6ad3de656be1",
+      "publicPath": "data/translation-staging/R213-bouchon-chapter07.json"
+    },
+    {
+      "path": "data/translation-staging/R214-bouchon-chapter08.json",
+      "mode": "100644",
+      "bytes": 63585,
+      "gitBlob": "127b79f6c1f5907634bbf935885f452fe1ed6add",
+      "publicPath": "data/translation-staging/R214-bouchon-chapter08.json"
+    },
+    {
+      "path": "data/translation-staging/R215-bouchon-chapter09.json",
+      "mode": "100644",
+      "bytes": 72781,
+      "gitBlob": "37f639c43e51e607f37b34867634f39e3afe78a0",
+      "publicPath": "data/translation-staging/R215-bouchon-chapter09.json"
+    },
+    {
+      "path": "data/translation-staging/R216-bouchon-chapter10.json",
+      "mode": "100644",
+      "bytes": 57803,
+      "gitBlob": "9b2dbc9d10de66d91d08daa5dbe423cb4857ea88",
+      "publicPath": "data/translation-staging/R216-bouchon-chapter10.json"
+    },
+    {
+      "path": "data/translation-staging/R217-bouchon-chapter11.json",
+      "mode": "100644",
+      "bytes": 84609,
+      "gitBlob": "70f32b2bf9cec304ebe957691cc3a5ab7b98d92e",
+      "publicPath": "data/translation-staging/R217-bouchon-chapter11.json"
+    },
+    {
+      "path": "data/translation-staging/R218-bouchon-chapter12.json",
+      "mode": "100644",
+      "bytes": 58731,
+      "gitBlob": "53757227156050c08ebe95f6aec9da38fb91dbcd",
+      "publicPath": "data/translation-staging/R218-bouchon-chapter12.json"
+    },
+    {
+      "path": "data/translation-staging/R219-bouchon-chapter13.json",
+      "mode": "100644",
+      "bytes": 97218,
+      "gitBlob": "b9ba7cac03cf4332bc798fa80d91aa60095ef572",
+      "publicPath": "data/translation-staging/R219-bouchon-chapter13.json"
+    },
+    {
+      "path": "data/translation-staging/R219-bouchon-completion-manifest.json",
+      "mode": "100644",
+      "bytes": 14594,
+      "gitBlob": "8afa04f9d417c220a05f72fd2a1dd9b09d65625f",
+      "publicPath": "data/translation-staging/R219-bouchon-completion-manifest.json"
+    },
+    {
+      "path": "data/translation-staging/R220-cercueils-prologue-chapter01.json",
+      "mode": "100644",
+      "bytes": 56608,
+      "gitBlob": "668a74f84d5a161308e69a7cf24861e00d283845",
+      "publicPath": "data/translation-staging/R220-cercueils-prologue-chapter01.json"
+    },
+    {
+      "path": "data/translation-staging/R221-cercueils-chapter02.json",
+      "mode": "100644",
+      "bytes": 57830,
+      "gitBlob": "6c5a16387a44e814d357c4b7500a3f979115def6",
+      "publicPath": "data/translation-staging/R221-cercueils-chapter02.json"
+    },
+    {
+      "path": "data/translation-staging/R222-cercueils-chapter03.json",
+      "mode": "100644",
+      "bytes": 75000,
+      "gitBlob": "f346c18a647196fcf5442c91924ff05ab26c8eb1",
+      "publicPath": "data/translation-staging/R222-cercueils-chapter03.json"
+    },
+    {
+      "path": "data/translation-staging/R223-cercueils-chapter04.json",
+      "mode": "100644",
+      "bytes": 61245,
+      "gitBlob": "32fcc70be57f34466943908ae9f156b5ef200bdc",
+      "publicPath": "data/translation-staging/R223-cercueils-chapter04.json"
+    },
+    {
+      "path": "data/translation-staging/R224-cercueils-chapter05.json",
+      "mode": "100644",
+      "bytes": 80790,
+      "gitBlob": "fcb5e6a774db21c572e76ddd9dd8a62fbdd7b97b",
+      "publicPath": "data/translation-staging/R224-cercueils-chapter05.json"
+    },
+    {
+      "path": "data/translation-staging/R225-cercueils-chapter06.json",
+      "mode": "100644",
+      "bytes": 62210,
+      "gitBlob": "31c186e59ca2431a686dc535e258ae38c4337079",
+      "publicPath": "data/translation-staging/R225-cercueils-chapter06.json"
+    },
+    {
+      "path": "data/translation-staging/R226-cercueils-chapter07.json",
+      "mode": "100644",
+      "bytes": 48855,
+      "gitBlob": "6b5dad882fd037d5e1a39809c550c357f00d5bf3",
+      "publicPath": "data/translation-staging/R226-cercueils-chapter07.json"
+    },
+    {
+      "path": "data/translation-staging/R227-cercueils-chapter08.json",
+      "mode": "100644",
+      "bytes": 59465,
+      "gitBlob": "20e8694e2966630eecbd5cd14e9df86946fe3394",
+      "publicPath": "data/translation-staging/R227-cercueils-chapter08.json"
+    },
+    {
+      "path": "data/translation-staging/R228-cercueils-chapter09.json",
+      "mode": "100644",
+      "bytes": 43979,
+      "gitBlob": "aa04012d33f3dc8e1af8cdae9f68a100b8f1d74a",
+      "publicPath": "data/translation-staging/R228-cercueils-chapter09.json"
+    },
+    {
+      "path": "data/translation-staging/R229-cercueils-chapter10.json",
+      "mode": "100644",
+      "bytes": 59409,
+      "gitBlob": "e91daa65a1983dd0c3bb88da1a7857d25e22b54e",
+      "publicPath": "data/translation-staging/R229-cercueils-chapter10.json"
+    },
+    {
+      "path": "data/translation-staging/R230-cercueils-chapter11.json",
+      "mode": "100644",
+      "bytes": 66529,
+      "gitBlob": "970dd8c14a96650dc3244d5f0372e36b39ef2b12",
+      "publicPath": "data/translation-staging/R230-cercueils-chapter11.json"
+    },
+    {
+      "path": "data/translation-staging/R231-cercueils-chapter12.json",
+      "mode": "100644",
+      "bytes": 68382,
+      "gitBlob": "72dce02f77582133199d7a0f726100ecd3bb8278",
+      "publicPath": "data/translation-staging/R231-cercueils-chapter12.json"
+    },
+    {
+      "path": "data/translation-staging/R232-cercueils-chapter13.json",
+      "mode": "100644",
+      "bytes": 60659,
+      "gitBlob": "1f2aa7596be07fc047effbbe6d7e0f2c1ff2f732",
+      "publicPath": "data/translation-staging/R232-cercueils-chapter13.json"
+    },
+    {
+      "path": "data/translation-staging/R233-cercueils-chapter14.json",
+      "mode": "100644",
+      "bytes": 64211,
+      "gitBlob": "b9e85764c7ddb9814aacf604df22dce6500dd4eb",
+      "publicPath": "data/translation-staging/R233-cercueils-chapter14.json"
+    },
+    {
+      "path": "data/translation-staging/R234-cercueils-chapter15.json",
+      "mode": "100644",
+      "bytes": 82167,
+      "gitBlob": "fbad52c3d349ea88b9a22e609c8e503395d5bf30",
+      "publicPath": "data/translation-staging/R234-cercueils-chapter15.json"
+    },
+    {
+      "path": "data/translation-staging/R235-cercueils-chapter16.json",
+      "mode": "100644",
+      "bytes": 64188,
+      "gitBlob": "cabe3ff9c43c3b00bcffc5a00e91282b40d7fbea",
+      "publicPath": "data/translation-staging/R235-cercueils-chapter16.json"
+    },
+    {
+      "path": "data/translation-staging/R236-cercueils-chapter17.json",
+      "mode": "100644",
+      "bytes": 68606,
+      "gitBlob": "e4b79fb0dd6aabe619aa045ddf33149c94b1ff0e",
+      "publicPath": "data/translation-staging/R236-cercueils-chapter17.json"
+    },
+    {
+      "path": "data/translation-staging/R237-cercueils-chapter18.json",
+      "mode": "100644",
+      "bytes": 81411,
+      "gitBlob": "d0df84208e8447350f74994a120e655ae9fa00d8",
+      "publicPath": "data/translation-staging/R237-cercueils-chapter18.json"
+    },
+    {
+      "path": "data/visual-staging/README-EL.txt",
+      "mode": "100644",
+      "bytes": 489,
+      "gitBlob": "284d08417520533489a76515998cfda88b2999fd",
+      "publicPath": "data/visual-staging/README-EL.txt"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/3gab-back.webp",
+      "mode": "100644",
+      "bytes": 141610,
+      "gitBlob": "a72931f60705e7885a67ba92317bcabcbd491f4d",
+      "publicPath": "data/visual-staging/assets/covers/cases/3gab-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/3gar-back.webp",
+      "mode": "100644",
+      "bytes": 154688,
+      "gitBlob": "47f80bebfe46773a93191c83de79caa7662b5f6e",
+      "publicPath": "data/visual-staging/assets/covers/cases/3gar-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/3stu-back.webp",
+      "mode": "100644",
+      "bytes": 141774,
+      "gitBlob": "9344badf5a1c6c77139ff45730e2d0f0b46e80b6",
+      "publicPath": "data/visual-staging/assets/covers/cases/3stu-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/abbe-back.webp",
+      "mode": "100644",
+      "bytes": 138186,
+      "gitBlob": "b009707133d2d6992a94acfa0b97d8e180641368",
+      "publicPath": "data/visual-staging/assets/covers/cases/abbe-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/bery-back.webp",
+      "mode": "100644",
+      "bytes": 160566,
+      "gitBlob": "b0cd2be74fb74745cc4bd0e96bad709bff6662a7",
+      "publicPath": "data/visual-staging/assets/covers/cases/bery-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/blac-back.webp",
+      "mode": "100644",
+      "bytes": 150824,
+      "gitBlob": "730cde368477e78046797d612fd5edc773a9cf13",
+      "publicPath": "data/visual-staging/assets/covers/cases/blac-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/blan-back.webp",
+      "mode": "100644",
+      "bytes": 147624,
+      "gitBlob": "15ff0ce5e262687f80e140d415d3f534405eeccd",
+      "publicPath": "data/visual-staging/assets/covers/cases/blan-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/blue-back.webp",
+      "mode": "100644",
+      "bytes": 146826,
+      "gitBlob": "8754cd54270a4a51d725c5feaa2c0ba477cd18e6",
+      "publicPath": "data/visual-staging/assets/covers/cases/blue-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/bosc-back.webp",
+      "mode": "100644",
+      "bytes": 153246,
+      "gitBlob": "af69e5b9462878ef17de67a2773079177b8c1506",
+      "publicPath": "data/visual-staging/assets/covers/cases/bosc-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/bruc-back.webp",
+      "mode": "100644",
+      "bytes": 148712,
+      "gitBlob": "91ee538f7e0aa8b9c500fd9ae91c52b51ceed2df",
+      "publicPath": "data/visual-staging/assets/covers/cases/bruc-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/card-back.webp",
+      "mode": "100644",
+      "bytes": 154626,
+      "gitBlob": "209b958c569e5252ef8d99767f76697b2117a22a",
+      "publicPath": "data/visual-staging/assets/covers/cases/card-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/chas-back.webp",
+      "mode": "100644",
+      "bytes": 148888,
+      "gitBlob": "2bec1f84d55b477c6d47b58049117fa93e9b3ea0",
+      "publicPath": "data/visual-staging/assets/covers/cases/chas-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/copp-back.webp",
+      "mode": "100644",
+      "bytes": 155258,
+      "gitBlob": "977e259c6c5714908be58f87eff4b483f25c96c8",
+      "publicPath": "data/visual-staging/assets/covers/cases/copp-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/cree-back.webp",
+      "mode": "100644",
+      "bytes": 156278,
+      "gitBlob": "4d66e82cf6d552a81366a4e8025a874c69561629",
+      "publicPath": "data/visual-staging/assets/covers/cases/cree-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/croo-back.webp",
+      "mode": "100644",
+      "bytes": 142624,
+      "gitBlob": "792130c05d88a213e36d3e10d66be59d43df6dd8",
+      "publicPath": "data/visual-staging/assets/covers/cases/croo-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/danc-back.webp",
+      "mode": "100644",
+      "bytes": 146220,
+      "gitBlob": "a233071a9155b7c2c2fdf37d5d09417e10a4f79e",
+      "publicPath": "data/visual-staging/assets/covers/cases/danc-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/devi-back.webp",
+      "mode": "100644",
+      "bytes": 149894,
+      "gitBlob": "c6d303afb0b732b951fbee77827f42c625dc4636",
+      "publicPath": "data/visual-staging/assets/covers/cases/devi-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/dyin-back.webp",
+      "mode": "100644",
+      "bytes": 159392,
+      "gitBlob": "07f789f17e73b245bf2e9d22743c40736146a921",
+      "publicPath": "data/visual-staging/assets/covers/cases/dyin-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/empt-back.webp",
+      "mode": "100644",
+      "bytes": 140020,
+      "gitBlob": "0ad697fa1232e31d18721c06cbd575d7b0f923f1",
+      "publicPath": "data/visual-staging/assets/covers/cases/empt-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/engr-back.webp",
+      "mode": "100644",
+      "bytes": 157034,
+      "gitBlob": "396d7f42f9d319320983e4e22e8b9f0a8c241f66",
+      "publicPath": "data/visual-staging/assets/covers/cases/engr-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/fina-back.webp",
+      "mode": "100644",
+      "bytes": 148608,
+      "gitBlob": "08e178ad90caba07156790483d55735ab23c5e81",
+      "publicPath": "data/visual-staging/assets/covers/cases/fina-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/five-back.webp",
+      "mode": "100644",
+      "bytes": 159918,
+      "gitBlob": "8afeaf84f2242f606953ae82ae41d8b42e64d1c4",
+      "publicPath": "data/visual-staging/assets/covers/cases/five-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/glor-back.webp",
+      "mode": "100644",
+      "bytes": 152940,
+      "gitBlob": "2ab2e76ae33d246f8a8820fe4deaf6551ed9ba08",
+      "publicPath": "data/visual-staging/assets/covers/cases/glor-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/gold-back.webp",
+      "mode": "100644",
+      "bytes": 145282,
+      "gitBlob": "5d96840fb8eabefd00828d0e00fb290a0121d0e6",
+      "publicPath": "data/visual-staging/assets/covers/cases/gold-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/gree-back.webp",
+      "mode": "100644",
+      "bytes": 149408,
+      "gitBlob": "0814c5e3ef8667d6374256ec6fe631fe2ac36071",
+      "publicPath": "data/visual-staging/assets/covers/cases/gree-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/houn-back.webp",
+      "mode": "100644",
+      "bytes": 160710,
+      "gitBlob": "c13f7d022baff4f30731e7edb5e3a796231b0510",
+      "publicPath": "data/visual-staging/assets/covers/cases/houn-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/iden-back.webp",
+      "mode": "100644",
+      "bytes": 151342,
+      "gitBlob": "806f7cf327a27c48db1d784fad25ba5f70d06986",
+      "publicPath": "data/visual-staging/assets/covers/cases/iden-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/illu-back.webp",
+      "mode": "100644",
+      "bytes": 151604,
+      "gitBlob": "ca9d4d9cef27762b015b5f6f0c63534837f22e13",
+      "publicPath": "data/visual-staging/assets/covers/cases/illu-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/lady-back.webp",
+      "mode": "100644",
+      "bytes": 151874,
+      "gitBlob": "ac1b2bab6c3e15b2f0d7daf0cae7a9e4fdf5396a",
+      "publicPath": "data/visual-staging/assets/covers/cases/lady-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/last-back.webp",
+      "mode": "100644",
+      "bytes": 156910,
+      "gitBlob": "12fa69a948de12dbd1de37875375e6604c95a61c",
+      "publicPath": "data/visual-staging/assets/covers/cases/last-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/lion-back.webp",
+      "mode": "100644",
+      "bytes": 153126,
+      "gitBlob": "260cf13f5b58bac10bf1a7139c2ebfe4570f9a26",
+      "publicPath": "data/visual-staging/assets/covers/cases/lion-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/maza-back.webp",
+      "mode": "100644",
+      "bytes": 160320,
+      "gitBlob": "fb8ad113021bd4ffe7355f05b88b25dea4eacb5e",
+      "publicPath": "data/visual-staging/assets/covers/cases/maza-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/miss-back.webp",
+      "mode": "100644",
+      "bytes": 159712,
+      "gitBlob": "8661ad479ddf3e0a57d27dc68ac45d22550a1b74",
+      "publicPath": "data/visual-staging/assets/covers/cases/miss-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/musg-back.webp",
+      "mode": "100644",
+      "bytes": 151514,
+      "gitBlob": "1761a1cd5590f7f0f74ee2c7b363f1b8ac165e8f",
+      "publicPath": "data/visual-staging/assets/covers/cases/musg-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/nava-back.webp",
+      "mode": "100644",
+      "bytes": 160452,
+      "gitBlob": "7c270d08d62826592766be694542356f82c1ee68",
+      "publicPath": "data/visual-staging/assets/covers/cases/nava-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/nobl-back.webp",
+      "mode": "100644",
+      "bytes": 148638,
+      "gitBlob": "85931f48b3f762ba43292c1bdfbff2651b086578",
+      "publicPath": "data/visual-staging/assets/covers/cases/nobl-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/norw-back.webp",
+      "mode": "100644",
+      "bytes": 153690,
+      "gitBlob": "a03948b77cdb7aea612952f96d3edbe333ac93f1",
+      "publicPath": "data/visual-staging/assets/covers/cases/norw-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/prio-back.webp",
+      "mode": "100644",
+      "bytes": 149282,
+      "gitBlob": "299cb6ff16b250bfad73799a4d0d4c7aa80b65b1",
+      "publicPath": "data/visual-staging/assets/covers/cases/prio-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/redc-back.webp",
+      "mode": "100644",
+      "bytes": 152946,
+      "gitBlob": "b9e14c5c79df647ab6778a0d7338026c2769208f",
+      "publicPath": "data/visual-staging/assets/covers/cases/redc-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/redh-back.webp",
+      "mode": "100644",
+      "bytes": 166930,
+      "gitBlob": "f0a78b14d48db011977501e5206f21b3d10b2b4f",
+      "publicPath": "data/visual-staging/assets/covers/cases/redh-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/reig-back.webp",
+      "mode": "100644",
+      "bytes": 144682,
+      "gitBlob": "31f6561f44daa2698a6a6c82bbbd2e38625f0230",
+      "publicPath": "data/visual-staging/assets/covers/cases/reig-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/resi-back.webp",
+      "mode": "100644",
+      "bytes": 156440,
+      "gitBlob": "a1edceca59c8c83afeb729d6accafe0b6c897c3f",
+      "publicPath": "data/visual-staging/assets/covers/cases/resi-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/reti-back.webp",
+      "mode": "100644",
+      "bytes": 159188,
+      "gitBlob": "ccc7f2a13a8eba5195c963f5f6017bb135908531",
+      "publicPath": "data/visual-staging/assets/covers/cases/reti-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/scan-back.webp",
+      "mode": "100644",
+      "bytes": 149126,
+      "gitBlob": "fbadd09ec0ddfd2d38872de20040cdc40e61582d",
+      "publicPath": "data/visual-staging/assets/covers/cases/scan-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/seco-back.webp",
+      "mode": "100644",
+      "bytes": 147916,
+      "gitBlob": "8d1e8f470ea0ea743514877e895f00f78808ced6",
+      "publicPath": "data/visual-staging/assets/covers/cases/seco-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/shos-back.webp",
+      "mode": "100644",
+      "bytes": 151970,
+      "gitBlob": "13878666929b8afa5ba16bef89d7cdf652321776",
+      "publicPath": "data/visual-staging/assets/covers/cases/shos-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/sign-back.webp",
+      "mode": "100644",
+      "bytes": 145904,
+      "gitBlob": "d14e5e8844960adda3a5fd6d5d7d0c0091969342",
+      "publicPath": "data/visual-staging/assets/covers/cases/sign-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/silv-back.webp",
+      "mode": "100644",
+      "bytes": 143434,
+      "gitBlob": "16015c71ade698a4bbf45f762ed53249b7e96f1f",
+      "publicPath": "data/visual-staging/assets/covers/cases/silv-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/sixn-back.webp",
+      "mode": "100644",
+      "bytes": 166880,
+      "gitBlob": "d66304a4f9c9781bf50bfc0fc0a008dc4e2fbd31",
+      "publicPath": "data/visual-staging/assets/covers/cases/sixn-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/soli-back.webp",
+      "mode": "100644",
+      "bytes": 161136,
+      "gitBlob": "3e586097e17190c946c5bfa3b4ed0b4529bb0e5b",
+      "publicPath": "data/visual-staging/assets/covers/cases/soli-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/spec-back.webp",
+      "mode": "100644",
+      "bytes": 143248,
+      "gitBlob": "cfa88186a9797e444db22780dbb3d8a5d647e16d",
+      "publicPath": "data/visual-staging/assets/covers/cases/spec-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/stoc-back.webp",
+      "mode": "100644",
+      "bytes": 159118,
+      "gitBlob": "ca2a49c85a5b1a16411990053fbd4f8cdda6fea6",
+      "publicPath": "data/visual-staging/assets/covers/cases/stoc-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/stud-back.webp",
+      "mode": "100644",
+      "bytes": 156160,
+      "gitBlob": "16a3c35369e1e55d08ad12ee6bae82ad6bd69532",
+      "publicPath": "data/visual-staging/assets/covers/cases/stud-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/suss-back.webp",
+      "mode": "100644",
+      "bytes": 146406,
+      "gitBlob": "6c050ee4023d13a0b9c630ed40098ed0a65d99bd",
+      "publicPath": "data/visual-staging/assets/covers/cases/suss-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/thor-back.webp",
+      "mode": "100644",
+      "bytes": 156442,
+      "gitBlob": "5a0c6847fc919fa2afc5642c6570ab9afc84fc78",
+      "publicPath": "data/visual-staging/assets/covers/cases/thor-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/twis-back.webp",
+      "mode": "100644",
+      "bytes": 156286,
+      "gitBlob": "2e4d174ca4af607f0d4f8eea425cecb7fdf75211",
+      "publicPath": "data/visual-staging/assets/covers/cases/twis-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/vall-back.webp",
+      "mode": "100644",
+      "bytes": 150874,
+      "gitBlob": "13e1a2ef0c1117fb4be69e5bd483954ed825fabd",
+      "publicPath": "data/visual-staging/assets/covers/cases/vall-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/veil-back.webp",
+      "mode": "100644",
+      "bytes": 147192,
+      "gitBlob": "53464f517080bb516b036467976a1971652f7710",
+      "publicPath": "data/visual-staging/assets/covers/cases/veil-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/wist-back.webp",
+      "mode": "100644",
+      "bytes": 153310,
+      "gitBlob": "22b30ebb12a537ae92bb8e5d03fd0aa2ea783dc4",
+      "publicPath": "data/visual-staging/assets/covers/cases/wist-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/yell-back.webp",
+      "mode": "100644",
+      "bytes": 151442,
+      "gitBlob": "e4e7a928ed51e178e3fdc2bf88c221f3f56a9c72",
+      "publicPath": "data/visual-staging/assets/covers/cases/yell-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/hugo/bug-jargal-back.webp",
+      "mode": "100644",
+      "bytes": 172486,
+      "gitBlob": "88ebd2aa7cc34fe1336e2b7a26e6cec101bb8a3c",
+      "publicPath": "data/visual-staging/assets/covers/hugo/bug-jargal-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/hugo/claude-gueux-back.webp",
+      "mode": "100644",
+      "bytes": 145268,
+      "gitBlob": "6c414508e2928b1564268b7c1627277513a8d11c",
+      "publicPath": "data/visual-staging/assets/covers/hugo/claude-gueux-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/hugo/dernier-jour-back.webp",
+      "mode": "100644",
+      "bytes": 160784,
+      "gitBlob": "e208019ad6cb3cb08f7f8b2833e64bd3cc4aac46",
+      "publicPath": "data/visual-staging/assets/covers/hugo/dernier-jour-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/hugo/han-islande-back.webp",
+      "mode": "100644",
+      "bytes": 162432,
+      "gitBlob": "eaf93f32d91c1419fcca420559ca188bb57efbd9",
+      "publicPath": "data/visual-staging/assets/covers/hugo/han-islande-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/hugo/homme-rit-back.webp",
+      "mode": "100644",
+      "bytes": 170450,
+      "gitBlob": "534f2051d14293de58b1d5965139e2b556635aeb",
+      "publicPath": "data/visual-staging/assets/covers/hugo/homme-rit-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/hugo/miserables-1-back.webp",
+      "mode": "100644",
+      "bytes": 171136,
+      "gitBlob": "44639e9e60b9ee8a82abd94245d66bb336b9cee2",
+      "publicPath": "data/visual-staging/assets/covers/hugo/miserables-1-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/hugo/miserables-2-back.webp",
+      "mode": "100644",
+      "bytes": 155126,
+      "gitBlob": "a2ecf09d96e849e9ee1fb9f4503f9ec35c184233",
+      "publicPath": "data/visual-staging/assets/covers/hugo/miserables-2-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/hugo/miserables-3-back.webp",
+      "mode": "100644",
+      "bytes": 160670,
+      "gitBlob": "4a57ad0e691b9bf50a5ae10b5ba196d9bc7cce06",
+      "publicPath": "data/visual-staging/assets/covers/hugo/miserables-3-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/hugo/miserables-4-back.webp",
+      "mode": "100644",
+      "bytes": 175476,
+      "gitBlob": "ed91349c6c8334863af78505780bacec1ca90de8",
+      "publicPath": "data/visual-staging/assets/covers/hugo/miserables-4-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/hugo/miserables-5-back.webp",
+      "mode": "100644",
+      "bytes": 167392,
+      "gitBlob": "22470947a1cc299e899428aa1ff809abb111124e",
+      "publicPath": "data/visual-staging/assets/covers/hugo/miserables-5-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/hugo/notre-dame-back.webp",
+      "mode": "100644",
+      "bytes": 168752,
+      "gitBlob": "04221298c513a23639732d21256d873f9956608e",
+      "publicPath": "data/visual-staging/assets/covers/hugo/notre-dame-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/hugo/quatrevingt-back.webp",
+      "mode": "100644",
+      "bytes": 160808,
+      "gitBlob": "0a249b87f5c32813512dffb7a4ae37ebb55582c9",
+      "publicPath": "data/visual-staging/assets/covers/hugo/quatrevingt-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/hugo/travailleurs-back.webp",
+      "mode": "100644",
+      "bytes": 159478,
+      "gitBlob": "d794b09d9f86159b0d762f6068f0a0597c7409a6",
+      "publicPath": "data/visual-staging/assets/covers/hugo/travailleurs-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/verne/archipel-en-feu-back.webp",
+      "mode": "100644",
+      "bytes": 174594,
+      "gitBlob": "0ea25fbc405ef923c6e425bbbd13df5e990a160b",
+      "publicPath": "data/visual-staging/assets/covers/verne/archipel-en-feu-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/verne/centre-de-la-terre-back.webp",
+      "mode": "100644",
+      "bytes": 162674,
+      "gitBlob": "e3eac7218c1fbbc2e7851cde6b165d7e248fb929",
+      "publicPath": "data/visual-staging/assets/covers/verne/centre-de-la-terre-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/verne/chateau-des-carpathes-back.webp",
+      "mode": "100644",
+      "bytes": 169626,
+      "gitBlob": "0e3387a3f5579b409cf47ee337bc0fbe4ade5eb6",
+      "publicPath": "data/visual-staging/assets/covers/verne/chateau-des-carpathes-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/verne/cinq-semaines-back.webp",
+      "mode": "100644",
+      "bytes": 170830,
+      "gitBlob": "405c55e7b4dc5cadd947af50a766e1e6b1e5f9e0",
+      "publicPath": "data/visual-staging/assets/covers/verne/cinq-semaines-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/verne/de-la-terre-a-la-lune-back.webp",
+      "mode": "100644",
+      "bytes": 166572,
+      "gitBlob": "6d4e7a1b7e124673b5000f13d1c978fac6076cad",
+      "publicPath": "data/visual-staging/assets/covers/verne/de-la-terre-a-la-lune-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/verne/frritt-flacc-back.webp",
+      "mode": "100644",
+      "bytes": 159782,
+      "gitBlob": "c553f0f4fa49bfd37f43006b94d081c1321ad3a9",
+      "publicPath": "data/visual-staging/assets/covers/verne/frritt-flacc-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/verne/tour-du-monde-back.webp",
+      "mode": "100644",
+      "bytes": 173100,
+      "gitBlob": "8fe02d4ec21a229c22b7462ee74c6822405bf951",
+      "publicPath": "data/visual-staging/assets/covers/verne/tour-du-monde-back.webp"
+    },
+    {
+      "path": "data/visual-staging/assets/covers/verne/vingt-mille-lieues-back.webp",
+      "mode": "100644",
+      "bytes": 168118,
+      "gitBlob": "990e594e5e4e0bc97a2c17b20e85bbe756e9f081",
+      "publicPath": "data/visual-staging/assets/covers/verne/vingt-mille-lieues-back.webp"
+    },
+    {
+      "path": "data/visual-staging/import_visual_covers.py",
+      "mode": "100644",
+      "bytes": 6499,
+      "gitBlob": "52e9319fde91b10e0ec8e7f2665ac6afa8f3cd56",
+      "publicPath": "data/visual-staging/import_visual_covers.py"
+    },
+    {
+      "path": "data/visual-staging/manifest.json",
+      "mode": "100644",
+      "bytes": 184420,
+      "gitBlob": "845788a814e0dd65adcac3001baeae6885860a0b",
+      "publicPath": "data/visual-staging/manifest.json"
+    },
+    {
+      "path": "data/visual-staging/pass14-checkpoint.json",
+      "mode": "100644",
+      "bytes": 2256,
+      "gitBlob": "2eb601542b32351ea605438cff3f5fee685f9418",
+      "publicPath": "data/visual-staging/pass14-checkpoint.json"
+    },
+    {
+      "path": "data/visual-staging/pass15-checkpoint.json",
+      "mode": "100644",
+      "bytes": 2138,
+      "gitBlob": "4d508e0d1136614e26d5fc7a2313e71254192130",
+      "publicPath": "data/visual-staging/pass15-checkpoint.json"
+    },
+    {
+      "path": "data/visual-staging/pass16-checkpoint.json",
+      "mode": "100644",
+      "bytes": 2611,
+      "gitBlob": "f7aab52549665d8d546145de63417dcce5575d3a",
+      "publicPath": "data/visual-staging/pass16-checkpoint.json"
+    },
+    {
+      "path": "data/visual-staging/pass17-checkpoint.json",
+      "mode": "100644",
+      "bytes": 1632,
+      "gitBlob": "cb64dd135ae910fc907e229616d2cb34210a6143",
+      "publicPath": "data/visual-staging/pass17-checkpoint.json"
+    },
+    {
+      "path": "data/visual-staging/pass18-checkpoint.json",
+      "mode": "100644",
+      "bytes": 1275,
+      "gitBlob": "3820bde1de655d4a09b6a35f430fd142dfed839e",
+      "publicPath": "data/visual-staging/pass18-checkpoint.json"
+    },
+    {
+      "path": "docs/BUILD-EL.md",
+      "mode": "100644",
+      "bytes": 3855,
+      "gitBlob": "d8b83d150763f4e2a2faf8cc97e5edc1ccab8cfa",
+      "publicPath": "history/legacy-release-snapshots/R260/docs/BUILD-EL.md"
+    },
+    {
+      "path": "docs/CORPUS-R80.md",
+      "mode": "100644",
+      "bytes": 982,
+      "gitBlob": "2bd2008e191ef8b1efeb9e9b9c76fe6a34a57849",
+      "publicPath": "docs/CORPUS-R80.md"
+    },
+    {
+      "path": "docs/GS-APP-LABS-FAQ.md",
+      "mode": "100644",
+      "bytes": 1031,
+      "gitBlob": "48da8bde207fb9fd84daefc2217d4ebf8e36e58f",
+      "publicPath": "docs/GS-APP-LABS-FAQ.md"
+    },
+    {
+      "path": "docs/HANDOFF-EL.md",
+      "mode": "100644",
+      "bytes": 15677,
+      "gitBlob": "3808cacf7160dae1c8e4b79ac47ad0468540d2b6",
+      "publicPath": "docs/HANDOFF-EL.md"
+    },
+    {
+      "path": "docs/MIGRATION-EL.md",
+      "mode": "100644",
+      "bytes": 2877,
+      "gitBlob": "2498f84528f9f3983906044724aed2db02015c53",
+      "publicPath": "docs/MIGRATION-EL.md"
+    },
+    {
+      "path": "docs/PGK-BOOK-EDITORIAL-CONTRACT-EL.md",
+      "mode": "100644",
+      "bytes": 3177,
+      "gitBlob": "f9e981a59072d21c2671df0fbade1b316b8fd1eb",
+      "publicPath": "history/legacy-private-snapshot/docs/PGK-BOOK-EDITORIAL-CONTRACT-EL.md"
+    },
+    {
+      "path": "docs/PRODUCT-EL.md",
+      "mode": "100644",
+      "bytes": 666,
+      "gitBlob": "8d6b01eb04220c5ee421e53ef47aaee6de768736",
+      "publicPath": "history/legacy-private-snapshot/docs/PRODUCT-EL.md"
+    },
+    {
+      "path": "docs/PRODUCT-EN.md",
+      "mode": "100644",
+      "bytes": 416,
+      "gitBlob": "a13dd0219d78bc10e27660bd89c3137a06584b8f",
+      "publicPath": "history/legacy-private-snapshot/docs/PRODUCT-EN.md"
+    },
+    {
+      "path": "docs/PROPOSALS-EL.md",
+      "mode": "100644",
+      "bytes": 4229,
+      "gitBlob": "08cfd6ffe2aa4b46684e88cd3ff0ea25f2518405",
+      "publicPath": "docs/PROPOSALS-EL.md"
+    },
+    {
+      "path": "docs/RELEASE-0.8.0-BETA.md",
+      "mode": "100644",
+      "bytes": 806,
+      "gitBlob": "ea9fc458f246de398b617e690bf41b4d43afda34",
+      "publicPath": "docs/RELEASE-0.8.0-BETA.md"
+    },
+    {
+      "path": "docs/SHOWCASE.md",
+      "mode": "100644",
+      "bytes": 4985,
+      "gitBlob": "c614140149d6ca4fce1e7c2b182a16191dc9af8c",
+      "publicPath": "docs/SHOWCASE.md"
+    },
+    {
+      "path": "docs/TRANSLATION-WORKFLOW-EL.md",
+      "mode": "100644",
+      "bytes": 8900,
+      "gitBlob": "3d57f59a1c3089fd85f706a568fa73a9cbcbc8ad",
+      "publicPath": "docs/TRANSLATION-WORKFLOW-EL.md"
+    },
+    {
+      "path": "docs/USER-GUIDE-EL.md",
+      "mode": "100644",
+      "bytes": 2496,
+      "gitBlob": "9a386df13cc16d1c9e4880c0b46fc4a86f67ab96",
+      "publicPath": "docs/USER-GUIDE-EL.md"
+    },
+    {
+      "path": "docs/WEBP-REPORT.json",
+      "mode": "100644",
+      "bytes": 2112,
+      "gitBlob": "f826299916544635bfd5ff2d9a5aae94370dc5a9",
+      "publicPath": "docs/WEBP-REPORT.json"
+    },
+    {
+      "path": "docs/banner-dark.svg",
+      "mode": "100644",
+      "bytes": 2201,
+      "gitBlob": "c134c06b3fe6380c3bad16a751033d845d37d457",
+      "publicPath": "docs/banner-dark.svg"
+    },
+    {
+      "path": "docs/banner-light.svg",
+      "mode": "100644",
+      "bytes": 2201,
+      "gitBlob": "6a4034bd6105fcb6fc1520a46993fa1c986b2130",
+      "publicPath": "docs/banner-light.svg"
+    },
+    {
+      "path": "docs/features-dark.svg",
+      "mode": "100644",
+      "bytes": 1224,
+      "gitBlob": "779e404db3a15d8307fad848b3f26f5b40cc9808",
+      "publicPath": "history/legacy-private-snapshot/docs/features-dark.svg"
+    },
+    {
+      "path": "docs/features-light.svg",
+      "mode": "100644",
+      "bytes": 1224,
+      "gitBlob": "ab6ce16a019e084c7d20b0c983f94e703b11fa4d",
+      "publicPath": "history/legacy-private-snapshot/docs/features-light.svg"
+    },
+    {
+      "path": "docs/gs-applabs-banner.svg",
+      "mode": "100644",
+      "bytes": 2201,
+      "gitBlob": "c134c06b3fe6380c3bad16a751033d845d37d457",
+      "publicPath": "docs/gs-applabs-banner.svg"
+    },
+    {
+      "path": "docs/product-snapshots/00-welcome.png",
+      "mode": "100644",
+      "bytes": 82695,
+      "gitBlob": "f6890fce3713b53b9e7be76814cce878cf4177b1",
+      "publicPath": "docs/product-snapshots/00-welcome.png"
+    },
+    {
+      "path": "docs/product-snapshots/00-welcome.webp",
+      "mode": "100644",
+      "bytes": 36436,
+      "gitBlob": "683558e32705712c5e9b1a75e3e83bd2287324db",
+      "publicPath": "docs/product-snapshots/00-welcome.webp"
+    },
+    {
+      "path": "docs/product-snapshots/01-Ιβουάρ.png",
+      "mode": "100644",
+      "bytes": 167583,
+      "gitBlob": "c4c98246b4431931db34f85e37c62a19d2d5494b",
+      "publicPath": "docs/product-snapshots/01-Ιβουάρ.png"
+    },
+    {
+      "path": "docs/product-snapshots/01-Ιβουάρ.webp",
+      "mode": "100644",
+      "bytes": 89878,
+      "gitBlob": "5652bfe24c671a97dea536d96ef51606432859c6",
+      "publicPath": "docs/product-snapshots/01-Ιβουάρ.webp"
+    },
+    {
+      "path": "docs/product-snapshots/02-Σκοτεινό.png",
+      "mode": "100644",
+      "bytes": 168831,
+      "gitBlob": "62c34edafa880100191f804acbdbaf81102bbdaa",
+      "publicPath": "docs/product-snapshots/02-Σκοτεινό.png"
+    },
+    {
+      "path": "docs/product-snapshots/02-Σκοτεινό.webp",
+      "mode": "100644",
+      "bytes": 81706,
+      "gitBlob": "6869275964de53bb9f99c2e8feeea227531b4732",
+      "publicPath": "docs/product-snapshots/02-Σκοτεινό.webp"
+    },
+    {
+      "path": "docs/product-snapshots/03-Περγαμηνή.png",
+      "mode": "100644",
+      "bytes": 167582,
+      "gitBlob": "4072f208c858035f0d891e5392d4e7a0d45e4470",
+      "publicPath": "docs/product-snapshots/03-Περγαμηνή.png"
+    },
+    {
+      "path": "docs/product-snapshots/03-Περγαμηνή.webp",
+      "mode": "100644",
+      "bytes": 85274,
+      "gitBlob": "4a55d19001e3c78ce715f994c8c135a1951c5f1a",
+      "publicPath": "docs/product-snapshots/03-Περγαμηνή.webp"
+    },
+    {
+      "path": "docs/product-snapshots/04-Μεσάνυχτα.png",
+      "mode": "100644",
+      "bytes": 169439,
+      "gitBlob": "5c55b527fc0d748294172efc673c136c5d5a5284",
+      "publicPath": "docs/product-snapshots/04-Μεσάνυχτα.png"
+    },
+    {
+      "path": "docs/product-snapshots/04-Μεσάνυχτα.webp",
+      "mode": "100644",
+      "bytes": 85492,
+      "gitBlob": "ddf02e6775fce4d2e037fbb5eac10026a135729e",
+      "publicPath": "docs/product-snapshots/04-Μεσάνυχτα.webp"
+    },
+    {
+      "path": "docs/product-snapshots/05-Δάσος.png",
+      "mode": "100644",
+      "bytes": 168946,
+      "gitBlob": "161b4448ecc43bdc7046a82b7462e6d7eef649c8",
+      "publicPath": "docs/product-snapshots/05-Δάσος.png"
+    },
+    {
+      "path": "docs/product-snapshots/05-Δάσος.webp",
+      "mode": "100644",
+      "bytes": 83356,
+      "gitBlob": "39fe938dadc421728255c7122579b505a1f02d4c",
+      "publicPath": "docs/product-snapshots/05-Δάσος.webp"
+    },
+    {
+      "path": "docs/product-snapshots/06-Αντίθεση.png",
+      "mode": "100644",
+      "bytes": 167651,
+      "gitBlob": "ef06f7fd2869d918e66a26db36f0cb91191849c3",
+      "publicPath": "docs/product-snapshots/06-Αντίθεση.png"
+    },
+    {
+      "path": "docs/product-snapshots/06-Αντίθεση.webp",
+      "mode": "100644",
+      "bytes": 79018,
+      "gitBlob": "e486c649ecbdb023e7a5db290b670d6c2c81317f",
+      "publicPath": "docs/product-snapshots/06-Αντίθεση.webp"
+    },
+    {
+      "path": "docs/product-snapshots/07-filters-list.png",
+      "mode": "100644",
+      "bytes": 141894,
+      "gitBlob": "1afb6ff0a738223a1db36885d1a48ac8b3a3b940",
+      "publicPath": "docs/product-snapshots/07-filters-list.png"
+    },
+    {
+      "path": "docs/product-snapshots/07-filters-list.webp",
+      "mode": "100644",
+      "bytes": 63708,
+      "gitBlob": "1a4586c18ef7615e0b66101c8f84b3ba2ba6a687",
+      "publicPath": "docs/product-snapshots/07-filters-list.webp"
+    },
+    {
+      "path": "docs/product-snapshots/08-narrow.png",
+      "mode": "100644",
+      "bytes": 112727,
+      "gitBlob": "cdd10987d844803f439937b08e292296e16f85df",
+      "publicPath": "docs/product-snapshots/08-narrow.png"
+    },
+    {
+      "path": "docs/product-snapshots/08-narrow.webp",
+      "mode": "100644",
+      "bytes": 51582,
+      "gitBlob": "32c3d6c784653d8979e52c637ad3d00c7f4a68b2",
+      "publicPath": "docs/product-snapshots/08-narrow.webp"
+    },
+    {
+      "path": "docs/product-snapshots/09-resume.png",
+      "mode": "100644",
+      "bytes": 85039,
+      "gitBlob": "b5fe0f530da01b7b7e0d00fe29e613470d292200",
+      "publicPath": "docs/product-snapshots/09-resume.png"
+    },
+    {
+      "path": "docs/product-snapshots/09-resume.webp",
+      "mode": "100644",
+      "bytes": 37366,
+      "gitBlob": "d81e46eaac7446406a9b1e86b840df165ece0015",
+      "publicPath": "docs/product-snapshots/09-resume.webp"
+    },
+    {
+      "path": "docs/product-snapshots/README.md",
+      "mode": "100644",
+      "bytes": 1012,
+      "gitBlob": "2a86568cd379448ddd9c46f28aaa7253a63f495a",
+      "publicPath": "docs/product-snapshots/README.md"
+    },
+    {
+      "path": "docs/screenshot-dark.png",
+      "mode": "100644",
+      "bytes": 214343,
+      "gitBlob": "06d8f99af4655a8d717e4964ef83f9685f65b92f",
+      "publicPath": "docs/screenshot-dark.png"
+    },
+    {
+      "path": "docs/screenshot-ivory.png",
+      "mode": "100644",
+      "bytes": 212920,
+      "gitBlob": "546c3f56a4c17d8f7e3192e447781ee8cc52052c",
+      "publicPath": "docs/screenshot-ivory.png"
+    },
+    {
+      "path": "history/CHECKPOINT.md",
+      "mode": "100644",
+      "bytes": 634,
+      "gitBlob": "57f35344ae239a5ad777abc4793891c523016ebc",
+      "publicPath": "history/CHECKPOINT.md"
+    },
+    {
+      "path": "history/README-R75.md",
+      "mode": "100644",
+      "bytes": 3028,
+      "gitBlob": "5bfa9f1314c8cb9e5ffedeaa37975808d3f77146",
+      "publicPath": "history/README-R75.md"
+    },
+    {
+      "path": "history/README.md",
+      "mode": "100644",
+      "bytes": 774,
+      "gitBlob": "243b9e1ae24722cb7030d0da2844ae096ed8bc26",
+      "publicPath": "history/README.md"
+    },
+    {
+      "path": "history/SOURCE-MANIFEST.json",
+      "mode": "100644",
+      "bytes": 75820,
+      "gitBlob": "9a83f959fa3f190213f1f6827159d5bc68da75c0",
+      "publicPath": "history/SOURCE-MANIFEST.json"
+    },
+    {
+      "path": "history/edition-audit.json",
+      "mode": "100644",
+      "bytes": 81642,
+      "gitBlob": "30aa087f6ca20a8185907277a3e9ded7d5862901",
+      "publicPath": "history/edition-audit.json"
+    },
+    {
+      "path": "history/legacy-go/PGK_0.8.0_Working_Installer.iss",
+      "mode": "100644",
+      "bytes": 1427,
+      "gitBlob": "2697723c97ca59f2fe5b7e0d7287aac986bdb1d0",
+      "publicPath": "history/legacy-go/PGK_0.8.0_Working_Installer.iss"
+    },
+    {
+      "path": "history/legacy-go/build-windows.ps1",
+      "mode": "100644",
+      "bytes": 449,
+      "gitBlob": "ad7b114c7781902ec6df3457bf6677f414868468",
+      "publicPath": "history/legacy-go/build-windows.ps1"
+    },
+    {
+      "path": "history/legacy-go/go.mod",
+      "mode": "100644",
+      "bytes": 48,
+      "gitBlob": "adc11ede9acb448bc2d65fedef068def45b665d6",
+      "publicPath": "history/legacy-go/go.mod"
+    },
+    {
+      "path": "history/legacy-go/main.go",
+      "mode": "100644",
+      "bytes": 4900,
+      "gitBlob": "f97e1bdb62432f839e302121217bdb65b10fda63",
+      "publicPath": "history/legacy-go/main.go"
+    },
+    {
+      "path": "history/legacy-go/pack_site.py",
+      "mode": "100644",
+      "bytes": 1208,
+      "gitBlob": "f24344e0dc48e13cd36774f049ffacaa5b218f1a",
+      "publicPath": "history/legacy-go/pack_site.py"
+    },
+    {
+      "path": "history/opsis-ui/pgk-ci/QA-R68.md",
+      "mode": "100644",
+      "bytes": 184,
+      "gitBlob": "fd300c4687c9ca9ba72be580efd1635641cd3724",
+      "publicPath": "history/opsis-ui/pgk-ci/QA-R68.md"
+    },
+    {
+      "path": "history/opsis-ui/pgk-ci/R67.b64",
+      "mode": "100644",
+      "bytes": 105784,
+      "gitBlob": "58562d93a8cf89d171cee83ba7e3c5dd4e774631",
+      "publicPath": "history/opsis-ui/pgk-ci/R67.b64"
+    },
+    {
+      "path": "history/opsis-ui/pgk-ci/R68-fixture.b64",
+      "mode": "100644",
+      "bytes": 181516,
+      "gitBlob": "a366f344e665a814ab32f0dfbd30b39d8d25062d",
+      "publicPath": "history/opsis-ui/pgk-ci/R68-fixture.b64"
+    },
+    {
+      "path": "history/opsis-ui/pgk-ci/README.md",
+      "mode": "100644",
+      "bytes": 186,
+      "gitBlob": "514a0fe3c252a0958a56a3928419e2813f2a53f3",
+      "publicPath": "history/opsis-ui/pgk-ci/README.md"
+    },
+    {
+      "path": "history/opsis-ui/pgk-content/barnett-r70.json",
+      "mode": "100644",
+      "bytes": 68970,
+      "gitBlob": "787d448be8c436d0be7b79c9d44109af8f453707",
+      "publicPath": "history/opsis-ui/pgk-content/barnett-r70.json"
+    },
+    {
+      "path": "history/opsis-ui/pgk-installer/QA-retry.md",
+      "mode": "100644",
+      "bytes": 91,
+      "gitBlob": "ecb5a8788b5429128035c7cb1b1b01a24264784c",
+      "publicPath": "history/opsis-ui/pgk-installer/QA-retry.md"
+    },
+    {
+      "path": "history/opsis-ui/pgk-installer/README.md",
+      "mode": "100644",
+      "bytes": 139,
+      "gitBlob": "4430be94d6cc339236b23367c94b0057ba5fe913",
+      "publicPath": "history/opsis-ui/pgk-installer/README.md"
+    },
+    {
+      "path": "history/opsis-ui/pgk-installer/assemble-payload.ps1",
+      "mode": "100644",
+      "bytes": 1736,
+      "gitBlob": "dbae549ba6ba78d0d094ec6475316fe08f935879",
+      "publicPath": "history/opsis-ui/pgk-installer/assemble-payload.ps1"
+    },
+    {
+      "path": "history/opsis-ui/pgk-installer/setup.iss",
+      "mode": "100644",
+      "bytes": 2460,
+      "gitBlob": "ded2b4ab895ce2e1a97fa048db1d85620ef36a3a",
+      "publicPath": "history/opsis-ui/pgk-installer/setup.iss"
+    },
+    {
+      "path": "history/opsis-ui/pgk-r75/README.md",
+      "mode": "100644",
+      "bytes": 223,
+      "gitBlob": "95801dc9a08e76fcda629a5b129af8224eb2bf7f",
+      "publicPath": "history/opsis-ui/pgk-r75/README.md"
+    },
+    {
+      "path": "history/opsis-ui/pgk-r75/assemble-payload.ps1",
+      "mode": "100644",
+      "bytes": 1736,
+      "gitBlob": "4af4569948f044a17b6a1b0695c3705568f876cb",
+      "publicPath": "history/opsis-ui/pgk-r75/assemble-payload.ps1"
+    },
+    {
+      "path": "history/opsis-ui/pgk-r75/setup.iss",
+      "mode": "100644",
+      "bytes": 2473,
+      "gitBlob": "8509bb8551cd4cdeb947bb32d99672920f655fe0",
+      "publicPath": "history/opsis-ui/pgk-r75/setup.iss"
+    },
+    {
+      "path": "history/opsis-ui/workflows/pgk-consolidation-transfer.yml",
+      "mode": "100644",
+      "bytes": 556,
+      "gitBlob": "166ea1eaaf061a8dbae6de9fdcfd879dc9e902be",
+      "publicPath": "history/opsis-ui/workflows/pgk-consolidation-transfer.yml"
+    },
+    {
+      "path": "history/opsis-ui/workflows/pgk-installer.yml",
+      "mode": "100644",
+      "bytes": 4187,
+      "gitBlob": "e3e51cc900cc56ebfbdfd7f221e09912596263db",
+      "publicPath": "history/opsis-ui/workflows/pgk-installer.yml"
+    },
+    {
+      "path": "history/opsis-ui/workflows/pgk-r75.yml",
+      "mode": "100644",
+      "bytes": 4139,
+      "gitBlob": "2f6fdc401541f33d27d614f1621c584cb98af1f7",
+      "publicPath": "history/opsis-ui/workflows/pgk-r75.yml"
+    },
+    {
+      "path": "history/opsis-ui/workflows/pgk-wpf11-ci.yml",
+      "mode": "100644",
+      "bytes": 6149,
+      "gitBlob": "bdf125b99d73a8706fd7e58260e3c26b33b499a7",
+      "publicPath": "history/opsis-ui/workflows/pgk-wpf11-ci.yml"
+    },
+    {
+      "path": "history/portable-installer-r75/README.md",
+      "mode": "100644",
+      "bytes": 639,
+      "gitBlob": "ee21de51e8e86de030cfacff536b99dc9c37f440",
+      "publicPath": "history/portable-installer-r75/README.md"
+    },
+    {
+      "path": "history/portable-installer-r75/assemble-payload.ps1",
+      "mode": "100644",
+      "bytes": 1736,
+      "gitBlob": "4af4569948f044a17b6a1b0695c3705568f876cb",
+      "publicPath": "history/portable-installer-r75/assemble-payload.ps1"
+    },
+    {
+      "path": "history/portable-installer-r75/ci-reference.yml",
+      "mode": "100644",
+      "bytes": 4139,
+      "gitBlob": "2f6fdc401541f33d27d614f1621c584cb98af1f7",
+      "publicPath": "history/portable-installer-r75/ci-reference.yml"
+    },
+    {
+      "path": "history/portable-installer-r75/payload-manifest.json",
+      "mode": "100644",
+      "bytes": 1720,
+      "gitBlob": "b3db59dd10c9709d146cfc151eef342c9c52eb77",
+      "publicPath": "history/portable-installer-r75/payload-manifest.json"
+    },
+    {
+      "path": "history/portable-installer-r75/setup.iss",
+      "mode": "100644",
+      "bytes": 2473,
+      "gitBlob": "8509bb8551cd4cdeb947bb32d99672920f655fe0",
+      "publicPath": "history/portable-installer-r75/setup.iss"
+    },
+    {
+      "path": "history/work-history/consolidated-history.json",
+      "mode": "100644",
+      "bytes": 6710760,
+      "gitBlob": "342c3e05d07cb46ee651e9ab8f9ae74128804e90",
+      "publicPath": "history/work-history/consolidated-history.json"
+    },
+    {
+      "path": "history/work-history/evidence/Dumas-67-Epilogue-EDITING-STATUS.txt",
+      "mode": "100644",
+      "bytes": 147,
+      "gitBlob": "c4347dcdda50635f65c7087237b9f19e57886bc0",
+      "publicPath": "history/work-history/evidence/Dumas-67-Epilogue-EDITING-STATUS.txt"
+    },
+    {
+      "path": "history/work-history/evidence/PGK-R68-Windows-QA.md",
+      "mode": "100644",
+      "bytes": 1685,
+      "gitBlob": "970a588f5a0a409da17c8e424f73e494447c00f6",
+      "publicPath": "history/work-history/evidence/PGK-R68-Windows-QA.md"
+    },
+    {
+      "path": "history/work-history/evidence/PGK-R68-reader-current-dpi.png",
+      "mode": "100644",
+      "bytes": 145429,
+      "gitBlob": "ffbdae75eb67e8ddd3d52587eaabd73640da0c34",
+      "publicPath": "history/work-history/evidence/PGK-R68-reader-current-dpi.png"
+    },
+    {
+      "path": "history/work-history/evidence/base-visual-spotcheck.jpg",
+      "mode": "100644",
+      "bytes": 578393,
+      "gitBlob": "355095bbf8880987bc8602a82cf8df02f081ab25",
+      "publicPath": "history/work-history/evidence/base-visual-spotcheck.jpg"
+    },
+    {
+      "path": "history/work-history/evidence/round1-classic-chesterton-chalk.jpg",
+      "mode": "100644",
+      "bytes": 23330,
+      "gitBlob": "886e7c571fc09ba4326dbcd383877f3060c5c1b9",
+      "publicPath": "history/work-history/evidence/round1-classic-chesterton-chalk.jpg"
+    },
+    {
+      "path": "history/work-history/evidence/round1-classic-kafka-before-law.jpg",
+      "mode": "100644",
+      "bytes": 23724,
+      "gitBlob": "6ff7182b2820e5a35249f9e9be89428462ad0c72",
+      "publicPath": "history/work-history/evidence/round1-classic-kafka-before-law.jpg"
+    },
+    {
+      "path": "history/work-history/evidence/round1-classic-wells-beautiful-suit.jpg",
+      "mode": "100644",
+      "bytes": 25907,
+      "gitBlob": "89daab1172b00455b8a18ee59d0625f2299f37f0",
+      "publicPath": "history/work-history/evidence/round1-classic-wells-beautiful-suit.jpg"
+    },
+    {
+      "path": "history/work-history/evidence/round5-visual-contact-sheet.jpg",
+      "mode": "100644",
+      "bytes": 567421,
+      "gitBlob": "271e527a8532fbf309c93dae896560bfd6ebba72",
+      "publicPath": "history/work-history/evidence/round5-visual-contact-sheet.jpg"
+    },
+    {
+      "path": "history/work-history/evidence/round5-visual-han-islande-CHANGED-2.png",
+      "mode": "100644",
+      "bytes": 105355,
+      "gitBlob": "2add939a36acb32f1f10af03fe53f908af592238",
+      "publicPath": "history/work-history/evidence/round5-visual-han-islande-CHANGED-2.png"
+    },
+    {
+      "path": "history/work-history/evidence/round5-visual-han-islande-CHANGED-3.png",
+      "mode": "100644",
+      "bytes": 100108,
+      "gitBlob": "9178540ca491f7752fe8ac98b73081a704da3118",
+      "publicPath": "history/work-history/evidence/round5-visual-han-islande-CHANGED-3.png"
+    },
+    {
+      "path": "history/work-history/evidence/round5-visual-han-islande-FIRST.png",
+      "mode": "100644",
+      "bytes": 130924,
+      "gitBlob": "3a89c9ba4190336736522b6f8247fbef5941648d",
+      "publicPath": "history/work-history/evidence/round5-visual-han-islande-FIRST.png"
+    },
+    {
+      "path": "history/work-history/evidence/round5-visual-han-islande-LAST.png",
+      "mode": "100644",
+      "bytes": 35461,
+      "gitBlob": "cd448f66bf1f2510d1a2b72cc27ff329d0562fbd",
+      "publicPath": "history/work-history/evidence/round5-visual-han-islande-LAST.png"
+    },
+    {
+      "path": "history/work-history/evidence/round5-visual-miserables-2-CHANGED-4.png",
+      "mode": "100644",
+      "bytes": 59534,
+      "gitBlob": "a19411157a81ee946db921b2bf611840ae3bd8a1",
+      "publicPath": "history/work-history/evidence/round5-visual-miserables-2-CHANGED-4.png"
+    },
+    {
+      "path": "history/work-history/evidence/round5-visual-miserables-2-CHANGED-5.png",
+      "mode": "100644",
+      "bytes": 98426,
+      "gitBlob": "0ea2f708ada1f3dfed0d5b365b5b825bb506cb1e",
+      "publicPath": "history/work-history/evidence/round5-visual-miserables-2-CHANGED-5.png"
+    },
+    {
+      "path": "history/work-history/evidence/round5-visual-miserables-2-FIRST.png",
+      "mode": "100644",
+      "bytes": 132541,
+      "gitBlob": "065f245c33490f4ed18288be2494821220227e64",
+      "publicPath": "history/work-history/evidence/round5-visual-miserables-2-FIRST.png"
+    },
+    {
+      "path": "history/work-history/evidence/round5-visual-miserables-2-LAST.png",
+      "mode": "100644",
+      "bytes": 32122,
+      "gitBlob": "33e21d7e2bf11219391dba36f691cea15bc80682",
+      "publicPath": "history/work-history/evidence/round5-visual-miserables-2-LAST.png"
+    },
+    {
+      "path": "history/work-history/evidence/round5-visual-notre-dame-CHANGED-0.png",
+      "mode": "100644",
+      "bytes": 24087,
+      "gitBlob": "f88bc93fd7842cb39f59ca0e18cac709d25a5ac0",
+      "publicPath": "history/work-history/evidence/round5-visual-notre-dame-CHANGED-0.png"
+    },
+    {
+      "path": "history/work-history/evidence/round5-visual-notre-dame-CHANGED-1.png",
+      "mode": "100644",
+      "bytes": 106343,
+      "gitBlob": "9e752a370e9896b49b12b2414f4586a0488f2920",
+      "publicPath": "history/work-history/evidence/round5-visual-notre-dame-CHANGED-1.png"
+    },
+    {
+      "path": "history/work-history/evidence/round5-visual-notre-dame-FIRST.png",
+      "mode": "100644",
+      "bytes": 138414,
+      "gitBlob": "0f47f8c7266a8e68a21521bc4020d88eddeb4e2b",
+      "publicPath": "history/work-history/evidence/round5-visual-notre-dame-FIRST.png"
+    },
+    {
+      "path": "history/work-history/evidence/round5-visual-notre-dame-LAST.png",
+      "mode": "100644",
+      "bytes": 33045,
+      "gitBlob": "2c0c01afbfffce3038b5d76fab0da05a25a6c7d6",
+      "publicPath": "history/work-history/evidence/round5-visual-notre-dame-LAST.png"
+    },
+    {
+      "path": "history/work-history/evidence/round6-visual-bug-jargal-edited-p31.png",
+      "mode": "100644",
+      "bytes": 67838,
+      "gitBlob": "d10d36b32315a840b9fd59aaf93db1627276ff91",
+      "publicPath": "history/work-history/evidence/round6-visual-bug-jargal-edited-p31.png"
+    },
+    {
+      "path": "history/work-history/evidence/round6-visual-bug-jargal-first-p1.png",
+      "mode": "100644",
+      "bytes": 52358,
+      "gitBlob": "87683f9665700955df9e214cd4b4dfd9387c97b0",
+      "publicPath": "history/work-history/evidence/round6-visual-bug-jargal-first-p1.png"
+    },
+    {
+      "path": "history/work-history/evidence/round6-visual-bug-jargal-last-p164.png",
+      "mode": "100644",
+      "bytes": 16794,
+      "gitBlob": "a40f2d327492414f7a910c9b79933c65b9611630",
+      "publicPath": "history/work-history/evidence/round6-visual-bug-jargal-last-p164.png"
+    },
+    {
+      "path": "history/work-history/evidence/round6-visual-miserables-4-edited-p154.png",
+      "mode": "100644",
+      "bytes": 59248,
+      "gitBlob": "20413579868b179ad95167f64201a6607dc2f779",
+      "publicPath": "history/work-history/evidence/round6-visual-miserables-4-edited-p154.png"
+    },
+    {
+      "path": "history/work-history/evidence/round6-visual-miserables-4-first-p1.png",
+      "mode": "100644",
+      "bytes": 156648,
+      "gitBlob": "3f3dc6a46b22d85716356553d252022d1b241d47",
+      "publicPath": "history/work-history/evidence/round6-visual-miserables-4-first-p1.png"
+    },
+    {
+      "path": "history/work-history/evidence/round6-visual-miserables-4-last-p523.png",
+      "mode": "100644",
+      "bytes": 28867,
+      "gitBlob": "cc180264da0a0e18383fe3cc82d0bdcdd733424c",
+      "publicPath": "history/work-history/evidence/round6-visual-miserables-4-last-p523.png"
+    },
+    {
+      "path": "history/work-history/evidence/round6-visual-quatrevingt-edited-p106.png",
+      "mode": "100644",
+      "bytes": 65717,
+      "gitBlob": "2123941572d307a6431bd89804f4ea0237264b8c",
+      "publicPath": "history/work-history/evidence/round6-visual-quatrevingt-edited-p106.png"
+    },
+    {
+      "path": "history/work-history/evidence/round6-visual-quatrevingt-first-p1.png",
+      "mode": "100644",
+      "bytes": 96492,
+      "gitBlob": "09773f95c779615cf8cf5d84ad25377afaaa3739",
+      "publicPath": "history/work-history/evidence/round6-visual-quatrevingt-first-p1.png"
+    },
+    {
+      "path": "history/work-history/evidence/round6-visual-quatrevingt-last-p553.png",
+      "mode": "100644",
+      "bytes": 24482,
+      "gitBlob": "39d5b38937765df9a1af51da466b149434c93f36",
+      "publicPath": "history/work-history/evidence/round6-visual-quatrevingt-last-p553.png"
+    },
+    {
+      "path": "history/work-history/evidence/round6-visual-round6-contact-sheet.jpg",
+      "mode": "100644",
+      "bytes": 385313,
+      "gitBlob": "bbf319bd2df3e0d9f6e879eef5891eca4103ad08",
+      "publicPath": "history/work-history/evidence/round6-visual-round6-contact-sheet.jpg"
+    },
+    {
+      "path": "history/work-history/evidence/round6-visual-travailleurs-edited-p69.png",
+      "mode": "100644",
+      "bytes": 62101,
+      "gitBlob": "442ab34d43d7b613ccf486de4eca0108a9b22f56",
+      "publicPath": "history/work-history/evidence/round6-visual-travailleurs-edited-p69.png"
+    },
+    {
+      "path": "history/work-history/evidence/round6-visual-travailleurs-first-p1.png",
+      "mode": "100644",
+      "bytes": 173124,
+      "gitBlob": "4290adcb68ba435adbd5ac88a47d5c5fd2124a5e",
+      "publicPath": "history/work-history/evidence/round6-visual-travailleurs-first-p1.png"
+    },
+    {
+      "path": "history/work-history/evidence/round6-visual-travailleurs-last-p636.png",
+      "mode": "100644",
+      "bytes": 29419,
+      "gitBlob": "267fb0af44a81fc4dbc6df3176809287f79586e5",
+      "publicPath": "history/work-history/evidence/round6-visual-travailleurs-last-p636.png"
+    },
+    {
+      "path": "history/wpf-r75-scripts/apply_upgrade.py",
+      "mode": "100644",
+      "bytes": 4018,
+      "gitBlob": "3df7cacf3d744f97353292b687b14ac12c742bed",
+      "publicPath": "history/wpf-r75-scripts/apply_upgrade.py"
+    },
+    {
+      "path": "history/wpf-r75-scripts/build-all.ps1",
+      "mode": "100644",
+      "bytes": 1253,
+      "gitBlob": "83f54d92163a98b6083d07310e350664fe99e079",
+      "publicPath": "history/wpf-r75-scripts/build-all.ps1"
+    },
+    {
+      "path": "history/wpf-r75-scripts/build-installer.ps1",
+      "mode": "100644",
+      "bytes": 5114,
+      "gitBlob": "1d5d43dc15993e8e9c3a3f53883a51708e8724a0",
+      "publicPath": "history/wpf-r75-scripts/build-installer.ps1"
+    },
+    {
+      "path": "history/wpf-r75-scripts/build-windows.ps1",
+      "mode": "100644",
+      "bytes": 3735,
+      "gitBlob": "b1230b8d5177473887e1324bc90dd6b0e0edf472",
+      "publicPath": "history/wpf-r75-scripts/build-windows.ps1"
+    },
+    {
+      "path": "history/wpf-r75-scripts/create_corpus_update.py",
+      "mode": "100644",
+      "bytes": 1576,
+      "gitBlob": "cf192d0bdba8681ebbd721c1e102a38282cbfe91",
+      "publicPath": "history/wpf-r75-scripts/create_corpus_update.py"
+    },
+    {
+      "path": "history/wpf-r75-scripts/installer.iss",
+      "mode": "100644",
+      "bytes": 1138,
+      "gitBlob": "7730a0aaa3fc7c22fbf5bcb794076505ca97ba77",
+      "publicPath": "history/wpf-r75-scripts/installer.iss"
+    },
+    {
+      "path": "history/wpf-r75-scripts/package_offline.py",
+      "mode": "100644",
+      "bytes": 2416,
+      "gitBlob": "7f0782c5cb9ca284cfdd442678d20e541c5f42c1",
+      "publicPath": "history/wpf-r75-scripts/package_offline.py"
+    },
+    {
+      "path": "history/wpf-r75-scripts/pgk-wpf11.yml",
+      "mode": "100644",
+      "bytes": 1411,
+      "gitBlob": "3bff7edda8b41d5bb4c9a026c043228670cdfdb7",
+      "publicPath": "history/wpf-r75-scripts/pgk-wpf11.yml"
+    },
+    {
+      "path": "history/wpf-r75-scripts/test_upgrade.py",
+      "mode": "100644",
+      "bytes": 2786,
+      "gitBlob": "2f157ca9a378a95a6d01cbc3ed13568ddd121eb0",
+      "publicPath": "history/wpf-r75-scripts/test_upgrade.py"
+    },
+    {
+      "path": "history/wpf-r75-scripts/update-corpus.cmd",
+      "mode": "100644",
+      "bytes": 161,
+      "gitBlob": "2a3d4da0d15e3433925b5ee693e4dd868ae0f6be",
+      "publicPath": "history/wpf-r75-scripts/update-corpus.cmd"
+    },
+    {
+      "path": "history/wpf-r75-scripts/update-corpus.ps1",
+      "mode": "100644",
+      "bytes": 2706,
+      "gitBlob": "a7eb03d1d2cb98730b1838074f565139d0e9cfa2",
+      "publicPath": "history/wpf-r75-scripts/update-corpus.ps1"
+    },
+    {
+      "path": "history/wpf-r75-scripts/verify_source.py",
+      "mode": "100644",
+      "bytes": 701,
+      "gitBlob": "9d22b13ff5300a39258e7c092a153ddd52d78529",
+      "publicPath": "history/wpf-r75-scripts/verify_source.py"
+    },
+    {
+      "path": "installer/PGK.iss",
+      "mode": "100644",
+      "bytes": 2526,
+      "gitBlob": "09b50a1766fc3b5edf4bec98e70b09cf26eecb04",
+      "publicPath": "history/legacy-branch-variants/residual/09b50a1766fc3b5edf4bec98e70b09cf26eecb04/installer/PGK.iss"
+    },
+    {
+      "path": "installer/languages/Greek.isl",
+      "mode": "100644",
+      "bytes": 37342,
+      "gitBlob": "f7b44437c70506050dd6e4a2398a66b39e884a95",
+      "publicPath": "installer/languages/Greek.isl"
+    },
+    {
+      "path": "installer/languages/INNO-LICENSE.txt",
+      "mode": "100644",
+      "bytes": 1490,
+      "gitBlob": "3f3deb354d32c36f021454c0ae4730e02ff3b8b8",
+      "publicPath": "installer/languages/INNO-LICENSE.txt"
+    },
+    {
+      "path": "installer/languages/README.md",
+      "mode": "100644",
+      "bytes": 306,
+      "gitBlob": "48c6234f7b025c88f5d0f5e7cca12d3f7c64bc8f",
+      "publicPath": "installer/languages/README.md"
+    },
+    {
+      "path": "tests/check_print_contract.py",
+      "mode": "100644",
+      "bytes": 1632,
+      "gitBlob": "47105b435bf38d3048b1214a24c0fe626b7e01e1",
+      "publicPath": "tests/check_print_contract.py"
+    },
+    {
+      "path": "tests/check_toc_contract.py",
+      "mode": "100644",
+      "bytes": 840,
+      "gitBlob": "2cedffd5345e936342d77b0eb82aded9c0d9ced7",
+      "publicPath": "history/legacy-private-snapshot/tests/check_toc_contract.py"
+    },
+    {
+      "path": "tests/check_visual_contract.py",
+      "mode": "100644",
+      "bytes": 3695,
+      "gitBlob": "131c48be8d2a65791c271566351fb1c8162f7d53",
+      "publicPath": "history/legacy-branch-variants/residual/131c48be8d2a65791c271566351fb1c8162f7d53/tests/check_visual_contract.py"
+    },
+    {
+      "path": "tests/make_ci_fixture.py",
+      "mode": "100644",
+      "bytes": 4647,
+      "gitBlob": "587a3150fd9423404751236b26b84d940dfdb580",
+      "publicPath": "tests/make_ci_fixture.py"
+    },
+    {
+      "path": "tools/apply_translation_queue.py",
+      "mode": "100644",
+      "bytes": 9203,
+      "gitBlob": "9463ad7605adbfa7354387de9e2c3b905768a98b",
+      "publicPath": "history/legacy-branch-variants/residual/9463ad7605adbfa7354387de9e2c3b905768a98b/tools/apply_translation_queue.py"
+    },
+    {
+      "path": "tools/audit_editions.py",
+      "mode": "100644",
+      "bytes": 1866,
+      "gitBlob": "5ba7b82b3315660aa9f2a8e4dedb5edf19758c3e",
+      "publicPath": "tools/audit_editions.py"
+    },
+    {
+      "path": "tools/consolidate_recovery.py",
+      "mode": "100644",
+      "bytes": 9567,
+      "gitBlob": "76c9d71c2a74918d5d73fb19e55357483251e1f5",
+      "publicPath": "history/legacy-release-snapshots/R260/tools/consolidate_recovery.py"
+    },
+    {
+      "path": "tools/export_completed_editorial_corpus.py",
+      "mode": "100644",
+      "bytes": 10308,
+      "gitBlob": "cf03b6382fa56fe043b6d39a54e3378ce0b388a2",
+      "publicPath": "history/legacy-branch-variants/residual/cf03b6382fa56fe043b6d39a54e3378ce0b388a2/tools/export_completed_editorial_corpus.py"
+    },
+    {
+      "path": "tools/finalize_r180.py",
+      "mode": "100644",
+      "bytes": 6729,
+      "gitBlob": "b8fdf6138f07b447aa20231557d78bfe36f58abd",
+      "publicPath": "tools/finalize_r180.py"
+    },
+    {
+      "path": "tools/illustration-batch-manifest-template.json",
+      "mode": "100644",
+      "bytes": 3776,
+      "gitBlob": "c291f1fd838cecb5b5561cc507d7554950a1fbb7",
+      "publicPath": "tools/illustration-batch-manifest-template.json"
+    },
+    {
+      "path": "tools/illustration_batch_integrator.py",
+      "mode": "100644",
+      "bytes": 10536,
+      "gitBlob": "85d29d72382f9c70def96c65d226f802d2d40a89",
+      "publicPath": "history/legacy-branch-variants/residual/85d29d72382f9c70def96c65d226f802d2d40a89/tools/illustration_batch_integrator.py"
+    },
+    {
+      "path": "tools/import_release_data.py",
+      "mode": "100644",
+      "bytes": 1128,
+      "gitBlob": "f9e5d3c9ecf42b00b71f49ac4c6f570fd7fe4d09",
+      "publicPath": "tools/import_release_data.py"
+    },
+    {
+      "path": "tools/intro/IntroAssets.targets",
+      "mode": "100644",
+      "bytes": 971,
+      "gitBlob": "4e7cee7ea333b3285fe11edef16d8ab4bd93f2ec",
+      "publicPath": "tools/intro/IntroAssets.targets"
+    },
+    {
+      "path": "tools/intro/README.md",
+      "mode": "100644",
+      "bytes": 1485,
+      "gitBlob": "10bd8388f68b3108038f43031192ac3c44ba8991",
+      "publicPath": "tools/intro/README.md"
+    },
+    {
+      "path": "tools/intro/master/intro.json",
+      "mode": "100644",
+      "bytes": 1538,
+      "gitBlob": "a7a0204bb25e61efacba712ee4eb7922d3f2e9d8",
+      "publicPath": "tools/intro/master/intro.json"
+    },
+    {
+      "path": "tools/intro/master/intro.webm",
+      "mode": "100644",
+      "bytes": 4731880,
+      "gitBlob": "d29cabfc95db7516679e379f366d1ebcb0202a1b",
+      "publicPath": "tools/intro/master/intro.webm"
+    },
+    {
+      "path": "tools/materialize_text_corpus.py",
+      "mode": "100644",
+      "bytes": 5055,
+      "gitBlob": "c46bb4ab77123684b6c245c35759f663b89f2c7d",
+      "publicPath": "history/legacy-branch-variants/residual/c46bb4ab77123684b6c245c35759f663b89f2c7d/tools/materialize_text_corpus.py"
+    },
+    {
+      "path": "tools/optimize_presentation_webp.py",
+      "mode": "100644",
+      "bytes": 2408,
+      "gitBlob": "7d0ab423922f0cabc034d171f4157ba1d9c37153",
+      "publicPath": "tools/optimize_presentation_webp.py"
+    },
+    {
+      "path": "tools/pack_corpus.py",
+      "mode": "100644",
+      "bytes": 1413,
+      "gitBlob": "6ed65d0ad11d76f6c0276f3af4a8ecd22fa15638",
+      "publicPath": "tools/pack_corpus.py"
+    },
+    {
+      "path": "tools/plan_external_alignment.py",
+      "mode": "100644",
+      "bytes": 6112,
+      "gitBlob": "e64ec8b9fb15b0dd3e6bcc99b509bdb50216eea7",
+      "publicPath": "tools/plan_external_alignment.py"
+    },
+    {
+      "path": "tools/prepare_corpus.py",
+      "mode": "100644",
+      "bytes": 6301,
+      "gitBlob": "4fbac61f722386b1361d687c5f4dd7ae0fad8366",
+      "publicPath": "history/legacy-branch-variants/residual/4fbac61f722386b1361d687c5f4dd7ae0fad8366/tools/prepare_corpus.py"
+    },
+    {
+      "path": "tools/prepare_source_backlog.py",
+      "mode": "100644",
+      "bytes": 6005,
+      "gitBlob": "46bb5e16141d8e191a02d2b888106d010c15cacf",
+      "publicPath": "tools/prepare_source_backlog.py"
+    },
+    {
+      "path": "tools/prepare_translation_batch.py",
+      "mode": "100644",
+      "bytes": 3826,
+      "gitBlob": "005fb379dd8b5c48501a1349378cef24c5d643a8",
+      "publicPath": "tools/prepare_translation_batch.py"
+    },
+    {
+      "path": "tools/publish_text_corpus.sh",
+      "mode": "100644",
+      "bytes": 1936,
+      "gitBlob": "aa228300a950e920aae9141d5ae69ca0754f13d8",
+      "publicPath": "tools/publish_text_corpus.sh"
+    },
+    {
+      "path": "tools/qa_all.py",
+      "mode": "100644",
+      "bytes": 2663,
+      "gitBlob": "f6df9346905479d1613e0ecf40018bc75782cb7f",
+      "publicPath": "tools/qa_all.py"
+    },
+    {
+      "path": "tools/repair_cercueils_r223.py",
+      "mode": "100644",
+      "bytes": 5951,
+      "gitBlob": "cbd5b7193e141948a7389c698a1d086cfffc6234",
+      "publicPath": "tools/repair_cercueils_r223.py"
+    },
+    {
+      "path": "tools/requirements-build.txt",
+      "mode": "100644",
+      "bytes": 28,
+      "gitBlob": "f9b1baaaa55dbf462df12ef9b69296024176fc81",
+      "publicPath": "tools/requirements-build.txt"
+    },
+    {
+      "path": "tools/test_plan_external_alignment.py",
+      "mode": "100644",
+      "bytes": 2932,
+      "gitBlob": "addc7c8a1957c2b7d4acd9eb305a2b77403a3abb",
+      "publicPath": "tools/test_plan_external_alignment.py"
+    },
+    {
+      "path": "tools/test_static.py",
+      "mode": "100644",
+      "bytes": 2600,
+      "gitBlob": "38fb6d811722b46d9e6f397c5c20b93435f64b1a",
+      "publicPath": "history/legacy-branch-variants/residual/38fb6d811722b46d9e6f397c5c20b93435f64b1a/tools/test_static.py"
+    },
+    {
+      "path": "tools/verify_application_corpus.py",
+      "mode": "100644",
+      "bytes": 3705,
+      "gitBlob": "afd64b17f8642285cfa7a1b8baf1c0ec9a466b91",
+      "publicPath": "history/legacy-branch-variants/residual/afd64b17f8642285cfa7a1b8baf1c0ec9a466b91/tools/verify_application_corpus.py"
+    },
+    {
+      "path": "tools/verify_consolidated.py",
+      "mode": "100644",
+      "bytes": 1053,
+      "gitBlob": "5beb5d961de4ebc363e8b6a4ec3496395c7af5e3",
+      "publicPath": "tools/verify_consolidated.py"
+    },
+    {
+      "path": "tools/verify_exports.py",
+      "mode": "100644",
+      "bytes": 4542,
+      "gitBlob": "6c73a3df985fa71526173b6571041daca2ccd9d9",
+      "publicPath": "tools/verify_exports.py"
+    },
+    {
+      "path": "tools/verify_pdf.py",
+      "mode": "100644",
+      "bytes": 2597,
+      "gitBlob": "07fad541824f8949527acebf96d64d257ce3a8f8",
+      "publicPath": "tools/verify_pdf.py"
+    },
+    {
+      "path": "tools/verify_word_office.ps1",
+      "mode": "100644",
+      "bytes": 1802,
+      "gitBlob": "6fa489868e22e067020f1620a2f01b601c9130c3",
+      "publicPath": "tools/verify_word_office.ps1"
+    }
+  ],
+  "releaseAssetsTransferred": false,
+  "originalCommitTransferred": false,
+  "canonicalApplied": false
+}
