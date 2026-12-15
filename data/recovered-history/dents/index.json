@@ -1,0 +1,380 @@
+{
+  "revision": "DENTS-RECOVERY-01",
+  "date": "2026-12-15",
+  "work": "lupin/dents.json",
+  "status": "all-missing-historical-draft-blocks-recovered",
+  "totalSourceRows": 4457,
+  "recoveredMissingRows": 442,
+  "remainingMissingHistoricalRows": 0,
+  "previousReviewedRows": 4015,
+  "availableRows": 4457,
+  "remainingEditorialReviewRows": 442,
+  "canonicalReplayVerified": false,
+  "fullCertification": false,
+  "recoveryCommit": "0cffb00ae947783a1a8a05fa0f167a78524edd38",
+  "recovered": [
+    {
+      "path": "data/recovered-history/dents/R254.json",
+      "blob": "df820690a139498f3250f06c0f93a4b9ee57c7e4",
+      "count": 123,
+      "first": "chapter-01",
+      "last": "chapter-01-122",
+      "sourceRangeSha256": "093bb2a4d42fbfd3efac7e80e7bdbac4830af8922efbd0279781255d81c8833f"
+    },
+    {
+      "path": "data/recovered-history/dents/R258.json",
+      "blob": "4aa1871a5ba7ac237fd2e8ea421d75eed53cda25",
+      "count": 119,
+      "first": "chapter-01-123",
+      "last": "chapter-01-241",
+      "sourceRangeSha256": "227f7673989db99cdee87fbb3a6f102f1f49f3c9e2e9f213db42abcca69145cf"
+    },
+    {
+      "path": "data/recovered-history/dents/R259.json",
+      "blob": "feaf9429a29efd3cf206b34ee07f5aa2801c75eb",
+      "count": 200,
+      "first": "chapter-01-242",
+      "last": "chapter-02-095",
+      "sourceRangeSha256": "3e30669fb1026fa4d1d2a7c49936ada874313ca291dd53dbef3f77f99bbc900a"
+    }
+  ],
+  "existingReviewedPatches": [
+    {
+      "path": "data/translation-recovery/R262.json",
+      "blob": "b34dd8da64c1b6667eb3dc93e1d654c5463d9c36",
+      "reviewedRows": 121,
+      "firstId": "chapter-02-096",
+      "lastId": "chapter-02-216",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R263.json",
+      "blob": "4c814e194a5827928cea80689c52f38bb4687174",
+      "reviewedRows": 205,
+      "firstId": "chapter-02-217",
+      "lastId": "chapter-02-421",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R264.json",
+      "blob": "9a2da7f5953b7ea3838e4550ad1abee48b650c07",
+      "reviewedRows": 140,
+      "firstId": "chapter-02-422",
+      "lastId": "chapter-03-015",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R267.json",
+      "blob": "df77c9700ffe690cd48cf54a49d8a31ed5a1af73",
+      "reviewedRows": 170,
+      "firstId": "chapter-03-016",
+      "lastId": "chapter-03-185",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R269.json",
+      "blob": "11194d53eb988711c418304a87bc059595b8e1bb",
+      "reviewedRows": 183,
+      "firstId": "chapter-03-186",
+      "lastId": "chapter-03-368",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R270.json",
+      "blob": "d7851a96751b5a8b1451c3a21eddba839e232db7",
+      "reviewedRows": 26,
+      "firstId": "chapter-03-369",
+      "lastId": "chapter-03-394",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R271.json",
+      "blob": "ffaf8bbb0ca6c7ee8359018d223a2528ec642016",
+      "reviewedRows": 134,
+      "firstId": "chapter-04",
+      "lastId": "chapter-04-133",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R272.json",
+      "blob": "120149c6b21f656afee8675144651dce9664e59c",
+      "reviewedRows": 167,
+      "firstId": "chapter-04-134",
+      "lastId": "chapter-05-093",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R273.json",
+      "blob": "00df82e0a14313999fc9fd8c14d1fad3e08dec76",
+      "reviewedRows": 62,
+      "firstId": "chapter-05-094",
+      "lastId": "chapter-05-155",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R274.json",
+      "blob": "16a94f197c3cdbe238bc9242de3551608c95fd55",
+      "reviewedRows": 114,
+      "firstId": "chapter-05-156",
+      "lastId": "chapter-05-269",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R275.json",
+      "blob": "d5a075a1cc4abe8912c96b5f69d8c30fe74b0329",
+      "reviewedRows": 71,
+      "firstId": "chapter-06",
+      "lastId": "chapter-06-070",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R276.json",
+      "blob": "65495dbf0fb841749ec9a67dab9cbbb18426e348",
+      "reviewedRows": 145,
+      "firstId": "chapter-06-071",
+      "lastId": "chapter-06-215",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R277.json",
+      "blob": "28beebf73746b042c651b44ecd95b51b2f3476a6",
+      "reviewedRows": 39,
+      "firstId": "chapter-07",
+      "lastId": "chapter-07-038",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R278.json",
+      "blob": "1088075c6e51cd6f66bbaae3f6ffd64ffca9dbe4",
+      "reviewedRows": 119,
+      "firstId": "chapter-07-039",
+      "lastId": "chapter-07-157",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R279.json",
+      "blob": "cbb9728e73822b7d4786cfb8e48ee63358b30b2e",
+      "reviewedRows": 101,
+      "firstId": "chapter-08",
+      "lastId": "chapter-08-100",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R280.json",
+      "blob": "0cda58027e0088e0bd7cddcb96d418322fd6ed11",
+      "reviewedRows": 85,
+      "firstId": "chapter-08-101",
+      "lastId": "chapter-08-185",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R281.json",
+      "blob": "b8429cae8ea72e1a5ed91b7693daee88cce24ec3",
+      "reviewedRows": 91,
+      "firstId": "chapter-09",
+      "lastId": "chapter-09-090",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R282.json",
+      "blob": "607e95fddb3c626bfde2fcbb75b23cf70f9e336d",
+      "reviewedRows": 82,
+      "firstId": "chapter-09-091",
+      "lastId": "chapter-09-172",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R283.json",
+      "blob": "b726154d94c8caa91a09d53ef61fa392255c105f",
+      "reviewedRows": 81,
+      "firstId": "chapter-10",
+      "lastId": "chapter-10-080",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R284.json",
+      "blob": "dba41b674ec4048da581ea772923372da53da02f",
+      "reviewedRows": 81,
+      "firstId": "chapter-10-081",
+      "lastId": "chapter-10-161",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R285.json",
+      "blob": "03c1e4e4cd7d144ed23c48cff608814a288cbc8b",
+      "reviewedRows": 81,
+      "firstId": "chapter-11",
+      "lastId": "chapter-11-080",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R286.json",
+      "blob": "defbd3bbef52761b1a607e1639a9dff4cf95b392",
+      "reviewedRows": 64,
+      "firstId": "chapter-11-081",
+      "lastId": "chapter-11-144",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R287.json",
+      "blob": "65778d6dc88456820489ddea38c5d01454e375d4",
+      "reviewedRows": 81,
+      "firstId": "chapter-12",
+      "lastId": "chapter-12-080",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R288.json",
+      "blob": "c610a433c76a84e82bd8900dd77164488c4b6378",
+      "reviewedRows": 80,
+      "firstId": "chapter-12-081",
+      "lastId": "chapter-12-160",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R289.json",
+      "blob": "bf43e32ae697309713099592c0e2d5315d337a59",
+      "reviewedRows": 67,
+      "firstId": "chapter-12-161",
+      "lastId": "chapter-12-227",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R290.json",
+      "blob": "49333c359b10fc9731dc115873230dadde868e3f",
+      "reviewedRows": 81,
+      "firstId": "chapter-13",
+      "lastId": "chapter-13-080",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R291.json",
+      "blob": "ec995c02eefffc648f806cbee46242289ce8fafd",
+      "reviewedRows": 93,
+      "firstId": "chapter-13-081",
+      "lastId": "chapter-13-173",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R292.json",
+      "blob": "df266b83b49a271158c1dd8e7277d46043667176",
+      "reviewedRows": 81,
+      "firstId": "chapter-14",
+      "lastId": "chapter-14-080",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R293.json",
+      "blob": "1ee564d1c4bc4921c410803857a7d38af2d8e884",
+      "reviewedRows": 81,
+      "firstId": "chapter-14-081",
+      "lastId": "chapter-14-161",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R294.json",
+      "blob": "64c4b88686ad58acb1ee6d316985408a4de8d075",
+      "reviewedRows": 69,
+      "firstId": "chapter-14-162",
+      "lastId": "chapter-14-230",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R295.json",
+      "blob": "aaca8ed81718fd311072d46147d6cda734bea7e7",
+      "reviewedRows": 81,
+      "firstId": "chapter-15",
+      "lastId": "chapter-15-080",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R296.json",
+      "blob": "a8dbcf2fa977fdc81e8140b370d796d455f64660",
+      "reviewedRows": 80,
+      "firstId": "chapter-15-081",
+      "lastId": "chapter-15-160",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R297.json",
+      "blob": "951f05305062524e8ecceb795c904a855bbd9200",
+      "reviewedRows": 81,
+      "firstId": "chapter-15-161",
+      "lastId": "chapter-15-241",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R298.json",
+      "blob": "36706b076017c56fb943e022547ffaca1fe45232",
+      "reviewedRows": 91,
+      "firstId": "chapter-16",
+      "lastId": "chapter-16-090",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R299.json",
+      "blob": "5857d48d69b90bbce58c272d95d0a9441c95a4f8",
+      "reviewedRows": 106,
+      "firstId": "chapter-16-091",
+      "lastId": "chapter-16-196",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R300.json",
+      "blob": "012244ed5f495fcc6fc53586bd081ba2ee368c65",
+      "reviewedRows": 81,
+      "firstId": "chapter-17",
+      "lastId": "chapter-17-080",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R301.json",
+      "blob": "41f5db905df076fde88a579dfc4194c689b78394",
+      "reviewedRows": 81,
+      "firstId": "chapter-17-081",
+      "lastId": "chapter-17-161",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R302.json",
+      "blob": "9163612b5e5613904472d19aea2dcff6e7f515d3",
+      "reviewedRows": 81,
+      "firstId": "chapter-18",
+      "lastId": "chapter-18-080",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R303.json",
+      "blob": "9e5725239863dbb87dc5031a4d4c100c97fb4d24",
+      "reviewedRows": 98,
+      "firstId": "chapter-18-081",
+      "lastId": "chapter-18-178",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R304.json",
+      "blob": "4b2b103314ddfabdeaa0789bb9d18496b36dfcc0",
+      "reviewedRows": 81,
+      "firstId": "chapter-19",
+      "lastId": "chapter-19-080",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R305.json",
+      "blob": "b6d3cea020f5cb3f434bb649f57589ef027f7c71",
+      "reviewedRows": 58,
+      "firstId": "chapter-19-081",
+      "lastId": "chapter-19-138",
+      "sourceHashesPreviouslyVerified": true
+    },
+    {
+      "path": "data/translation-recovery/R306.json",
+      "blob": "2c277f53040a7d6e17eff760ff5102725033d4c6",
+      "reviewedRows": 101,
+      "firstId": "chapter-20",
+      "lastId": "chapter-20-100",
+      "sourceHashesPreviouslyVerified": true
+    }
+  ],
+  "qualification": "442 recovered Greek drafts and French source pairs independently hash-matched and read back; 4015 existing reviewed patch rows recorded in E003, files located. Combined coverage not a reconstructed production corpus. Final canonical R260 alignment and new editorial review remain pending."
+}
