@@ -81,10 +81,45 @@ def assemble(root):
     return outputs,{'status':'verified-historical-workbooks-not-R260','packets':len(packets),'counts':counts,
                     'works':report,'canonicalAlignmentVerified':False,'editorialCertification':False}
 
-def run(root,output):
+def apply_verified_overlay(root,outputs,report):
+    """Attach the durable public-source recovery without changing Greek or base evidence."""
+    overlay_path=root/'data/recovered-history/source-overlays/public-originals-R376.json'
+    proof=read_json(root/'data/recovered-history/source-overlays/public-originals-R376-report.json')
+    raw=overlay_path.read_bytes()
+    require(digest(raw)==proof['overlaySha256'],'Persisted overlay SHA256 mismatch')
+    overlay=json.loads(raw)
+    require(not overlay['canonicalAlignmentVerified'] and not overlay['editorialCertification'], 'Unexpected recovered-source status')
+    missing={(name,row['id']):row for name,work in outputs.items() for row in work['rows'] if not row['sourceAvailable']}
+    recovered=set()
+    for entry in overlay['rows']:
+        key=(entry['work'],entry['id'])
+        require(key in missing and key not in recovered,'Unexpected or duplicate recovered original')
+        row=missing[key]
+        require(digest(entry['originalText'].encode('utf-8'))==entry['sourceSha256']==row['sourceSha256'],'Recovered original hash mismatch')
+        require(entry['sourceUrl'].startswith('https://fr.wikisource.org/') and entry['sourceRevision'] and entry['attribution'] and entry['license'],'Missing source attribution')
+        row['fr']=entry['originalText']
+        row['sourceAvailable']=True
+        row['sourceRecovery']={k:entry[k] for k in ('sourceUrl','sourceRevision','attribution','license')}
+        recovered.add(key)
+    require(len(recovered)==proof['exactRecovered']==1105 and recovered==set(missing),'Incomplete recovered source set')
+    report['baseCounts']=report['counts'].copy()
+    report['counts']['paired']+=len(recovered)
+    report['counts']['greekOnly']-=len(recovered)
+    report['sourceOverlaySha256']=proof['overlaySha256']
+    report['exactRecovered']=len(recovered)
+    for work in report['works']:
+        n=sum(key[0]==work['work'] for key in recovered)
+        work['paired']+=n
+        work['greekOnly']-=n
+    require(report['counts']=={'rows':5256,'paired':5256,'greekOnly':0},'Recovered workbooks count mismatch')
+    return outputs,report
+
+def run(root,output,include_recovered=False):
     root,output=root.resolve(),output.resolve()
     require(not output.exists() and not output.is_relative_to(root), 'Use a new output directory outside checkout')
     outputs,report=assemble(root)
+    if include_recovered:
+        outputs,report=apply_verified_overlay(root,outputs,report)
     output.mkdir(parents=True,exist_ok=False)
     hashes={}
     for name,obj in outputs.items():
@@ -102,5 +137,6 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[1])
     p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--include-recovered',action='store_true',help='Attach every exact public original from the durable overlay')
     a=p.parse_args()
-    print(json.dumps(run(a.root,a.output),ensure_ascii=False))
+    print(json.dumps(run(a.root,a.output,a.include_recovered),ensure_ascii=False))

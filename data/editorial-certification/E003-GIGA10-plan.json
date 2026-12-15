@@ -796,7 +796,7 @@
       },
       "persistence": {
         "id": 49458613970,
-        "status": "queued_at_inspection"
+        "status": "success"
       }
     }
   },
@@ -862,7 +862,7 @@
     "fullR260Recovered": false,
     "canonicalAlignmentVerified": false,
     "editorialCertification": false,
-    "qualification": "All 1,105 historically missing French source rows recovered and individually SHA256 matched; local union verified, persistent Git workflow pending inspection. This covers the 72 historic packets, not the full R260 archive or canonical editorial certification.",
+    "qualification": "All 1,105 historically missing French source rows recovered and individually SHA256 matched; local and persistent public Git readback verified. This covers the 72 historic packets, not full R260 or canonical editorial certification.",
     "residualRecovery": {
       "commit": "aef27ac87a7e3964426d69b13c8f0c68ec9a4601",
       "rows": 29,
@@ -877,14 +877,18 @@
       },
       "localOverlaySha256": "dd26187a6c68ef6cc9013f041da3504cd025a645d3082632e2fae587e03c4ca1",
       "remotePersistenceRun": 49458613970,
-      "remotePersistence": "queued_at_inspection"
+      "remotePersistence": "success",
+      "remoteCommit": "bd3edb5dd202384c72b769dec8731481510ebb3d",
+      "remoteOverlaySha256": "6331d051f216e930e1fc2ab65d75051e24160bb499f99773a533350e2882c3fa",
+      "remoteBlob": "6f48b96470a16394741ce42d4099d54c5319a692",
+      "remoteReadbackVerified": true
     },
     "pairedAfterRecovery": 5256,
     "missingAfterRecovery": 0,
     "privateInstallerRecovery": {
       "run": 49393729796,
       "attempt": 2,
-      "status": "queued_at_inspection",
+      "status": "failure_before_steps",
       "existingReadOnlyWorkflow": true,
       "privateCodeChanged": false
     }

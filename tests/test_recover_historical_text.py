@@ -23,6 +23,15 @@ class HistoricalTextTests(unittest.TestCase):
             self.assertTrue((out/'lupin/barre.json').is_file())
             with self.assertRaises(ValueError):
                 run(ROOT,out)
+    def test_all_historical_rows_bilingual(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out=Path(tmp)/'full'
+            report=run(ROOT,out,include_recovered=True)
+            self.assertEqual(report['counts'],{'rows':5256,'paired':5256,'greekOnly':0})
+            self.assertEqual(report['baseCounts'],{'rows':5256,'paired':4151,'greekOnly':1105})
+            self.assertEqual(report['exactRecovered'],1105)
+            self.assertFalse(report['canonicalAlignmentVerified'])
+            self.assertFalse(report['editorialCertification'])
     def test_git_hash(self):
         self.assertEqual(git_blob(b''),'e69de29bb2d1d6434b8b29ae775ad8c2e48c5391')
 
