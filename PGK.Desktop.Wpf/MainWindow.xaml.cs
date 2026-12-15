@@ -166,7 +166,7 @@ public partial class MainWindow : Window
  }
  void AddNote(Session s,Block b){var text=Prompt("Προσωπική σημείωση (κενό κείμενο: αφαίρεση)",state.Notes.LastOrDefault(n=>n.Work==s.Work.Id&&n.Block==b.Id)?.Text??"");if(text==null)return;state.Notes.RemoveAll(n=>n.Work==s.Work.Id&&n.Block==b.Id);if(!string.IsNullOrWhiteSpace(text))state.Notes.Add(new(s.Work.Id,b.Id,ReaderState.Hash(b),text));Status.Text=string.IsNullOrWhiteSpace(text)?"Η σημείωση αφαιρέθηκε.":"Καταχωρίστηκε προσωπική σημείωση.";UpdateAnnotationState15(s);ScheduleSave();}
  string? Prompt(string title,string initial){var box=new TextBox{Text=initial,AcceptsReturn=true,TextWrapping=TextWrapping.Wrap,MinHeight=80};var ok=new Button{Content="Εντάξει",IsDefault=true};var panel=new DockPanel{Margin=new Thickness(12)};DockPanel.SetDock(ok,Dock.Bottom);panel.Children.Add(ok);panel.Children.Add(box);var dlg=new Window{Owner=this,Title=title,Content=panel,Width=460,Height=220,WindowStartupLocation=WindowStartupLocation.CenterOwner};ok.Click+=(_,_)=>dlg.DialogResult=true;return dlg.ShowDialog()==true?box.Text:null;}
- void FindClick(object s,RoutedEventArgs e){if(current==null||string.IsNullOrWhiteSpace(Find.Text))return;var c=current;string q=LibraryRepository.Fold(Find.Text.Trim());ShowHits(c.Blocks.Select((b,i)=>(b,i)).Where(x=>Matches(x.b,q)).Take(300).Select(x=>new Hit(c.Work,x.i,MatchExcerpt(x.b,q))));}
+ void FindClick(object s,RoutedEventArgs e){if(current==null||string.IsNullOrWhiteSpace(Find.Text))return;var c=current;string q=LibraryRepository.Fold(Find.Text.Trim());ShowHits(c.Blocks.Select((b,i)=>(b,i)).Where(x=>Matches(x.b,q)).Take(300).Select(x=>new Hit(c.Work,x.i,MatchExcerpt(x.b,q),x.b.Id)));}
  static string Excerpt(string s)=>s.Length>150?s[..150]+"…":s;
  static bool Matches(Block b,string q)=>q.Length>0&&new[]{b.Greek,b.Original,b.English}.Any(t=>LibraryRepository.Fold(t).Contains(q,StringComparison.Ordinal));
  static string MatchExcerpt(Block b,string q){foreach(var text in new[]{b.Greek,b.Original,b.English}){if(!LibraryRepository.Fold(text).Contains(q,StringComparison.Ordinal))continue;var words=System.Text.RegularExpressions.Regex.Matches(text,@"\S+");for(int i=0;i<words.Count;i++){int start=words[i].Index;int end=Math.Min(text.Length,start+Math.Max(150,q.Length*2));if(!LibraryRepository.Fold(text[start..end]).Contains(q,StringComparison.Ordinal))continue;int from=i>3?words[i-3].Index:0;return (from>0?"…":"")+Excerpt(text[from..]);}return Excerpt(text);}return Excerpt(Preferred(b));}
@@ -379,6 +379,7 @@ public partial class MainWindow : Window
   Add("Χρονολόγιο εκδόσεων…",PublicationTimeline15);
   Add("Εξαγωγή προσωπικού αντιγράφου JSON…",()=>{var dlg=new SaveFileDialog{Filter="JSON (*.json)|*.json",FileName="pgk-reader-preview-backup.json",AddExtension=true};if(dlg.ShowDialog()!=true)return;try{state.ExportSnapshot(dlg.FileName,statePath??ReaderState.PathName);Status.Text="Το προσωπικό αντίγραφο αποθηκεύτηκε τοπικά.";}catch(Exception ex){Status.Text=ex.Message;}});
   Add("Ανάκτηση από προσωπικό αντίγραφο JSON…",()=>{var dlg=new OpenFileDialog{Filter="JSON (*.json)|*.json",CheckFileExists=true};if(dlg.ShowDialog()!=true)return;if(MessageBox.Show(this,"Προστίθενται μόνο μη υπάρχουσες καταχωρίσεις. Οι τρέχουσες τιμές υπερισχύουν. Συνέχεια;","Ανάκτηση",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;try{var r=state.MergeSnapshot(dlg.FileName);Saved($"{r.Added} προσθήκες · {r.Conflicts} συγκρούσεις διατηρήθηκαν");RefreshLibrary();UpdateResume();if(current!=null){current.Start=current.Visible;Render();}}catch(Exception ex){Status.Text=ex.Message;}});
+  Add("Έλεγχος προσωπικών αναφορών…",ShowAnnotationAudit15);
   Add("Ιστορικό ανάγνωσης",()=>ShowHits(state.History.Select(id=>repo.Works.FirstOrDefault(w=>w.Id==id)).OfType<Work>().Select(w=>new Hit(w,PositionFor(w),w.Author))));
   Add("Σελιδοδείκτες",()=>ShowHits(state.Bookmarks.Select(x=>{int i=x.IndexOf('|');return i<0?null:ResolveHit(x[..i],x[(i+1)..]);}).OfType<Hit>()));
   Add("Σημειώσεις",()=>ShowHits(state.Notes.Select(n=>ResolveHit(n.Work,n.Block,n.Text,n.Hash)).OfType<Hit>()));
@@ -407,7 +408,34 @@ public partial class MainWindow : Window
   menu.PlacementTarget=(UIElement)s;menu.IsOpen=true;
  }
  int PositionFor(Work w){if(!state.Positions.TryGetValue(w.Id,out var id))return 0;return Math.Max(0,Array.FindIndex(repo.Read(w),b=>b.Id==id));}
- Hit? ResolveHit(string workId,string blockId,string? note=null,string? hash=null){var w=repo.Works.FirstOrDefault(x=>x.Id==workId);if(w==null)return null;var blocks=repo.Read(w);int i=Array.FindIndex(blocks,b=>b.Id==blockId);if(i<0)return null;return new(w,i,(hash!=null&&hash!=ReaderState.Hash(blocks[i])?"[Το κείμενο άλλαξε] ":"")+(note??Excerpt(Preferred(blocks[i]))));}
+ Hit? ResolveHit(string workId,string blockId,string? note=null,string? hash=null){var w=repo.Works.FirstOrDefault(x=>x.Id==workId);if(w==null)return null;var blocks=repo.Read(w);int i=Array.FindIndex(blocks,b=>b.Id==blockId);if(i<0)return null;return new(w,i,(hash!=null&&hash!=ReaderState.Hash(blocks[i])?"[Το κείμενο άλλαξε] ":"")+(note??Excerpt(Preferred(blocks[i]))),blockId);}
+ void ShowAnnotationAudit15()
+ {
+  var rows=new List<string>();var works=repo.Works.ToDictionary(w=>w.Id,StringComparer.Ordinal);
+  var refs=state.Notes.Select(n=>(n.Work,n.Block,Hash:(string?)n.Hash,Kind:"Σημείωση"))
+   .Concat(state.Highlights.Select(n=>(n.Work,n.Block,Hash:(string?)n.Hash,Kind:"Επισήμανση")))
+   .Concat(state.Positions.Select(p=>(Work:p.Key,Block:p.Value,Hash:(string?)null,Kind:"Θέση")))
+   .Concat(state.Bookmarks.Select(k=>{int i=k.IndexOf('|');return (Work:i<0?k:k[..i],Block:i<0?"":k[(i+1)..],Hash:(string?)null,Kind:"Σελιδοδείκτης");}));
+  int checkedCount=0,issues=0;
+  foreach(var group in refs.GroupBy(r=>r.Work))
+  {
+   Dictionary<string,Block>? blocks=null;string? reason=null;
+   if(!works.TryGetValue(group.Key,out var work))reason="Το έργο δεν υπάρχει στον κατάλογο";
+   else try{blocks=repo.Read(work).GroupBy(b=>b.Id).Where(g=>g.Count()==1).ToDictionary(g=>g.Key,g=>g.Single(),StringComparer.Ordinal);}
+   catch(Exception ex) when(ex is IOException or System.Text.Json.JsonException or UnauthorizedAccessException){reason="Το έργο δεν διαβάστηκε";}
+   foreach(var r in group)
+   {
+    checkedCount++;string? issue=reason;
+    if(issue==null){if(!blocks!.TryGetValue(r.Block,out var b))issue="Λείπει ή είναι διπλό το αναγνωριστικό";else if(r.Hash!=null&&r.Hash!=ReaderState.Hash(b))issue="Το κείμενο έχει αλλάξει";}
+    if(issue!=null){issues++;if(rows.Count<500)rows.Add($"{r.Kind} · {r.Work} / {r.Block} — {issue}");}
+   }
+  }
+  var panel=new DockPanel{Margin=new Thickness(12)};
+  var label=new TextBlock{Text=$"{checkedCount} αναφορές · {issues} εκκρεμότητες (εμφάνιση έως 500). Καμία καταχώριση δεν διαγράφηκε ή μετακινήθηκε.",TextWrapping=TextWrapping.Wrap,Margin=new Thickness(4)};
+  DockPanel.SetDock(label,Dock.Top);panel.Children.Add(label);
+  var list=new ListBox{ItemsSource=rows,Margin=new Thickness(4)};System.Windows.Automation.AutomationProperties.SetName(list,"Έλεγχος προσωπικών αναφορών");panel.Children.Add(list);
+  new Window{Owner=this,Title="Έλεγχος προσωπικών αναφορών",Width=800,Height=480,Content=panel,WindowStartupLocation=WindowStartupLocation.CenterOwner}.ShowDialog();
+ }
  void HelpClick(object s,RoutedEventArgs e)=>MessageBox.Show("1.5.0 ALPHA · UI/UX preview\nF11: εστίαση (Esc: έξοδος) · Ctrl+F: αναζήτηση · Enter: σε όλα τα κείμενα\nCtrl+Shift+F / F3: εύρεση στο έργο · Ctrl+Page Up/Down: προηγούμενο/επόμενο\nCtrl+T: περιεχόμενα · Ctrl+D: αγαπημένο · Ctrl+B: σελιδοδείκτης · Ctrl+W: κλείσιμο\nCtrl + / −: μέγεθος γραμμάτων\nΔιπλό κλικ: άνοιγμα έργου\nΔεξί κλικ σε παράγραφο: σημείωση/σελιδοδείκτης\nΟι παλαιές εξαγωγές δεν έχουν ανανεωθεί.\nΔεν έχει πιστοποιηθεί η τελική εκδοτική διάταξη.","Βοήθεια");
  void PreviewClick(object s,RoutedEventArgs e){if(current is not Session c||c.Blocks.Length==0)return;try{new A5Preview(this,repo,new Edition(c.Work,c.Blocks,c.Mode)).ShowDialog();}catch(Exception ex){Status.Text=ex.Message;}}
  static readonly (string Extension,string Label,string Filter)[] ExportFormats=[
@@ -450,6 +478,9 @@ public partial class MainWindow : Window
   VerifyApp15Chrome();
   Open(w);UpdateLayout();if(current is not Session s||Reading.Children.Count==0)throw new InvalidOperationException("Reader selection failed");
   Search.Text=w.Title;RefreshLibrary();if(!filtered.Any(x=>x.Id==w.Id))throw new InvalidOperationException("Search returned no matches");Search.Clear();RefreshLibrary();debounce.Stop();
+  var invalid=Path.Combine(Path.GetDirectoryName(statePath!)!,"invalid-snapshot.json");
+  File.WriteAllText(invalid,"{\"Theme\":\"Ιβουάρ\",\"Notes\":[],\"Notes\":[]}");
+  try{try{state.MergeSnapshot(invalid);throw new InvalidOperationException("Duplicate snapshot accepted");}catch(System.Text.Json.JsonException){}}finally{File.Delete(invalid);}
   var indexRoot=Path.Combine(Path.GetDirectoryName(statePath!)!,"index-contract");
   var disk=new App15DiskTextIndex(indexRoot);disk.Write("rev1",new[]{"αρετη"});
   if(new App15DiskTextIndex(indexRoot).Read<string[]>("rev1")?.Single()!="αρετη"||disk.Read<string[]>("rev2")!=null)throw new InvalidOperationException("Disk index revision contract");
