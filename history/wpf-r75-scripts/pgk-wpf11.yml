@@ -1,0 +1,43 @@
+name: PGK WPF Windows x64
+on:
+  workflow_dispatch:
+  push:
+    paths: ['Wpf/**', 'Source/site/**', '.github/workflows/pgk-wpf11.yml']
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.x'
+          dotnet-quality: preview
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r Wpf/requirements-build.txt
+      - name: Install Inno Setup and run full one-pass build
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (!(Test-Path $iscc)) { choco install innosetup -y --no-progress; if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed" } }
+          ./Wpf/build-all.ps1 -InnoCompiler $iscc
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pgk-full-offline-setup
+          path: artifacts/release/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pgk-export-smoke
+          path: artifacts/export-smoke/
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pgk-qa-evidence
+          path: |
+            artifacts/qa-logs/
+            artifacts/windows-qa-pass.json
+          if-no-files-found: warn
