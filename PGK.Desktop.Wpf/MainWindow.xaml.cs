@@ -200,6 +200,12 @@ public partial class MainWindow : Window
   var panel=new DockPanel();DockPanel.SetDock(toolbar,Dock.Top);panel.Children.Add(toolbar);panel.Children.Add(list);dlg.Content=panel;
   Refresh();dlg.Show();filter.Focus();
  }
+ // Reuse decoding only for identical path/language pairs; rank every catalogue identity.
+ internal static Work[][] SearchGroups15(IEnumerable<Work> works,Func<Work,bool> preferred)=>works
+  .Where(w=>!string.IsNullOrEmpty(w.Path))
+  .GroupBy(w=>(w.Path,w.OriginalLanguage))
+  .Select(g=>g.OrderByDescending(preferred).ToArray())
+  .OrderByDescending(g=>preferred(g[0])).ToArray();
  async void FullSearchClick(object s,RoutedEventArgs e)
  {
   searchCancel?.Cancel();string raw=Search.Text.Trim();
@@ -212,18 +218,26 @@ public partial class MainWindow : Window
   try
   {
    var result=await Task.Run(()=>{
-    var local=repo.Fork();var works=local.Works.Where(w=>w.Path.Length>0).DistinctBy(w=>w.Path).OrderByDescending(w=>searchKeys[w.Id].Contains(q,StringComparison.Ordinal)).ToArray();
+    var local=repo.Fork();var groups=SearchGroups15(local.Works,w=>searchKeys[w.Id].Contains(q,StringComparison.Ordinal));int total=groups.Sum(g=>g.Length);
     var ranked=new App15TopResults<(Work Work,int Index,Block Block)>(300);int done=0,failed=0;
-    foreach(var w in works)
+    foreach(var group in groups)
     {
      token.ThrowIfCancellationRequested();
-     try
+     Block[] blocks;
+     try{blocks=local.Read(group[0]);}
+     catch(Exception ex) when(ex is IOException or System.Text.Json.JsonException or UnauthorizedAccessException)
+     {failed+=group.Length;done+=group.Length;((IProgress<(int Done,int Total)>)report).Report((done,total));continue;}
+     foreach(var w in group)
      {
-      var blocks=local.Read(w);bool title=LibraryRepository.Fold(w.Title).Contains(q,StringComparison.Ordinal),author=LibraryRepository.Fold(w.Author).Contains(q,StringComparison.Ordinal);
-      foreach(var hit in searchIndex.Find(w.Path,blocks,q,title,author,token))ranked.Add((w,hit.Index,blocks[hit.Index]),hit.Score);
+      token.ThrowIfCancellationRequested();
+      try
+      {
+       bool title=LibraryRepository.Fold(w.Title).Contains(q,StringComparison.Ordinal),author=LibraryRepository.Fold(w.Author).Contains(q,StringComparison.Ordinal);
+       foreach(var hit in searchIndex.Find(w.Path,blocks,q,title,author,token))ranked.Add((w,hit.Index,blocks[hit.Index]),hit.Score);
+      }
+      catch(Exception ex) when(ex is IOException or System.Text.Json.JsonException or UnauthorizedAccessException){failed++;}
+      if(++done%20==0||done==total)((IProgress<(int Done,int Total)>)report).Report((done,total));
      }
-     catch(Exception ex) when(ex is IOException or System.Text.Json.JsonException or UnauthorizedAccessException){failed++;}
-     if(++done%20==0||done==works.Length)((IProgress<(int Done,int Total)>)report).Report((done,works.Length));
     }
     return (Hits:ranked.Ranked().Select(x=>new Hit(x.Work,x.Index,MatchExcerpt(x.Block,q),x.Block.Id)).ToArray(),Matches:ranked.Total,Done:done,Failed:failed);
    },token);
@@ -527,6 +541,11 @@ public partial class MainWindow : Window
   var sample=new[]{new[]{"αρετη","friendship",""},new[]{"θαλασσα","",""},new[]{"αρε","ετη",""},new[]{"η αρετη😀","",""}};
   var grams=App15TrigramIndex.Build(sample,CancellationToken.None)??throw new InvalidOperationException("Trigram build failed");
   if(!App15TrigramIndex.Valid(grams,sample.Length)||!App15TrigramIndex.Candidates(grams,"αρετη",sample.Length).Where(i=>sample[i].Any(t=>t.Contains("αρετη",StringComparison.Ordinal))).SequenceEqual(new[]{0,3})||App15TrigramIndex.Candidates(grams,"α",sample.Length).Count()!=sample.Length||App15TrigramIndex.Candidates(grams,"η😀",sample.Length).Count()!=sample.Length)throw new InvalidOperationException("Trigram exact verification contract");
+  var alias=w with {Id=w.Id+"-ci-alias",Title="CI alias"};
+  var alternate=w with {Id=w.Id+"-ci-language",OriginalLanguage=w.OriginalLanguage=="en"?"fr":"en"};
+  var absent=w with {Id=w.Id+"-ci-empty",Path=""};
+  var groups=SearchGroups15(new[]{w,alias,alternate,absent},x=>x.Id==alias.Id);
+  if(groups.Length!=2||groups.Sum(g=>g.Length)!=3||groups[0][0].Id!=alias.Id||groups[0].Length!=2||groups[1][0].Id!=alternate.Id)throw new InvalidOperationException("Search must preserve shared-path catalogue identities and source languages");
   var top=new App15TopResults<string>(2);top.Add("first",1);top.Add("second",1);top.Add("late",10);if(top.Total!=3||!top.Ranked().SequenceEqual(new[]{"late","first"}))throw new InvalidOperationException("Ranking contract");
   var testHits=new[]{new Hit(w,0,"Αρετή και φιλία"),new Hit(w,1,"Ναυτιλία και θάλασσα")};
   if(FilterHits(testHits,"αρετη φιλια").Single().Index!=0||FilterHits(testHits,"ανυπαρκτο").Length!=0||FilterHits(testHits,"").Length!=2)
