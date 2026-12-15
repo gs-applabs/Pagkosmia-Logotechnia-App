@@ -43,10 +43,16 @@ internal static class App15TrigramIndex
     internal static IEnumerable<int> Candidates(Dictionary<string,int[]>? map,string q,int count)
     {
         if(map==null||q.Length<3||q.Any(char.IsSurrogate))return Enumerable.Range(0,count);
+        // Bound planning work for pasted passages; any subset of required grams
+        // is safe because the caller still verifies the full original query.
+        const int MaxQueryGrams=64;
+        var seen=new HashSet<string>(StringComparer.Ordinal);
         var postings=new List<int[]>();
-        for(int i=0;i+2<q.Length;i++)
+        for(int i=0;i+2<q.Length&&i<4096&&seen.Count<MaxQueryGrams;i++)
         {
-            if(!map.TryGetValue(q.Substring(i,3),out var list))return Array.Empty<int>();
+            string gram=q.Substring(i,3);
+            if(!seen.Add(gram))continue;
+            if(!map.TryGetValue(gram,out var list))return Array.Empty<int>();
             postings.Add(list);
         }
         var sorted=postings.OrderBy(x=>x.Length).ToArray();
