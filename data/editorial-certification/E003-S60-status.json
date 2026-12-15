@@ -1,0 +1,129 @@
+{
+  "revision": "E003-S60",
+  "date": "2026-12-15",
+  "previousStatus": "data/editorial-certification/E003-S59-status.json",
+  "minimumNewReviews": 400,
+  "preferredNewReviews": 500,
+  "minimumTargetMet": true,
+  "preferredTargetMet": false,
+  "newReviewedRows": 400,
+  "newCorrectedRows": 125,
+  "combinedHistoricalReviewedRows": 1619,
+  "duplicateIdsAcrossS57S60": 0,
+  "priorInventory": {
+    "path": "data/editorial-certification/E003-S60-prior-ids.json",
+    "blob": "bb1b12bc1745e86f88a291a65786a45c18c6c09d",
+    "rows": 1219
+  },
+  "works": [
+    {
+      "work": "lupin/barnett.json",
+      "knownBookRows": 1766,
+      "recoveredRows": 1766,
+      "reviewedHistoricalRows": 694,
+      "reviewRemaining": 1072,
+      "newReviewedRows": 150,
+      "newCorrectedRows": 53,
+      "cumulativeCandidateCorrections": 211,
+      "next": "R80-book.json index 694"
+    },
+    {
+      "work": "lupin/theatre.json",
+      "knownBookRows": 2263,
+      "recoveredRows": 2263,
+      "reviewedHistoricalRows": 925,
+      "reviewRemaining": 1338,
+      "newReviewedRows": 250,
+      "newCorrectedRows": 72,
+      "cumulativeCandidateCorrections": 237,
+      "next": "historical packet 013 index 25"
+    }
+  ],
+  "reviewPackets": [
+    {
+      "work": "lupin/barnett.json",
+      "path": "data/editorial-certification/barnett-candidates/E003-S60-R80-001.json",
+      "blob": "9e2bf51ca1e89f74340e37b5dac01b611a018d1a",
+      "sourcePath": "data/recovered-history/barnett/R80-book.json",
+      "sourceBlob": "b482b40fdf8a116be32e2c5304b50332b42261cd",
+      "reviewed": 50,
+      "corrected": 21,
+      "first": "chapter-03-101",
+      "last": "chapter-03-150"
+    },
+    {
+      "work": "lupin/barnett.json",
+      "path": "data/editorial-certification/barnett-candidates/E003-S60-R80-002.json",
+      "blob": "cd4e7960ad4aa1eb09faadf077d4a0c6c5fb2344",
+      "sourcePath": "data/recovered-history/barnett/R80-book.json",
+      "sourceBlob": "b482b40fdf8a116be32e2c5304b50332b42261cd",
+      "reviewed": 100,
+      "corrected": 32,
+      "first": "chapter-03-151",
+      "last": "chapter-04-079"
+    },
+    {
+      "work": "lupin/theatre.json",
+      "path": "data/editorial-certification/theatre-candidates/E003-S60-010.json",
+      "blob": "1ca06a8f2cd7c8a741c183f45884f2997bb0eb30",
+      "sourcePath": "data/recovered-history/theatre/010.json",
+      "sourceBlob": "109ba7c8b0bcb5d935d50139e15575e1b0609a59",
+      "reviewed": 75,
+      "corrected": 20,
+      "first": "chapter-02-640",
+      "last": "chapter-03-027"
+    },
+    {
+      "work": "lupin/theatre.json",
+      "path": "data/editorial-certification/theatre-candidates/E003-S60-011.json",
+      "blob": "7024703f7bceae0f9c6692ca9605d927e1da8a27",
+      "sourcePath": "data/recovered-history/theatre/011.json",
+      "sourceBlob": "c9776041e788730a47cf7ff824f53ee0214f05da",
+      "reviewed": 75,
+      "corrected": 24,
+      "first": "chapter-03-028",
+      "last": "chapter-03-102"
+    },
+    {
+      "work": "lupin/theatre.json",
+      "path": "data/editorial-certification/theatre-candidates/E003-S60-012.json",
+      "blob": "6fdd4be8a0e18e8aa018ebaf5ac51d8d755293e9",
+      "sourcePath": "data/recovered-history/theatre/012.json",
+      "sourceBlob": "2230d8b0a014887129ffc6401a301e5bd4a3391c",
+      "reviewed": 75,
+      "corrected": 21,
+      "first": "chapter-03-103",
+      "last": "chapter-03-177"
+    },
+    {
+      "work": "lupin/theatre.json",
+      "path": "data/editorial-certification/theatre-candidates/E003-S60-013.json",
+      "blob": "e17968e1651fe24fd7d90483e5c28231f26abfe4",
+      "sourcePath": "data/recovered-history/theatre/013.json",
+      "sourceBlob": "afa777e0384d968a7ae005fd85dd14d5726ca995",
+      "reviewed": 25,
+      "corrected": 7,
+      "first": "chapter-03-178",
+      "last": "chapter-03-202"
+    }
+  ],
+  "sourceIssues": [
+    {
+      "work": "lupin/theatre.json",
+      "id": "chapter-03-133",
+      "issue": "Printed/transcribed French 'spa' is unclear; check edition scan before final certification; existing rendering retained."
+    },
+    {
+      "work": "lupin/theatre.json",
+      "id": "chapter-03-161",
+      "issue": "La Fontaine allusion; verify against edition and decide on explanatory note."
+    }
+  ],
+  "sourceAndGreekHashesRecomputedOnReadback": true,
+  "canonicalNewCredits": 0,
+  "canonicalReplayVerified": false,
+  "productionIntegrated": false,
+  "ciExecuted": false,
+  "fullCertification": false,
+  "qualification": "400 new historical bilingual comparisons, 150 Barnett and 250 Theatre, unique against 1219 earlier work-qualified IDs. Two source/edition issues are flagged, not edition-certified. One proposed change reverted to preserve the original accurate rendering before audit. Preferred 500 target not met; production integration and CI not executed."
+}
