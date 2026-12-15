@@ -1,0 +1,304 @@
+{
+  "revision": "E003-GIGA10",
+  "baselineCommit": "8a021162c3719db14857cff0d7ca7ee0fe60dfee",
+  "scope": "Existing R376 canonical source inventory; no new books. Ten work packages, not a guarantee of ten chat turns.",
+  "baseline": {
+    "trackedOriginalBlocks": 128919,
+    "recordedReviewRows": 7102,
+    "recordedCorrections": 1224,
+    "boundPatches": 86,
+    "remainingSourceRows": 121817,
+    "fullCertification": false
+  },
+  "verifiedBase": {
+    "revision": "R260",
+    "archiveSha256": "95f8c9ba1c6e2c15f86b70544c8aba87c29ce949454ee4f07974f50ef10f12f7",
+    "textMembers": 129,
+    "bookFiles": 117,
+    "originalBlocks": 128919,
+    "alignedGreekBlocks": 118564,
+    "allPinnedTextHashesVerified": true,
+    "allBookCountsAndIdsVerified": true,
+    "recoverySourceRows": 10355,
+    "canonicalReplayExecuted": false
+  },
+  "passes": [
+    {
+      "pass": 1,
+      "targetNewUniqueSourceRows": 11998,
+      "works": [
+        "lupin/dents.json",
+        "lupin/triangle.json",
+        "lupin/gentleman.json",
+        "lupin/sholmes.json"
+      ],
+      "actualNewReviewedRows": 0,
+      "status": "blocked-pending-canonical-replay",
+      "gates": [
+        "distinct source IDs and source hashes",
+        "actual bilingual literary review",
+        "preserve previous edits and verify readback",
+        "record only measured progress"
+      ]
+    },
+    {
+      "pass": 2,
+      "targetNewUniqueSourceRows": 13199,
+      "works": [
+        "lupin/theatre.json",
+        "lupin/aiguille.json",
+        "lupin/aventure.json",
+        "lupin/bouchon.json",
+        "lupin/confidences.json",
+        "lupin/eclat.json"
+      ],
+      "actualNewReviewedRows": 0,
+      "status": "not-started",
+      "gates": [
+        "distinct source IDs and source hashes",
+        "actual bilingual literary review",
+        "preserve previous edits and verify readback",
+        "record only measured progress"
+      ]
+    },
+    {
+      "pass": 3,
+      "targetNewUniqueSourceRows": 11677,
+      "works": [
+        "lupin/cercueils.json",
+        "lupin/retour.json",
+        "lupin/horloge.json",
+        "lupin/comtesse.json",
+        "lupin/pardessus.json",
+        "lupin/yeux.json"
+      ],
+      "actualNewReviewedRows": 0,
+      "status": "not-started",
+      "gates": [
+        "distinct source IDs and source hashes",
+        "actual bilingual literary review",
+        "preserve previous edits and verify readback",
+        "record only measured progress"
+      ]
+    },
+    {
+      "pass": 4,
+      "targetNewUniqueSourceRows": 11230,
+      "works": [
+        "lupin/bique.json",
+        "lupin/barnett.json",
+        "lupin/demeure.json",
+        "lupin/cabochon.json",
+        "lupin/barre.json",
+        "lupin/femme.json",
+        "lupin/victor.json"
+      ],
+      "actualNewReviewedRows": 0,
+      "status": "not-started",
+      "gates": [
+        "distinct source IDs and source hashes",
+        "actual bilingual literary review",
+        "preserve previous edits and verify readback",
+        "record only measured progress"
+      ]
+    },
+    {
+      "pass": 5,
+      "targetNewUniqueSourceRows": 11946,
+      "works": [
+        "lupin/vengeance.json",
+        "lupin/milliards.json",
+        "cases/glor.json",
+        "cases/musg.json",
+        "cases/stud.json",
+        "cases/spec.json",
+        "cases/resi.json",
+        "cases/nobl.json",
+        "cases/seco.json",
+        "cases/reig.json",
+        "cases/twis.json",
+        "cases/five.json",
+        "cases/iden.json",
+        "cases/redh.json",
+        "cases/dyin.json",
+        "cases/blue.json",
+        "cases/vall.json",
+        "cases/scan.json",
+        "cases/yell.json",
+        "cases/gree.json",
+        "cases/sign.json",
+        "cases/houn.json"
+      ],
+      "actualNewReviewedRows": 0,
+      "status": "not-started",
+      "gates": [
+        "distinct source IDs and source hashes",
+        "actual bilingual literary review",
+        "preserve previous edits and verify readback",
+        "record only measured progress"
+      ]
+    },
+    {
+      "pass": 6,
+      "targetNewUniqueSourceRows": 12114,
+      "works": [
+        "cases/copp.json",
+        "cases/bosc.json",
+        "cases/stoc.json",
+        "cases/nava.json",
+        "cases/card.json",
+        "cases/engr.json",
+        "cases/croo.json",
+        "cases/wist.json",
+        "cases/silv.json",
+        "cases/bery.json",
+        "cases/fina.json",
+        "cases/empt.json",
+        "cases/gold.json",
+        "cases/3stu.json",
+        "cases/soli.json",
+        "cases/blac.json",
+        "cases/norw.json",
+        "cases/bruc.json",
+        "cases/veil.json",
+        "cases/suss.json",
+        "cases/miss.json",
+        "cases/abbe.json",
+        "cases/devi.json",
+        "cases/danc.json",
+        "cases/reti.json",
+        "cases/chas.json",
+        "cases/sixn.json",
+        "cases/thor.json",
+        "cases/prio.json",
+        "cases/shos.json",
+        "cases/3gar.json",
+        "cases/lady.json",
+        "cases/illu.json",
+        "cases/redc.json",
+        "cases/blan.json",
+        "cases/3gab.json",
+        "cases/maza.json",
+        "cases/cree.json",
+        "cases/lion.json",
+        "cases/last.json",
+        "verne/tour-du-monde.json",
+        "verne/centre-de-la-terre.json"
+      ],
+      "actualNewReviewedRows": 0,
+      "status": "not-started",
+      "gates": [
+        "distinct source IDs and source hashes",
+        "actual bilingual literary review",
+        "preserve previous edits and verify readback",
+        "record only measured progress"
+      ]
+    },
+    {
+      "pass": 7,
+      "targetNewUniqueSourceRows": 12407,
+      "works": [
+        "verne/cinq-semaines.json",
+        "verne/frritt-flacc.json",
+        "verne/vingt-mille-lieues.json",
+        "verne/archipel-en-feu.json",
+        "verne/de-la-terre-a-la-lune.json",
+        "verne/chateau-des-carpathes.json",
+        "verne/autour-de-la-lune.json",
+        "verne/bounty.json"
+      ],
+      "actualNewReviewedRows": 0,
+      "status": "not-started",
+      "gates": [
+        "distinct source IDs and source hashes",
+        "actual bilingual literary review",
+        "preserve previous edits and verify readback",
+        "record only measured progress"
+      ]
+    },
+    {
+      "pass": 8,
+      "targetNewUniqueSourceRows": 13269,
+      "works": [
+        "hugo/han-islande.json",
+        "hugo/bug-jargal.json",
+        "hugo/dernier-jour.json",
+        "hugo/notre-dame.json",
+        "hugo/claude-gueux.json",
+        "hugo/miserables-1.json"
+      ],
+      "actualNewReviewedRows": 0,
+      "status": "not-started",
+      "gates": [
+        "distinct source IDs and source hashes",
+        "actual bilingual literary review",
+        "preserve previous edits and verify readback",
+        "record only measured progress"
+      ]
+    },
+    {
+      "pass": 9,
+      "targetNewUniqueSourceRows": 10751,
+      "works": [
+        "hugo/miserables-2.json",
+        "hugo/miserables-3.json",
+        "hugo/miserables-4.json",
+        "hugo/miserables-5.json"
+      ],
+      "actualNewReviewedRows": 0,
+      "status": "not-started",
+      "gates": [
+        "distinct source IDs and source hashes",
+        "actual bilingual literary review",
+        "preserve previous edits and verify readback",
+        "record only measured progress"
+      ]
+    },
+    {
+      "pass": 10,
+      "targetNewUniqueSourceRows": 13226,
+      "works": [
+        "hugo/travailleurs.json",
+        "hugo/homme-rit.json",
+        "hugo/quatrevingt.json"
+      ],
+      "actualNewReviewedRows": 0,
+      "status": "not-started",
+      "gates": [
+        "distinct source IDs and source hashes",
+        "actual bilingual literary review",
+        "preserve previous edits and verify readback",
+        "record only measured progress"
+      ]
+    }
+  ],
+  "additionalUncountedGates": {
+    "works": [
+      "classics/wells-beautiful-suit.json",
+      "classics/chesterton-chalk.json",
+      "classics/kafka-before-law.json",
+      "classics/dumas-three-musketeers-preface.json",
+      "classics/wells-time-machine-opening.json",
+      "classics/chesterton-blue-cross-opening.json",
+      "classics/dumas-musketeers-opening.json",
+      "classics/kafka-metamorphosis-opening.json"
+    ],
+    "greekOnlyRows": 10250,
+    "catalogueOnlyRecords": 3,
+    "requirements": "Confirm source editions and scope; independently verify Greek-only material and excerpt/record status. No certification on counts alone. Final global check includes prior reviewed 813 and all prior pins."
+  },
+  "blockers": [
+    "Canonical R376 replay requires both the uploaded R260 text archive and the 116 exact Greek patch files in the same execution environment. Transfer branch available; network clone unavailable in local environment.",
+    "Latest GitHub Actions failures unresolved; independent offline text verification is not application certification."
+  ],
+  "throughput": {
+    "meanTargetRowsPerPass": 12181.7,
+    "observedRollingMedianRowsPerSession": 485,
+    "qualification": "Work package may require multiple execution sessions; no invented completion or speed claim."
+  },
+  "completion": {
+    "completedPasses": 0,
+    "actualNewReviewedRows": 0,
+    "fullCertification": false
+  }
+}
