@@ -1,0 +1,88 @@
+{
+  "revision": "TRIANGLE-S55",
+  "date": "2026-12-15",
+  "work": "lupin/triangle.json",
+  "previousStatus": "data/editorial-certification/triangle-candidates/E003-S54-status.json",
+  "newReviewedRows": 300,
+  "newCorrectedRows": 101,
+  "cumulativeHistoricalReviewedRows": 2849,
+  "cumulativeHistoricalCorrectedRows": 698,
+  "previousSnapshotReviewedRows": 582,
+  "combinedRecordedReviewedRows": 3431,
+  "totalSourceRows": 3580,
+  "availableRecordedRows": 3580,
+  "newRecoveredRows": 380,
+  "remainingHistoricalReviewRows": 149,
+  "remainingRecoveryRows": 0,
+  "recoveredAwaitingReview": 149,
+  "minimumNewReviewsPerPass": 300,
+  "minimumTargetReached": true,
+  "reviewPackets": [
+    {
+      "path": "data/editorial-certification/triangle-candidates/E003-S55-R253.json",
+      "blob": "959ef4e98f93a8a56c737d1ea3bd254d82446e34",
+      "reviewed": 69,
+      "corrected": 24,
+      "first": "chapter-16-162",
+      "last": "chapter-16-230"
+    },
+    {
+      "path": "data/editorial-certification/triangle-candidates/E003-S55-R255.json",
+      "blob": "9fcb8cd085c980f0c278e92357cb3c081caefe39",
+      "reviewed": 100,
+      "corrected": 32,
+      "first": "chapter-17",
+      "last": "chapter-17-099"
+    },
+    {
+      "path": "data/editorial-certification/triangle-candidates/E003-S55-R256.json",
+      "blob": "18cc81249291e98ea7c3ebfe3c8e77b573e0c616",
+      "reviewed": 105,
+      "corrected": 33,
+      "first": "chapter-17-100",
+      "last": "chapter-17-204"
+    },
+    {
+      "path": "data/editorial-certification/triangle-candidates/E003-S55-R257.json",
+      "blob": "823332f08bd0686c81d076655936c7dbb4688189",
+      "reviewed": 26,
+      "corrected": 12,
+      "first": "chapter-17-205",
+      "last": "chapter-17-230"
+    }
+  ],
+  "recoveryPackets": [
+    {
+      "revision": "R255",
+      "path": "data/recovered-history/triangle/R255.json",
+      "blob": "808e0466b988828cd5c5e8f65b9daa26b68f3b2c",
+      "rows": 100
+    },
+    {
+      "revision": "R256",
+      "path": "data/recovered-history/triangle/R256.json",
+      "blob": "04cb47b2d1298b7790c7198992b8726195784e70",
+      "rows": 105
+    },
+    {
+      "revision": "R257",
+      "path": "data/recovered-history/triangle/R257.json",
+      "blob": "8a8dec127c26a1191556a7906836932fd53af265",
+      "rows": 100
+    },
+    {
+      "revision": "R260",
+      "path": "data/recovered-history/triangle/R260.json",
+      "blob": "c2325047ccfea4b57af9afb16a0b9670a6128219",
+      "rows": 75
+    }
+  ],
+  "newReviewIdsUnique": 300,
+  "sourceAndHistoricGreekHashesMatchRecovery": true,
+  "canonicalNewCredits": 0,
+  "canonicalReplayVerified": false,
+  "productionIntegrated": false,
+  "fullCertification": false,
+  "next": "Review remaining 74 R257 and 75 R260 historical units; reconcile with previously recorded 582 snapshot reviews, canonical R260 corpus and later translation patches; run production integration checks and CI separately.",
+  "qualification": "300 distinct historical bilingual candidate comparisons, 101 proposed corrections, 380 additional recovered historical rows. All four new recovery packets verified against original French SHA-256 at creation; packet readback and recorded historical hash references matched. Proposed Greek SHA-256 not independently computed in S55. Historical availability and review totals carry forward prior 582 snapshot credits without independently revalidating their IDs or canonical alignment. No production integration or CI certification."
+}
