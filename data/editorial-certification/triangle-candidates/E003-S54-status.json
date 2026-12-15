@@ -1,0 +1,44 @@
+{
+  "revision": "TRIANGLE-S54",
+  "date": "2026-12-15",
+  "work": "lupin/triangle.json",
+  "previousStatus": "data/editorial-certification/triangle-candidates/E003-S53-status.json",
+  "newReviewedRows": 300,
+  "newCorrectedRows": 97,
+  "cumulativeHistoricalReviewedRows": 2549,
+  "cumulativeHistoricalCorrectedRows": 597,
+  "previousSnapshotReviewedRows": 582,
+  "combinedRecordedReviewedRows": 3131,
+  "totalSourceRows": 3580,
+  "availableRecordedRows": 3200,
+  "newRecoveredRows": 231,
+  "remainingHistoricalReviewRows": 449,
+  "remainingRecoveryRows": 380,
+  "recoveredAwaitingReview": 69,
+  "minimumNewReviewsPerPass": 300,
+  "minimumTargetReached": true,
+  "reviewPackets": [
+    {
+      "path": "data/editorial-certification/triangle-candidates/E003-S54-R252.json",
+      "blob": "593a03cbdcd19d17e64a2dd36f90b7925623a707",
+      "reviewed": 138,
+      "corrected": 42
+    },
+    {
+      "path": "data/editorial-certification/triangle-candidates/E003-S54-R253.json",
+      "blob": "e8b47f365594f5b72df07b168842c822e2e9304d",
+      "reviewed": 162,
+      "corrected": 55
+    }
+  ],
+  "first": "chapter-15-124",
+  "last": "chapter-16-161",
+  "newReviewIdsUnique": 300,
+  "sourceAndHistoricGreekHashesMatchRecovery": true,
+  "canonicalNewCredits": 0,
+  "canonicalReplayVerified": false,
+  "productionIntegrated": false,
+  "fullCertification": false,
+  "next": "Finish remaining 69 R253 rows; recover R255/R256 or other exact historical Triangle revisions according to source IDs, not revision assumption, and review next 231 or more unique units.",
+  "qualification": "300 historical candidate bilingual comparisons; 97 proposed corrections. Readback and historical hash reference matching verified; proposed Greek SHA-256 not independently computed in S54. Canonical R260 replay, production integration, CI and cross-history deduplication beyond chapter ranges not certified."
+}
