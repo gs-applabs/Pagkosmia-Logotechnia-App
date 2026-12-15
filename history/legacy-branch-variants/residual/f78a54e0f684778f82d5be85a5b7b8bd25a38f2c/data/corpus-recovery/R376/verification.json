@@ -1,0 +1,175 @@
+{
+  "revision": "R376",
+  "sourceCommit": "9c7778ab3d97d163437e3186c923e6ad8afbf6ca",
+  "verifiedSnapshotCommit": "14b19184abeb9ae90ad3e2e7fb2ad0c88a7b1efc",
+  "pinnedBase": "R260",
+  "pinnedArchiveSha256": "95f8c9ba1c6e2c15f86b70544c8aba87c29ce949454ee4f07974f50ef10f12f7",
+  "baseAlignedGreekBlocks": 118564,
+  "originalBlocks": 128919,
+  "materializedMissingRows": 10355,
+  "recoveryRevisions": 116,
+  "allMissingSourceRangesMatchUploadedR260": true,
+  "works": [
+    {
+      "work": "lupin/813.json",
+      "rows": 5758,
+      "missingSourceRangeSha256": "ac75f8dafb2dcd9fa0cc887125ed0a1d97608426ce2e7bde118761c21c5456bd",
+      "files": [
+        {
+          "path": "data/corpus-recovery/R376/lupin/813/R307-R315.json",
+          "rows": 649,
+          "sha256": "c9252127824485373b0b5c997cdbd8a300545dde704c6175f30c146899bddaac"
+        },
+        {
+          "path": "data/corpus-recovery/R376/lupin/813/R316-R327.json",
+          "rows": 1105,
+          "sha256": "29cd07f439f1f12802bce564f3a5d9893d0b35ea059f44eb0b03bddba5bf97d1"
+        },
+        {
+          "path": "data/corpus-recovery/R376/lupin/813/R328-R337.json",
+          "rows": 728,
+          "sha256": "612522408dd3629b019d43d699d4ecf11cdb4dd83371f63bce156a492d231e93"
+        },
+        {
+          "path": "data/corpus-recovery/R376/lupin/813/R338-R348.json",
+          "rows": 808,
+          "sha256": "30c5a846561f2e4b16e5ea250a9a22e44205c2c8d054fe56a6485dcd0c4fbb71"
+        },
+        {
+          "path": "data/corpus-recovery/R376/lupin/813/R349-R358.json",
+          "rows": 800,
+          "sha256": "91e02dc29e5fa60df413df9d1b4d4d88d6f742f012c75f11cb5fa2305abc255c"
+        },
+        {
+          "path": "data/corpus-recovery/R376/lupin/813/R359-R366.json",
+          "rows": 743,
+          "sha256": "90fc9d745cd5b7b04c1ca4f96b09e407e6dd3a7742f34c3ebdd28ec7f8bf2e5f"
+        },
+        {
+          "path": "data/corpus-recovery/R376/lupin/813/R367-R376.json",
+          "rows": 925,
+          "sha256": "471562068f825f525113fbb5cba29099daf661e4429ac50afbf1bde8dc933771"
+        }
+      ]
+    },
+    {
+      "work": "lupin/dents.json",
+      "rows": 4015,
+      "missingSourceRangeSha256": "61221755b38e754b9bf5142437659e90984cbfc4112bed032f065cff83a745a8",
+      "files": [
+        {
+          "path": "data/corpus-recovery/R376/lupin/dents/R262-R273.json",
+          "rows": 1208,
+          "sha256": "631f40898a816135e0fd42bea3597e58395838faced399a94fc1ec86f97c51db"
+        },
+        {
+          "path": "data/corpus-recovery/R376/lupin/dents/R274-R283.json",
+          "rows": 928,
+          "sha256": "4020e9660f78313a9ece5bc50e10dce850d1805318bce9980c7aa76a1cd64bce"
+        },
+        {
+          "path": "data/corpus-recovery/R376/lupin/dents/R284-R292.json",
+          "rows": 709,
+          "sha256": "edf19587de8b80035118282b27344af596c7e2071eb3b393990088c72acc4a2b"
+        },
+        {
+          "path": "data/corpus-recovery/R376/lupin/dents/R293-R299.json",
+          "rows": 589,
+          "sha256": "80bcae72ec71373bf90da06f5b4352fa349732f2c6bb01fea1384c99a0441a5a"
+        },
+        {
+          "path": "data/corpus-recovery/R376/lupin/dents/R300-R306.json",
+          "rows": 581,
+          "sha256": "988be2ab56411231d89e56ab10d9b1d4d51f0cde16d03e37648840e05be1d972"
+        }
+      ]
+    },
+    {
+      "work": "lupin/triangle.json",
+      "rows": 582,
+      "missingSourceRangeSha256": "6ac82488ba66d4f9478fe2fe2cc1dded529fec9d11dcbaab4178ed43a17b7756",
+      "files": [
+        {
+          "path": "data/corpus-recovery/R376/lupin/triangle-missing.json",
+          "rows": 582,
+          "sha256": "a81dd1d6c7379c709ef571cddb18c5ad6572ff6ca1098d60f3459012bc5dba90"
+        }
+      ]
+    }
+  ],
+  "canonical813": "data/corpus-recovery/R376/lupin/813.json",
+  "applicationCorpusReplayed": false,
+  "editorialCertification": false,
+  "qualification": "All missing paired rows materialized, source identity and coverage checked against the uploaded R260 base; existing Greek rows are unchanged. Not an assembled canonical application corpus or installer.",
+  "latestEditorialSync": {
+    "session": 23,
+    "sourceCommit": "3bda88e3bf0f74ffc826f59e29a56221217e0f00",
+    "packets": [
+      {
+        "path": "data/corpus-recovery/R376/lupin/triangle-missing.json",
+        "rows": 582,
+        "updatedGreekRows": 208,
+        "patches": [
+          "R261",
+          "R265",
+          "R266",
+          "R268"
+        ],
+        "sha256": "a81dd1d6c7379c709ef571cddb18c5ad6572ff6ca1098d60f3459012bc5dba90"
+      },
+      {
+        "path": "data/corpus-recovery/R376/lupin/dents/R262-R273.json",
+        "rows": 1208,
+        "updatedGreekRows": 365,
+        "patches": [
+          "R262",
+          "R263",
+          "R264",
+          "R267",
+          "R269",
+          "R270",
+          "R271",
+          "R272",
+          "R273"
+        ],
+        "sha256": "631f40898a816135e0fd42bea3597e58395838faced399a94fc1ec86f97c51db"
+      },
+      {
+        "path": "data/corpus-recovery/R376/lupin/dents/R274-R283.json",
+        "rows": 928,
+        "updatedGreekRows": 231,
+        "patches": [
+          "R274",
+          "R275",
+          "R276",
+          "R277",
+          "R278",
+          "R279",
+          "R280",
+          "R281",
+          "R282",
+          "R283"
+        ],
+        "sha256": "4020e9660f78313a9ece5bc50e10dce850d1805318bce9980c7aa76a1cd64bce"
+      },
+      {
+        "path": "data/corpus-recovery/R376/lupin/dents/R284-R292.json",
+        "rows": 709,
+        "updatedGreekRows": 157,
+        "patches": [
+          "R284",
+          "R285",
+          "R286",
+          "R287",
+          "R288",
+          "R289",
+          "R290",
+          "R291",
+          "R292"
+        ],
+        "sha256": "edf19587de8b80035118282b27344af596c7e2071eb3b393990088c72acc4a2b"
+      }
+    ],
+    "applicationCorpusReplayed": false
+  }
+}
