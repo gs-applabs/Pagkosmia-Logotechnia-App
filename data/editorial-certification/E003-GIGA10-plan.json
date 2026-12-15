@@ -788,11 +788,15 @@
       },
       "currentS34": {
         "id": 49458084331,
-        "status": "in_progress_at_inspection"
+        "status": "success"
       },
       "massPublicRecovery": {
         "id": 49458168480,
-        "status": "in_progress_at_inspection"
+        "status": "success"
+      },
+      "persistence": {
+        "id": 49458613970,
+        "status": "queued_at_inspection"
       }
     }
   },
@@ -845,12 +849,44 @@
     "automatedRecovery": {
       "commit": "47f119a8ba5ff6704c28f1c795dc38d208cbe717",
       "run": 49458168480,
-      "status": "in_progress_at_inspection",
-      "scope": "1,105 missing original hashes across Barre and Barnett; exact match only, public source artifact, no private access"
+      "status": "success",
+      "scope": "1,105 missing original hashes across Barre and Barnett; exact match only, public source artifact, no private access",
+      "exactRecovered": 1076,
+      "unmatched": 29,
+      "fetchFailures": 0,
+      "artifactId": 16840797347,
+      "artifactZipSha256": "3c38613354eebd3334b25cfdce98d1f9c92c386a699371422ec0096ac4038ebf",
+      "artifactOverlaySha256": "ee5597f60bd39347e7aa607ae93b7813ba545c7c8738f4555c796477e47032c5",
+      "localArtifactReadbackVerified": true
     },
     "fullR260Recovered": false,
     "canonicalAlignmentVerified": false,
     "editorialCertification": false,
-    "qualification": "Historical workbook assembly verified by actual public packet CI. Four previously absent source paragraphs recovered exactly and reviewed; mass search pending. Private source archive metadata available; actual bytes still unavailable; no new private writes."
+    "qualification": "All 1,105 historically missing French source rows recovered and individually SHA256 matched; local union verified, persistent Git workflow pending inspection. This covers the 72 historic packets, not the full R260 archive or canonical editorial certification.",
+    "residualRecovery": {
+      "commit": "aef27ac87a7e3964426d69b13c8f0c68ec9a4601",
+      "rows": 29,
+      "headingRows": 27,
+      "numericRows": 1,
+      "footnotedRows": 1,
+      "localExactHashVerification": true,
+      "uniqueCombinedRows": 1105,
+      "byWork": {
+        "lupin/barre.json": 1004,
+        "lupin/barnett.json": 101
+      },
+      "localOverlaySha256": "dd26187a6c68ef6cc9013f041da3504cd025a645d3082632e2fae587e03c4ca1",
+      "remotePersistenceRun": 49458613970,
+      "remotePersistence": "queued_at_inspection"
+    },
+    "pairedAfterRecovery": 5256,
+    "missingAfterRecovery": 0,
+    "privateInstallerRecovery": {
+      "run": 49393729796,
+      "attempt": 2,
+      "status": "queued_at_inspection",
+      "existingReadOnlyWorkflow": true,
+      "privateCodeChanged": false
+    }
   }
 }
