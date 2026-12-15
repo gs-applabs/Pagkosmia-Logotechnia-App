@@ -2,14 +2,9 @@
   "session": 56,
   "group": 3,
   "scope": "technical candidate/hash audit",
-  "reviewed": 905,
+  "reviewed": 909,
   "corrected": 222,
-  "problems": [
-    "chapter-14-112",
-    "chapter-14-122",
-    "chapter-14-158",
-    "chapter-14-210"
-  ],
+  "problems": [],
   "packets": [
     {
       "path": "data/editorial-certification/triangle-candidates/E003-S52-R249.json",
@@ -2713,6 +2708,14 @@
           "changed": true
         },
         {
+          "id": "chapter-14-112",
+          "sourceSha256": "449863edf927ea73e917482034239076d22daa51edacde9810dd08060befc8be",
+          "originalGreekSha256": "f2a46a2901bf3bfe3467ab0c66e218f3889a5e438ce0651fbbc986c14de028d2",
+          "proposedGreekSha256": "f2a46a2901bf3bfe3467ab0c66e218f3889a5e438ce0651fbbc986c14de028d2",
+          "changed": false,
+          "previousChangedFlagWasNoOp": true
+        },
+        {
           "id": "chapter-14-113",
           "sourceSha256": "5214461bbcb1a753ec1ffc5a1e38ac315469f37b4cbe2f31ad685787e2cbe1dd",
           "originalGreekSha256": "0e0579e45ea7edd82caaf28c44d3f8a73525beaf4b4f250741d9e98871b91b74",
@@ -2774,6 +2777,14 @@
           "originalGreekSha256": "6550a8b2e818aa14f98e0facc730c9e49d6e22411c15a5175f9850409a3c5017",
           "proposedGreekSha256": "6550a8b2e818aa14f98e0facc730c9e49d6e22411c15a5175f9850409a3c5017",
           "changed": false
+        },
+        {
+          "id": "chapter-14-122",
+          "sourceSha256": "ef0d0ecac095ac4a7ad8a7b3ac701ec9edc7ac7b47a7d4ceb8e3ef9ed439dc27",
+          "originalGreekSha256": "1356c2d857edf2e8c5d411a175abb98a1dd9d31e53e30fecef38759f7d17ecc4",
+          "proposedGreekSha256": "1356c2d857edf2e8c5d411a175abb98a1dd9d31e53e30fecef38759f7d17ecc4",
+          "changed": false,
+          "previousChangedFlagWasNoOp": true
         },
         {
           "id": "chapter-14-123",
@@ -3019,6 +3030,14 @@
           "originalGreekSha256": "63648fb312b1ad9cc40bee0046d8728629bb72ebb32736c48908c3b4ba815046",
           "proposedGreekSha256": "63648fb312b1ad9cc40bee0046d8728629bb72ebb32736c48908c3b4ba815046",
           "changed": false
+        },
+        {
+          "id": "chapter-14-158",
+          "sourceSha256": "891a3bd221e529913a2f324526ae8a4263b3e9a8c938fc6ac0f5bf4f1d03d13f",
+          "originalGreekSha256": "39b6185222cf4976f911729ef58e537aa4c88367106151e952d9fcd2b99fe0d8",
+          "proposedGreekSha256": "39b6185222cf4976f911729ef58e537aa4c88367106151e952d9fcd2b99fe0d8",
+          "changed": false,
+          "previousChangedFlagWasNoOp": true
         },
         {
           "id": "chapter-14-159",
@@ -3376,6 +3395,14 @@
           "originalGreekSha256": "a464ac95d1a00f213b9136b63aff792baf7382192e38f2041612cb9f63ee5912",
           "proposedGreekSha256": "a464ac95d1a00f213b9136b63aff792baf7382192e38f2041612cb9f63ee5912",
           "changed": false
+        },
+        {
+          "id": "chapter-14-210",
+          "sourceSha256": "ecf5cf0aa627272347da0d957edc19232ca9ed461290922c2d08c8158743c789",
+          "originalGreekSha256": "9d017cfaaa511c27abc846997a2296e0a9d4e39e1618cc3528defd522dd7ff5e",
+          "proposedGreekSha256": "9d017cfaaa511c27abc846997a2296e0a9d4e39e1618cc3528defd522dd7ff5e",
+          "changed": false,
+          "previousChangedFlagWasNoOp": true
         },
         {
           "id": "chapter-14-211",
@@ -6409,5 +6436,11 @@
         }
       ]
     }
+  ],
+  "resolvedNoOpFlags": [
+    "chapter-14-112",
+    "chapter-14-122",
+    "chapter-14-158",
+    "chapter-14-210"
   ]
 }
