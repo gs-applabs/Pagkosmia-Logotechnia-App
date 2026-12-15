@@ -13,7 +13,7 @@ internal sealed class A5Preview : Window
  {
   if(owner!=null)Owner=owner;work=edition.Work;Title="Προεπισκόπηση Α5 — "+work.Title;Width=850;Height=930;MinWidth=550;MinHeight=500;WindowStartupLocation=WindowStartupLocation.CenterOwner;
   layout=new A5BookLayout(repo,edition);SetResourceReference(BackgroundProperty,"Shell");SetResourceReference(ForegroundProperty,"Ink");var root=new DockPanel();var bar=new WrapPanel{Margin=new Thickness(8)};DockPanel.SetDock(bar,Dock.Top);root.Children.Add(bar);
-  void Add(string label,Action action){var b=new Button{Content=label};b.Click+=(_,_)=>action();bar.Children.Add(b);}
+  void Add(string label,Action action){var b=new Button();string mode=label=="Προηγούμενη"||label=="Πρώτη"?"Previous":label=="Επόμενη"||label=="Τελευταία"?"Next":"Document";string path=mode=="Previous"?"M15,4 L7,12 L15,20":mode=="Next"?"M9,4 L17,12 L9,20":"M5,3 H15 L19,7 V21 H5 Z M15,3 V8 H19";Views.App15IconMotion.SetButtonCaption(b,label,mode,path,"Accent");System.Windows.Automation.AutomationProperties.SetName(b,label);b.Click+=(_,_)=>action();bar.Children.Add(b);}
   Add("Πρώτη",()=>ShowPage(0));Add("Προηγούμενη",()=>ShowPage(page-1));Add("Επόμενη",()=>ShowPage(page+1));Add("Τελευταία",()=>ShowPage(PageCount-1));counter=new TextBlock{VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(8)};bar.Children.Add(counter);
   var jump=new TextBox{Width=64,Margin=new Thickness(4),MaxLength=8,ToolTip="Αριθμός φυσικής σελίδας"};
   System.Windows.Automation.AutomationProperties.SetName(jump,"Μετάβαση σε αριθμό σελίδας");bar.Children.Add(jump);
@@ -23,7 +23,8 @@ internal sealed class A5Preview : Window
   
   var chapters=new ComboBox{Width=320,Margin=new Thickness(5),ItemsSource=layout.Destinations};chapters.SelectionChanged+=(_,_)=>{if(chapters.SelectedItem is A5BookLayout.Destination d)ShowPage(d.Page);};bar.Children.Add(chapters);Add("Εκτύπωση A5",Print);
   sheet=new Border{Width=A5BookLayout.A5.Width,Height=A5BookLayout.A5.Height,Background=Brushes.White,Margin=new Thickness(12)};sheet.MouseLeftButtonUp+=(_,e)=>{var p=e.GetPosition(sheet);foreach(var l in layout.Links(page))if(l.Bounds.Contains(p)){ShowPage(l.Target);break;}};
-  root.Children.Add(new ScrollViewer{HorizontalScrollBarVisibility=ScrollBarVisibility.Auto,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,Content=sheet});Content=root;ShowPage(0);
+  var zoom=new ComboBox{ItemsSource=new[]{"75%","100%","125%","150%"},SelectedIndex=1,Width=75,Margin=new Thickness(4)};System.Windows.Automation.AutomationProperties.SetName(zoom,"Μεγέθυνση προεπισκόπησης Α5");bar.Children.Add(zoom);zoom.SelectionChanged+=(_,_)=>{double scale=new[]{.75,1.0,1.25,1.5}[Math.Clamp(zoom.SelectedIndex,0,3)];sheet.LayoutTransform=new ScaleTransform(scale,scale);};
+  System.Windows.Automation.AutomationProperties.SetName(sheet,"Φυσική σελίδα Α5, 148 επί 210 χιλιοστά");root.Children.Add(new ScrollViewer{HorizontalScrollBarVisibility=ScrollBarVisibility.Auto,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,Content=sheet});Content=root;ShowPage(0);
  }
  void ShowPage(int index){page=Math.Clamp(index,0,PageCount-1);sheet.Background=new VisualBrush(layout.Visual(page)){Stretch=Stretch.None,AlignmentX=AlignmentX.Left,AlignmentY=AlignmentY.Top};counter.Text=$"{page+1} / {PageCount}";}
  internal void VerifyPage(){if(PageCount<=0||layout.Destinations.Count==0)throw new InvalidOperationException("Pagination failed");var b=layout.Render(0,96);if(b.PixelWidth<500||b.PixelHeight<700)throw new InvalidOperationException("Unexpected page size");foreach(var d in layout.Destinations)if(d.Page<0||d.Page>=PageCount)throw new InvalidOperationException("Invalid chapter destination");}

@@ -264,7 +264,7 @@ public partial class MainWindow : Window
   var title=new StackPanel();var heading=Line(w.Title,24);heading.FontFamily=new FontFamily("Georgia");heading.FontWeight=FontWeights.SemiBold;title.Children.Add(heading);
   title.Children.Add(Line(w.Author,17));title.Children.Add(Line(w.Coverage,12,"Muted"));hero.Children.Add(title);panel.Children.Add(hero);
   void Add(string label,string value){if(string.IsNullOrWhiteSpace(value))return;var h=Line(label,15);h.FontWeight=FontWeights.SemiBold;panel.Children.Add(h);var t=Themed(new TextBlock{Text=value,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,4,0,14),FontSize=14},TextBlock.ForegroundProperty,"Ink");panel.Children.Add(t);}
-  Add("Είδος",w.Genre);Add("Σειρά",w.Series);Add("Πρωτότυπος τίτλος",w.OriginalTitle);Add("Εκδοτική κατάσταση",w.Status);
+  Add("Είδος",w.Genre);Add("Σειρά",w.Series);if(!string.IsNullOrWhiteSpace(w.Series)){var related=repo.Works.Where(x=>string.Equals(x.Series,w.Series,StringComparison.OrdinalIgnoreCase)).OrderBy(x=>x.Year==0?int.MaxValue:x.Year).ThenBy(x=>x.SortKey).ToArray();Add("Έργα της σειράς",$"{related.Length} εγγραφές · {related.Count(x=>x.Year!=0)} με καταγεγραμμένο έτος");}Add("Πρωτότυπος τίτλος",w.OriginalTitle);Add("Εκδοτική κατάσταση",w.Status);
   Add("Έτος έκδοσης",w.Year==0?"Δεν καταγράφεται":w.Year.ToString());Add("Γλώσσες",string.Join(", ",w.Languages));
   Add("Σύνοψη",w.HasSynopsis?string.Join("\n\n",w.Synopsis!):"Δεν έχει καταχωριστεί επιβεβαιωμένη σύνοψη.");
   Add("Πηγές",string.Join("\n",new[]{w.SourceLabel,w.Source}.Where(a=>!string.IsNullOrWhiteSpace(a))));
@@ -368,6 +368,28 @@ public partial class MainWindow : Window
   void Go(){if(list.SelectedItem is TimelineRow15 row){dlg.Close();Open(row.Work);}}
   filter.TextChanged+=(_,_)=>Refresh();list.MouseDoubleClick+=(_,_)=>Go();list.KeyDown+=(_,e)=>{if(e.Key==Key.Enter){Go();e.Handled=true;}};Refresh();dlg.ShowDialog();
  }
+ sealed record CatalogueGroup15(string Label,Work[] Works){public string Caption=>$"{Label} · {Works.Length:N0} έργα";}
+ void CatalogueAtlas15()
+ {
+  var dlg=new Window{Owner=this,Title="Εποχές, είδη και σειρές",Width=940,Height=580,MinWidth=520,MinHeight=350,WindowStartupLocation=WindowStartupLocation.CenterOwner};
+  dlg.SetResourceReference(BackgroundProperty,"Shell");dlg.SetResourceReference(ForegroundProperty,"Ink");
+  var root=new DockPanel{Margin=new Thickness(12)};var top=new StackPanel();DockPanel.SetDock(top,Dock.Top);root.Children.Add(top);
+  top.Children.Add(new TextBlock{Text="Ομαδοποιήσεις βάσει πραγματικών ετών έκδοσης και πεδίων του καταλόγου. Δεν αποδίδεται λογοτεχνικό κίνημα χωρίς τεκμηρίωση.",TextWrapping=TextWrapping.Wrap});
+  var kind=new ComboBox{ItemsSource=new[]{"Δεκαετίες έκδοσης","Είδη","Σειρές"},SelectedIndex=0,Margin=new Thickness(4)};top.Children.Add(kind);
+  var filter=new TextBox{MaxLength=120,Margin=new Thickness(4)};System.Windows.Automation.AutomationProperties.SetName(filter,"Φίλτρο ομάδων καταλόγου");top.Children.Add(filter);
+  var grid=new Grid();grid.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(2,GridUnitType.Star)});grid.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(3,GridUnitType.Star)});
+  var groups=new ListBox{DisplayMemberPath="Caption",Margin=new Thickness(4)};var works=new ListBox{DisplayMemberPath="Title",Margin=new Thickness(4)};Grid.SetColumn(works,1);grid.Children.Add(groups);grid.Children.Add(works);root.Children.Add(grid);dlg.Content=root;
+  void Refresh()
+  {
+   string Group(Work w)=>kind.SelectedIndex switch{1=>string.IsNullOrWhiteSpace(w.Genre)?"Χωρίς καταγεγραμμένο είδος":w.Genre,2=>string.IsNullOrWhiteSpace(w.Series)?"Χωρίς καταγεγραμμένη σειρά":w.Series,_=>w.Year<=0?"Χωρίς καταγεγραμμένο έτος":$"{w.Year/10*10}–{w.Year/10*10+9}"};
+   string q=LibraryRepository.Fold(filter.Text);
+   groups.ItemsSource=repo.Works.GroupBy(Group,StringComparer.OrdinalIgnoreCase).Select(g=>new CatalogueGroup15(g.Key,g.OrderBy(w=>w.Year==0?int.MaxValue:w.Year).ThenBy(w=>w.SortKey).ToArray())).Where(g=>LibraryRepository.Fold(g.Label).Contains(q,StringComparison.Ordinal)).OrderBy(g=>g.Label,StringComparer.CurrentCultureIgnoreCase).ToArray();
+   works.ItemsSource=null;
+  }
+  groups.SelectionChanged+=(_,_)=>works.ItemsSource=(groups.SelectedItem as CatalogueGroup15)?.Works;
+  void Go(){if(works.SelectedItem is Work w){dlg.Close();WorkDetails15(w);}}
+  works.MouseDoubleClick+=(_,_)=>Go();works.KeyDown+=(_,e)=>{if(e.Key==Key.Enter){Go();e.Handled=true;}};kind.SelectionChanged+=(_,_)=>Refresh();filter.TextChanged+=(_,_)=>Refresh();Refresh();dlg.ShowDialog();
+ }
  sealed record TimelineRow15(Work Work){public string Caption=>$"{(Work.Year==0?"Άγνωστο":Work.Year.ToString())} · {Work.Title} — {Work.Author}";}
  void PersonalClick(object s,RoutedEventArgs e)
  {
@@ -377,6 +399,7 @@ public partial class MainWindow : Window
   void Saved(string message){try{Persist();Status.Text=message;}catch(Exception ex){Status.Text="Οι αλλαγές παραμένουν στη μνήμη: "+ex.Message;ScheduleSave();}}
   Add("Ημερολόγιο ανάγνωσης…",ReadingJournal15);
   Add("Χρονολόγιο εκδόσεων…",PublicationTimeline15);
+  Add("Εποχές, είδη και σειρές…",CatalogueAtlas15);
   Add("Εξαγωγή προσωπικού αντιγράφου JSON…",()=>{var dlg=new SaveFileDialog{Filter="JSON (*.json)|*.json",FileName="pgk-reader-preview-backup.json",AddExtension=true};if(dlg.ShowDialog()!=true)return;try{state.ExportSnapshot(dlg.FileName,statePath??ReaderState.PathName);Status.Text="Το προσωπικό αντίγραφο αποθηκεύτηκε τοπικά.";}catch(Exception ex){Status.Text=ex.Message;}});
   Add("Ανάκτηση από προσωπικό αντίγραφο JSON…",()=>{var dlg=new OpenFileDialog{Filter="JSON (*.json)|*.json",CheckFileExists=true};if(dlg.ShowDialog()!=true)return;if(MessageBox.Show(this,"Προστίθενται μόνο μη υπάρχουσες καταχωρίσεις. Οι τρέχουσες τιμές υπερισχύουν. Συνέχεια;","Ανάκτηση",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;try{var r=state.MergeSnapshot(dlg.FileName);Saved($"{r.Added} προσθήκες · {r.Conflicts} συγκρούσεις διατηρήθηκαν");RefreshLibrary();UpdateResume();if(current!=null){current.Start=current.Visible;Render();}}catch(Exception ex){Status.Text=ex.Message;}});
   Add("Έλεγχος προσωπικών αναφορών…",ShowAnnotationAudit15);
