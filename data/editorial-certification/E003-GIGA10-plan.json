@@ -679,7 +679,7 @@
     "blocker": "Pinned release assets exist, but no raw archive available in runtime; direct download DNS failed, project/library search returned no matching file. No replay or new certification. Do not retranslate existing material.",
     "publicMainReconciliation": {
       "asOf": "2026-12-15",
-      "sourceCommit": "59c6e78cff1e8087bb2183fdae026088d3ff672e",
+      "sourceCommit": "575da06b1390ef2dfa31ed7b223caaebeac19929",
       "legacyTranslationEditorialPaths": 344,
       "allPathsPresent": true,
       "exactBeforeMetadataUnion": 343,
@@ -761,6 +761,16 @@
             "59c6e78cff1e8087bb2183fdae026088d3ff672e"
           ],
           "commit": "59c6e78cff1e8087bb2183fdae026088d3ff672e"
+        },
+        {
+          "session": 39,
+          "rows": 150,
+          "corrections": 67,
+          "commits": [
+            "2762b126499141958d4629498febb8f11f2415e8",
+            "575da06b1390ef2dfa31ed7b223caaebeac19929"
+          ],
+          "commit": "575da06b1390ef2dfa31ed7b223caaebeac19929"
         }
       ],
       "newHistoricalCanonicalCredits": 0,
@@ -768,20 +778,20 @@
       "productionReplay": false,
       "latestHistoricalBatch": {
         "work": "lupin/barre.json",
-        "completedPacket": "020",
-        "nextPacket": "021",
+        "completedPacket": "022",
+        "nextPacket": "023",
         "readback": true,
         "canonicalCredits": 0
       },
       "historicalUniqueScope": {
         "ledgerUniqueIds": 229,
-        "candidateUniqueIds": 1331,
+        "candidateUniqueIds": 1481,
         "overlappingIds": 60,
-        "uniqueIds": 1500,
-        "newSessions29to38": {
-          "reviewedCandidateRows": 975,
-          "corrections": 465,
-          "newUniqueAgainstLegacyLedger": 915
+        "uniqueIds": 1650,
+        "newSessions29to39": {
+          "reviewedCandidateRows": 1125,
+          "corrections": 532,
+          "newUniqueAgainstLegacyLedger": 1065
         },
         "qualification": "Unique historical IDs only, no canonical credit."
       }
@@ -884,12 +894,26 @@
         {
           "id": 49474269943,
           "head": "59c6e78cff1e8087bb2183fdae026088d3ff672e",
-          "status": "queued",
-          "conclusion": null
+          "status": "completed",
+          "conclusion": "success"
         },
         {
           "id": 49474095794,
           "head": "caca4b75cc7b3d44b0ef7e6227b1cc2ec6f2bea1",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "currentS39": [
+        {
+          "id": 49474830677,
+          "head": "575da06b1390ef2dfa31ed7b223caaebeac19929",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 49474694877,
+          "head": "2762b126499141958d4629498febb8f11f2415e8",
           "status": "in_progress",
           "conclusion": null
         }
