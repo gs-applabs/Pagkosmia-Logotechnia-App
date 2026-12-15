@@ -9,7 +9,7 @@ MANIFEST = ROOT / "history/work-history/consolidated-history-parts/manifest.json
 PIN = "342c3e05d07cb46ee651e9ab8f9ae74128804e90"
 
 def blob_id(raw):
-    return hashlib.sha1(f"blob {len(raw)}\\0".encode() + raw).hexdigest()
+    return hashlib.sha1(f"blob {len(raw)}".encode("ascii") + bytes([0]) + raw).hexdigest()
 
 def recover(root=ROOT):
     manifest_path = root / MANIFEST.relative_to(ROOT)

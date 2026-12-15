@@ -1,0 +1,39 @@
+name: Reassemble exact legacy work history
+on:
+  push:
+    branches: [migration/reassemble-original-history-20261215]
+    paths:
+      - '.github/workflows/reassemble-legacy-history.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reassemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: migration/reassemble-original-history-20261215
+      - name: Validate and preserve exact historical JSON
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s tests -p test_legacy_work_history_reassembly.py -v
+          out=history/work-history/consolidated-history.json
+          if [ ! -f "$out" ]; then
+            python3 tools/reassemble_legacy_work_history.py --output "$out"
+          fi
+          test "$(git hash-object "$out")" = 342c3e05d07cb46ee651e9ab8f9ae74128804e90
+          git add -f -- "$out"
+          test "$(git rev-parse ":$out")" = 342c3e05d07cb46ee651e9ab8f9ae74128804e90
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Restore exact original consolidated work history"
+            git push origin HEAD:refs/heads/migration/reassemble-original-history-20261215
+          fi
+          git fetch origin migration/reassemble-original-history-20261215
+          test "$(git rev-parse "FETCH_HEAD:$out")" = 342c3e05d07cb46ee651e9ab8f9ae74128804e90
