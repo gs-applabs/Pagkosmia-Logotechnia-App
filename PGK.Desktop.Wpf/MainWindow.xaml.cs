@@ -28,7 +28,7 @@ public partial class MainWindow : Window
  readonly LocalSpeech speech=new();
  readonly string? statePath;
  readonly Dictionary<string,string> searchKeys;
- readonly App15SearchCache searchIndex=new();
+ readonly App15SearchCache searchIndex;
  void Persist(){if(statePath is null)state.Save();else state.SaveAt(statePath);}
  void ScheduleSave(){if(!ready)return;saveTimer.Stop();saveTimer.Start();}
  void SaveState(){Remember();state.OpenTabs=Tabs.Items.OfType<Work>().Select(w=>w.Id).ToList();state.ActiveWork=current?.Work.Id;try{Persist();}catch(Exception ex){Status.Text="Αποτυχία αποθήκευσης: "+ex.Message;}}
@@ -38,7 +38,7 @@ public partial class MainWindow : Window
  public MainWindow(LibraryRepository repo):this(repo,null){}
  internal MainWindow(LibraryRepository repo,string? testStatePath)
  {
-  this.repo=repo;statePath=testStatePath;state=statePath is null?ReaderState.Load():ReaderState.LoadAt(statePath);searchKeys=repo.Works.ToDictionary(w=>w.Id,w=>LibraryRepository.Fold(w.Title+" "+w.Author+" "+w.Series+" "+w.OriginalTitle+" "+w.Genre));InitializeComponent();
+  this.repo=repo;statePath=testStatePath;searchIndex=new App15SearchCache(testStatePath==null?null:Path.Combine(Path.GetDirectoryName(testStatePath)!,"search-index"));state=statePath is null?ReaderState.Load():ReaderState.LoadAt(statePath);searchKeys=repo.Works.ToDictionary(w=>w.Id,w=>LibraryRepository.Fold(w.Title+" "+w.Author+" "+w.Series+" "+w.OriginalTitle+" "+w.Genre));InitializeComponent();
   debounce=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(250)};debounce.Tick+=(_,_)=>{debounce.Stop();RefreshLibrary();};
   saveTimer=new DispatcherTimer{Interval=TimeSpan.FromSeconds(3)};saveTimer.Tick+=(_,_)=>{saveTimer.Stop();SaveState();};
   SetOptions(Author,repo.Works.Select(x=>x.Author));SetOptions(Series,repo.Works.Select(x=>x.Series));SetOptions(Genre,repo.Works.Select(x=>x.Genre));
@@ -417,6 +417,11 @@ public partial class MainWindow : Window
   VerifyApp15Chrome();
   Open(w);UpdateLayout();if(current is not Session s||Reading.Children.Count==0)throw new InvalidOperationException("Reader selection failed");
   Search.Text=w.Title;RefreshLibrary();if(!filtered.Any(x=>x.Id==w.Id))throw new InvalidOperationException("Search returned no matches");Search.Clear();RefreshLibrary();debounce.Stop();
+  var indexRoot=Path.Combine(Path.GetDirectoryName(statePath!)!,"index-contract");
+  var disk=new App15DiskTextIndex(indexRoot);disk.Write("rev1",new[]{"αρετη"});
+  if(new App15DiskTextIndex(indexRoot).Read<string[]>("rev1")?.Single()!="αρετη"||disk.Read<string[]>("rev2")!=null)throw new InvalidOperationException("Disk index revision contract");
+  var indexFile=Directory.GetFiles(indexRoot,"*.idx").Single();var indexBytes=File.ReadAllBytes(indexFile);indexBytes[^1]^=1;File.WriteAllBytes(indexFile,indexBytes);
+  if(disk.Read<string[]>("rev1")!=null)throw new InvalidOperationException("Corrupt index accepted");
   var testHits=new[]{new Hit(w,0,"Αρετή και φιλία"),new Hit(w,1,"Ναυτιλία και θάλασσα")};
   if(FilterHits(testHits,"αρετη φιλια").Single().Index!=0||FilterHits(testHits,"ανυπαρκτο").Length!=0||FilterHits(testHits,"").Length!=2)
    throw new InvalidOperationException("Result filter regression");
