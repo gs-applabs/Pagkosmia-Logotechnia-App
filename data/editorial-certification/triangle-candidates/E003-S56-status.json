@@ -1,0 +1,49 @@
+{
+  "revision": "TRIANGLE-S56",
+  "date": "2026-12-15",
+  "work": "lupin/triangle.json",
+  "previousStatus": "data/editorial-certification/triangle-candidates/E003-S55-status.json",
+  "newReviewedRows": 149,
+  "newCorrectedRows": 47,
+  "cumulativeHistoricalReviewedRows": 2998,
+  "cumulativeHistoricalCorrectedRows": 741,
+  "previousSnapshotReviewedRows": 582,
+  "previousSnapshotReportedChanges": 208,
+  "combinedRecordedReviewedRows": 3580,
+  "totalSourceRows": 3580,
+  "availableRecordedRows": 3580,
+  "remainingHistoricalReviewRows": 0,
+  "remainingRecoveryRows": 0,
+  "duplicateIds": 0,
+  "priorNoOpCorrections": [
+    "chapter-14-112",
+    "chapter-14-122",
+    "chapter-14-158",
+    "chapter-14-210"
+  ],
+  "coverageAudit": {
+    "path": "data/editorial-certification/triangle-candidates/E003-S56-coverage.json",
+    "blob": "2bbe3a1d03d8423f2b6fb21986ba314c37b3ee94"
+  },
+  "priorSnapshotTechnicalRevalidation": true,
+  "allHistoricalSourceAndGreekHashesChecked": true,
+  "canonicalReplayVerified": false,
+  "productionIntegrated": false,
+  "editorialCertification": false,
+  "fullCertification": false,
+  "productionReplayCode": "tools/integrate_triangle_editorial.py",
+  "productionBuildOption": "-TriangleEditorial",
+  "integrationCommit": "9391b642059f425b3888c00c96a66ab6df8a541f",
+  "ci": {
+    "run": 49491794425,
+    "status": "queued",
+    "conclusion": null,
+    "scope": "code and fixture CI; not real corpus"
+  },
+  "blockers": [
+    "R260 archive catalogued but authorized raw-byte materialization denied; actual canonical alignment and replay not executed.",
+    "Real staged, published and installed corpus verification with the opted-in build is still outstanding.",
+    "Earlier S22 notes identify missing source footnote bodies; edition-level completeness is not certified."
+  ],
+  "qualification": "Historical candidate reviews and prior S22 review evidence reconciled at 3580 unique IDs. Technical revalidation is not a new philological review of the 582 old rows. Four historical no-op correction flags excluded, giving 741 genuine proposed changes in the 2998 historical rows. Production replay code and opt-in build path committed; no production execution or certification claimed."
+}
