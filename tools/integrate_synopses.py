@@ -42,7 +42,7 @@ def load_bundle(path, pin=PIN, expected=117):
     return result
 
 def project(raw, summaries):
-    """Pure transformation; preserve all non-intro fields and prior valid paired intros."""
+    """Pure transformation; preserve literary data and prior valid paired intros; place all exact synopsis candidates separately."""
     index = json.loads(raw["wpf-index.json"])
     inv = json.loads(raw["wpf-inventory.json"])
     entries = [w for w in index["Works"] if w.get("Path")]
@@ -62,11 +62,13 @@ def project(raw, summaries):
         status = "preserved-existing" if two(old_book) or two(old_index) else "inserted-candidate"
         book["intro"] = selected
         work["Intro"] = selected
+        book["synopsis"] = summaries[name]
+        work["Synopsis"] = summaries[name]
         if book != json.loads(before):
             changed[name] = dump(book)
         inv["BookHashes"][name] = sha(changed[name])
         decisions.append({"work": name, "status": status, "candidateMatches": selected == summaries[name],
-                          "introSha256": sha(dump(selected)), "beforeBookSha256": sha(before),
+                          "introSha256": sha(dump(selected)), "synopsisSha256": sha(dump(summaries[name])), "beforeBookSha256": sha(before),
                           "afterBookSha256": sha(changed[name]), "previousBookIntro": old_book,
                           "previousIndexIntro": old_index})
     inv["Counts"]["entriesWithTwoIntroParagraphs"] = sum(isinstance(w.get("Intro"), list) and len(w["Intro"]) >= 2 for w in index["Works"])
@@ -76,8 +78,9 @@ def project(raw, summaries):
     for d in decisions:
         name = d["work"]
         original, revised = json.loads(raw[name]), json.loads(changed[name])
-        revised.pop("intro", None)
-        original.pop("intro", None)
+        for field in ("intro", "synopsis"):
+            revised.pop(field, None)
+            original.pop(field, None)
         require(original == revised, "Non-synopsis content changed: " + name)
     report = {"revision": "SYN01", "works": len(decisions), "paragraphs": len(decisions)*2,
               "inserted": sum(d["status"] == "inserted-candidate" for d in decisions),
@@ -99,7 +102,9 @@ def verify(raw, summaries, report):
         book = json.loads(raw[name])
         d = decisions[name]
         intro = book.get("intro")
-        require(two(intro) and intro == w.get("Intro") and sha(dump(intro)) == d["introSha256"], "Synopsis placement mismatch: " + name)
+        require(two(intro) and intro == w.get("Intro") and sha(dump(intro)) == d["introSha256"], "Intro placement mismatch: " + name)
+        synopsis = book.get("synopsis")
+        require(two(synopsis) and synopsis == summaries[name] == w.get("Synopsis") and sha(dump(synopsis)) == d["synopsisSha256"], "Exact synopsis placement mismatch: " + name)
         require(sha(raw[name]) == inv["BookHashes"][name] == d["afterBookSha256"], "Book readback hash mismatch: " + name)
         if d["status"] == "inserted-candidate":
             require(intro == summaries[name], "Inserted candidate differs: " + name)

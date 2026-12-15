@@ -40,7 +40,7 @@ internal sealed class A5BookLayout
   AddText(front,value.Mode+" · 0.8.0",false,true);AddText(front,value.Notice);
   if(value.Pair)AddText(front,"Αντικριστή διάταξη με κοινές ομάδες ενοτήτων. Κάθε ομάδα ξεκινά στο ίδιο δισέλιδο. Οι πολύ μεγάλες ενότητες μπορούν να εκτείνονται σε περισσότερα δισέλιδα· δεν εξασφαλίζεται αντιστοίχιση γραμμών.");
   AddDocument(front);
-  if(work.Intro.Length>0){var intro=NewDocument();AddText(intro,"ΕΚΔΟΤΙΚΟ ΣΗΜΕΙΩΜΑ",true);foreach(var line in work.Intro)AddText(intro,line);AddDocument(intro);}
+  if(work.Intro.Length>0 && !(work.BackCover.Length==0 && work.SynopsisInIntro)){var intro=NewDocument();AddText(intro,"ΕΚΔΟΤΙΚΟ ΣΗΜΕΙΩΜΑ",true);foreach(var line in work.Intro)AddText(intro,line);AddDocument(intro);}
   for(int i=0;i<value.Chapters.Length;i+=TocRows)sheets.Add(new("toc",TocStart:i));
   foreach(var chapter in value.Chapters)
   {
@@ -89,8 +89,10 @@ internal sealed class A5BookLayout
     groups.Add(new(chapter.Anchor,start,count,first,sheets.Count-first));start+=count;
    }
   }
-  if(work.BackCover.Length>0)sheets.Add(new("cover",Asset:work.BackCover));
-  else{var back=NewDocument();AddText(back,"[Εκκρεμεί εγκεκριμένο οπισθόφυλλο]",true,true);AddDocument(back);}
+  if(work.BackCover.Length>0){
+   if(work.HasSynopsis && !work.SynopsisInIntro){var synopsis=NewDocument();AddText(synopsis,"ΣΥΝΟΨΗ",true);foreach(var line in work.Synopsis!)AddText(synopsis,line);AddDocument(synopsis);}
+   sheets.Add(new("cover",Asset:work.BackCover));
+  }else{var back=NewDocument();if(work.HasSynopsis){AddText(back,"ΣΥΝΟΨΗ",true);foreach(var line in work.Synopsis!)AddText(back,line);}AddText(back,"[Εκκρεμεί εγκεκριμένο οπισθόφυλλο]",true,true);AddDocument(back);}
   if(PageCount==0)throw new InvalidOperationException("Δεν δημιουργήθηκαν σελίδες.");
  }
  static FlowDocument NewDocument()=>new(){PageWidth=A5.Width,PageHeight=A5.Height,PagePadding=new Thickness(19*Mm,19*Mm,14*Mm,19*Mm),ColumnWidth=A5.Width-33*Mm,ColumnGap=0,FontFamily=new FontFamily("Georgia"),FontSize=10.6*96/72,LineHeight=10.6*96/72*1.42,Foreground=Brushes.Black};

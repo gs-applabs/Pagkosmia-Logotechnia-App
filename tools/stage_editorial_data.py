@@ -35,7 +35,9 @@ def copy_one(source, target, total):
     if n > MAX_FILE or total + n > MAX_TOTAL:
         raise ValueError("Editorial staging quota exceeded")
     if target.exists():
-        raise ValueError("Refusing to overwrite staged file: " + str(target))
+        if target.is_file() and not target.is_symlink() and not target.is_junction() and digest(source) == digest(target):
+            return total + n
+        raise ValueError("Refusing to overwrite differing staged file: " + str(target))
     target.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(source, target)
     if digest(source) != digest(target):

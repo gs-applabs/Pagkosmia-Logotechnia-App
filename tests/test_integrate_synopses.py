@@ -17,7 +17,8 @@ class SynopsisTests(unittest.TestCase):
         result, report = project(raw,s)
         self.assertEqual((report["inserted"],report["preserved"],verify(result,s,report)),(1,1,2))
         self.assertEqual(json.loads(result["cases/blue.json"])["blocks"],json.loads(raw["cases/blue.json"])["blocks"])
-        self.assertEqual(result["lupin/barre.json"],raw["lupin/barre.json"])
+        self.assertEqual(json.loads(result["lupin/barre.json"])["intro"],json.loads(raw["lupin/barre.json"])["intro"])
+        self.assertEqual(json.loads(result["lupin/barre.json"])["synopsis"],s["lupin/barre.json"])
         self.assertEqual(json.loads(result["cases/blue.json"])["cover"],"cover.webp")
     def test_reject_missing_scope_and_tampered_book(self):
         raw,s=self.fixture()
@@ -28,5 +29,12 @@ class SynopsisTests(unittest.TestCase):
         raw,s=self.fixture()
         result,report=project(raw,s)
         idx=json.loads(result["wpf-index.json"]); idx["Works"][0]["Intro"]=[]
+        result["wpf-index.json"]=dump(idx)
+        with self.assertRaises(ValueError): verify(result,s,report)
+
+    def test_exact_synopsis_readback(self):
+        raw,s=self.fixture()
+        result,report=project(raw,s)
+        idx=json.loads(result["wpf-index.json"]); idx["Works"][0]["Synopsis"]=["wrong","text"]
         result["wpf-index.json"]=dump(idx)
         with self.assertRaises(ValueError): verify(result,s,report)
