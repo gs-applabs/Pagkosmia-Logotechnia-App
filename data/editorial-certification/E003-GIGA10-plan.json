@@ -679,7 +679,7 @@
     "blocker": "Pinned release assets exist, but no raw archive available in runtime; direct download DNS failed, project/library search returned no matching file. No replay or new certification. Do not retranslate existing material.",
     "publicMainReconciliation": {
       "asOf": "2026-12-15",
-      "sourceCommit": "575da06b1390ef2dfa31ed7b223caaebeac19929",
+      "sourceCommit": "c52f99a9d4bba4966a64e124aab96869c2e588ce",
       "legacyTranslationEditorialPaths": 344,
       "allPathsPresent": true,
       "exactBeforeMetadataUnion": 343,
@@ -771,6 +771,18 @@
             "575da06b1390ef2dfa31ed7b223caaebeac19929"
           ],
           "commit": "575da06b1390ef2dfa31ed7b223caaebeac19929"
+        },
+        {
+          "session": 40,
+          "rows": 250,
+          "corrections": 92,
+          "commits": [
+            "e1c6e5635fca238ed191864c6012bcd51475bc05",
+            "5775482b60061e0ddbb6cfa8c1ae135d2e7f44a7",
+            "aef036f5197d749ed484fb82869947e7ee25008d",
+            "c52f99a9d4bba4966a64e124aab96869c2e588ce"
+          ],
+          "commit": "c52f99a9d4bba4966a64e124aab96869c2e588ce"
         }
       ],
       "newHistoricalCanonicalCredits": 0,
@@ -778,20 +790,26 @@
       "productionReplay": false,
       "latestHistoricalBatch": {
         "work": "lupin/barre.json",
-        "completedPacket": "022",
-        "nextPacket": "023",
+        "completedPacket": "026",
+        "completedPackets": [
+          "023",
+          "024",
+          "025",
+          "026"
+        ],
+        "nextPacket": null,
         "readback": true,
         "canonicalCredits": 0
       },
       "historicalUniqueScope": {
         "ledgerUniqueIds": 229,
-        "candidateUniqueIds": 1481,
+        "candidateUniqueIds": 1731,
         "overlappingIds": 60,
-        "uniqueIds": 1650,
-        "newSessions29to39": {
-          "reviewedCandidateRows": 1125,
-          "corrections": 532,
-          "newUniqueAgainstLegacyLedger": 1065
+        "uniqueIds": 1900,
+        "newSessions29to40": {
+          "reviewedCandidateRows": 1375,
+          "corrections": 624,
+          "newUniqueAgainstLegacyLedger": 1315
         },
         "qualification": "Unique historical IDs only, no canonical credit."
       }
@@ -908,13 +926,39 @@
         {
           "id": 49474830677,
           "head": "575da06b1390ef2dfa31ed7b223caaebeac19929",
-          "status": "in_progress",
-          "conclusion": null
+          "status": "completed",
+          "conclusion": "success"
         },
         {
           "id": 49474694877,
           "head": "2762b126499141958d4629498febb8f11f2415e8",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "currentS40": [
+        {
+          "id": 49475426599,
+          "head": "e1c6e5635fca238ed191864c6012bcd51475bc05",
           "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 49475484963,
+          "head": "5775482b60061e0ddbb6cfa8c1ae135d2e7f44a7",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 49475592100,
+          "head": "aef036f5197d749ed484fb82869947e7ee25008d",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 49475702813,
+          "head": "c52f99a9d4bba4966a64e124aab96869c2e588ce",
+          "status": "queued",
           "conclusion": null
         }
       ]
