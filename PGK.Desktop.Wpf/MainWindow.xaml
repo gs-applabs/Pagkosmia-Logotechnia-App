@@ -39,7 +39,11 @@
       <WrapPanel Margin="5,6,0,0"><CheckBox x:Name="OnlyFavorites" Content="Αγαπημένα" Margin="0,0,16,0" Checked="FilterChanged" Unchecked="FilterChanged"/><CheckBox x:Name="ListMode" Content="Προβολή λίστας" Checked="FilterChanged" Unchecked="FilterChanged"/></WrapPanel>
      </StackPanel>
      <ListBox x:Name="Library" Padding="4" Grid.Row="1" Margin="0,8" ScrollViewer.HorizontalScrollBarVisibility="Disabled" MouseDoubleClick="OpenSelected" KeyDown="LibraryKey" AutomationProperties.Name="Έργα"/>
-     <TextBlock x:Name="NoResults" Grid.Row="1" Visibility="Collapsed" Text="Κανένα έργο με αυτά τα κριτήρια." Foreground="{DynamicResource Muted}" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" Margin="12"/>
+     <StackPanel Grid.Row="1" VerticalAlignment="Center" Margin="12" Visibility="{Binding Visibility, ElementName=NoResults}">
+      <Path Data="M22,12 A10,10 0 1 1 2,12 A10,10 0 1 1 22,12 M19,19 L29,29 M8,12 H16" Stroke="{DynamicResource Accent}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" HorizontalAlignment="Center"/>
+      <TextBlock x:Name="NoResults" FontSize="15" AutomationProperties.LiveSetting="Polite" Visibility="Collapsed" Text="Κανένα έργο με αυτά τα κριτήρια." Foreground="{DynamicResource Muted}" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" Margin="12"/>
+      <Button Click="ClearFiltersClick" Style="{StaticResource GhostButton}" HorizontalAlignment="Center" MinHeight="36" Content="Καθαρισμός αναζήτησης και φίλτρων"/>
+     </StackPanel>
      <DockPanel Grid.Row="2"><Button Click="PrevPage" ToolTip="Προηγούμενη σελίδα καταλόγου" AutomationProperties.Name="Προηγούμενη σελίδα καταλόγου" DockPanel.Dock="Left"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Margin="0" Text="&#xE76B;"/></StackPanel></Button><Button Click="NextPage" ToolTip="Επόμενη σελίδα καταλόγου" AutomationProperties.Name="Επόμενη σελίδα καταλόγου" DockPanel.Dock="Right"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Margin="0" Text="&#xE76C;"/></StackPanel></Button><TextBlock x:Name="PageLabel" Foreground="{DynamicResource Muted}" HorizontalAlignment="Center" VerticalAlignment="Center"/></DockPanel>
     </Grid>
    </Border>
