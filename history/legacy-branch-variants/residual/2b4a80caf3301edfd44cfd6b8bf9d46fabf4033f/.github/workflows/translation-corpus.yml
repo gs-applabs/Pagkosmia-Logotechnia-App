@@ -1,0 +1,165 @@
+name: Translation queue — verify or publish
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/translation-queue.json'
+      - 'data/translation-patches/**'
+      - 'tools/apply_translation_queue.py'
+      - '.github/workflows/translation-corpus.yml'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish the full corpus at a book completion milestone'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: pgk-translation-queue
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PUBLISH: ${{ github.event_name == 'workflow_dispatch' && inputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select verified milestone publication
+        id: mode
+        shell: bash
+        run: |
+          set -euo pipefail
+          requested=$(jq -r '.publishRevision // empty' data/translation-queue.json)
+          working=$(jq -r .workingRevision data/translation-queue.json)
+          base=$(jq -r .baseRevision data/translation-queue.json)
+          if [ -n "$requested" ]; then
+            test "$requested" = "$working"
+            test "$working" != "$base"
+            PUBLISH=true
+          fi
+          # Bound the active queue and publish automatically at book completion.
+          count=$(jq '.patches | length' data/translation-queue.json)
+          bytes=0
+          complete=false
+          while IFS= read -r patch; do
+            [[ "$patch" =~ ^data/translation-patches/R[0-9]+\.json$ ]]
+            bytes=$((bytes + $(wc -c < "$patch")))
+            if jq -e '.progress.remainingSourceBlocks == 0' "$patch" >/dev/null; then complete=true; fi
+          done < <(jq -r '.patches[]' data/translation-queue.json)
+          if [ "$count" -ge 5 ] || [ "$bytes" -ge 2097152 ] || [ "$complete" = true ]; then
+            test "$working" != "$base"
+            PUBLISH=true
+          fi
+          echo "Queue: $count patches, $bytes bytes; book completed: $complete; publish: $PUBLISH"
+          echo "PUBLISH=$PUBLISH" >> "$GITHUB_ENV"
+          echo "publish=$PUBLISH" >> "$GITHUB_OUTPUT"
+      - name: Fetch only the text archive for ordinary passes
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag=$(jq -r .release data/consolidated-manifest.json)
+          rev=$(jq -r .corpus data/consolidated-manifest.json)
+          if [ "$PUBLISH" = true ]; then
+            asset=$(jq -r .asset data/consolidated-manifest.json)
+          else
+            asset="PGK-$rev-translations.zip"
+          fi
+          gh release download "$tag" --pattern "$asset"
+          echo "BASE_ASSET=$asset" >> "$GITHUB_ENV"
+      - name: Validate exact source IDs, changed hashes and counts
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=()
+          if [ "$PUBLISH" = true ]; then args+=(--publish); fi
+          python tools/apply_translation_queue.py --base "$BASE_ASSET" "${args[@]}"
+          cat translation-output/report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: translation-validation
+          path: translation-output/report.json
+          retention-days: 7
+      - name: Publish and pin verified milestone
+        if: ${{ steps.mode.outputs.publish == 'true' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          rev=$(jq -r .workingRevision data/translation-queue.json)
+          tag="data-${rev,,}"
+          manifest="consolidated-manifest-${rev,,}.json"
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$GITHUB_SHA"
+          gh release create "$tag" "translation-output/PGK-$rev-data.zip" "translation-output/PGK-$rev-translations.zip" "translation-output/$manifest" --target "$GITHUB_SHA" --title "Corpus $rev" --notes "Verified accumulated Greek translations; editorial certification pending." --prerelease --latest=false
+          mkdir verified
+          gh release download "$tag" --dir verified
+          for f in "PGK-$rev-data.zip" "PGK-$rev-translations.zip" "$manifest"; do cmp "translation-output/$f" "verified/$f"; done
+          cp "translation-output/$manifest" data/consolidated-manifest.json
+          python - <<'PY'
+          import json, re, subprocess
+          from pathlib import Path
+          q=Path('data/translation-queue.json')
+          d=json.loads(q.read_text())
+          old=d['baseRevision']
+          new=d['workingRevision']
+          applied=d['patches']
+          assert applied and all(re.fullmatch(r'data/translation-patches/R[0-9]+\.json', p) for p in applied)
+          d['baseRevision']=new
+          d['patches']=[]
+          d.pop('publishRevision',None)
+          # Release assets have been re-downloaded and byte-compared above.
+          # Remove only the applied deltas from the current tree; Git history remains.
+          subprocess.run(['git','rm','--',*applied],check=True)
+          q.write_text(json.dumps(d,indent=2)+'\n')
+          for path in ['README.md','docs/BUILD-EL.md']:
+              p=Path(path);s=p.read_text()
+              s=s.replace(old,new).replace(old.lower(),new.lower())
+              report=json.loads(Path('translation-output/report.json').read_text())
+              previous=d['alignedGreekBlocks']-report['newBlocks']
+              s=s.replace(f"{previous:,}".replace(',','.'),f"{d['alignedGreekBlocks']:,}".replace(',','.')).replace(f"{previous:,}",f"{d['alignedGreekBlocks']:,}")
+              p.write_text(s)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python -m tools.prepare_translation_batch --base "translation-output/PGK-$rev-translations.zip"
+          git add data/consolidated-manifest.json data/translation-queue.json data/next-translation-batch.json README.md docs/BUILD-EL.md
+          git commit -m "Pin verified corpus $rev"
+          git push origin HEAD:main
+      - name: Retire superseded generated releases (keep current and rollback)
+        if: ${{ steps.mode.outputs.publish == 'true' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Never remove the R109 recovery anchor, historical releases, or app binaries.
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$(git rev-parse HEAD)"
+          current=$(jq -r .release data/consolidated-manifest.json)
+          previous=$(git show HEAD^:data/consolidated-manifest.json | jq -r .release)
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[]' > generated-releases.jsonl
+          python - "$current" "$previous" <<'PY'
+          import json, re, subprocess, sys
+          from pathlib import Path
+          current, previous = sys.argv[1:]
+          for line in Path('generated-releases.jsonl').read_text().splitlines():
+              r=json.loads(line)
+              tag=r.get('tag_name','')
+              m=re.fullmatch(r'data-r([0-9]+)',tag)
+              if not m or int(m.group(1))<=109 or int(m.group(1))>=int(current.removeprefix('data-r')) or tag in (current,previous):
+                  continue
+              if not r.get('prerelease') or r.get('draft') or r.get('body') != 'Verified accumulated Greek translations; editorial certification pending.':
+                  continue
+              rev='R'+m.group(1)
+              expected={f'PGK-{rev}-data.zip',f'PGK-{rev}-translations.zip',f'consolidated-manifest-{rev.lower()}.json'}
+              if {a['name'] for a in r['assets']}!=expected:
+                  continue
+              print('Retiring superseded generated release:',tag,flush=True)
+              subprocess.run(['gh','release','delete',tag,'--yes'],check=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: ${{ steps.mode.outputs.publish == 'true' }}
+        with:
+          name: consolidated-translations
+          path: translation-output/PGK-*-translations.zip
+          retention-days: 1
