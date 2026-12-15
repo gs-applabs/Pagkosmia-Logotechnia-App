@@ -303,8 +303,14 @@ public partial class MainWindow : Window
  bool? tocOverride15;
  void UpdateLayout15(double width)
  {
-  if(HeaderBrand15==null||HeaderActions15==null||LibraryColumn==null||TocColumn==null)return;
+  if(HeaderBrand15==null||HeaderActions15==null||LibraryColumn==null||TocColumn==null||HeaderFrame15==null||PreviewCaption15==null||ExportCaption15==null||Mode==null||Find==null)return;
   bool compact=width<1140;
+  bool compactReader=compact&&focus;
+  // Recover vertical reading space while keeping every command reachable.
+  HeaderFrame15.Padding=compactReader?new Thickness(18,4,18,4):new Thickness(18,10,18,10);
+  PreviewCaption15.Visibility=ExportCaption15.Visibility=compactReader?Visibility.Collapsed:Visibility.Visible;
+  Mode.Width=compactReader?145:170;
+  Find.Width=compactReader?145:190;
   // In focused reading, recover the catalogue header's third row without hiding commands.
   bool stacked=compact&&!focus;
   Grid.SetColumnSpan(HeaderBrand15,stacked?2:1);Grid.SetRow(HeaderActions15,stacked?2:0);Grid.SetColumn(HeaderActions15,stacked?0:1);Grid.SetColumnSpan(HeaderActions15,stacked?2:1);
