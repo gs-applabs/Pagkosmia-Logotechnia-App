@@ -1,0 +1,21 @@
+name: PGK consolidation transfer
+on:
+  push:
+    branches: [ci/pgk-wpf11-r67]
+    paths: ['.github/workflows/pgk-consolidation-transfer.yml']
+permissions:
+  contents: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PGK-R70-source-transfer
+          path: |
+            pgk-content/barnett-r70.json
+            pgk-installer/
+            .github/workflows/pgk-installer.yml
+          include-hidden-files: true
+          retention-days: 2
