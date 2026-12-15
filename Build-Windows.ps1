@@ -2,12 +2,12 @@
 # install and uninstall it. Needs .NET 11 SDK, Python 3.12+ (tools/requirements-build.txt)
 # and Inno Setup 6. Works with Windows PowerShell 5.1 and PowerShell 7.
 # -Fixture uses the synthetic CI library and never produces a distributable installer.
-param([switch]$Fixture, [switch]$EditorialQA, [string]$EditorialDataDirectory, [string]$CorpusDirectory, [string]$RightsManifest, [string]$InnoSetup, [int]$TimeoutSeconds = 1800)
+param([switch]$Fixture, [switch]$EditorialQA, [switch]$TriangleEditorial, [string]$EditorialDataDirectory, [string]$CorpusDirectory, [string]$RightsManifest, [string]$InnoSetup, [int]$TimeoutSeconds = 1800)
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $dist = Join-Path $root 'dist'
 $stage = Join-Path ([IO.Path]::GetTempPath()) ('PGK-build-' + [Guid]::NewGuid().ToString('N').Substring(0, 8))
-if ($Fixture -and ($EditorialQA -or $EditorialDataDirectory -or $CorpusDirectory -or $RightsManifest)) { throw 'Fixture must not consume real editorial data.' }
+if ($Fixture -and ($EditorialQA -or $TriangleEditorial -or $EditorialDataDirectory -or $CorpusDirectory -or $RightsManifest)) { throw 'Fixture must not consume real editorial data.' }
 if (!$Fixture) {
     if (!$EditorialDataDirectory -or !$CorpusDirectory) { throw 'Specify explicit local editorial data and corpus directories.' }
     $EditorialDataDirectory = (Resolve-Path -LiteralPath $EditorialDataDirectory).Path
@@ -58,12 +58,14 @@ try {
         Invoke-Py 'tools\verify_consolidated.py' $corpus
         Invoke-Py 'tools\consolidate_recovery.py' --overlay $corpus
         Invoke-Py 'tools\verify_application_corpus.py' $corpus
+        if ($TriangleEditorial) { Invoke-Py 'tools\integrate_triangle_editorial.py' $corpus --report "$dist\triangle-editorial-integration.json" }
         Invoke-Py 'tools\integrate_staged_interior.py' $corpus --report "$dist\interior-integration.json"
         Invoke-Py 'tools\prepare_corpus.py' $corpus
         Invoke-Py 'tools\integrate_synopses.py' $corpus --report "$stage\synopsis-integration.json"
         Invoke-Py 'tools\integrate_synopses.py' $corpus --report "$stage\synopsis-integration.json" --verify-only
         Invoke-Py 'tools\integrate_staged_interior.py' $corpus --report "$dist\interior-integration.json" --verify-only
         Invoke-Py 'tools\verify_application_corpus.py' $corpus --report "$dist\translation-integration.json"
+        if ($TriangleEditorial) { Invoke-Py 'tools\integrate_triangle_editorial.py' $corpus --verify-only }
         Invoke-Py 'tools\qa_all.py' $corpus
         if (!$EditorialQA) { Invoke-Py 'tools\verify_distribution_rights.py' $corpus $RightsManifest }
         Invoke-Py 'tools\test_static.py' $stage
@@ -77,6 +79,7 @@ try {
     $app = Join-Path $publish 'PGK.Desktop.Wpf.exe'
     if (!$Fixture) {
         Invoke-Py 'tools\verify_application_corpus.py' (Join-Path $publish 'Corpus')
+        if ($TriangleEditorial) { Invoke-Py 'tools\integrate_triangle_editorial.py' (Join-Path $publish 'Corpus') --verify-only }
         Invoke-Py 'tools\integrate_synopses.py' (Join-Path $publish 'Corpus') --report "$stage\synopsis-integration.json" --verify-only
         Invoke-Py 'tools\integrate_staged_interior.py' (Join-Path $publish 'Corpus') --report "$dist\interior-integration.json" --verify-only
         if (!$EditorialQA) { Invoke-Py 'tools\verify_distribution_rights.py' (Join-Path $publish 'Corpus') $RightsManifest }
@@ -119,6 +122,7 @@ try {
         if ((Get-FileHash "$target\PGK.Desktop.Wpf.exe").Hash -ne (Get-FileHash $app).Hash) { throw 'Installed file mismatch' }
         if (!$Fixture) {
             Invoke-Py 'tools\verify_application_corpus.py' (Join-Path $target 'Corpus')
+            if ($TriangleEditorial) { Invoke-Py 'tools\integrate_triangle_editorial.py' (Join-Path $target 'Corpus') --verify-only }
         Invoke-Py 'tools\integrate_synopses.py' (Join-Path $target 'Corpus') --report "$stage\synopsis-integration.json" --verify-only
             Invoke-Py 'tools\integrate_staged_interior.py' (Join-Path $target 'Corpus') --report "$dist\interior-integration.json" --verify-only
             if (!$EditorialQA) { Invoke-Py 'tools\verify_distribution_rights.py' (Join-Path $target 'Corpus') $RightsManifest }
