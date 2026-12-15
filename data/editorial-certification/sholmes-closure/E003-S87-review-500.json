@@ -1,0 +1,3831 @@
+{
+  "session": 87,
+  "work": "lupin/sholmes.json",
+  "targetRows": 500,
+  "status": "external-witness-philological-review-candidate",
+  "source": {
+    "edition": "Le petit Bourguignon 1908",
+    "url": "https://fr.wikisource.org/wiki/Ars%C3%A8ne_Lupin_contre_Herlock_Sholm%C3%A8s_(1908)/Texte_entier",
+    "retrievedLineRange": [
+      2345,
+      3214
+    ],
+    "continuousEvidenceWindows": [
+      [
+        2317,
+        2429
+      ],
+      [
+        2373,
+        2671
+      ],
+      [
+        2648,
+        2940
+      ],
+      [
+        2904,
+        3067
+      ],
+      [
+        2994,
+        3328
+      ]
+    ],
+    "sourceHashVerified": false,
+    "notes": "Live public witness, not exact R260 member. Nontext separators excluded; historical chapter heading rows retained, including uppercase heading duplicates; adjacent source paragraphs merged in historic Greek preserved. Ambiguous source pronouns and historical spelling variants retained where uncertain. No source SHA-256 claim."
+  },
+  "base": {
+    "path": "data/editorial-certification/sholmes-closure/E003-S83-recovered-R191-R197.json",
+    "blob": "faded932b50484a6ee8e0919d519feb537fceed5",
+    "priorAudit": "data/editorial-certification/sholmes-closure/E003-S83-opening-review-and-recovery-audit.json",
+    "priorAuditBlob": "390ea5767a02e5f4e252b16fba76edc4005f66dd"
+  },
+  "range": {
+    "first": "chapter-04-145",
+    "last": "chapter-06-016"
+  },
+  "chapterCounts": {
+    "04": 142,
+    "05": 341,
+    "06": 17
+  },
+  "newExternalWitnessReviewRows": 500,
+  "changedRows": 89,
+  "retainedRows": 411,
+  "overlapWithPrior": 0,
+  "greekBaselineHashMatches": 500,
+  "sha256KnownAnswerTest": "abc",
+  "canonicalReviewCredit": 0,
+  "productionIntegrated": false,
+  "publisherCertificationRequired": false,
+  "rows": [
+    {
+      "id": "chapter-04-145",
+      "revision": "R191",
+      "beforeGreekSha256": "46375fdfecda670b94d78722a836829326f1758277a270d07045ba3f5ec6680e",
+      "afterGreekSha256": "46375fdfecda670b94d78722a836829326f1758277a270d07045ba3f5ec6680e",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-146",
+      "revision": "R191",
+      "beforeGreekSha256": "1cb7f0be75b40b8a7d9e62f5ca3eaa5acff12d5917cbe574677b8ac9de8bb3d5",
+      "afterGreekSha256": "1cb7f0be75b40b8a7d9e62f5ca3eaa5acff12d5917cbe574677b8ac9de8bb3d5",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-147",
+      "revision": "R191",
+      "beforeGreekSha256": "f3f9cf2160f5d814060d26349a2f3516dcac2b4ef1de788015b7675c18400ed9",
+      "afterGreekSha256": "f3f9cf2160f5d814060d26349a2f3516dcac2b4ef1de788015b7675c18400ed9",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-148",
+      "revision": "R191",
+      "beforeGreekSha256": "c1ee41f8c51585826168db96f6c6f256ed5a90164a6c8c65df0cbca350494035",
+      "afterGreekSha256": "9442f0b30f39a59565ba123adff2a5d95535dde86358a5326aae661455978e43",
+      "changed": true,
+      "before": "Ο Χέρλοκ Σολμς είχε εισχωρήσει στο οχυρό.",
+      "after": "Ο Χέρλοκ Σολμς είχε πατήσει πια μέσα στο οχυρό.",
+      "reason": "Dans la place: successful entry, military metaphor."
+    },
+    {
+      "id": "chapter-04-149",
+      "revision": "R191",
+      "beforeGreekSha256": "4714c742db13ee17bff6e5363d805f233d7b191b7af631f0fa2224a587afd742",
+      "afterGreekSha256": "7cc2a6779711f9c18238ed13f9667bd0de20e7980a7faae4783cdc4a59384501",
+      "changed": true,
+      "before": "Για να ξεφύγει από την παρακολούθηση του Λουπέν και να εισχωρήσει στο μέγαρο όπου κατοικούσε ο Λυσιέν Ντεστάνζ με την κόρη του Κλοτίλντ, ο διάσημος ντετέκτιβ χρειάστηκε να ριχτεί στο άγνωστο, να επιστρατεύσει αλλεπάλληλα τεχνάσματα, να κερδίσει, με τα πιο διαφορετικά ονόματα, την εύνοια και την εμπιστοσύνη πλήθους ανθρώπων, με δυο λόγια να ζήσει επί σαράντα οκτώ ώρες μια ζωή εξαιρετικά περίπλοκη.",
+      "after": "Για να ξεφύγει από την παρακολούθηση του Λουπέν και να εισχωρήσει στο μέγαρο όπου κατοικούσε ο Λυσιέν Ντεστάνζ με την κόρη του Κλοτίλντ, ο διάσημος ντετέκτιβ χρειάστηκε να ριχτεί στο άγνωστο, να επιστρατεύσει αλλεπάλληλα τεχνάσματα, να κερδίσει, με τα πιο διαφορετικά ονόματα, την εύνοια πλήθους ανθρώπων και να αποσπάσει τις εκμυστηρεύσεις τους, με δυο λόγια να ζήσει επί σαράντα οκτώ ώρες μια ζωή εξαιρετικά περίπλοκη.",
+      "reason": "Confidences means disclosures, not merely trust."
+    },
+    {
+      "id": "chapter-04-150",
+      "revision": "R191",
+      "beforeGreekSha256": "1a4edb7a4bf9faa24599e8444cee362717f589667a204f6fc5e55e5c11c8804a",
+      "afterGreekSha256": "46ec70d2ebd0ecd8970783049437c116bed6aace901470070a7d26261df535f2",
+      "changed": true,
+      "before": "Ως πληροφορίες γνώριζε τα εξής: ο κύριος Ντεστάνζ, με κλονισμένη υγεία και επιθυμώντας να αναπαυθεί, είχε αποσυρθεί από τις επιχειρήσεις και ζούσε ανάμεσα στις συλλογές βιβλίων περί αρχιτεκτονικής που είχε συγκεντρώσει. Καμιά ευχαρίστηση δεν τον ενδιέφερε πέρα από τη θέα και το ξεφύλλισμα των παλιών, σκονισμένων τόμων.",
+      "after": "Οι πληροφορίες που είχε ήταν οι εξής: ο κύριος Ντεστάνζ, με κλονισμένη υγεία και επιθυμώντας να αναπαυθεί, είχε αποσυρθεί από τις επαγγελματικές του δραστηριότητες και ζούσε ανάμεσα στις συλλογές βιβλίων περί αρχιτεκτονικής που είχε συγκεντρώσει. Καμιά ευχαρίστηση δεν τον ενδιέφερε πέρα από τη θέα και το ξεφύλλισμα των παλιών, σκονισμένων τόμων.",
+      "reason": "Renseignement and affaires in an architect's retirement."
+    },
+    {
+      "id": "chapter-04-151",
+      "revision": "R191",
+      "beforeGreekSha256": "dae91cc1c8e947f3bd2fc3538d4de257ce807444e1c9644302f78ca7122818e1",
+      "afterGreekSha256": "dae91cc1c8e947f3bd2fc3538d4de257ce807444e1c9644302f78ca7122818e1",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-152",
+      "revision": "R191",
+      "beforeGreekSha256": "03105caf8544a85aab415a21df5e3cc6dc04ecc28a9b4fbe4123342bdbba55c9",
+      "afterGreekSha256": "03105caf8544a85aab415a21df5e3cc6dc04ecc28a9b4fbe4123342bdbba55c9",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-153",
+      "revision": "R191",
+      "beforeGreekSha256": "58f6f5383c0cdd44132915070be82a9d84215374be0d9407b697c33e15e9abd0",
+      "afterGreekSha256": "58f6f5383c0cdd44132915070be82a9d84215374be0d9407b697c33e15e9abd0",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-154",
+      "revision": "R191",
+      "beforeGreekSha256": "79afd96820c4e5707eb930ee24b085868cb18ddb979e3e41914bf2969a85c6a4",
+      "afterGreekSha256": "79afd96820c4e5707eb930ee24b085868cb18ddb979e3e41914bf2969a85c6a4",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-155",
+      "revision": "R191",
+      "beforeGreekSha256": "6940aeebc862737761d7805f26932225ff3235865ad7e23051a61127b64596ad",
+      "afterGreekSha256": "cd8363f770b5b91b63785a804b0ce1c9ea6626d274e2e7d854f6dd21df25af8e",
+      "changed": true,
+      "before": "Το πρωί της δεύτερης ημέρας δεν είχε ακόμη κάνει καμιά ενδιαφέρουσα ανακάλυψη. Στις δύο είδε για πρώτη φορά την Κλοτίλντ Ντεστάνζ, που ήρθε να πάρει ένα βιβλίο από τη βιβλιοθήκη. Ήταν μια γυναίκα γύρω στα τριάντα, μελαχρινή, με αργές, αθόρυβες κινήσεις, και το πρόσωπό της διατηρούσε εκείνη την αδιάφορη έκφραση όσων ζουν πολύ μέσα στον εαυτό τους. Αντάλλαξε μερικές λέξεις με τον κύριο Ντεστάνζ και αποχώρησε χωρίς καν να κοιτάξει τον Σολμς.",
+      "after": "Το πρωί της δεύτερης ημέρας δεν είχε ακόμη κάνει καμιά ενδιαφέρουσα ανακάλυψη. Στις δύο είδε για πρώτη φορά την Κλοτίλντ Ντεστάνζ, που ήρθε να πάρει ένα βιβλίο από τη βιβλιοθήκη. Ήταν μια γυναίκα γύρω στα τριάντα, μελαχρινή, με αργές, αθόρυβες κινήσεις, και το πρόσωπό της διατηρούσε εκείνη την αδιάφορη έκφραση όσων ζουν κυρίως στον εσωτερικό τους κόσμο. Αντάλλαξε μερικές λέξεις με τον κύριο Ντεστάνζ και αποχώρησε χωρίς καν να κοιτάξει τον Σολμς.",
+      "reason": "Vivent beaucoup en eux-mêmes."
+    },
+    {
+      "id": "chapter-04-156",
+      "revision": "R191",
+      "beforeGreekSha256": "8b097693d3d509c20cff6869ea2e4ededc32961445fbb054a5f385f8517c9a93",
+      "afterGreekSha256": "bc12c8f554854961a7e0ea1b6e4a178db4c683d898c7b5b45dce109b7c970a83",
+      "changed": true,
+      "before": "Το απόγευμα κυλούσε αργά και μονότονα. Στις πέντε ο κύριος Ντεστάνζ ανακοίνωσε ότι θα έβγαινε. Ο Σολμς έμεινε μόνος στον κυκλικό εξώστη που περιέτρεχε τη ροτόντα στο μισό της ύψος. Το φως λιγόστευε. Ετοιμαζόταν κι εκείνος να φύγει, όταν ακούστηκε ένα τρίξιμο και, ταυτόχρονα, αισθάνθηκε ότι υπήρχε κάποιος στο δωμάτιο. Πέρασαν ατέλειωτα λεπτά. Και ξαφνικά ανατρίχιασε: μια σκιά αναδυόταν από το ημίφως, πολύ κοντά του, στον εξώστη. Ήταν πιστευτό; Πόση ώρα το αόρατο αυτό πρόσωπο του κρατούσε συντροφιά; Και από πού είχε έρθει;",
+      "after": "Το απόγευμα κυλούσε αργά και μονότονα. Στις πέντε ο κύριος Ντεστάνζ ανακοίνωσε ότι θα έβγαινε. Ο Σολμς έμεινε μόνος στον κυκλικό εξώστη που περιέτρεχε τη ροτόντα στο μισό της ύψος. Το φως λιγόστευε. Ετοιμαζόταν κι εκείνος να φύγει, όταν ακούστηκε ένα τρίξιμο και, ταυτόχρονα, αισθάνθηκε ότι υπήρχε κάποιος στο δωμάτιο. Πέρασαν ατέλειωτα λεπτά. Και ξαφνικά ανατρίχιασε: μια σκιά αναδυόταν από το ημίφως, πολύ κοντά του, στον εξώστη. Ήταν δυνατόν; Πόση ώρα το αόρατο αυτό πρόσωπο του κρατούσε συντροφιά; Και από πού είχε έρθει;",
+      "reason": "Est-ce croyable, natural question."
+    },
+    {
+      "id": "chapter-04-157",
+      "revision": "R191",
+      "beforeGreekSha256": "7412960255f659bfc72e08c5166a4c4bf9d332adf45e94ea829d62245f41a56b",
+      "afterGreekSha256": "7412960255f659bfc72e08c5166a4c4bf9d332adf45e94ea829d62245f41a56b",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-158",
+      "revision": "R191",
+      "beforeGreekSha256": "476d602345880239db8a1cd0f82777900e26e6e300bb37a21d213172262a7763",
+      "afterGreekSha256": "476d602345880239db8a1cd0f82777900e26e6e300bb37a21d213172262a7763",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-159",
+      "revision": "R191",
+      "beforeGreekSha256": "542b1102f55f5e1256284b006121774158523152228511d931d60a24b39e2797",
+      "afterGreekSha256": "542b1102f55f5e1256284b006121774158523152228511d931d60a24b39e2797",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-160",
+      "revision": "R191",
+      "beforeGreekSha256": "a46f2cd3a2179dffeae37c3615d09e21c1bc8e681b2faec2a0d345bc3a88cb6c",
+      "afterGreekSha256": "a46f2cd3a2179dffeae37c3615d09e21c1bc8e681b2faec2a0d345bc3a88cb6c",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-161",
+      "revision": "R191",
+      "beforeGreekSha256": "f494c663e6f83b60b40c748e719703a9ffec4b189fcd71e336a8da1871dac258",
+      "afterGreekSha256": "f494c663e6f83b60b40c748e719703a9ffec4b189fcd71e336a8da1871dac258",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-162",
+      "revision": "R191",
+      "beforeGreekSha256": "1f575ad2f9ccb027b835f986f6a0c28fa7cfebaec321c98bcd36ebef484c3d5c",
+      "afterGreekSha256": "1f575ad2f9ccb027b835f986f6a0c28fa7cfebaec321c98bcd36ebef484c3d5c",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-163",
+      "revision": "R191",
+      "beforeGreekSha256": "76638fa13d56bd9fdecb7154487ff31b448987226205debaa9b4ce15ece45794",
+      "afterGreekSha256": "76638fa13d56bd9fdecb7154487ff31b448987226205debaa9b4ce15ece45794",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-164",
+      "revision": "R191",
+      "beforeGreekSha256": "f78f852e2f9445c656d9ab9e1d6de24eb86fb1570a97fcb3105ce64f1bcd6c0d",
+      "afterGreekSha256": "f78f852e2f9445c656d9ab9e1d6de24eb86fb1570a97fcb3105ce64f1bcd6c0d",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-165",
+      "revision": "R191",
+      "beforeGreekSha256": "1bd117dcd60ea69f5d01f750c7a7c0f97089ec5088ffaeedccce58516620a8af",
+      "afterGreekSha256": "1bd117dcd60ea69f5d01f750c7a7c0f97089ec5088ffaeedccce58516620a8af",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-166",
+      "revision": "R191",
+      "beforeGreekSha256": "e6f29b0cc9f1dad30ccc99d54fd5bedb573303df8e8ba6ba16b490c9ce2217c8",
+      "afterGreekSha256": "e6f29b0cc9f1dad30ccc99d54fd5bedb573303df8e8ba6ba16b490c9ce2217c8",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-167",
+      "revision": "R191",
+      "beforeGreekSha256": "e4a9ab60c4e64ca2efa06cce32a6728c28cbff68c041d78d34da38c2f63613c6",
+      "afterGreekSha256": "e4a9ab60c4e64ca2efa06cce32a6728c28cbff68c041d78d34da38c2f63613c6",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-168",
+      "revision": "R191",
+      "beforeGreekSha256": "a4c24c643bc6e49a96713056c0da0442543c79969605dea2c837432f45a59bdc",
+      "afterGreekSha256": "a4c24c643bc6e49a96713056c0da0442543c79969605dea2c837432f45a59bdc",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-169",
+      "revision": "R191",
+      "beforeGreekSha256": "41e4a2ef4551049cf5dbbe805c70f07f2f0d11e8717b696cea7f9200b7be67b7",
+      "afterGreekSha256": "dfdbb2ea371ff5261b87610c36f4358ecb67c0b78a7a7bac1d174d0a07e9305a",
+      "changed": true,
+      "before": "— Μαξίμ Μπερμόν! αναφώνησε χαρούμενος ο κύριος Ντεστάνζ… Αγαπητέ μου Μαξίμ!… Ποιος καλός άνεμος σας φέρνει;",
+      "after": "— Μαξίμ Μπερμόν! αναφώνησε χαρούμενος ο κύριος Ντεστάνζ… Αγαπητέ μας Μαξίμ!… Ποιος καλός άνεμος σας φέρνει;",
+      "reason": "Ce cher Maxime, warmth; no change in named identity."
+    },
+    {
+      "id": "chapter-04-170",
+      "revision": "R191",
+      "beforeGreekSha256": "5a1e42dad9bbe6cadbe5ec1dad1a5c4515a0a65755979467f29fc0bb2cd1df83",
+      "afterGreekSha256": "5a1e42dad9bbe6cadbe5ec1dad1a5c4515a0a65755979467f29fc0bb2cd1df83",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-171",
+      "revision": "R191",
+      "beforeGreekSha256": "f9e5acc54b874eb21484149561a8019969de0c298abf05ca25b953b7c2021f58",
+      "afterGreekSha256": "f9e5acc54b874eb21484149561a8019969de0c298abf05ca25b953b7c2021f58",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-172",
+      "revision": "R191",
+      "beforeGreekSha256": "a71fe0db7ac5ecd484ecaae1ae03b86514e8a7dea1adfbb20630c99cc5cd0aae",
+      "afterGreekSha256": "a71fe0db7ac5ecd484ecaae1ae03b86514e8a7dea1adfbb20630c99cc5cd0aae",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-173",
+      "revision": "R191",
+      "beforeGreekSha256": "df4b82c5be9901e5d6845a1b45a021f2ca70c058ff58c3eed53c0aadfc8d4153",
+      "afterGreekSha256": "df4b82c5be9901e5d6845a1b45a021f2ca70c058ff58c3eed53c0aadfc8d4153",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-174",
+      "revision": "R191",
+      "beforeGreekSha256": "3424f47d3cd6bc01ab6e53f9c32fdee9cc066e1b8b265316161be68f76be1352",
+      "afterGreekSha256": "3424f47d3cd6bc01ab6e53f9c32fdee9cc066e1b8b265316161be68f76be1352",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-175",
+      "revision": "R191",
+      "beforeGreekSha256": "435448bd77ba5c4e0c76adb1a68b3ab1ba556ac21330f66e35a176d2efe2f920",
+      "afterGreekSha256": "435448bd77ba5c4e0c76adb1a68b3ab1ba556ac21330f66e35a176d2efe2f920",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-176",
+      "revision": "R191",
+      "beforeGreekSha256": "a2ac315bc7aa25ad3133659fd3ff67744b4a6c113f7c5a9caf9e829596882fe5",
+      "afterGreekSha256": "a2ac315bc7aa25ad3133659fd3ff67744b4a6c113f7c5a9caf9e829596882fe5",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-177",
+      "revision": "R191",
+      "beforeGreekSha256": "c73c6a26c226c57905e5be87e330e220d59a02fe6883879b884f187463428a2b",
+      "afterGreekSha256": "c73c6a26c226c57905e5be87e330e220d59a02fe6883879b884f187463428a2b",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-178",
+      "revision": "R191",
+      "beforeGreekSha256": "26c1f32a1d18dc7a53c1b5e2f38ee2882f8fe7830227d670eadc4cd0ab1620a5",
+      "afterGreekSha256": "26c1f32a1d18dc7a53c1b5e2f38ee2882f8fe7830227d670eadc4cd0ab1620a5",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-179",
+      "revision": "R191",
+      "beforeGreekSha256": "544b9a7ebacd5ba8f43dfafef2475a61d44a67869a23f4ba79f05f35332cb072",
+      "afterGreekSha256": "544b9a7ebacd5ba8f43dfafef2475a61d44a67869a23f4ba79f05f35332cb072",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-180",
+      "revision": "R191",
+      "beforeGreekSha256": "1083b2068b2d919cc1396d80ba52d7ee30d1c36b2d6cf43a214809438c6062d2",
+      "afterGreekSha256": "1083b2068b2d919cc1396d80ba52d7ee30d1c36b2d6cf43a214809438c6062d2",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-181",
+      "revision": "R191",
+      "beforeGreekSha256": "aaee0034e66fc406e0feb03c2949adcc56d5a274a1fe378cf61a393993faf0fb",
+      "afterGreekSha256": "677b1cfdf4c4fa08720025438200b5d94b5a41da5fa0ea3268b5e81a486fe92e",
+      "changed": true,
+      "before": "Εγκαταστάθηκαν και οι τρεις σε ένα μικρό σαλόνι που επικοινωνούσε με τη ροτόντα μέσω ενός μεγάλου ανοίγματος.",
+      "after": "Κάθισαν και οι τρεις σε ένα μικρό σαλόνι που επικοινωνούσε με τη ροτόντα μέσω ενός μεγάλου ανοίγματος.",
+      "reason": "S'installèrent in sitting room."
+    },
+    {
+      "id": "chapter-04-182",
+      "revision": "R191",
+      "beforeGreekSha256": "d13c82cb86b37b20c625abc83b28f40259b1a26775686e76126cb3919971326e",
+      "afterGreekSha256": "d13c82cb86b37b20c625abc83b28f40259b1a26775686e76126cb3919971326e",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-183",
+      "revision": "R191",
+      "beforeGreekSha256": "49dabd2dc0b6efb0981ca5e387373f43c9f9a824903de54d5d02fcd9d675ce72",
+      "afterGreekSha256": "49dabd2dc0b6efb0981ca5e387373f43c9f9a824903de54d5d02fcd9d675ce72",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-184",
+      "revision": "R191",
+      "beforeGreekSha256": "5470c59b9f9a8cf8b46c8763cd49863c1b653cec8e7756d6e59b5d2083c65328",
+      "afterGreekSha256": "5470c59b9f9a8cf8b46c8763cd49863c1b653cec8e7756d6e59b5d2083c65328",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-185",
+      "revision": "R191",
+      "beforeGreekSha256": "042a17ad2f1487fc1b413d6bc6b7da3fec3f609a39425ecdafaea2a46e65539f",
+      "afterGreekSha256": "042a17ad2f1487fc1b413d6bc6b7da3fec3f609a39425ecdafaea2a46e65539f",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-186",
+      "revision": "R191",
+      "beforeGreekSha256": "e988a4f768364c025bf8888cb7c50e4992a977decd8bd386abd90b6a65bd5e53",
+      "afterGreekSha256": "26695a8aa6af2c491b5bce89f3ccdbaa2bad9af15ebf3fd573404fc9ba004ec3",
+      "changed": true,
+      "before": "Ως τις επτά άκουγε με αγωνία, αξιοποιώντας την παραμικρή λέξη. Έπειτα, με άπειρες προφυλάξεις, κατέβηκε και διέσχισε την πλευρά της αίθουσας όπου δεν κινδύνευε να τον δουν από το σαλόνι.",
+      "after": "Ως τις επτά άκουγε με αγωνία, βγάζοντας συμπεράσματα από κάθε λέξη. Έπειτα, με άπειρες προφυλάξεις, κατέβηκε και διέσχισε την πλευρά της αίθουσας όπου δεν κινδύνευε να τον δουν από το σαλόνι.",
+      "reason": "Faisant son profit des moindres paroles."
+    },
+    {
+      "id": "chapter-04-187",
+      "revision": "R191",
+      "beforeGreekSha256": "cb31b368e44270ffda6399bf454532b2eb2dc2f067724d8611f44c5ed21be9be",
+      "afterGreekSha256": "e35c9162831a20620ef13fe8b49c2f5e05e0c46ba6738cd1db52d049c0996da2",
+      "changed": true,
+      "before": "Έξω, ο Σολμς βεβαιώθηκε πως δεν υπήρχε σταματημένο ούτε αυτοκίνητο ούτε άμαξα και απομακρύνθηκε κουτσαίνοντας από τη λεωφόρο Μαλζέρμπ. Σε έναν γειτονικό δρόμο όμως φόρεσε το πανωφόρι που κρατούσε στο μπράτσο του, άλλαξε το σχήμα του καπέλου του, ίσιωσε το κορμί του και, έτσι μεταμορφωμένος, επέστρεψε στην πλατεία, όπου περίμενε με τα μάτια καρφωμένα στην πόρτα του μεγάρου Ντεστάνζ.",
+      "after": "Έξω, ο Σολμς βεβαιώθηκε πως δεν υπήρχε σταματημένο ούτε αυτοκίνητο ούτε άμαξα και απομακρύνθηκε κουτσαίνοντας κατά μήκος της λεωφόρου Μαλζέρμπ. Σε έναν γειτονικό δρόμο όμως φόρεσε το πανωφόρι που κρατούσε στο μπράτσο του, άλλαξε το σχήμα του καπέλου του, ίσιωσε το κορμί του και, έτσι μεταμορφωμένος, επέστρεψε στην πλατεία, όπου περίμενε με τα μάτια καρφωμένα στην πόρτα του μεγάρου Ντεστάνζ.",
+      "reason": "Par le boulevard describes route, not moving away from boulevard."
+    },
+    {
+      "id": "chapter-04-188",
+      "revision": "R191",
+      "beforeGreekSha256": "1627b3b29e74fa7ff18d43525c68aaa6602a595a577dcd4021eb20608b80aef1",
+      "afterGreekSha256": "1627b3b29e74fa7ff18d43525c68aaa6602a595a577dcd4021eb20608b80aef1",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-190",
+      "revision": "R191",
+      "beforeGreekSha256": "3e55205201b10b0fa19d3f132a69dfc1c1995d90dc4f27f54ddd2d85b9eaf28b",
+      "afterGreekSha256": "0314d34d0469738a2341bf8b883e92b171c8cc0dd48352dec8e490af67a0fef4",
+      "changed": true,
+      "before": "Απολαυστικές στιγμές για τον Άγγλο! Οσφραινόταν λαίμαργα τον αέρα, σαν καλός κυνηγετικός σκύλος που μυρίζει το ολόφρεσκο ίχνος. Πράγματι, του φαινόταν απέραντα γλυκιά η αίσθηση ότι ακολουθούσε τον αντίπαλό του. Δεν ήταν πια εκείνος που παρακολουθούνταν, αλλά ο Αρσέν Λουπέν, ο αόρατος Αρσέν Λουπέν. Τον κρατούσε, θα έλεγε κανείς, στην άκρη του βλέμματός του, σαν δεμένο με δεσμά που ήταν αδύνατον να σπάσουν. Και απολάμβανε να παρατηρεί, ανάμεσα στους περιπατητές, αυτό το θήραμα που του ανήκε.",
+      "after": "Απολαυστικές στιγμές για τον Άγγλο! Ρουφούσε αχόρταγα τον αέρα, σαν καλός κυνηγετικός σκύλος που μυρίζει το ολόφρεσκο ίχνος. Πράγματι, του φαινόταν απέραντα γλυκιά η αίσθηση ότι ακολουθούσε τον αντίπαλό του. Δεν ήταν πια εκείνος που παρακολουθούνταν, αλλά ο Αρσέν Λουπέν, ο αόρατος Αρσέν Λουπέν. Τον κρατούσε, θα έλεγε κανείς, στην άκρη του βλέμματός του, σαν δεμένο με άρρηκτους δεσμούς. Και απολάμβανε να παρατηρεί, ανάμεσα στους περιπατητές, αυτό το θήραμα που του ανήκε.",
+      "reason": "Reniflait avidement; avoid tautology."
+    },
+    {
+      "id": "chapter-04-191",
+      "revision": "R191",
+      "beforeGreekSha256": "7cd814edfcd4aeb848505bf292ea440e379966780abdbb75eed923669978875e",
+      "afterGreekSha256": "7cd814edfcd4aeb848505bf292ea440e379966780abdbb75eed923669978875e",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-192",
+      "revision": "R191",
+      "beforeGreekSha256": "a3c9ba2737e6756acffbc3889158e8127162e28e68752c28ed7e99c40108847a",
+      "afterGreekSha256": "a3c9ba2737e6756acffbc3889158e8127162e28e68752c28ed7e99c40108847a",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-193",
+      "revision": "R191",
+      "beforeGreekSha256": "b3106016949a6249b1543e02998f9ed89f227f5bab20fe70f5f89b9b8f36eede",
+      "afterGreekSha256": "b3106016949a6249b1543e02998f9ed89f227f5bab20fe70f5f89b9b8f36eede",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-194",
+      "revision": "R191",
+      "beforeGreekSha256": "75c60f61bb3484631a2461e1adbf2d1a568b92ce6ae58ea6a611f165c73e138d",
+      "afterGreekSha256": "75c60f61bb3484631a2461e1adbf2d1a568b92ce6ae58ea6a611f165c73e138d",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-195",
+      "revision": "R191",
+      "beforeGreekSha256": "1eb2c41628128a4231ddd23b67fe04a0846a66ebe47dc09702b06624474b493b",
+      "afterGreekSha256": "1eb2c41628128a4231ddd23b67fe04a0846a66ebe47dc09702b06624474b493b",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-196",
+      "revision": "R191",
+      "beforeGreekSha256": "3b9163ce8ad6bc8a1cdbdf257a3404a4248d104779fa904060d0b2ead75827d1",
+      "afterGreekSha256": "3b9163ce8ad6bc8a1cdbdf257a3404a4248d104779fa904060d0b2ead75827d1",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-197",
+      "revision": "R191",
+      "beforeGreekSha256": "a19fd22c0bcf14bf2b5d56529af42752ec99751eb11cf16f90750e1d8a3f2fbf",
+      "afterGreekSha256": "5335b6cf6bcf92c632df60b000128e75db11379e921d8caa916ea14c58db0e5e",
+      "changed": true,
+      "before": "Ένιωσε την επιθυμία να πλησιάσει έναν από τους τέσσερις για να συνεννοηθεί μαζί του. Καθώς όμως πλησίαζαν στη λεωφόρο και το πλήθος πύκνωνε, φοβήθηκε μήπως χάσει τον Λουπέν και επιτάχυνε το βήμα του. Έφτασε τη στιγμή που ο Λουπέν ανέβαινε τα εξωτερικά σκαλοπάτια του Ουγγρικού Εστιατορίου, στη γωνία της οδού ντυ Ελντέρ. Η πόρτα του ήταν τόσο ανοιχτή ώστε ο Σολμς, καθισμένος σε ένα παγκάκι της λεωφόρου, στην απέναντι πλευρά του δρόμου, τον είδε να παίρνει θέση σε ένα πολυτελώς στρωμένο τραπέζι, στολισμένο με λουλούδια, όπου βρίσκονταν ήδη τρεις κύριοι με φράκα και δύο εξαιρετικά κομψές κυρίες, που τον υποδέχτηκαν με εκδηλώσεις συμπάθειας.",
+      "after": "Ένιωσε την επιθυμία να πλησιάσει έναν από τους τέσσερις για να συνεννοηθεί μαζί του. Καθώς όμως πλησίαζαν στη λεωφόρο και το πλήθος πύκνωνε, φοβήθηκε μήπως χάσει τον Λουπέν και επιτάχυνε το βήμα του. Έφτασε τη στιγμή που ο Λουπέν ανέβαινε τα εξωτερικά σκαλοπάτια του Ουγγρικού Εστιατορίου, στη γωνία της οδού ντυ Ελντέρ. Η πόρτα του ήταν ανοιχτή με τέτοιον τρόπο ώστε ο Σολμς, καθισμένος σε ένα παγκάκι της λεωφόρου, στην απέναντι πλευρά του δρόμου, τον είδε να παίρνει θέση σε ένα πολυτελώς στρωμένο τραπέζι, στολισμένο με λουλούδια, όπου βρίσκονταν ήδη τρεις κύριοι με φράκα και δύο εξαιρετικά κομψές κυρίες, που τον υποδέχτηκαν με εκδηλώσεις συμπάθειας.",
+      "reason": "De telle façon, not degree."
+    },
+    {
+      "id": "chapter-04-198",
+      "revision": "R191",
+      "beforeGreekSha256": "8e45d130505b577931412d885e3270c254bc9476f70e4da475137d1b339809d3",
+      "afterGreekSha256": "8e45d130505b577931412d885e3270c254bc9476f70e4da475137d1b339809d3",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-199",
+      "revision": "R191",
+      "beforeGreekSha256": "abde417d9a64e405004d0bc37ffb24ff42c32b5591daeae68915e4f404de2030",
+      "afterGreekSha256": "11167afccbae557475e3aa4b821707a149e099832d9ca11283a037fb27c81c12",
+      "changed": true,
+      "before": "Ξαφνικά, ένας τους έβγαλε από την τσέπη του ένα τσιγάρο και πλησίασε έναν κύριο με ρεντιγκότα και ψηλό καπέλο. Ο κύριος του πρότεινε το πούρο του, και ο Σολμς είχε την εντύπωση ότι συνομιλούσαν, και μάλιστα περισσότερη ώρα απ' όση χρειαζόταν για να ανάψει κανείς ένα τσιγάρο. Τελικά ο κύριος ανέβηκε τα σκαλοπάτια και έριξε μια ματιά στην αίθουσα του εστιατορίου. Μόλις διέκρινε τον Λουπέν, πλησίασε, συνομίλησε για λίγο μαζί του και ύστερα διάλεξε ένα διπλανό τραπέζι. Ο Σολμς διαπίστωσε ότι ο κύριος αυτός δεν ήταν άλλος από τον ιππέα της λεωφόρου Ανρί-Μαρτέν.",
+      "after": "Ξαφνικά, ένας τους έβγαλε από την τσέπη του ένα τσιγάρο και πλησίασε έναν κύριο με ρεντιγκότα και ψηλό καπέλο. Ο κύριος του πρόσφερε το πούρο του για να ανάψει το τσιγάρο, και ο Σολμς είχε την εντύπωση ότι συνομιλούσαν, και μάλιστα περισσότερη ώρα απ' όση χρειαζόταν για να ανάψει κανείς ένα τσιγάρο. Τελικά ο κύριος ανέβηκε τα σκαλοπάτια και έριξε μια ματιά στην αίθουσα του εστιατορίου. Μόλις διέκρινε τον Λουπέν, πλησίασε, συνομίλησε για λίγο μαζί του και ύστερα διάλεξε ένα διπλανό τραπέζι. Ο Σολμς διαπίστωσε ότι ο κύριος αυτός δεν ήταν άλλος από τον ιππέα της λεωφόρου Ανρί-Μαρτέν.",
+      "reason": "Présenta son cigare, context of lighting cigarette."
+    },
+    {
+      "id": "chapter-04-200",
+      "revision": "R191",
+      "beforeGreekSha256": "8b70eb00a3b93f9f5bb846ce27b5889a59fe806b7652360aa1f8b663c2168fa4",
+      "afterGreekSha256": "8b70eb00a3b93f9f5bb846ce27b5889a59fe806b7652360aa1f8b663c2168fa4",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-201",
+      "revision": "R191",
+      "beforeGreekSha256": "02ba899ffda72f3e397481d31b0ac2863d3d433e2c130754ea0b7949852a1b8f",
+      "afterGreekSha256": "02ba899ffda72f3e397481d31b0ac2863d3d433e2c130754ea0b7949852a1b8f",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-202",
+      "revision": "R191",
+      "beforeGreekSha256": "23c237fe3cb35763ba7ab198ad09035b794b03ef3d187c00d841e54d0b6b87a5",
+      "afterGreekSha256": "e57007c4aab69a6a6d2616d02525fb090a6b80b02bff09ac702130778664af19",
+      "changed": true,
+      "before": "Έσκισε ένα φύλλο από το σημειωματάριό του, έγραψε με μολύβι μερικές γραμμές, τις έκλεισε σε έναν φάκελο και είπε σε έναν πιτσιρικά γύρω στα δεκαπέντε που είχε ξαπλώσει στο παγκάκι:",
+      "after": "Έσκισε ένα φύλλο από το σημειωματάριό του, έγραψε με μολύβι μερικές γραμμές, τις έκλεισε σε έναν φάκελο και είπε σε ένα αγόρι γύρω στα δεκαπέντε που είχε ξαπλώσει στο παγκάκι:",
+      "reason": "Gamin, literary register."
+    },
+    {
+      "id": "chapter-04-203",
+      "revision": "R191",
+      "beforeGreekSha256": "89f927d51c793c69ea2868fdcdaed67e7ff06d077b04dd819c7a017a6b757c47",
+      "afterGreekSha256": "89f927d51c793c69ea2868fdcdaed67e7ff06d077b04dd819c7a017a6b757c47",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-204",
+      "revision": "R191",
+      "beforeGreekSha256": "3b74106658e3d3d09f2c5d1834fbc4963966c4fdf8c0badd76313ae0d9cde08f",
+      "afterGreekSha256": "3b74106658e3d3d09f2c5d1834fbc4963966c4fdf8c0badd76313ae0d9cde08f",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-205",
+      "revision": "R191",
+      "beforeGreekSha256": "74c8ae1467e266298610af0cbf652c09215b9d6b2c40e9c6d6669c871c24081b",
+      "afterGreekSha256": "74c8ae1467e266298610af0cbf652c09215b9d6b2c40e9c6d6669c871c24081b",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-206",
+      "revision": "R191",
+      "beforeGreekSha256": "db2e892c30577ddc6e3ecd5644cf5e8338796958bfb60ee63d49e330fcef4456",
+      "afterGreekSha256": "db2e892c30577ddc6e3ecd5644cf5e8338796958bfb60ee63d49e330fcef4456",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-207",
+      "revision": "R191",
+      "beforeGreekSha256": "988e0931b9ce8fb07c4c0f479fe11607303e3a5f88326183f4d1dc2db16c3aa0",
+      "afterGreekSha256": "988e0931b9ce8fb07c4c0f479fe11607303e3a5f88326183f4d1dc2db16c3aa0",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-208",
+      "revision": "R191",
+      "beforeGreekSha256": "dbc72ade12125da7c883d34a82fea1c9b632208bff9064ba4f66498871a541d0",
+      "afterGreekSha256": "dbc72ade12125da7c883d34a82fea1c9b632208bff9064ba4f66498871a541d0",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-209",
+      "revision": "R191",
+      "beforeGreekSha256": "bd907f238a3c77c788e9735dd81b8258beb29c5700c92df3d000c587b9dad6bb",
+      "afterGreekSha256": "bd907f238a3c77c788e9735dd81b8258beb29c5700c92df3d000c587b9dad6bb",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-210",
+      "revision": "R191",
+      "beforeGreekSha256": "78a95e1b79a3f4db12f96117273cadc1c2af4da01b1c54f00d1b2bec56d2cdd0",
+      "afterGreekSha256": "78a95e1b79a3f4db12f96117273cadc1c2af4da01b1c54f00d1b2bec56d2cdd0",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-211",
+      "revision": "R191",
+      "beforeGreekSha256": "d59a0048ecdd7a976ef459e8490ca466c6683233ea7c380e0d126d8744d59005",
+      "afterGreekSha256": "d59a0048ecdd7a976ef459e8490ca466c6683233ea7c380e0d126d8744d59005",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-212",
+      "revision": "R191",
+      "beforeGreekSha256": "61ef739d09590bc2c93ad4b67e7610ef054844607ed6f39fd7950775fac90028",
+      "afterGreekSha256": "61ef739d09590bc2c93ad4b67e7610ef054844607ed6f39fd7950775fac90028",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-213",
+      "revision": "R191",
+      "beforeGreekSha256": "9d697ed160d9639a2d34203b2c095c539d9229122ed40b1731749bfdf686af68",
+      "afterGreekSha256": "5651dacb848a13f999ec98ce39c2b17c24d6a5de4b8344923dd172e4480d6dd1",
+      "changed": true,
+      "before": "— Βάζει σαμπάνια στη διπλανή του κυρία.",
+      "after": "— Σερβίρει σαμπάνια στη διπλανή του κυρία.",
+      "reason": "Verse du champagne."
+    },
+    {
+      "id": "chapter-04-214",
+      "revision": "R191",
+      "beforeGreekSha256": "b6ab42adf597c21e5f3eb7dbfe1e7b2c3b5edc2eb54184432bc6df22ca052572",
+      "afterGreekSha256": "b6ab42adf597c21e5f3eb7dbfe1e7b2c3b5edc2eb54184432bc6df22ca052572",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-215",
+      "revision": "R191",
+      "beforeGreekSha256": "5cded76e4ed3fa8754bd7bfc1b00f2478b39fc594fc1a1faff9e2d82ea707791",
+      "afterGreekSha256": "5cded76e4ed3fa8754bd7bfc1b00f2478b39fc594fc1a1faff9e2d82ea707791",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-216",
+      "revision": "R191",
+      "beforeGreekSha256": "e75d456953e602c33817629effc93959adff7585d53a3a5384e659a1403aa7f3",
+      "afterGreekSha256": "ada41f17c072954fce3df54ab18889aa86183ce3c9f72a61965cb422acd4ad04",
+      "changed": true,
+      "before": "— Σας διαβεβαιώνω… Α! Ωστόσο… Πράγματι, θα μπορούσε να είναι… Αχ, ο αχρείος, πόσο μοιάζει με τον εαυτό του! μουρμούρισε αφελώς ο Γκανιμάρ… Και οι άλλοι, συνεργοί;",
+      "after": "— Σας λέω πως… Α! Κι όμως… Πράγματι, θα μπορούσε να είναι… Αχ, ο αχρείος, πόσο μοιάζει με τον εαυτό του! μουρμούρισε αφελώς ο Γκανιμάρ… Και οι άλλοι, συνεργοί;",
+      "reason": "Interrupted assertion and reversal."
+    },
+    {
+      "id": "chapter-04-217",
+      "revision": "R191",
+      "beforeGreekSha256": "6580631ab727c8048ac5184c7e60581c0f6961a02f2372abdcf981a52e594de6",
+      "afterGreekSha256": "6580631ab727c8048ac5184c7e60581c0f6961a02f2372abdcf981a52e594de6",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-218",
+      "revision": "R191",
+      "beforeGreekSha256": "cebfed0478f429bf8e9208660afb04b612b86311509eb23b14713cca9c654258",
+      "afterGreekSha256": "cebfed0478f429bf8e9208660afb04b612b86311509eb23b14713cca9c654258",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-219",
+      "revision": "R191",
+      "beforeGreekSha256": "69ff8c9ecc2fcce37366206b1e5b3d3890a2c302ad6d0e5c51bb489d1a340848",
+      "afterGreekSha256": "69ff8c9ecc2fcce37366206b1e5b3d3890a2c302ad6d0e5c51bb489d1a340848",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-220",
+      "revision": "R191",
+      "beforeGreekSha256": "18f07c7a490e8a2cd112910cbfd794944e319a49ffa21364a8adbecf1269955d",
+      "afterGreekSha256": "18f07c7a490e8a2cd112910cbfd794944e319a49ffa21364a8adbecf1269955d",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-221",
+      "revision": "R191",
+      "beforeGreekSha256": "b79d22847aa78629b4dbd844143b712fb76ae0f73b6ef30b61a3b42f563ab3c9",
+      "afterGreekSha256": "b79d22847aa78629b4dbd844143b712fb76ae0f73b6ef30b61a3b42f563ab3c9",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-222",
+      "revision": "R191",
+      "beforeGreekSha256": "c7988041b1036e5fad362498162bbec4d0802a23077064c9075fabe4632afb19",
+      "afterGreekSha256": "c7988041b1036e5fad362498162bbec4d0802a23077064c9075fabe4632afb19",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-223",
+      "revision": "R191",
+      "beforeGreekSha256": "43649633a3f4ae200eae293111ceba40d80687e8dafbf812a7368eff65bb5961",
+      "afterGreekSha256": "43649633a3f4ae200eae293111ceba40d80687e8dafbf812a7368eff65bb5961",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-224",
+      "revision": "R191",
+      "beforeGreekSha256": "00298417f7abd3d3b5f9678274860e3a0e505853ad757dd8703d020adc9197be",
+      "afterGreekSha256": "00298417f7abd3d3b5f9678274860e3a0e505853ad757dd8703d020adc9197be",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-225",
+      "revision": "R191",
+      "beforeGreekSha256": "e6efc8ec6c91ca4c5668915f507f24d840a6b6af77726004efe314a66fa20bb4",
+      "afterGreekSha256": "cd6fe84462ec29d5d5d06ee4572bbbf582a057e8e91345cfff45c5656977d622",
+      "changed": true,
+      "before": "Είχε δίκιο, το ένιωθε ο Σολμς. Καλύτερα να επιχειρήσουν το παράτολμο εγχείρημα και να επωφεληθούν από τις εξαιρετικές περιστάσεις. Περιορίστηκε να συστήσει στον Γκανιμάρ:",
+      "after": "Είχε δίκιο, το ένιωθε ο Σολμς. Καλύτερα να τολμήσουν το εγχείρημα και να επωφεληθούν από τις εξαιρετικές περιστάσεις. Περιορίστηκε να συστήσει στον Γκανιμάρ:",
+      "reason": "Avoid redundant expression."
+    },
+    {
+      "id": "chapter-04-226",
+      "revision": "R191",
+      "beforeGreekSha256": "386e80088555ea95bb1d366466853b8f7ff0b2f4236e7b38a9338c2afa743a62",
+      "afterGreekSha256": "386e80088555ea95bb1d366466853b8f7ff0b2f4236e7b38a9338c2afa743a62",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-227",
+      "revision": "R191",
+      "beforeGreekSha256": "7c3e39b3fba9c8c219b223df1194be71a015620ab95011dc993bbe7859ec4a1c",
+      "afterGreekSha256": "7c3e39b3fba9c8c219b223df1194be71a015620ab95011dc993bbe7859ec4a1c",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-228",
+      "revision": "R191",
+      "beforeGreekSha256": "0fc7edcd0c599e77ffae6e8ed9e34cc1f080091e014cbb526cd824ef65d8b423",
+      "afterGreekSha256": "5b08ce8da4300fdbfb3a9b7d19e7674af091b96b0c7389e1dafe098e9071a354",
+      "changed": true,
+      "before": "Ο επιθεωρητής διέσχισε τον δρόμο με τα χέρια στις τσέπες, σαν άνθρωπος που προχωρά ευθεία προς τον προορισμό του. Μόλις όμως πάτησε στο απέναντι πεζοδρόμιο, άλλαξε απότομα κατεύθυνση και μ' ένα πήδημα ανέβηκε τα σκαλοπάτια.",
+      "after": "Ο επιθεωρητής διέσχισε τον δρόμο με τα χέρια στις τσέπες, σαν άνθρωπος που συνεχίζει κανονικά τον δρόμο του. Μόλις όμως πάτησε στο απέναντι πεζοδρόμιο, άλλαξε απότομα κατεύθυνση και μ' ένα πήδημα ανέβηκε τα σκαλοπάτια.",
+      "reason": "Va droit devant lui; no specific destination stated."
+    },
+    {
+      "id": "chapter-04-229",
+      "revision": "R191",
+      "beforeGreekSha256": "5512410bd0f5f7e3041c61d5740e5340b26f1ecbd2b01de0090adc02d91d2b4d",
+      "afterGreekSha256": "5512410bd0f5f7e3041c61d5740e5340b26f1ecbd2b01de0090adc02d91d2b4d",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-230",
+      "revision": "R191",
+      "beforeGreekSha256": "7c5d589b69d4cf471f12d5147d5f508878d88ebfb3404316aa2ca3e06286a947",
+      "afterGreekSha256": "7c5d589b69d4cf471f12d5147d5f508878d88ebfb3404316aa2ca3e06286a947",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-231",
+      "revision": "R191",
+      "beforeGreekSha256": "bd337cff1dcecffb4f7aaf5b395827516d6784540286af2d32fac654b8207e62",
+      "afterGreekSha256": "bd337cff1dcecffb4f7aaf5b395827516d6784540286af2d32fac654b8207e62",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-232",
+      "revision": "R191",
+      "beforeGreekSha256": "735d9b9d271606365f3a3bb8d3ca461364bfc5f3e75f36e595b28c1e9f35c0d2",
+      "afterGreekSha256": "66caeb22249b37953c01c296110271e693f1d88f05ad27a2039a6980e7cfe5e3",
+      "changed": true,
+      "before": "Και ξαφνικά, σαν από μαγεία, ο δρόμος είναι ελεύθερος!… Ο αρχισερβιτόρος, αντιλαμβανόμενος το σφάλμα του, ζητά χίλιες συγγνώμες, ο κύριος με τη ρεντιγκότα παραιτείται από την υπεράσπιση του επιθεωρητή, το πλήθος παραμερίζει, οι αστυνομικοί περνούν, ο Γκανιμάρ ορμά στο τραπέζι των έξι συνδαιτυμόνων… Δεν είναι πια παρά πέντε! Κοιτάζει γύρω του… καμιά άλλη έξοδος εκτός από την πόρτα.",
+      "after": "Και ξαφνικά, σαν από μαγεία, ο δρόμος είναι ελεύθερος!… Ο αρχισερβιτόρος, αντιλαμβανόμενος το σφάλμα του, ζητά χίλιες συγγνώμες, ο κύριος με τη ρεντιγκότα παύει να υπερασπίζεται τον επιθεωρητή, το πλήθος παραμερίζει, οι αστυνομικοί περνούν, ο Γκανιμάρ ορμά στο τραπέζι των έξι συνδαιτυμόνων… Δεν είναι πια παρά πέντε! Κοιτάζει γύρω του… καμιά άλλη έξοδος εκτός από την πόρτα.",
+      "reason": "Renonce à défendre."
+    },
+    {
+      "id": "chapter-04-233",
+      "revision": "R191",
+      "beforeGreekSha256": "b4ebd63ccb6419c7753e2a8199dd6f5f3280ff0bb67cd30b482181c29fc8b122",
+      "afterGreekSha256": "b4ebd63ccb6419c7753e2a8199dd6f5f3280ff0bb67cd30b482181c29fc8b122",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-234",
+      "revision": "R191",
+      "beforeGreekSha256": "a987c6a585e8d4c1b0a2ffb631f5a327fc4574332bd80a844f846370ca556fd5",
+      "afterGreekSha256": "a987c6a585e8d4c1b0a2ffb631f5a327fc4574332bd80a844f846370ca556fd5",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-235",
+      "revision": "R191",
+      "beforeGreekSha256": "b2efbf7def55565ec54948678103df16c60ac3c2096d262f686aa1730ca596e9",
+      "afterGreekSha256": "b2efbf7def55565ec54948678103df16c60ac3c2096d262f686aa1730ca596e9",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-236",
+      "revision": "R191",
+      "beforeGreekSha256": "ee71a63fd5915fcaa2d9923630c01bc559fead0716b0110c823b092ee298a038",
+      "afterGreekSha256": "ee71a63fd5915fcaa2d9923630c01bc559fead0716b0110c823b092ee298a038",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-237",
+      "revision": "R191",
+      "beforeGreekSha256": "747ae3fd923f8b0ec7e091fe671efe4c8c1b0ff9710c62ecacde472d76dedb3e",
+      "afterGreekSha256": "747ae3fd923f8b0ec7e091fe671efe4c8c1b0ff9710c62ecacde472d76dedb3e",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-238",
+      "revision": "R192",
+      "beforeGreekSha256": "8c18491db38fd8f839872cabe1ef04d1cca8a0324c9baa39343c4b66f16dc87c",
+      "afterGreekSha256": "8c18491db38fd8f839872cabe1ef04d1cca8a0324c9baa39343c4b66f16dc87c",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-239",
+      "revision": "R192",
+      "beforeGreekSha256": "2d064cd6a0ca41a533d048a6bb43a9744cd0cc3e707d40f0e8c1a5d274f1bd7f",
+      "afterGreekSha256": "1de214d6ea94c33e35762345a6378d72ff419a1be99b7f7bdd2480d76ae064e2",
+      "changed": true,
+      "before": "— Άντε τώρα να τον βρεις, βογκά ο Γκανιμάρ, θα βρίσκεται κιόλας μακριά!",
+      "after": "— Άντε τώρα να τον βρεις, βογκά ο Γκανιμάρ, βρίσκεται κιόλας μακριά!",
+      "reason": "Il est loin, present."
+    },
+    {
+      "id": "chapter-04-241",
+      "revision": "R192",
+      "beforeGreekSha256": "5f5538c277f0fa492dbb007c36a608c1a73881ad241871af90929f73e17f6958",
+      "afterGreekSha256": "4127eacb67b1ad2d6c052bc0b435004d2700b96ffb6188e0ebdcda29fe16167f",
+      "changed": true,
+      "before": "…Δεν βρισκόταν πολύ μακριά, το πολύ διακόσια μέτρα, μέσα στο ιππήλατο λεωφορείο Μαντλέν–Βαστίλλη, που προχωρούσε ήρεμα με τον ελαφρό τροχασμό των τριών αλόγων του, διέσχιζε την πλατεία της Όπερας και συνέχιζε στη λεωφόρο των Καπυσίνων. Στην πίσω πλατφόρμα συνομιλούσαν δύο ψηλοί άντρες με καπέλα μπόουλερ. Στο επάνω κατάστρωμα, στην κορυφή της σκάλας, μισοκοιμόταν ένα μικροκαμωμένο γεροντάκι: ο Χέρλοκ Σολμς.",
+      "after": "…Δεν βρισκόταν πολύ μακριά, το πολύ διακόσια μέτρα, μέσα στο ιππήλατο λεωφορείο Μαντλέν–Βαστίλλη, που προχωρούσε ήρεμα με τον ελαφρό τροχασμό των τριών αλόγων του, διέσχιζε την πλατεία της Όπερας και συνέχιζε στη λεωφόρο των Καπυσίνων. Στην πίσω πλατφόρμα συνομιλούσαν δύο ψηλοί άντρες με καπέλα μπόουλερ. Στον επάνω εξώστη του λεωφορείου, στην κορυφή της σκάλας, μισοκοιμόταν ένα μικροκαμωμένο γεροντάκι: ο Χέρλοκ Σολμς.",
+      "reason": "Impériale is the open upper level of a period omnibus."
+    },
+    {
+      "id": "chapter-04-242",
+      "revision": "R192",
+      "beforeGreekSha256": "d586e9f9cdeb23bfac28caec36a69f9fc3fe9b49515d0a728826b4d84ccfeab1",
+      "afterGreekSha256": "d586e9f9cdeb23bfac28caec36a69f9fc3fe9b49515d0a728826b4d84ccfeab1",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-243",
+      "revision": "R192",
+      "beforeGreekSha256": "29efcc01ede6aaf100c4e615572ac7311c3ef9c426903166c5fe22762c2a69a5",
+      "afterGreekSha256": "6ebfe1b88d63c7445848052dd4d550829d4d87de0442021d771bd319bf19b7be",
+      "changed": true,
+      "before": "— Αν με έβλεπε ο καλός μου Ουίλσον, πόσο περήφανος θα ήταν για τον συνεργάτη του!… Μπα!… Ήταν εύκολο να προβλέψω, μόλις ακούστηκε το σφύριγμα, ότι η παρτίδα είχε χαθεί και πως το καλύτερο που είχα να κάνω ήταν να παρακολουθήσω τα περίχωρα του εστιατορίου. Αλήθεια όμως, η ζωή δεν στερείται ενδιαφέροντος μ' αυτόν τον διαβολάνθρωπο!",
+      "after": "— Αν με έβλεπε ο καλός μου Ουίλσον, πόσο περήφανος θα ήταν για τον συνεργάτη του!… Μπα!… Ήταν εύκολο να προβλέψω, μόλις ακούστηκε το σφύριγμα, ότι η παρτίδα είχε χαθεί και πως το καλύτερο που είχα να κάνω ήταν να παρακολουθήσω τον χώρο γύρω από το εστιατόριο. Αλήθεια όμως, η ζωή δεν στερείται ενδιαφέροντος μ' αυτόν τον διαβολάνθρωπο!",
+      "reason": "Alentours means immediate surroundings."
+    },
+    {
+      "id": "chapter-04-244",
+      "revision": "R192",
+      "beforeGreekSha256": "e9138265dbcafc9909daf9344f9fb6e0d9b5d1a49325f54de7fee50c828673d8",
+      "afterGreekSha256": "e9138265dbcafc9909daf9344f9fb6e0d9b5d1a49325f54de7fee50c828673d8",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-245",
+      "revision": "R192",
+      "beforeGreekSha256": "442041bd1446fde879666c0bc804514ab5514d6d4a188cbf58e22641cc63a234",
+      "afterGreekSha256": "509e075f1b3d6dd46579a5dcf4b285b315a691d1cce25b0d9a7c307434341778",
+      "changed": true,
+      "before": "— Στον Αστέρα, θαυμάσια, δίνουν ραντεβού. Θα είμαι κι εγώ εκεί. Ας τον αφήσουμε να φύγει μ' αυτό το αυτοκίνητο ταξί και ας ακολουθήσουμε τους δύο συντρόφους με μια άμαξα.",
+      "after": "— Στον Αστέρα, θαυμάσια, δίνουν ραντεβού. Θα είμαι κι εγώ εκεί. Ας τον αφήσουμε να φύγει μ' αυτό το μηχανοκίνητο ταξί και ας ακολουθήσουμε τους δύο συντρόφους με μια άμαξα.",
+      "reason": "Fiacre automobile; historical contrast with horse-drawn vehicles."
+    },
+    {
+      "id": "chapter-04-246",
+      "revision": "R192",
+      "beforeGreekSha256": "739ba28c46097cd04234f0bd7a36006ac6e31b678b36abe470a08492d39b6c36",
+      "afterGreekSha256": "739ba28c46097cd04234f0bd7a36006ac6e31b678b36abe470a08492d39b6c36",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-247",
+      "revision": "R192",
+      "beforeGreekSha256": "048b7a421977170bb0f2e0393f1b92e5845201a7017b3d042522e6558663dc4f",
+      "afterGreekSha256": "048b7a421977170bb0f2e0393f1b92e5845201a7017b3d042522e6558663dc4f",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-248",
+      "revision": "R192",
+      "beforeGreekSha256": "1809b99367c29eb0a18409ab489494eba363f65f8c14bf723fea669f6293b59e",
+      "afterGreekSha256": "d6b4291487462a08eda4c370e2f45be11781b44a33da29aab5e4c7a1dbd0a37f",
+      "changed": true,
+      "before": "Δέκα λεπτά αργότερα ένας κύριος ήρθε να χτυπήσει το κουδούνι της ίδιας πόρτας και αμέσως μετά ένας άλλος άντρας. Τέλος σταμάτησε ένα αυτοκίνητο ταξί, από το οποίο ο Σολμς είδε να κατεβαίνουν δύο πρόσωπα: ο Αρσέν Λουπέν και μια κυρία τυλιγμένη σε μανδύα, με πυκνό βέλο στο πρόσωπο.",
+      "after": "Δέκα λεπτά αργότερα ένας κύριος ήρθε να χτυπήσει το κουδούνι της ίδιας πόρτας και αμέσως μετά ένας άλλος άντρας. Τέλος σταμάτησε ένα μηχανοκίνητο ταξί, από το οποίο ο Σολμς είδε να κατεβαίνουν δύο πρόσωπα: ο Αρσέν Λουπέν και μια κυρία τυλιγμένη σε μανδύα, με πυκνό βέλο στο πρόσωπο.",
+      "reason": "Same period distinction."
+    },
+    {
+      "id": "chapter-04-249",
+      "revision": "R192",
+      "beforeGreekSha256": "c604582d46b4072f3c415d5690bd9a44e354a429d03fe3a75d172b2d3b8063b1",
+      "afterGreekSha256": "c604582d46b4072f3c415d5690bd9a44e354a429d03fe3a75d172b2d3b8063b1",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-250",
+      "revision": "R192",
+      "beforeGreekSha256": "dad83c01f0c5cd455bf3b6b7fad3813860f9c3bd9838f1ab8152659b1f7918ed",
+      "afterGreekSha256": "dad83c01f0c5cd455bf3b6b7fad3813860f9c3bd9838f1ab8152659b1f7918ed",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-251",
+      "revision": "R192",
+      "beforeGreekSha256": "50599c6b7d881639c071c7641889a25a0229194ecd6e5221f62e2c1aa892d40c",
+      "afterGreekSha256": "50599c6b7d881639c071c7641889a25a0229194ecd6e5221f62e2c1aa892d40c",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-252",
+      "revision": "R192",
+      "beforeGreekSha256": "284ebcae5f5afbc45214de8e85ff70195e0c56803c708793fc5969b9f5fc0c1f",
+      "afterGreekSha256": "c11747d5be0bd937201a5caef4a65ad6f88055a18444da6848f92f52f34ddce0",
+      "changed": true,
+      "before": "— Συνεδριάζουν, σκέφτηκε… Τα αποψινά γεγονότα τους ανησύχησαν και νιώθουν την ανάγκη να συσκεφθούν. Αχ, να τους έπιανα όλους μαζί, μεμιάς!…",
+      "after": "— Συνεδριάζουν, σκέφτηκε… Τα αποψινά γεγονότα τους ανησύχησαν και νιώθουν την ανάγκη να συσκεφθούν. Αχ, να τους έπιανα όλους μεμιάς!…",
+      "reason": "Remove redundancy without losing emphasis."
+    },
+    {
+      "id": "chapter-04-253",
+      "revision": "R192",
+      "beforeGreekSha256": "c9ad8454a56925583b23e1533831bd6cd978e02e46f57480a7245f10be61bf1a",
+      "afterGreekSha256": "c9ad8454a56925583b23e1533831bd6cd978e02e46f57480a7245f10be61bf1a",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-254",
+      "revision": "R192",
+      "beforeGreekSha256": "56e1dce6e2feb156cccb72311a5532e8d33e615cc7f3f8ed127e151f487d7c54",
+      "afterGreekSha256": "56e1dce6e2feb156cccb72311a5532e8d33e615cc7f3f8ed127e151f487d7c54",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-255",
+      "revision": "R192",
+      "beforeGreekSha256": "9a05e0a739acba2ac6c0ddea93e47aea1eead9d5a554b59d06256e3590af1d9d",
+      "afterGreekSha256": "9a05e0a739acba2ac6c0ddea93e47aea1eead9d5a554b59d06256e3590af1d9d",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-256",
+      "revision": "R192",
+      "beforeGreekSha256": "f26ab98140b2edb4855f7c645730f1c63b83002cea5c8b1ee3fe79b5b954a4ee",
+      "afterGreekSha256": "f26ab98140b2edb4855f7c645730f1c63b83002cea5c8b1ee3fe79b5b954a4ee",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-257",
+      "revision": "R192",
+      "beforeGreekSha256": "28bc43487ea7fbc78684a6b1a62a9b3c214d5588f1df791cf8801101e3fb2e32",
+      "afterGreekSha256": "28bc43487ea7fbc78684a6b1a62a9b3c214d5588f1df791cf8801101e3fb2e32",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-258",
+      "revision": "R192",
+      "beforeGreekSha256": "b95b431cc8ea23b733fc690ff978ce4fae2458722a97cbea70ea83b2f0acf92a",
+      "afterGreekSha256": "b95b431cc8ea23b733fc690ff978ce4fae2458722a97cbea70ea83b2f0acf92a",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-259",
+      "revision": "R192",
+      "beforeGreekSha256": "6c78d9805dcfbdc8443874256db2ca53594af8d5c25fc2b6297bbb86ef4da532",
+      "afterGreekSha256": "6c78d9805dcfbdc8443874256db2ca53594af8d5c25fc2b6297bbb86ef4da532",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-260",
+      "revision": "R192",
+      "beforeGreekSha256": "c721256735b355c52ea76987e6bee98a8612525011a019b1d9de07bd4a40d65d",
+      "afterGreekSha256": "c721256735b355c52ea76987e6bee98a8612525011a019b1d9de07bd4a40d65d",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-261",
+      "revision": "R192",
+      "beforeGreekSha256": "76a65bcb175c55c366c5f79b9328f308b8cde9a7fad7169ceab3053368831bb9",
+      "afterGreekSha256": "c22b2bc932ac9ec55775f85de1fe8cbf8ea31d83bbd404742f56c7b5806884ca",
+      "changed": true,
+      "before": "Πήγαν ως την οδό Μενίλ και από εκεί στην κατοικία του επιτρόπου, κυρίου Ντεκουάντρ. Έπειτα, συνοδευόμενοι από καμιά εξάδα άντρες, επέστρεψαν στην οδό Σαλγκρέν.",
+      "after": "Πήγαν ως την οδό Μενίλ και από εκεί στην κατοικία του αστυνομικού διοικητή, κυρίου Ντεκουάντρ. Έπειτα, συνοδευόμενοι από καμιά εξάδα άντρες, επέστρεψαν στην οδό Σαλγκρέν.",
+      "reason": "Commissaire, consistent with prior editorial terminology."
+    },
+    {
+      "id": "chapter-04-262",
+      "revision": "R192",
+      "beforeGreekSha256": "0a341a3c18f4cc47962a5874fb2b251e69174f71f3201975e4e44eab94f60f03",
+      "afterGreekSha256": "0a341a3c18f4cc47962a5874fb2b251e69174f71f3201975e4e44eab94f60f03",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-263",
+      "revision": "R192",
+      "beforeGreekSha256": "b8ee815abd72b31bd56d3117c61d8121eb5f416f92714bce9477ac864aba89dd",
+      "afterGreekSha256": "b8ee815abd72b31bd56d3117c61d8121eb5f416f92714bce9477ac864aba89dd",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-264",
+      "revision": "R192",
+      "beforeGreekSha256": "65c811495affde410afcd1c8ae20c34cf0cc1276b9c7975e374df621696e1333",
+      "afterGreekSha256": "9f8a718f0b823b5229450484548c9a9ee954c668bd4b0863bfb9f6d57b5435da",
+      "changed": true,
+      "before": "Η μέρα άρχιζε να λευκαίνει τον ουρανό όταν ο επίτροπος, αφού πήρε τα μέτρα του, χτύπησε το κουδούνι και κατευθύνθηκε προς το θυρωρείο. Τρομαγμένη από την εισβολή, τρέμοντας ολόκληρη, η θυρωρός αποκρίθηκε ότι δεν υπήρχαν ένοικοι στο ισόγειο.",
+      "after": "Η μέρα άρχιζε να λευκαίνει τον ουρανό όταν ο αστυνομικός διοικητής, αφού πήρε τα μέτρα του, χτύπησε το κουδούνι και κατευθύνθηκε προς το θυρωρείο. Τρομαγμένη από την εισβολή, τρέμοντας ολόκληρη, η θυρωρός αποκρίθηκε ότι δεν υπήρχαν ένοικοι στο ισόγειο.",
+      "reason": "Consistent rank."
+    },
+    {
+      "id": "chapter-04-265",
+      "revision": "R192",
+      "beforeGreekSha256": "510023174d578c0c113345330b62119bfd83ff176df26c12fd17b01312bacbc0",
+      "afterGreekSha256": "510023174d578c0c113345330b62119bfd83ff176df26c12fd17b01312bacbc0",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-266",
+      "revision": "R192",
+      "beforeGreekSha256": "03fbe590e5b97ec1989bc638a1aec6f05e20d8c698ef9e90b810217ffb28e96e",
+      "afterGreekSha256": "03fbe590e5b97ec1989bc638a1aec6f05e20d8c698ef9e90b810217ffb28e96e",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-267",
+      "revision": "R192",
+      "beforeGreekSha256": "5dd9e271f564a9df49ec908f8be85cf8afa05068ee3a1e55c23a9db97f4d14e4",
+      "afterGreekSha256": "5dd9e271f564a9df49ec908f8be85cf8afa05068ee3a1e55c23a9db97f4d14e4",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-268",
+      "revision": "R192",
+      "beforeGreekSha256": "6c78d9805dcfbdc8443874256db2ca53594af8d5c25fc2b6297bbb86ef4da532",
+      "afterGreekSha256": "6c78d9805dcfbdc8443874256db2ca53594af8d5c25fc2b6297bbb86ef4da532",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-269",
+      "revision": "R192",
+      "beforeGreekSha256": "1834a93edb7105c09eaceacc162fec7e1a1aa2a9b116cd970d6d8ac6b5cb1e1d",
+      "afterGreekSha256": "1834a93edb7105c09eaceacc162fec7e1a1aa2a9b116cd970d6d8ac6b5cb1e1d",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-270",
+      "revision": "R192",
+      "beforeGreekSha256": "3743aada6778f6437a79b3b125d5bc1014c89e6621304a7d6f091cefbaf4aee1",
+      "afterGreekSha256": "3743aada6778f6437a79b3b125d5bc1014c89e6621304a7d6f091cefbaf4aee1",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-271",
+      "revision": "R192",
+      "beforeGreekSha256": "91ea6cb2d5ae19d4f913cfb8f1a55c5dd34347df8e7277def6e5497949133abe",
+      "afterGreekSha256": "f02ba15d799258df929a475b569d059dc4b481d474a4acc323cd316b73ad97be",
+      "changed": true,
+      "before": "Με αυτό το κλειδί ο επίτροπος άνοιξε την πόρτα που βρισκόταν στην άλλη πλευρά του προθαλάμου. Το ισόγειο είχε μόνο δύο δωμάτια: ήταν άδεια.",
+      "after": "Με αυτό το κλειδί ο αστυνομικός διοικητής άνοιξε την πόρτα που βρισκόταν στην άλλη πλευρά του προθαλάμου. Το ισόγειο είχε μόνο δύο δωμάτια: ήταν άδεια.",
+      "reason": "Consistent rank."
+    },
+    {
+      "id": "chapter-04-272",
+      "revision": "R192",
+      "beforeGreekSha256": "c4e2d5beb6ccfc6b33971cbb245e28b4318b7548649cea98c5fa917d2ac3eb0d",
+      "afterGreekSha256": "c4e2d5beb6ccfc6b33971cbb245e28b4318b7548649cea98c5fa917d2ac3eb0d",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-273",
+      "revision": "R192",
+      "beforeGreekSha256": "6df057c4dd769ceaaafae0474c03ad754bcf15ea01b5cc47c5b84df00b8da265",
+      "afterGreekSha256": "f0ed6f619c6538d4a0d279f0886569497d68d1070208945e58669d4026713bdf",
+      "changed": true,
+      "before": "Ο επίτροπος χαμογέλασε ειρωνικά:",
+      "after": "Ο αστυνομικός διοικητής χαμογέλασε ειρωνικά:",
+      "reason": "Consistent rank."
+    },
+    {
+      "id": "chapter-04-274",
+      "revision": "R192",
+      "beforeGreekSha256": "a8e5feebb7f769ce87343401bd164c7095e638f48b4fdc3c8fa6ab2988be8cb0",
+      "afterGreekSha256": "a8e5feebb7f769ce87343401bd164c7095e638f48b4fdc3c8fa6ab2988be8cb0",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-275",
+      "revision": "R192",
+      "beforeGreekSha256": "07e03d5258975f09a6c991db119e45f55a9e92f10a1c92ea14241df4b4b309c6",
+      "afterGreekSha256": "07e03d5258975f09a6c991db119e45f55a9e92f10a1c92ea14241df4b4b309c6",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-276",
+      "revision": "R192",
+      "beforeGreekSha256": "fc62b9e4d5da1a43e52290472252a3f972ca260e2d835e5c8c2ce289d9531466",
+      "afterGreekSha256": "fc62b9e4d5da1a43e52290472252a3f972ca260e2d835e5c8c2ce289d9531466",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-277",
+      "revision": "R192",
+      "beforeGreekSha256": "a644cc76327f25511bc4c049b9f9263506195f40e28cef6b4dba3f487565dfc9",
+      "afterGreekSha256": "a644cc76327f25511bc4c049b9f9263506195f40e28cef6b4dba3f487565dfc9",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-278",
+      "revision": "R192",
+      "beforeGreekSha256": "cf51b18a7c9a75a5778785f44563e4802ba0cdf956c16e70ec8395b0df7fe0f1",
+      "afterGreekSha256": "5399686613d40978a3010055c918b0364528bc5c3fe115ee6971317339680469",
+      "changed": true,
+      "before": "Ανέβηκαν όλοι τη σκάλα και ο επίτροπος χτύπησε το κουδούνι. Στο δεύτερο χτύπημα εμφανίστηκε ένας άντρας, που δεν ήταν άλλος από έναν από τους σωματοφύλακες, με το πουκάμισό του και εξοργισμένο ύφος.",
+      "after": "Ανέβηκαν όλοι τη σκάλα και ο αστυνομικός διοικητής χτύπησε το κουδούνι. Στο δεύτερο χτύπημα εμφανίστηκε ένας άντρας, που δεν ήταν άλλος από έναν από τους σωματοφύλακες, με τα μανίκια του πουκαμίσου του ακάλυπτα και με εξοργισμένο ύφος.",
+      "reason": "En bras de chemise (without jacket); consistent rank."
+    },
+    {
+      "id": "chapter-04-279",
+      "revision": "R192",
+      "beforeGreekSha256": "9d728541cb5a598088f8b9fb6faa3bd3dc9f012d90330b41d982ebf7c15fe061",
+      "afterGreekSha256": "9d728541cb5a598088f8b9fb6faa3bd3dc9f012d90330b41d982ebf7c15fe061",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-280",
+      "revision": "R192",
+      "beforeGreekSha256": "2538cd8c4ec3186751a553ace300d4f725ab0a5cad9484a5bcb46fd4c53f10bc",
+      "afterGreekSha256": "2538cd8c4ec3186751a553ace300d4f725ab0a5cad9484a5bcb46fd4c53f10bc",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-281",
+      "revision": "R192",
+      "beforeGreekSha256": "af2d1cf74d4fcbe67cf5fcc1c3686f53265ac581c215e9549b881cd01cd39060",
+      "afterGreekSha256": "af2d1cf74d4fcbe67cf5fcc1c3686f53265ac581c215e9549b881cd01cd39060",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-282",
+      "revision": "R192",
+      "beforeGreekSha256": "a235a0248ce96e41fae60f89d05faca4c60cf1b3721a934709bb8f249591f797",
+      "afterGreekSha256": "0e295ff5d985756071cc4ba49cefdaf272ad585942cda80aed70fcf7ca8b906e",
+      "changed": true,
+      "before": "Ξέσπασε ένα τρομερό γέλιο. Ο Γκανιμάρ ξεκαρδιζόταν από τα γέλια, σε μια κρίση ευθυμίας που τον δίπλωνε στα δύο και του κοκκίνιζε το πρόσωπο.",
+      "after": "Αντήχησε ένα βροντερό γέλιο. Ο Γκανιμάρ ξεκαρδιζόταν από τα γέλια, σε μια κρίση γέλιου που τον δίπλωνε στα δύο και του έκανε το πρόσωπο κατακόκκινο.",
+      "reason": "Hilarité and congestionnait."
+    },
+    {
+      "id": "chapter-04-283",
+      "revision": "R192",
+      "beforeGreekSha256": "0998cff88333c2c5eeb1047604644829143c53efe5abffbd85007220b93839df",
+      "afterGreekSha256": "aaa0ce534a20f9863101a9bd02b47fa389f539b7a3d6afd6a94af1c11e4cdfd8",
+      "changed": true,
+      "before": "— Εσείς είστε, Λερού, τραύλιζε… Ω! Τι αστείο… Ο Λερού συνεργός του Αρσέν Λουπέν… Αχ, θα πεθάνω… Και ο αδελφός σας, Λερού, είναι διαθέσιμος;",
+      "after": "— Εσείς είστε, Λερού, τραύλιζε… Ω! Τι αστείο… Ο Λερού συνεργός του Αρσέν Λουπέν… Αχ, θα πεθάνω… Και ο αδελφός σας, Λερού, μπορεί να μας δει;",
+      "reason": "Visible here means available to receive visitors."
+    },
+    {
+      "id": "chapter-04-284",
+      "revision": "R192",
+      "beforeGreekSha256": "89f0753842fe09fffe13d7acd73537b005a1e947f2e94527337f557fb42b8c77",
+      "afterGreekSha256": "89f0753842fe09fffe13d7acd73537b005a1e947f2e94527337f557fb42b8c77",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-285",
+      "revision": "R192",
+      "beforeGreekSha256": "c798112acb8a515da171c07039b5ac196f29e298da328ba2f798f278d42e0f08",
+      "afterGreekSha256": "c798112acb8a515da171c07039b5ac196f29e298da328ba2f798f278d42e0f08",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-286",
+      "revision": "R192",
+      "beforeGreekSha256": "b8527af296e58f69ec139e25777104a2b3b52c052a8f5dbcd53e7c14a7109173",
+      "afterGreekSha256": "b8527af296e58f69ec139e25777104a2b3b52c052a8f5dbcd53e7c14a7109173",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-287",
+      "revision": "R192",
+      "beforeGreekSha256": "d334c741a31e154d551c4fba390421bd9a3cfe03ad1a7a07ad61201e8df4633d",
+      "afterGreekSha256": "d334c741a31e154d551c4fba390421bd9a3cfe03ad1a7a07ad61201e8df4633d",
+      "changed": false
+    },
+    {
+      "id": "chapter-04-288",
+      "revision": "R192",
+      "beforeGreekSha256": "b880b8744a682a9c60d2946a73aa8fa1e601b6673fc777a40c3a24e453d69d09",
+      "afterGreekSha256": "b880b8744a682a9c60d2946a73aa8fa1e601b6673fc777a40c3a24e453d69d09",
+      "changed": false
+    },
+    {
+      "id": "chapter-05",
+      "revision": "R192",
+      "beforeGreekSha256": "a5ce977b239ff6cda9f52c313215b059151100b30ccc6cdc251ec4a2e540b833",
+      "afterGreekSha256": "a5ce977b239ff6cda9f52c313215b059151100b30ccc6cdc251ec4a2e540b833",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-001",
+      "revision": "R192",
+      "beforeGreekSha256": "de5a6f78116eca62d7fc5ce159d23ae6b889b365a1739ad2cf36f925a140d0cc",
+      "afterGreekSha256": "de5a6f78116eca62d7fc5ce159d23ae6b889b365a1739ad2cf36f925a140d0cc",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-002",
+      "revision": "R192",
+      "beforeGreekSha256": "c33d6d7b7445d1eaf4e80cfc1cc62587d53610df6874729dbd69cf42231b68af",
+      "afterGreekSha256": "c33d6d7b7445d1eaf4e80cfc1cc62587d53610df6874729dbd69cf42231b68af",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-003",
+      "revision": "R192",
+      "beforeGreekSha256": "caebb01cabfeb5fe32692de4bd2631ffbd6f747beee5adbbc81d8379a87a1c0d",
+      "afterGreekSha256": "caebb01cabfeb5fe32692de4bd2631ffbd6f747beee5adbbc81d8379a87a1c0d",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-004",
+      "revision": "R192",
+      "beforeGreekSha256": "c159dc106cefc756bd4dc586903c588e928593177f7683140a7f9f636dae27b5",
+      "afterGreekSha256": "c159dc106cefc756bd4dc586903c588e928593177f7683140a7f9f636dae27b5",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-005",
+      "revision": "R192",
+      "beforeGreekSha256": "54aae5eb447ec3bcefdef5a2a2dc8091e848de5c0c6caae425b423cdd91b192a",
+      "afterGreekSha256": "d02969e5144e43bdddef47e0bdbee25a899e2d8b02945a4bee954150e3a012a4",
+      "changed": true,
+      "before": "Στον προθάλαμο παρέκαμψε προς μια χαμηλή πόρτα που δήλωνε την είσοδο του υπογείου και σήκωσε από κάτω μια μικρή κόκκινη πέτρα: ήταν ένας γρανάτης.",
+      "after": "Στον προθάλαμο λοξοδρόμησε προς μια χαμηλή πόρτα που οδηγούσε στο υπόγειο και σήκωσε από κάτω μια μικρή κόκκινη πέτρα: ήταν ένας γρανάτης.",
+      "reason": "Fit un crochet; natural Greek."
+    },
+    {
+      "id": "chapter-05-006",
+      "revision": "R192",
+      "beforeGreekSha256": "69c5effb6ab7e452ee48ca26fe12294aa0739de838a8b5ce4de87dc6a6b086d5",
+      "afterGreekSha256": "69c5effb6ab7e452ee48ca26fe12294aa0739de838a8b5ce4de87dc6a6b086d5",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-007",
+      "revision": "R192",
+      "beforeGreekSha256": "2cb78e2378eef6b179553c6fe535ca0ea4e4c1288664ae371bebaef97b2b48fc",
+      "afterGreekSha256": "2cb78e2378eef6b179553c6fe535ca0ea4e4c1288664ae371bebaef97b2b48fc",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-008",
+      "revision": "R192",
+      "beforeGreekSha256": "7f0fa24a373cc68f75c5d5ecce8925d59f647a83acab0c27ae4e3cf23f404e1f",
+      "afterGreekSha256": "7813bf8d71c94b9b0003f502c35e255e4e415211cb76ed9d6a47fc46bd133f51",
+      "changed": true,
+      "before": "— Πάλι η διπλή έξοδος, σκέφτηκε. Το 40 και το 42 επικοινωνούν. Πώς δεν το σκέφτηκα; Έπρεπε να είχα μείνει με τους δύο αστυνομικούς απόψε.",
+      "after": "— Πάλι η διπλή έξοδος, σκέφτηκε. Το 40 και το 42 επικοινωνούν. Πώς δεν το σκέφτηκα; Έπρεπε να είχα μείνει με τους δύο αστυνομικούς τη νύχτα που πέρασε.",
+      "reason": "Cette nuit refers to the previous night."
+    },
+    {
+      "id": "chapter-05-009",
+      "revision": "R192",
+      "beforeGreekSha256": "1de891944f619b39f8d97eca0ba3b7f06f08c9de3a0f80e906be944f02a1a0de",
+      "afterGreekSha256": "1de891944f619b39f8d97eca0ba3b7f06f08c9de3a0f80e906be944f02a1a0de",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-010",
+      "revision": "R192",
+      "beforeGreekSha256": "95239f57c65713de88d258817b7f0bf5ff1e2078b25d9a3d9b25f2c14205a760",
+      "afterGreekSha256": "95239f57c65713de88d258817b7f0bf5ff1e2078b25d9a3d9b25f2c14205a760",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-011",
+      "revision": "R192",
+      "beforeGreekSha256": "12583ce80f58501c51c033b62fbd8d896ef9371d2fc34d29e097ee4d5eb179c6",
+      "afterGreekSha256": "12583ce80f58501c51c033b62fbd8d896ef9371d2fc34d29e097ee4d5eb179c6",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-012",
+      "revision": "R192",
+      "beforeGreekSha256": "25edda013f38e40684fe19d2bf412b52e1261c890810fa671708d88ea9b4a922",
+      "afterGreekSha256": "25edda013f38e40684fe19d2bf412b52e1261c890810fa671708d88ea9b4a922",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-013",
+      "revision": "R192",
+      "beforeGreekSha256": "076ece9885d5be8ef11e9e053c3b92290f9461e3a1e40b109f384322441abd1a",
+      "afterGreekSha256": "076ece9885d5be8ef11e9e053c3b92290f9461e3a1e40b109f384322441abd1a",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-014",
+      "revision": "R192",
+      "beforeGreekSha256": "35e1a5ead38ab8cdde3efd555ea6a13d8223687746b2d5da24a469c072ab710b",
+      "afterGreekSha256": "35e1a5ead38ab8cdde3efd555ea6a13d8223687746b2d5da24a469c072ab710b",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-015",
+      "revision": "R192",
+      "beforeGreekSha256": "fe5fd229fb4d48d1e6935561b76b2a9bf7f7706411ecff7d98f23e91f0102df6",
+      "afterGreekSha256": "fe5fd229fb4d48d1e6935561b76b2a9bf7f7706411ecff7d98f23e91f0102df6",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-016",
+      "revision": "R192",
+      "beforeGreekSha256": "aabe0e50eabb47419ee9eec5c6b6b10d33f20d7f352d660f48b6bb40640867a4",
+      "afterGreekSha256": "7108b3f89612cf3de1322d3ec115ba805ecc8890ac462d78569adf28ed8c6d06",
+      "changed": true,
+      "before": "— Έτσι δεν είναι; Αλλά και τα καλύτερα αστεία έχουν τη διάρκειά τους, και είμαι της γνώμης ότι πρέπει να τελειώνουμε.",
+      "after": "— Έτσι δεν είναι; Αλλά ακόμη και τα καλύτερα αστεία δεν κρατούν για πάντα, και είμαι της γνώμης ότι πρέπει να τελειώνουμε.",
+      "reason": "N'ont qu'un temps."
+    },
+    {
+      "id": "chapter-05-017",
+      "revision": "R192",
+      "beforeGreekSha256": "54ebf57911d6f5808d8c26374355b7fa363076a8245a6e0a544f7c35bb4d4487",
+      "afterGreekSha256": "54ebf57911d6f5808d8c26374355b7fa363076a8245a6e0a544f7c35bb4d4487",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-018",
+      "revision": "R192",
+      "beforeGreekSha256": "67ab31ccdb1beeda98d5913f42bee7ac2a29ea3ab5382802b9023190125ae1d6",
+      "afterGreekSha256": "67ab31ccdb1beeda98d5913f42bee7ac2a29ea3ab5382802b9023190125ae1d6",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-019",
+      "revision": "R192",
+      "beforeGreekSha256": "2723b80643088f376adcb0453c86c8d6f26cbc824db9c79faa33111f9989596a",
+      "afterGreekSha256": "2723b80643088f376adcb0453c86c8d6f26cbc824db9c79faa33111f9989596a",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-020",
+      "revision": "R192",
+      "beforeGreekSha256": "4005699eabfa5b55bef04b711b74f360b9f6abbb8614c24fa09974b01a340fc9",
+      "afterGreekSha256": "4005699eabfa5b55bef04b711b74f360b9f6abbb8614c24fa09974b01a340fc9",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-021",
+      "revision": "R192",
+      "beforeGreekSha256": "3197a440d91f79786a90596c2b1e93aea6e28100dc2028b67066884273a69b5f",
+      "afterGreekSha256": "3197a440d91f79786a90596c2b1e93aea6e28100dc2028b67066884273a69b5f",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-022",
+      "revision": "R192",
+      "beforeGreekSha256": "fe859dec2483214bd684f9f08705eb4b3cfb625f7cee15726f09a3e01d549963",
+      "afterGreekSha256": "fe859dec2483214bd684f9f08705eb4b3cfb625f7cee15726f09a3e01d549963",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-023",
+      "revision": "R192",
+      "beforeGreekSha256": "e18a9e8c6db24e0856af647ce350891252b4d41afd5953057440b3c672050812",
+      "afterGreekSha256": "e18a9e8c6db24e0856af647ce350891252b4d41afd5953057440b3c672050812",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-024",
+      "revision": "R192",
+      "beforeGreekSha256": "50941405daa8118750071ccf14846300b01071526c8b240eb39895d41270345b",
+      "afterGreekSha256": "50941405daa8118750071ccf14846300b01071526c8b240eb39895d41270345b",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-025",
+      "revision": "R192",
+      "beforeGreekSha256": "1a7eeea6306ee67759d961082cc59d3111b353bffb3da5eda32e9588606177e5",
+      "afterGreekSha256": "1a7eeea6306ee67759d961082cc59d3111b353bffb3da5eda32e9588606177e5",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-026",
+      "revision": "R192",
+      "beforeGreekSha256": "7a70779f49466772eec64e021cb55d1b186f6aa4710e1d1fa3d0d5f3e86fd4b6",
+      "afterGreekSha256": "7a70779f49466772eec64e021cb55d1b186f6aa4710e1d1fa3d0d5f3e86fd4b6",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-027",
+      "revision": "R192",
+      "beforeGreekSha256": "cc26b130c5e7b7ec98e74a57c7c2ad879504fc923baa92c71569fbac9cb2f99b",
+      "afterGreekSha256": "dfe81a77cf4a98aea842571099f58f1fbad746c501bdcc009786774ca22ac531",
+      "changed": true,
+      "before": "Ο Σολμς χαιρέτησε και πήγε να ξεκουραστεί λίγο στο πλησιέστερο ξενοδοχείο. Ύστερα, αναζωογονημένος και γεμάτος αυτοπεποίθηση, επέστρεψε στην οδό Σαλγκρέν, γλίστρησε δύο χρυσά λουδοβίκεια στο χέρι της θυρωρού, βεβαιώθηκε ότι οι αδελφοί Λερού είχαν φύγει, έμαθε ότι το σπίτι ανήκε σε κάποιον κύριο Αρμενζά και, εφοδιασμένος με ένα κερί, κατέβηκε στο υπόγειο από τη μικρή πόρτα κοντά στην οποία είχε βρει τον γρανάτη.",
+      "after": "Ο Σολμς χαιρέτησε και πήγε να ξεκουραστεί λίγο στο πλησιέστερο ξενοδοχείο. Ύστερα, ξεκούραστος και γεμάτος αυτοπεποίθηση, επέστρεψε στην οδό Σαλγκρέν, γλίστρησε δύο χρυσά λουδοβίκεια στο χέρι της θυρωρού, βεβαιώθηκε ότι οι αδελφοί Λερού είχαν φύγει, έμαθε ότι το σπίτι ανήκε σε κάποιον κύριο Αρμενζά και, εφοδιασμένος με ένα κερί, κατέβηκε στο υπόγειο από τη μικρή πόρτα κοντά στην οποία είχε βρει τον γρανάτη.",
+      "reason": "Ragaillardi after rest."
+    },
+    {
+      "id": "chapter-05-028",
+      "revision": "R192",
+      "beforeGreekSha256": "bbe41cfc90b23f66fb310ce2a6ae72c45a4ee9ff1726edd5e764bfb1f643f217",
+      "afterGreekSha256": "bbe41cfc90b23f66fb310ce2a6ae72c45a4ee9ff1726edd5e764bfb1f643f217",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-029",
+      "revision": "R192",
+      "beforeGreekSha256": "b4922de8cc40353d8153c4f9a060b71e5f47faf632179ff8d48025994cae31ed",
+      "afterGreekSha256": "3a192a1ad2287e1521f4f099083395ed265373624ef1ef7cb91b59d80d132a14",
+      "changed": true,
+      "before": "— Δεν έκανα λάθος, σκέφτηκε, από εδώ επικοινωνούν… Ας δούμε, ανοίγει το αντικλείδι μου το κελάρι που προορίζεται για τον ένοικο του ισογείου; Ναι… θαυμάσια… ας εξετάσουμε αυτές τις θήκες για τις φιάλες του κρασιού. Ω! ω! Εδώ υπάρχουν σημεία όπου έχει απομακρυνθεί η σκόνη… και στο πάτωμα, αποτυπώματα ποδιών…",
+      "after": "— Δεν έκανα λάθος, σκέφτηκε, από εδώ επικοινωνούν… Ας δούμε, ανοίγει το αντικλείδι μου το κελάρι που προορίζεται για τον ένοικο του ισογείου; Ναι… θαυμάσια… ας εξετάσουμε αυτές τις ράφια για τις φιάλες κρασιού. Ω! ω! Εδώ υπάρχουν σημεία όπου έχει απομακρυνθεί η σκόνη… και στο πάτωμα, αποτυπώματα ποδιών…",
+      "reason": "Casiers de vin."
+    },
+    {
+      "id": "chapter-05-030",
+      "revision": "R192",
+      "beforeGreekSha256": "568b792a2db714f2625ac48041123ab0f38d52a6108c29355e59809cb0ece9de",
+      "afterGreekSha256": "55b98a0af822fb5485b4606d2426a41eec339b646d80371b40662e9dc6913e66",
+      "changed": true,
+      "before": "Ένας ανεπαίσθητος θόρυβος τον έκανε να αφουγκραστεί. Έσπρωξε γρήγορα την πόρτα, έσβησε το κερί του και κρύφτηκε πίσω από μια στοίβα άδεια κιβώτια. Ύστερα από μερικά δευτερόλεπτα παρατήρησε ότι μία από τις σιδερένιες θήκες περιστρεφόταν απαλά, παρασύροντας μαζί της ολόκληρο το τμήμα του τοίχου στο οποίο ήταν στερεωμένη. Φάνηκε η λάμψη ενός φαναριού. Πρόβαλε ένας βραχίονας. Ένας άντρας μπήκε.",
+      "after": "Ένας ανεπαίσθητος θόρυβος τον έκανε να αφουγκραστεί. Έσπρωξε γρήγορα την πόρτα, έσβησε το κερί του και κρύφτηκε πίσω από μια στοίβα άδεια κιβώτια. Ύστερα από μερικά δευτερόλεπτα παρατήρησε ότι ένα από τα σιδερένια ράφια περιστρεφόταν απαλά, παρασύροντας μαζί της ολόκληρο το τμήμα του τοίχου στο οποίο ήταν στερεωμένο. Φάνηκε η λάμψη ενός φαναριού. Πρόβαλε ένας βραχίονας. Ένας άντρας μπήκε.",
+      "reason": "Consistent casier terminology and agreement."
+    },
+    {
+      "id": "chapter-05-031",
+      "revision": "R192",
+      "beforeGreekSha256": "fe5757319ad56b936206d2284dbdb6f2c7538fae92a1aa7499855db1f4bd91f1",
+      "afterGreekSha256": "d880fea3d295965d694b632a1fc595af237fbf5bf7b5ee5a0e0193631884d09f",
+      "changed": true,
+      "before": "Ήταν διπλωμένος στα δύο, σαν κάποιον που ψάχνει. Ανακάτευε τη σκόνη με τις άκρες των δαχτύλων του και πολλές φορές ορθώθηκε και έριξε κάτι σε ένα χαρτονένιο κουτάκι που κρατούσε στο αριστερό του χέρι. Ύστερα έσβησε τα ίχνη των βημάτων του, όπως και τα αποτυπώματα που είχαν αφήσει ο Λουπέν και η Ξανθή Κυρία, και πλησίασε ξανά στη θήκη.",
+      "after": "Ήταν διπλωμένος στα δύο, σαν κάποιον που ψάχνει. Ανακάτευε τη σκόνη με τις άκρες των δαχτύλων του και πολλές φορές ορθώθηκε και έριξε κάτι σε ένα χαρτονένιο κουτάκι που κρατούσε στο αριστερό του χέρι. Ύστερα έσβησε τα ίχνη των βημάτων του, όπως και τα αποτυπώματα που είχαν αφήσει ο Λουπέν και η Ξανθή Κυρία, και πλησίασε ξανά στο ράφι.",
+      "reason": "Consistent casier."
+    },
+    {
+      "id": "chapter-05-032",
+      "revision": "R192",
+      "beforeGreekSha256": "bbd5eae10f3bbf93dc472a6bc6355086ed144c9ddf65bf888bdfb8678c72bd33",
+      "afterGreekSha256": "bbd5eae10f3bbf93dc472a6bc6355086ed144c9ddf65bf888bdfb8678c72bd33",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-033",
+      "revision": "R192",
+      "beforeGreekSha256": "ecd04c7490981f2a8a1cd099877a2b7894f4935a78ce2b56da9a1194a488652b",
+      "afterGreekSha256": "ecd04c7490981f2a8a1cd099877a2b7894f4935a78ce2b56da9a1194a488652b",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-034",
+      "revision": "R192",
+      "beforeGreekSha256": "1fb8f44a31d8eb55a7ded37f4aa0d9de9cd3482fe540309181f596e6fc0c6b19",
+      "afterGreekSha256": "1fb8f44a31d8eb55a7ded37f4aa0d9de9cd3482fe540309181f596e6fc0c6b19",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-035",
+      "revision": "R192",
+      "beforeGreekSha256": "d48a9aec4d09a5c1892c0b576534c56bba053dd3924f6a9e03d685963400da07",
+      "afterGreekSha256": "d48a9aec4d09a5c1892c0b576534c56bba053dd3924f6a9e03d685963400da07",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-036",
+      "revision": "R192",
+      "beforeGreekSha256": "c4bf21935ff96e8e2e4270da134fd15e62152f36c11d021ade70e4cb50f91a0f",
+      "afterGreekSha256": "c4bf21935ff96e8e2e4270da134fd15e62152f36c11d021ade70e4cb50f91a0f",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-037",
+      "revision": "R192",
+      "beforeGreekSha256": "49404da0b7cad3d5c76978bf44e9750fe18daa55db68dc0c15589994b04b66f7",
+      "afterGreekSha256": "49404da0b7cad3d5c76978bf44e9750fe18daa55db68dc0c15589994b04b66f7",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-038",
+      "revision": "R192",
+      "beforeGreekSha256": "8e2d4210924f7d85ced094b983777ca37dee3daa03b27dc422e26b14f2f16e5f",
+      "afterGreekSha256": "8e2d4210924f7d85ced094b983777ca37dee3daa03b27dc422e26b14f2f16e5f",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-039",
+      "revision": "R192",
+      "beforeGreekSha256": "036375818141b61bc3cb632ec9e21184ec1df911f40fa35e7597266fd8e82830",
+      "afterGreekSha256": "9520d2c0f6374ebcbf1e4f9a1fdfbf50aeeb53730871a022cb6a1c53d05f8a6a",
+      "changed": true,
+      "before": "Αποφάσισε απλούστατα να εγκαταλείψει τον άντρα. Έσπρωξε πάλι στη θέση της τη θήκη, έκλεισε το κελάρι και βγήκε από το σπίτι. Από ένα ταχυδρομείο ειδοποίησε με πνευματικό τηλεγράφημα τον κύριο Ντεστάνζ ότι δεν θα μπορούσε να έρθει παρά την επομένη. Ύστερα πήγε στον κοσμηματοπώλη και του παρέδωσε τους γρανάτες.",
+      "after": "Αποφάσισε απλούστατα να εγκαταλείψει τον άντρα. Έσπρωξε πάλι στη θέση του το ράφι, έκλεισε το κελάρι και βγήκε από το σπίτι. Από ένα ταχυδρομείο ειδοποίησε με μήνυμα του πνευματικού ταχυδρομείου τον κύριο Ντεστάνζ ότι δεν θα μπορούσε να έρθει παρά την επομένη. Ύστερα πήγε στον κοσμηματοπώλη και του παρέδωσε τους γρανάτες.",
+      "reason": "Casier and petit bleu, Paris pneumatic post."
+    },
+    {
+      "id": "chapter-05-040",
+      "revision": "R192",
+      "beforeGreekSha256": "bd49bac59a2703e2501b12a088993ed6cc7ea59c1af9eadf36f39f47b046bcc3",
+      "afterGreekSha256": "290e60ba4b32585941b27b408032b310c14ce4a8853c5c54a16fb2d5f9c30df0",
+      "changed": true,
+      "before": "— Η κυρία με στέλνει για αυτές τις πέτρες. Ξεκόλλησαν από ένα κόσμημα που αγόρασε εδώ.",
+      "after": "— Η κυρία με στέλνει γι’ αυτές τις πέτρες. Ξεκόλλησαν από ένα κόσμημα που αγόρασε εδώ.",
+      "reason": "Natural elision."
+    },
+    {
+      "id": "chapter-05-041",
+      "revision": "R192",
+      "beforeGreekSha256": "78c6aa4960b85ebd583d4bc6fb0b6696fb05343aa40a39b53880c5efe6f329f3",
+      "afterGreekSha256": "78c6aa4960b85ebd583d4bc6fb0b6696fb05343aa40a39b53880c5efe6f329f3",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-042",
+      "revision": "R192",
+      "beforeGreekSha256": "1e8d2d38e832e59fe39bfdd39bb59635b8ecd26f7c1d6262b17f1eee2a7d389a",
+      "afterGreekSha256": "1e8d2d38e832e59fe39bfdd39bb59635b8ecd26f7c1d6262b17f1eee2a7d389a",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-043",
+      "revision": "R192",
+      "beforeGreekSha256": "526648e1dcf8d865176115e3c9bd1e6014ea6d0719429f435edf8cedd0db79d4",
+      "afterGreekSha256": "1e203e8bd6fb1f165e0dc94d9b79c2524612dbedcbe0abf45e735e3be69f627b",
+      "changed": true,
+      "before": "Μόνο στις πέντε ο Σολμς, στημένος στο πεζοδρόμιο, διέκρινε μια κυρία τυλιγμένη σε πυκνό βέλο, της οποίας το παρουσιαστικό τού φάνηκε ύποπτο. Μέσα από τη βιτρίνα μπόρεσε να τη δει να αποθέτει στον πάγκο ένα παλιό κόσμημα στολισμένο με γρανάτες.",
+      "after": "Μόνο στις πέντε ο Σολμς, στημένος στο πεζοδρόμιο, διέκρινε μια κυρία με πυκνό βέλο στο πρόσωπο, της οποίας το παρουσιαστικό τού φάνηκε ύποπτο. Μέσα από τη βιτρίνα μπόρεσε να τη δει να αποθέτει στον πάγκο ένα παλιό κόσμημα στολισμένο με γρανάτες.",
+      "reason": "Voile, consistent with context."
+    },
+    {
+      "id": "chapter-05-044",
+      "revision": "R192",
+      "beforeGreekSha256": "dce9a4d30c147aa92107d418fa97f37fa9de5807adec80f7fd846207a7c9384e",
+      "afterGreekSha256": "dce9a4d30c147aa92107d418fa97f37fa9de5807adec80f7fd846207a7c9384e",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-045",
+      "revision": "R192",
+      "beforeGreekSha256": "b655bd403513a76b7f9b2a86e2392838a22cce799d1e022e8385fbfa7d0ffd28",
+      "afterGreekSha256": "b655bd403513a76b7f9b2a86e2392838a22cce799d1e022e8385fbfa7d0ffd28",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-046",
+      "revision": "R192",
+      "beforeGreekSha256": "30a7ea24adaef4e3b749d94b72b220712c9cd752d59b99723009c29b8be5afbd",
+      "afterGreekSha256": "0e93d3226ecd8484fb34d64eb62cc89ee321692b7565543af192a90bda45f94f",
+      "changed": true,
+      "before": "Την είδε επίσης να πλησιάζει το τζάκι και να πατά το κουμπί ενός ηλεκτρικού κουδουνιού. Και το μισό από το πλαίσιο που εκτεινόταν στα δεξιά του τζακιού κινήθηκε, γλίστρησε στο ίδιο επίπεδο με τον τοίχο και χώθηκε στο πάχος του διπλανού πλαισίου.",
+      "after": "Την είδε επίσης να πλησιάζει το τζάκι και να πατά το κουμπί ενός ηλεκτρικού κουδουνιού. Και το μισό από το φύλλο της ξύλινης επένδυσης που εκτεινόταν στα δεξιά του τζακιού κινήθηκε, γλίστρησε στο ίδιο επίπεδο με τον τοίχο και χώθηκε στο πάχος του διπλανού φύλλου.",
+      "reason": "Panneau refers to wall panel."
+    },
+    {
+      "id": "chapter-05-047",
+      "revision": "R192",
+      "beforeGreekSha256": "4369c89b6f83bf9634898e05e7b9b6ed0266a127fcb872d0c699c96003d26780",
+      "afterGreekSha256": "4369c89b6f83bf9634898e05e7b9b6ed0266a127fcb872d0c699c96003d26780",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-048",
+      "revision": "R192",
+      "beforeGreekSha256": "e87d47e68a87ca2b5827a03677c7ff6095c168bd6809f0a8d02e81c0a7101d0d",
+      "afterGreekSha256": "e87d47e68a87ca2b5827a03677c7ff6095c168bd6809f0a8d02e81c0a7101d0d",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-049",
+      "revision": "R192",
+      "beforeGreekSha256": "03d67da6a4afaf3cc8a0676eae9310e458d36a47c41158344ab4d88f91dfb556",
+      "afterGreekSha256": "03d67da6a4afaf3cc8a0676eae9310e458d36a47c41158344ab4d88f91dfb556",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-050",
+      "revision": "R193",
+      "beforeGreekSha256": "a31151809d74fc4704be3b2a658b8cc39ecc1d848814d430967f027c9630840c",
+      "afterGreekSha256": "a31151809d74fc4704be3b2a658b8cc39ecc1d848814d430967f027c9630840c",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-051",
+      "revision": "R193",
+      "beforeGreekSha256": "25d14a05b8e531f02fd8e0ea3d925dc8cd671f28ae65c356d53571c2696b16e6",
+      "afterGreekSha256": "25d14a05b8e531f02fd8e0ea3d925dc8cd671f28ae65c356d53571c2696b16e6",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-052",
+      "revision": "R193",
+      "beforeGreekSha256": "1b42b2131e35ce1544852e0aad581b2e744e4d933308708639af5c031c0de1f0",
+      "afterGreekSha256": "1b42b2131e35ce1544852e0aad581b2e744e4d933308708639af5c031c0de1f0",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-054",
+      "revision": "R193",
+      "beforeGreekSha256": "ba937ecf4209e2a69626b5c15d180869a4c38fa390802c085e5a65afbb2b3781",
+      "afterGreekSha256": "ba937ecf4209e2a69626b5c15d180869a4c38fa390802c085e5a65afbb2b3781",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-055",
+      "revision": "R193",
+      "beforeGreekSha256": "b150e60ea414c34280037c1671d792bdbd7c780ddebd3491985263b066a04be5",
+      "afterGreekSha256": "8b867c777fef75b1bdc61458ff86f48672a29e068d9a87987304c75f645cc2a3",
+      "changed": true,
+      "before": "— Μα βέβαια, ανάθεμα, σκέφτηκε, δεν είμαι παρά ένας ασυγχώρητος γάιδαρος. Επειδή η φίλη του Λουπέν είναι ξανθιά και η Κλοτίλντ μελαχρινή, δεν σκέφτηκα να συσχετίσω τις δυο γυναίκες! Λες και η Ξανθή Κυρία μπορούσε να παραμείνει ξανθιά ύστερα από τη δολοφονία του βαρόνου και την κλοπή του διαμαντιού!",
+      "after": "— Μα βέβαια, ανάθεμα, σκέφτηκε, δεν είμαι παρά ένας σκέτος γάιδαρος. Επειδή η φίλη του Λουπέν είναι ξανθιά και η Κλοτίλντ μελαχρινή, δεν σκέφτηκα να συσχετίσω τις δυο γυναίκες! Λες και η Ξανθή Κυρία μπορούσε να παραμείνει ξανθιά ύστερα από τη δολοφονία του βαρόνου και την κλοπή του διαμαντιού!",
+      "reason": "Âne bâté is an emphatic insult, not unforgivable."
+    },
+    {
+      "id": "chapter-05-056",
+      "revision": "R193",
+      "beforeGreekSha256": "e1a0796bc2726040bd2857b794e84e20346cd6e74fb998596f7da5279c1e119f",
+      "afterGreekSha256": "ac62928e87ed3b68192b379d981a69d046a2aa5f27f9c409169988ea80af1f63",
+      "changed": true,
+      "before": "Ο Σολμς έβλεπε ένα μέρος του δωματίου, ενός κομψού γυναικείου μπουντουάρ, στολισμένου με ανοιχτόχρωμα υφάσματα και πολύτιμα μικροαντικείμενα. Ένα ανάκλιντρο από μαόνι απλωνόταν πάνω σε ένα χαμηλό σκαλοπάτι. Η Κλοτίλντ είχε καθίσει εκεί και έμενε ακίνητη, με το κεφάλι ανάμεσα στα χέρια της. Ύστερα από λίγο κατάλαβε πως έκλαιγε. Μεγάλα δάκρυα κυλούσαν στα χλωμά μάγουλά της, γλιστρούσαν προς το στόμα της, έπεφταν σταγόνα σταγόνα στο βελούδο του κορσάζ της. Και άλλα δάκρυα τα ακολουθούσαν αδιάκοπα, σαν να ανάβλυζαν από ανεξάντλητη πηγή. Και δεν υπήρχε θλιβερότερο θέαμα από εκείνη τη σκυθρωπή και παραιτημένη απελπισία που εκφραζόταν με την αργή ροή των δακρύων.",
+      "after": "Ο Σολμς έβλεπε ένα μέρος του δωματίου, ενός κομψού γυναικείου μπουντουάρ, στολισμένου με ανοιχτόχρωμα υφάσματα και πολύτιμα μικροαντικείμενα. Ένα ανάκλιντρο από μαόνι απλωνόταν πάνω σε ένα χαμηλό σκαλοπάτι. Η Κλοτίλντ είχε καθίσει εκεί και έμενε ακίνητη, με το κεφάλι ανάμεσα στα χέρια της. Ύστερα από λίγο κατάλαβε πως έκλαιγε. Μεγάλα δάκρυα κυλούσαν στα χλωμά μάγουλά της, γλιστρούσαν προς το στόμα της, έπεφταν σταγόνα σταγόνα στο βελούδο του μπούστου του φορέματός της. Και άλλα δάκρυα τα ακολουθούσαν αδιάκοπα, σαν να ανάβλυζαν από ανεξάντλητη πηγή. Και δεν υπήρχε θλιβερότερο θέαμα από εκείνη τη σκυθρωπή και παραιτημένη απελπισία που εκφραζόταν με την αργή ροή των δακρύων.",
+      "reason": "Corsage, historical garment."
+    },
+    {
+      "id": "chapter-05-057",
+      "revision": "R193",
+      "beforeGreekSha256": "886dc3e27dcd5e81148946d46d62cb4bf0eca339fcfe182ebe14a92c1733a2f0",
+      "afterGreekSha256": "886dc3e27dcd5e81148946d46d62cb4bf0eca339fcfe182ebe14a92c1733a2f0",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-058",
+      "revision": "R193",
+      "beforeGreekSha256": "0143edffa38ba5cd913d4b752efa0c2a61c82c66a4f0e71090c1fc62bad0726d",
+      "afterGreekSha256": "0143edffa38ba5cd913d4b752efa0c2a61c82c66a4f0e71090c1fc62bad0726d",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-059",
+      "revision": "R193",
+      "beforeGreekSha256": "bc8c81bf163e7e04975684eec59ed3687c0a8e16189483a7c5ef402633bef6c1",
+      "afterGreekSha256": "bc8c81bf163e7e04975684eec59ed3687c0a8e16189483a7c5ef402633bef6c1",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-060",
+      "revision": "R193",
+      "beforeGreekSha256": "17df587acfddee58013fe8e64d59301787df93d813cdadaa279774ba04702aef",
+      "afterGreekSha256": "17df587acfddee58013fe8e64d59301787df93d813cdadaa279774ba04702aef",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-061",
+      "revision": "R193",
+      "beforeGreekSha256": "7f80e32a5f5868f3b443535c340f879b16b3793ed37074a11639da84a49d444e",
+      "afterGreekSha256": "7f80e32a5f5868f3b443535c340f879b16b3793ed37074a11639da84a49d444e",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-062",
+      "revision": "R193",
+      "beforeGreekSha256": "1acbb854e1bae4229be59a3fc2197bf58afee648e3dbe17e2c004de3ae31f865",
+      "afterGreekSha256": "1acbb854e1bae4229be59a3fc2197bf58afee648e3dbe17e2c004de3ae31f865",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-063",
+      "revision": "R193",
+      "beforeGreekSha256": "9248986adb039c38be0ee019926c0c3c618627ee2cd561a49b8663c4d07753ae",
+      "afterGreekSha256": "9248986adb039c38be0ee019926c0c3c618627ee2cd561a49b8663c4d07753ae",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-064",
+      "revision": "R193",
+      "beforeGreekSha256": "bfac60cf7bee0a02d979cfd56d0b630ae9f9b57eef97c0eb5fa3c91d11859830",
+      "afterGreekSha256": "bfac60cf7bee0a02d979cfd56d0b630ae9f9b57eef97c0eb5fa3c91d11859830",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-065",
+      "revision": "R193",
+      "beforeGreekSha256": "871372ddef7ac40e55c4053535e04bacb5320b6864887b86d30f2c5d5ba0ad43",
+      "afterGreekSha256": "902df98e678180a034499fd78cfd8f06a03c2d976249d11c5f5524c005920e9d",
+      "changed": true,
+      "before": "— Όσο αυτά τα χέρια θα είναι δικά μου, θα είμαι θλιμμένη, Μαξίμ.",
+      "after": "— Όσο αυτά τα χέρια είναι δικά μου, θα είμαι θλιμμένη, Μαξίμ.",
+      "reason": "Natural Greek future condition."
+    },
+    {
+      "id": "chapter-05-066",
+      "revision": "R193",
+      "beforeGreekSha256": "336e7eb525438c58488396cb9d1657b56435f3c9c6c476fda64770d7ec2ede25",
+      "afterGreekSha256": "336e7eb525438c58488396cb9d1657b56435f3c9c6c476fda64770d7ec2ede25",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-067",
+      "revision": "R193",
+      "beforeGreekSha256": "a6e2dfcea1f48374e6020b0fef871c2b29dafecb898213160467e695d868eea2",
+      "afterGreekSha256": "a6e2dfcea1f48374e6020b0fef871c2b29dafecb898213160467e695d868eea2",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-068",
+      "revision": "R193",
+      "beforeGreekSha256": "90b3d0db8c375bf73d41380b170680c17f0bf3f020a0f354d4d200d630009811",
+      "afterGreekSha256": "90b3d0db8c375bf73d41380b170680c17f0bf3f020a0f354d4d200d630009811",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-069",
+      "revision": "R193",
+      "beforeGreekSha256": "cce4564fdde984dd04130944a3d0552c3288eefbef95323be596bfe0a7263429",
+      "afterGreekSha256": "cce4564fdde984dd04130944a3d0552c3288eefbef95323be596bfe0a7263429",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-070",
+      "revision": "R193",
+      "beforeGreekSha256": "e55df3baef81ccb9bca8bc219b77a4772cf73cf02a3f567ff0ae66ded5ba2a0c",
+      "afterGreekSha256": "e55df3baef81ccb9bca8bc219b77a4772cf73cf02a3f567ff0ae66ded5ba2a0c",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-071",
+      "revision": "R193",
+      "beforeGreekSha256": "b6f18a69fa4158b162a0e704378c226115a3ac52e29a1df0f956003232b0d6c2",
+      "afterGreekSha256": "77f116862675e9376181aaed79780f3a8872fa6622d33948674541c609db5830",
+      "changed": true,
+      "before": "— Πρέπει να με αγαπάτε, Μαξίμ, πρέπει, γιατί καμιά γυναίκα δεν θα σας αγαπήσει όπως εγώ. Για να σας ευχαριστήσω, έπραξα και εξακολουθώ να πράττω, όχι σύμφωνα με τις διαταγές σας, αλλά σύμφωνα με τις κρυφές επιθυμίες σας. Διαπράττω πράξεις εναντίον των οποίων εξεγείρονται όλα μου τα ένστικτα και ολόκληρη η συνείδησή μου, μα δεν μπορώ να αντισταθώ… Ό,τι κάνω, το κάνω μηχανικά, επειδή σας είναι χρήσιμο και επειδή το θέλετε… και είμαι έτοιμη να ξαναρχίσω αύριο… και πάντα.",
+      "after": "— Πρέπει να με αγαπάτε, Μαξίμ, πρέπει, γιατί καμιά γυναίκα δεν θα σας αγαπήσει όπως εγώ. Για να σας αρέσω, έπραξα και εξακολουθώ να πράττω, όχι σύμφωνα με τις διαταγές σας, αλλά σύμφωνα με τις κρυφές επιθυμίες σας. Κάνω πράξεις εναντίον των οποίων εξεγείρονται όλα μου τα ένστικτα και ολόκληρη η συνείδησή μου, μα δεν μπορώ να αντισταθώ… Ό,τι κάνω, το κάνω μηχανικά, επειδή σας είναι χρήσιμο και επειδή το θέλετε… και είμαι έτοιμη να ξαναρχίσω αύριο… και πάντα.",
+      "reason": "Pour vous plaire; avoid repetition."
+    },
+    {
+      "id": "chapter-05-072",
+      "revision": "R193",
+      "beforeGreekSha256": "d9962f43b471ea76a63b2c146c9af82a7c76932e00be8ba5603aed89453405a7",
+      "afterGreekSha256": "d9962f43b471ea76a63b2c146c9af82a7c76932e00be8ba5603aed89453405a7",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-073",
+      "revision": "R193",
+      "beforeGreekSha256": "4df26107df767e596277647b4f37c072f831a455e3904971ec6eb82ef65c6c5c",
+      "afterGreekSha256": "4df26107df767e596277647b4f37c072f831a455e3904971ec6eb82ef65c6c5c",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-074",
+      "revision": "R193",
+      "beforeGreekSha256": "a2960f72b9f5d6af8004c1688d194a9316a2c68e0334eb6f87b572b437794977",
+      "afterGreekSha256": "a2960f72b9f5d6af8004c1688d194a9316a2c68e0334eb6f87b572b437794977",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-075",
+      "revision": "R193",
+      "beforeGreekSha256": "cc82830adf8b93a9912c5070aa8e39db22faa320595474c9f1af429c983ee880",
+      "afterGreekSha256": "cc82830adf8b93a9912c5070aa8e39db22faa320595474c9f1af429c983ee880",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-076",
+      "revision": "R193",
+      "beforeGreekSha256": "15be8db6a32f66a96a68ee0a110f1a14915aec45761e5ff92edcc2de465fb686",
+      "afterGreekSha256": "15be8db6a32f66a96a68ee0a110f1a14915aec45761e5ff92edcc2de465fb686",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-077",
+      "revision": "R193",
+      "beforeGreekSha256": "2196735e3165403452b47fb8cf440ad2284a0f5504f38852d278b0b4a5197165",
+      "afterGreekSha256": "2196735e3165403452b47fb8cf440ad2284a0f5504f38852d278b0b4a5197165",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-078",
+      "revision": "R193",
+      "beforeGreekSha256": "08a5300b0e9d99815784fa6d037c290c0dd9c2008430343d3c2797623268fb3e",
+      "afterGreekSha256": "08a5300b0e9d99815784fa6d037c290c0dd9c2008430343d3c2797623268fb3e",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-079",
+      "revision": "R193",
+      "beforeGreekSha256": "35fe6604ac21bbf0c9d33f048f7a3ee88df85d4ce257303beb567b1da1b14ee4",
+      "afterGreekSha256": "35fe6604ac21bbf0c9d33f048f7a3ee88df85d4ce257303beb567b1da1b14ee4",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-080",
+      "revision": "R193",
+      "beforeGreekSha256": "7da8f30dcbb8942f3df0ec2030948bd74d120c85fe57cce4887d255b2ae1bcf2",
+      "afterGreekSha256": "7da8f30dcbb8942f3df0ec2030948bd74d120c85fe57cce4887d255b2ae1bcf2",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-081",
+      "revision": "R193",
+      "beforeGreekSha256": "feacc4c886c43df7b0a7f61bbdcaabd1cf755435f1e81e9eccf2dd5d3629cec7",
+      "afterGreekSha256": "c355598f5de7db2aa5238467635174fd6057e60971efa5b70758d11db722551c",
+      "changed": true,
+      "before": "Εκείνη ταράχτηκε αμέσως.",
+      "after": "Εκείνη πανικοβλήθηκε αμέσως.",
+      "reason": "S'affola."
+    },
+    {
+      "id": "chapter-05-082",
+      "revision": "R193",
+      "beforeGreekSha256": "0af7ff09c1170041f9324e1d4354680f5e3d05a5879cfe71edea12e499fcde61",
+      "afterGreekSha256": "0af7ff09c1170041f9324e1d4354680f5e3d05a5879cfe71edea12e499fcde61",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-083",
+      "revision": "R193",
+      "beforeGreekSha256": "f055098f2bd08f83b7600d4fc006ee3a35c6f99ff30a10603b593d5d9fccf9d3",
+      "afterGreekSha256": "f055098f2bd08f83b7600d4fc006ee3a35c6f99ff30a10603b593d5d9fccf9d3",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-084",
+      "revision": "R193",
+      "beforeGreekSha256": "021df4d3a6c9225fe4babb7396e7783a383f23aaab4b31b291ffc2ecfb64cd87",
+      "afterGreekSha256": "021df4d3a6c9225fe4babb7396e7783a383f23aaab4b31b291ffc2ecfb64cd87",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-085",
+      "revision": "R193",
+      "beforeGreekSha256": "3fda94722d08703ddecde996fd67dc59aafb71f6f349429dd603aed828004ff6",
+      "afterGreekSha256": "3fda94722d08703ddecde996fd67dc59aafb71f6f349429dd603aed828004ff6",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-086",
+      "revision": "R193",
+      "beforeGreekSha256": "63bc26927f1955593d2b688e6c699e753ab00c5de77c843a29165e2888ad5d1b",
+      "afterGreekSha256": "63bc26927f1955593d2b688e6c699e753ab00c5de77c843a29165e2888ad5d1b",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-087",
+      "revision": "R193",
+      "beforeGreekSha256": "1ff1216d5ff19e75a6e8347e8d123737c02391f67277fcf7e256678f9aef5c48",
+      "afterGreekSha256": "d1b2b345576cb34675180ffcab85c3f6961185efcc156d87838a48a88e9380a1",
+      "changed": true,
+      "before": "— Ναι. Αυτός έβαλε τον Γκανιμάρ να επέμβει στην υπόθεση του Ουγγρικού Εστιατορίου. Αυτός τοποθέτησε απόψε τους δύο αστυνομικούς στην οδό Σαλγκρέν. Έχω την απόδειξη. Ο Γκανιμάρ έψαξε σήμερα το πρωί το σπίτι και ο Σολμς τον συνόδευε. Επιπλέον…",
+      "after": "— Ναι. Αυτός έβαλε τον Γκανιμάρ να επέμβει στην υπόθεση του Ουγγρικού Εστιατορίου. Αυτός τοποθέτησε χθες τη νύχτα τους δύο αστυνομικούς στην οδό Σαλγκρέν. Έχω την απόδειξη. Ο Γκανιμάρ έψαξε σήμερα το πρωί το σπίτι και ο Σολμς τον συνόδευε. Επιπλέον…",
+      "reason": "Cette nuit is past here."
+    },
+    {
+      "id": "chapter-05-088",
+      "revision": "R193",
+      "beforeGreekSha256": "594fe968a4f3a846930ecb54f9138c54897803e2701f32367b1596a33bed5efc",
+      "afterGreekSha256": "594fe968a4f3a846930ecb54f9138c54897803e2701f32367b1596a33bed5efc",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-089",
+      "revision": "R193",
+      "beforeGreekSha256": "cfc94913336c47e1f63480e5361bf116fddd06f56a29be8800af9394f07f3fc9",
+      "afterGreekSha256": "cfc94913336c47e1f63480e5361bf116fddd06f56a29be8800af9394f07f3fc9",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-090",
+      "revision": "R193",
+      "beforeGreekSha256": "963407ced5a0225f0109e4c48b89262dad15c2a7a4c844bb556cf39e7ea12237",
+      "afterGreekSha256": "963407ced5a0225f0109e4c48b89262dad15c2a7a4c844bb556cf39e7ea12237",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-091",
+      "revision": "R193",
+      "beforeGreekSha256": "6c78d9805dcfbdc8443874256db2ca53594af8d5c25fc2b6297bbb86ef4da532",
+      "afterGreekSha256": "6c78d9805dcfbdc8443874256db2ca53594af8d5c25fc2b6297bbb86ef4da532",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-092",
+      "revision": "R193",
+      "beforeGreekSha256": "408278e2a3f94035cad5639f7746a6f0132495279125300dcb249f0039563036",
+      "afterGreekSha256": "408278e2a3f94035cad5639f7746a6f0132495279125300dcb249f0039563036",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-093",
+      "revision": "R193",
+      "beforeGreekSha256": "782c7e7a948df8980a2e0b1d53e9774c635d08b5619abbd0ae42608e33c2c1c3",
+      "afterGreekSha256": "782c7e7a948df8980a2e0b1d53e9774c635d08b5619abbd0ae42608e33c2c1c3",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-094",
+      "revision": "R193",
+      "beforeGreekSha256": "99aab6dc60bd85d737726f3494b4e2a22dcbc05cfc364511ed23d14a3d5b7420",
+      "afterGreekSha256": "99aab6dc60bd85d737726f3494b4e2a22dcbc05cfc364511ed23d14a3d5b7420",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-095",
+      "revision": "R193",
+      "beforeGreekSha256": "f64fc6a412ed56ae926e435a06e1c614adf2f66f1aefc319f5599464f272e751",
+      "afterGreekSha256": "f64fc6a412ed56ae926e435a06e1c614adf2f66f1aefc319f5599464f272e751",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-096",
+      "revision": "R193",
+      "beforeGreekSha256": "1f6687654ae6551e60a80e5515d29e6b1595ceacc70d23b6123fb2afc771c44d",
+      "afterGreekSha256": "1f6687654ae6551e60a80e5515d29e6b1595ceacc70d23b6123fb2afc771c44d",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-097",
+      "revision": "R193",
+      "beforeGreekSha256": "8b192cdea46b8852ce1db39c374a0eb719402dbfe20a5cf0103682b70c5e6044",
+      "afterGreekSha256": "8b192cdea46b8852ce1db39c374a0eb719402dbfe20a5cf0103682b70c5e6044",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-098",
+      "revision": "R193",
+      "beforeGreekSha256": "c025e09f48541ff109fd1b264e5ac24fc030292e2688a00ad280586dfab83301",
+      "afterGreekSha256": "c025e09f48541ff109fd1b264e5ac24fc030292e2688a00ad280586dfab83301",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-099",
+      "revision": "R193",
+      "beforeGreekSha256": "da4f5b7279b8f1b826edf202531b24cd118f67d367a02473d1d318da7dd8e616",
+      "afterGreekSha256": "073ad081801da6536775f62434e198a3cc4fcc798ead31470f2d5e12866d30ba",
+      "changed": true,
+      "before": "— Άκρα προσοχή, Κλοτίλντ. Εδώ και πολύ καιρό έχω αποφασίσει να αλλάξω την εγκατάστασή μου και να τη μεταφέρω εκεί πέρα, στο απαραβίαστο καταφύγιο που γνωρίζετε. Η επέμβαση του Σολμς επισπεύδει τα πράγματα. Όταν ένας άνθρωπος σαν αυτόν βρίσκεται πάνω σε ένα ίχνος, πρέπει να θεωρεί κανείς δεδομένο πως μοιραία θα φτάσει στο τέλος του. Έχω λοιπόν ετοιμάσει τα πάντα. Μεθαύριο, την Τετάρτη, θα γίνει η μετακόμιση. Το μεσημέρι θα έχει τελειώσει. Στις δύο θα μπορώ κι εγώ να φύγω, αφού εξαφανίσω τα τελευταία ίχνη της εγκατάστασής μας, πράγμα που δεν είναι καθόλου εύκολο. Μέχρι τότε…",
+      "after": "— Άκρα προσοχή, Κλοτίλντ. Εδώ και πολύ καιρό έχω αποφασίσει να αλλάξω το μέρος όπου είμαι εγκατεστημένος και να μεταφέρω τα πάντα εκεί πέρα, στο απαραβίαστο καταφύγιο που γνωρίζετε. Η επέμβαση του Σολμς επισπεύδει τα πράγματα. Όταν ένας άνθρωπος σαν αυτόν βρίσκεται πάνω σε ένα ίχνος, πρέπει να θεωρεί κανείς δεδομένο πως μοιραία θα φτάσει στο τέλος του. Έχω λοιπόν ετοιμάσει τα πάντα. Μεθαύριο, την Τετάρτη, θα γίνει η μετακόμιση. Το μεσημέρι θα έχει τελειώσει. Στις δύο θα μπορώ κι εγώ να φύγω, αφού εξαφανίσω τα τελευταία ίχνη της εγκατάστασής μας, πράγμα που δεν είναι καθόλου εύκολο. Μέχρι τότε…",
+      "reason": "Changer mon installation, moving quarters."
+    },
+    {
+      "id": "chapter-05-100",
+      "revision": "R193",
+      "beforeGreekSha256": "20201c594244a00281f54ff44e36f53f2bb79cbf5c51362d34e0610616e871c7",
+      "afterGreekSha256": "20201c594244a00281f54ff44e36f53f2bb79cbf5c51362d34e0610616e871c7",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-101",
+      "revision": "R193",
+      "beforeGreekSha256": "5132cde0d17e02e0222a890d011c9d7d58a2408bc589703e7f3248d4d6d90900",
+      "afterGreekSha256": "5132cde0d17e02e0222a890d011c9d7d58a2408bc589703e7f3248d4d6d90900",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-102",
+      "revision": "R193",
+      "beforeGreekSha256": "dbe97cf3c435fd9de6be1a94672d6d3e7f96838c3b113a9c8cbc682b0911b5a3",
+      "afterGreekSha256": "dbe97cf3c435fd9de6be1a94672d6d3e7f96838c3b113a9c8cbc682b0911b5a3",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-103",
+      "revision": "R193",
+      "beforeGreekSha256": "d2a4aca4427a987c3d2755a884c1f93afbf69f6f793d5fdda9336fa2125b786e",
+      "afterGreekSha256": "c99226bd950f1b6a1ea3a9904f5c7ab9243ee0464e427f5c2562b415df91ed41",
+      "changed": true,
+      "before": "— Με αυτόν όλα είναι δυνατά και δεν τον εμπιστεύομαι. Χθες, όταν λίγο έλειψε να με πιάσει επ' αυτοφώρω ο πατέρας σας, είχα έρθει να ψάξω το ερμάριο που περιέχει τα παλιά μητρώα του κυρίου Ντεστάνζ. Εκεί υπάρχει κίνδυνος. Υπάρχει παντού. Μαντεύω τον εχθρό που περιφέρεται στη σκιά και πλησιάζει ολοένα περισσότερο. Νιώθω πως μας παρακολουθεί… πως απλώνει τα δίχτυα του γύρω μας. Είναι μία από εκείνες τις διαισθήσεις που δεν με απατούν ποτέ.",
+      "after": "— Με αυτόν όλα είναι δυνατά και είμαι επιφυλακτικός απέναντί του. Χθες, όταν λίγο έλειψε να με πιάσει επ' αυτοφώρω ο πατέρας σας, είχα έρθει να ψάξω το ερμάριο που περιέχει τα παλιά μητρώα του κυρίου Ντεστάνζ. Εκεί υπάρχει κίνδυνος. Υπάρχει παντού. Μαντεύω τον εχθρό που περιφέρεται στη σκιά και πλησιάζει ολοένα περισσότερο. Νιώθω πως μας παρακολουθεί… πως απλώνει τα δίχτυα του γύρω μας. Είναι μία από εκείνες τις διαισθήσεις που δεν με απατούν ποτέ.",
+      "reason": "Je me méfie, caution not trust relationship."
+    },
+    {
+      "id": "chapter-05-104",
+      "revision": "R193",
+      "beforeGreekSha256": "70e8d243895ab873258937bfc3003333c743369d556c67a4dd01c7cdf13884e5",
+      "afterGreekSha256": "70e8d243895ab873258937bfc3003333c743369d556c67a4dd01c7cdf13884e5",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-105",
+      "revision": "R193",
+      "beforeGreekSha256": "97a911d524897c78391ac1b0aa51b09d1a9a6da949c842c0392514cd07833410",
+      "afterGreekSha256": "97a911d524897c78391ac1b0aa51b09d1a9a6da949c842c0392514cd07833410",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-106",
+      "revision": "R193",
+      "beforeGreekSha256": "0846d342e13ae20ca660a8f97983dc2f1b579d6c8fcb8a19f67e0be8cfa017d6",
+      "afterGreekSha256": "0846d342e13ae20ca660a8f97983dc2f1b579d6c8fcb8a19f67e0be8cfa017d6",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-107",
+      "revision": "R193",
+      "beforeGreekSha256": "aadf9436ee15e24ee33198995f414aed604b0ea0bb9f59b5b71d72e1007ad58d",
+      "afterGreekSha256": "aa475a01bfbb301aa74def678f11bad5fb4c493511fb4ca1ae77c6beb00f1f2d",
+      "changed": true,
+      "before": "— Τέλεια! Θαυμάσια! μουρμούρισε, τα καταλαβαίνω όλα. Το μπουντουάρ της Κλοτίλντ, δηλαδή της Ξανθής Κυρίας, επικοινωνεί με ένα από τα διαμερίσματα του διπλανού σπιτιού, και το διπλανό σπίτι έχει την έξοδό του όχι στην πλατεία Μαλζέρμπ, αλλά σε έναν παρακείμενο δρόμο, στην οδό Μονσανέν, αν θυμάμαι καλά… Υπέροχα! Και εξηγώ πώς η Κλοτίλντ Ντεστάνζ πηγαίνει να συναντήσει τον αγαπημένο της, διατηρώντας τη φήμη μιας γυναίκας που δεν βγαίνει ποτέ. Και εξηγώ επίσης πώς ο Αρσέν Λουπέν ξεπρόβαλε χθες βράδυ δίπλα μου στον εξώστη: πρέπει να υπάρχει άλλη δίοδος ανάμεσα στο γειτονικό διαμέρισμα και αυτή τη βιβλιοθήκη…",
+      "after": "— Τέλεια! Θαυμάσια! μουρμούρισε, τα καταλαβαίνω όλα. Το μπουντουάρ της Κλοτίλντ, δηλαδή της Ξανθής Κυρίας, επικοινωνεί με ένα από τα διαμερίσματα του διπλανού σπιτιού, και το διπλανό σπίτι έχει την έξοδό του όχι στην πλατεία Μαλζέρμπ, αλλά σε έναν παρακείμενο δρόμο, στην οδό Μονσανέν, αν θυμάμαι καλά… Υπέροχα! Και καταλαβαίνω πώς η Κλοτίλντ Ντεστάνζ πηγαίνει να συναντήσει τον αγαπημένο της, διατηρώντας τη φήμη μιας γυναίκας που δεν βγαίνει ποτέ. Και καταλαβαίνω επίσης πώς ο Αρσέν Λουπέν ξεπρόβαλε χθες βράδυ δίπλα μου στον εξώστη: πρέπει να υπάρχει άλλη δίοδος ανάμεσα στο γειτονικό διαμέρισμα και αυτή τη βιβλιοθήκη…",
+      "reason": "Je m'explique means understand/explain to oneself."
+    },
+    {
+      "id": "chapter-05-108",
+      "revision": "R193",
+      "beforeGreekSha256": "ca30b14d6fd0eb1db0707de00f9d49584d73f058488fb6b16a386cb8216bba55",
+      "afterGreekSha256": "ca30b14d6fd0eb1db0707de00f9d49584d73f058488fb6b16a386cb8216bba55",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-109",
+      "revision": "R193",
+      "beforeGreekSha256": "82fb21624ac63e7c060ce5c4d3feb9f394466154db3ea8e99a0ced907a1f1f52",
+      "afterGreekSha256": "82fb21624ac63e7c060ce5c4d3feb9f394466154db3ea8e99a0ced907a1f1f52",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-110",
+      "revision": "R193",
+      "beforeGreekSha256": "d9ff8c1cff7360a492052c91e127a2b632f6a68b59e438e4fd93da00efc3b185",
+      "afterGreekSha256": "b8bccfa3d5424bfa1e335d925bfcc75b081a1d6d9d855000395ae42ffcb3472d",
+      "changed": true,
+      "before": "Ο Σολμς ανέβηκε στον εξώστη και κρύφτηκε πίσω από τα υφάσματα του κιγκλιδώματος. Έμεινε εκεί ως το τέλος της βραδιάς. Ένας υπηρέτης ήρθε να σβήσει τα ηλεκτρικά φώτα. Μία ώρα αργότερα ο Άγγλος ενεργοποίησε ένα ελατήριο του φακού του και κατευθύνθηκε προς το ερμάριο.",
+      "after": "Ο Σολμς ανέβηκε στον εξώστη και κρύφτηκε πίσω από τα υφάσματα του κιγκλιδώματος. Έμεινε εκεί ως το τέλος της βραδιάς. Ένας υπηρέτης ήρθε να σβήσει τα ηλεκτρικά φώτα. Μία ώρα αργότερα ο Άγγλος έθεσε σε λειτουργία το ελατήριο του φανού του και κατευθύνθηκε προς το ερμάριο.",
+      "reason": "Lanterne, period lighting."
+    },
+    {
+      "id": "chapter-05-111",
+      "revision": "R193",
+      "beforeGreekSha256": "1dc2c0883c78c9baf26ccc98d87e653ec67bcaa51215077bda2369863a68473a",
+      "afterGreekSha256": "be740378cd02a462843949e4e27dbcaa4f2555abac31577df687a261f6b48189",
+      "changed": true,
+      "before": "Όπως ήξερε, περιείχε τα παλιά χαρτιά του αρχιτέκτονα, φακέλους, προϋπολογισμούς εργασιών, λογιστικά βιβλία. Στο βάθος ήταν τοποθετημένη μια σειρά μητρώων, ταξινομημένων χρονολογικά.",
+      "after": "Όπως ήξερε, περιείχε τα παλιά χαρτιά του αρχιτέκτονα, φακέλους, προϋπολογισμούς εργασιών, λογιστικά βιβλία. Στο βάθος στέκονταν στη σειρά κατάστιχα, ταξινομημένων χρονολογικά.",
+      "reason": "Registres, consistent accounting context."
+    },
+    {
+      "id": "chapter-05-112",
+      "revision": "R193",
+      "beforeGreekSha256": "8ded25b4a24bd92af829b3032f15d411d40b7c0757a4c79f4c67cd6b689f3fdc",
+      "afterGreekSha256": "8ded25b4a24bd92af829b3032f15d411d40b7c0757a4c79f4c67cd6b689f3fdc",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-113",
+      "revision": "R193",
+      "beforeGreekSha256": "c6ae7bdb47c37bf03a2761aad625366e182b84918b3d88e7bd5a8d32b565cd90",
+      "afterGreekSha256": "c6ae7bdb47c37bf03a2761aad625366e182b84918b3d88e7bd5a8d32b565cd90",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-114",
+      "revision": "R193",
+      "beforeGreekSha256": "5714395a551a656f7fb9d58644fad0366db9ec290f033a116626af6181a67356",
+      "afterGreekSha256": "5714395a551a656f7fb9d58644fad0366db9ec290f033a116626af6181a67356",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-115",
+      "revision": "R193",
+      "beforeGreekSha256": "70d4e3611b4661a78ba0f62ba1448bacf24a03ceef541d7e3b01c4aaf22f9231",
+      "afterGreekSha256": "70d4e3611b4661a78ba0f62ba1448bacf24a03ceef541d7e3b01c4aaf22f9231",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-116",
+      "revision": "R193",
+      "beforeGreekSha256": "8052cfb6c913d4e3c0c64a1ff112fe517cf1b407c521b9d564b6ef6fc4392d2b",
+      "afterGreekSha256": "17dbcd88e2d04afddbbaa93a5ccf4935733210e5878b48f1e7c1a5d530b4ee44",
+      "changed": true,
+      "before": "Μόνο το πρωί, στο δεύτερο μισό ενός μητρώου, ανακάλυψε τον περίφημο φάκελο.",
+      "after": "Μόνο το πρωί, στο δεύτερο μισό ενός κατάστιχου, ανακάλυψε τον περίφημο φάκελο.",
+      "reason": "Registre, same context."
+    },
+    {
+      "id": "chapter-05-117",
+      "revision": "R193",
+      "beforeGreekSha256": "2ba7cc765b7f7ee61f457cce35fb9654ca9edf5a4ad07e5804a0dbe9333da1e0",
+      "afterGreekSha256": "2ba7cc765b7f7ee61f457cce35fb9654ca9edf5a4ad07e5804a0dbe9333da1e0",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-118",
+      "revision": "R193",
+      "beforeGreekSha256": "68814b1e93cf3036c1745a47ef831cdab2d1531b65e32ae6931fd0df2329b831",
+      "afterGreekSha256": "68814b1e93cf3036c1745a47ef831cdab2d1531b65e32ae6931fd0df2329b831",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-119",
+      "revision": "R193",
+      "beforeGreekSha256": "6a40a420ec36c84dc90a861578473c856f915fa02d55ef0183a5670a499929f3",
+      "afterGreekSha256": "c2e681b0208fa35a498e2ab717065a688a115fe915af4b283a6d8ef83e44f4a4",
+      "changed": true,
+      "before": "Στο δωμάτιο του ξενοδοχείου του άναψε την πίπα του με τη σοβαρότητα που έδινε σ' αυτή την πράξη και, περιτριγυρισμένος από σύννεφα καπνού, μελέτησε τα συμπεράσματα που μπορούσε να αντλήσει από τον φάκελο M. B. ή, καλύτερα, από τον φάκελο Μαξίμ Μπερμόν, κατά κόσμον Αρσέν Λουπέν.",
+      "after": "Στο δωμάτιο του ξενοδοχείου του άναψε την πίπα του με τη σοβαρότητα που έδινε σ' αυτή την πράξη και, περιτριγυρισμένος από σύννεφα καπνού, μελέτησε τα συμπεράσματα που μπορούσε να αντλήσει από τον φάκελο M. B. ή, καλύτερα, από τον φάκελο Μαξίμ Μπερμόν, γνωστού και ως Αρσέν Λουπέν.",
+      "reason": "Alias, not necessarily secular name."
+    },
+    {
+      "id": "chapter-05-120",
+      "revision": "R193",
+      "beforeGreekSha256": "b4b0809bf3e6f4531729e641e6988d7580eaeb46b58bff3a5c2db1b27b9b7fca",
+      "afterGreekSha256": "b4b0809bf3e6f4531729e641e6988d7580eaeb46b58bff3a5c2db1b27b9b7fca",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-121",
+      "revision": "R193",
+      "beforeGreekSha256": "a2c4472e4652aaa36ccefca31c239f38b2d5b134268429ac03c1920c72a86442",
+      "afterGreekSha256": "1db760d72c6e4d7705ab907ffa76b29ddd9845428e17956c9e7b70305a7e6c9c",
+      "changed": true,
+      "before": "«Κατά πάσα πιθανότητα θα περάσω σήμερα το πρωί από την οδό Περγκολέζ και θα σας παραδώσω ένα πρόσωπο του οποίου η σύλληψη έχει ύψιστη σημασία. Εν πάση περιπτώσει, μείνετε στο σπίτι σας απόψε και αύριο, Τετάρτη, ως το μεσημέρι, και φροντίστε να έχετε καμιά τριανταριά άντρες στη διάθεσή σας…»",
+      "after": "«Κατά πάσα πιθανότητα θα περάσω σήμερα το πρωί από την οδό Περγκολέζ και θα σας παραδώσω ένα πρόσωπο του οποίου η σύλληψη έχει ύψιστη σημασία. Εν πάση περιπτώσει, μείνετε στο σπίτι σας τη νύχτα που έρχεται και αύριο, Τετάρτη, ως το μεσημέρι, και φροντίστε να έχετε καμιά τριανταριά άντρες στη διάθεσή σας…»",
+      "reason": "Future cette nuit."
+    },
+    {
+      "id": "chapter-05-122",
+      "revision": "R193",
+      "beforeGreekSha256": "48487ffb17af4de9907324439a1440386daade36a2766e19f9307f07a2eb04dd",
+      "afterGreekSha256": "8a0610482dcd85492c9eaf68239fa977e76e3902cc85ef22eb1113d7c334cc8d",
+      "changed": true,
+      "before": "Ύστερα διάλεξε στη λεωφόρο ένα αυτοκίνητο ταξί του οποίου ο οδηγός τού άρεσε για την καλόκαρδη, χαρούμενη και όχι ιδιαίτερα έξυπνη φυσιογνωμία του, και ζήτησε να τον οδηγήσει στην πλατεία Μαλζέρμπ, πενήντα βήματα παραπέρα από το μέγαρο Ντεστάνζ.",
+      "after": "Ύστερα διάλεξε στη λεωφόρο ένα αυτοκίνητο ταξί του οποίου ο οδηγός τού άρεσε για την καλοσυνάτη, χαρούμενη και όχι ιδιαίτερα έξυπνη όψη του, και ζήτησε να τον οδηγήσει στην πλατεία Μαλζέρμπ, πενήντα βήματα παραπέρα από το μέγαρο Ντεστάνζ.",
+      "reason": "Bonne figure réjouie."
+    },
+    {
+      "id": "chapter-05-123",
+      "revision": "R193",
+      "beforeGreekSha256": "48799460b22dd32160214ba03edf56c5031deec61a438c37c7f00a095787f6eb",
+      "afterGreekSha256": "48799460b22dd32160214ba03edf56c5031deec61a438c37c7f00a095787f6eb",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-124",
+      "revision": "R193",
+      "beforeGreekSha256": "69c0ce6dced830f01b7ab0837f5a0b370ed933b452bf6d1ebedb8b4c83248ba5",
+      "afterGreekSha256": "69c0ce6dced830f01b7ab0837f5a0b370ed933b452bf6d1ebedb8b4c83248ba5",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-125",
+      "revision": "R193",
+      "beforeGreekSha256": "0a47132be170eab4425bf4fffd65c7c5ccb3f6b3810e8e78d9cb21ca67ae2d3d",
+      "afterGreekSha256": "0a47132be170eab4425bf4fffd65c7c5ccb3f6b3810e8e78d9cb21ca67ae2d3d",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-126",
+      "revision": "R193",
+      "beforeGreekSha256": "8e0f244903c9a3d7be85d6b066a13630d0c4cb8dad600b8779337b422d92e306",
+      "afterGreekSha256": "8e0f244903c9a3d7be85d6b066a13630d0c4cb8dad600b8779337b422d92e306",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-128",
+      "revision": "R193",
+      "beforeGreekSha256": "3cf9afe02d38d3faa7ab8ce6fbc2324a0066cd39214656514414fbbbac641302",
+      "afterGreekSha256": "3cf9afe02d38d3faa7ab8ce6fbc2324a0066cd39214656514414fbbbac641302",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-129",
+      "revision": "R193",
+      "beforeGreekSha256": "34a209c198cefbf522c82232bd98b2046bc5062098ed35095f66643daee65558",
+      "afterGreekSha256": "64f51a713f4c531df92d4646847fa653ea72e6761a9ddcedba3172b592fa512f",
+      "changed": true,
+      "before": "Από τη θέση του ο Σολμς την έβλεπε σκυμμένη πάνω στο τραπέζι, να συλλογίζεται πότε πότε, με την πένα μετέωρη και το πρόσωπο σκεπτικό. Περίμενε και ύστερα, παίρνοντας έναν τόμο, είπε στον κύριο Ντεστάνζ:",
+      "after": "Από τη θέση του ο Σολμς την έβλεπε σκυμμένη πάνω στο τραπέζι, να συλλογίζεται πότε πότε, με την πένα μετέωρη και σκεπτικό πρόσωπο. Περίμενε και ύστερα, παίρνοντας έναν τόμο, είπε στον κύριο Ντεστάνζ:",
+      "reason": "Natural word order."
+    },
+    {
+      "id": "chapter-05-130",
+      "revision": "R193",
+      "beforeGreekSha256": "b2fd03a5d414a686a491692291503d759d4d24d8219d4243b3b061083e680c71",
+      "afterGreekSha256": "b2fd03a5d414a686a491692291503d759d4d24d8219d4243b3b061083e680c71",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-131",
+      "revision": "R193",
+      "beforeGreekSha256": "1a118c8fe2528734003a3a52719e7f7efe5a8ea219d8bce260b9145a1f53b6ad",
+      "afterGreekSha256": "1a118c8fe2528734003a3a52719e7f7efe5a8ea219d8bce260b9145a1f53b6ad",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-132",
+      "revision": "R193",
+      "beforeGreekSha256": "dcb59572d8a8348c21a0f7f4bb1df5a834d44165ca4afd4ea4c54c564ad49328",
+      "afterGreekSha256": "dcb59572d8a8348c21a0f7f4bb1df5a834d44165ca4afd4ea4c54c564ad49328",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-133",
+      "revision": "R193",
+      "beforeGreekSha256": "6c3f595e01efc7a343fc99d0cfa3f5a8d7a4ebf372ab3760f6433c7ffdaae263",
+      "afterGreekSha256": "6c3f595e01efc7a343fc99d0cfa3f5a8d7a4ebf372ab3760f6433c7ffdaae263",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-134",
+      "revision": "R193",
+      "beforeGreekSha256": "f3983dcb100053e4871376e5548670269f2781a62b97eae43a877b9e6a1e4f84",
+      "afterGreekSha256": "f3983dcb100053e4871376e5548670269f2781a62b97eae43a877b9e6a1e4f84",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-135",
+      "revision": "R193",
+      "beforeGreekSha256": "276ff7106b81c2f0a6ff8b678b66283749f102d91c85f394f3e1a7578dd34f10",
+      "afterGreekSha256": "276ff7106b81c2f0a6ff8b678b66283749f102d91c85f394f3e1a7578dd34f10",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-136",
+      "revision": "R193",
+      "beforeGreekSha256": "324bcf7496e24f7bef2efafad9f457073832af3ad9690a2840df9bcd637ba013",
+      "afterGreekSha256": "922dc5ade819389f9d4adc7e29e064bb8f771b3d732e0c2a18a17bf0c4df188d",
+      "changed": true,
+      "before": "Πρόσθεσε λίγες λέξεις στο γράμμα της, το υπέγραψε, σφράγισε τον φάκελο, παραμέρισε τα χαρτιά της, πάτησε το κουδούνι ενός τηλεφώνου, συνδέθηκε με τη μοδίστρα της, την παρακάλεσε να επισπεύσει την ολοκλήρωση ενός ταξιδιωτικού πανωφοριού που χρειαζόταν επειγόντως, και τέλος στράφηκε προς τον Σολμς:",
+      "after": "Πρόσθεσε λίγες λέξεις στο γράμμα της, το υπέγραψε, σφράγισε τον φάκελο, παραμέρισε τα χαρτιά της, πάτησε το κουδούνι ενός τηλεφώνου, συνδέθηκε με τη μοδίστρα της, την παρακάλεσε να τελειώσει γρηγορότερα ένα ταξιδιωτικό πανωφόρι που χρειαζόταν επειγόντως, και τέλος στράφηκε προς τον Σολμς:",
+      "reason": "Hâter l'achèvement."
+    },
+    {
+      "id": "chapter-05-137",
+      "revision": "R193",
+      "beforeGreekSha256": "c6ed4c845876e22c2c250a3f23c9ce101cc0abba74b1e75e8d8db8041432b441",
+      "afterGreekSha256": "c6ed4c845876e22c2c250a3f23c9ce101cc0abba74b1e75e8d8db8041432b441",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-138",
+      "revision": "R193",
+      "beforeGreekSha256": "63588b651d099c64194d41065279844441ab3fd26b53a9f763aa0553ad0c333c",
+      "afterGreekSha256": "63588b651d099c64194d41065279844441ab3fd26b53a9f763aa0553ad0c333c",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-139",
+      "revision": "R193",
+      "beforeGreekSha256": "49d6f3ef18c7453941eca9b60c37788c9dbdbeab61aa37fee770253faa360a5f",
+      "afterGreekSha256": "49d6f3ef18c7453941eca9b60c37788c9dbdbeab61aa37fee770253faa360a5f",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-140",
+      "revision": "R193",
+      "beforeGreekSha256": "136ee3ea8d12920b00b542895ac76012d81095d832dd5287a0e00a310acafd33",
+      "afterGreekSha256": "136ee3ea8d12920b00b542895ac76012d81095d832dd5287a0e00a310acafd33",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-141",
+      "revision": "R193",
+      "beforeGreekSha256": "fe147e012c364f878e30fe50674f5eaf61d7e1eda497a8c6f5fe206eeca106fb",
+      "afterGreekSha256": "fe147e012c364f878e30fe50674f5eaf61d7e1eda497a8c6f5fe206eeca106fb",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-142",
+      "revision": "R193",
+      "beforeGreekSha256": "32c129085ebe14bd9d73a00b1011c2bb85325d6104a788990c4810f30828f8ee",
+      "afterGreekSha256": "32c129085ebe14bd9d73a00b1011c2bb85325d6104a788990c4810f30828f8ee",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-143",
+      "revision": "R193",
+      "beforeGreekSha256": "d8472a5211cdb130ef872ca56b2da9f6726d19cbd515d657df765f1a539f430b",
+      "afterGreekSha256": "d8472a5211cdb130ef872ca56b2da9f6726d19cbd515d657df765f1a539f430b",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-144",
+      "revision": "R193",
+      "beforeGreekSha256": "df0a550f3be5a10ac6b8b5c2433cac4fafc3997392b6662a033f8e9fcbe00f1d",
+      "afterGreekSha256": "df0a550f3be5a10ac6b8b5c2433cac4fafc3997392b6662a033f8e9fcbe00f1d",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-145",
+      "revision": "R193",
+      "beforeGreekSha256": "2139fabeac55c4da4d62929f99669de63d975b51678908b3b692aec28f24e135",
+      "afterGreekSha256": "2139fabeac55c4da4d62929f99669de63d975b51678908b3b692aec28f24e135",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-146",
+      "revision": "R193",
+      "beforeGreekSha256": "b2b643c681039131180ecf1860dc2116748e0bdb87315f79442f04229e879c32",
+      "afterGreekSha256": "b2b643c681039131180ecf1860dc2116748e0bdb87315f79442f04229e879c32",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-147",
+      "revision": "R193",
+      "beforeGreekSha256": "58a992c9e8b980f271ef787760fe879aa72f31c2782f1e578e8bd199c0347626",
+      "afterGreekSha256": "58a992c9e8b980f271ef787760fe879aa72f31c2782f1e578e8bd199c0347626",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-148",
+      "revision": "R193",
+      "beforeGreekSha256": "61c753c93511eb28e2df8d04e4806bac8af1b2aa4bfcb0367cb85cb634275c7c",
+      "afterGreekSha256": "61c753c93511eb28e2df8d04e4806bac8af1b2aa4bfcb0367cb85cb634275c7c",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-149",
+      "revision": "R193",
+      "beforeGreekSha256": "864bd66f9d2b3cb480ad0236e94684661ea3e3cd2d8b54f5f058f0019721411c",
+      "afterGreekSha256": "864bd66f9d2b3cb480ad0236e94684661ea3e3cd2d8b54f5f058f0019721411c",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-150",
+      "revision": "R193",
+      "beforeGreekSha256": "fb8b18f1d46cd7c944e91a7e954bf971c3833b8b0368e5109b0ab7c4d6256190",
+      "afterGreekSha256": "fb8b18f1d46cd7c944e91a7e954bf971c3833b8b0368e5109b0ab7c4d6256190",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-151",
+      "revision": "R193",
+      "beforeGreekSha256": "ec2b3366033acd9b00e8faf77930846d60498332510323a824f672a83cebabf6",
+      "afterGreekSha256": "ec2b3366033acd9b00e8faf77930846d60498332510323a824f672a83cebabf6",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-152",
+      "revision": "R193",
+      "beforeGreekSha256": "ec9c17d7792d5112ea8b5a3285a39921d96ac9fa8a57f80ebd997fe18741bd96",
+      "afterGreekSha256": "ec9c17d7792d5112ea8b5a3285a39921d96ac9fa8a57f80ebd997fe18741bd96",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-153",
+      "revision": "R193",
+      "beforeGreekSha256": "2f84a1262020ce2d6bce77336dcf357567f9ea1710fb4233b9c30487ed5580b1",
+      "afterGreekSha256": "529906f619ddfbd0098786c2e0b2ec8218637a3df2632f79863df1ff511bb408",
+      "changed": true,
+      "before": "— Στο εξής, δεσποινίς: το αληθινό όνομα του κυρίου Μαξίμ Μπερμόν, όπως ξέρετε εξίσου καλά με εμένα, είναι Αρσέν Λουπέν.",
+      "after": "— Στο ότι, δεσποινίς, το αληθινό όνομα του κυρίου Μαξίμ Μπερμόν, όπως ξέρετε εξίσου καλά με εμένα, είναι Αρσέν Λουπέν.",
+      "reason": "En ceci answers the preceding 'in what way'; not from now on."
+    },
+    {
+      "id": "chapter-05-154",
+      "revision": "R193",
+      "beforeGreekSha256": "c01f6b04bd2f47bdf18ed024f79d0e3a9499d3db9efb7ff306a3243bfc8f77e0",
+      "afterGreekSha256": "c01f6b04bd2f47bdf18ed024f79d0e3a9499d3db9efb7ff306a3243bfc8f77e0",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-155",
+      "revision": "R193",
+      "beforeGreekSha256": "af12f66851e6d91a1aea856594f5791d0f0df88bf962b14e44207d6eed2e2bcd",
+      "afterGreekSha256": "af12f66851e6d91a1aea856594f5791d0f0df88bf962b14e44207d6eed2e2bcd",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-156",
+      "revision": "R193",
+      "beforeGreekSha256": "e4d25e074175ec836d1f340bd44d77c56b0aa5bf9cbebc9fca85577e5f35f49f",
+      "afterGreekSha256": "e4d25e074175ec836d1f340bd44d77c56b0aa5bf9cbebc9fca85577e5f35f49f",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-157",
+      "revision": "R193",
+      "beforeGreekSha256": "47601b0b3381ef4e1b41219f0fd8508df4dbbfaae3a6734862b02806d193c6ad",
+      "afterGreekSha256": "50125115da8d2d4819535b6b81ab1831251557d65595aaef2d39485543b5dfc0",
+      "changed": true,
+      "before": "Εκείνη σηκώθηκε και, χωρίς συγκίνηση ή τουλάχιστον με τόσο λίγη συγκίνηση ώστε ο Σολμς εντυπωσιάστηκε από την αυτοκυριαρχία της, δήλωσε:",
+      "after": "Εκείνη σηκώθηκε και, δίχως ταραχή ή τουλάχιστον με τόσο λίγη ταραχή ώστε ο Σολμς εντυπωσιάστηκε από την αυτοκυριαρχία της, δήλωσε:",
+      "reason": "Émotion means visible disturbance here."
+    },
+    {
+      "id": "chapter-05-158",
+      "revision": "R193",
+      "beforeGreekSha256": "0eeece7b615109011f247ae4f28c5610d52159392ee8c4eaaa167c9940efdc9f",
+      "afterGreekSha256": "0eeece7b615109011f247ae4f28c5610d52159392ee8c4eaaa167c9940efdc9f",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-159",
+      "revision": "R193",
+      "beforeGreekSha256": "5e6b4082c5f6fbf3e99796d0fe43f62dbf5412e0d78fe4d1c7e126ab6721cfc5",
+      "afterGreekSha256": "5e6b4082c5f6fbf3e99796d0fe43f62dbf5412e0d78fe4d1c7e126ab6721cfc5",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-160",
+      "revision": "R193",
+      "beforeGreekSha256": "93402b49e971592c7ec697e37c289e39d5a22a4ec53dc931224dc00237f883bd",
+      "afterGreekSha256": "93402b49e971592c7ec697e37c289e39d5a22a4ec53dc931224dc00237f883bd",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-161",
+      "revision": "R193",
+      "beforeGreekSha256": "acb6bcda7abddc40dbd4f79355b90c1de7283a08c47f3962c4ced3beea0ef2b6",
+      "afterGreekSha256": "acb6bcda7abddc40dbd4f79355b90c1de7283a08c47f3962c4ced3beea0ef2b6",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-162",
+      "revision": "R194",
+      "beforeGreekSha256": "0de43efa73b35d73a1de431715a2dd09c1c01e9ad17ab31dfac30c823e1e1d99",
+      "afterGreekSha256": "0de43efa73b35d73a1de431715a2dd09c1c01e9ad17ab31dfac30c823e1e1d99",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-163",
+      "revision": "R194",
+      "beforeGreekSha256": "53754a0a76e2835cbfe8f439a09486661024883f84539876c382a2cc89d86ccf",
+      "afterGreekSha256": "53754a0a76e2835cbfe8f439a09486661024883f84539876c382a2cc89d86ccf",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-164",
+      "revision": "R194",
+      "beforeGreekSha256": "3cd91986c8895805bb7b67aa081fcfbf9d3f86f2a1611fb9997801db8d0b39b4",
+      "afterGreekSha256": "3cd91986c8895805bb7b67aa081fcfbf9d3f86f2a1611fb9997801db8d0b39b4",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-165",
+      "revision": "R194",
+      "beforeGreekSha256": "e0f1fae51a9e2b36c0baccdd8c0e2cca43b150ba196211a6826b39d26d116cb5",
+      "afterGreekSha256": "b0b82a07e425c8c360b36c177d3277ec05a038b0c370677d9766f30437bb9a26",
+      "changed": true,
+      "before": "Στη ροτόντα, μέσα από το ορθάνοιχτο άνοιγμα, διέκριναν τον κύριο Ντεστάνζ να χειρίζεται τα βιβλία του με μετρημένες κινήσεις.",
+      "after": "Στη ροτόντα, μέσα από το μεγάλο, ορθάνοιχτο πέρασμα, διέκριναν τον κύριο Ντεστάνζ να χειρίζεται τα βιβλία του με μετρημένες κινήσεις.",
+      "reason": "Baie grande ouverte, avoid repetition."
+    },
+    {
+      "id": "chapter-05-166",
+      "revision": "R194",
+      "beforeGreekSha256": "3ceb5f543a3fe76f9cb7b5090346ad0586c9bf46c9b0507112c4bc1474892bd6",
+      "afterGreekSha256": "3ceb5f543a3fe76f9cb7b5090346ad0586c9bf46c9b0507112c4bc1474892bd6",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-167",
+      "revision": "R194",
+      "beforeGreekSha256": "2f35732e5a3ccd17f42987f9347476702b3b3bd78fa5df761ab432de7e248efe",
+      "afterGreekSha256": "2f35732e5a3ccd17f42987f9347476702b3b3bd78fa5df761ab432de7e248efe",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-168",
+      "revision": "R194",
+      "beforeGreekSha256": "d3ef11249e6ece59533fb4d2291d3f42eadf803055eac67a2495a807b7ae174c",
+      "afterGreekSha256": "d3ef11249e6ece59533fb4d2291d3f42eadf803055eac67a2495a807b7ae174c",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-169",
+      "revision": "R194",
+      "beforeGreekSha256": "211d77ae352804959620eff7a9f3db40495738170f58a0e903270eaab541145c",
+      "afterGreekSha256": "211d77ae352804959620eff7a9f3db40495738170f58a0e903270eaab541145c",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-170",
+      "revision": "R194",
+      "beforeGreekSha256": "8f5f28a7d34694cc2e5c7afc12f2bb2f53dfd3730d74abf74b021aea5dc16155",
+      "afterGreekSha256": "8f5f28a7d34694cc2e5c7afc12f2bb2f53dfd3730d74abf74b021aea5dc16155",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-171",
+      "revision": "R194",
+      "beforeGreekSha256": "11efad9972b47d075ac18f62c108230f7398b6aa7166087da690102605917ac5",
+      "afterGreekSha256": "11efad9972b47d075ac18f62c108230f7398b6aa7166087da690102605917ac5",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-172",
+      "revision": "R194",
+      "beforeGreekSha256": "3d69f2db0a31859dba64442a4c891ef66280675e2ac261b92e9d4b73a7344eab",
+      "afterGreekSha256": "3d69f2db0a31859dba64442a4c891ef66280675e2ac261b92e9d4b73a7344eab",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-173",
+      "revision": "R194",
+      "beforeGreekSha256": "54fe38f7346711e5999b991ef77098eccfb59ecd05ac5bf42f3514c1af914fe3",
+      "afterGreekSha256": "54fe38f7346711e5999b991ef77098eccfb59ecd05ac5bf42f3514c1af914fe3",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-174",
+      "revision": "R194",
+      "beforeGreekSha256": "f3267d3690b8dce959fbd3e52e4b95cccbd912f93c208d115f884b5a75237302",
+      "afterGreekSha256": "f3267d3690b8dce959fbd3e52e4b95cccbd912f93c208d115f884b5a75237302",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-175",
+      "revision": "R194",
+      "beforeGreekSha256": "e96e218071e8758d1022c229594f003e3861dc7d81061d9da7e881c3bb55825e",
+      "afterGreekSha256": "e96e218071e8758d1022c229594f003e3861dc7d81061d9da7e881c3bb55825e",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-176",
+      "revision": "R194",
+      "beforeGreekSha256": "711c24da30aa80f6495eab51330073a180e9f520ddd675490aea32e49974226f",
+      "afterGreekSha256": "711c24da30aa80f6495eab51330073a180e9f520ddd675490aea32e49974226f",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-177",
+      "revision": "R194",
+      "beforeGreekSha256": "cfe40ad39561787d307ad870f5bfb8c76b659c2595a68c340db77723aa7960fc",
+      "afterGreekSha256": "515c3c39ef41202197d22ed3eedcec02de6540d29c79dac3d49c97a99d067009",
+      "changed": true,
+      "before": "— Έπειτα θα οδηγήσω τον κύριο Ντεστάνζ στο σπίτι του δικηγόρου Ντετινάν, θα κατεβούμε τη σκάλα της υπηρεσίας από την οποία κατεβήκατε μαζί με τον Αρσέν Λουπέν για να ξεφύγετε από τον Γκανιμάρ. Και θα αναζητήσουμε μαζί την κατά πάσα πιθανότητα ανάλογη δίοδο προς το διπλανό σπίτι, του οποίου η έξοδος βρίσκεται στη λεωφόρο των Μπατινιόλ κι όχι στην οδό Κλαπερόν.",
+      "after": "— Έπειτα θα οδηγήσω τον κύριο Ντεστάνζ στο σπίτι του δικηγόρου Ντετινάν, θα κατεβούμε τη σκάλα των υπηρετών από την οποία κατεβήκατε μαζί με τον Αρσέν Λουπέν για να ξεφύγετε από τον Γκανιμάρ. Και θα αναζητήσουμε μαζί την κατά πάσα πιθανότητα ανάλογη δίοδο προς το διπλανό σπίτι, του οποίου η έξοδος βρίσκεται στη λεωφόρο των Μπατινιόλ κι όχι στην οδό Κλαπερόν.",
+      "reason": "Consistent historical term."
+    },
+    {
+      "id": "chapter-05-178",
+      "revision": "R194",
+      "beforeGreekSha256": "711c24da30aa80f6495eab51330073a180e9f520ddd675490aea32e49974226f",
+      "afterGreekSha256": "711c24da30aa80f6495eab51330073a180e9f520ddd675490aea32e49974226f",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-179",
+      "revision": "R194",
+      "beforeGreekSha256": "6e82def68e96eccd10c93fed97edabdf96b12a1e73f001733fdd86736cecf875",
+      "afterGreekSha256": "6e82def68e96eccd10c93fed97edabdf96b12a1e73f001733fdd86736cecf875",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-180",
+      "revision": "R194",
+      "beforeGreekSha256": "711c24da30aa80f6495eab51330073a180e9f520ddd675490aea32e49974226f",
+      "afterGreekSha256": "711c24da30aa80f6495eab51330073a180e9f520ddd675490aea32e49974226f",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-181",
+      "revision": "R194",
+      "beforeGreekSha256": "b44e250b0583ba4f232a011f866978503a9d1dd46eadf7bca04a80c2d302c6b6",
+      "afterGreekSha256": "b44e250b0583ba4f232a011f866978503a9d1dd46eadf7bca04a80c2d302c6b6",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-182",
+      "revision": "R194",
+      "beforeGreekSha256": "155180a8e3d2f67a81d2df858d637e016e6b72bd4176042108ef885baeaeabab",
+      "afterGreekSha256": "155180a8e3d2f67a81d2df858d637e016e6b72bd4176042108ef885baeaeabab",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-183",
+      "revision": "R194",
+      "beforeGreekSha256": "cbd5161ea2fc1029e9699dc9f946fb60c42bb26cd744c6a80e38bd92677cc2a5",
+      "afterGreekSha256": "cbd5161ea2fc1029e9699dc9f946fb60c42bb26cd744c6a80e38bd92677cc2a5",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-184",
+      "revision": "R194",
+      "beforeGreekSha256": "aa9d10ce1ef17739d65dddd344836656423fe2b43458378ade6691bd17167220",
+      "afterGreekSha256": "aa9d10ce1ef17739d65dddd344836656423fe2b43458378ade6691bd17167220",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-185",
+      "revision": "R194",
+      "beforeGreekSha256": "d05cf5e4ee77fbf87bf5ff2f33be6e750c7f8e8420784b3a67306950804e8b78",
+      "afterGreekSha256": "d05cf5e4ee77fbf87bf5ff2f33be6e750c7f8e8420784b3a67306950804e8b78",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-186",
+      "revision": "R194",
+      "beforeGreekSha256": "c7b85b931ba06c08cf1a7f3bc69e2f6f6c10474761814c5a91da93bdd9d5264c",
+      "afterGreekSha256": "c7b85b931ba06c08cf1a7f3bc69e2f6f6c10474761814c5a91da93bdd9d5264c",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-187",
+      "revision": "R194",
+      "beforeGreekSha256": "6452b7e8f897f055ff2f6850d48e8ebe75b248d13411023d267ce763a00a335e",
+      "afterGreekSha256": "6452b7e8f897f055ff2f6850d48e8ebe75b248d13411023d267ce763a00a335e",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-188",
+      "revision": "R194",
+      "beforeGreekSha256": "4bda900f99bef2622fcc66a203fbe1d4946bf2ae44f25a998bfeeefab14e0a22",
+      "afterGreekSha256": "4350da679a33bc27829fac364ccc02031607bae99f9c80dc51a7243bb4375850",
+      "changed": true,
+      "before": "— Δεν είπα ότι τον δολοφονήσατε, δεσποινίς. Ο βαρόνος ντ' Ωτρέκ πάθαινε κρίσεις παραφροσύνης που μόνο η αδελφή Ωγκύστ μπορούσε να κατευνάσει. Τη λεπτομέρεια αυτή την ξέρω από την ίδια. Κατά την απουσία της, θα πρέπει να όρμησε πάνω σας και, στη διάρκεια της πάλης, για να υπερασπιστείτε τη ζωή σας, τον χτυπήσατε. Τρομαγμένη από μια τέτοια πράξη, χτυπήσατε το κουδούνι και φύγατε χωρίς καν να τραβήξετε από το δάχτυλο του θύματός σας το μπλε διαμάντι που είχατε έρθει να πάρετε. Λίγο αργότερα επιστρέψατε με έναν από τους συνεργούς του Λουπέν, υπηρέτη στο διπλανό σπίτι, μεταφέρατε τον βαρόνο στο κρεβάτι του, βάλατε το δωμάτιο σε τάξη… αλλά και πάλι δεν τολμήσατε να πάρετε το μπλε διαμάντι. Να τι συνέβη. Επομένως, το επαναλαμβάνω, δεν δολοφονήσατε τον βαρόνο. Ωστόσο ήταν πράγματι τα δικά σας χέρια που τον χτύπησαν.",
+      "after": "— Δεν είπα ότι τον δολοφονήσατε, δεσποινίς. Ο βαρόνος ντ' Ωτρέκ πάθαινε κρίσεις παραφροσύνης που μόνο η αδελφή Ωγκύστ μπορούσε να κατευνάσει. Τη λεπτομέρεια αυτή την ξέρω από την ίδια. Κατά την απουσία της, θα πρέπει να όρμησε πάνω σας και, στη διάρκεια της πάλης, για να υπερασπιστείτε τη ζωή σας, τον χτυπήσατε. Τρομαγμένη από μια τέτοια πράξη, χτυπήσατε το κουδούνι και φύγατε χωρίς καν να τραβήξετε από το δάχτυλο του θύματός σας το μπλε διαμάντι που είχατε έρθει να πάρετε. Λίγο αργότερα επιστρέψατε φέρνοντας μαζί σας έναν από τους συνεργούς του Λουπέν, υπηρέτη στο διπλανό σπίτι, μεταφέρατε τον βαρόνο στο κρεβάτι του, βάλατε το δωμάτιο σε τάξη… αλλά και πάλι δεν τολμήσατε να πάρετε το μπλε διαμάντι. Να τι συνέβη. Επομένως, το επαναλαμβάνω, δεν δολοφονήσατε τον βαρόνο. Ωστόσο ήταν πράγματι τα δικά σας χέρια που τον χτύπησαν.",
+      "reason": "Vous rameniez conveys actively bringing the accomplice."
+    },
+    {
+      "id": "chapter-05-189",
+      "revision": "R194",
+      "beforeGreekSha256": "3519cadeb4989638673d0090fe7e36cd7bc3a356cde0fe88e73b8171c08ccadf",
+      "afterGreekSha256": "3519cadeb4989638673d0090fe7e36cd7bc3a356cde0fe88e73b8171c08ccadf",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-190",
+      "revision": "R194",
+      "beforeGreekSha256": "6ae198f8da9e2017a352dc7d93310ae77b4bedc3abc20b69047de7217985c5b4",
+      "afterGreekSha256": "6ae198f8da9e2017a352dc7d93310ae77b4bedc3abc20b69047de7217985c5b4",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-191",
+      "revision": "R194",
+      "beforeGreekSha256": "994d6a1217d841e4c93ae34f3f23764272158278dcddbacb7051b14eb3f6c940",
+      "afterGreekSha256": "994d6a1217d841e4c93ae34f3f23764272158278dcddbacb7051b14eb3f6c940",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-192",
+      "revision": "R194",
+      "beforeGreekSha256": "e16239984591d9a1dabdabf2d63585abc625356e2471dfb13cd2d63d6205439c",
+      "afterGreekSha256": "e16239984591d9a1dabdabf2d63585abc625356e2471dfb13cd2d63d6205439c",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-193",
+      "revision": "R194",
+      "beforeGreekSha256": "ae0790fb0787b69d34e39f2b37be735f63fc87f6b06c5fcb8bccacb591fc5f6e",
+      "afterGreekSha256": "ae0790fb0787b69d34e39f2b37be735f63fc87f6b06c5fcb8bccacb591fc5f6e",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-194",
+      "revision": "R194",
+      "beforeGreekSha256": "1fe3b66ca6d0ffeb6c779d21851aecae2e98a29ae6a34aef00123dc7c14d2b40",
+      "afterGreekSha256": "1fe3b66ca6d0ffeb6c779d21851aecae2e98a29ae6a34aef00123dc7c14d2b40",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-195",
+      "revision": "R194",
+      "beforeGreekSha256": "680602117f0b63bf1059626325df68f637c5946f9a90d549a625321837308ebe",
+      "afterGreekSha256": "680602117f0b63bf1059626325df68f637c5946f9a90d549a625321837308ebe",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-196",
+      "revision": "R194",
+      "beforeGreekSha256": "a6e48f453f8aa4014230daa93404e685e1a7b65b1e55448195f82582acf1733e",
+      "afterGreekSha256": "a6e48f453f8aa4014230daa93404e685e1a7b65b1e55448195f82582acf1733e",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-197",
+      "revision": "R194",
+      "beforeGreekSha256": "6c78d9805dcfbdc8443874256db2ca53594af8d5c25fc2b6297bbb86ef4da532",
+      "afterGreekSha256": "6c78d9805dcfbdc8443874256db2ca53594af8d5c25fc2b6297bbb86ef4da532",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-198",
+      "revision": "R194",
+      "beforeGreekSha256": "311d7cb7b37abada3030ac0299775bcb623210c527161347ff395a336ba17ee0",
+      "afterGreekSha256": "311d7cb7b37abada3030ac0299775bcb623210c527161347ff395a336ba17ee0",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-199",
+      "revision": "R194",
+      "beforeGreekSha256": "d986129e6a69ccc403f7fa974f7a02a267d22ef7b7ed89ccf153fb4520758b63",
+      "afterGreekSha256": "d986129e6a69ccc403f7fa974f7a02a267d22ef7b7ed89ccf153fb4520758b63",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-200",
+      "revision": "R194",
+      "beforeGreekSha256": "6d59b362f1272e1932179814d57e095b4ace511a8b18827939661d8dbf72e589",
+      "afterGreekSha256": "6d59b362f1272e1932179814d57e095b4ace511a8b18827939661d8dbf72e589",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-201",
+      "revision": "R194",
+      "beforeGreekSha256": "42327a266d64efb13b789beb42fba80ef1b820724a5ee9e7d6c14653b5a59285",
+      "afterGreekSha256": "42327a266d64efb13b789beb42fba80ef1b820724a5ee9e7d6c14653b5a59285",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-202",
+      "revision": "R194",
+      "beforeGreekSha256": "0ff7f860cb5c641fe4c1e73da7ccada17e07b9d7e9cb82a94af2d9be6787f757",
+      "afterGreekSha256": "b5aedfd6cd32eed8e4654842ee28880e25f9c81dda9916b76929f79711aef4d0",
+      "changed": true,
+      "before": "Έμοιαζε αποφασισμένη. Ζήτησε ωστόσο λίγη ακόμη αναβολή. Τα μάτια της έκλεισαν, κι ο Σολμς την παρατηρούσε, ξαφνικά τόσο γαλήνια, σχεδόν αδιάφορη για τους κινδύνους που την περιέβαλλαν!",
+      "after": "Έμοιαζε αποφασισμένη. Απαίτησε ωστόσο λίγη ακόμη αναβολή. Τα μάτια της έκλεισαν, κι ο Σολμς την παρατηρούσε, ξαφνικά τόσο γαλήνια, σχεδόν αδιάφορη για τους κινδύνους που την περιέβαλλαν!",
+      "reason": "Exigea."
+    },
+    {
+      "id": "chapter-05-203",
+      "revision": "R194",
+      "beforeGreekSha256": "f5a688d4b15af89351edf34eeb8602f1c871f39ab81921b0c5732813e10750af",
+      "afterGreekSha256": "f5a688d4b15af89351edf34eeb8602f1c871f39ab81921b0c5732813e10750af",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-204",
+      "revision": "R194",
+      "beforeGreekSha256": "a3fafd23d3cb8613b91d38ac35fc36355a816dc2b147c73c39145cb4dce944e1",
+      "afterGreekSha256": "bfe37a48a681769e1afe633ed82c85baaa0ac84a0a99d3449aaaad2fccf97ac2",
+      "changed": true,
+      "before": "— Δεσποινίς, είπε, μίλησα για πέντε λεπτά και έχουν περάσει πάνω από τριάντα.",
+      "after": "— Δεσποινίς, είπε, είπα πως είχατε πέντε λεπτά και έχουν περάσει πάνω από τριάντα.",
+      "reason": "J'ai parlé de cinq minutes refers to allowed time, not speaking duration."
+    },
+    {
+      "id": "chapter-05-205",
+      "revision": "R194",
+      "beforeGreekSha256": "99be91d7de466c70473986f4ba57405d6853a7e41a2fbfe458c5498ed8ed8971",
+      "afterGreekSha256": "99be91d7de466c70473986f4ba57405d6853a7e41a2fbfe458c5498ed8ed8971",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-206",
+      "revision": "R194",
+      "beforeGreekSha256": "1bfba24d44fc9070e617a10c80ccb4947866b72e33f799da7b9483d01a5accc4",
+      "afterGreekSha256": "1bfba24d44fc9070e617a10c80ccb4947866b72e33f799da7b9483d01a5accc4",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-207",
+      "revision": "R194",
+      "beforeGreekSha256": "81223c3d1697b843980b898025ad5b8c7b2ed668c72829650b5259e24ce42bb8",
+      "afterGreekSha256": "81223c3d1697b843980b898025ad5b8c7b2ed668c72829650b5259e24ce42bb8",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-208",
+      "revision": "R194",
+      "beforeGreekSha256": "500c2ff726ad3e9a8f442d0ec89e4431d69060672871e9896de46b863f6e9882",
+      "afterGreekSha256": "500c2ff726ad3e9a8f442d0ec89e4431d69060672871e9896de46b863f6e9882",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-209",
+      "revision": "R194",
+      "beforeGreekSha256": "cd156629f2bc7afd3319e8c1575034506f35aa9cadd4b6ae31a0602a5b9f7774",
+      "afterGreekSha256": "cd156629f2bc7afd3319e8c1575034506f35aa9cadd4b6ae31a0602a5b9f7774",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-210",
+      "revision": "R194",
+      "beforeGreekSha256": "8d5200f46138f42049313ac1ded384fa17538ca4e8a3fcf0c12f128bf23b0d0b",
+      "afterGreekSha256": "8d5200f46138f42049313ac1ded384fa17538ca4e8a3fcf0c12f128bf23b0d0b",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-211",
+      "revision": "R194",
+      "beforeGreekSha256": "aea85376419452667a032cb41e5b435b455d6985879a4733347e5a4180e2ff39",
+      "afterGreekSha256": "aea85376419452667a032cb41e5b435b455d6985879a4733347e5a4180e2ff39",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-212",
+      "revision": "R194",
+      "beforeGreekSha256": "0b2eb56c5b1869df3dacdddfcabcd4f8f2c8aa6bf40c3220efde7fd45dbbf80b",
+      "afterGreekSha256": "3b913c6d0aee490d865699bbd1a5b7d2a4dc37c664a2a90d5dbed8ee408d2ba2",
+      "changed": true,
+      "before": "— Είναι περιττό. Θα βρίσκομαι εδώ σε λίγο.",
+      "after": "— Είναι περιττό. Θα έχω επιστρέψει εδώ αργότερα.",
+      "reason": "Tantôt, later today."
+    },
+    {
+      "id": "chapter-05-213",
+      "revision": "R194",
+      "beforeGreekSha256": "b48ee82ba185984d3074208b235bda4b6b9e9eb31dcbd188b2df5b4b806b8e7a",
+      "afterGreekSha256": "b48ee82ba185984d3074208b235bda4b6b9e9eb31dcbd188b2df5b4b806b8e7a",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-214",
+      "revision": "R194",
+      "beforeGreekSha256": "43814a1f1511073d125450e71e0735847406577a4c8a95f8abb47b64b3bf456b",
+      "afterGreekSha256": "3498cba955282d4f58e0dc2172fa07a481c4aa510dc3102aa684967b78228a60",
+      "changed": true,
+      "before": "— Πόσο βέβαιη είστε γι' αυτόν! είπε ο Σολμς.",
+      "after": "— Πόση σιγουριά νιώθετε γι' αυτόν! είπε ο Σολμς.",
+      "reason": "Comme vous êtes sûre de lui."
+    },
+    {
+      "id": "chapter-05-215",
+      "revision": "R194",
+      "beforeGreekSha256": "457516078464c9726ba3c7622df55a6e2c6a45cae05e235c525295ed97e15dc1",
+      "afterGreekSha256": "457516078464c9726ba3c7622df55a6e2c6a45cae05e235c525295ed97e15dc1",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-216",
+      "revision": "R194",
+      "beforeGreekSha256": "bfdbd8b9bec64dabed712cd423cc624d7a5cd25130f4c726f4da57aea57a6734",
+      "afterGreekSha256": "bfdbd8b9bec64dabed712cd423cc624d7a5cd25130f4c726f4da57aea57a6734",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-217",
+      "revision": "R194",
+      "beforeGreekSha256": "9af318448a73af6b21c326f476edff6b2b756d8b31e90346545d5811a8bbad85",
+      "afterGreekSha256": "9af318448a73af6b21c326f476edff6b2b756d8b31e90346545d5811a8bbad85",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-218",
+      "revision": "R194",
+      "beforeGreekSha256": "19d42d0f2dccb5049423267ff76b159c84b8e70b180147ad986a4c970d3fc7ff",
+      "afterGreekSha256": "19d42d0f2dccb5049423267ff76b159c84b8e70b180147ad986a4c970d3fc7ff",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-219",
+      "revision": "R194",
+      "beforeGreekSha256": "2b35adcaccb2610630c6cc148304950da90cd95d49ac69f5940dcb4ed4a21668",
+      "afterGreekSha256": "2b35adcaccb2610630c6cc148304950da90cd95d49ac69f5940dcb4ed4a21668",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-220",
+      "revision": "R194",
+      "beforeGreekSha256": "fb2fbceb4ea9d75347e1ec28a0daa99f2826166f518b8d15ae041d6a1ce58819",
+      "afterGreekSha256": "fb2fbceb4ea9d75347e1ec28a0daa99f2826166f518b8d15ae041d6a1ce58819",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-221",
+      "revision": "R194",
+      "beforeGreekSha256": "36f9e94bc5579723e250fab7d3506fff577d9de2f486e008a4723fa3953e839b",
+      "afterGreekSha256": "36f9e94bc5579723e250fab7d3506fff577d9de2f486e008a4723fa3953e839b",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-222",
+      "revision": "R194",
+      "beforeGreekSha256": "5964109ea6b2a74a9188906724216289e15b5443dbabe412fd7e8861b55dcda7",
+      "afterGreekSha256": "5964109ea6b2a74a9188906724216289e15b5443dbabe412fd7e8861b55dcda7",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-223",
+      "revision": "R194",
+      "beforeGreekSha256": "b1792ea4e52ac8a814def454a4659268b30181f5cbe6d9864714e030809ff35f",
+      "afterGreekSha256": "b1792ea4e52ac8a814def454a4659268b30181f5cbe6d9864714e030809ff35f",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-224",
+      "revision": "R194",
+      "beforeGreekSha256": "055bf109c505bf4c2278648f410643acf1a65b469ebea368e3dee1d33eabecee",
+      "afterGreekSha256": "055bf109c505bf4c2278648f410643acf1a65b469ebea368e3dee1d33eabecee",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-225",
+      "revision": "R194",
+      "beforeGreekSha256": "f2da6c26b15efe55c3cd55ec810c24216b9eb296537c07107393354a34d2ef8b",
+      "afterGreekSha256": "f2da6c26b15efe55c3cd55ec810c24216b9eb296537c07107393354a34d2ef8b",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-226",
+      "revision": "R194",
+      "beforeGreekSha256": "da3113fc4840d6b695a575beac8f60992a68a2d3c14e7fcafe3a1d61ce7b55b9",
+      "afterGreekSha256": "da3113fc4840d6b695a575beac8f60992a68a2d3c14e7fcafe3a1d61ce7b55b9",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-227",
+      "revision": "R194",
+      "beforeGreekSha256": "db9c02cf5396b0671c42c354eea579b27a58f4a217165640c31fc4eaa8f303d1",
+      "afterGreekSha256": "db9c02cf5396b0671c42c354eea579b27a58f4a217165640c31fc4eaa8f303d1",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-228",
+      "revision": "R194",
+      "beforeGreekSha256": "e031c0626f50547be95b8c26e693f53f10ab5d0b0acc59a3cea95506e0e10d7f",
+      "afterGreekSha256": "e031c0626f50547be95b8c26e693f53f10ab5d0b0acc59a3cea95506e0e10d7f",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-229",
+      "revision": "R194",
+      "beforeGreekSha256": "81a65ece5fbbd73e4fe6ebefc0cf58149077e7802b018fe4bc552d61822a97dd",
+      "afterGreekSha256": "81a65ece5fbbd73e4fe6ebefc0cf58149077e7802b018fe4bc552d61822a97dd",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-230",
+      "revision": "R194",
+      "beforeGreekSha256": "c3205a0f056e4228602b95cfa113f2f3a35cbdf6df16cc8574ec000aadc2feed",
+      "afterGreekSha256": "c3205a0f056e4228602b95cfa113f2f3a35cbdf6df16cc8574ec000aadc2feed",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-232",
+      "revision": "R194",
+      "beforeGreekSha256": "d3935de2aae790ad6f137936daf8ce3034591bb8036a9076207a4143a039dcff",
+      "afterGreekSha256": "d3935de2aae790ad6f137936daf8ce3034591bb8036a9076207a4143a039dcff",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-233",
+      "revision": "R194",
+      "beforeGreekSha256": "355257e4d48011ece6dce718e131c5d6ce6ff3601b6fd4b0021f96c38181eb52",
+      "afterGreekSha256": "355257e4d48011ece6dce718e131c5d6ce6ff3601b6fd4b0021f96c38181eb52",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-234",
+      "revision": "R194",
+      "beforeGreekSha256": "fef2773755e0f6810375a3256883848bcd825dce70fa515e9601c8a901096755",
+      "afterGreekSha256": "fef2773755e0f6810375a3256883848bcd825dce70fa515e9601c8a901096755",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-235",
+      "revision": "R194",
+      "beforeGreekSha256": "52cb1242672bb79733ca5028dc72b623b104f9268940d79879ddd3cdd472ac2a",
+      "afterGreekSha256": "52cb1242672bb79733ca5028dc72b623b104f9268940d79879ddd3cdd472ac2a",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-236",
+      "revision": "R194",
+      "beforeGreekSha256": "0ff98f8ae9dcd8e46d160c92dc8e4aa6dbe599f69712b9a857d8be45506aeeae",
+      "afterGreekSha256": "b29f871ff6f553856ecf4fd8bc78b1b3804e7588b549a36b3c8ba7f3004cd7a2",
+      "changed": true,
+      "before": "Έτριψε τα χέρια του, ευτυχισμένος που ένιωθε επιτέλους τον στόχο του προσιτό και έβλεπε ότι κανένα σοβαρό εμπόδιο δεν τον χώριζε πια από αυτόν. Και, υποχωρώντας σε μια ανάγκη να εκδηλώσει τα αισθήματά του, αντίθετη προς τον χαρακτήρα του, αναφώνησε:",
+      "after": "Έτριψε τα χέρια του, ευτυχισμένος που ένιωθε επιτέλους τον στόχο του προσιτό και έβλεπε ότι κανένα σοβαρό εμπόδιο δεν τον χώριζε πια από αυτόν. Και, παρασυρμένος από μια ανάγκη να εκδηλώσει τα αισθήματά του, ασυνήθιστη για τον χαρακτήρα του, αναφώνησε:",
+      "reason": "Besoin d'expansion qui contrastait avec sa nature."
+    },
+    {
+      "id": "chapter-05-237",
+      "revision": "R194",
+      "beforeGreekSha256": "782caf3e69b18eb872a014bba1021e494dfb8e470a9c20090ed9828dbb26ed4d",
+      "afterGreekSha256": "782caf3e69b18eb872a014bba1021e494dfb8e470a9c20090ed9828dbb26ed4d",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-238",
+      "revision": "R194",
+      "beforeGreekSha256": "6b3b287b8f67a863f1a0c5f2436ece6f5a7aaf218286c67eb1f0bd1ab3d99e13",
+      "afterGreekSha256": "42e59b6db6088207b54af03ff3280f464e842ed15d9de2bae9e4e7d91243ed93",
+      "changed": true,
+      "before": "— Δικαιολογημένη επιτυχία, κύριε, για την οποία έχετε το δικαίωμα να χαίρεστε.",
+      "after": "— Επάξια επιτυχία, κύριε, για την οποία έχετε το δικαίωμα να χαίρεστε.",
+      "reason": "Succès légitime."
+    },
+    {
+      "id": "chapter-05-239",
+      "revision": "R194",
+      "beforeGreekSha256": "240c6f8e9ceab153305ea46aeb57f8c91bf4625ce84d55936c55537fc6b1cf6b",
+      "afterGreekSha256": "240c6f8e9ceab153305ea46aeb57f8c91bf4625ce84d55936c55537fc6b1cf6b",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-240",
+      "revision": "R194",
+      "beforeGreekSha256": "52e2c9b26327b304cf6c57bea3577b2bed51de6a2052e30a2e38ab8d6135703b",
+      "afterGreekSha256": "52e2c9b26327b304cf6c57bea3577b2bed51de6a2052e30a2e38ab8d6135703b",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-241",
+      "revision": "R194",
+      "beforeGreekSha256": "42cdec6ab3c00c78953fcd46a990a12a23b10d373089e8fdefc110bfeb0241ae",
+      "afterGreekSha256": "42cdec6ab3c00c78953fcd46a990a12a23b10d373089e8fdefc110bfeb0241ae",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-242",
+      "revision": "R194",
+      "beforeGreekSha256": "ea59a90d0424841c3d0b18c5e55185c8aa5a0c0b34d652e36c7e83ae2a7f3e0f",
+      "afterGreekSha256": "ea59a90d0424841c3d0b18c5e55185c8aa5a0c0b34d652e36c7e83ae2a7f3e0f",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-243",
+      "revision": "R194",
+      "beforeGreekSha256": "2d976bf57fcb8772647f344fa4a58efdca6e91561b2c1624f7f3a36d32fb9237",
+      "afterGreekSha256": "2d976bf57fcb8772647f344fa4a58efdca6e91561b2c1624f7f3a36d32fb9237",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-244",
+      "revision": "R194",
+      "beforeGreekSha256": "0b058e2be850a13f38e82434411daf0997afb779e3c349164397a17da0f79c0a",
+      "afterGreekSha256": "0b058e2be850a13f38e82434411daf0997afb779e3c349164397a17da0f79c0a",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-245",
+      "revision": "R194",
+      "beforeGreekSha256": "77836d8590fa0a79c090829b01294f05bcf114b3710ce517d6d7f5e2de5dc1f0",
+      "afterGreekSha256": "77836d8590fa0a79c090829b01294f05bcf114b3710ce517d6d7f5e2de5dc1f0",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-246",
+      "revision": "R194",
+      "beforeGreekSha256": "2cb34dbacc9ec8ef2a2dc2c1d7823b067cf1a83cddc830122e5d411ed335c13c",
+      "afterGreekSha256": "f8911c31c7d763ae4ff5f08787a3fc1107fd01d313905d408eada6e8f0ca9d7f",
+      "changed": true,
+      "before": "— Α, μα τι συμβαίνει, είστε κουφός, φίλε μου; Ή μήπως δεν θέλετε να υπακούσετε… Δεν έχουμε καμιά δουλειά εδώ… Οδός Περγκολέζ!… Σας διατάζω να γυρίσετε πίσω, και όσο το δυνατόν γρηγορότερα.",
+      "after": "— Α, μα τι συμβαίνει, είστε κουφός, φίλε μου; Ή μήπως το κάνετε επίτηδες… Δεν έχουμε καμιά δουλειά εδώ… Οδός Περγκολέζ!… Σας διατάζω να γυρίσετε πίσω, και όσο το δυνατόν γρηγορότερα.",
+      "reason": "Mauvaise volonté."
+    },
+    {
+      "id": "chapter-05-247",
+      "revision": "R194",
+      "beforeGreekSha256": "c1a358c91009a9bf7320526cc39ab674be36d14f8de0a530ae843794ac8427bf",
+      "afterGreekSha256": "c1a358c91009a9bf7320526cc39ab674be36d14f8de0a530ae843794ac8427bf",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-248",
+      "revision": "R194",
+      "beforeGreekSha256": "0f69a1339fa57446e998c2e3204303f2901d7780442b728631c9ca431397c9f3",
+      "afterGreekSha256": "0f69a1339fa57446e998c2e3204303f2901d7780442b728631c9ca431397c9f3",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-249",
+      "revision": "R194",
+      "beforeGreekSha256": "ed1a354577592390b05a52feac735c885502ad42b5ce1f8cbbee964c73abcc73",
+      "afterGreekSha256": "ed1a354577592390b05a52feac735c885502ad42b5ce1f8cbbee964c73abcc73",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-250",
+      "revision": "R194",
+      "beforeGreekSha256": "3c9ea3ac86f1cdc9199bd732f314d083dbbc76db3fbf1543c554d88898047a95",
+      "afterGreekSha256": "3c9ea3ac86f1cdc9199bd732f314d083dbbc76db3fbf1543c554d88898047a95",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-251",
+      "revision": "R194",
+      "beforeGreekSha256": "31475e102c2607bffd8f9d604545d4cbe49789851f4c012e5927a3a08bfcc8b0",
+      "afterGreekSha256": "31475e102c2607bffd8f9d604545d4cbe49789851f4c012e5927a3a08bfcc8b0",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-252",
+      "revision": "R194",
+      "beforeGreekSha256": "efc19f252ed5c822a11b1625bbf1d954d6bd852c40f8a7aaae948b39bca2f81d",
+      "afterGreekSha256": "efc19f252ed5c822a11b1625bbf1d954d6bd852c40f8a7aaae948b39bca2f81d",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-253",
+      "revision": "R194",
+      "beforeGreekSha256": "050682826ebf4b4894e460644d3d30c7aa816be4fa477672d14aaae323698cbb",
+      "afterGreekSha256": "050682826ebf4b4894e460644d3d30c7aa816be4fa477672d14aaae323698cbb",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-254",
+      "revision": "R194",
+      "beforeGreekSha256": "80780398297f5772edd2867c8a34eb46905b9ebfb0cbb9519d9a09a8d6c9932d",
+      "afterGreekSha256": "80780398297f5772edd2867c8a34eb46905b9ebfb0cbb9519d9a09a8d6c9932d",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-255",
+      "revision": "R194",
+      "beforeGreekSha256": "3d5303ee839e9cb80d53c8387fd84ddafb154f524353ebeb6d0a3a351e408805",
+      "afterGreekSha256": "3d5303ee839e9cb80d53c8387fd84ddafb154f524353ebeb6d0a3a351e408805",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-256",
+      "revision": "R194",
+      "beforeGreekSha256": "df7d0fa87e7d8493d29f0613dd45eec292e4d321f314e2c180510e6e96621ef9",
+      "afterGreekSha256": "df7d0fa87e7d8493d29f0613dd45eec292e4d321f314e2c180510e6e96621ef9",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-257",
+      "revision": "R194",
+      "beforeGreekSha256": "eff9e00d3641ebdbef194a4964b1ea55f6d0ffb8d7ed57545517b322a43f0f37",
+      "afterGreekSha256": "8d470f7a76740e061db4a6bc05ece2218d93c04f2edf09d8648fbbfc1042466b",
+      "changed": true,
+      "before": "— Μαξίμ, μην πηγαίνετε τόσο γρήγορα, το λιθόστρωτο γλιστράει και φοβάμαι πολύ εύκολα.",
+      "after": "— Μαξίμ, μην πηγαίνετε τόσο γρήγορα, το λιθόστρωτο γλιστράει και είμαι πολύ φοβιτσιάρα.",
+      "reason": "Je suis très peureuse, conversational tone."
+    },
+    {
+      "id": "chapter-05-258",
+      "revision": "R194",
+      "beforeGreekSha256": "1e02d5522496c825081347215c1d3303f6b9db1ec5b55cb1521eb0e0cac9e0c7",
+      "afterGreekSha256": "24d95f2868b05bb795b3f2941cb515cea6a07b6d41d1c970f53f7918d4c7705f",
+      "changed": true,
+      "before": "Εξακολουθούσε να χαμογελά, με τα μάτια καρφωμένα στις πέτρες του δρόμου που ορθώνονταν μπροστά στο αυτοκίνητο.",
+      "after": "Εξακολουθούσε να χαμογελά, με τα μάτια καρφωμένα στις προεξέχουσες πέτρες του λιθόστρωτου μπροστά στο αυτοκίνητο.",
+      "reason": "Route se hérissait de pavés."
+    },
+    {
+      "id": "chapter-05-259",
+      "revision": "R194",
+      "beforeGreekSha256": "526f9f896b3189bbb729f167dbb2d706cf84348e0e1c17ce4ad76d32913ba89e",
+      "afterGreekSha256": "526f9f896b3189bbb729f167dbb2d706cf84348e0e1c17ce4ad76d32913ba89e",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-260",
+      "revision": "R194",
+      "beforeGreekSha256": "4638b6ae72c303b13f552bd10781ad524b0f09f8508c338d26c4de17b9bde321",
+      "afterGreekSha256": "4638b6ae72c303b13f552bd10781ad524b0f09f8508c338d26c4de17b9bde321",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-261",
+      "revision": "R194",
+      "beforeGreekSha256": "2e9a404b2391b3efbc3a7983e8010cbfb322c683ea8252d5a7e61420c58c6d98",
+      "afterGreekSha256": "2e9a404b2391b3efbc3a7983e8010cbfb322c683ea8252d5a7e61420c58c6d98",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-262",
+      "revision": "R194",
+      "beforeGreekSha256": "6574a44667f7127f4593cb49061258d65836250f0b4c674193995e09d9df86c8",
+      "afterGreekSha256": "6574a44667f7127f4593cb49061258d65836250f0b4c674193995e09d9df86c8",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-263",
+      "revision": "R194",
+      "beforeGreekSha256": "6bb9179dd70c8d83c0a14ae549c04fe46328f1239f9384985c14efab92dd703e",
+      "afterGreekSha256": "6bb9179dd70c8d83c0a14ae549c04fe46328f1239f9384985c14efab92dd703e",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-264",
+      "revision": "R194",
+      "beforeGreekSha256": "5549803f97522b5b8b477bad385d34bd15fdb81601d9853ef53a0ee6553bf204",
+      "afterGreekSha256": "5549803f97522b5b8b477bad385d34bd15fdb81601d9853ef53a0ee6553bf204",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-265",
+      "revision": "R194",
+      "beforeGreekSha256": "0215efef4a034e2857a775c3077877a2174d8ff80425580cc422598b253a0377",
+      "afterGreekSha256": "0215efef4a034e2857a775c3077877a2174d8ff80425580cc422598b253a0377",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-266",
+      "revision": "R194",
+      "beforeGreekSha256": "f735068e567ccee5d7ef2c7dbe4a3f8e7f308d769c4c6d4d1ecddd0aa24c3097",
+      "afterGreekSha256": "f735068e567ccee5d7ef2c7dbe4a3f8e7f308d769c4c6d4d1ecddd0aa24c3097",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-267",
+      "revision": "R194",
+      "beforeGreekSha256": "ad714058920130b0bf9664af48d23ebf775bd3caf389fdcd3ec7fa2a5932c141",
+      "afterGreekSha256": "ad714058920130b0bf9664af48d23ebf775bd3caf389fdcd3ec7fa2a5932c141",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-268",
+      "revision": "R194",
+      "beforeGreekSha256": "1d752db4b5c0042492bfee12ae494e19d22c55697a3399972a2cba424d4f7232",
+      "afterGreekSha256": "1d752db4b5c0042492bfee12ae494e19d22c55697a3399972a2cba424d4f7232",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-269",
+      "revision": "R194",
+      "beforeGreekSha256": "991467cb7bbdb54673f31dc85484706dcd2011f65ea19cbe8e8593fe0ed59351",
+      "afterGreekSha256": "93745473d959b291eedb236fac14e866a8bbefd41f788f7218656e80a3e44cc0",
+      "changed": true,
+      "before": "Μια ανάμνηση τον χτύπησε: η τηλεφωνική σύνδεση που είχε ζητήσει η νεαρή κοπέλα, η συνομιλία της με τη μοδίστρα. Και αμέσως κατάλαβε. Προτού καν εκείνος μιλήσει, μόλις της ανακοίνωσε τη συνομιλία που ζητούσε ως νέος γραμματέας του κυρίου Ντεστάνζ, εκείνη είχε οσφρανθεί τον κίνδυνο, είχε μαντέψει το όνομα και τον σκοπό του επισκέπτη και, ψυχρά, φυσικά, σαν να εκτελούσε πραγματικά την πράξη που φαινόταν να εκτελεί, είχε καλέσει τον Λουπέν σε βοήθεια με το πρόσχημα μιας συνομιλίας με προμηθευτή και χρησιμοποιώντας προσυμφωνημένες εκφράσεις.",
+      "after": "Μια ανάμνηση τού ήρθε ξαφνικά: η τηλεφωνική σύνδεση που είχε ζητήσει η νεαρή κοπέλα, η συνομιλία της με τη μοδίστρα. Και αμέσως κατάλαβε. Προτού καν εκείνος μιλήσει, μόλις της ανακοίνωσε τη συνομιλία που ζητούσε ως νέος γραμματέας του κυρίου Ντεστάνζ, εκείνη είχε οσφρανθεί τον κίνδυνο, είχε μαντέψει το όνομα και τον σκοπό του επισκέπτη και, ψυχρά, φυσικά, σαν να εκτελούσε πραγματικά την πράξη που φαινόταν να εκτελεί, είχε καλέσει τον Λουπέν σε βοήθεια με το πρόσχημα μιας συνομιλίας με προμηθευτή και χρησιμοποιώντας προσυμφωνημένες εκφράσεις.",
+      "reason": "Un souvenir le frappa."
+    },
+    {
+      "id": "chapter-05-270",
+      "revision": "R194",
+      "beforeGreekSha256": "7f5342f65ed0e301177effb4dd7fccc4891d2357e105bd58326e63ae6d7b525f",
+      "afterGreekSha256": "7f5342f65ed0e301177effb4dd7fccc4891d2357e105bd58326e63ae6d7b525f",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-271",
+      "revision": "R194",
+      "beforeGreekSha256": "5f2706c63059291968e32c87cab494da14c76398449dc176ea93084a264a5749",
+      "afterGreekSha256": "dbe2890075f7a6af3aa84ed819172b73ee718ac0c7e058da61e455d84bb52f9e",
+      "changed": true,
+      "before": "Τι μπορούσε να κάνει κανείς εναντίον ενός άντρα που τον υπηρετούσαν τέτοιοι βοηθοί και που, μόνο με την επιρροή της εξουσίας του, ενέπνεε σε μια γυναίκα τέτοια αποθέματα τόλμης και ενεργητικότητας;",
+      "after": "Τι μπορούσε να κάνει κανείς εναντίον ενός άντρα που τον υπηρετούσαν τέτοιοι βοηθοί και που, μόνο με το κύρος που ασκούσε πάνω τους, ενέπνεε σε μια γυναίκα τέτοια αποθέματα τόλμης και ενεργητικότητας;",
+      "reason": "Ascendant de son autorité."
+    },
+    {
+      "id": "chapter-05-272",
+      "revision": "R194",
+      "beforeGreekSha256": "553c928623331205d5e9c6b39c837553fe3c40d47359f5a598ee453dfaa5cebb",
+      "afterGreekSha256": "553c928623331205d5e9c6b39c837553fe3c40d47359f5a598ee453dfaa5cebb",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-273",
+      "revision": "R194",
+      "beforeGreekSha256": "26446f3e78d72993b873ea331f6883121b6f0eddac0a708a0cb0756276ca60e6",
+      "afterGreekSha256": "26446f3e78d72993b873ea331f6883121b6f0eddac0a708a0cb0756276ca60e6",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-274",
+      "revision": "R194",
+      "beforeGreekSha256": "4969b54cf3e32f1b7141b90249accd4dd0ecb0bf1eeea9cd960767738f1e754e",
+      "afterGreekSha256": "4969b54cf3e32f1b7141b90249accd4dd0ecb0bf1eeea9cd960767738f1e754e",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-275",
+      "revision": "R194",
+      "beforeGreekSha256": "1b2d0c78aa12d1ad042f7ba70e1ac9c5219476920d244a10298d6927ac848e23",
+      "afterGreekSha256": "1b2d0c78aa12d1ad042f7ba70e1ac9c5219476920d244a10298d6927ac848e23",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-276",
+      "revision": "R194",
+      "beforeGreekSha256": "e5f4000d92adb2fde1544edde5a88e5a08c347510ae4dcec94adb5143b21cb96",
+      "afterGreekSha256": "e5f4000d92adb2fde1544edde5a88e5a08c347510ae4dcec94adb5143b21cb96",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-277",
+      "revision": "R194",
+      "beforeGreekSha256": "8d9b06aceacedeb0c50ba6943739d461d0379ba79001bf96d751844989dd531d",
+      "afterGreekSha256": "8d9b06aceacedeb0c50ba6943739d461d0379ba79001bf96d751844989dd531d",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-278",
+      "revision": "R194",
+      "beforeGreekSha256": "8ff1721ef2b68c1e58d947df0299e11febf9d8d5881bf116113f314beb7907bf",
+      "afterGreekSha256": "8ff1721ef2b68c1e58d947df0299e11febf9d8d5881bf116113f314beb7907bf",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-279",
+      "revision": "R194",
+      "beforeGreekSha256": "d3f16e25557abde33614018f14dd525c02b58d6808adc13fae98b0063a121caf",
+      "afterGreekSha256": "d3f16e25557abde33614018f14dd525c02b58d6808adc13fae98b0063a121caf",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-280",
+      "revision": "R194",
+      "beforeGreekSha256": "e1301aa3516b23aaeac79796c7b71fc356c604f52b8cffa11ef8b9a3cd555c5e",
+      "afterGreekSha256": "e1301aa3516b23aaeac79796c7b71fc356c604f52b8cffa11ef8b9a3cd555c5e",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-281",
+      "revision": "R194",
+      "beforeGreekSha256": "fa90a7230087045222eae83ebe9bc7a55b0f50ec9e7595b106cbaea9b7ddcce7",
+      "afterGreekSha256": "fa90a7230087045222eae83ebe9bc7a55b0f50ec9e7595b106cbaea9b7ddcce7",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-283",
+      "revision": "R194",
+      "beforeGreekSha256": "cc319c15d9f514c76c0e1493512373297f84d17c949c5e9c97a596919dfe35c7",
+      "afterGreekSha256": "cc319c15d9f514c76c0e1493512373297f84d17c949c5e9c97a596919dfe35c7",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-284",
+      "revision": "R195",
+      "beforeGreekSha256": "6308054b255ff1d109ffb6983f7a7d4ce65655f6cb7e1a70411866daf9071112",
+      "afterGreekSha256": "6308054b255ff1d109ffb6983f7a7d4ce65655f6cb7e1a70411866daf9071112",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-285",
+      "revision": "R195",
+      "beforeGreekSha256": "e1f2848d41b9a2050543f77b01ae88e8331b36c4450aa35ccbf17a6ffd1a2e49",
+      "afterGreekSha256": "e1f2848d41b9a2050543f77b01ae88e8331b36c4450aa35ccbf17a6ffd1a2e49",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-286",
+      "revision": "R195",
+      "beforeGreekSha256": "c3617d66e094487bfa9f589aaa04a6f6815572f73ce2f2f45cd4e7dea7ec2ba3",
+      "afterGreekSha256": "c3617d66e094487bfa9f589aaa04a6f6815572f73ce2f2f45cd4e7dea7ec2ba3",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-287",
+      "revision": "R195",
+      "beforeGreekSha256": "7a2aba4e0c8bd2eea4407850a97e83ef7e73aa8ef191cdaf968a37f0f1719bc3",
+      "afterGreekSha256": "7a2aba4e0c8bd2eea4407850a97e83ef7e73aa8ef191cdaf968a37f0f1719bc3",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-288",
+      "revision": "R195",
+      "beforeGreekSha256": "65a087f9d4e97491f5dab55a897a427dd8858852d78782df5aef5da8525ce22f",
+      "afterGreekSha256": "65a087f9d4e97491f5dab55a897a427dd8858852d78782df5aef5da8525ce22f",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-289",
+      "revision": "R195",
+      "beforeGreekSha256": "2bf83df4d0b9bb3cb96fb585c2478cd20e3a90aede2a5bf6018dc41016b9eac2",
+      "afterGreekSha256": "3e7caa73c5dc30555f8e5d39e4868d33d05ba949bd270e8f7ab8e86eb765144c",
+      "changed": true,
+      "before": "Ο Άγγλος κοίταξε γύρω του, είδε μια παρέα στην υπαίθρια βεράντα ενός καφενείου και μια άλλη πιο κοντά, δίστασε για μια στιγμή και ύστερα, καταλαβαίνοντας πως προτού επέμβει κανείς θα τον είχαν αρπάξει, επιβιβάσει και στείλει στα βάθη του αμπαριού, πέρασε τη γέφυρα επιβίβασης και ακολούθησε τον Λουπέν στην καμπίνα του καπετάνιου.",
+      "after": "Ο Άγγλος κοίταξε γύρω του, είδε μια παρέα στην υπαίθρια βεράντα ενός καφενείου και μια άλλη πιο κοντά, δίστασε για μια στιγμή και ύστερα, καταλαβαίνοντας πως προτού επέμβει κανείς θα τον είχαν αρπάξει, επιβιβάσει και στείλει στα βάθη του αμπαριού, πέρασε τη σανίδα επιβίβασης και ακολούθησε τον Λουπέν στην καμπίνα του καπετάνιου.",
+      "reason": "Passerelle, maritime context."
+    },
+    {
+      "id": "chapter-05-290",
+      "revision": "R195",
+      "beforeGreekSha256": "19c57c4e7c4891c5e13c116211448f0a22f73b6432d300fc7eb125f2c28e3888",
+      "afterGreekSha256": "0e70bf442f6748b3183b474a3d303819e0552b849faed3207d51589eb7d69a5a",
+      "changed": true,
+      "before": "Ήταν ευρύχωρη, σχολαστικά καθαρή και φωτεινή από το βερνίκι της ξύλινης επένδυσής της και τη λάμψη των μπρούντζινων εξαρτημάτων της.",
+      "after": "Ήταν ευρύχωρη, σχολαστικά καθαρή και φωτεινή από το βερνίκι της ξύλινης επένδυσής της και τη λάμψη των χάλκινων εξαρτημάτων της.",
+      "reason": "Cuivres."
+    },
+    {
+      "id": "chapter-05-291",
+      "revision": "R195",
+      "beforeGreekSha256": "40f4857f9b8faafc51782bbf61bc38be257b013dbf6d24eb5fda70cd25420f05",
+      "afterGreekSha256": "40f4857f9b8faafc51782bbf61bc38be257b013dbf6d24eb5fda70cd25420f05",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-292",
+      "revision": "R195",
+      "beforeGreekSha256": "45483876fd173f31f7d78ae1f564e08617dd0597962cec6fb66695933092cc8a",
+      "afterGreekSha256": "45483876fd173f31f7d78ae1f564e08617dd0597962cec6fb66695933092cc8a",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-293",
+      "revision": "R195",
+      "beforeGreekSha256": "52553c72e4a462dd87864f9a04003a7278e30915cba48bdf7b19c7687f5160b8",
+      "afterGreekSha256": "52553c72e4a462dd87864f9a04003a7278e30915cba48bdf7b19c7687f5160b8",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-294",
+      "revision": "R195",
+      "beforeGreekSha256": "42db5ebbb66f4d1843c0ea3676e0165efe3d30973c2b995ec7c319757bfeb66c",
+      "afterGreekSha256": "42db5ebbb66f4d1843c0ea3676e0165efe3d30973c2b995ec7c319757bfeb66c",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-295",
+      "revision": "R195",
+      "beforeGreekSha256": "e2b33db54b468fb22e776f643a4251650d53fb17ee28c2c820643a8c10852780",
+      "afterGreekSha256": "e2b33db54b468fb22e776f643a4251650d53fb17ee28c2c820643a8c10852780",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-296",
+      "revision": "R195",
+      "beforeGreekSha256": "c81de50a57958f19b6db89c9e0a93fdc0fdbde32916ca8a9d978165725058939",
+      "afterGreekSha256": "c81de50a57958f19b6db89c9e0a93fdc0fdbde32916ca8a9d978165725058939",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-297",
+      "revision": "R195",
+      "beforeGreekSha256": "e969a8e8c92fa9cf84cecbfc9cc1acdf18a1729c5d9e90019c82a59efb856111",
+      "afterGreekSha256": "bb6e4b4aead762249add412560f3a888aef619003c704c1cc8fd00c29b436383",
+      "changed": true,
+      "before": "— Πολλές φορές, κύριε, σας συναντώ στον δρόμο μου. Κι όλες αυτές οι φορές είναι περιττές, και βαρέθηκα να χάνω τον χρόνο μου ματαιώνοντας τις παγίδες που μου στήνετε. Σας προειδοποιώ λοιπόν ότι η συμπεριφορά μου απέναντί σας θα εξαρτηθεί από την απάντησή σας. Τι ακριβώς γνωρίζετε;",
+      "after": "— Πολλές φορές, κύριε, σας συναντώ στον δρόμο μου. Κάθε μία απ’ αυτές ήταν μία φορά παραπάνω απ’ όσο έπρεπε, και βαρέθηκα να χάνω τον χρόνο μου ματαιώνοντας τις παγίδες που μου στήνετε. Σας προειδοποιώ λοιπόν ότι η συμπεριφορά μου απέναντί σας θα εξαρτηθεί από την απάντησή σας. Τι ακριβώς γνωρίζετε;",
+      "reason": "Autant de fois de trop."
+    },
+    {
+      "id": "chapter-05-298",
+      "revision": "R195",
+      "beforeGreekSha256": "238cac223159706e3345ec12c05d6763c0cb225a74bdecc0cf8aa53287bb02c6",
+      "afterGreekSha256": "238cac223159706e3345ec12c05d6763c0cb225a74bdecc0cf8aa53287bb02c6",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-299",
+      "revision": "R195",
+      "beforeGreekSha256": "054ab701c9b014c18060d7af5dba3f84aac4440d0880df746ee3fb2ee2217ea9",
+      "afterGreekSha256": "054ab701c9b014c18060d7af5dba3f84aac4440d0880df746ee3fb2ee2217ea9",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-300",
+      "revision": "R195",
+      "beforeGreekSha256": "6c78d9805dcfbdc8443874256db2ca53594af8d5c25fc2b6297bbb86ef4da532",
+      "afterGreekSha256": "6c78d9805dcfbdc8443874256db2ca53594af8d5c25fc2b6297bbb86ef4da532",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-301",
+      "revision": "R195",
+      "beforeGreekSha256": "f87a07ad8717eafcfa5a5aa5bd403d1335c56ff1ff69517bb927417a9b3b1e55",
+      "afterGreekSha256": "f87a07ad8717eafcfa5a5aa5bd403d1335c56ff1ff69517bb927417a9b3b1e55",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-302",
+      "revision": "R195",
+      "beforeGreekSha256": "6c78d9805dcfbdc8443874256db2ca53594af8d5c25fc2b6297bbb86ef4da532",
+      "afterGreekSha256": "6c78d9805dcfbdc8443874256db2ca53594af8d5c25fc2b6297bbb86ef4da532",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-303",
+      "revision": "R195",
+      "beforeGreekSha256": "aeffb37f2ac0086367a1862e0fd1dccc305d43a907c80cf0d406e215e95be7d1",
+      "afterGreekSha256": "aeffb37f2ac0086367a1862e0fd1dccc305d43a907c80cf0d406e215e95be7d1",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-304",
+      "revision": "R195",
+      "beforeGreekSha256": "6c78d9805dcfbdc8443874256db2ca53594af8d5c25fc2b6297bbb86ef4da532",
+      "afterGreekSha256": "6c78d9805dcfbdc8443874256db2ca53594af8d5c25fc2b6297bbb86ef4da532",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-305",
+      "revision": "R195",
+      "beforeGreekSha256": "beb8692f6075d0c651c712c69e46be89b21f928811ecb3e1f775a9b0cd34ad89",
+      "afterGreekSha256": "03fde06bbd8b7b0683a48a9cf6d1b3d5348a3d05681cfa952db5ade7d1dd0a29",
+      "changed": true,
+      "before": "— Αυτόν τον κατάλογο τον πήρατε από το σπίτι του κυρίου Ντεστάνζ, απόψε τη νύχτα, δίχως αμφιβολία.",
+      "after": "— Αυτόν τον κατάλογο τον πήρατε από το σπίτι του κυρίου Ντεστάνζ, χθες τη νύχτα, δίχως αμφιβολία.",
+      "reason": "Past cette nuit."
+    },
+    {
+      "id": "chapter-05-306",
+      "revision": "R195",
+      "beforeGreekSha256": "6c78d9805dcfbdc8443874256db2ca53594af8d5c25fc2b6297bbb86ef4da532",
+      "afterGreekSha256": "6c78d9805dcfbdc8443874256db2ca53594af8d5c25fc2b6297bbb86ef4da532",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-307",
+      "revision": "R195",
+      "beforeGreekSha256": "4043c9310412b17fb82ff34015efafd13477eb119e4e2efdf1a510eef6c574e2",
+      "afterGreekSha256": "4043c9310412b17fb82ff34015efafd13477eb119e4e2efdf1a510eef6c574e2",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-308",
+      "revision": "R195",
+      "beforeGreekSha256": "61ef739d09590bc2c93ad4b67e7610ef054844607ed6f39fd7950775fac90028",
+      "afterGreekSha256": "61ef739d09590bc2c93ad4b67e7610ef054844607ed6f39fd7950775fac90028",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-309",
+      "revision": "R195",
+      "beforeGreekSha256": "88fc2ca363e31b531798f0a758baa0a0907cac7fc6b4610f9533371988716fca",
+      "afterGreekSha256": "88fc2ca363e31b531798f0a758baa0a0907cac7fc6b4610f9533371988716fca",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-310",
+      "revision": "R195",
+      "beforeGreekSha256": "ef2993db4adef3da7859bac5d4d8086417257853dc12eb1f1fac6e96f852c634",
+      "afterGreekSha256": "ef2993db4adef3da7859bac5d4d8086417257853dc12eb1f1fac6e96f852c634",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-311",
+      "revision": "R195",
+      "beforeGreekSha256": "c29f225c0d1df33aa21ad82665124f072dcc91d9479170a6b034b7a7823b69c2",
+      "afterGreekSha256": "c29f225c0d1df33aa21ad82665124f072dcc91d9479170a6b034b7a7823b69c2",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-312",
+      "revision": "R195",
+      "beforeGreekSha256": "abf619d9df7d1ea4d0b7af9bd05e59187d733c14a493c29ac578cf9a8b56d6c2",
+      "afterGreekSha256": "abf619d9df7d1ea4d0b7af9bd05e59187d733c14a493c29ac578cf9a8b56d6c2",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-313",
+      "revision": "R195",
+      "beforeGreekSha256": "97f5218c332a9e7932bd4c60115dab39920498dad3197ea662c14f3270428718",
+      "afterGreekSha256": "97f5218c332a9e7932bd4c60115dab39920498dad3197ea662c14f3270428718",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-314",
+      "revision": "R195",
+      "beforeGreekSha256": "61ef739d09590bc2c93ad4b67e7610ef054844607ed6f39fd7950775fac90028",
+      "afterGreekSha256": "61ef739d09590bc2c93ad4b67e7610ef054844607ed6f39fd7950775fac90028",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-315",
+      "revision": "R195",
+      "beforeGreekSha256": "ef50baf63bdd890eb078160b297120351b4a3cfeaa5d26158bf1124ff9017c48",
+      "afterGreekSha256": "ef50baf63bdd890eb078160b297120351b4a3cfeaa5d26158bf1124ff9017c48",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-316",
+      "revision": "R195",
+      "beforeGreekSha256": "5d1099d23ffa2492975be7b8202e241bd932d44fcf9de0f8267c4c1ab87174d5",
+      "afterGreekSha256": "cf5aa41a746aa336b1432c7e7b8ecc89109b2e278ebeed3526d856fff621acc6",
+      "changed": true,
+      "before": "— Ακούστε, κύριε, δεν έχω διάθεση για συζητήσεις κι εσείς, δυστυχώς για σας, δεν είστε σε θέση να με εμποδίσετε. Ας τελειώνουμε λοιπόν.",
+      "after": "— Ακούστε, κύριε, δεν έχω διάθεση για συζητήσεις κι εσείς, δυστυχώς για σας, δεν είστε σε θέση να μου αντισταθείτε. Ας τελειώνουμε λοιπόν.",
+      "reason": "Faire échec."
+    },
+    {
+      "id": "chapter-05-317",
+      "revision": "R195",
+      "beforeGreekSha256": "f6026cca957086c0cb61ce11ae63d8cf6a930c261101be9e20e8e782174df31a",
+      "afterGreekSha256": "f6026cca957086c0cb61ce11ae63d8cf6a930c261101be9e20e8e782174df31a",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-318",
+      "revision": "R195",
+      "beforeGreekSha256": "996ed35c6a0d2a230c8c6db5040efd12e0f5b3f43df762cb9ba88211a6760cda",
+      "afterGreekSha256": "996ed35c6a0d2a230c8c6db5040efd12e0f5b3f43df762cb9ba88211a6760cda",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-319",
+      "revision": "R195",
+      "beforeGreekSha256": "c457c0c98434d9addf2586ab6138b2f1eae9d31031bc96d6bca98550d50c4cf8",
+      "afterGreekSha256": "c457c0c98434d9addf2586ab6138b2f1eae9d31031bc96d6bca98550d50c4cf8",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-320",
+      "revision": "R195",
+      "beforeGreekSha256": "901f4da7daf5bc5af5dcd95341ad5b3b48a79f86aedd49031f6bd8556bdc0440",
+      "afterGreekSha256": "901f4da7daf5bc5af5dcd95341ad5b3b48a79f86aedd49031f6bd8556bdc0440",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-321",
+      "revision": "R195",
+      "beforeGreekSha256": "b5251e68685945df7b030df326cf835e73ad52c63c2fde7c6c591c1a2dae13cf",
+      "afterGreekSha256": "b5251e68685945df7b030df326cf835e73ad52c63c2fde7c6c591c1a2dae13cf",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-322",
+      "revision": "R195",
+      "beforeGreekSha256": "d8cf116f343402f94b03148ea61d2e7c02359f132d2a897c6d52094e4cade610",
+      "afterGreekSha256": "d8cf116f343402f94b03148ea61d2e7c02359f132d2a897c6d52094e4cade610",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-323",
+      "revision": "R195",
+      "beforeGreekSha256": "27c8608f923dd7d9f35b4795f04b43d9de7a9e66b0ad991704a5cb60d4699483",
+      "afterGreekSha256": "27c8608f923dd7d9f35b4795f04b43d9de7a9e66b0ad991704a5cb60d4699483",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-324",
+      "revision": "R195",
+      "beforeGreekSha256": "bcb8637d13dbaf19869476a6c609b909d1e9f4e945077a4c7dbdb73c6088b4b3",
+      "afterGreekSha256": "bcb8637d13dbaf19869476a6c609b909d1e9f4e945077a4c7dbdb73c6088b4b3",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-325",
+      "revision": "R195",
+      "beforeGreekSha256": "7717bd6c8b1a07e37d0c8a18680f8f1b41b9c15729b9869d0e1a08819259d569",
+      "afterGreekSha256": "7717bd6c8b1a07e37d0c8a18680f8f1b41b9c15729b9869d0e1a08819259d569",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-326",
+      "revision": "R195",
+      "beforeGreekSha256": "27079bfba692812f1e57d18578c6c3796fdbd1471abafc520ec310aaf9a0a35c",
+      "afterGreekSha256": "27079bfba692812f1e57d18578c6c3796fdbd1471abafc520ec310aaf9a0a35c",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-327",
+      "revision": "R195",
+      "beforeGreekSha256": "aee24083fa9d979c9116f2db20759f11aa32f49a72c0d16ae1c19af018bab970",
+      "afterGreekSha256": "aee24083fa9d979c9116f2db20759f11aa32f49a72c0d16ae1c19af018bab970",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-328",
+      "revision": "R195",
+      "beforeGreekSha256": "66d48ee99add7a079ffde461ad2d2e841aa7158a8c81c532dea9578be6e2a67b",
+      "afterGreekSha256": "e6dccc733862da05855f915925e714f1f473c05ac55cc4bb16973f1969d6ec64",
+      "changed": true,
+      "before": "— Ας προχωρήσουμε.",
+      "after": "— Εμπρός, λοιπόν.",
+      "reason": "Allons-y."
+    },
+    {
+      "id": "chapter-05-329",
+      "revision": "R195",
+      "beforeGreekSha256": "6f2c5c272814640422b35102e5fbe8048617823a85defbd7810f91ac6e6a62b7",
+      "afterGreekSha256": "4c7fbdc2e97789ca7dd27993b2cd378eb8e1a4c3b38979c5e14588bc21b566d5",
+      "changed": true,
+      "before": "Ο Λουπέν άνοιξε την πόρτα και φώναξε τον καπετάνιο και δύο ναύτες. Εκείνοι άρπαξαν τον Άγγλο και, αφού τον ερεύνησαν, του έδεσαν τα πόδια και τον στερέωσαν στην κουκέτα του καπετάνιου.",
+      "after": "Ο Λουπέν άνοιξε την πόρτα και φώναξε τον καπετάνιο και δύο ναύτες. Εκείνοι άρπαξαν τον Άγγλο και, αφού του έκαναν σωματική έρευνα, του έδεσαν τα πόδια και τον έδεσαν στην κουκέτα του καπετάνιου.",
+      "reason": "Fouillé and attachèrent."
+    },
+    {
+      "id": "chapter-05-330",
+      "revision": "R195",
+      "beforeGreekSha256": "7cb68d64223ad28f9501d94b70aaeacdedd4f86603278c485dc2aec0edcbca89",
+      "afterGreekSha256": "7cb68d64223ad28f9501d94b70aaeacdedd4f86603278c485dc2aec0edcbca89",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-331",
+      "revision": "R195",
+      "beforeGreekSha256": "0e00d02e0c1cb4b1504a1f3583cc75446230ad5582fe4df0f309c54dc0197eb0",
+      "afterGreekSha256": "0e00d02e0c1cb4b1504a1f3583cc75446230ad5582fe4df0f309c54dc0197eb0",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-332",
+      "revision": "R195",
+      "beforeGreekSha256": "a7e3e32d3f13f537697b92022326755f40e1a24280a17bb16ac386e80cdbd580",
+      "afterGreekSha256": "499e9f59f4d2a66eb353f0ed147db08124dc59c17111d030fae72595367645cb",
+      "changed": true,
+      "before": "— Καπετάνιε, ένας από το πλήρωμα θα παραμείνει εδώ στη διάθεση του κυρίου Σολμς, κι εσείς ο ίδιος θα του κάνετε συντροφιά όσο το δυνατόν περισσότερο. Να του φερθείτε με κάθε ευγένεια. Δεν είναι αιχμάλωτος, αλλά φιλοξενούμενος. Τι ώρα δείχνει το ρολόι σας, καπετάνιε;",
+      "after": "— Καπετάνιε, ένας από το πλήρωμα θα παραμείνει εδώ στη διάθεση του κυρίου Σολμς, κι εσείς ο ίδιος θα του κάνετε συντροφιά όσο το δυνατόν περισσότερο. Να του δείξετε κάθε σεβασμό και προσοχή. Δεν είναι αιχμάλωτος, αλλά φιλοξενούμενος. Τι ώρα δείχνει το ρολόι σας, καπετάνιε;",
+      "reason": "Tous les égards."
+    },
+    {
+      "id": "chapter-05-333",
+      "revision": "R195",
+      "beforeGreekSha256": "4a78a1254969c4fd583d2a3c858e198fc9b544657506e801a27bc46bac3b14b3",
+      "afterGreekSha256": "4a78a1254969c4fd583d2a3c858e198fc9b544657506e801a27bc46bac3b14b3",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-334",
+      "revision": "R195",
+      "beforeGreekSha256": "3e2b501df330745006fb6d6a3e866eacba730c85c72c3d24bbe05b92480543b4",
+      "afterGreekSha256": "ddb303a3d88429eb010244c3d0f427087c3c50956ca62e23ffb2a3bb9c1f727c",
+      "changed": true,
+      "before": "Ο Λουπέν συμβουλεύτηκε το ρολόι του και ύστερα ένα εκκρεμές ρολόι κρεμασμένο στο διαχωριστικό τοίχωμα της καμπίνας.",
+      "after": "Ο Λουπέν συμβουλεύτηκε το ρολόι του και ύστερα ένα ρολόι τοίχου κρεμασμένο στο διαχωριστικό τοίχωμα της καμπίνας.",
+      "reason": "Pendule, not necessarily pendulum mechanism."
+    },
+    {
+      "id": "chapter-05-335",
+      "revision": "R195",
+      "beforeGreekSha256": "7d4d7d6a9aa3c6740ccb8d65fb16bd4d16119e569e77c90f102112d3ac02e3a5",
+      "afterGreekSha256": "7d4d7d6a9aa3c6740ccb8d65fb16bd4d16119e569e77c90f102112d3ac02e3a5",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-336",
+      "revision": "R195",
+      "beforeGreekSha256": "6b427c4569c5ac6e87bde7867b4391678ecda8f6261a3c12a11cba24a69f3521",
+      "afterGreekSha256": "6b427c4569c5ac6e87bde7867b4391678ecda8f6261a3c12a11cba24a69f3521",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-337",
+      "revision": "R195",
+      "beforeGreekSha256": "037903b3d3d54396a770673d6837b1d152969b025f9f66aec5a24e3231d01918",
+      "afterGreekSha256": "4762818b629764084e1e8896ac6b6b8f93c8d8e5a94af146e44d188a1070204b",
+      "changed": true,
+      "before": "— Θα κάνετε έντεκα. Δεν πρέπει να προσεγγίσετε τη στεριά πριν αναχωρήσει το ατμόπλοιο που φεύγει από το Σαουθάμπτον τα μεσάνυχτα και φτάνει στη Χάβρη στις οκτώ το πρωί. Καταλαβαίνετε, έτσι δεν είναι, καπετάνιε; Επαναλαμβάνω: καθώς θα ήταν απεριόριστα επικίνδυνο για όλους μας να επιστρέψει ο κύριος στη Γαλλία με αυτό το πλοίο, δεν πρέπει να φτάσετε στο Σαουθάμπτον πριν από τη μία το πρωί.",
+      "after": "— Θα κάνετε έντεκα. Δεν πρέπει να προσεγγίσετε τη στεριά πριν αναχωρήσει το ατμόπλοιο που φεύγει από το Σαουθάμπτον τα μεσάνυχτα και φτάνει στη Χάβρη στις οκτώ το πρωί. Καταλαβαίνετε, έτσι δεν είναι, καπετάνιε; Επαναλαμβάνω: καθώς θα ήταν εξαιρετικά επικίνδυνο για όλους μας να επιστρέψει ο κύριος στη Γαλλία με αυτό το πλοίο, δεν πρέπει να φτάσετε στο Σαουθάμπτον πριν από τη μία το πρωί.",
+      "reason": "Infiniment dangereux, idiomatic intensity."
+    },
+    {
+      "id": "chapter-05-338",
+      "revision": "R195",
+      "beforeGreekSha256": "13726b858bb9ecddb10e3e20335c5d67e8dc9cf753c36b5977abd44f232d1ea5",
+      "afterGreekSha256": "13726b858bb9ecddb10e3e20335c5d67e8dc9cf753c36b5977abd44f232d1ea5",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-339",
+      "revision": "R195",
+      "beforeGreekSha256": "f572b3884d05e45fa4712e93cc05be62fdc37714ba85f2809da822231b530d7d",
+      "afterGreekSha256": "f572b3884d05e45fa4712e93cc05be62fdc37714ba85f2809da822231b530d7d",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-340",
+      "revision": "R195",
+      "beforeGreekSha256": "6bf5e89c83de379fc8dde3bcce4ea5eb51fbca006e67a1cc55cb387c32ad02c4",
+      "afterGreekSha256": "06496623478a6ee0b85ebb5ea6059bc4336c051f195510fc4d157eeceb9316d5",
+      "changed": true,
+      "before": "— Μέχρι αύριο.",
+      "after": "— Τα λέμε αύριο.",
+      "reason": "À demain."
+    },
+    {
+      "id": "chapter-05-341",
+      "revision": "R195",
+      "beforeGreekSha256": "88a736e116b184dc1aa49ca4120697ac0262914a780aed811686bf93456aa77c",
+      "afterGreekSha256": "88a736e116b184dc1aa49ca4120697ac0262914a780aed811686bf93456aa77c",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-342",
+      "revision": "R195",
+      "beforeGreekSha256": "abeeb5f3aa76b1f88f7e134bebbe69bf2d0b7f2a9ccbff280407fdd63f0e85a0",
+      "afterGreekSha256": "abeeb5f3aa76b1f88f7e134bebbe69bf2d0b7f2a9ccbff280407fdd63f0e85a0",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-344",
+      "revision": "R195",
+      "beforeGreekSha256": "68e7183b89baeb73c98b767060d30c80ea0a00808d9f91e930d7442e782ba6d4",
+      "afterGreekSha256": "68e7183b89baeb73c98b767060d30c80ea0a00808d9f91e930d7442e782ba6d4",
+      "changed": false
+    },
+    {
+      "id": "chapter-05-345",
+      "revision": "R195",
+      "beforeGreekSha256": "bb4ea72c36f8027faa060de52121f05b986333018e2d525f409e7910d7beb29f",
+      "afterGreekSha256": "bb4ea72c36f8027faa060de52121f05b986333018e2d525f409e7910d7beb29f",
+      "changed": false
+    },
+    {
+      "id": "chapter-06",
+      "revision": "R195",
+      "beforeGreekSha256": "3a5b1955904ac8b6de91fd2e1fa52aceacf1d53af8e40f9dfbe959df99266f73",
+      "afterGreekSha256": "3a5b1955904ac8b6de91fd2e1fa52aceacf1d53af8e40f9dfbe959df99266f73",
+      "changed": false
+    },
+    {
+      "id": "chapter-06-001",
+      "revision": "R195",
+      "beforeGreekSha256": "dc7b94e12cffc1d23c55f1f9bf77857827d2148f12a8f010df361e3b2db05533",
+      "afterGreekSha256": "dc7b94e12cffc1d23c55f1f9bf77857827d2148f12a8f010df361e3b2db05533",
+      "changed": false
+    },
+    {
+      "id": "chapter-06-002",
+      "revision": "R195",
+      "beforeGreekSha256": "1e7b2f09a8a72d01457ca12c746a2f08b1f512a6bb2a48ae5eb0a2625c4a98ce",
+      "afterGreekSha256": "1e7b2f09a8a72d01457ca12c746a2f08b1f512a6bb2a48ae5eb0a2625c4a98ce",
+      "changed": false
+    },
+    {
+      "id": "chapter-06-003",
+      "revision": "R195",
+      "beforeGreekSha256": "4825bc1af4b64088c62830e8a2e5365b4f0bac3e011b9ddfdd610897233d66bd",
+      "afterGreekSha256": "843d41cec24251f1a88c8b48f76c3939fc348330862baea49946023cfa56cd98",
+      "changed": true,
+      "before": "Από τις οκτώ, δώδεκα άμαξες μετακομίσεων είχαν κατακλύσει την οδό Κρεβό, ανάμεσα στη λεωφόρο του Δάσους της Βουλώνης και τη λεωφόρο Μπυζώ. Ο κύριος Φελίξ Ντέιβι εγκατέλειπε το διαμέρισμα που κατείχε στον τέταρτο όροφο του αριθμού 8. Και ο κύριος Ντυμπρέιγ, πραγματογνώμονας, ο οποίος είχε ενώσει σε ένα διαμέρισμα τον πέμπτο όροφο του ίδιου κτιρίου και τους πέμπτους ορόφους των δύο γειτονικών κτιρίων, έστελνε την ίδια ημέρα — απλή σύμπτωση, αφού οι κύριοι αυτοί δεν γνωρίζονταν — τις συλλογές επίπλων για τις οποίες τόσοι ανταποκριτές από το εξωτερικό τον επισκέπτονταν καθημερινά.",
+      "after": "Από τις οκτώ, δώδεκα άμαξες μετακομίσεων είχαν κατακλύσει την οδό Κρεβό, ανάμεσα στη λεωφόρο του Δάσους της Βουλώνης και τη λεωφόρο Μπυζώ. Ο κύριος Φελίξ Ντέιβι εγκατέλειπε το διαμέρισμα που κατείχε στον τέταρτο όροφο του αριθμού 8. Και ο κύριος Ντυμπρέιγ, πραγματογνώμονας, ο οποίος είχε ενώσει σε ένα διαμέρισμα τον πέμπτο όροφο του ίδιου κτιρίου και τους πέμπτους ορόφους των δύο γειτονικών κτιρίων, έστελνε την ίδια ημέρα — απλή σύμπτωση, αφού οι κύριοι αυτοί δεν γνωρίζονταν — τις συλλογές επίπλων για τις οποίες τόσοι συνεργάτες από το εξωτερικό τον επισκέπτονταν καθημερινά.",
+      "reason": "Correspondants in commercial context."
+    },
+    {
+      "id": "chapter-06-004",
+      "revision": "R195",
+      "beforeGreekSha256": "1a0b5bdc2a44a4447464fc88057dfc40ac18a24143de3b7e896c3c5d414aea76",
+      "afterGreekSha256": "1a0b5bdc2a44a4447464fc88057dfc40ac18a24143de3b7e896c3c5d414aea76",
+      "changed": false
+    },
+    {
+      "id": "chapter-06-005",
+      "revision": "R195",
+      "beforeGreekSha256": "f3466907d367b9e58ca376049e0e6c48fe836ea3f340a855996357c6c42d0810",
+      "afterGreekSha256": "69df1b215f4eb4277844357125817cd14edc0232c9a8c48a8b991309d301a594",
+      "changed": true,
+      "before": "Ο κύριος Φελίξ Ντέιβι, κομψός νεαρός ντυμένος σύμφωνα με την πιο εκλεπτυσμένη μόδα, αλλά κρατώντας στο χέρι ένα μπαστούνι γυμναστικής, το βάρος του οποίου μαρτυρούσε ότι ο κάτοχός του είχε ασυνήθιστα δυνατό δικέφαλο, απομακρύνθηκε ήρεμα και κάθισε στο παγκάκι του εγκάρσιου διαδρόμου που τέμνει τη λεωφόρο του Δάσους, απέναντι από την οδό Περγκολέζ. Δίπλα του μια γυναίκα, ντυμένη σαν μικροαστή, διάβαζε την εφημερίδα της, ενώ ένα παιδί έπαιζε σκάβοντας με το φτυαράκι του έναν σωρό άμμου.",
+      "after": "Ο κύριος Φελίξ Ντέιβι, κομψός νεαρός ντυμένος σύμφωνα με την πιο εκλεπτυσμένη μόδα, αλλά κρατώντας στο χέρι ένα μπαστούνι γυμναστικής, το βάρος του οποίου μαρτυρούσε ότι ο κάτοχός του είχε ασυνήθιστα δυνατό δικέφαλο μυ, απομακρύνθηκε ήρεμα και κάθισε στο παγκάκι του εγκάρσιου διαδρόμου που τέμνει τη λεωφόρο του Δάσους, απέναντι από την οδό Περγκολέζ. Δίπλα του μια γυναίκα, ντυμένη σαν μικροαστή, διάβαζε την εφημερίδα της, ενώ ένα παιδί έπαιζε σκάβοντας με το φτυαράκι του έναν σωρό άμμου.",
+      "reason": "Greek clarity."
+    },
+    {
+      "id": "chapter-06-006",
+      "revision": "R195",
+      "beforeGreekSha256": "acc47920dde91126d12234ae7155116699c6928ee29392dc2581a3a8e2fa0a7a",
+      "afterGreekSha256": "acc47920dde91126d12234ae7155116699c6928ee29392dc2581a3a8e2fa0a7a",
+      "changed": false
+    },
+    {
+      "id": "chapter-06-007",
+      "revision": "R195",
+      "beforeGreekSha256": "01e3d3350433e0bbf7472614a9485b31846ce150a4934b11dd4617b6bb4f824d",
+      "afterGreekSha256": "01e3d3350433e0bbf7472614a9485b31846ce150a4934b11dd4617b6bb4f824d",
+      "changed": false
+    },
+    {
+      "id": "chapter-06-008",
+      "revision": "R195",
+      "beforeGreekSha256": "6424bad344d4d591d43db5fc0694356fcbbb3b31aeb0334df2ffdfc8b1d3df43",
+      "afterGreekSha256": "6424bad344d4d591d43db5fc0694356fcbbb3b31aeb0334df2ffdfc8b1d3df43",
+      "changed": false
+    },
+    {
+      "id": "chapter-06-009",
+      "revision": "R195",
+      "beforeGreekSha256": "bc94ffa2dbaa054ceceb851d9f63be22e792742cd36655ed10df597afec3e675",
+      "afterGreekSha256": "bc94ffa2dbaa054ceceb851d9f63be22e792742cd36655ed10df597afec3e675",
+      "changed": false
+    },
+    {
+      "id": "chapter-06-010",
+      "revision": "R195",
+      "beforeGreekSha256": "b9761a60df09470b7d7edb27efb982161b8fd35abc7c3108c6e26b131eebe2b2",
+      "afterGreekSha256": "b9761a60df09470b7d7edb27efb982161b8fd35abc7c3108c6e26b131eebe2b2",
+      "changed": false
+    },
+    {
+      "id": "chapter-06-011",
+      "revision": "R195",
+      "beforeGreekSha256": "0cab5c6407891fd3f23547e28fd9abbd4fb8fdcd5e617f779f3473d9979957fa",
+      "afterGreekSha256": "0cab5c6407891fd3f23547e28fd9abbd4fb8fdcd5e617f779f3473d9979957fa",
+      "changed": false
+    },
+    {
+      "id": "chapter-06-012",
+      "revision": "R195",
+      "beforeGreekSha256": "9ddafc5cc26b53620f2391ea3da06dcdc6a66bd8421a63ef2594b3a26d212763",
+      "afterGreekSha256": "9ddafc5cc26b53620f2391ea3da06dcdc6a66bd8421a63ef2594b3a26d212763",
+      "changed": false
+    },
+    {
+      "id": "chapter-06-013",
+      "revision": "R195",
+      "beforeGreekSha256": "183164d0fcd187d953fe364cdce1fb109fa736c8dc52d49577dccb918e0d5844",
+      "afterGreekSha256": "5a1ae1d7b3803d2455d0e40ae2fa85e0fc860c6e5123bc5ed262e4c51bdd5187",
+      "changed": true,
+      "before": "— Κανένα τηλεγράφημα απόψε τη νύχτα;",
+      "after": "— Κανένα τηλεγράφημα χθες τη νύχτα;",
+      "reason": "Past cette nuit."
+    },
+    {
+      "id": "chapter-06-014",
+      "revision": "R195",
+      "beforeGreekSha256": "08dd64b2f48fbb56666437c7a089968930ca625478060c73bdaf678be6d7a899",
+      "afterGreekSha256": "08dd64b2f48fbb56666437c7a089968930ca625478060c73bdaf678be6d7a899",
+      "changed": false
+    },
+    {
+      "id": "chapter-06-015",
+      "revision": "R195",
+      "beforeGreekSha256": "d124fb43fbd6037e10d6d4d8bd64f54ae62c7ae20a7581c466c3d83c47534569",
+      "afterGreekSha256": "d124fb43fbd6037e10d6d4d8bd64f54ae62c7ae20a7581c466c3d83c47534569",
+      "changed": false
+    },
+    {
+      "id": "chapter-06-016",
+      "revision": "R195",
+      "beforeGreekSha256": "67d7eb368b4361208d6a03c884e81b5c2d3c5449fe52dc44190dfc043461237e",
+      "afterGreekSha256": "67d7eb368b4361208d6a03c884e81b5c2d3c5449fe52dc44190dfc043461237e",
+      "changed": false
+    }
+  ]
+}
