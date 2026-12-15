@@ -1,0 +1,82 @@
+{
+  "revision": "TRIANGLE-S47",
+  "date": "2026-12-15",
+  "work": "lupin/triangle.json",
+  "totalSourceRows": 3580,
+  "previousSnapshotReviewedRows": 582,
+  "newReviewedRows": 230,
+  "newCorrectedRows": 57,
+  "cumulativeHistoricalReviewedRows": 438,
+  "cumulativeHistoricalCorrectedRows": 114,
+  "combinedRecordedReviewedRows": 1020,
+  "remainingHistoricalReviewRows": 2560,
+  "newRecoveredRows": 125,
+  "availableRecordedRows": 1020,
+  "remainingRecoveryRows": 2560,
+  "recoveredAwaitingReview": 0,
+  "packets": [
+    {
+      "revision": "R237",
+      "session": 46,
+      "path": "data/editorial-certification/triangle-candidates/E003-S46-R237.json",
+      "reviewBlob": "b9083233a96f9a721989d32886c5cc50f7f82ef6",
+      "recoveryBlob": "da0a18d3cc71dd4e4ebe67ae96c8d272dc0221ff",
+      "reviewed": 110,
+      "corrected": 27,
+      "first": "chapter-01",
+      "last": "chapter-01-109"
+    },
+    {
+      "revision": "R238",
+      "session": 46,
+      "path": "data/editorial-certification/triangle-candidates/E003-S46-R238.json",
+      "reviewBlob": "4bfd382b7f10145d54b301dcc0b520546a2a0d83",
+      "recoveryBlob": "d27361c8498245e277f15c709611a46819d584b2",
+      "reviewed": 54,
+      "corrected": 13,
+      "first": "chapter-01-110",
+      "last": "chapter-01-163"
+    },
+    {
+      "revision": "R239",
+      "session": 46,
+      "path": "data/editorial-certification/triangle-candidates/E003-S46-R239.json",
+      "reviewBlob": "13304269150aa0a21672786b65899f5e50385da3",
+      "recoveryBlob": "3c92e2a4ae3abcb4aa5d939dee7cfc9900db61b9",
+      "reviewed": 44,
+      "corrected": 17,
+      "first": "chapter-02",
+      "last": "chapter-02-043"
+    },
+    {
+      "revision": "R239",
+      "session": 47,
+      "path": "data/editorial-certification/triangle-candidates/E003-S47-R239.json",
+      "reviewBlob": "0417a5f01b02b4d03b64097f467d45448295ae5d",
+      "recoveryBlob": "3c92e2a4ae3abcb4aa5d939dee7cfc9900db61b9",
+      "reviewed": 105,
+      "corrected": 24,
+      "first": "chapter-02-044",
+      "last": "chapter-02-148"
+    },
+    {
+      "revision": "R240",
+      "session": 47,
+      "path": "data/editorial-certification/triangle-candidates/E003-S47-R240.json",
+      "reviewBlob": "30697cdc3c3e3ef4015c467a3fc3faca7034fdfa",
+      "recoveryBlob": "12242fd0a7426605f9559f4bcad92f436d474c5d",
+      "reviewed": 125,
+      "corrected": 33,
+      "first": "chapter-03",
+      "last": "chapter-03-124"
+    }
+  ],
+  "recoveryCommit": "b88733cb06b9407ee7022413efa56a29aad9c299",
+  "reviewCommit": "a1e4b797fe9e6261aed950efd0b992c06429b5be",
+  "next": "Chapter IV; recover R241 and subsequent historical patches after verifying their IDs and source hashes; minimum 200 new reviews.",
+  "canonicalNewCredits": 0,
+  "canonicalReplayVerified": false,
+  "productionIntegrated": false,
+  "fullCertification": false,
+  "qualification": "Chapters I–III historical paired text restored and reviewed; 438 unique IDs, 114 corrected rows. Prior 582 snapshot reviews remain separate. No canonical production replay."
+}
