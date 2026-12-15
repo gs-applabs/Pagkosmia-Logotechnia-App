@@ -679,7 +679,7 @@
     "blocker": "Pinned release assets exist, but no raw archive available in runtime; direct download DNS failed, project/library search returned no matching file. No replay or new certification. Do not retranslate existing material.",
     "publicMainReconciliation": {
       "asOf": "2026-12-15",
-      "sourceCommit": "25043aed6f19cdd4da3b6d3e64046de041452ba4",
+      "sourceCommit": "5dd757cb20da0fbcb8afde6fe9241417f811016c",
       "legacyTranslationEditorialPaths": 344,
       "allPathsPresent": true,
       "exactBeforeMetadataUnion": 343,
@@ -715,6 +715,12 @@
           "rows": 75,
           "corrections": 35,
           "commit": "25043aed6f19cdd4da3b6d3e64046de041452ba4"
+        },
+        {
+          "session": 34,
+          "rows": 75,
+          "corrections": 33,
+          "commit": "5dd757cb20da0fbcb8afde6fe9241417f811016c"
         }
       ],
       "newHistoricalCanonicalCredits": 0,
@@ -722,20 +728,20 @@
       "productionReplay": false,
       "latestHistoricalBatch": {
         "work": "lupin/barre.json",
-        "completedPacket": "011",
-        "nextPacket": "012",
+        "completedPacket": "012",
+        "nextPacket": "013",
         "readback": true,
         "canonicalCredits": 0
       },
       "historicalUniqueScope": {
         "ledgerUniqueIds": 229,
-        "candidateUniqueIds": 656,
+        "candidateUniqueIds": 731,
         "overlappingIds": 60,
-        "uniqueIds": 825,
-        "newSessions29to33": {
-          "reviewedCandidateRows": 300,
-          "corrections": 158,
-          "newUniqueAgainstLegacyLedger": 240
+        "uniqueIds": 900,
+        "newSessions29to34": {
+          "reviewedCandidateRows": 375,
+          "corrections": 191,
+          "newUniqueAgainstLegacyLedger": 315
         },
         "qualification": "Counts of historical IDs only. 60 overlapping IDs held or deduplicated during actual replay; no canonical certification."
       }
@@ -768,19 +774,25 @@
     ],
     "qualification": "Planning scenario only, not a deadline or certification. Visual allocation is unmeasured and must be replaced by exact deficits and actual throughput after archive recovery. Prior median was recovery-stage throughput, not proven on the full R260 base. Historical candidates are not counted as canonical progress. Integration and acceptance allocations are conditional on archive availability and rights; no finite completion commitment while these remain blocked.",
     "ci": {
-      "previousS32": {
-        "id": 49411903080,
+      "previousS33": {
+        "id": 49412904785,
         "status": "success"
       },
       "installerRecovery": {
         "id": 49412705614,
-        "status": "in_progress_at_inspection",
-        "editorialContracts": "success",
-        "exactWpf": "success"
+        "status": "success"
       },
-      "currentS33": {
-        "id": 49412904785,
-        "status": "queued_at_inspection"
+      "historicalWorkbooks": {
+        "id": 49457765174,
+        "status": "success"
+      },
+      "currentS34": {
+        "id": 49458084331,
+        "status": "in_progress_at_inspection"
+      },
+      "massPublicRecovery": {
+        "id": 49458168480,
+        "status": "in_progress_at_inspection"
       }
     }
   },
@@ -806,10 +818,39 @@
     "canonicalReplayExecuted": false,
     "ci": {
       "id": 49412705614,
-      "editorialContracts": "success",
-      "exactWpf": "success",
-      "windowsBuild": "in_progress_at_inspection"
+      "status": "success"
     },
     "qualification": "Existing published installer metadata verified, not actual EXE contents. Source and tests moved to canonical public main; exact installed-member recovery and overlap handling enabled. No actual R260 member bytes obtained this session."
+  },
+  "historicalRecoveryAlternative": {
+    "workbookCommit": "21de292c9c6737e8cee830de332c7e20287eda73",
+    "workbookCI": {
+      "id": 49457765174,
+      "status": "success"
+    },
+    "actualPacketsVerified": 72,
+    "works": 4,
+    "greekRows": 5256,
+    "pairedBefore": 4151,
+    "missingOriginalBefore": 1105,
+    "exactSourceOverlay": {
+      "commit": "5dd757cb20da0fbcb8afde6fe9241417f811016c",
+      "source": "https://fr.wikisource.org/w/index.php?title=La_Barre-y-va/08&oldid=7030420",
+      "rows": 4,
+      "exactHistoricalSHA256": true,
+      "readback": true
+    },
+    "pairedAfterSeed": 4155,
+    "missingAfterSeed": 1101,
+    "automatedRecovery": {
+      "commit": "47f119a8ba5ff6704c28f1c795dc38d208cbe717",
+      "run": 49458168480,
+      "status": "in_progress_at_inspection",
+      "scope": "1,105 missing original hashes across Barre and Barnett; exact match only, public source artifact, no private access"
+    },
+    "fullR260Recovered": false,
+    "canonicalAlignmentVerified": false,
+    "editorialCertification": false,
+    "qualification": "Historical workbook assembly verified by actual public packet CI. Four previously absent source paragraphs recovered exactly and reviewed; mass search pending. Private source archive metadata available; actual bytes still unavailable; no new private writes."
   }
 }
