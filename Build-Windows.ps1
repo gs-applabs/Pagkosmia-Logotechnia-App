@@ -60,6 +60,8 @@ try {
         Invoke-Py 'tools\verify_application_corpus.py' $corpus
         Invoke-Py 'tools\integrate_staged_interior.py' $corpus --report "$dist\interior-integration.json"
         Invoke-Py 'tools\prepare_corpus.py' $corpus
+        Invoke-Py 'tools\integrate_synopses.py' $corpus --report "$stage\synopsis-integration.json"
+        Invoke-Py 'tools\integrate_synopses.py' $corpus --report "$stage\synopsis-integration.json" --verify-only
         Invoke-Py 'tools\integrate_staged_interior.py' $corpus --report "$dist\interior-integration.json" --verify-only
         Invoke-Py 'tools\verify_application_corpus.py' $corpus --report "$dist\translation-integration.json"
         Invoke-Py 'tools\qa_all.py' $corpus
@@ -75,6 +77,7 @@ try {
     $app = Join-Path $publish 'PGK.Desktop.Wpf.exe'
     if (!$Fixture) {
         Invoke-Py 'tools\verify_application_corpus.py' (Join-Path $publish 'Corpus')
+        Invoke-Py 'tools\integrate_synopses.py' (Join-Path $publish 'Corpus') --report "$stage\synopsis-integration.json" --verify-only
         Invoke-Py 'tools\integrate_staged_interior.py' (Join-Path $publish 'Corpus') --report "$dist\interior-integration.json" --verify-only
         if (!$EditorialQA) { Invoke-Py 'tools\verify_distribution_rights.py' (Join-Path $publish 'Corpus') $RightsManifest }
     }
@@ -116,6 +119,7 @@ try {
         if ((Get-FileHash "$target\PGK.Desktop.Wpf.exe").Hash -ne (Get-FileHash $app).Hash) { throw 'Installed file mismatch' }
         if (!$Fixture) {
             Invoke-Py 'tools\verify_application_corpus.py' (Join-Path $target 'Corpus')
+        Invoke-Py 'tools\integrate_synopses.py' (Join-Path $target 'Corpus') --report "$stage\synopsis-integration.json" --verify-only
             Invoke-Py 'tools\integrate_staged_interior.py' (Join-Path $target 'Corpus') --report "$dist\interior-integration.json" --verify-only
             if (!$EditorialQA) { Invoke-Py 'tools\verify_distribution_rights.py' (Join-Path $target 'Corpus') $RightsManifest }
             Run-Gate "$target\PGK.Desktop.Wpf.exe" 'installed production corpus' @('--verify-production')

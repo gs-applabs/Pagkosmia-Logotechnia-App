@@ -65,6 +65,8 @@ def stage_editorial(source, target):
     for f in sorted(bundle.iterdir()):
         if f.suffix.lower() in {".json", ".webp", ".png", ".jpg", ".jpeg"}:
             total = copy_one(safe(source, folder + "/" + f.name), target / folder / f.name, total)
+    synopsis = "visual-staging/synopses/SYN01-complete-117.json"
+    total = copy_one(safe(source, synopsis), target / synopsis, total)
     print("PASS local editorial input staged; executable scripts and unrelated files excluded")
 
 def stage_corpus(source, target):
