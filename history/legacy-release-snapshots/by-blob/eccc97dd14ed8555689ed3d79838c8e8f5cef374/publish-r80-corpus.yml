@@ -1,0 +1,87 @@
+name: Publish verified R80 corpus
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-r80-corpus.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch pinned R74 library
+        run: gh release download data-r74 --pattern PGK-R74-data.zip
+      - name: Reconstruct and verify R80 library and text-only package
+        shell: bash
+        run: |
+          python - <<'PY'
+          import base64, hashlib, io, json, zipfile
+          from pathlib import Path
+          def digest(b): return hashlib.sha256(b).hexdigest()
+          base=json.loads(Path('data/consolidated-manifest.json').read_text(encoding='utf-8'))
+          assert base['corpus']=='R74'
+          assert digest(Path(base['asset']).read_bytes())==base['sha256']
+          allowed={'lupin/barnett.json':'335039b0957181c03d06799431b5a0884d71b7dd341f7adbd325ea91d4d2aa0a','lupin/demeure.json':'ebc5c3463a4d4b5729938cbd170b587c23a0dbcf3a5b9ac1fb601ab0d2d1aa1d','lupin/catalogue.json':'2ac0f878a04dc0865cd83044a5bc740ed1a9b0e429ed405f443edf5859eb0dd6','wpf-index.json':'15a10e1d70c5c4c7ac9626a565f5de1d2fd6a32372b02865901546f9bf4e181b','wpf-inventory.json':'05155bbf71a11ef8aa52993388fd136ccdc515ad0c71ddba56d6c34c5b0451ff'}
+          raw=base64.b64decode(''.join(p.read_text().strip() for p in sorted(Path('data/r80-transfer').glob('part*.b64'))),validate=True)
+          assert digest(raw)=='b4237ac12fc6ab504d2b7478e77d0bd370052a0df5bea17c2ad40faf9d2b1996'
+          with zipfile.ZipFile(io.BytesIO(raw)) as z:
+              assert set(z.namelist())==set(allowed)
+              patch={n:z.read(n) for n in z.namelist()}
+          assert {n:digest(b) for n,b in patch.items()}==allowed
+          with zipfile.ZipFile(base['asset']) as z, zipfile.ZipFile('PGK-R80-data.zip','w',zipfile.ZIP_DEFLATED,compresslevel=6) as out, zipfile.ZipFile('PGK-R80-translations.zip','w',zipfile.ZIP_DEFLATED,compresslevel=6) as text:
+              assert set(z.namelist())==set(base['files'])
+              hashes={}
+              texts={}
+              for n in sorted(z.namelist()):
+                  old=z.read(n)
+                  assert digest(old)==base['files'][n],n
+                  new=patch.get(n,old)
+                  if n in ('lupin/barnett.json','lupin/demeure.json'):
+                      a=json.loads(old)['blocks']; b=json.loads(new)['blocks']
+                      assert len(a)==len(b)
+                      for x,y in zip(a,b):
+                          assert x['id']==y['id']
+                          assert {k:v for k,v in x.items() if k!='el'}=={k:v for k,v in y.items() if k!='el'},x['id']
+                          if x.get('el'): assert x['el']==y.get('el'),x['id']
+                  out.writestr(n,new); hashes[n]=digest(new)
+                  if n.endswith('.json') or n=='license.txt':
+                      text.writestr(n,new); texts[n]=digest(new)
+              text.writestr('TRANSLATIONS-MANIFEST.json',json.dumps({'revision':'R80','repository':'gs-applabs/Pagkosmia-Logotechnia','files':texts},ensure_ascii=False,indent=2)+'\n')
+              text.writestr('README.md','# R80 translations only\n117 works; original texts, translations, catalogues and metadata. No application source or binary artwork.\n')
+          assert len(hashes)==549
+          assert {n for n in hashes if hashes[n]!=base['files'][n]}==set(allowed)
+          with zipfile.ZipFile('PGK-R80-data.zip') as z:
+              assert z.testzip() is None
+              assert all(digest(z.read(n))==h for n,h in hashes.items())
+              idx=json.loads(z.read('wpf-index.json'))['Works']
+              assert len(idx)==120
+              assert sum(x['OriginalBlocks'] for x in idx)==128943
+              assert sum(x['GreekAligned'] for x in idx)==79897
+              assert len({x['Path'] for x in idx if x.get('Path')})==117
+          with zipfile.ZipFile('PGK-R80-translations.zip') as z:
+              assert z.testzip() is None
+              assert all(digest(z.read(n))==h for n,h in texts.items())
+          asset=Path('PGK-R80-data.zip')
+          with asset.open('rb') as f: sha=hashlib.file_digest(f,'sha256').hexdigest()
+          manifest={'corpus':'R80','release':'data-r80','asset':asset.name,'sha256':sha,'bytes':asset.stat().st_size,'files':hashes}
+          Path('consolidated-manifest-r80.json').write_text(json.dumps(manifest,indent=1)+'\n')
+          print('PASS 549 library files, 117 books, 79,897 Greek aligned blocks',sha)
+          PY
+      - name: Publish R80 data and text source to private repository
+        run: |
+          gh release create data-r80 PGK-R80-data.zip PGK-R80-translations.zip consolidated-manifest-r80.json --target "$GITHUB_SHA" --title "Corpus R80 — complete available library" --notes "R74 pinned corpus plus five byte-verified R80 files. 117 works, 79,897 translated blocks. Drafts; no new Windows certification." --prerelease --latest=false
+      - name: Re-download and validate published assets
+        run: |
+          mkdir verify
+          gh release download data-r80 --dir verify
+          for f in PGK-R80-data.zip PGK-R80-translations.zip consolidated-manifest-r80.json; do cmp "$f" "verify/$f"; done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r80-manifest
+          path: consolidated-manifest-r80.json
+          retention-days: 7
