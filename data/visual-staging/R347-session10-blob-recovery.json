@@ -1,0 +1,55 @@
+{
+  "schema": "pgk-visual-git-blob-recovery-v1",
+  "revision": "R347",
+  "session": 10,
+  "scope": "Restore exact locally recovered WebP bytes using existing Git blob references; candidate staging only.",
+  "sourceArchive": "recovered-backcovers.zip",
+  "archiveSha256": "39d9c7a3f7c00fd8cbc527dfd8a62e21dd9ec30221668f2c67a84de41f37beee",
+  "checkedGitBlobIds": 32,
+  "accepted": 4,
+  "rejectedAsInvalidBlob": 28,
+  "baseCommit": "ba257cda55e200eb6a512c23df46d49d05ac5f42",
+  "restoreCommit": "f9ecfe17e0add2b5ac537f1a6cbf88d39ea77ff2",
+  "mainUpdated": true,
+  "unchangedExistingBlobs": 627,
+  "assets": [
+    {
+      "path": "covers/verne/bounty-back.webp",
+      "gitBlobSha": "12eb8fbaf7f8d426111f6905ca584fb9cb645763",
+      "bytes": 169172,
+      "sha256": "26a5d5aa8a89090538930f9ad46f7fa8e45316b4a7fef6668eb341ee78a37e2e"
+    },
+    {
+      "path": "covers/lupin/barnett-back.webp",
+      "gitBlobSha": "6766cc7f83810f61d9d59f813b4268e8047ffd73",
+      "bytes": 171476,
+      "sha256": "4defc00206ea19a1960aea061e9aaef0243fc6474f6757761b82c5a0a061df5b"
+    },
+    {
+      "path": "covers/lupin/barre-back.webp",
+      "gitBlobSha": "f50c35678be7f73e4300d5cc1757270881e84689",
+      "bytes": 165226,
+      "sha256": "f63417d8d90d545fb63ef3f949ea607a16cfb820fbcad896d525bfc51b350602"
+    },
+    {
+      "path": "covers/lupin/theatre-back.webp",
+      "gitBlobSha": "fd3e4e5efd6c0b81f10422603955b1b620ec940d",
+      "bytes": 174348,
+      "sha256": "d9e9aaba371f7c51affb4d9ee0b298bc9aac5906031dbd1e724352992c601205"
+    }
+  ],
+  "liveInventory": {
+    "manifestAssets": 124,
+    "presentInGit": 85,
+    "missingInGit": 39,
+    "missingBackcovers": 28,
+    "missingFrontcovers": 11,
+    "sizeMismatches": 0
+  },
+  "limitations": [
+    "Local recovered bytes hashed with SHA256 and Git blob SHA1. Live tree confirms exact Git object identities and sizes, not a new binary download/independent remote SHA256 calculation.",
+    "28 other computed object IDs rejected by create-tree API; do not infer originals never existed in any historical repository.",
+    "No new artwork, no approval or production import. Existing candidate manifest unchanged.",
+    "Original 32-file git patch now partially overlaps repository and must not be blindly applied."
+  ]
+}

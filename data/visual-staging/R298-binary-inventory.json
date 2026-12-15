@@ -1,0 +1,814 @@
+{
+  "schema": "pgk-visual-inventory-audit-v1",
+  "date": "2026-12-03",
+  "sourceCommit": "56276fcfc47a866f75096060e6bdb96660754b41",
+  "pinnedCorpus": "R260",
+  "status": "REVIEW_AND_MISSING_BINARY_RECOVERY_REQUIRED",
+  "counts": {
+    "manifestAssets": 124,
+    "presentInGit": 81,
+    "missingInGit": 43,
+    "presentBackcovers": 81,
+    "missingBackcovers": 32,
+    "presentFrontcovers": 0,
+    "missingFrontcovers": 11,
+    "sizeMismatches": 0
+  },
+  "present": [
+    {
+      "path": "covers/cases/glor-back.webp",
+      "bytes": 152940,
+      "expectedSha256": "e8491fd969ebd0a6ee1ec42330815be21cf99055ed269ac0ebc3c75996a1e29d",
+      "gitBlob": "2ab2e76ae33d246f8a8820fe4deaf6551ed9ba08"
+    },
+    {
+      "path": "covers/cases/musg-back.webp",
+      "bytes": 151514,
+      "expectedSha256": "4c390920cdb5d3a7b0f6f106f4b66e6ad0251ac3ef9220fcfd4988dc50f7746a",
+      "gitBlob": "1761a1cd5590f7f0f74ee2c7b363f1b8ac165e8f"
+    },
+    {
+      "path": "covers/cases/stud-back.webp",
+      "bytes": 156160,
+      "expectedSha256": "1886adb300a868ba60ee66ed736f2655eba9c7d6989dca5a5630eab8d76ce2a7",
+      "gitBlob": "16a3c35369e1e55d08ad12ee6bae82ad6bd69532"
+    },
+    {
+      "path": "covers/cases/spec-back.webp",
+      "bytes": 143248,
+      "expectedSha256": "8d90e5633e9197502f04739a7629aafd692c6572df54b86d78effd460d3485dc",
+      "gitBlob": "cfa88186a9797e444db22780dbb3d8a5d647e16d"
+    },
+    {
+      "path": "covers/cases/resi-back.webp",
+      "bytes": 156440,
+      "expectedSha256": "8a0cdbf3b5abd0bfdf556421c60013fd97b8115a2331375b08cefcd93f313416",
+      "gitBlob": "a1edceca59c8c83afeb729d6accafe0b6c897c3f"
+    },
+    {
+      "path": "covers/cases/nobl-back.webp",
+      "bytes": 148638,
+      "expectedSha256": "60fd3128f0d7ebbddd766276659ecc023e3cd27f7990afde6f2abb5525c78e38",
+      "gitBlob": "85931f48b3f762ba43292c1bdfbff2651b086578"
+    },
+    {
+      "path": "covers/cases/seco-back.webp",
+      "bytes": 147916,
+      "expectedSha256": "1ebc980304749dbeb2b9a0b4b4ad2751f68fef18326ec77d91823b5360f82a41",
+      "gitBlob": "8d1e8f470ea0ea743514877e895f00f78808ced6"
+    },
+    {
+      "path": "covers/cases/reig-back.webp",
+      "bytes": 144682,
+      "expectedSha256": "5759e71b57e7ea0d5d5af68cece6eab22eeddb1e3557c9d8eac436dc06d47127",
+      "gitBlob": "31f6561f44daa2698a6a6c82bbbd2e38625f0230"
+    },
+    {
+      "path": "covers/cases/twis-back.webp",
+      "bytes": 156286,
+      "expectedSha256": "0d9d4176ea2fe34a6754557425a182c3232e5fc1ecd75db0550e950dbfe88334",
+      "gitBlob": "2e4d174ca4af607f0d4f8eea425cecb7fdf75211"
+    },
+    {
+      "path": "covers/cases/five-back.webp",
+      "bytes": 159918,
+      "expectedSha256": "495c44c8ab25b5563a25f37698a9a8adc754c2b39d8a7b9fac8947e402c414a4",
+      "gitBlob": "8afeaf84f2242f606953ae82ae41d8b42e64d1c4"
+    },
+    {
+      "path": "covers/cases/iden-back.webp",
+      "bytes": 151342,
+      "expectedSha256": "4ac2f27caadf1fcf9e8dfb9e536e8ac46a0584910f149b0de0c15018cae0c911",
+      "gitBlob": "806f7cf327a27c48db1d784fad25ba5f70d06986"
+    },
+    {
+      "path": "covers/cases/redh-back.webp",
+      "bytes": 166930,
+      "expectedSha256": "dea81de3d93267d574c133ef064cf1e1fd6324e5aeffa19437a8550fe954579e",
+      "gitBlob": "f0a78b14d48db011977501e5206f21b3d10b2b4f"
+    },
+    {
+      "path": "covers/cases/dyin-back.webp",
+      "bytes": 159392,
+      "expectedSha256": "a6f558e304823a9e25623191a004a5aaa3ae65913f17ed8e694574d1cc0cfb58",
+      "gitBlob": "07f789f17e73b245bf2e9d22743c40736146a921"
+    },
+    {
+      "path": "covers/cases/blue-back.webp",
+      "bytes": 146826,
+      "expectedSha256": "a4db61627f9fb24b7f1cde80d094f91340fd1b4342e4c6126a8b7070fb870d76",
+      "gitBlob": "8754cd54270a4a51d725c5feaa2c0ba477cd18e6"
+    },
+    {
+      "path": "covers/cases/vall-back.webp",
+      "bytes": 150874,
+      "expectedSha256": "58b093f095301e5d32c84495788fa8df24cdce4cc1e48bd187ef49b4f9287f24",
+      "gitBlob": "13e1a2ef0c1117fb4be69e5bd483954ed825fabd"
+    },
+    {
+      "path": "covers/cases/scan-back.webp",
+      "bytes": 149126,
+      "expectedSha256": "00e7c7be1dcc065d3317250c75122c7df664d454aad957bae843d143dd0c7160",
+      "gitBlob": "fbadd09ec0ddfd2d38872de20040cdc40e61582d"
+    },
+    {
+      "path": "covers/cases/yell-back.webp",
+      "bytes": 151442,
+      "expectedSha256": "2d1326919409a8ff581f9f17d32e3c867c17c313dd72ae29e26781affbe6bf63",
+      "gitBlob": "e4e7a928ed51e178e3fdc2bf88c221f3f56a9c72"
+    },
+    {
+      "path": "covers/cases/gree-back.webp",
+      "bytes": 149408,
+      "expectedSha256": "67af78dde6bc088b2fc084fe3e5f93455415a374044e77aed7c8b166866c90ee",
+      "gitBlob": "0814c5e3ef8667d6374256ec6fe631fe2ac36071"
+    },
+    {
+      "path": "covers/cases/sign-back.webp",
+      "bytes": 145904,
+      "expectedSha256": "59833752dd3a4a0824b9555488737edaf59c259b60c86dd74c1d03faea9e6829",
+      "gitBlob": "d14e5e8844960adda3a5fd6d5d7d0c0091969342"
+    },
+    {
+      "path": "covers/cases/houn-back.webp",
+      "bytes": 160710,
+      "expectedSha256": "b8afe1ecf6e75ab9b116ef5856b08afdbea8ec5ae45248e3dc54384ba0b98e09",
+      "gitBlob": "c13f7d022baff4f30731e7edb5e3a796231b0510"
+    },
+    {
+      "path": "covers/cases/copp-back.webp",
+      "bytes": 155258,
+      "expectedSha256": "a907cdc891b1b4b8cb6308d49a3785c4d5cc0866c12c5c4cc8b5f1b02da26171",
+      "gitBlob": "977e259c6c5714908be58f87eff4b483f25c96c8"
+    },
+    {
+      "path": "covers/cases/bosc-back.webp",
+      "bytes": 153246,
+      "expectedSha256": "a6ddaf4b8b0064448298434b688692e4b941bf78e90911098081964faae80a65",
+      "gitBlob": "af69e5b9462878ef17de67a2773079177b8c1506"
+    },
+    {
+      "path": "covers/cases/stoc-back.webp",
+      "bytes": 159118,
+      "expectedSha256": "a3fa9bbc6dccd58a5f8e66c7427727c194dcf131458b9ca96993df9401cbb935",
+      "gitBlob": "ca2a49c85a5b1a16411990053fbd4f8cdda6fea6"
+    },
+    {
+      "path": "covers/cases/nava-back.webp",
+      "bytes": 160452,
+      "expectedSha256": "83ddf52033563a4716a9e0bc2a408ada51e9b9e360e2e6fd99062940400c84be",
+      "gitBlob": "7c270d08d62826592766be694542356f82c1ee68"
+    },
+    {
+      "path": "covers/cases/card-back.webp",
+      "bytes": 154626,
+      "expectedSha256": "3f61b16cda044b0c04aa59423fee49ee22f35fd8277faad785fab89458124cb2",
+      "gitBlob": "209b958c569e5252ef8d99767f76697b2117a22a"
+    },
+    {
+      "path": "covers/cases/engr-back.webp",
+      "bytes": 157034,
+      "expectedSha256": "bcf290d01c9b1a4090f38861fadb383a7e35577b89b2a58c7b35b148bd2f8046",
+      "gitBlob": "396d7f42f9d319320983e4e22e8b9f0a8c241f66"
+    },
+    {
+      "path": "covers/cases/croo-back.webp",
+      "bytes": 142624,
+      "expectedSha256": "8f2179d44659d691345b6b9bfffd7a862caa5554f4c3defe3f9fb7fa0a96f36f",
+      "gitBlob": "792130c05d88a213e36d3e10d66be59d43df6dd8"
+    },
+    {
+      "path": "covers/cases/wist-back.webp",
+      "bytes": 153310,
+      "expectedSha256": "6f1e398f756d66560b68324cd9ea213325a26040bc0d68aed6b7e5e7240d4ac6",
+      "gitBlob": "22b30ebb12a537ae92bb8e5d03fd0aa2ea783dc4"
+    },
+    {
+      "path": "covers/cases/silv-back.webp",
+      "bytes": 143434,
+      "expectedSha256": "57f29e97c1cadb9f90a09d70d0e89bce5e59fd109ee7e516f63352cb9ed5b960",
+      "gitBlob": "16015c71ade698a4bbf45f762ed53249b7e96f1f"
+    },
+    {
+      "path": "covers/cases/bery-back.webp",
+      "bytes": 160566,
+      "expectedSha256": "405a94104d52910665b035e757ba483fd48f6be154e9c3ebaa223a66e0a86400",
+      "gitBlob": "b0cd2be74fb74745cc4bd0e96bad709bff6662a7"
+    },
+    {
+      "path": "covers/cases/fina-back.webp",
+      "bytes": 148608,
+      "expectedSha256": "88d37d76c0e56be91ec4868b4b4bee79eecb0311cea109783554d9510679a2a0",
+      "gitBlob": "08e178ad90caba07156790483d55735ab23c5e81"
+    },
+    {
+      "path": "covers/cases/empt-back.webp",
+      "bytes": 140020,
+      "expectedSha256": "a2625a08aebae46020dd12d56c73e5539d2ac1c1e0f9c60cd9e8b914d36fcda4",
+      "gitBlob": "0ad697fa1232e31d18721c06cbd575d7b0f923f1"
+    },
+    {
+      "path": "covers/cases/gold-back.webp",
+      "bytes": 145282,
+      "expectedSha256": "ad44961fe5770b0ee492b7d1865f6c2c5700ed25787f3ad1abc14bdab240ba39",
+      "gitBlob": "5d96840fb8eabefd00828d0e00fb290a0121d0e6"
+    },
+    {
+      "path": "covers/cases/3stu-back.webp",
+      "bytes": 141774,
+      "expectedSha256": "737f296503a0d22cf502dd0496ebce7b28fa91e651c130070d7929754f0f7cd4",
+      "gitBlob": "9344badf5a1c6c77139ff45730e2d0f0b46e80b6"
+    },
+    {
+      "path": "covers/cases/soli-back.webp",
+      "bytes": 161136,
+      "expectedSha256": "ad036ad1a5dfee29b464cabc5bf8626227d359158d7224d78b931ef261a9fa5d",
+      "gitBlob": "3e586097e17190c946c5bfa3b4ed0b4529bb0e5b"
+    },
+    {
+      "path": "covers/cases/blac-back.webp",
+      "bytes": 150824,
+      "expectedSha256": "13b96888e2f51f608dd4c818011360b36d3c0fe85ff378a4914b721c6ff5cd03",
+      "gitBlob": "730cde368477e78046797d612fd5edc773a9cf13"
+    },
+    {
+      "path": "covers/cases/norw-back.webp",
+      "bytes": 153690,
+      "expectedSha256": "0ab60450794c2b90352c81d2775f4f0ee2270600e78178d7042ddffc005a950b",
+      "gitBlob": "a03948b77cdb7aea612952f96d3edbe333ac93f1"
+    },
+    {
+      "path": "covers/cases/bruc-back.webp",
+      "bytes": 148712,
+      "expectedSha256": "5f9e8c0d9e18113224c215daa6e816700aed821450e6f79a437ea806ee799203",
+      "gitBlob": "91ee538f7e0aa8b9c500fd9ae91c52b51ceed2df"
+    },
+    {
+      "path": "covers/cases/veil-back.webp",
+      "bytes": 147192,
+      "expectedSha256": "48a2fd3a6f867c0ad70281c4a48093a15d85ab8748ba0dd20e9b88f0077b7f5b",
+      "gitBlob": "53464f517080bb516b036467976a1971652f7710"
+    },
+    {
+      "path": "covers/cases/suss-back.webp",
+      "bytes": 146406,
+      "expectedSha256": "439f88835331bd94b52e22a0278eb31d55d12a3c4698fa7a3fe569bcca571a1e",
+      "gitBlob": "6c050ee4023d13a0b9c630ed40098ed0a65d99bd"
+    },
+    {
+      "path": "covers/cases/miss-back.webp",
+      "bytes": 159712,
+      "expectedSha256": "97e2f4c1191a0f2c0795a4e4dc79c1dfe9a60690703a87db7d730c1201c56fca",
+      "gitBlob": "8661ad479ddf3e0a57d27dc68ac45d22550a1b74"
+    },
+    {
+      "path": "covers/cases/abbe-back.webp",
+      "bytes": 138186,
+      "expectedSha256": "816712fba600a6f587c180179b35d1df98c7c47e9c61d2cee71d1b4f328a7ed4",
+      "gitBlob": "b009707133d2d6992a94acfa0b97d8e180641368"
+    },
+    {
+      "path": "covers/cases/devi-back.webp",
+      "bytes": 149894,
+      "expectedSha256": "cedf6792596d4e318f6f4eaf6387bf188cfc7cc1abcdf5b9b7d29b155db828dd",
+      "gitBlob": "c6d303afb0b732b951fbee77827f42c625dc4636"
+    },
+    {
+      "path": "covers/cases/danc-back.webp",
+      "bytes": 146220,
+      "expectedSha256": "797aaabd9504c18bd88e35156c30c848b66c49eadf06a59911c43cba8cfd48c7",
+      "gitBlob": "a233071a9155b7c2c2fdf37d5d09417e10a4f79e"
+    },
+    {
+      "path": "covers/cases/reti-back.webp",
+      "bytes": 159188,
+      "expectedSha256": "f252b868048e21f735d6a558a7c8f64f2293e4acb46e4de1c629b42b5d57382b",
+      "gitBlob": "ccc7f2a13a8eba5195c963f5f6017bb135908531"
+    },
+    {
+      "path": "covers/cases/chas-back.webp",
+      "bytes": 148888,
+      "expectedSha256": "66df3411a72170b904828c178dec9583504c95d16aaabe8da8a4e4cef2696656",
+      "gitBlob": "2bec1f84d55b477c6d47b58049117fa93e9b3ea0"
+    },
+    {
+      "path": "covers/cases/sixn-back.webp",
+      "bytes": 166880,
+      "expectedSha256": "5688342a790bc5ff68447bbbe510291334182a87356b72117028b44b45b84604",
+      "gitBlob": "d66304a4f9c9781bf50bfc0fc0a008dc4e2fbd31"
+    },
+    {
+      "path": "covers/cases/thor-back.webp",
+      "bytes": 156442,
+      "expectedSha256": "aa6a4f3d32bdab61b311f8875eff8bc65cd2218e3047d22a7d8c41954e627ae9",
+      "gitBlob": "5a0c6847fc919fa2afc5642c6570ab9afc84fc78"
+    },
+    {
+      "path": "covers/cases/prio-back.webp",
+      "bytes": 149282,
+      "expectedSha256": "4b72383f9a224f47ea9e56d2026c9f3242da17f4ee1044190a57eea540198ccc",
+      "gitBlob": "299cb6ff16b250bfad73799a4d0d4c7aa80b65b1"
+    },
+    {
+      "path": "covers/cases/shos-back.webp",
+      "bytes": 151970,
+      "expectedSha256": "1de5a2128eeaac5dcbf00ab04b04d6ca3d253c62b3204913e3a734e8b3024daf",
+      "gitBlob": "13878666929b8afa5ba16bef89d7cdf652321776"
+    },
+    {
+      "path": "covers/cases/3gar-back.webp",
+      "bytes": 154688,
+      "expectedSha256": "40becd985f2fcbd360869f80d318fc11cf14a440ea9de27d5ca518de1869f508",
+      "gitBlob": "47f80bebfe46773a93191c83de79caa7662b5f6e"
+    },
+    {
+      "path": "covers/cases/lady-back.webp",
+      "bytes": 151874,
+      "expectedSha256": "9e0f075ba2564ea8c8eab4ba23faf935dadc41a53c39f914b6fb6812805823bd",
+      "gitBlob": "ac1b2bab6c3e15b2f0d7daf0cae7a9e4fdf5396a"
+    },
+    {
+      "path": "covers/cases/illu-back.webp",
+      "bytes": 151604,
+      "expectedSha256": "23468e92b8d129714a034ec426d99b3a6ad230835e1fabc9c446d1fe9ba13fb8",
+      "gitBlob": "ca9d4d9cef27762b015b5f6f0c63534837f22e13"
+    },
+    {
+      "path": "covers/cases/redc-back.webp",
+      "bytes": 152946,
+      "expectedSha256": "d1285b2762af5eccba3169efccc0984d6b38d8f28d8eac143abd5d7fd1285416",
+      "gitBlob": "b9e14c5c79df647ab6778a0d7338026c2769208f"
+    },
+    {
+      "path": "covers/cases/blan-back.webp",
+      "bytes": 147624,
+      "expectedSha256": "8d1283409963efae9c9401fab702f417b34633bf12f0e0fb064956cee1b111c0",
+      "gitBlob": "15ff0ce5e262687f80e140d415d3f534405eeccd"
+    },
+    {
+      "path": "covers/cases/3gab-back.webp",
+      "bytes": 141610,
+      "expectedSha256": "9bbb24c20fcbd0ac7113d94d585b8932cc5ff6d6904574866da31055b5bd8eb5",
+      "gitBlob": "a72931f60705e7885a67ba92317bcabcbd491f4d"
+    },
+    {
+      "path": "covers/cases/maza-back.webp",
+      "bytes": 160320,
+      "expectedSha256": "f878f9ebe7dd92c12c8039181393f6d32445cd34cc4593c059bf0888d7e685f0",
+      "gitBlob": "fb8ad113021bd4ffe7355f05b88b25dea4eacb5e"
+    },
+    {
+      "path": "covers/cases/cree-back.webp",
+      "bytes": 156278,
+      "expectedSha256": "c98b45f9a25fa116c5e4b9adc9c1f54429adcb7d853b2a0fc06c479b25636286",
+      "gitBlob": "4d66e82cf6d552a81366a4e8025a874c69561629"
+    },
+    {
+      "path": "covers/cases/lion-back.webp",
+      "bytes": 153126,
+      "expectedSha256": "7156185195f0b926c13ddc249b1f3ab67410ff4da4f5d986b9968af0b91d5f81",
+      "gitBlob": "260cf13f5b58bac10bf1a7139c2ebfe4570f9a26"
+    },
+    {
+      "path": "covers/cases/last-back.webp",
+      "bytes": 156910,
+      "expectedSha256": "20e5cf4a452e4e237a601afe11ee4a6ab61c02fd48e6fafb59a2602eca8ce217",
+      "gitBlob": "12fa69a948de12dbd1de37875375e6604c95a61c"
+    },
+    {
+      "path": "covers/hugo/han-islande-back.webp",
+      "bytes": 162432,
+      "expectedSha256": "556082e352fb948a4f8cc7487c8c2f578761cfda9aa315c4face1870187afe68",
+      "gitBlob": "eaf93f32d91c1419fcca420559ca188bb57efbd9"
+    },
+    {
+      "path": "covers/hugo/bug-jargal-back.webp",
+      "bytes": 172486,
+      "expectedSha256": "fb630a5647a482301bffff26722b451611f86c609a52e284f7778067fb9b48f8",
+      "gitBlob": "88ebd2aa7cc34fe1336e2b7a26e6cec101bb8a3c"
+    },
+    {
+      "path": "covers/hugo/dernier-jour-back.webp",
+      "bytes": 160784,
+      "expectedSha256": "afca18e0a56e7ea85290fe3574ca4da90fdea54301c5fa69c91e5b646f083e00",
+      "gitBlob": "e208019ad6cb3cb08f7f8b2833e64bd3cc4aac46"
+    },
+    {
+      "path": "covers/hugo/notre-dame-back.webp",
+      "bytes": 168752,
+      "expectedSha256": "a29698bb02daf0ceec87dd983842cda58875de89fa3982d3685d39cb698e9221",
+      "gitBlob": "04221298c513a23639732d21256d873f9956608e"
+    },
+    {
+      "path": "covers/hugo/claude-gueux-back.webp",
+      "bytes": 145268,
+      "expectedSha256": "0c9df6b35b3e976fe2360b8cc5dab44c1ea951107a1336f014901f2985765024",
+      "gitBlob": "6c414508e2928b1564268b7c1627277513a8d11c"
+    },
+    {
+      "path": "covers/hugo/miserables-1-back.webp",
+      "bytes": 171136,
+      "expectedSha256": "8ca8b38e301b2ac7efc79fa87eb1218ca897f4f1624d3b8861ec85fd687470a8",
+      "gitBlob": "44639e9e60b9ee8a82abd94245d66bb336b9cee2"
+    },
+    {
+      "path": "covers/hugo/miserables-2-back.webp",
+      "bytes": 155126,
+      "expectedSha256": "604e55b4fa64fb897fd18fcd66eadda301c2b5f10246a44a5264a53212859bbf",
+      "gitBlob": "a2ecf09d96e849e9ee1fb9f4503f9ec35c184233"
+    },
+    {
+      "path": "covers/hugo/miserables-3-back.webp",
+      "bytes": 160670,
+      "expectedSha256": "729f07970f6ab3767f39fec31c2b1e2830846ca8b93b7b9b7d93fdfa2505ad43",
+      "gitBlob": "4a57ad0e691b9bf50a5ae10b5ba196d9bc7cce06"
+    },
+    {
+      "path": "covers/hugo/miserables-4-back.webp",
+      "bytes": 175476,
+      "expectedSha256": "3efe9d048af9f7bea1a68434e2c0cb0fc0bff8741a15a662004d305f5d3ecc78",
+      "gitBlob": "ed91349c6c8334863af78505780bacec1ca90de8"
+    },
+    {
+      "path": "covers/hugo/miserables-5-back.webp",
+      "bytes": 167392,
+      "expectedSha256": "4893d9f1c0e6ba830ea8a9d837ec3a1e9d7f8c163d174de92aec3f0723b4a288",
+      "gitBlob": "22470947a1cc299e899428aa1ff809abb111124e"
+    },
+    {
+      "path": "covers/hugo/travailleurs-back.webp",
+      "bytes": 159478,
+      "expectedSha256": "fc4b99f4535261df057f36e541fa3f0667037b046cfc17d4c61f6c75669a38b8",
+      "gitBlob": "d794b09d9f86159b0d762f6068f0a0597c7409a6"
+    },
+    {
+      "path": "covers/hugo/homme-rit-back.webp",
+      "bytes": 170450,
+      "expectedSha256": "7c28741960fded4a654069b67d867a85eb72555853d1ba0ff7f3893b8ba4fae0",
+      "gitBlob": "534f2051d14293de58b1d5965139e2b556635aeb"
+    },
+    {
+      "path": "covers/hugo/quatrevingt-back.webp",
+      "bytes": 160808,
+      "expectedSha256": "29d77e52a69ee9244e4a0b94ffba1b056f15a9db048ed65f4654b552d6bbfdca",
+      "gitBlob": "0a249b87f5c32813512dffb7a4ae37ebb55582c9"
+    },
+    {
+      "path": "covers/verne/tour-du-monde-back.webp",
+      "bytes": 173100,
+      "expectedSha256": "7eddb2a89d85745436b718aec21f377eafe3ef39156bb843cd494412dbc93549",
+      "gitBlob": "8fe02d4ec21a229c22b7462ee74c6822405bf951"
+    },
+    {
+      "path": "covers/verne/centre-de-la-terre-back.webp",
+      "bytes": 162674,
+      "expectedSha256": "a9d0c6334992ffa87db1f978f1c2ce50eb9bad9b7cb2ffb13a7966c775367c44",
+      "gitBlob": "e3eac7218c1fbbc2e7851cde6b165d7e248fb929"
+    },
+    {
+      "path": "covers/verne/cinq-semaines-back.webp",
+      "bytes": 170830,
+      "expectedSha256": "ad9a662e95249bd86c8de18c174a8b85819b0ee31c0339ee8412426a8dcf79f9",
+      "gitBlob": "405c55e7b4dc5cadd947af50a766e1e6b1e5f9e0"
+    },
+    {
+      "path": "covers/verne/frritt-flacc-back.webp",
+      "bytes": 159782,
+      "expectedSha256": "f5f760403180fa3efbca28e3f13b9c2bb2fcd047d1525be84fab9641104ac729",
+      "gitBlob": "c553f0f4fa49bfd37f43006b94d081c1321ad3a9"
+    },
+    {
+      "path": "covers/verne/vingt-mille-lieues-back.webp",
+      "bytes": 168118,
+      "expectedSha256": "05ef6378a42e9f050208e98e9a628df7857ab883e4edc9faf3a500080f1b74c6",
+      "gitBlob": "990e594e5e4e0bc97a2c17b20e85bbe756e9f081"
+    },
+    {
+      "path": "covers/verne/archipel-en-feu-back.webp",
+      "bytes": 174594,
+      "expectedSha256": "baac0550f86ad79739bb289448834f4ee140bb7b73a9221147f8f0a9aef4cbae",
+      "gitBlob": "0ea25fbc405ef923c6e425bbbd13df5e990a160b"
+    },
+    {
+      "path": "covers/verne/de-la-terre-a-la-lune-back.webp",
+      "bytes": 166572,
+      "expectedSha256": "b54314a47475435f56792374e75c232b9d83ee678ba2c3ccdff3e352bd015886",
+      "gitBlob": "6d4e7a1b7e124673b5000f13d1c978fac6076cad"
+    },
+    {
+      "path": "covers/verne/chateau-des-carpathes-back.webp",
+      "bytes": 169626,
+      "expectedSha256": "e8cbd44aac097fffa8f7659562724d0db87fc26f6337b8383b026d44b7e7071d",
+      "gitBlob": "0e3387a3f5579b409cf47ee337bc0fbe4ade5eb6"
+    }
+  ],
+  "missing": [
+    {
+      "path": "covers/verne/autour-de-la-lune-back.webp",
+      "role": "backcover",
+      "expectedSha256": "3b010bd55e30268f4076ec3f24cdcca4f1d4b320118f5ab7e35b83321959f7a5",
+      "expectedBytes": 159692,
+      "work": "verne/autour-de-la-lune.json"
+    },
+    {
+      "path": "covers/verne/bounty-back.webp",
+      "role": "backcover",
+      "expectedSha256": "26a5d5aa8a89090538930f9ad46f7fa8e45316b4a7fef6668eb341ee78a37e2e",
+      "expectedBytes": 169172,
+      "work": "verne/bounty.json"
+    },
+    {
+      "path": "covers/lupin/barnett-back.webp",
+      "role": "backcover",
+      "expectedSha256": "4defc00206ea19a1960aea061e9aaef0243fc6474f6757761b82c5a0a061df5b",
+      "expectedBytes": 171476,
+      "work": "lupin/barnett.json"
+    },
+    {
+      "path": "covers/lupin/barre-back.webp",
+      "role": "backcover",
+      "expectedSha256": "f63417d8d90d545fb63ef3f949ea607a16cfb820fbcad896d525bfc51b350602",
+      "expectedBytes": 165226,
+      "work": "lupin/barre.json"
+    },
+    {
+      "path": "covers/lupin/theatre-back.webp",
+      "role": "backcover",
+      "expectedSha256": "d9e9aaba371f7c51affb4d9ee0b298bc9aac5906031dbd1e724352992c601205",
+      "expectedBytes": 174348,
+      "work": "lupin/theatre.json"
+    },
+    {
+      "path": "covers/lupin/gentleman-back.webp",
+      "role": "backcover",
+      "expectedSha256": "43c617dc1ccc9211594f7da490bfd73c5f260d1d96f3a27e1add10bef909c65c",
+      "expectedBytes": 184490,
+      "work": "lupin/gentleman.json"
+    },
+    {
+      "path": "covers/lupin/aventure-back.webp",
+      "role": "backcover",
+      "expectedSha256": "718dc56bf1bef75439bf723571f474880c0d371b8a075c0c73b1b1df81069c0a",
+      "expectedBytes": 169892,
+      "work": "lupin/aventure.json"
+    },
+    {
+      "path": "covers/lupin/pardessus-back.webp",
+      "role": "backcover",
+      "expectedSha256": "a21cf40ecc8f843b08657dd2ebdb0a39eef6f60d1300d88f0002a574609de313",
+      "expectedBytes": 169812,
+      "work": "lupin/pardessus.json"
+    },
+    {
+      "path": "covers/lupin/bique-back.webp",
+      "role": "backcover",
+      "expectedSha256": "b12fe3525f828c6f65700f46c1e585151e1ff790afc44c16a783df27ea6bfa95",
+      "expectedBytes": 172454,
+      "work": "lupin/bique.json"
+    },
+    {
+      "path": "covers/lupin/cabochon-back.webp",
+      "role": "backcover",
+      "expectedSha256": "b63a37522274b9823325b1d89499871b4fe3697e9462150c7c7f84071bf0c472",
+      "expectedBytes": 168568,
+      "work": "lupin/cabochon.json"
+    },
+    {
+      "path": "covers/lupin/demeure-back.webp",
+      "role": "backcover",
+      "expectedSha256": "5010030b2a1ee077dbcc6602c19702c14b683d7d11fef8fbcc574168bf2337c6",
+      "expectedBytes": 168428,
+      "work": "lupin/demeure.json"
+    },
+    {
+      "path": "covers/lupin/yeux-back.webp",
+      "role": "backcover",
+      "expectedSha256": "f56120dd61af44947a5b2ed3a6178284073c954f7e5e38b0e40a0fd16df8f352",
+      "expectedBytes": 159872,
+      "work": "lupin/yeux.json"
+    },
+    {
+      "path": "covers/lupin/victor-back.webp",
+      "role": "backcover",
+      "expectedSha256": "44b29c69a64b62a07d4b9575f47f1088fc953686dbf1af736bab359e225b8c27",
+      "expectedBytes": 179610,
+      "work": "lupin/victor.json"
+    },
+    {
+      "path": "covers/lupin/vengeance-back.webp",
+      "role": "backcover",
+      "expectedSha256": "df4c4babfb301837bb050d7a7361c0a3d2a4ecca3b86e7fffd57e4a5a178a504",
+      "expectedBytes": 167454,
+      "work": "lupin/vengeance.json"
+    },
+    {
+      "path": "covers/lupin/aiguille-back.webp",
+      "role": "backcover",
+      "expectedSha256": "3cb861d019c83ecd17bb6693d4672f9440cd8661cd99151b45064f5a5381226a",
+      "expectedBytes": 167164,
+      "work": "lupin/aiguille.json"
+    },
+    {
+      "path": "covers/lupin/horloge-back.webp",
+      "role": "backcover",
+      "expectedSha256": "36c9aab7a462ecf864890486d2fab89d62258e236a3e2c72bd13fe0f7c25a4ef",
+      "expectedBytes": 150318,
+      "work": "lupin/horloge.json"
+    },
+    {
+      "path": "covers/lupin/confidences-back.webp",
+      "role": "backcover",
+      "expectedSha256": "5d0136f2eae015544c2efe4eea728c3b93515ca6d66d94cbd74bb920ca972c69",
+      "expectedBytes": 170744,
+      "work": "lupin/confidences.json"
+    },
+    {
+      "path": "covers/lupin/eclat-back.webp",
+      "role": "backcover",
+      "expectedSha256": "603f3dcba7e22af4a244e4acb0ed7d617700826caad899439dfa6e4175db5fbb",
+      "expectedBytes": 169416,
+      "work": "lupin/eclat.json"
+    },
+    {
+      "path": "covers/lupin/femme-back.webp",
+      "role": "backcover",
+      "expectedSha256": "972f6e3aeea6ef286ee864ee2619595bc168c81ef9559499fa101290ce3f4f95",
+      "expectedBytes": 165450,
+      "work": "lupin/femme.json"
+    },
+    {
+      "path": "covers/lupin/comtesse-back.webp",
+      "role": "backcover",
+      "expectedSha256": "1d34dde6ee7550181b78928d3f90d07447f1907d1a51254f151dd7930962b8de",
+      "expectedBytes": 165346,
+      "work": "lupin/comtesse.json"
+    },
+    {
+      "path": "covers/lupin/sholmes-back.webp",
+      "role": "backcover",
+      "expectedSha256": "c6a5ed1e95a6c4de18e2c71260b396be154c87eda8d425eeb167e7298828e18b",
+      "expectedBytes": 179806,
+      "work": "lupin/sholmes.json"
+    },
+    {
+      "path": "covers/lupin/bouchon-back.webp",
+      "role": "backcover",
+      "expectedSha256": "3c474b6fdd88b44457bb3f58f95ae22aad1ab9da319e4cc5736d356b523bed35",
+      "expectedBytes": 165168,
+      "work": "lupin/bouchon.json"
+    },
+    {
+      "path": "covers/lupin/cercueils-back.webp",
+      "role": "backcover",
+      "expectedSha256": "24324917ab628b3cc6a32187803a13b19d9d8c9f53962d70f51e9f02b807f44b",
+      "expectedBytes": 163392,
+      "work": "lupin/cercueils.json"
+    },
+    {
+      "path": "covers/lupin/triangle-back.webp",
+      "role": "backcover",
+      "expectedSha256": "19f46cf00c07b279124f4c1da6900a47aa9dd2dd21e73e2c776485e02e31ca4d",
+      "expectedBytes": 170412,
+      "work": "lupin/triangle.json"
+    },
+    {
+      "path": "covers/lupin/dents-back.webp",
+      "role": "backcover",
+      "expectedSha256": "6b0f01529ef549a6ae9e3334be27e5c14fe1328c29f342c793c8fefde50e9614",
+      "expectedBytes": 174132,
+      "work": "lupin/dents.json"
+    },
+    {
+      "path": "covers/lupin/813-back.webp",
+      "role": "backcover",
+      "expectedSha256": "e22bb23487a5047b5084022ae52c327134ffcfcd558bad780f6d2f387a41b0c8",
+      "expectedBytes": 166610,
+      "work": "lupin/813.json"
+    },
+    {
+      "path": "covers/classics/wells-beautiful-suit-back.webp",
+      "role": "backcover",
+      "expectedSha256": "01ec3793653d3b9bd4fac2df00c43f1c6f6f0a996171fcff97d4db449cb56cab",
+      "expectedBytes": 168176,
+      "work": "classics/wells-beautiful-suit.json"
+    },
+    {
+      "path": "covers/classics/chesterton-chalk-back.webp",
+      "role": "backcover",
+      "expectedSha256": "a721477edfe7fdc2a262143a381f8f86a94e66c4494716a521e64b226a6723e6",
+      "expectedBytes": 170986,
+      "work": "classics/chesterton-chalk.json"
+    },
+    {
+      "path": "covers/classics/kafka-before-law-back.webp",
+      "role": "backcover",
+      "expectedSha256": "20be147da4737dae6d5fba21b202f4f529f11367a8d93628b2bf434439bb8356",
+      "expectedBytes": 165378,
+      "work": "classics/kafka-before-law.json"
+    },
+    {
+      "path": "covers/classics/dumas-three-musketeers-preface-back.webp",
+      "role": "backcover",
+      "expectedSha256": "2ef0508bee0dfd1d09a634d82cba59dcf4bbe82d8d2844356706f4ffe04c697a",
+      "expectedBytes": 170950,
+      "work": "classics/dumas-three-musketeers-preface.json"
+    },
+    {
+      "path": "covers/lupin-barnett.webp",
+      "role": "frontcover",
+      "expectedSha256": "f08df5741a33235998f75e7e6720fb1a4a0d5a02039f1cf5ea79593b3161415a",
+      "expectedBytes": 1447816,
+      "work": "lupin/barnett.json"
+    },
+    {
+      "path": "covers/lupin-aiguille.webp",
+      "role": "frontcover",
+      "expectedSha256": "bcd401ead0b37d7ddb92efbf4332d3c183a8ae3c3469f9490185e8c935eaea95",
+      "expectedBytes": 1288188,
+      "work": "lupin/aiguille.json"
+    },
+    {
+      "path": "covers/lupin-barre.webp",
+      "role": "frontcover",
+      "expectedSha256": "29a63c0259f16098aff0c7f2be8d5ca2320fcb05ed4e1568e27c966e002bc08c",
+      "expectedBytes": 1314160,
+      "work": "lupin/barre.json"
+    },
+    {
+      "path": "covers/lupin-theatre.webp",
+      "role": "frontcover",
+      "expectedSha256": "5914e2f24cc02009eee9b6de2f1c42f4458a7fc430fd25c4a87fa9295c0a2dc2",
+      "expectedBytes": 1173062,
+      "work": "lupin/theatre.json"
+    },
+    {
+      "path": "covers/lupin-demeure.webp",
+      "role": "frontcover",
+      "expectedSha256": "9d2f290f768c6be2de437cd26219b46ff37281c6a3c83af1648414c09e55959a",
+      "expectedBytes": 1112622,
+      "work": "lupin/demeure.json"
+    },
+    {
+      "path": "covers/lupin-victor.webp",
+      "role": "frontcover",
+      "expectedSha256": "e2dbf69878df2ec3b0052266a47b99049e42e3e09d1a914c0f9590793811e7d2",
+      "expectedBytes": 1218708,
+      "work": "lupin/victor.json"
+    },
+    {
+      "path": "covers/lupin-yeux.webp",
+      "role": "frontcover",
+      "expectedSha256": "ed0c2c58c0cf813a266de4e0d6731c44e7fc75ee1dea83a04d9fc90ae8e33b54",
+      "expectedBytes": 905280,
+      "work": "lupin/yeux.json"
+    },
+    {
+      "path": "covers/lupin-vengeance.webp",
+      "role": "frontcover",
+      "expectedSha256": "ecfe9be86c0807c14bd6db79ac5d4032d0c03dc53aced96f7c4311f4b5b9f5a8",
+      "expectedBytes": 1019526,
+      "work": "lupin/vengeance.json"
+    },
+    {
+      "path": "covers/lupin/retour-back.webp",
+      "role": "backcover",
+      "expectedSha256": "0008b43cdf1ed5667caff27b804c2fed58276eedef93c64e3f89629051751ddb",
+      "expectedBytes": 200002,
+      "work": "lupin/retour.json"
+    },
+    {
+      "path": "covers/lupin-retour.webp",
+      "role": "frontcover",
+      "expectedSha256": "668dcd6124656771cf6fccb809e788fcd3d941197dbb4e1ea07882888398a756",
+      "expectedBytes": 1054854,
+      "work": "lupin/retour.json"
+    },
+    {
+      "path": "covers/lupin/milliards-back.webp",
+      "role": "backcover",
+      "expectedSha256": "43a6e6c7d691def3a8b80aa41881de936279e8dfd92020882a4b40448b9c5b50",
+      "expectedBytes": 195228,
+      "work": "lupin/milliards.json"
+    },
+    {
+      "path": "covers/lupin-milliards.webp",
+      "role": "frontcover",
+      "expectedSha256": "82796f5038ad62cbb2fb06568ba20be922559cdce2541595fcd333a515f81593",
+      "expectedBytes": 1071968,
+      "work": "lupin/milliards.json"
+    },
+    {
+      "path": "covers/lupin-comtesse.webp",
+      "role": "frontcover",
+      "expectedSha256": "f9234a6b7cc9f9d170865af7b335b4e5531b61b98b98499cf00b8bf2739eec3f",
+      "expectedBytes": 1246626,
+      "work": "lupin/comtesse.json"
+    }
+  ],
+  "limits": [
+    "Presence and byte size only; no SHA256, decoded image or visual approval verified here.",
+    "The original bundle may exist outside Git; absent here does not establish that it was never generated.",
+    "No candidate has been integrated by this audit.",
+    "No replacement artwork generated in this pass."
+  ]
+}

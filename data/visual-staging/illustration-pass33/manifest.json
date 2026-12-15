@@ -1,0 +1,98 @@
+{
+  "status": "STAGED_FOR_REVIEW",
+  "targetCorpus": "R260",
+  "books": [
+    {
+      "work": "lupin/barre.json",
+      "title": "Το Μπαρ-ι-Βα",
+      "author": "Μωρίς Λεμπλάν",
+      "assets": [
+        {
+          "role": "frontcover",
+          "path": "covers/lupin-barre.webp",
+          "bytes": 265832,
+          "sha256": "383918bd8b9691cbc5c168c68322a2879b1ef4bccf5f823c6c1fee8b12fb8f76",
+          "dimensions": [
+            1748,
+            2480
+          ],
+          "format": "WEBP"
+        },
+        {
+          "role": "interior",
+          "path": "figures/lupin-barre-scene.webp",
+          "bytes": 1169532,
+          "sha256": "3b12678b3edd6fbc8af123840e4efd3da752adb3f235e7926e6de887fbfc7069",
+          "dimensions": [
+            1024,
+            1452
+          ],
+          "format": "WEBP",
+          "caption": "Στην όχθη, κοντά στο κτήμα",
+          "lossless": true,
+          "monochrome": true,
+          "anchor": null,
+          "approved": false,
+          "scene_accuracy_reviewed": false,
+          "integration_eligible_provisional": false,
+          "review_flags": [
+            "Atmospheric depiction; verify scene against the corpus before anchoring."
+          ],
+          "layout_review": {
+            "sha256": "3b12678b3edd6fbc8af123840e4efd3da752adb3f235e7926e6de887fbfc7069",
+            "single_narrative_scene": true,
+            "poster": false,
+            "collage": false,
+            "overlay_text": false
+          }
+        }
+      ]
+    },
+    {
+      "work": "lupin/victor.json",
+      "title": "Βικτόρ της Ταξιαρχίας Ηθών",
+      "author": "Μωρίς Λεμπλάν",
+      "assets": [
+        {
+          "role": "frontcover",
+          "path": "covers/lupin-victor.webp",
+          "bytes": 298226,
+          "sha256": "e1fe2bda76caf06c59735b23f3f3be7325470dc0720a0164a08de7e6ef238d21",
+          "dimensions": [
+            1748,
+            2480
+          ],
+          "format": "WEBP"
+        },
+        {
+          "role": "interior",
+          "path": "figures/lupin-victor-scene.webp",
+          "bytes": 1188530,
+          "sha256": "dc8b6fd36bc43e068dc5af189b9bd5d1aecda27876a0ef25dcfdd9edea1046a1",
+          "dimensions": [
+            1024,
+            1452
+          ],
+          "format": "WEBP",
+          "caption": "Ένα έγγραφο στο γραφείο της έρευνας",
+          "lossless": true,
+          "monochrome": true,
+          "anchor": null,
+          "approved": false,
+          "scene_accuracy_reviewed": false,
+          "integration_eligible_provisional": false,
+          "review_flags": [
+            "Atmospheric depiction; verify scene against the corpus before anchoring."
+          ],
+          "layout_review": {
+            "sha256": "dc8b6fd36bc43e068dc5af189b9bd5d1aecda27876a0ef25dcfdd9edea1046a1",
+            "single_narrative_scene": true,
+            "poster": false,
+            "collage": false,
+            "overlay_text": false
+          }
+        }
+      ]
+    }
+  ]
+}

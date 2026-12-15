@@ -1,0 +1,901 @@
+{
+  "date": "2026-12-15",
+  "legacyCommit": "af33c70c854ea1935c88b19210e9311338184a61",
+  "publicBefore": "810f6874e2661be9f6ab60cf85d0f96299fbd17a",
+  "alreadyPublicIntegrationCommit": "d0cf82caef66f7384bbe0b7aa48803c9005bcdee",
+  "scope": "Exact blobs already accessible in the public integration branch, absent on public main, matching legacy snapshot. Staging and historical documents only; no new private bytes or production approval.",
+  "fileCount": 177,
+  "files": [
+    {
+      "path": "data/visual-staging/R298-binary-inventory.json",
+      "gitBlob": "23647519715baef9b279726752729318a48f8b90",
+      "size": 30570
+    },
+    {
+      "path": "data/visual-staging/R298-binary-recovery.json",
+      "gitBlob": "c06c2beeff0e7d5407ff4da119b0686727a6405f",
+      "size": 10888
+    },
+    {
+      "path": "data/visual-staging/R319-session04-audit.json",
+      "gitBlob": "1e1bc4ca6087f52d5332e4a997295f5c0b82588c",
+      "size": 2358
+    },
+    {
+      "path": "data/visual-staging/R327-session06-transfer-audit.json",
+      "gitBlob": "a4841c7c578c14515a795f512054f17109ce3e6e",
+      "size": 975
+    },
+    {
+      "path": "data/visual-staging/R332-session07-layout-review.json",
+      "gitBlob": "53489c0821d3ac889562eeef9b4b7dc10922b1d5",
+      "size": 12814
+    },
+    {
+      "path": "data/visual-staging/R337-recovered-import-manifest.json",
+      "gitBlob": "773e8022bee8aa038061fa1c873544b6b73cc213",
+      "size": 54379
+    },
+    {
+      "path": "data/visual-staging/R342-session09-front-recovery-audit.json",
+      "gitBlob": "0849ca5201400205fd4ecb8823cfe8c16bfd4681",
+      "size": 3508
+    },
+    {
+      "path": "data/visual-staging/R347-session10-blob-recovery.json",
+      "gitBlob": "5faf204cdb7d9aa5a9dfa47ce766b193ee4e4dd9",
+      "size": 2259
+    },
+    {
+      "path": "data/visual-staging/R352-session11-binary-transfer.json",
+      "gitBlob": "01e8aeea1b5f29af71fb8bd3d54de74c5e3dffd1",
+      "size": 8417
+    },
+    {
+      "path": "data/visual-staging/README-EL.txt",
+      "gitBlob": "284d08417520533489a76515998cfda88b2999fd",
+      "size": 489
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/3gab-back.webp",
+      "gitBlob": "a72931f60705e7885a67ba92317bcabcbd491f4d",
+      "size": 141610
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/3gar-back.webp",
+      "gitBlob": "47f80bebfe46773a93191c83de79caa7662b5f6e",
+      "size": 154688
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/3stu-back.webp",
+      "gitBlob": "9344badf5a1c6c77139ff45730e2d0f0b46e80b6",
+      "size": 141774
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/abbe-back.webp",
+      "gitBlob": "b009707133d2d6992a94acfa0b97d8e180641368",
+      "size": 138186
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/bery-back.webp",
+      "gitBlob": "b0cd2be74fb74745cc4bd0e96bad709bff6662a7",
+      "size": 160566
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/blac-back.webp",
+      "gitBlob": "730cde368477e78046797d612fd5edc773a9cf13",
+      "size": 150824
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/blan-back.webp",
+      "gitBlob": "15ff0ce5e262687f80e140d415d3f534405eeccd",
+      "size": 147624
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/blue-back.webp",
+      "gitBlob": "8754cd54270a4a51d725c5feaa2c0ba477cd18e6",
+      "size": 146826
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/bosc-back.webp",
+      "gitBlob": "af69e5b9462878ef17de67a2773079177b8c1506",
+      "size": 153246
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/bruc-back.webp",
+      "gitBlob": "91ee538f7e0aa8b9c500fd9ae91c52b51ceed2df",
+      "size": 148712
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/card-back.webp",
+      "gitBlob": "209b958c569e5252ef8d99767f76697b2117a22a",
+      "size": 154626
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/chas-back.webp",
+      "gitBlob": "2bec1f84d55b477c6d47b58049117fa93e9b3ea0",
+      "size": 148888
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/copp-back.webp",
+      "gitBlob": "977e259c6c5714908be58f87eff4b483f25c96c8",
+      "size": 155258
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/cree-back.webp",
+      "gitBlob": "4d66e82cf6d552a81366a4e8025a874c69561629",
+      "size": 156278
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/croo-back.webp",
+      "gitBlob": "792130c05d88a213e36d3e10d66be59d43df6dd8",
+      "size": 142624
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/danc-back.webp",
+      "gitBlob": "a233071a9155b7c2c2fdf37d5d09417e10a4f79e",
+      "size": 146220
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/devi-back.webp",
+      "gitBlob": "c6d303afb0b732b951fbee77827f42c625dc4636",
+      "size": 149894
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/dyin-back.webp",
+      "gitBlob": "07f789f17e73b245bf2e9d22743c40736146a921",
+      "size": 159392
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/empt-back.webp",
+      "gitBlob": "0ad697fa1232e31d18721c06cbd575d7b0f923f1",
+      "size": 140020
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/engr-back.webp",
+      "gitBlob": "396d7f42f9d319320983e4e22e8b9f0a8c241f66",
+      "size": 157034
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/fina-back.webp",
+      "gitBlob": "08e178ad90caba07156790483d55735ab23c5e81",
+      "size": 148608
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/five-back.webp",
+      "gitBlob": "8afeaf84f2242f606953ae82ae41d8b42e64d1c4",
+      "size": 159918
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/glor-back.webp",
+      "gitBlob": "2ab2e76ae33d246f8a8820fe4deaf6551ed9ba08",
+      "size": 152940
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/gold-back.webp",
+      "gitBlob": "5d96840fb8eabefd00828d0e00fb290a0121d0e6",
+      "size": 145282
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/gree-back.webp",
+      "gitBlob": "0814c5e3ef8667d6374256ec6fe631fe2ac36071",
+      "size": 149408
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/houn-back.webp",
+      "gitBlob": "c13f7d022baff4f30731e7edb5e3a796231b0510",
+      "size": 160710
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/iden-back.webp",
+      "gitBlob": "806f7cf327a27c48db1d784fad25ba5f70d06986",
+      "size": 151342
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/illu-back.webp",
+      "gitBlob": "ca9d4d9cef27762b015b5f6f0c63534837f22e13",
+      "size": 151604
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/lady-back.webp",
+      "gitBlob": "ac1b2bab6c3e15b2f0d7daf0cae7a9e4fdf5396a",
+      "size": 151874
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/last-back.webp",
+      "gitBlob": "12fa69a948de12dbd1de37875375e6604c95a61c",
+      "size": 156910
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/lion-back.webp",
+      "gitBlob": "260cf13f5b58bac10bf1a7139c2ebfe4570f9a26",
+      "size": 153126
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/maza-back.webp",
+      "gitBlob": "fb8ad113021bd4ffe7355f05b88b25dea4eacb5e",
+      "size": 160320
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/miss-back.webp",
+      "gitBlob": "8661ad479ddf3e0a57d27dc68ac45d22550a1b74",
+      "size": 159712
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/musg-back.webp",
+      "gitBlob": "1761a1cd5590f7f0f74ee2c7b363f1b8ac165e8f",
+      "size": 151514
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/nava-back.webp",
+      "gitBlob": "7c270d08d62826592766be694542356f82c1ee68",
+      "size": 160452
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/nobl-back.webp",
+      "gitBlob": "85931f48b3f762ba43292c1bdfbff2651b086578",
+      "size": 148638
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/norw-back.webp",
+      "gitBlob": "a03948b77cdb7aea612952f96d3edbe333ac93f1",
+      "size": 153690
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/prio-back.webp",
+      "gitBlob": "299cb6ff16b250bfad73799a4d0d4c7aa80b65b1",
+      "size": 149282
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/redc-back.webp",
+      "gitBlob": "b9e14c5c79df647ab6778a0d7338026c2769208f",
+      "size": 152946
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/redh-back.webp",
+      "gitBlob": "f0a78b14d48db011977501e5206f21b3d10b2b4f",
+      "size": 166930
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/reig-back.webp",
+      "gitBlob": "31f6561f44daa2698a6a6c82bbbd2e38625f0230",
+      "size": 144682
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/resi-back.webp",
+      "gitBlob": "a1edceca59c8c83afeb729d6accafe0b6c897c3f",
+      "size": 156440
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/reti-back.webp",
+      "gitBlob": "ccc7f2a13a8eba5195c963f5f6017bb135908531",
+      "size": 159188
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/scan-back.webp",
+      "gitBlob": "fbadd09ec0ddfd2d38872de20040cdc40e61582d",
+      "size": 149126
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/seco-back.webp",
+      "gitBlob": "8d1e8f470ea0ea743514877e895f00f78808ced6",
+      "size": 147916
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/shos-back.webp",
+      "gitBlob": "13878666929b8afa5ba16bef89d7cdf652321776",
+      "size": 151970
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/sign-back.webp",
+      "gitBlob": "d14e5e8844960adda3a5fd6d5d7d0c0091969342",
+      "size": 145904
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/silv-back.webp",
+      "gitBlob": "16015c71ade698a4bbf45f762ed53249b7e96f1f",
+      "size": 143434
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/sixn-back.webp",
+      "gitBlob": "d66304a4f9c9781bf50bfc0fc0a008dc4e2fbd31",
+      "size": 166880
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/soli-back.webp",
+      "gitBlob": "3e586097e17190c946c5bfa3b4ed0b4529bb0e5b",
+      "size": 161136
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/spec-back.webp",
+      "gitBlob": "cfa88186a9797e444db22780dbb3d8a5d647e16d",
+      "size": 143248
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/stoc-back.webp",
+      "gitBlob": "ca2a49c85a5b1a16411990053fbd4f8cdda6fea6",
+      "size": 159118
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/stud-back.webp",
+      "gitBlob": "16a3c35369e1e55d08ad12ee6bae82ad6bd69532",
+      "size": 156160
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/suss-back.webp",
+      "gitBlob": "6c050ee4023d13a0b9c630ed40098ed0a65d99bd",
+      "size": 146406
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/thor-back.webp",
+      "gitBlob": "5a0c6847fc919fa2afc5642c6570ab9afc84fc78",
+      "size": 156442
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/twis-back.webp",
+      "gitBlob": "2e4d174ca4af607f0d4f8eea425cecb7fdf75211",
+      "size": 156286
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/vall-back.webp",
+      "gitBlob": "13e1a2ef0c1117fb4be69e5bd483954ed825fabd",
+      "size": 150874
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/veil-back.webp",
+      "gitBlob": "53464f517080bb516b036467976a1971652f7710",
+      "size": 147192
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/wist-back.webp",
+      "gitBlob": "22b30ebb12a537ae92bb8e5d03fd0aa2ea783dc4",
+      "size": 153310
+    },
+    {
+      "path": "data/visual-staging/assets/covers/cases/yell-back.webp",
+      "gitBlob": "e4e7a928ed51e178e3fdc2bf88c221f3f56a9c72",
+      "size": 151442
+    },
+    {
+      "path": "data/visual-staging/assets/covers/classics/chesterton-chalk-back.webp",
+      "gitBlob": "977cc3d10ca0a08286993c80d625b92add5c6018",
+      "size": 170986
+    },
+    {
+      "path": "data/visual-staging/assets/covers/classics/dumas-three-musketeers-preface-back.webp",
+      "gitBlob": "00ca2b88106df35e64092094d78e3c59386c529d",
+      "size": 170950
+    },
+    {
+      "path": "data/visual-staging/assets/covers/classics/kafka-before-law-back.webp",
+      "gitBlob": "beb498ec01afe4ea70b22e2023fe9c6333785537",
+      "size": 165378
+    },
+    {
+      "path": "data/visual-staging/assets/covers/classics/wells-beautiful-suit-back.webp",
+      "gitBlob": "077b12089df88a0651b187e47c87c559bc5a9df2",
+      "size": 168176
+    },
+    {
+      "path": "data/visual-staging/assets/covers/hugo/bug-jargal-back.webp",
+      "gitBlob": "88ebd2aa7cc34fe1336e2b7a26e6cec101bb8a3c",
+      "size": 172486
+    },
+    {
+      "path": "data/visual-staging/assets/covers/hugo/claude-gueux-back.webp",
+      "gitBlob": "6c414508e2928b1564268b7c1627277513a8d11c",
+      "size": 145268
+    },
+    {
+      "path": "data/visual-staging/assets/covers/hugo/dernier-jour-back.webp",
+      "gitBlob": "e208019ad6cb3cb08f7f8b2833e64bd3cc4aac46",
+      "size": 160784
+    },
+    {
+      "path": "data/visual-staging/assets/covers/hugo/han-islande-back.webp",
+      "gitBlob": "eaf93f32d91c1419fcca420559ca188bb57efbd9",
+      "size": 162432
+    },
+    {
+      "path": "data/visual-staging/assets/covers/hugo/homme-rit-back.webp",
+      "gitBlob": "534f2051d14293de58b1d5965139e2b556635aeb",
+      "size": 170450
+    },
+    {
+      "path": "data/visual-staging/assets/covers/hugo/miserables-1-back.webp",
+      "gitBlob": "44639e9e60b9ee8a82abd94245d66bb336b9cee2",
+      "size": 171136
+    },
+    {
+      "path": "data/visual-staging/assets/covers/hugo/miserables-2-back.webp",
+      "gitBlob": "a2ecf09d96e849e9ee1fb9f4503f9ec35c184233",
+      "size": 155126
+    },
+    {
+      "path": "data/visual-staging/assets/covers/hugo/miserables-3-back.webp",
+      "gitBlob": "4a57ad0e691b9bf50a5ae10b5ba196d9bc7cce06",
+      "size": 160670
+    },
+    {
+      "path": "data/visual-staging/assets/covers/hugo/miserables-4-back.webp",
+      "gitBlob": "ed91349c6c8334863af78505780bacec1ca90de8",
+      "size": 175476
+    },
+    {
+      "path": "data/visual-staging/assets/covers/hugo/miserables-5-back.webp",
+      "gitBlob": "22470947a1cc299e899428aa1ff809abb111124e",
+      "size": 167392
+    },
+    {
+      "path": "data/visual-staging/assets/covers/hugo/notre-dame-back.webp",
+      "gitBlob": "04221298c513a23639732d21256d873f9956608e",
+      "size": 168752
+    },
+    {
+      "path": "data/visual-staging/assets/covers/hugo/quatrevingt-back.webp",
+      "gitBlob": "0a249b87f5c32813512dffb7a4ae37ebb55582c9",
+      "size": 160808
+    },
+    {
+      "path": "data/visual-staging/assets/covers/hugo/travailleurs-back.webp",
+      "gitBlob": "d794b09d9f86159b0d762f6068f0a0597c7409a6",
+      "size": 159478
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/813-back.webp",
+      "gitBlob": "f08cb5bc5beab961ae365907ace17b6cbb09545d",
+      "size": 166610
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/aiguille-back.webp",
+      "gitBlob": "268115d836fe51e719cb6146c214c1766ee97c4a",
+      "size": 167164
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/aventure-back.webp",
+      "gitBlob": "878af3f77af25611067bf0b60034e77151a885e0",
+      "size": 169892
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/barnett-back.webp",
+      "gitBlob": "6766cc7f83810f61d9d59f813b4268e8047ffd73",
+      "size": 171476
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/barre-back.webp",
+      "gitBlob": "f50c35678be7f73e4300d5cc1757270881e84689",
+      "size": 165226
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/bique-back.webp",
+      "gitBlob": "0790ca082ac1c22b0b240af098caf02cfc3dd425",
+      "size": 172454
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/bouchon-back.webp",
+      "gitBlob": "fe93226f4cef42ef4b12d22b5d0e7fa4034e046a",
+      "size": 165168
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/cabochon-back.webp",
+      "gitBlob": "36fe82e7de49c9245e3a8bc4808ff86fc2a045ce",
+      "size": 168568
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/cercueils-back.webp",
+      "gitBlob": "1913ea5448d43bff12033cdcd01dd91ac8a3ffe4",
+      "size": 163392
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/comtesse-back.webp",
+      "gitBlob": "404373b2ea50b37257ec765d53941cd106df6bc0",
+      "size": 165346
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/confidences-back.webp",
+      "gitBlob": "447bf1b7db767acd5b8cabd38c7e4093679d9dd5",
+      "size": 170744
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/demeure-back.webp",
+      "gitBlob": "8ba7cc6b010700b195062a64ad9269e145584ad0",
+      "size": 168428
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/dents-back.webp",
+      "gitBlob": "0e58792120e05d20cba3d85900fd5270b32ce418",
+      "size": 174132
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/eclat-back.webp",
+      "gitBlob": "0b57ce7b7b83fe1016c6b8e945f3562f2ffefb37",
+      "size": 169416
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/femme-back.webp",
+      "gitBlob": "fb0b85ebaea0fab47351332a720c5bf4806a43f3",
+      "size": 165450
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/gentleman-back.webp",
+      "gitBlob": "5c8e0eddc390a366ff1005c637cb025b3ffc403c",
+      "size": 184490
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/horloge-back.webp",
+      "gitBlob": "ae3cc7731f9eb14937d55a0dc192fda43af471d6",
+      "size": 150318
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/milliards-back.webp",
+      "gitBlob": "860a535952d239f9d3365b74c2f8744ebc8974cf",
+      "size": 195228
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/pardessus-back.webp",
+      "gitBlob": "6a8ca74f858807bf80e0ffdab1b02d8863f18fd9",
+      "size": 169812
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/retour-back.webp",
+      "gitBlob": "e786dc8452ab9bfc57d9646460c3fc2c9531161c",
+      "size": 200002
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/sholmes-back.webp",
+      "gitBlob": "f5291fe2828ffd764a86b512c32cb116822ed10f",
+      "size": 179806
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/theatre-back.webp",
+      "gitBlob": "fd3e4e5efd6c0b81f10422603955b1b620ec940d",
+      "size": 174348
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/triangle-back.webp",
+      "gitBlob": "e2ac444361866a369e52b9c441a5447311453599",
+      "size": 170412
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/vengeance-back.webp",
+      "gitBlob": "3404d34d0944b3f1d0bc9c667903bee10b2c5255",
+      "size": 167454
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/victor-back.webp",
+      "gitBlob": "aa7073bb058a786487840e530cea6f688c6f06d5",
+      "size": 179610
+    },
+    {
+      "path": "data/visual-staging/assets/covers/lupin/yeux-back.webp",
+      "gitBlob": "b44d134cfaff57f2e9ff37a8310dc8ba17569fc3",
+      "size": 159872
+    },
+    {
+      "path": "data/visual-staging/assets/covers/verne/archipel-en-feu-back.webp",
+      "gitBlob": "0ea25fbc405ef923c6e425bbbd13df5e990a160b",
+      "size": 174594
+    },
+    {
+      "path": "data/visual-staging/assets/covers/verne/autour-de-la-lune-back.webp",
+      "gitBlob": "faa558b6a6527f5a88eed54452553949a0d7c3c3",
+      "size": 159692
+    },
+    {
+      "path": "data/visual-staging/assets/covers/verne/bounty-back.webp",
+      "gitBlob": "12eb8fbaf7f8d426111f6905ca584fb9cb645763",
+      "size": 169172
+    },
+    {
+      "path": "data/visual-staging/assets/covers/verne/centre-de-la-terre-back.webp",
+      "gitBlob": "e3eac7218c1fbbc2e7851cde6b165d7e248fb929",
+      "size": 162674
+    },
+    {
+      "path": "data/visual-staging/assets/covers/verne/chateau-des-carpathes-back.webp",
+      "gitBlob": "0e3387a3f5579b409cf47ee337bc0fbe4ade5eb6",
+      "size": 169626
+    },
+    {
+      "path": "data/visual-staging/assets/covers/verne/cinq-semaines-back.webp",
+      "gitBlob": "405c55e7b4dc5cadd947af50a766e1e6b1e5f9e0",
+      "size": 170830
+    },
+    {
+      "path": "data/visual-staging/assets/covers/verne/de-la-terre-a-la-lune-back.webp",
+      "gitBlob": "6d4e7a1b7e124673b5000f13d1c978fac6076cad",
+      "size": 166572
+    },
+    {
+      "path": "data/visual-staging/assets/covers/verne/frritt-flacc-back.webp",
+      "gitBlob": "c553f0f4fa49bfd37f43006b94d081c1321ad3a9",
+      "size": 159782
+    },
+    {
+      "path": "data/visual-staging/assets/covers/verne/tour-du-monde-back.webp",
+      "gitBlob": "8fe02d4ec21a229c22b7462ee74c6822405bf951",
+      "size": 173100
+    },
+    {
+      "path": "data/visual-staging/assets/covers/verne/vingt-mille-lieues-back.webp",
+      "gitBlob": "990e594e5e4e0bc97a2c17b20e85bbe756e9f081",
+      "size": 168118
+    },
+    {
+      "path": "data/visual-staging/cover-review-aiguille/manifest.json",
+      "gitBlob": "ad72ab968ed9e15919443c0d8bfc1780ee1e7549",
+      "size": 2313
+    },
+    {
+      "path": "data/visual-staging/cover-review-barnett-comtesse/manifest.json",
+      "gitBlob": "aad5051e3d6b135f489b46bdc347ca564cdb801c",
+      "size": 4342
+    },
+    {
+      "path": "data/visual-staging/illustration-pass32/manifest.json",
+      "gitBlob": "54c4ef87c039c456619b6f218b1a956c6bb7fccd",
+      "size": 3162
+    },
+    {
+      "path": "data/visual-staging/illustration-pass33/manifest.json",
+      "gitBlob": "5a3ad75fe736e8a0206eb9057937733acafb90d9",
+      "size": 3068
+    },
+    {
+      "path": "data/visual-staging/illustration-pass34/manifest.json",
+      "gitBlob": "603cc49eb60169db1279f2abc5d5e7076b5c55ee",
+      "size": 12562
+    },
+    {
+      "path": "data/visual-staging/illustration-pass35/manifest.json",
+      "gitBlob": "803cfb4262e6898e60923fe08cd032b39c9987f9",
+      "size": 12665
+    },
+    {
+      "path": "data/visual-staging/illustration-pass36/manifest.json",
+      "gitBlob": "d51b349762a1c06b6f75a93df9cbb7757db35342",
+      "size": 8924
+    },
+    {
+      "path": "data/visual-staging/illustration-pass37/manifest.json",
+      "gitBlob": "8f70e0caa0531dd7381258ddb5d7a60e34e62a8a",
+      "size": 8842
+    },
+    {
+      "path": "data/visual-staging/illustration-pass38/manifest.json",
+      "gitBlob": "e303b74c053bb4cfe7ba87776cecd06be790eddc",
+      "size": 9313
+    },
+    {
+      "path": "data/visual-staging/illustration-pass39/manifest.json",
+      "gitBlob": "c12dc88d0cc80e3e52ee3f021fe0aa2785680652",
+      "size": 8987
+    },
+    {
+      "path": "data/visual-staging/illustration-pass40/manifest.json",
+      "gitBlob": "d5efa895ad844fd364c387475375076d261e9be9",
+      "size": 9591
+    },
+    {
+      "path": "data/visual-staging/interior-pass31/PGK-pass30-book-inventory.json",
+      "gitBlob": "8d90721a3ffcc398d7959c6efb242e9e5b21547f",
+      "size": 41101
+    },
+    {
+      "path": "data/visual-staging/interior-pass31/README-EL.txt",
+      "gitBlob": "4b3a929fb07d455475c49b7099689a080aa37f6f",
+      "size": 1886
+    },
+    {
+      "path": "data/visual-staging/interior-pass31/manifest.json",
+      "gitBlob": "ee2a6c32bad0061502089c4ae2c93f5f89e24705",
+      "size": 67800
+    },
+    {
+      "path": "data/visual-staging/interior-pass31/transfer-verified.json",
+      "gitBlob": "cd888e2cb831dc7db50535a2221e87189cfcad74",
+      "size": 9820
+    },
+    {
+      "path": "data/visual-staging/interior-source-registry-pass29.json",
+      "gitBlob": "8bbf8142c66c90db8221ff19c26df99200e21fc3",
+      "size": 10519
+    },
+    {
+      "path": "data/visual-staging/manifest.json",
+      "gitBlob": "845788a814e0dd65adcac3001baeae6885860a0b",
+      "size": 184420
+    },
+    {
+      "path": "data/visual-staging/pass14-checkpoint.json",
+      "gitBlob": "2eb601542b32351ea605438cff3f5fee685f9418",
+      "size": 2256
+    },
+    {
+      "path": "data/visual-staging/pass15-checkpoint.json",
+      "gitBlob": "4d508e0d1136614e26d5fc7a2313e71254192130",
+      "size": 2138
+    },
+    {
+      "path": "data/visual-staging/pass16-checkpoint.json",
+      "gitBlob": "f7aab52549665d8d546145de63417dcce5575d3a",
+      "size": 2611
+    },
+    {
+      "path": "data/visual-staging/pass17-checkpoint.json",
+      "gitBlob": "cb64dd135ae910fc907e229616d2cb34210a6143",
+      "size": 1632
+    },
+    {
+      "path": "data/visual-staging/pass18-checkpoint.json",
+      "gitBlob": "3820bde1de655d4a09b6a35f430fd142dfed839e",
+      "size": 1275
+    },
+    {
+      "path": "data/visual-staging/pass30-work-inventory.json",
+      "gitBlob": "d8aa083ffa39317f0db6dee2218bdd21f048a72b",
+      "size": 32459
+    },
+    {
+      "path": "docs/COMPLETION-20-PASSES-EL.md",
+      "gitBlob": "8a84626655537c4cb2bff6875768eaa61832a522",
+      "size": 57060
+    },
+    {
+      "path": "docs/CORPUS-R80.md",
+      "gitBlob": "2bd2008e191ef8b1efeb9e9b9c76fe6a34a57849",
+      "size": 982
+    },
+    {
+      "path": "docs/E003-SESSION25-RECOVERY.md",
+      "gitBlob": "94cb67d3841c1f20699152a318902cd165b8b5a7",
+      "size": 1406
+    },
+    {
+      "path": "docs/E003-SESSION26-REPLAY.md",
+      "gitBlob": "7c3156f2d9f8f3366ab5d9997941124ff83d8588",
+      "size": 1894
+    },
+    {
+      "path": "docs/EDITORIAL-20-PASSES-EL.md",
+      "gitBlob": "f53a661c63df0726477b2744d3931ebd79e02f25",
+      "size": 17553
+    },
+    {
+      "path": "docs/EDITORIAL-GIGA10-EL.md",
+      "gitBlob": "f844858d1eff088064e4da7e97b6349daf82e823",
+      "size": 1291
+    },
+    {
+      "path": "docs/GS-APP-LABS-FAQ.md",
+      "gitBlob": "48da8bde207fb9fd84daefc2217d4ebf8e36e58f",
+      "size": 1031
+    },
+    {
+      "path": "docs/HANDOFF-EL.md",
+      "gitBlob": "3808cacf7160dae1c8e4b79ac47ad0468540d2b6",
+      "size": 15677
+    },
+    {
+      "path": "docs/MIGRATION-EL.md",
+      "gitBlob": "2498f84528f9f3983906044724aed2db02015c53",
+      "size": 2877
+    },
+    {
+      "path": "docs/PROPOSALS-EL.md",
+      "gitBlob": "08cfd6ffe2aa4b46684e88cd3ff0ea25f2518405",
+      "size": 4229
+    },
+    {
+      "path": "docs/RECOVER-CORPUS-LOCAL-EL.md",
+      "gitBlob": "81a37b11b9483944ab37cd7fa360de7ecd71318e",
+      "size": 4985
+    },
+    {
+      "path": "docs/RELEASE-0.8.0-BETA.md",
+      "gitBlob": "ea9fc458f246de398b617e690bf41b4d43afda34",
+      "size": 806
+    },
+    {
+      "path": "docs/SHOWCASE.md",
+      "gitBlob": "c614140149d6ca4fce1e7c2b182a16191dc9af8c",
+      "size": 4985
+    },
+    {
+      "path": "docs/TRANSLATION-WORKFLOW-EL.md",
+      "gitBlob": "3d57f59a1c3089fd85f706a568fa73a9cbcbc8ad",
+      "size": 8900
+    },
+    {
+      "path": "docs/WEBP-REPORT.json",
+      "gitBlob": "f826299916544635bfd5ff2d9a5aae94370dc5a9",
+      "size": 2112
+    },
+    {
+      "path": "docs/banner-dark.svg",
+      "gitBlob": "c134c06b3fe6380c3bad16a751033d845d37d457",
+      "size": 2201
+    },
+    {
+      "path": "docs/banner-light.svg",
+      "gitBlob": "6a4034bd6105fcb6fc1520a46993fa1c986b2130",
+      "size": 2201
+    },
+    {
+      "path": "docs/gs-applabs-banner.svg",
+      "gitBlob": "c134c06b3fe6380c3bad16a751033d845d37d457",
+      "size": 2201
+    },
+    {
+      "path": "docs/product-snapshots/README.md",
+      "gitBlob": "2a86568cd379448ddd9c46f28aaa7253a63f495a",
+      "size": 1012
+    },
+    {
+      "path": "tests/test_archive_editorial_recovery.py",
+      "gitBlob": "1f4b9281644e101eec7ec485244954da11fbc9c9",
+      "size": 2460
+    },
+    {
+      "path": "tools/archive_editorial_recovery.py",
+      "gitBlob": "dd4917ac44b736ec240b2740e8167b784ed6e2a0",
+      "size": 2467
+    },
+    {
+      "path": "tools/finalize_r180.py",
+      "gitBlob": "b8fdf6138f07b447aa20231557d78bfe36f58abd",
+      "size": 6729
+    },
+    {
+      "path": "tools/illustration-batch-manifest-template.json",
+      "gitBlob": "c291f1fd838cecb5b5561cc507d7554950a1fbb7",
+      "size": 3776
+    },
+    {
+      "path": "tools/optimize_presentation_webp.py",
+      "gitBlob": "7d0ab423922f0cabc034d171f4157ba1d9c37153",
+      "size": 2408
+    },
+    {
+      "path": "tools/plan_external_alignment.py",
+      "gitBlob": "e64ec8b9fb15b0dd3e6bcc99b509bdb50216eea7",
+      "size": 6112
+    },
+    {
+      "path": "tools/prepare_recovered_visual_bundle.py",
+      "gitBlob": "0e8fa78d1242ff874813f6d8d60b765291992852",
+      "size": 4101
+    },
+    {
+      "path": "tools/prepare_source_backlog.py",
+      "gitBlob": "46bb5e16141d8e191a02d2b888106d010c15cacf",
+      "size": 6005
+    },
+    {
+      "path": "tools/repair_cercueils_r223.py",
+      "gitBlob": "cbd5b7193e141948a7389c698a1d086cfffc6234",
+      "size": 5951
+    },
+    {
+      "path": "tools/stage_recovered_backcovers.py",
+      "gitBlob": "3358af2ded1f1077df67dccf9c6c7292e80e179d",
+      "size": 4496
+    },
+    {
+      "path": "tools/test_plan_external_alignment.py",
+      "gitBlob": "addc7c8a1957c2b7d4acd9eb305a2b77403a3abb",
+      "size": 2932
+    },
+    {
+      "path": "tools/verify_word_office.ps1",
+      "gitBlob": "6fa489868e22e067020f1620a2f01b601c9130c3",
+      "size": 1802
+    }
+  ],
+  "privateOnlyMissing": 207,
+  "divergentSharedPaths": 36,
+  "canonicalCorpusVerified": false,
+  "productionIntegrated": false,
+  "editorialCertification": false,
+  "rightsApproval": false
+}

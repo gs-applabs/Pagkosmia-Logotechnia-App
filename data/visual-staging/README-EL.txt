@@ -1,0 +1,1 @@
+PASS 18: 124 υποψήφια εξώφυλλα/οπισθόφυλλα, χωρίς έγκριση ή ενσωμάτωση. Εξαιρούνται 4 εσωτερικές εικόνες. Προεπιλογή ελέγχου χωρίς εγγραφή: python import_visual_covers.py CORPUS PGK-Pass18-Covers-Import.zip. Για εφαρμογή απαιτούνται --approved reviewed.json --output NEW_CORPUS. Η αναδημιουργία WPF index και εκδόσεων εκκρεμεί.

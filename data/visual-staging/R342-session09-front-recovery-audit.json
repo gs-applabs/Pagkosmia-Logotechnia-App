@@ -1,0 +1,112 @@
+{
+  "schema": "pgk-visual-inventory-audit-v1",
+  "revision": "R342",
+  "session": 9,
+  "scope": "Exact SHA256 search in the two available local temporary base64 files and live Git tree metadata comparison. Not an exhaustive historical asset search.",
+  "counts": {
+    "candidateAssets": 124,
+    "gitPresent": 81,
+    "gitMissing": 43,
+    "wrongSize": 0,
+    "frontMissing": 11,
+    "backMissing": 32
+  },
+  "localSearch": [
+    {
+      "file": "PGK-pass19-other-backs-temporary.txt",
+      "decodedCandidates": 53,
+      "largestBytes": 200002,
+      "frontMatches": 0
+    },
+    {
+      "file": "PGK-pass19-batch-temporary.txt",
+      "decodedCandidates": 15,
+      "largestBytes": 166930,
+      "frontMatches": 0
+    }
+  ],
+  "missingFronts": [
+    {
+      "path": "covers/lupin-barnett.webp",
+      "role": "frontcover",
+      "expectedBytes": 1447816,
+      "sha256": "f08df5741a33235998f75e7e6720fb1a4a0d5a02039f1cf5ea79593b3161415a",
+      "actual": null
+    },
+    {
+      "path": "covers/lupin-aiguille.webp",
+      "role": "frontcover",
+      "expectedBytes": 1288188,
+      "sha256": "bcd401ead0b37d7ddb92efbf4332d3c183a8ae3c3469f9490185e8c935eaea95",
+      "actual": null
+    },
+    {
+      "path": "covers/lupin-barre.webp",
+      "role": "frontcover",
+      "expectedBytes": 1314160,
+      "sha256": "29a63c0259f16098aff0c7f2be8d5ca2320fcb05ed4e1568e27c966e002bc08c",
+      "actual": null
+    },
+    {
+      "path": "covers/lupin-theatre.webp",
+      "role": "frontcover",
+      "expectedBytes": 1173062,
+      "sha256": "5914e2f24cc02009eee9b6de2f1c42f4458a7fc430fd25c4a87fa9295c0a2dc2",
+      "actual": null
+    },
+    {
+      "path": "covers/lupin-demeure.webp",
+      "role": "frontcover",
+      "expectedBytes": 1112622,
+      "sha256": "9d2f290f768c6be2de437cd26219b46ff37281c6a3c83af1648414c09e55959a",
+      "actual": null
+    },
+    {
+      "path": "covers/lupin-victor.webp",
+      "role": "frontcover",
+      "expectedBytes": 1218708,
+      "sha256": "e2dbf69878df2ec3b0052266a47b99049e42e3e09d1a914c0f9590793811e7d2",
+      "actual": null
+    },
+    {
+      "path": "covers/lupin-yeux.webp",
+      "role": "frontcover",
+      "expectedBytes": 905280,
+      "sha256": "ed0c2c58c0cf813a266de4e0d6731c44e7fc75ee1dea83a04d9fc90ae8e33b54",
+      "actual": null
+    },
+    {
+      "path": "covers/lupin-vengeance.webp",
+      "role": "frontcover",
+      "expectedBytes": 1019526,
+      "sha256": "ecfe9be86c0807c14bd6db79ac5d4032d0c03dc53aced96f7c4311f4b5b9f5a8",
+      "actual": null
+    },
+    {
+      "path": "covers/lupin-retour.webp",
+      "role": "frontcover",
+      "expectedBytes": 1054854,
+      "sha256": "668dcd6124656771cf6fccb809e788fcd3d941197dbb4e1ea07882888398a756",
+      "actual": null
+    },
+    {
+      "path": "covers/lupin-milliards.webp",
+      "role": "frontcover",
+      "expectedBytes": 1071968,
+      "sha256": "82796f5038ad62cbb2fb06568ba20be922559cdce2541595fcd333a515f81593",
+      "actual": null
+    },
+    {
+      "path": "covers/lupin-comtesse.webp",
+      "role": "frontcover",
+      "expectedBytes": 1246626,
+      "sha256": "f9234a6b7cc9f9d170865af7b335b4e5531b61b98b98499cf00b8bf2739eec3f",
+      "actual": null
+    }
+  ],
+  "limitations": [
+    "No binary download of pinned release or direct Git checkout; local git ls-remote failed DNS resolution.",
+    "No frontcovers recovered, no images generated, approved or integrated. Existing candidates retained.",
+    "Git presence and file size do not prove binary hash or visual correctness."
+  ]
+}
