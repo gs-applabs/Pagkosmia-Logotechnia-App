@@ -28,6 +28,7 @@ public partial class MainWindow : Window
  readonly LocalSpeech speech=new();
  readonly string? statePath;
  readonly Dictionary<string,string> searchKeys;
+ readonly App15SearchCache searchIndex=new();
  void Persist(){if(statePath is null)state.Save();else state.SaveAt(statePath);}
  void ScheduleSave(){if(!ready)return;saveTimer.Stop();saveTimer.Start();}
  void SaveState(){Remember();state.OpenTabs=Tabs.Items.OfType<Work>().Select(w=>w.Id).ToList();state.ActiveWork=current?.Work.Id;try{Persist();}catch(Exception ex){Status.Text="Αποτυχία αποθήκευσης: "+ex.Message;}}
@@ -37,7 +38,7 @@ public partial class MainWindow : Window
  public MainWindow(LibraryRepository repo):this(repo,null){}
  internal MainWindow(LibraryRepository repo,string? testStatePath)
  {
-  this.repo=repo;statePath=testStatePath;state=statePath is null?ReaderState.Load():ReaderState.LoadAt(statePath);searchKeys=repo.Works.ToDictionary(w=>w.Id,w=>LibraryRepository.Fold(w.Title+" "+w.Author+" "+w.Series+" "+w.OriginalTitle));InitializeComponent();
+  this.repo=repo;statePath=testStatePath;state=statePath is null?ReaderState.Load():ReaderState.LoadAt(statePath);searchKeys=repo.Works.ToDictionary(w=>w.Id,w=>LibraryRepository.Fold(w.Title+" "+w.Author+" "+w.Series+" "+w.OriginalTitle+" "+w.Genre));InitializeComponent();
   debounce=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(250)};debounce.Tick+=(_,_)=>{debounce.Stop();RefreshLibrary();};
   saveTimer=new DispatcherTimer{Interval=TimeSpan.FromSeconds(3)};saveTimer.Tick+=(_,_)=>{saveTimer.Stop();SaveState();};
   SetOptions(Author,repo.Works.Select(x=>x.Author));SetOptions(Series,repo.Works.Select(x=>x.Series));SetOptions(Genre,repo.Works.Select(x=>x.Genre));
@@ -51,7 +52,7 @@ public partial class MainWindow : Window
  static void SetOptions(ComboBox b,IEnumerable<string> options){b.ItemsSource=new[]{"Όλα"}.Concat(options.Where(x=>x.Length>0).Distinct().OrderBy(LibraryRepository.Fold)).ToArray();b.SelectedIndex=0;}
  void FilterChanged(object sender,RoutedEventArgs e){if(!ready)return;page=0;debounce.Stop();debounce.Start();}
  static bool Is(ComboBox b,string value)=>b.SelectedIndex<=0||Equals(b.SelectedItem,value);
- void RefreshLibrary(){string q=LibraryRepository.Fold(Search.Text);var items=repo.Works.Where(w=>searchKeys[w.Id].Contains(q)&&Is(Author,w.Author)&&Is(Series,w.Series)&&Is(Genre,w.Genre)&&(LanguageFilter.SelectedIndex<=0||w.Languages.Contains((string)LanguageFilter.SelectedItem))&&(!OnlyFavorites.IsChecked.GetValueOrDefault()||state.Favorites.Contains(w.Id))&&(Coverage.SelectedIndex switch{1=>w.OriginalBlocks>0&&w.GreekAligned==w.OriginalBlocks,2=>w.GreekAligned>0&&w.GreekAligned<w.OriginalBlocks,3=>w.GreekBlocks==0,4=>w.OriginalBlocks==0&&w.GreekBlocks>0,_=>true}));
+ void RefreshLibrary(){var words=LibraryRepository.Fold(Search.Text).Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries);var items=repo.Works.Where(w=>words.All(q=>searchKeys[w.Id].Contains(q,StringComparison.Ordinal))&&Is(Author,w.Author)&&Is(Series,w.Series)&&Is(Genre,w.Genre)&&(LanguageFilter.SelectedIndex<=0||w.Languages.Contains((string)LanguageFilter.SelectedItem))&&(!OnlyFavorites.IsChecked.GetValueOrDefault()||state.Favorites.Contains(w.Id))&&(Coverage.SelectedIndex switch{1=>w.OriginalBlocks>0&&w.GreekAligned==w.OriginalBlocks,2=>w.GreekAligned>0&&w.GreekAligned<w.OriginalBlocks,3=>w.GreekBlocks==0,4=>w.OriginalBlocks==0&&w.GreekBlocks>0,_=>true}));
  filtered=(Sort.SelectedIndex switch{1=>items.OrderBy(w=>LibraryRepository.Fold(w.Author)).ThenBy(w=>w.SortKey),2=>items.OrderBy(w=>w.Timeline==0?int.MaxValue:w.Timeline).ThenBy(w=>w.SortKey),3=>items.OrderBy(w=>w.Year==0?int.MaxValue:w.Year).ThenBy(w=>w.SortKey),_=>items.OrderBy(w=>w.SortKey)}).ToArray();
  page=Math.Clamp(page,0,Math.Max(0,(filtered.Length-1)/LibraryPage));Library.Items.Clear();
  if(ListMode.IsChecked==true)Library.ItemsPanel=new ItemsPanelTemplate(new FrameworkElementFactory(typeof(VirtualizingStackPanel)));else Library.ItemsPanel=new ItemsPanelTemplate(new FrameworkElementFactory(typeof(WrapPanel)));
@@ -197,7 +198,7 @@ public partial class MainWindow : Window
   var panel=new DockPanel();DockPanel.SetDock(toolbar,Dock.Top);panel.Children.Add(toolbar);panel.Children.Add(list);dlg.Content=panel;
   Refresh();dlg.Show();filter.Focus();
  }
- async void FullSearchClick(object s,RoutedEventArgs e){searchCancel?.Cancel();if(string.IsNullOrWhiteSpace(Search.Text)){Status.Text="Η αναζήτηση ακυρώθηκε.";return;}var cts=new CancellationTokenSource();searchCancel=cts;var token=cts.Token;string q=LibraryRepository.Fold(Search.Text.Trim());Status.Text="Αναζήτηση… (νέα αναζήτηση ακυρώνει την προηγούμενη)";try{var hits=await Task.Run(()=>{var result=new List<Hit>();foreach(var w in repo.Works.Where(w=>w.Path.Length>0).DistinctBy(w=>w.Path).OrderByDescending(w=>searchKeys[w.Id].Contains(q,StringComparison.Ordinal))){token.ThrowIfCancellationRequested();var b=repo.Read(w);for(int i=0;i<b.Length;i++){token.ThrowIfCancellationRequested();if(Matches(b[i],q))result.Add(new(w,i,MatchExcerpt(b[i],q)));if(result.Count>=300)return result;}}return result;},token);if(!token.IsCancellationRequested){Status.Text=$"{hits.Count} αποτελέσματα (όριο 300)";ShowHits(hits);}}catch(OperationCanceledException){}catch(Exception ex){if(!token.IsCancellationRequested)Status.Text=ex.Message;}finally{if(searchCancel==cts)searchCancel=null;cts.Dispose();}}
+ async void FullSearchClick(object s,RoutedEventArgs e){searchCancel?.Cancel();if(string.IsNullOrWhiteSpace(Search.Text)){Status.Text="Η αναζήτηση ακυρώθηκε.";return;}var cts=new CancellationTokenSource();searchCancel=cts;var token=cts.Token;string q=LibraryRepository.Fold(Search.Text.Trim());Status.Text="Αναζήτηση… (νέα αναζήτηση ακυρώνει την προηγούμενη)";try{var hits=await Task.Run(()=>{var result=new List<Hit>();foreach(var w in repo.Works.Where(w=>w.Path.Length>0).DistinctBy(w=>w.Path).OrderByDescending(w=>searchKeys[w.Id].Contains(q,StringComparison.Ordinal))){token.ThrowIfCancellationRequested();var b=repo.Read(w);var folded=searchIndex.Get(w.Path,b,token);for(int i=0;i<b.Length;i++){token.ThrowIfCancellationRequested();if(folded[i].Any(t=>t.Contains(q,StringComparison.Ordinal)))result.Add(new(w,i,MatchExcerpt(b[i],q)));if(result.Count>=300)return result;}}return result;},token);if(!token.IsCancellationRequested){Status.Text=$"{hits.Count} αποτελέσματα (όριο 300)";ShowHits(hits);}}catch(OperationCanceledException){}catch(Exception ex){if(!token.IsCancellationRequested)Status.Text=ex.Message;}finally{if(searchCancel==cts)searchCancel=null;cts.Dispose();}}
  void SearchKey(object s,KeyEventArgs e){if(e.Key==Key.Enter){FullSearchClick(s,e);e.Handled=true;}}
  void FindKey(object s,KeyEventArgs e){if(e.Key==Key.Enter){FindClick(s,e);e.Handled=true;}}
  void ClearFiltersClick(object s,RoutedEventArgs e){Search.Clear();Author.SelectedIndex=Series.SelectedIndex=Genre.SelectedIndex=Coverage.SelectedIndex=LanguageFilter.SelectedIndex=Sort.SelectedIndex=0;OnlyFavorites.IsChecked=false;page=0;RefreshLibrary();Status.Text="Καθαρίστηκαν τα φίλτρα.";}
@@ -235,7 +236,13 @@ public partial class MainWindow : Window
   var dialog=new Window{Owner=this,Title="Στοιχεία έργου",Width=640,Height=580,MinWidth=420,MinHeight=300,WindowStartupLocation=WindowStartupLocation.CenterOwner,Content=new ScrollViewer{Content=panel,VerticalScrollBarVisibility=ScrollBarVisibility.Auto}};
   dialog.SetResourceReference(BackgroundProperty,"Shell");dialog.SetResourceReference(ForegroundProperty,"Ink");
   var actions=new WrapPanel();var read=new Button();Views.App15IconMotion.SetButtonCaption(read,"Άνοιγμα βιβλίου","Book","M12,6 Q8,3 3,5 V19 Q8,17 12,20 Q16,17 21,19 V5 Q16,3 12,6 V20","Accent");read.Click+=(_,_)=>{dialog.Close();Open(w);};actions.Children.Add(read);
-  var author=new Button();Views.App15IconMotion.SetButtonCaption(author,"Όλα τα έργα του συγγραφέα","Authors","M12,12 A4,4 0 1 0 12,4 A4,4 0 1 0 12,12 M4,21 V19 Q4,14 12,14 Q20,14 20,19 V21","Accent");author.Click+=(_,_)=>{dialog.Close();FilterAuthor15(w.Author);};actions.Children.Add(author);panel.Children.Add(actions);dialog.ShowDialog();
+  var author=new Button();Views.App15IconMotion.SetButtonCaption(author,"Όλα τα έργα του συγγραφέα","Authors","M12,12 A4,4 0 1 0 12,4 A4,4 0 1 0 12,12 M4,21 V19 Q4,14 12,14 Q20,14 20,19 V21","Accent");author.Click+=(_,_)=>{dialog.Close();FilterAuthor15(w.Author);};actions.Children.Add(author);
+  if(!string.IsNullOrWhiteSpace(w.Series)){var series=new Button();Views.App15IconMotion.SetButtonCaption(series,"Έργα της σειράς","Collection","M4,5 H8 V20 H4 Z M10,5 H14 V20 H10 Z M16,5 L20,4 L23,19 L19,20 Z","Accent");series.Click+=(_,_)=>{dialog.Close();FilterSeries15(w.Series);};actions.Children.Add(series);}
+  panel.Children.Add(actions);dialog.ShowDialog();
+ }
+ void FilterSeries15(string name)
+ {
+  Search.Clear();Author.SelectedIndex=Genre.SelectedIndex=Coverage.SelectedIndex=LanguageFilter.SelectedIndex=0;OnlyFavorites.IsChecked=false;Series.SelectedItem=name;page=0;RefreshLibrary();
  }
  void FilterAuthor15(string name)
  {
@@ -304,7 +311,7 @@ public partial class MainWindow : Window
   var remove=new Button{Content="Διαγραφή επιλεγμένης",IsEnabled=false};
   top.Children.Add(add);top.Children.Add(remove);top.Children.Add(summary);root.Children.Add(list);dlg.Content=root;
   void Refresh(){list.ItemsSource=state.Journal.OrderByDescending(x=>x.CreatedUtc).ToArray();summary.Text=$"{state.Journal.Count} καταχωρίσεις · αποθήκευση τοπικά";}
-  void SaveJournal(){try{Persist();}catch(Exception ex){Status.Text="Οι αλλαγές παραμένουν στη μνήμη: "+ex.Message;ScheduleSave();}Refresh();}
+  void SaveJournal(){try{Persist();Refresh();}catch(Exception ex){Refresh();summary.Text="Δεν αποθηκεύτηκε: "+ex.Message;Status.Text=summary.Text;ScheduleSave();}}
   add.Click+=(_,_)=>{if(current is not Session c)return;var note=Prompt("Σημείωση ημερολογίου","");if(string.IsNullOrWhiteSpace(note))return;if(note.Length>2000||state.Journal.Count>=2000){MessageBox.Show(dlg,"Όριο 2.000 χαρακτήρων και 2.000 καταχωρίσεων.");return;}state.Journal.Add(new ReadingJournalEntry(Guid.NewGuid().ToString("N"),c.Work.Id,c.Work.Title,DateTimeOffset.UtcNow,note.Trim()));SaveJournal();};
   list.SelectionChanged+=(_,_)=>remove.IsEnabled=list.SelectedItem is ReadingJournalEntry;
   remove.Click+=(_,_)=>{if(list.SelectedItem is ReadingJournalEntry entry&&MessageBox.Show(dlg,"Διαγραφή μόνο της επιλεγμένης καταχώρισης;","Ημερολόγιο",MessageBoxButton.YesNo)==MessageBoxResult.Yes){state.Journal.Remove(entry);SaveJournal();}};
@@ -322,7 +329,7 @@ public partial class MainWindow : Window
   var count=new TextBlock{Margin=new Thickness(0,0,0,8)};top.Children.Add(count);
   var list=new ListBox{DisplayMemberPath="Caption"};root.Children.Add(list);dlg.Content=root;
   var rows=repo.Works.OrderBy(w=>w.Year==0?int.MaxValue:w.Year).ThenBy(w=>w.SortKey).Select(w=>new TimelineRow15(w)).ToArray();
-  void Refresh(){var q=LibraryRepository.Fold(filter.Text.Trim());var shown=rows.Where(r=>LibraryRepository.Fold(r.Caption).Contains(q,StringComparison.Ordinal)).ToArray();list.ItemsSource=shown;count.Text=$"{shown.Length} έργα · {shown.Count(r=>r.Work.Year==0)} χωρίς καταγεγραμμένο έτος";}
+  void Refresh(){var words=LibraryRepository.Fold(filter.Text).Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries);var shown=rows.Where(r=>words.All(q=>LibraryRepository.Fold(r.Caption).Contains(q,StringComparison.Ordinal))).ToArray();list.ItemsSource=shown;count.Text=$"{shown.Length} έργα · {shown.Count(r=>r.Work.Year==0)} χωρίς καταγεγραμμένο έτος";}
   void Go(){if(list.SelectedItem is TimelineRow15 row){dlg.Close();Open(row.Work);}}
   filter.TextChanged+=(_,_)=>Refresh();list.MouseDoubleClick+=(_,_)=>Go();list.KeyDown+=(_,e)=>{if(e.Key==Key.Enter){Go();e.Handled=true;}};Refresh();dlg.ShowDialog();
  }
@@ -413,6 +420,7 @@ public partial class MainWindow : Window
   var modes=Mode.Items.OfType<string>().ToArray();foreach(var mode in modes){Mode.SelectedItem=mode;UpdateLayout();if(current!.Mode!=mode||Reading.Children.Count==0)throw new InvalidOperationException("Reading mode failed: "+mode);}
   if(Tabs.Items.Count!=1)throw new InvalidOperationException("Reader tab failed");
   FavoriteClick(this,new RoutedEventArgs());BookmarkClick(this,new RoutedEventArgs());var block=s.Blocks[s.Visible];
+  state.Journal.Add(new ReadingJournalEntry("ci-journal",w.Id,w.Title,DateTimeOffset.UtcNow,"CI journal note"));
   state.Notes.Add(new(w.Id,block.Id,ReaderState.Hash(block),"PGK CI note"));state.Highlights.Add(new(w.Id,block.Id,ReaderState.Hash(block),"Χρυσό"));state.Collections["CI collection"]=[w.Id];
   var size=state.FontSize;ChangeFontSize(1);ChangeFontSize(-1);if(state.FontSize!=size)throw new InvalidOperationException("Font size shortcut failed");
   Search.Text="κανένα-τέτοιο-έργο";RefreshLibrary();if(NoResults.Visibility!=Visibility.Visible)throw new InvalidOperationException("Empty result notice failed");
@@ -420,6 +428,7 @@ public partial class MainWindow : Window
   var export=BuildExportMenu(w,s.Blocks);if(export.Items.Count!=5||export.Items.OfType<MenuItem>().Any(m=>m.Items.Count!=5))throw new InvalidOperationException("Export menu must offer five formats in five editions");
   var themes=new HashSet<string>();for(int i=0;i<3;i++){SelectTheme(ThemePalette.Next(state.Theme));themes.Add(state.Theme);}if(themes.Count!=3)throw new InvalidOperationException("Theme failed");
   SaveState();var saved=ReaderState.LoadAt(statePath!);
+  if(saved.Journal.SingleOrDefault(x=>x.Id=="ci-journal")?.Note!="CI journal note")throw new InvalidOperationException("Journal persistence failed");
   if(!saved.Favorites.Contains(w.Id)||!saved.Bookmarks.Contains(w.Id+"|"+block.Id)||saved.Notes.All(n=>n.Text!="PGK CI note")||saved.Highlights.Count!=1||!saved.Collections.ContainsKey("CI collection")||saved.Theme!=state.Theme)throw new InvalidOperationException("Profile persistence failed");
   return $"App15Chrome=OK;Search=OK;Tabs=OK;Modes={modes.Length};Favorites=OK;Bookmarks=OK;Notes=OK;Highlights=OK;Collections=OK;ExportMenu=OK;Themes=OK;work={w.Id}";
  }
