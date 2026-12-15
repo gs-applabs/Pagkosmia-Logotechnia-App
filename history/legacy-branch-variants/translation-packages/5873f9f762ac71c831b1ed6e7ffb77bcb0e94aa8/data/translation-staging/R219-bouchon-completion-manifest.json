@@ -1,0 +1,122 @@
+{
+  "revision": "R219",
+  "work": "lupin/bouchon.json",
+  "title": "ΤΟ ΚΡΥΣΤΑΛΛΙΝΟ ΠΩΜΑ",
+  "author": "Maurice Leblanc",
+  "status": "external-source-draft-all-chapters-present",
+  "sourceEdition": "Le Journal, 1912, Wikisource",
+  "canonicalAlignmentVerified": false,
+  "editorialCertification": false,
+  "autoApply": false,
+  "chapters": [
+    {
+      "chapter": 1,
+      "path": "data/translation-staging/R207-bouchon-chapter01.json",
+      "blobSha": "a1372b9b6bfd7c7fe1083a72a14624ed318fdda2",
+      "entries": 245,
+      "words": 4878
+    },
+    {
+      "chapter": 2,
+      "path": "data/translation-staging/R208-bouchon-chapter02.json",
+      "blobSha": "c17e8721dc5ab06117fd89b398d1d1743cdf550e",
+      "entries": 224,
+      "words": 5184
+    },
+    {
+      "chapter": 3,
+      "path": "data/translation-staging/R209-bouchon-chapter03.json",
+      "blobSha": "95d6129c69d02f2851dab765010f9eab3589a5d6",
+      "entries": 250,
+      "words": 4996
+    },
+    {
+      "chapter": 4,
+      "path": "data/translation-staging/R210-bouchon-chapter04.json",
+      "blobSha": "517d8a5ba443f0a3e729af9e09bf6f3ff2bd6477",
+      "entries": 186,
+      "words": 4517
+    },
+    {
+      "chapter": 5,
+      "path": "data/translation-staging/R211-bouchon-chapter05.json",
+      "blobSha": "067892d1c6a3ccc9fdfc64e82483189d351e2622",
+      "entries": 267,
+      "words": 6560
+    },
+    {
+      "chapter": 6,
+      "path": "data/translation-staging/R212-bouchon-chapter06.json",
+      "blobSha": "62c41adb415499ffb2b9043c937fb497e0bc0823",
+      "entries": 304,
+      "words": 6709
+    },
+    {
+      "chapter": 7,
+      "path": "data/translation-staging/R213-bouchon-chapter07.json",
+      "blobSha": "104b1337d4d6cb79b0f6686a03c14ac121fc8f73",
+      "entries": 190,
+      "words": 5166
+    },
+    {
+      "chapter": 8,
+      "path": "data/translation-staging/R214-bouchon-chapter08.json",
+      "blobSha": "1e947184ca8ce7bb2c7459e1e8eb08a761712ef4",
+      "entries": 204,
+      "words": 4609
+    },
+    {
+      "chapter": 9,
+      "path": "data/translation-staging/R215-bouchon-chapter09.json",
+      "blobSha": "552b8f1d067e1aeed675acbfdcb20f5a6beb0b77",
+      "entries": 271,
+      "words": 5156
+    },
+    {
+      "chapter": 10,
+      "path": "data/translation-staging/R216-bouchon-chapter10.json",
+      "blobSha": "8c1ad5800fab06ed091672df6d7093cbe276ce89",
+      "entries": 176,
+      "words": 4192
+    },
+    {
+      "chapter": 11,
+      "path": "data/translation-staging/R217-bouchon-chapter11.json",
+      "blobSha": "89caef6b18bc61f0b35e0d92cd51d29e6c4b7846",
+      "entries": 318,
+      "words": 5977
+    },
+    {
+      "chapter": 12,
+      "path": "data/translation-staging/R218-bouchon-chapter12.json",
+      "blobSha": "73db80a8976bfb5506f0467c37fa988417e192fd",
+      "entries": 203,
+      "words": 4090
+    },
+    {
+      "chapter": 13,
+      "path": "data/translation-staging/R219-bouchon-chapter13.json",
+      "blobSha": "b382205d1849bef50833e19e40cedee9ea4f76ed",
+      "entries": 354,
+      "words": 6937
+    }
+  ],
+  "validation": {
+    "chaptersPresent": 13,
+    "chapterCompleteFlags": 13,
+    "entries": 3192,
+    "words": 68971,
+    "empty": 0,
+    "duplicateSourceLinesWithinChapters": 0,
+    "ordered": true,
+    "finalMarker": "ΤΕΛΟΣ",
+    "readback": "13 files from main",
+    "independentPhilologicalReview": false
+  },
+  "blockers": [
+    "Canonical corpus not accessible through current connector; source-backlog/index.json returned 404.",
+    "Full source comparison and review of recorded translation deviations required before certification.",
+    "Do not count draft rows as newly aligned corpus blocks."
+  ],
+  "next": "Recover canonical source and align staged drafts before publication; choose next incomplete title from verified source backlog."
+}
