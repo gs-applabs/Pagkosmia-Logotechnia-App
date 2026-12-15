@@ -12,14 +12,14 @@ internal sealed class App15SearchCache
  readonly Dictionary<string,(string Digest,string[][] Text,long Chars)> entries=new(StringComparer.Ordinal);
  readonly LinkedList<string> lru=new();
  long used;
- internal string[][] Get(string path,Block[] blocks,CancellationToken token)
+ private string[][] Get(string path,Block[] blocks,CancellationToken token,out string key)
  {
   using var hash=IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
   void Add(string value){var bytes=Encoding.UTF8.GetBytes(value);hash.AppendData(BitConverter.GetBytes(bytes.Length));hash.AppendData(bytes);}
   foreach(var block in blocks){token.ThrowIfCancellationRequested();Add(block.Id);Add(block.Greek);Add(block.Original);Add(block.English);}
   var digest=Convert.ToHexString(hash.GetHashAndReset());
+  key="fold-v1:"+path+":"+digest;
   lock(gate){if(entries.TryGetValue(path,out var hit)&&hit.Digest==digest){lru.Remove(path);lru.AddLast(path);return hit.Text;}}
-  string key="fold-v1:"+path+":"+digest;
   var result=disk.Read<string[][]>(key);
   if(result==null||result.Length!=blocks.Length||result.Any(row=>row==null||row.Length!=3||row.Any(t=>t==null)))
   {
@@ -36,5 +36,31 @@ internal sealed class App15SearchCache
    entries[path]=(digest,result,chars);lru.AddLast(path);used+=chars;
   }
   return result;
+ }
+ internal IEnumerable<(int Index,int Score)> Find(string path,Block[] blocks,string q,bool title,bool author,CancellationToken token)
+ {
+  if(q.Length==0)yield break;
+  var folded=Get(path,blocks,token,out string key);
+  Dictionary<string,int[]>? postings=null;
+  if(q.Length>=3)
+  {
+   string gramKey="trigram-v1:"+key;
+   postings=disk.Read<Dictionary<string,int[]>>(gramKey);
+   if(postings==null||!App15TrigramIndex.Valid(postings,folded.Length))
+   {
+    postings=App15TrigramIndex.Build(folded,token);
+    if(postings!=null){token.ThrowIfCancellationRequested();disk.Write(gramKey,postings);}
+   }
+  }
+  foreach(int i in App15TrigramIndex.Candidates(postings,q,folded.Length))
+  {
+   token.ThrowIfCancellationRequested();int best=-1;
+   foreach(string text in folded[i])
+   {
+    int at=text.IndexOf(q,StringComparison.Ordinal);if(at<0)continue;
+    best=Math.Max(best,App15SearchRanking.Score(text,at,q.Length,title,author,blocks[i].Kind=="heading"));
+   }
+   if(best>=0)yield return (i,best);
+  }
  }
 }

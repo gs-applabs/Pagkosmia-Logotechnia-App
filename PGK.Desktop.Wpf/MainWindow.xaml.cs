@@ -34,7 +34,7 @@ public partial class MainWindow : Window
  void SaveState(){Remember();state.OpenTabs=Tabs.Items.OfType<Work>().Select(w=>w.Id).ToList();state.ActiveWork=current?.Work.Id;try{Persist();}catch(Exception ex){Status.Text="Αποτυχία αποθήκευσης: "+ex.Message;}}
  sealed class Session(Work work,Block[] blocks){public Work Work=work;public Block[] Blocks=blocks;public int Start;public int Visible;public string Mode="Νέα ελληνικά";}
  sealed record Anchor(int Index,string Label){public override string ToString()=>Label;}
- sealed record Hit(Work Work,int Index,string Preview){public override string ToString()=>Work.Title+" · "+Preview;}
+ sealed record Hit(Work Work,int Index,string Preview,string? BlockId=null){public override string ToString()=>Work.Title+" · "+Preview;}
  public MainWindow(LibraryRepository repo):this(repo,null){}
  internal MainWindow(LibraryRepository repo,string? testStatePath)
  {
@@ -83,7 +83,8 @@ public partial class MainWindow : Window
  void PrevPage(object s,RoutedEventArgs e){page=Math.Max(0,page-1);RefreshLibrary();}void NextPage(object s,RoutedEventArgs e){page++;RefreshLibrary();}
  void OpenSelected(object s,MouseButtonEventArgs e){if(Library.SelectedItem is ListBoxItem {Tag:Work w})Open(w);}
  void LibraryKey(object s,KeyEventArgs e){if(e.Key==Key.Enter&&Library.SelectedItem is ListBoxItem {Tag:Work w}){Open(w);e.Handled=true;}}
- void Open(Work w,int? index=null){try{if(current!=null)Remember();if(!sessions.TryGetValue(w.Id,out var sess)){if(sessions.Count>=MaxTabs){Status.Text="Όριο 12 ανοιχτών βιβλίων. Κλείστε μια καρτέλα.";return;}var blocks=repo.Read(w);sess=new Session(w,blocks);if(state.Modes.TryGetValue(w.Id,out var savedMode))sess.Mode=savedMode;if(state.Positions.TryGetValue(w.Id,out var id)){int i=Array.FindIndex(blocks,b=>b.Id==id);if(i>=0)sess.Start=sess.Visible=i;}sessions[w.Id]=sess;Tabs.Items.Add(w);}
+ void Open(Work w,int? index=null,string? blockId=null){try{if(current!=null)Remember();if(!sessions.TryGetValue(w.Id,out var sess)){if(sessions.Count>=MaxTabs){Status.Text="Όριο 12 ανοιχτών βιβλίων. Κλείστε μια καρτέλα.";return;}var blocks=repo.Read(w);sess=new Session(w,blocks);if(state.Modes.TryGetValue(w.Id,out var savedMode))sess.Mode=savedMode;if(state.Positions.TryGetValue(w.Id,out var id)){int i=Array.FindIndex(blocks,b=>b.Id==id);if(i>=0)sess.Start=sess.Visible=i;}sessions[w.Id]=sess;Tabs.Items.Add(w);}
+ if(blockId!=null){int resolved=Array.FindIndex(sess.Blocks,b=>b.Id==blockId);if(resolved<0){Status.Text="Η ενότητα δεν βρέθηκε στην τρέχουσα έκδοση.";return;}index=resolved;}
  current=sess;sess.Start=index??sess.Visible;state.History.Remove(w.Id);state.History.Insert(0,w.Id);if(state.History.Count>200)state.History.RemoveAt(200);Welcome.Visibility=Visibility.Collapsed;ReaderArea.Visibility=Visibility.Visible;updating=true;Tabs.SelectedItem=w;TitleText.Text=w.Title;Details.Text=$"{w.Author} · {w.Coverage} · {w.Status}";
  var modes=new List<string>();if(w.GreekBlocks>0)modes.Add("Νέα ελληνικά");if(w.OriginalBlocks>0)modes.Add("Πρωτότυπο");if(w.OriginalLanguage!="en"&&w.Languages.Contains("en"))modes.Add("English");if(w.GreekAligned>0)modes.Add("Πρωτότυπο + ΝΕ");if(w.OriginalLanguage!="en"&&sess.Blocks.Any(b=>b.Original.Length>0&&b.English.Length>0))modes.Add("Πρωτότυπο + EN");if(w.OriginalLanguage is not ("en" or "el")&&sess.Blocks.Any(b=>b.Original.Length>0&&b.Greek.Length>0&&b.English.Length>0))modes.Add("Τρίγλωσσο");Mode.ItemsSource=modes;Mode.SelectedItem=modes.Contains(sess.Mode)?sess.Mode:modes.FirstOrDefault();sess.Mode=Mode.SelectedItem as string??"";
  var toc=sess.Blocks.Select((b,i)=>(b,i)).Where(x=>x.b.Kind=="heading").Select(x=>new Anchor(x.i,Preferred(x.b))).ToList();if(toc.Count==0&&sess.Blocks.Length>0)toc.Add(new Anchor(0,"Αρχή κειμένου"));Toc.ItemsSource=toc;updating=false;Render();}catch(Exception ex){updating=false;Status.Text=ex.Message;}}
@@ -187,7 +188,7 @@ public partial class MainWindow : Window
   var clear=new Button{Content="Καθαρισμός",Margin=new Thickness(4)};
   var dlg=new Window{Owner=this,Title="Αποτελέσματα αναζήτησης",Width=820,Height=480,MinWidth=510,MinHeight=300,WindowStartupLocation=WindowStartupLocation.CenterOwner};
   void Refresh(){var selected=list.SelectedItem as Hit;var rows=FilterHits(snapshot,filter.Text);list.ItemsSource=rows;if(selected!=null&&rows.Contains(selected))list.SelectedItem=selected;count.Text=$"{rows.Length}/{snapshot.Length} αποτελέσματα";}
-  void Go(){if(list.SelectedItem is Hit h){dlg.Close();Open(h.Work,h.Index);}}
+  void Go(){if(list.SelectedItem is Hit h){dlg.Close();Open(h.Work,h.Index,h.BlockId);}}
   filter.TextChanged+=(_,_)=>Refresh();
   clear.Click+=(_,_)=>{filter.Clear();filter.Focus();};
   list.SelectionChanged+=(_,_)=>open.IsEnabled=copy.IsEnabled=list.SelectedItem is Hit;
@@ -199,7 +200,39 @@ public partial class MainWindow : Window
   var panel=new DockPanel();DockPanel.SetDock(toolbar,Dock.Top);panel.Children.Add(toolbar);panel.Children.Add(list);dlg.Content=panel;
   Refresh();dlg.Show();filter.Focus();
  }
- async void FullSearchClick(object s,RoutedEventArgs e){searchCancel?.Cancel();if(string.IsNullOrWhiteSpace(Search.Text)){Status.Text="Η αναζήτηση ακυρώθηκε.";return;}var cts=new CancellationTokenSource();searchCancel=cts;var token=cts.Token;string q=LibraryRepository.Fold(Search.Text.Trim());Status.Text="Αναζήτηση… (νέα αναζήτηση ακυρώνει την προηγούμενη)";try{var hits=await Task.Run(()=>{var result=new List<Hit>();foreach(var w in repo.Works.Where(w=>w.Path.Length>0).DistinctBy(w=>w.Path).OrderByDescending(w=>searchKeys[w.Id].Contains(q,StringComparison.Ordinal))){token.ThrowIfCancellationRequested();var b=repo.Read(w);var folded=searchIndex.Get(w.Path,b,token);for(int i=0;i<b.Length;i++){token.ThrowIfCancellationRequested();if(folded[i].Any(t=>t.Contains(q,StringComparison.Ordinal)))result.Add(new(w,i,MatchExcerpt(b[i],q)));if(result.Count>=300)return result;}}return result;},token);if(!token.IsCancellationRequested){Status.Text=$"{hits.Count} αποτελέσματα (όριο 300)";ShowHits(hits);}}catch(OperationCanceledException){}catch(Exception ex){if(!token.IsCancellationRequested)Status.Text=ex.Message;}finally{if(searchCancel==cts)searchCancel=null;cts.Dispose();}}
+ async void FullSearchClick(object s,RoutedEventArgs e)
+ {
+  searchCancel?.Cancel();string raw=Search.Text.Trim();
+  if(raw.Length==0){Status.Text="Η αναζήτηση ακυρώθηκε.";return;}
+  if(raw.Length>250){Status.Text="Μέγιστο μήκος αναζήτησης: 250 χαρακτήρες.";return;}
+  string q=LibraryRepository.Fold(raw);if(q.Length==0)return;
+  var cts=new CancellationTokenSource();searchCancel=cts;var token=cts.Token;
+  Status.Text="Αναζήτηση… (νέα αναζήτηση ακυρώνει την προηγούμενη)";
+  var report=new Progress<(int Done,int Total)>(v=>{if(searchCancel==cts&&!token.IsCancellationRequested)Status.Text=$"Αναζήτηση: {v.Done:N0}/{v.Total:N0} έργα";});
+  try
+  {
+   var result=await Task.Run(()=>{
+    var local=repo.Fork();var works=local.Works.Where(w=>w.Path.Length>0).DistinctBy(w=>w.Path).OrderByDescending(w=>searchKeys[w.Id].Contains(q,StringComparison.Ordinal)).ToArray();
+    var ranked=new App15TopResults<(Work Work,int Index,Block Block)>(300);int done=0,failed=0;
+    foreach(var w in works)
+    {
+     token.ThrowIfCancellationRequested();
+     try
+     {
+      var blocks=local.Read(w);bool title=LibraryRepository.Fold(w.Title).Contains(q,StringComparison.Ordinal),author=LibraryRepository.Fold(w.Author).Contains(q,StringComparison.Ordinal);
+      foreach(var hit in searchIndex.Find(w.Path,blocks,q,title,author,token))ranked.Add((w,hit.Index,blocks[hit.Index]),hit.Score);
+     }
+     catch(Exception ex) when(ex is IOException or System.Text.Json.JsonException or UnauthorizedAccessException){failed++;}
+     if(++done%20==0||done==works.Length)((IProgress<(int Done,int Total)>)report).Report((done,works.Length));
+    }
+    return (Hits:ranked.Ranked().Select(x=>new Hit(x.Work,x.Index,MatchExcerpt(x.Block,q),x.Block.Id)).ToArray(),Matches:ranked.Total,Done:done,Failed:failed);
+   },token);
+   if(!token.IsCancellationRequested){Status.Text=$"{result.Hits.Length}/{result.Matches} ευρήματα κατά συνάφεια · {result.Done} έργα · {result.Failed} σφάλματα";ShowHits(result.Hits);}
+  }
+  catch(OperationCanceledException){}
+  catch(Exception ex){if(!token.IsCancellationRequested)Status.Text=ex.Message;}
+  finally{if(searchCancel==cts)searchCancel=null;cts.Dispose();}
+ }
  void SearchKey(object s,KeyEventArgs e){if(e.Key==Key.Enter){FullSearchClick(s,e);e.Handled=true;}}
  void FindKey(object s,KeyEventArgs e){if(e.Key==Key.Enter){FindClick(s,e);e.Handled=true;}}
  void ClearFiltersClick(object s,RoutedEventArgs e){Search.Clear();Author.SelectedIndex=Series.SelectedIndex=Genre.SelectedIndex=Coverage.SelectedIndex=LanguageFilter.SelectedIndex=Sort.SelectedIndex=0;OnlyFavorites.IsChecked=false;page=0;RefreshLibrary();Status.Text="Καθαρίστηκαν τα φίλτρα.";}
@@ -422,6 +455,10 @@ public partial class MainWindow : Window
   if(new App15DiskTextIndex(indexRoot).Read<string[]>("rev1")?.Single()!="αρετη"||disk.Read<string[]>("rev2")!=null)throw new InvalidOperationException("Disk index revision contract");
   var indexFile=Directory.GetFiles(indexRoot,"*.idx").Single();var indexBytes=File.ReadAllBytes(indexFile);indexBytes[^1]^=1;File.WriteAllBytes(indexFile,indexBytes);
   if(disk.Read<string[]>("rev1")!=null)throw new InvalidOperationException("Corrupt index accepted");
+  var sample=new[]{new[]{"αρετη","friendship",""},new[]{"θαλασσα","",""},new[]{"αρε","ετη",""},new[]{"η αρετη","",""}};
+  var grams=App15TrigramIndex.Build(sample,CancellationToken.None)??throw new InvalidOperationException("Trigram build failed");
+  if(!App15TrigramIndex.Valid(grams,sample.Length)||!App15TrigramIndex.Candidates(grams,"αρετη",sample.Length).Where(i=>sample[i].Any(t=>t.Contains("αρετη",StringComparison.Ordinal))).SequenceEqual(new[]{0,3})||App15TrigramIndex.Candidates(grams,"α",sample.Length).Count()!=sample.Length)throw new InvalidOperationException("Trigram exact verification contract");
+  var top=new App15TopResults<string>(2);top.Add("first",1);top.Add("second",1);top.Add("late",10);if(top.Total!=3||!top.Ranked().SequenceEqual(new[]{"late","first"}))throw new InvalidOperationException("Ranking contract");
   var testHits=new[]{new Hit(w,0,"Αρετή και φιλία"),new Hit(w,1,"Ναυτιλία και θάλασσα")};
   if(FilterHits(testHits,"αρετη φιλια").Single().Index!=0||FilterHits(testHits,"ανυπαρκτο").Length!=0||FilterHits(testHits,"").Length!=2)
    throw new InvalidOperationException("Result filter regression");
