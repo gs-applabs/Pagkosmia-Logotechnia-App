@@ -1,0 +1,120 @@
+{
+  "revision": "E003-S58",
+  "date": "2026-12-15",
+  "previousStatus": "data/editorial-certification/E003-S57-status.json",
+  "minimumNewReviews": 400,
+  "minimumTargetMet": true,
+  "newReviewedRows": 400,
+  "newCorrectedRows": 95,
+  "works": [
+    {
+      "work": "lupin/barnett.json",
+      "knownBookRows": 1766,
+      "recoveredRows": 1766,
+      "newRecoveredRows": 1422,
+      "reviewedHistoricalRows": 344,
+      "reviewRemaining": 1422,
+      "productionIntegrated": false,
+      "recovery": {
+        "originalRepository": "gs-applabs/Pagkosmia-Logotechnia",
+        "originalCommit": "53c0f170121ee1bc35a729d874307cda347b301b",
+        "originalParts": [
+          "1ac8bb8e5cbba69213d84d396908ced87ae03a12",
+          "c8a50e7871690be4126e66052a9100d2767d391a",
+          "f4af6c4e0de1b62fe813aec838da74d0858ac0f3",
+          "66a8997dce701c58c2ecae8a3e7880801932bf61"
+        ],
+        "member": "lupin/barnett.json",
+        "bytes": 1000527,
+        "crc32": 3081290070,
+        "sha256": "335039b0957181c03d06799431b5a0884d71b7dd341f7adbd325ea91d4d2aa0a",
+        "readbackMatchesE001Pin": true,
+        "prior344SourceAndGreekHashesMatch": true,
+        "path": "data/recovered-history/barnett/R80-book.json",
+        "blob": "b482b40fdf8a116be32e2c5304b50332b42261cd",
+        "commit": "fe48a7d33e6c7f310c868804d30eeb15db7cd6f0"
+      }
+    },
+    {
+      "work": "lupin/theatre.json",
+      "knownBookRows": 2263,
+      "recoveredRows": 2263,
+      "reviewedHistoricalRows": 475,
+      "reviewRemaining": 1788,
+      "newReviewedRows": 400,
+      "newCorrectedRows": 95,
+      "cumulativeCandidateCorrections": 114,
+      "next": "packet 007 remaining 50 rows, then 008 onward"
+    }
+  ],
+  "reviewPackets": [
+    {
+      "path": "data/editorial-certification/theatre-candidates/E003-S58-002.json",
+      "blob": "f7b7d154ca153a35e7df1d2728b3929a15f5e495",
+      "sourcePath": "data/recovered-history/theatre/002.json",
+      "sourceBlob": "04cbc9bd31f4472b8a0076798141ba7ab6a7350e",
+      "reviewed": 75,
+      "corrected": 24,
+      "first": "chapter-02-040",
+      "last": "chapter-02-114"
+    },
+    {
+      "path": "data/editorial-certification/theatre-candidates/E003-S58-003.json",
+      "blob": "7ff629b3f2edbc774b8beb8c8e6707bf6a8c8a20",
+      "sourcePath": "data/recovered-history/theatre/003.json",
+      "sourceBlob": "fe6c8de9c7bc8ebf916496a8a1b512d4a52fb27a",
+      "reviewed": 75,
+      "corrected": 18,
+      "first": "chapter-02-115",
+      "last": "chapter-02-189"
+    },
+    {
+      "path": "data/editorial-certification/theatre-candidates/E003-S58-004.json",
+      "blob": "865f20e43f4a0cc1b657f80d0e972c5eefb2fbf7",
+      "sourcePath": "data/recovered-history/theatre/004.json",
+      "sourceBlob": "9d51cd895d40effa700349b78f32ee387da57cf8",
+      "reviewed": 75,
+      "corrected": 15,
+      "first": "chapter-02-190",
+      "last": "chapter-02-264"
+    },
+    {
+      "path": "data/editorial-certification/theatre-candidates/E003-S58-005.json",
+      "blob": "6b973f2016b851fd77a14675fb4160c2a6f1a248",
+      "sourcePath": "data/recovered-history/theatre/005.json",
+      "sourceBlob": "822c0669614c91f2cb9ff0a94edddd9ee7a9d9ba",
+      "reviewed": 75,
+      "corrected": 16,
+      "first": "chapter-02-265",
+      "last": "chapter-02-339"
+    },
+    {
+      "path": "data/editorial-certification/theatre-candidates/E003-S58-006.json",
+      "blob": "258a71de85ec146394baacf9329523f71379d9b3",
+      "sourcePath": "data/recovered-history/theatre/006.json",
+      "sourceBlob": "2250fdfe93c9c914fdf2dde24031d3d00ddc9105",
+      "reviewed": 75,
+      "corrected": 14,
+      "first": "chapter-02-340",
+      "last": "chapter-02-414"
+    },
+    {
+      "path": "data/editorial-certification/theatre-candidates/E003-S58-007.json",
+      "blob": "6b5eefe2427d1115abb937cb3db9a0d72f5825b2",
+      "sourcePath": "data/recovered-history/theatre/007.json",
+      "sourceBlob": "77caf15cca5e5dfb44832d479fb5d2191e340229",
+      "reviewed": 25,
+      "corrected": 8,
+      "first": "chapter-02-415",
+      "last": "chapter-02-439"
+    }
+  ],
+  "duplicateNewIds": 0,
+  "sourceAndGreekHashesRecomputedOnReadback": true,
+  "canonicalNewCredits": 0,
+  "canonicalReplayVerified": false,
+  "productionIntegrated": false,
+  "ciExecuted": false,
+  "fullCertification": false,
+  "qualification": "Exact R80 Barnett member recovered and independently matched existing E001 pinned file SHA-256, CRC, all 1766 IDs and prior 344 source and Greek text hashes. Remaining 1422 Barnett rows are recovered, not editorially credited. Theatre 400 fresh historical bilingual comparisons, 95 proposed changes (one case-sensitive replacement corrected before final reconciliation), no overlap with S57. No real production integration or CI execution."
+}
