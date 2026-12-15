@@ -13,7 +13,7 @@
 [Setup]
 AppId={#ProductID}
 AppName=PGK 1.5 Preview
-AppVersion=1.5.0-alpha.15
+AppVersion=1.5.0-alpha.16
 AppPublisher=GS App Labs
 DefaultDirName={localappdata}\Programs\{#ProductID}
 DisableDirPage=yes
@@ -31,10 +31,17 @@ SolidCompression=yes
 UninstallDisplayIcon={app}\{#PreviewExe}
 CloseApplications=no
 RestartApplications=no
-SetupIconFile=..\PGK.Desktop.Wpf\Resources\pagkosmia-logotechnia.ico
+SetupIconFile=..\PGK.Desktop.Wpf\Resources\App15-preview.ico
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "greek"; MessagesFile: "languages\Greek.isl"
+#define IntroDir PayloadDir + "\assets\intro\"
+#if !FileExists(IntroDir + "intro.webm") || !FileExists(IntroDir + "index.html") || !FileExists(IntroDir + "intro.css") || !FileExists(IntroDir + "intro.js") || !FileExists(IntroDir + "poster-clean.png")
+  #error Required approved intro assets missing from preview payload
+#endif
+[CustomMessages]
+english.PlayIntro=Play the introduction video
+greek.PlayIntro=Αναπαραγωγή εισαγωγικού βίντεο
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
 [Files]
@@ -42,6 +49,8 @@ Source: "{#PayloadDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs
 [Icons]
 Name: "{autoprograms}\PGK 1.5 Preview"; Filename: "{app}\{#PreviewExe}"
 Name: "{autodesktop}\PGK 1.5 Preview"; Filename: "{app}\{#PreviewExe}"; Tasks: desktopicon
+[Run]
+Filename: "{app}\{#PreviewExe}"; Parameters: "--installer-intro {language}"; Description: "{cm:PlayIntro}"; Flags: waituntilterminated postinstall skipifsilent runasoriginaluser unchecked
 [Code]
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 begin

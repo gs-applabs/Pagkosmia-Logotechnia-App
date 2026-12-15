@@ -63,7 +63,15 @@ public partial class App : Application
    Directory.CreateDirectory(Path.GetDirectoryName(ReaderState.PathName)!);
    try{stateLock=new FileStream(ReaderState.PathName+".session.lock",FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None);}
    catch(IOException){MessageBox.Show("Υπάρχει άλλη ενεργή συνεδρία ή δεν είναι δυνατή η πρόσβαση στις ρυθμίσεις.","Παγκόσμια Λογοτεχνία");Shutdown(1);return;}
-   MainWindow = new MainWindow(repo); MainWindow.Show();
+   ShutdownMode=ShutdownMode.OnExplicitShutdown;
+   var presentation=StartupPresentation15.Load();
+   if(presentation.IntroAtStartup&&StartupPresentation15.IntroAvailable)
+   {
+    try{new InstallerIntro(presentation.IntroLanguage).ShowDialog();}catch(Exception){}
+   }
+   var splash=StartupPresentation15.ShowSplash(presentation);
+   try{MainWindow = new MainWindow(repo); MainWindow.Show();}finally{splash?.Close();}
+   ShutdownMode=ShutdownMode.OnMainWindowClose;
   } catch(Exception ex) { if(e.Args.Contains("--screenshots")||e.Args.Contains("--verify-corpus")||e.Args.Contains("--verify-exports")||e.Args.Contains("--verify-state")||e.Args.Contains("--verify-reader")||e.Args.Contains("--verify-performance")) { Console.Error.WriteLine(ex); Shutdown(1); } else { MessageBox.Show(ex.Message,"Παγκόσμια Λογοτεχνία"); Shutdown(1); } }
  }
 }

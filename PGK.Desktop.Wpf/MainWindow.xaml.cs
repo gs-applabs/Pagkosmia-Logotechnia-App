@@ -397,6 +397,7 @@ public partial class MainWindow : Window
   MenuItem AddTo(ItemsControl parent,string title,Action action){var m=new MenuItem{Header=title,Icon=Views.App15IconMotion.CreateGlyph("Document","M5,3 H15 L19,7 V21 H5 Z M15,3 V8 H19 M8,12 H16 M8,16 H16","Accent")};m.Click+=(_,args)=>{args.Handled=true;action();};parent.Items.Add(m);return m;}
   void Add(string title,Action action)=>AddTo(menu,title,action);
   void Saved(string message){try{Persist();Status.Text=message;}catch(Exception ex){Status.Text="Οι αλλαγές παραμένουν στη μνήμη: "+ex.Message;ScheduleSave();}}
+  Add("Ρυθμίσεις εισαγωγής και εκκίνησης…",()=>StartupPresentation15.ShowSettings(this));
   Add("Ημερολόγιο ανάγνωσης…",ReadingJournal15);
   Add("Χρονολόγιο εκδόσεων…",PublicationTimeline15);
   Add("Εποχές, είδη και σειρές…",CatalogueAtlas15);
