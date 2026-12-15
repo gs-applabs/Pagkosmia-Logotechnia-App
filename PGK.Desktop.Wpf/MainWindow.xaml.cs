@@ -410,24 +410,54 @@ public partial class MainWindow : Window
   filter.TextChanged+=(_,_)=>Refresh();list.MouseDoubleClick+=(_,_)=>Go();list.KeyDown+=(_,e)=>{if(e.Key==Key.Enter){Go();e.Handled=true;}};Refresh();dlg.ShowDialog();
  }
  sealed record CatalogueGroup15(string Label,Work[] Works){public string Caption=>$"{Label} · {Works.Length:N0} έργα";}
+ static CatalogueGroup15[] CatalogueGroups15(IEnumerable<Work> works,int mode,string query)
+ {
+  static string Decade(int year,string unknown)=>year<=0?unknown:$"{year/10*10}–{year/10*10+9}";
+  static string Known(string? value,string unknown)=>string.IsNullOrWhiteSpace(value)?unknown:value.Trim();
+  string Key(Work w)=>mode switch{
+   1=>Known(w.Genre,"Χωρίς καταγεγραμμένο είδος"),
+   2=>Known(w.Series,"Χωρίς καταγεγραμμένη σειρά"),
+   3=>Known(w.OriginalLanguage,"Χωρίς καταγεγραμμένη γλώσσα"),
+   4=>Decade(w.Timeline,"Χωρίς καταγεγραμμένη χρονολογία πλοκής"),
+   5=>Known(w.Author,"Χωρίς καταγεγραμμένο συγγραφέα"),
+   _=>Decade(w.Year,"Χωρίς καταγεγραμμένο έτος έκδοσης")};
+  var words=LibraryRepository.Fold(query).Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries);
+  return works.GroupBy(Key,StringComparer.OrdinalIgnoreCase)
+   .Where(g=>words.All(word=>LibraryRepository.Fold(g.Key).Contains(word,StringComparison.Ordinal)))
+   .Select(g=>new CatalogueGroup15(g.Key,g.OrderBy(w=>mode==4?(w.Timeline<=0?int.MaxValue:w.Timeline):(w.Year<=0?int.MaxValue:w.Year)).ThenBy(w=>w.SortKey).ToArray()))
+   .OrderBy(g=>g.Label,StringComparer.CurrentCultureIgnoreCase).ToArray();
+ }
  void CatalogueAtlas15()
  {
-  var dlg=new Window{Owner=this,Title="Εποχές, είδη και σειρές",Width=940,Height=580,MinWidth=520,MinHeight=350,WindowStartupLocation=WindowStartupLocation.CenterOwner};
+  var dlg=new Window{Owner=this,Title="Εξερεύνηση λογοτεχνικού καταλόγου",Width=980,Height=640,MinWidth=520,MinHeight=350,WindowStartupLocation=WindowStartupLocation.CenterOwner};
   dlg.SetResourceReference(BackgroundProperty,"Shell");dlg.SetResourceReference(ForegroundProperty,"Ink");
   var root=new DockPanel{Margin=new Thickness(12)};var top=new StackPanel();DockPanel.SetDock(top,Dock.Top);root.Children.Add(top);
-  top.Children.Add(new TextBlock{Text="Ομαδοποιήσεις βάσει πραγματικών ετών έκδοσης και πεδίων του καταλόγου. Δεν αποδίδεται λογοτεχνικό κίνημα χωρίς τεκμηρίωση.",TextWrapping=TextWrapping.Wrap});
-  var kind=new ComboBox{ItemsSource=new[]{"Δεκαετίες έκδοσης","Είδη","Σειρές"},SelectedIndex=0,Margin=new Thickness(4)};top.Children.Add(kind);
-  var filter=new TextBox{MaxLength=120,Margin=new Thickness(4)};System.Windows.Automation.AutomationProperties.SetName(filter,"Φίλτρο ομάδων καταλόγου");top.Children.Add(filter);
+  top.Children.Add(new TextBlock{Text="Ομαδοποιήσεις βάσει καταγεγραμμένων πεδίων. Έτος έκδοσης και χρονολογία πλοκής εμφανίζονται χωριστά. Η γλώσσα δεν δηλώνει εθνικότητα ή τόπο, και το είδος δεν δηλώνει λογοτεχνικό κίνημα.",TextWrapping=TextWrapping.Wrap});
+  var kind=new ComboBox{ItemsSource=new[]{"Δεκαετίες έκδοσης","Είδη","Σειρές","Γλώσσα πρωτοτύπου","Δεκαετίες πλοκής","Συγγραφείς"},SelectedIndex=0,Margin=new Thickness(4)};top.Children.Add(kind);
+  System.Windows.Automation.AutomationProperties.SetName(kind,"Τρόπος ομαδοποίησης");
+  var filter=new TextBox{MaxLength=120,Margin=new Thickness(4),ToolTip="Φίλτρο ομάδων"};System.Windows.Automation.AutomationProperties.SetName(filter,"Φίλτρο ομάδων καταλόγου");top.Children.Add(filter);
+  var workFilter=new TextBox{MaxLength=120,Margin=new Thickness(4),ToolTip="Φίλτρο έργων της επιλεγμένης ομάδας (τίτλος, συγγραφέας, σειρά)"};System.Windows.Automation.AutomationProperties.SetName(workFilter,"Φίλτρο έργων επιλεγμένης ομάδας");top.Children.Add(workFilter);
+  var status=new TextBlock{TextWrapping=TextWrapping.Wrap,Margin=new Thickness(4)};System.Windows.Automation.AutomationProperties.SetLiveSetting(status,System.Windows.Automation.AutomationLiveSetting.Polite);top.Children.Add(status);
   var grid=new Grid();grid.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(2,GridUnitType.Star)});grid.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(3,GridUnitType.Star)});
   var groups=new ListBox{DisplayMemberPath="Caption",Margin=new Thickness(4)};var works=new ListBox{DisplayMemberPath="Title",Margin=new Thickness(4)};Grid.SetColumn(works,1);grid.Children.Add(groups);grid.Children.Add(works);root.Children.Add(grid);dlg.Content=root;
+  System.Windows.Automation.AutomationProperties.SetName(groups,"Ομάδες και πλήθος έργων");System.Windows.Automation.AutomationProperties.SetName(works,"Έργα της ομάδας");
+  CatalogueGroup15[] visible=[];
+  void RefreshWorks()
+  {
+   var group=groups.SelectedItem as CatalogueGroup15;
+   var words=LibraryRepository.Fold(workFilter.Text).Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries);
+   var shown=(group?.Works??[]).Where(w=>words.All(q=>LibraryRepository.Fold(w.Title+" "+w.Author+" "+w.Series).Contains(q,StringComparison.Ordinal))).ToArray();
+   works.ItemsSource=shown;
+   status.Text=$"{visible.Length:N0} ομάδες · {visible.Sum(g=>g.Works.Length):N0} έργα στον κατάλογο"+(group==null?"":$" · {shown.Length:N0}/{group.Works.Length:N0} στην επιλογή");
+  }
   void Refresh()
   {
-   string Group(Work w)=>kind.SelectedIndex switch{1=>string.IsNullOrWhiteSpace(w.Genre)?"Χωρίς καταγεγραμμένο είδος":w.Genre,2=>string.IsNullOrWhiteSpace(w.Series)?"Χωρίς καταγεγραμμένη σειρά":w.Series,_=>w.Year<=0?"Χωρίς καταγεγραμμένο έτος":$"{w.Year/10*10}–{w.Year/10*10+9}"};
-   string q=LibraryRepository.Fold(filter.Text);
-   groups.ItemsSource=repo.Works.GroupBy(Group,StringComparer.OrdinalIgnoreCase).Select(g=>new CatalogueGroup15(g.Key,g.OrderBy(w=>w.Year==0?int.MaxValue:w.Year).ThenBy(w=>w.SortKey).ToArray())).Where(g=>LibraryRepository.Fold(g.Label).Contains(q,StringComparison.Ordinal)).OrderBy(g=>g.Label,StringComparer.CurrentCultureIgnoreCase).ToArray();
-   works.ItemsSource=null;
+   string? previous=(groups.SelectedItem as CatalogueGroup15)?.Label;
+   visible=CatalogueGroups15(repo.Works,kind.SelectedIndex,filter.Text);groups.ItemsSource=visible;
+   groups.SelectedItem=visible.FirstOrDefault(g=>g.Label==previous)??visible.FirstOrDefault();
+   RefreshWorks();
   }
-  groups.SelectionChanged+=(_,_)=>works.ItemsSource=(groups.SelectedItem as CatalogueGroup15)?.Works;
+  groups.SelectionChanged+=(_,_)=>RefreshWorks();workFilter.TextChanged+=(_,_)=>RefreshWorks();
   void Go(){if(works.SelectedItem is Work w){dlg.Close();WorkDetails15(w);}}
   works.MouseDoubleClick+=(_,_)=>Go();works.KeyDown+=(_,e)=>{if(e.Key==Key.Enter){Go();e.Handled=true;}};kind.SelectionChanged+=(_,_)=>Refresh();filter.TextChanged+=(_,_)=>Refresh();Refresh();dlg.ShowDialog();
  }
@@ -576,6 +606,13 @@ public partial class MainWindow : Window
   var longRows=new[]{new[]{longQuery,"",""},new[]{new string('α',5000),"",""}};
   var longGrams=App15TrigramIndex.Build(longRows,CancellationToken.None)??throw new InvalidOperationException("Long query index failed");
   if(!App15TrigramIndex.Candidates(longGrams,longQuery,longRows.Length).Where(i=>longRows[i].Any(text=>text.Contains(longQuery,StringComparison.Ordinal))).SequenceEqual(new[]{0}))throw new InvalidOperationException("Bounded trigram planning lost exact match");
+  var atlasKnown=w with {Id=w.Id+"-atlas-known",Year=1856,Timeline=1924,OriginalLanguage="en"};
+  var atlasUnknown=w with {Id=w.Id+"-atlas-unknown",Year=0,Timeline=0,OriginalLanguage=""};
+  var atlasWorks=new[]{atlasKnown,atlasUnknown};
+  if(CatalogueGroups15(atlasWorks,0,"1850").Single().Works.Single().Id!=atlasKnown.Id||
+     CatalogueGroups15(atlasWorks,4,"1920").Single().Works.Single().Id!=atlasKnown.Id||
+     CatalogueGroups15(atlasWorks,3,"").Sum(g=>g.Works.Length)!=2||
+     CatalogueGroups15(atlasWorks,0,"").Sum(g=>g.Works.Length)!=2)throw new InvalidOperationException("Catalogue explorer grouping contract");
   var alias=w with {Id=w.Id+"-ci-alias",Title="CI alias"};
   var alternate=w with {Id=w.Id+"-ci-language",OriginalLanguage=w.OriginalLanguage=="en"?"fr":"en"};
   var absent=w with {Id=w.Id+"-ci-empty",Path=""};
