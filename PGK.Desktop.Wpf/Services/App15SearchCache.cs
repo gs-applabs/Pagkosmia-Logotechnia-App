@@ -42,9 +42,9 @@ internal sealed class App15SearchCache
   if(q.Length==0)yield break;
   var folded=Get(path,blocks,token,out string key);
   Dictionary<string,int[]>? postings=null;
-  if(q.Length>=3)
+  if(q.Length>=3&&!q.Any(char.IsSurrogate))
   {
-   string gramKey="trigram-v1:"+key;
+   string gramKey="trigram-v2:"+key;
    postings=disk.Read<Dictionary<string,int[]>>(gramKey);
    if(postings==null||!App15TrigramIndex.Valid(postings,folded.Length))
    {

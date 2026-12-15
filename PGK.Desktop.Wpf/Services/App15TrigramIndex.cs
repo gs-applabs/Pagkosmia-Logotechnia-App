@@ -16,6 +16,8 @@ internal static class App15TrigramIndex
                 for(int j=0;j+2<text.Length;j++)
                 {
                     if((j&4095)==0)token.ThrowIfCancellationRequested();
+                    // UTF-16 surrogate halves are not safe standalone JSON key characters.
+                    if(char.IsSurrogate(text[j])||char.IsSurrogate(text[j+1])||char.IsSurrogate(text[j+2]))continue;
                     if(!seen.Add(text.Substring(j,3)))continue;
                     if(++total>MaxPostings)return null; // oversized work: complete linear fallback
                 }
@@ -40,7 +42,7 @@ internal static class App15TrigramIndex
     }
     internal static IEnumerable<int> Candidates(Dictionary<string,int[]>? map,string q,int count)
     {
-        if(map==null||q.Length<3)return Enumerable.Range(0,count);
+        if(map==null||q.Length<3||q.Any(char.IsSurrogate))return Enumerable.Range(0,count);
         var postings=new List<int[]>();
         for(int i=0;i+2<q.Length;i++)
         {
