@@ -61,7 +61,7 @@ public partial class App : Application
    // Keep a per-user exclusive state lease for the entire interactive session.
    // Smoke tests above use isolated state paths and do not acquire this lease.
    Directory.CreateDirectory(Path.GetDirectoryName(ReaderState.PathName)!);
-   try{stateLock=new FileStream(ReaderState.PathName+".lock",FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None);}
+   try{stateLock=new FileStream(ReaderState.PathName+".session.lock",FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None);}
    catch(IOException){MessageBox.Show("Υπάρχει άλλη ενεργή συνεδρία ή δεν είναι δυνατή η πρόσβαση στις ρυθμίσεις.","Παγκόσμια Λογοτεχνία");Shutdown(1);return;}
    MainWindow = new MainWindow(repo); MainWindow.Show();
   } catch(Exception ex) { if(e.Args.Contains("--screenshots")||e.Args.Contains("--verify-corpus")||e.Args.Contains("--verify-exports")||e.Args.Contains("--verify-state")||e.Args.Contains("--verify-reader")||e.Args.Contains("--verify-performance")) { Console.Error.WriteLine(ex); Shutdown(1); } else { MessageBox.Show(ex.Message,"Παγκόσμια Λογοτεχνία"); Shutdown(1); } }

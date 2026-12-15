@@ -12,7 +12,8 @@ using Microsoft.Win32;
 namespace PGK.Desktop.Wpf;
 public partial class MainWindow : Window
 {
-    private void OpenReleaseUpdates(object sender, RoutedEventArgs e) => new ReleaseUpdateWindow(this, SaveBeforeUpdate).ShowDialog();
+    private void OpenReleaseUpdates(object sender, RoutedEventArgs e) =>
+        MessageBox.Show(this,"Οι ενημερώσεις απενεργοποιούνται στον κλάδο 1.5 preview. Δεν τροποποιείται η σταθερή εγκατάσταση.","1.5 Preview");
     private bool SaveBeforeUpdate()
     {
         if (!ready || statePath != null) return false;
@@ -196,7 +197,7 @@ public partial class MainWindow : Window
   var panel=new DockPanel();DockPanel.SetDock(toolbar,Dock.Top);panel.Children.Add(toolbar);panel.Children.Add(list);dlg.Content=panel;
   Refresh();dlg.Show();filter.Focus();
  }
- async void FullSearchClick(object s,RoutedEventArgs e){searchCancel?.Cancel();if(string.IsNullOrWhiteSpace(Search.Text)){Status.Text="Η αναζήτηση ακυρώθηκε.";return;}var cts=new CancellationTokenSource();searchCancel=cts;var token=cts.Token;string q=LibraryRepository.Fold(Search.Text.Trim());Status.Text="Αναζήτηση… (νέα αναζήτηση ακυρώνει την προηγούμενη)";try{var hits=await Task.Run(()=>{var result=new List<Hit>();foreach(var w in repo.Works.Where(w=>w.Path.Length>0).DistinctBy(w=>w.Path)){token.ThrowIfCancellationRequested();var b=repo.Read(w);for(int i=0;i<b.Length;i++){token.ThrowIfCancellationRequested();if(Matches(b[i],q))result.Add(new(w,i,MatchExcerpt(b[i],q)));if(result.Count>=300)return result;}}return result;},token);if(!token.IsCancellationRequested){Status.Text=$"{hits.Count} αποτελέσματα (όριο 300)";ShowHits(hits);}}catch(OperationCanceledException){}catch(Exception ex){if(!token.IsCancellationRequested)Status.Text=ex.Message;}finally{if(searchCancel==cts)searchCancel=null;cts.Dispose();}}
+ async void FullSearchClick(object s,RoutedEventArgs e){searchCancel?.Cancel();if(string.IsNullOrWhiteSpace(Search.Text)){Status.Text="Η αναζήτηση ακυρώθηκε.";return;}var cts=new CancellationTokenSource();searchCancel=cts;var token=cts.Token;string q=LibraryRepository.Fold(Search.Text.Trim());Status.Text="Αναζήτηση… (νέα αναζήτηση ακυρώνει την προηγούμενη)";try{var hits=await Task.Run(()=>{var result=new List<Hit>();foreach(var w in repo.Works.Where(w=>w.Path.Length>0).DistinctBy(w=>w.Path).OrderByDescending(w=>searchKeys[w.Id].Contains(q,StringComparison.Ordinal))){token.ThrowIfCancellationRequested();var b=repo.Read(w);for(int i=0;i<b.Length;i++){token.ThrowIfCancellationRequested();if(Matches(b[i],q))result.Add(new(w,i,MatchExcerpt(b[i],q)));if(result.Count>=300)return result;}}return result;},token);if(!token.IsCancellationRequested){Status.Text=$"{hits.Count} αποτελέσματα (όριο 300)";ShowHits(hits);}}catch(OperationCanceledException){}catch(Exception ex){if(!token.IsCancellationRequested)Status.Text=ex.Message;}finally{if(searchCancel==cts)searchCancel=null;cts.Dispose();}}
  void SearchKey(object s,KeyEventArgs e){if(e.Key==Key.Enter){FullSearchClick(s,e);e.Handled=true;}}
  void FindKey(object s,KeyEventArgs e){if(e.Key==Key.Enter){FindClick(s,e);e.Handled=true;}}
  void ClearFiltersClick(object s,RoutedEventArgs e){Search.Clear();Author.SelectedIndex=Series.SelectedIndex=Genre.SelectedIndex=Coverage.SelectedIndex=LanguageFilter.SelectedIndex=Sort.SelectedIndex=0;OnlyFavorites.IsChecked=false;page=0;RefreshLibrary();Status.Text="Καθαρίστηκαν τα φίλτρα.";}
@@ -291,12 +292,50 @@ public partial class MainWindow : Window
  void SpeakClick(object s,RoutedEventArgs e){if(current is not Session c||c.Blocks.Length==0)return;var b=c.Blocks[c.Visible];string mode=c.Mode;string lang=mode=="Πρωτότυπο"?c.Work.OriginalLanguage:mode=="English"||mode.EndsWith("EN",StringComparison.Ordinal)?"en":"el";string content=lang==c.Work.OriginalLanguage&&mode=="Πρωτότυπο"?b.Original:lang=="en"?b.English:b.Greek;speech.Speak(content,lang,out string message);Status.Text=message;}
  void StopSpeechClick(object s,RoutedEventArgs e){speech.Stop();Status.Text="Η εκφώνηση σταμάτησε.";}
  void SourcesClick(object s,RoutedEventArgs e){if(current is Session c)MessageBox.Show(string.Join("\n\n",new[]{c.Work.Source,c.Work.SourceLabel,c.Work.Status}.Concat(c.Work.Intro)),"Πηγές και εκδοτική κατάσταση");}
+ void ReadingJournal15()
+ {
+  var dlg=new Window{Owner=this,Title="Ημερολόγιο ανάγνωσης",Width=850,Height=550,MinWidth=480,MinHeight=350,WindowStartupLocation=WindowStartupLocation.CenterOwner};
+  dlg.SetResourceReference(BackgroundProperty,"Shell");dlg.SetResourceReference(ForegroundProperty,"Ink");
+  var root=new DockPanel{Margin=new Thickness(12)};var top=new WrapPanel();DockPanel.SetDock(top,Dock.Top);root.Children.Add(top);
+  var list=new ListBox{DisplayMemberPath="Caption",HorizontalContentAlignment=HorizontalAlignment.Stretch};
+  System.Windows.Automation.AutomationProperties.SetName(list,"Καταχωρίσεις ημερολογίου ανάγνωσης");
+  var summary=new TextBlock{Margin=new Thickness(8),VerticalAlignment=VerticalAlignment.Center};
+  var add=new Button{Content="Νέα καταχώριση τρέχοντος έργου",IsEnabled=current!=null};
+  var remove=new Button{Content="Διαγραφή επιλεγμένης",IsEnabled=false};
+  top.Children.Add(add);top.Children.Add(remove);top.Children.Add(summary);root.Children.Add(list);dlg.Content=root;
+  void Refresh(){list.ItemsSource=state.Journal.OrderByDescending(x=>x.CreatedUtc).ToArray();summary.Text=$"{state.Journal.Count} καταχωρίσεις · αποθήκευση τοπικά";}
+  void SaveJournal(){try{Persist();}catch(Exception ex){Status.Text="Οι αλλαγές παραμένουν στη μνήμη: "+ex.Message;ScheduleSave();}Refresh();}
+  add.Click+=(_,_)=>{if(current is not Session c)return;var note=Prompt("Σημείωση ημερολογίου","");if(string.IsNullOrWhiteSpace(note))return;if(note.Length>2000||state.Journal.Count>=2000){MessageBox.Show(dlg,"Όριο 2.000 χαρακτήρων και 2.000 καταχωρίσεων.");return;}state.Journal.Add(new ReadingJournalEntry(Guid.NewGuid().ToString("N"),c.Work.Id,c.Work.Title,DateTimeOffset.UtcNow,note.Trim()));SaveJournal();};
+  list.SelectionChanged+=(_,_)=>remove.IsEnabled=list.SelectedItem is ReadingJournalEntry;
+  remove.Click+=(_,_)=>{if(list.SelectedItem is ReadingJournalEntry entry&&MessageBox.Show(dlg,"Διαγραφή μόνο της επιλεγμένης καταχώρισης;","Ημερολόγιο",MessageBoxButton.YesNo)==MessageBoxResult.Yes){state.Journal.Remove(entry);SaveJournal();}};
+  void Go(){if(list.SelectedItem is ReadingJournalEntry entry&&repo.Works.FirstOrDefault(w=>w.Id==entry.WorkId) is Work work){dlg.Close();Open(work);}}
+  list.MouseDoubleClick+=(_,_)=>Go();list.KeyDown+=(_,e)=>{if(e.Key==Key.Enter){Go();e.Handled=true;}};
+  Refresh();dlg.ShowDialog();
+ }
+ void PublicationTimeline15()
+ {
+  var dlg=new Window{Owner=this,Title="Χρονολόγιο εκδόσεων",Width=800,Height=580,MinWidth=480,MinHeight=320,WindowStartupLocation=WindowStartupLocation.CenterOwner};
+  dlg.SetResourceReference(BackgroundProperty,"Shell");dlg.SetResourceReference(ForegroundProperty,"Ink");
+  var root=new DockPanel{Margin=new Thickness(12)};var top=new StackPanel();DockPanel.SetDock(top,Dock.Top);root.Children.Add(top);
+  top.Children.Add(new TextBlock{Text="Έτη έκδοσης από τον κατάλογο, όχι χρονολογία πλοκής ή υποθετική ταξινόμηση σε λογοτεχνικά κινήματα.",TextWrapping=TextWrapping.Wrap});
+  var filter=new TextBox{MaxLength=120,Margin=new Thickness(0,8,0,8)};System.Windows.Automation.AutomationProperties.SetName(filter,"Φίλτρο χρονολογίου εκδόσεων");top.Children.Add(filter);
+  var count=new TextBlock{Margin=new Thickness(0,0,0,8)};top.Children.Add(count);
+  var list=new ListBox{DisplayMemberPath="Caption"};root.Children.Add(list);dlg.Content=root;
+  var rows=repo.Works.OrderBy(w=>w.Year==0?int.MaxValue:w.Year).ThenBy(w=>w.SortKey).Select(w=>new TimelineRow15(w)).ToArray();
+  void Refresh(){var q=LibraryRepository.Fold(filter.Text.Trim());var shown=rows.Where(r=>LibraryRepository.Fold(r.Caption).Contains(q,StringComparison.Ordinal)).ToArray();list.ItemsSource=shown;count.Text=$"{shown.Length} έργα · {shown.Count(r=>r.Work.Year==0)} χωρίς καταγεγραμμένο έτος";}
+  void Go(){if(list.SelectedItem is TimelineRow15 row){dlg.Close();Open(row.Work);}}
+  filter.TextChanged+=(_,_)=>Refresh();list.MouseDoubleClick+=(_,_)=>Go();list.KeyDown+=(_,e)=>{if(e.Key==Key.Enter){Go();e.Handled=true;}};Refresh();dlg.ShowDialog();
+ }
+ sealed record TimelineRow15(Work Work){public string Caption=>$"{(Work.Year==0?"Άγνωστο":Work.Year.ToString())} · {Work.Title} — {Work.Author}";}
  void PersonalClick(object s,RoutedEventArgs e)
  {
   var menu=new ContextMenu();
   MenuItem AddTo(ItemsControl parent,string title,Action action){var m=new MenuItem{Header=title,Icon=Views.App15IconMotion.CreateGlyph("Document","M5,3 H15 L19,7 V21 H5 Z M15,3 V8 H19 M8,12 H16 M8,16 H16","Accent")};m.Click+=(_,args)=>{args.Handled=true;action();};parent.Items.Add(m);return m;}
   void Add(string title,Action action)=>AddTo(menu,title,action);
   void Saved(string message){try{Persist();Status.Text=message;}catch(Exception ex){Status.Text="Οι αλλαγές παραμένουν στη μνήμη: "+ex.Message;ScheduleSave();}}
+  Add("Ημερολόγιο ανάγνωσης…",ReadingJournal15);
+  Add("Χρονολόγιο εκδόσεων…",PublicationTimeline15);
+  Add("Εξαγωγή προσωπικού αντιγράφου JSON…",()=>{var dlg=new SaveFileDialog{Filter="JSON (*.json)|*.json",FileName="pgk-reader-preview-backup.json",AddExtension=true};if(dlg.ShowDialog()!=true)return;try{state.ExportSnapshot(dlg.FileName,statePath??ReaderState.PathName);Status.Text="Το προσωπικό αντίγραφο αποθηκεύτηκε τοπικά.";}catch(Exception ex){Status.Text=ex.Message;}});
   Add("Ιστορικό ανάγνωσης",()=>ShowHits(state.History.Select(id=>repo.Works.FirstOrDefault(w=>w.Id==id)).OfType<Work>().Select(w=>new Hit(w,PositionFor(w),w.Author))));
   Add("Σελιδοδείκτες",()=>ShowHits(state.Bookmarks.Select(x=>{int i=x.IndexOf('|');return i<0?null:ResolveHit(x[..i],x[(i+1)..]);}).OfType<Hit>()));
   Add("Σημειώσεις",()=>ShowHits(state.Notes.Select(n=>ResolveHit(n.Work,n.Block,n.Text,n.Hash)).OfType<Hit>()));

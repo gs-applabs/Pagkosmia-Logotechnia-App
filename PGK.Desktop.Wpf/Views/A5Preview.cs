@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Documents;
 using System.Windows.Media;
+using System.Windows.Input;
 namespace PGK.Desktop.Wpf;
 internal sealed class A5Preview : Window
 {
@@ -13,7 +14,13 @@ internal sealed class A5Preview : Window
   if(owner!=null)Owner=owner;work=edition.Work;Title="Προεπισκόπηση Α5 — "+work.Title;Width=850;Height=930;MinWidth=550;MinHeight=500;WindowStartupLocation=WindowStartupLocation.CenterOwner;
   layout=new A5BookLayout(repo,edition);SetResourceReference(BackgroundProperty,"Shell");SetResourceReference(ForegroundProperty,"Ink");var root=new DockPanel();var bar=new WrapPanel{Margin=new Thickness(8)};DockPanel.SetDock(bar,Dock.Top);root.Children.Add(bar);
   void Add(string label,Action action){var b=new Button{Content=label};b.Click+=(_,_)=>action();bar.Children.Add(b);}
-  Add("‹",()=>ShowPage(page-1));Add("›",()=>ShowPage(page+1));counter=new TextBlock{VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(8)};bar.Children.Add(counter);
+  Add("Πρώτη",()=>ShowPage(0));Add("Προηγούμενη",()=>ShowPage(page-1));Add("Επόμενη",()=>ShowPage(page+1));Add("Τελευταία",()=>ShowPage(PageCount-1));counter=new TextBlock{VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(8)};bar.Children.Add(counter);
+  var jump=new TextBox{Width=64,Margin=new Thickness(4),MaxLength=8,ToolTip="Αριθμός φυσικής σελίδας"};
+  System.Windows.Automation.AutomationProperties.SetName(jump,"Μετάβαση σε αριθμό σελίδας");bar.Children.Add(jump);
+  void Go(){if(int.TryParse(jump.Text,out int n)&&n>=1&&n<=PageCount)ShowPage(n-1);else MessageBox.Show(this,$"Επιλέξτε σελίδα 1–{PageCount}.","Προεπισκόπηση Α5");}
+  Add("Μετάβαση",Go);jump.KeyDown+=(_,e)=>{if(e.Key==Key.Enter){Go();e.Handled=true;}};
+  PreviewKeyDown+=(_,e)=>{if(e.OriginalSource is TextBox or ComboBox)return;if(e.Key==Key.PageDown){ShowPage(page+1);e.Handled=true;}else if(e.Key==Key.PageUp){ShowPage(page-1);e.Handled=true;}};
+  
   var chapters=new ComboBox{Width=320,Margin=new Thickness(5),ItemsSource=layout.Destinations};chapters.SelectionChanged+=(_,_)=>{if(chapters.SelectedItem is A5BookLayout.Destination d)ShowPage(d.Page);};bar.Children.Add(chapters);Add("Εκτύπωση A5",Print);
   sheet=new Border{Width=A5BookLayout.A5.Width,Height=A5BookLayout.A5.Height,Background=Brushes.White,Margin=new Thickness(12)};sheet.MouseLeftButtonUp+=(_,e)=>{var p=e.GetPosition(sheet);foreach(var l in layout.Links(page))if(l.Bounds.Contains(p)){ShowPage(l.Target);break;}};
   root.Children.Add(new ScrollViewer{HorizontalScrollBarVisibility=ScrollBarVisibility.Auto,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,Content=sheet});Content=root;ShowPage(0);
