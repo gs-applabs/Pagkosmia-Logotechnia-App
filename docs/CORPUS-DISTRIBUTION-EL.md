@@ -50,3 +50,15 @@ py -3 -m tools.replay_editorial_r376 --base "$HOME\Downloads\PGK-Installed-Recov
 ### Οριστική ιστορική ανάκτηση — 15/12/2026
 
 Η δημόσια CI 49458168480 ανέκτησε 1.076/1.105 απόντα πρωτότυπα. Οι 29 τελευταίες εγγραφές ανακτήθηκαν με ακριβή hash αντιπαραβολή. Η CI 49458613970 ολοκλήρωσε επιτυχημένα τη μόνιμη αποθήκευση και readback του `data/recovered-history/source-overlays/public-originals-R376.json` (1105 μοναδικά IDs, 1004 Barre, 101 Barnett, SHA256 `6331d051f216e930e1fc2ab65d75051e24160bb499f99773a533350e2882c3fa`). Για όλα τα 5.256 ιστορικά δίγλωσσα ζεύγη χρησιμοποιείται `python -m tools.recover_historical_text --include-recovered --output ../PGK-Historical-Review-Full`. Η ιστορική κάλυψη δεν είναι πλήρες R260 ή παραγωγική/φιλολογική πιστοποίηση.
+
+### Μπάρνετ — επιμελημένο μέλος R260 / S70
+
+Το `data/editorial-certification/barnett-closure/barnett.staged.json` είναι η πλήρης υποψήφια επιμελημένη μορφή του έργου `lupin/barnett.json`. Το ανακτημένο R80 μέλος ταυτίζεται σε SHA-256 με το κλειδωμένο R260. Συμφιλιώθηκαν 1.766 μοναδικές αντιπαραβολές, 623 αρχικές προτάσεις και 23 τελικές παρεμβάσεις· η καθαρή διαφορά είναι 624 ελληνικές ενότητες. Τα γαλλικά κείμενα, η σειρά, τα IDs και όλα τα άλλα πεδία έμειναν αναλλοίωτα. Το SHA-256 της υποψήφιας μορφής είναι `1745decfb1f07c5981cceeaff2bb79a54a4efbdf10b0d2d592f02161570e8ddc`. Η αποθήκευση και επαναφόρτωση επαληθεύτηκαν στο GitHub.
+
+Για ελεγχόμενο μη διανεμητέο build, μόνο με πραγματικό επαληθευμένο corpus και επιτρεπόμενα editorial inputs:
+
+```powershell
+.\Build-Windows.ps1 -EditorialQA -BarnettEditorial -EditorialDataDirectory "D:\PGK-data" -CorpusDirectory "D:\PGK-R260"
+```
+
+Ο διακόπτης είναι ρητός, όπως ο `-TriangleEditorial`. Ο importer `tools/integrate_barnett_editorial.py` απαιτεί ακριβές αρχικό μέλος ή ήδη ταυτισμένο τελικό κείμενο, επαληθεύει τα τρία πακέτα, τις τελικές παρεμβάσεις, το inventory και κάθε χωρίο, και απορρίπτει συγκρούσεις. Ο έλεγχος επαναλαμβάνεται στο build stage, στο publish payload και στη δοκιμαστική εγκατάσταση. Δεν μεταβάλλονται οι πύλες δικαιωμάτων ή οι άλλοι κλάδοι. Η συγκεκριμένη υλοποίηση δεν αποτελεί εκτέλεση ολόκληρου του R376 replay, πιστοποίηση Windows installer ή έγκριση διανομής. Βλ. `data/editorial-certification/E003-S70-member-replay-audit.json`.
