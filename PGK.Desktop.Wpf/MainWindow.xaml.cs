@@ -497,9 +497,9 @@ public partial class MainWindow : Window
   ["G. K. Chesterton"]=new("Κένσινγκτον (Λονδίνο)",51.50,-.19,"https://www.rlf.org.uk/estate/gilbert-keith-g-k-chesterton/"),
   ["H. G. Wells"]=new("Μπρόμλεϊ",51.40,.02,"https://www.penguinrandomhouse.com/authors/2140115/h-g-wells/")
  };
- sealed record GeoAuthor15(string Author,LiteraryPlace15 Place,Work[] Works)
+ sealed record GeoAuthor15(string Author,LiteraryPlace15? Place,Work[] Works)
  {
-  public string Caption=>$"{Author} · {Place.Name} · {Works.Length:N0} έργα";
+  public string Caption=>$"{Author} · {Place?.Name??"Χωρίς τεκμηριωμένο τόπο"} · {Works.Length:N0} έργα";
  }
  void LiteraryGeography15()
  {
@@ -511,8 +511,15 @@ public partial class MainWindow : Window
   System.Windows.Automation.AutomationProperties.SetName(filter,"Αναζήτηση συγγραφέα ή τόπου");
   var status=new TextBlock{TextWrapping=TextWrapping.Wrap};top.Children.Add(status);
   var authors=repo.Works.GroupBy(w=>w.Author,StringComparer.Ordinal).ToArray();
-  var rows=authors.Select(g=>(Group:g,Context:ContextFor15(g.Key))).Where(x=>x.Context!=null&&Birthplaces15.ContainsKey(x.Context.Names[0]))
-    .Select(x=>new GeoAuthor15(x.Group.Key,Birthplaces15[x.Context!.Names[0]],x.Group.ToArray())).ToArray();
+  var rows=authors.Select(g=>{
+   var context=ContextFor15(g.Key);
+   LiteraryPlace15? place=context!=null&&Birthplaces15.TryGetValue(context.Names[0],out var known)?known:null;
+   return new GeoAuthor15(g.Key,place,g.ToArray());
+  }).ToArray();
+  int knownCount=rows.Count(r=>r.Place!=null);
+  var coverage=new ComboBox{ItemsSource=new[]{"Τεκμηριωμένοι τόποι","Όλοι οι συγγραφείς","Χωρίς τεκμηριωμένο τόπο"},SelectedIndex=0,Margin=new Thickness(0,0,0,6)};
+  System.Windows.Automation.AutomationProperties.SetName(coverage,"Κάλυψη γεωγραφικού άτλαντα");top.Children.Insert(top.Children.IndexOf(status),coverage);
+  System.Windows.Automation.AutomationProperties.SetLiveSetting(status,System.Windows.Automation.AutomationLiveSetting.Polite);
   var bottom=new StackPanel();DockPanel.SetDock(bottom,Dock.Bottom);root.Children.Add(bottom);
   var source=new TextBox{IsReadOnly=true,TextWrapping=TextWrapping.Wrap};bottom.Children.Add(source);
   var map=new Button{Content="Άνοιγμα τόπου στο OpenStreetMap (διαδίκτυο)",IsEnabled=false};bottom.Children.Add(map);
@@ -527,20 +534,20 @@ public partial class MainWindow : Window
   void Refresh()
   {
    var words=LibraryRepository.Fold(filter.Text).Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries);
-   var shown=rows.Where(r=>words.All(q=>LibraryRepository.Fold(r.Caption).Contains(q,StringComparison.Ordinal))).ToArray();
-   list.ItemsSource=shown;atlas.Update(shown.Select(r=>new Views.App15Atlas<GeoAuthor15>.Point(r,r.Caption,r.Place.Lat,r.Place.Lon)));
-   status.Text=$"{shown.Length:N0} αποτελέσματα · {rows.Length:N0}/{authors.Length:N0} συγγραφείς με τόπο γέννησης. Οι υπόλοιποι παραμένουν χωρίς τεκμηρίωση.";
+   var shown=rows.Where(r=>(coverage.SelectedIndex==1||(coverage.SelectedIndex==2?r.Place==null:r.Place!=null))&&words.All(q=>LibraryRepository.Fold(r.Caption).Contains(q,StringComparison.Ordinal))).ToArray();
+   list.ItemsSource=shown;atlas.Update(shown.Where(r=>r.Place!=null).Select(r=>new Views.App15Atlas<GeoAuthor15>.Point(r,r.Caption,r.Place!.Lat,r.Place.Lon)));
+   status.Text=$"{shown.Length:N0} αποτελέσματα · {knownCount:N0}/{authors.Length:N0} συγγραφείς με τόπο γέννησης · {authors.Length-knownCount:N0} χωρίς τεκμηρίωση.";
   }
   atlas.Selected+=row=>{list.SelectedItem=row;list.ScrollIntoView(row);};
-  list.SelectionChanged+=(_,_)=>{var row=list.SelectedItem as GeoAuthor15;atlas.Select(row);works.ItemsSource=row?.Works;source.Text=row?.Place.Source??"";map.IsEnabled=row!=null;};
-  map.Click+=(_,_)=>{if(list.SelectedItem is GeoAuthor15 row)try
+  list.SelectionChanged+=(_,_)=>{var row=list.SelectedItem as GeoAuthor15;atlas.Select(row);works.ItemsSource=row?.Works;source.Text=row==null?"":row.Place?.Source??"Δεν έχει καταχωριστεί τεκμηριωμένος τόπος γέννησης.";map.IsEnabled=row?.Place!=null;};
+  map.Click+=(_,_)=>{if(list.SelectedItem is GeoAuthor15 row&&row.Place!=null)try
   {
    string lat=row.Place.Lat.ToString(System.Globalization.CultureInfo.InvariantCulture),lon=row.Place.Lon.ToString(System.Globalization.CultureInfo.InvariantCulture);
    System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo($"https://www.openstreetmap.org/?mlat={lat}&mlon={lon}#map=10/{lat}/{lon}"){UseShellExecute=true});
   }catch(Exception ex){status.Text=ex.Message;}};
   void Go(){if(works.SelectedItem is Work w){dlg.Close();WorkDetails15(w);}}
   works.MouseDoubleClick+=(_,_)=>Go();works.KeyDown+=(_,e)=>{if(e.Key==Key.Enter){Go();e.Handled=true;}};
-  filter.TextChanged+=(_,_)=>Refresh();Refresh();dlg.ShowDialog();
+  filter.TextChanged+=(_,_)=>Refresh();coverage.SelectionChanged+=(_,_)=>Refresh();Refresh();dlg.ShowDialog();
  }
  sealed record ContextWork15(Work Work,LiteraryContext15? Context)
  {
