@@ -296,7 +296,7 @@ public partial class MainWindow : Window
  {
   var last=LastRead();Resume.Visibility=last==null?Visibility.Collapsed:Visibility.Visible;
   if(last!=null)Resume.Content="Συνέχεια ανάγνωσης: "+last.Title;
-  HomeCatalogCaption.Text=$"{repo.Works.Count:N0} έργα · {repo.Works.Select(w=>w.Author).Where(a=>!string.IsNullOrWhiteSpace(a)).Select(AuthorGroup15).Distinct(StringComparer.Ordinal).Count():N0} συγγραφείς · {repo.Works.Count(w=>w.OriginalBlocks>0&&w.GreekAligned==w.OriginalBlocks):N0} με πλήρη αντιστοίχιση ΝΕ";
+  HomeCatalogCaption.Text=$"{repo.Works.Count:N0} έργα · {repo.Works.Select(w=>w.Author).Where(a=>!string.IsNullOrWhiteSpace(a)).Select(AuthorGroup15).Distinct(StringComparer.Ordinal).Count():N0} ομάδες συγγραφικής απόδοσης · {repo.Works.Count(w=>w.OriginalBlocks>0&&w.GreekAligned==w.OriginalBlocks):N0} με πλήρη αντιστοίχιση ΝΕ";
   var history=state.History.Select(UniqueWork15).OfType<Work>().DistinctBy(w=>w.Id).Take(4).ToArray();
   var shelf=history.Length>0?history:repo.Works.Where(w=>w.Path.Length>0).Take(4).ToArray();
   HomeShelfTitle.Text=history.Length>0?"Πρόσφατη ανάγνωση":"Ανακαλύψτε έργα";
@@ -391,7 +391,7 @@ public partial class MainWindow : Window
   DockPanel.SetDock(choose,Dock.Bottom);panel.Children.Add(choose);panel.Children.Add(list);
   var dialog=new Window{Owner=this,Title="Συγγραφείς Α–Ω",Width=500,Height=520,MinWidth=360,MinHeight=300,Content=panel,WindowStartupLocation=WindowStartupLocation.CenterOwner};
   dialog.SetResourceReference(BackgroundProperty,"Shell");dialog.SetResourceReference(ForegroundProperty,"Ink");
-  void Refresh(){var words=LibraryRepository.Fold(filter.Text).Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries);var shown=names.Where(n=>words.All(q=>LibraryRepository.Fold(AuthorSearch15(n.Name)).Contains(q,StringComparison.Ordinal))).ToArray();list.ItemsSource=shown;choose.IsEnabled=false;count.Text=$"{shown.Length:N0}/{names.Length:N0} συγγραφείς";}
+  void Refresh(){var words=LibraryRepository.Fold(filter.Text).Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries);var shown=names.Where(n=>words.All(q=>LibraryRepository.Fold(AuthorSearch15(n.Name)).Contains(q,StringComparison.Ordinal))).ToArray();list.ItemsSource=shown;choose.IsEnabled=false;count.Text=$"{shown.Length:N0}/{names.Length:N0} ομάδες συγγραφικής απόδοσης";}
   void Go(){if(list.SelectedItem is AuthorEntry entry){dialog.Close();AuthorProfile15(entry.Name);}}
   filter.TextChanged+=(_,_)=>Refresh();list.SelectionChanged+=(_,_)=>choose.IsEnabled=list.SelectedItem is AuthorEntry;
   choose.Click+=(_,_)=>Go();list.MouseDoubleClick+=(_,_)=>Go();list.KeyDown+=(_,e)=>{if(e.Key==Key.Enter){Go();e.Handled=true;}};
@@ -619,7 +619,8 @@ public partial class MainWindow : Window
   new("Αστυνομική λογοτεχνία","Αγγλόφωνη λογοτεχνία","https://www.rlf.org.uk/estate/gilbert-keith-g-k-chesterton/",["G. K. Chesterton","G.K. Chesterton","Gilbert Keith Chesterton","Chesterton, G. K.","Γκίλμπερτ Κιθ Τσέστερτον","Γ. Κ. Τσέστερτον"],"Συγγραφική δραστηριότητα / είδος"),
   new("Επιστημονική φαντασία","Αγγλόφωνη λογοτεχνία","https://www.penguinrandomhouse.com/authors/2140115/h-g-wells/",["H. G. Wells","H.G. Wells","Herbert George Wells","Wells, H. G.","Χέρμπερτ Τζορτζ Γουέλς","Χ. Τζ. Γουέλς","Χ. Γ. Γουέλς"],"Συγγραφική δραστηριότητα / είδος"),
   new("Επιστημονική φαντασία και περιπέτεια","Γαλλική λογοτεχνία","https://www.mopop.org/sffhof/jules-verne",["Jules Verne","Verne, Jules","Ιούλιος Βερν","Ιούλιος Βερνέ","Ιούλιος Βέρνη","Ιούλιος Βέρν"],"Συγγραφική δραστηριότητα / είδος"),
-  new("Ιστορικό μυθιστόρημα και θέατρο","Γαλλική λογοτεχνία","https://jacksonbibliography.library.utoronto.ca/author/details/dumas-alexander/4387",["Alexandre Dumas","Alexandre Dumas père","Dumas, Alexandre","Alexandre Davy de la Pailleterie","Αλέξανδρος Δουμάς","Αλέξανδρος Δουμάς (πατήρ)","Αλέξανδρος Δουμάς (πατέρας)"],"Συγγραφική δραστηριότητα / είδος")
+  new("Ιστορικό μυθιστόρημα και θέατρο","Γαλλική λογοτεχνία","https://jacksonbibliography.library.utoronto.ca/author/details/dumas-alexander/4387",["Alexandre Dumas","Alexandre Dumas père","Dumas, Alexandre","Alexandre Davy de la Pailleterie","Αλέξανδρος Δουμάς","Αλέξανδρος Δουμάς (πατήρ)","Αλέξανδρος Δουμάς (πατέρας)"],"Συγγραφική δραστηριότητα / είδος"),
+  new("Θέατρο","Γαλλική λογοτεχνία","https://catalogue.bnf.fr/ark%3A/12148/cb30760159r",["Maurice Leblanc & Francis de Croisset","Francis de Croisset & Maurice Leblanc","Maurice Leblanc et Francis de Croisset","Francis de Croisset et Maurice Leblanc","Maurice Leblanc and Francis de Croisset","Μωρίς Λεμπλάν & Φρανσίς ντε Κρουασέ","Μορίς Λεμπλάν & Φρανσίς ντε Κρουασέ","Μωρίς Λεμπλάν και Φρανσίς ντε Κρουασέ","Φρανσίς ντε Κρουασέ & Μωρίς Λεμπλάν"],"Συνεργατική συγγραφική δραστηριότητα / είδος")
  ];
  // Exact normalized aliases only: do not infer identity from a surname or fuzzy match.
  static string AuthorAliasKey15(string author)=>string.Join(" ",LibraryRepository.Fold(author).Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries));
