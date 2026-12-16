@@ -33,7 +33,8 @@
     "No authoritative reader wpf-index bytes or actual book member hashes recalculated.",
     "The visual register contains 117 work paths; not the historical 120 catalogue entries, and not a production R376 index.",
     "Source links and author-level categories do not certify work-level classifications.",
-    "Never install this file as wpf-index.json."
+    "Never install this file as wpf-index.json.",
+    "R80 exact metadata recovery establishes historical 120 catalogue entries; it does not prove that the generated R260 or R376 index has identical metadata."
   ],
   "works": [
     {
@@ -1794,5 +1795,21 @@
   ],
   "excludedNonWorkManifestMembers": [
     "verne/bibliography.json"
-  ]
+  ],
+  "historicalR80Recovery": {
+    "status": "exact historical metadata verified by SHA-256; private bytes retained in migration-only branch",
+    "catalogueEntries": 120,
+    "nonemptyWorkPaths": 117,
+    "missingTextEntries": 3,
+    "verifiedMembers": 3,
+    "sourceRevision": "R80",
+    "exactR260IndexRecovered": false,
+    "productionR376Verified": false,
+    "workClassificationVerified": false,
+    "notes": [
+      "The R80 runtime index includes three entries with no text path; they are not missing from its catalogue.",
+      "R80 author credits and visual-register credits differ for joint-authorship works; do not silently rewrite historical attribution.",
+      "Exact R260 generated index and inventory hashes differ from R80. Do not install R80 index as a current production index."
+    ]
+  }
 }
