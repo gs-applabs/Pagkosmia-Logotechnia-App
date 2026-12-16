@@ -1809,7 +1809,19 @@
     "notes": [
       "The R80 runtime index includes three entries with no text path; they are not missing from its catalogue.",
       "R80 author credits and visual-register credits differ for joint-authorship works; do not silently rewrite historical attribution.",
-      "Exact R260 generated index and inventory hashes differ from R80. Do not install R80 index as a current production index."
-    ]
+      "Exact R260 generated index and inventory hashes differ from R80. Do not install R80 index as a current production index.",
+      "Counts derived from hash-verified R80 index, not from inference or current production runtime."
+    ],
+    "catalogueAudit": {
+      "uniqueWorkIds": 120,
+      "uniqueNonemptyWorkPaths": 117,
+      "exactAuthorAliasMatches": 120,
+      "genreDeclared": 120,
+      "seriesDeclared": 120,
+      "sourceDeclared": 117,
+      "httpsSourceCount": 117,
+      "publicationYearDeclared": 60,
+      "independentlyVerifiedWorkSources": 0
+    }
   }
 }
