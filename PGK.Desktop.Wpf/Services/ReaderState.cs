@@ -95,6 +95,21 @@ public sealed class ReaderState
   using(var doc=JsonDocument.Parse(bytes.AsMemory(bytes.AsSpan().StartsWith(new byte[]{0xEF,0xBB,0xBF})?3:0)))
    if(doc.RootElement.ValueKind!=JsonValueKind.Object||!doc.RootElement.TryGetProperty("Theme",out _)||!doc.RootElement.TryGetProperty("Notes",out var notes)||notes.ValueKind!=JsonValueKind.Array)throw new InvalidDataException("Δεν αναγνωρίζεται αντίγραφο Παγκόσμιας Λογοτεχνίας.");
   var from=Parse(bytes)??throw new InvalidDataException("Μη αναγνώσιμο αντίγραφο.");from.Normalize();
+  // Prepare the additive merge on a private copy. If it exceeds the profile limit,
+  // keep every live collection and the optimistic-save lease unchanged.
+  var baseline=JsonSerializer.SerializeToUtf8Bytes(this);
+  if(baseline.Length>MaximumStateBytes)throw new InvalidDataException("Το ενεργό προφίλ υπερβαίνει το όριο των 16 MiB.");
+  var staged=Parse(baseline)??throw new InvalidDataException("Μη αναγνώσιμο ενεργό προφίλ.");
+  staged.Normalize();
+  var result=staged.MergeAdditive(from);
+  if(JsonSerializer.SerializeToUtf8Bytes(staged).Length>MaximumStateBytes)
+   throw new InvalidDataException("Η συγχώνευση υπερβαίνει τα 16 MiB. Δεν εφαρμόστηκε καμία αλλαγή.");
+  Positions=staged.Positions;Modes=staged.Modes;Favorites=staged.Favorites;Bookmarks=staged.Bookmarks;
+  Collections=staged.Collections;Notes=staged.Notes;Highlights=staged.Highlights;Journal=staged.Journal;
+  return result;
+ }
+ private (int Added,int Conflicts) MergeAdditive(ReaderState from)
+ {
   int added=0,conflicts=0;
   void Map(Dictionary<string,string> target,Dictionary<string,string> input){foreach(var pair in input){if(string.IsNullOrWhiteSpace(pair.Key)||pair.Value==null)continue;if(target.TryAdd(pair.Key,pair.Value))added++;else if(target[pair.Key]!=pair.Value)conflicts++;}}
   void Set(HashSet<string> target,IEnumerable<string> input){foreach(var x in input)if(!string.IsNullOrWhiteSpace(x)&&target.Add(x))added++;}
