@@ -6,7 +6,9 @@
     "visualBlob": "6c3932688011c561d7be1a75eca0449d3123e622",
     "manifestCommit": "e44ec3e5c2709f95d1daa4be68a35bf9e555de37",
     "manifestBlob": "709df688a2227bcde8117716f02749d46d2082c7",
-    "contextCommit": "e44ec3e5c2709f95d1daa4be68a35bf9e555de37"
+    "contextCommit": "e44ec3e5c2709f95d1daa4be68a35bf9e555de37",
+    "editorialLedgerBlob": "3129db008f71290cb034e5788a5032411a99f45f",
+    "editorialLedgerCommit": "64b54ea4996eb4f04d7db135bfbe013d01a36f50"
   },
   "originalArchive": {
     "release": "data-r260",
@@ -22,11 +24,10 @@
     "uniqueAuthorCredits": 9,
     "matchedAuthorContext": 117,
     "manifestPathMatches": 117,
-    "expectedWorkMembers": 118
+    "expectedWorkMembers": 117,
+    "editorialLedgerPathMatches": 117
   },
-  "missingExpectedWorkMembers": [
-    "verne/bibliography.json"
-  ],
+  "missingExpectedWorkMembers": [],
   "unmatchedAuthorCredits": [],
   "limitations": [
     "No authoritative reader wpf-index bytes or actual book member hashes recalculated.",
@@ -1790,5 +1791,8 @@
       "actualMemberReadback": false,
       "workClassificationVerified": false
     }
+  ],
+  "excludedNonWorkManifestMembers": [
+    "verne/bibliography.json"
   ]
 }
