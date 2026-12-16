@@ -4,7 +4,7 @@ const strings={greek:{skip:'Παράλειψη',mute:'Σίγαση',unmute:'Εν
 const query=new URLSearchParams(location.search),requested=query.get('lang');const text=strings[Object.hasOwn(strings,requested)?requested:'english'];
 const video=document.getElementById('intro'),skip=document.getElementById('skip'),sound=document.getElementById('sound');
 function updateSound(){const label=video.muted?text.unmute:text.mute;sound.textContent=video.muted?'🔇':'🔊';sound.title=label;sound.setAttribute('aria-label',label);sound.setAttribute('aria-pressed',String(video.muted));}
-video.volume=.72;updateSound();sound.addEventListener('click',()=>{video.muted=!video.muted;updateSound();});
+video.volume=.72;video.muted=query.get("muted")==="1";updateSound();sound.addEventListener('click',()=>{video.muted=!video.muted;updateSound();});
 skip.textContent=text.skip+' ⏵';
 let finished=false;
 function done(reason){if(finished)return;finished=true;video.pause();window.chrome?.webview?.postMessage(reason);}
