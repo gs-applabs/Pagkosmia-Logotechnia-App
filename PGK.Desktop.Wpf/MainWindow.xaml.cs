@@ -319,6 +319,15 @@ public partial class MainWindow : Window
   void Add(string label,string value){if(string.IsNullOrWhiteSpace(value))return;var h=Line(label,15);h.FontWeight=FontWeights.SemiBold;panel.Children.Add(h);var t=Themed(new TextBlock{Text=value,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,4,0,14),FontSize=14},TextBlock.ForegroundProperty,"Ink");panel.Children.Add(t);}
   Add("Είδος",w.Genre);Add("Σειρά",w.Series);if(!string.IsNullOrWhiteSpace(w.Series)){var related=repo.Works.Where(x=>string.Equals(x.Series,w.Series,StringComparison.OrdinalIgnoreCase)).OrderBy(x=>x.Year==0?int.MaxValue:x.Year).ThenBy(x=>x.SortKey).ToArray();Add("Έργα της σειράς",$"{related.Length} εγγραφές · {related.Count(x=>x.Year!=0)} με καταγεγραμμένο έτος");}Add("Πρωτότυπος τίτλος",w.OriginalTitle);Add("Εκδοτική κατάσταση",w.Status);
   Add("Έτος έκδοσης",w.Year==0?"Δεν καταγράφεται":w.Year.ToString());Add("Γλώσσες",string.Join(", ",w.Languages));
+  if(ContextFor15(w.Author) is { } authorContext)
+  {
+   Add("Λογοτεχνικό πλαίσιο συγγραφέα",authorContext.Relation+": "+authorContext.Movement+" · "+authorContext.Region);
+   Add("Βιβλιογραφική παραπομπή",authorContext.Source);
+   if(Birthplaces15.TryGetValue(authorContext.Names[0],out var birthplace))
+   {
+    Add("Τόπος γέννησης συγγραφέα",birthplace.Name);Add("Βιογραφική παραπομπή",birthplace.Source);
+   }
+  }
   Add("Σύνοψη",w.HasSynopsis?string.Join("\n\n",w.Synopsis!):"Δεν έχει καταχωριστεί επιβεβαιωμένη σύνοψη.");
   Add("Πηγές",string.Join("\n",new[]{w.SourceLabel,w.Source}.Where(a=>!string.IsNullOrWhiteSpace(a))));
   var dialog=new Window{Owner=this,Title="Στοιχεία έργου",Width=640,Height=580,MinWidth=420,MinHeight=300,WindowStartupLocation=WindowStartupLocation.CenterOwner,Content=new ScrollViewer{Content=panel,VerticalScrollBarVisibility=ScrollBarVisibility.Auto}};
@@ -552,79 +561,25 @@ public partial class MainWindow : Window
  }
  static string AuthorGroup15(string author)=>ContextFor15(author) is { } known?"known:"+known.Names[0]:"unknown:"+author;
  static string AuthorSearch15(string author)=>ContextFor15(author) is { } known?author+" "+string.Join(" ",known.Names):author;
- sealed record LiteraryPlace15(string Name,double Lat,double Lon,string Source);
+ sealed record LiteraryPlace15(string Name,string Source);
  static readonly Dictionary<string,LiteraryPlace15> Birthplaces15=new(StringComparer.Ordinal){
-  ["Victor Hugo"]=new("Μπεζανσόν",47.24,6.02,"https://maisonvictorhugo.besancon.fr/en/maison-victor-hugo-2/"),
-  ["Honoré de Balzac"]=new("Τουρ",47.39,.69,"https://www.maisondebalzac.paris.fr/vocabulaire/furne/biographie.htm"),
-  ["Émile Zola"]=new("Παρίσι",48.86,2.35,"https://www.emilezolasocietylondon.org.uk/about-zola/biography.html"),
-  ["William Wordsworth"]=new("Κόκερμαουθ",54.66,-3.36,"https://www.poetryfoundation.org/poets/william-wordsworth"),
-  ["Lord Byron"]=new("Λονδίνο",51.51,-.13,"https://www.poetryfoundation.org/poets/lord-byron"),
-  ["John Keats"]=new("Λονδίνο",51.51,-.13,"https://keatsfoundation.com/about-keats/"),
-  ["Percy Bysshe Shelley"]=new("Χόρσαμ (περιοχή)",51.06,-.33,"https://poets.org/poet/percy-bysshe-shelley"),
-  ["Edgar Allan Poe"]=new("Βοστώνη",42.36,-71.06,"https://www.poetryfoundation.org/articles/69390/the-philosophy-of-composition"),
-  ["Emily Dickinson"]=new("Άμχερστ",42.37,-72.52,"https://www.emilydickinsonmuseum.org/emily-dickinson/biography/emily-dickinson-her-childhood-and-youth-1830-1855/"),
-  ["Franz Kafka"]=new("Πράγα",50.08,14.44,"https://kafkamuseum.cz/en/timeline"),
-  ["Arthur Conan Doyle"]=new("Εδιμβούργο",55.95,-3.19,"https://www.english-heritage.org.uk/visit/blue-plaques/arthur-conan-doyle/"),
-  ["Maurice Leblanc"]=new("Ρουέν",49.44,1.10,"https://catalogue.bnf.fr/ark%3A/12148/cb11911878f"),
-  ["G. K. Chesterton"]=new("Κένσινγκτον (Λονδίνο)",51.50,-.19,"https://www.rlf.org.uk/estate/gilbert-keith-g-k-chesterton/"),
-  ["H. G. Wells"]=new("Μπρόμλεϊ",51.40,.02,"https://www.penguinrandomhouse.com/authors/2140115/h-g-wells/"),
-  ["Jules Verne"]=new("Νάντη",47.22,-1.55,"https://www.mopop.org/sffhof/jules-verne"),
-  ["Alexandre Dumas"]=new("Βιλέ-Κοτερέ",49.25,3.09,"https://jacksonbibliography.library.utoronto.ca/author/details/dumas-alexander/4387")
+  ["Victor Hugo"]=new("Μπεζανσόν","https://maisonvictorhugo.besancon.fr/en/maison-victor-hugo-2/"),
+  ["Honoré de Balzac"]=new("Τουρ","https://www.maisondebalzac.paris.fr/vocabulaire/furne/biographie.htm"),
+  ["Émile Zola"]=new("Παρίσι","https://www.emilezolasocietylondon.org.uk/about-zola/biography.html"),
+  ["William Wordsworth"]=new("Κόκερμαουθ","https://www.poetryfoundation.org/poets/william-wordsworth"),
+  ["Lord Byron"]=new("Λονδίνο","https://www.poetryfoundation.org/poets/lord-byron"),
+  ["John Keats"]=new("Λονδίνο","https://keatsfoundation.com/about-keats/"),
+  ["Percy Bysshe Shelley"]=new("Χόρσαμ (περιοχή)","https://poets.org/poet/percy-bysshe-shelley"),
+  ["Edgar Allan Poe"]=new("Βοστώνη","https://www.poetryfoundation.org/articles/69390/the-philosophy-of-composition"),
+  ["Emily Dickinson"]=new("Άμχερστ","https://www.emilydickinsonmuseum.org/emily-dickinson/biography/emily-dickinson-her-childhood-and-youth-1830-1855/"),
+  ["Franz Kafka"]=new("Πράγα","https://kafkamuseum.cz/en/timeline"),
+  ["Arthur Conan Doyle"]=new("Εδιμβούργο","https://www.english-heritage.org.uk/visit/blue-plaques/arthur-conan-doyle/"),
+  ["Maurice Leblanc"]=new("Ρουέν","https://catalogue.bnf.fr/ark%3A/12148/cb11911878f"),
+  ["G. K. Chesterton"]=new("Κένσινγκτον (Λονδίνο)","https://www.rlf.org.uk/estate/gilbert-keith-g-k-chesterton/"),
+  ["H. G. Wells"]=new("Μπρόμλεϊ","https://www.penguinrandomhouse.com/authors/2140115/h-g-wells/"),
+  ["Jules Verne"]=new("Νάντη","https://www.mopop.org/sffhof/jules-verne"),
+  ["Alexandre Dumas"]=new("Βιλέ-Κοτερέ","https://jacksonbibliography.library.utoronto.ca/author/details/dumas-alexander/4387")
  };
- sealed record GeoAuthor15(string Author,LiteraryPlace15? Place,Work[] Works)
- {
-  public string Caption=>$"{Author} · {Place?.Name??"Χωρίς τεκμηριωμένο τόπο"} · {Works.Length:N0} έργα";
- }
- void LiteraryGeography15()
- {
-  var dlg=new Window{Owner=this,Title="Γεωγραφικός άτλαντας συγγραφέων",Width=1100,Height=690,MinWidth=650,MinHeight=420,WindowStartupLocation=WindowStartupLocation.CenterOwner};
-  dlg.SetResourceReference(BackgroundProperty,"Shell");dlg.SetResourceReference(ForegroundProperty,"Ink");
-  var root=new DockPanel{Margin=new Thickness(12)};var top=new StackPanel();DockPanel.SetDock(top,Dock.Top);root.Children.Add(top);
-  top.Children.Add(new TextBlock{Text="Τεκμηριωμένοι τόποι γέννησης συγγραφέων. Σχηματική γεωγραφική προβολή σε ενδεικτικές σύγχρονες συντεταγμένες· δεν αποτελεί χάρτη συνόρων ή τόπων πλοκής.",TextWrapping=TextWrapping.Wrap});
-  var filter=new TextBox{MaxLength=120,Margin=new Thickness(0,8,0,6),ToolTip="Συγγραφέας ή τόπος γέννησης"};top.Children.Add(filter);
-  System.Windows.Automation.AutomationProperties.SetName(filter,"Αναζήτηση συγγραφέα ή τόπου");
-  var status=new TextBlock{TextWrapping=TextWrapping.Wrap};top.Children.Add(status);
-  var authors=repo.Works.GroupBy(w=>AuthorGroup15(w.Author),StringComparer.Ordinal).ToArray();
-  var rows=authors.Select(g=>{
-   var display=g.First().Author;
-   var context=ContextFor15(display);
-   LiteraryPlace15? place=context!=null&&Birthplaces15.TryGetValue(context.Names[0],out var known)?known:null;
-   return new GeoAuthor15(display,place,g.ToArray());
-  }).OrderBy(r=>r.Author,StringComparer.CurrentCulture).ToArray();
-  int knownCount=rows.Count(r=>r.Place!=null);
-  var coverage=new ComboBox{ItemsSource=new[]{"Τεκμηριωμένοι τόποι","Όλοι οι συγγραφείς","Χωρίς τεκμηριωμένο τόπο"},SelectedIndex=0,Margin=new Thickness(0,0,0,6)};
-  System.Windows.Automation.AutomationProperties.SetName(coverage,"Κάλυψη γεωγραφικού άτλαντα");top.Children.Insert(top.Children.IndexOf(status),coverage);
-  System.Windows.Automation.AutomationProperties.SetLiveSetting(status,System.Windows.Automation.AutomationLiveSetting.Polite);
-  var bottom=new StackPanel();DockPanel.SetDock(bottom,Dock.Bottom);root.Children.Add(bottom);
-  var source=new TextBox{IsReadOnly=true,TextWrapping=TextWrapping.Wrap};bottom.Children.Add(source);
-  System.Windows.Automation.AutomationProperties.SetName(source,"Βιβλιογραφική πηγή επιλεγμένου τόπου");
-  var map=new Button{Content="Άνοιγμα τόπου στο OpenStreetMap (διαδίκτυο)",IsEnabled=false};bottom.Children.Add(map);
-  Views.App15IconMotion.SetButtonCaption(map,"Άνοιγμα τόπου στο OpenStreetMap (διαδίκτυο)","Document","M12,2 A10,10 0 1 0 12,22 A10,10 0 1 0 12,2 M2,12 H22 M12,2 V22","Accent");
-  var grid=new Grid();grid.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(2,GridUnitType.Star)});grid.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(3,GridUnitType.Star)});
-  grid.RowDefinitions.Add(new RowDefinition{Height=new GridLength(3,GridUnitType.Star)});grid.RowDefinitions.Add(new RowDefinition{Height=new GridLength(2,GridUnitType.Star)});
-  var list=new ListBox{DisplayMemberPath="Caption",Margin=new Thickness(0,6,6,6)};
-  var atlas=new Views.App15Atlas<GeoAuthor15>();Grid.SetColumn(atlas,1);Grid.SetRowSpan(atlas,2);
-  var works=new ListBox{DisplayMemberPath="Title",Margin=new Thickness(0,0,6,0)};Grid.SetRow(works,1);
-  grid.Children.Add(list);grid.Children.Add(atlas);grid.Children.Add(works);root.Children.Add(grid);dlg.Content=root;
-  System.Windows.Automation.AutomationProperties.SetName(list,"Συγγραφείς και τόποι");System.Windows.Automation.AutomationProperties.SetName(works,"Έργα επιλεγμένου συγγραφέα");
-  void Refresh()
-  {
-   var words=LibraryRepository.Fold(filter.Text).Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries);
-   var shown=rows.Where(r=>(coverage.SelectedIndex==1||(coverage.SelectedIndex==2?r.Place==null:r.Place!=null))&&words.All(q=>LibraryRepository.Fold(r.Caption+" "+AuthorSearch15(r.Author)).Contains(q,StringComparison.Ordinal))).ToArray();
-   list.ItemsSource=shown;atlas.Update(shown.Where(r=>r.Place!=null).Select(r=>new Views.App15Atlas<GeoAuthor15>.Point(r,r.Caption,r.Place!.Lat,r.Place.Lon)));
-   status.Text=$"{shown.Length:N0} αποτελέσματα · {knownCount:N0}/{authors.Length:N0} συγγραφείς με τόπο γέννησης · {authors.Length-knownCount:N0} χωρίς τεκμηρίωση.";
-  }
-  atlas.Selected+=row=>{list.SelectedItem=row;list.ScrollIntoView(row);};
-  list.SelectionChanged+=(_,_)=>{var row=list.SelectedItem as GeoAuthor15;atlas.Select(row);works.ItemsSource=row?.Works;source.Text=row==null?"":row.Place?.Source??"Δεν έχει καταχωριστεί τεκμηριωμένος τόπος γέννησης.";map.IsEnabled=row?.Place!=null;};
-  map.Click+=(_,_)=>{if(list.SelectedItem is GeoAuthor15 row&&row.Place!=null)try
-  {
-   string lat=row.Place.Lat.ToString(System.Globalization.CultureInfo.InvariantCulture),lon=row.Place.Lon.ToString(System.Globalization.CultureInfo.InvariantCulture);
-   System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo($"https://www.openstreetmap.org/?mlat={lat}&mlon={lon}#map=10/{lat}/{lon}"){UseShellExecute=true});
-  }catch(Exception ex){status.Text=ex.Message;}};
-  void Go(){if(works.SelectedItem is Work w){dlg.Close();WorkDetails15(w);}}
-  works.MouseDoubleClick+=(_,_)=>Go();works.KeyDown+=(_,e)=>{if(e.Key==Key.Enter){Go();e.Handled=true;}};
-  filter.TextChanged+=(_,_)=>Refresh();coverage.SelectionChanged+=(_,_)=>Refresh();Refresh();dlg.ShowDialog();
- }
  sealed record ContextWork15(Work Work,LiteraryContext15? Context)
  {
   public string Caption=>$"{Work.Title} — {Work.Author}";
@@ -676,7 +631,6 @@ public partial class MainWindow : Window
   Add("Χρονολόγιο εκδόσεων…",PublicationTimeline15);
   Add("Εποχές, είδη και σειρές…",CatalogueAtlas15);
   Add("Λογοτεχνικά ρεύματα και παραδόσεις…",LiteraryContextBrowser15);
-  Add("Γεωγραφικός άτλαντας συγγραφέων…",LiteraryGeography15);
   Add("Εξαγωγή προσωπικού αντιγράφου JSON…",()=>{var dlg=new SaveFileDialog{Filter="JSON (*.json)|*.json",FileName="pgk-reader-preview-backup.json",AddExtension=true};if(dlg.ShowDialog()!=true)return;try{state.ExportSnapshot(dlg.FileName,statePath??ReaderState.PathName);Status.Text="Το προσωπικό αντίγραφο αποθηκεύτηκε τοπικά.";}catch(Exception ex){Status.Text=ex.Message;}});
   Add("Ανάκτηση από προσωπικό αντίγραφο JSON…",()=>{var dlg=new OpenFileDialog{Filter="JSON (*.json)|*.json",CheckFileExists=true};if(dlg.ShowDialog()!=true)return;if(MessageBox.Show(this,"Προστίθενται μόνο μη υπάρχουσες καταχωρίσεις. Οι τρέχουσες τιμές υπερισχύουν. Συνέχεια;","Ανάκτηση",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;try{var r=state.MergeSnapshot(dlg.FileName);Saved($"{r.Added} προσθήκες · {r.Conflicts} συγκρούσεις διατηρήθηκαν");RefreshLibrary();UpdateResume();if(current!=null){current.Start=current.Visible;Render();}}catch(Exception ex){Status.Text=ex.Message;}});
   Add("Έλεγχος προσωπικών αναφορών…",ShowAnnotationAudit15);
