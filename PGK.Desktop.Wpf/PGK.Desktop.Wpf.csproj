@@ -18,7 +18,8 @@
     <ApplicationIcon>Resources\App15-preview.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Resources\App15NaturalEarth.json" LogicalName="App15Atlas.NaturalEarth" />
+    <!-- Atlas ownership moved to Chronikologio R4.1; preserve historical sources but exclude map code and payload from this application. -->
+    <Compile Remove="Views\App15Atlas.cs" />
     <Resource Include="Resources\pagkosmia-logotechnia.ico" />
     <Resource Include="Resources\App15-preview.ico" />
   </ItemGroup>
