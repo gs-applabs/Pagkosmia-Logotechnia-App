@@ -72,6 +72,16 @@
     <GetAssemblyIdentity AssemblyFiles="$(TargetDir)Opsis.UI.Wpf.dll"><Output TaskParameter="Assemblies" ItemName="_OpsisWpfDeployedIdentity"/></GetAssemblyIdentity>
     <Error Condition="'%(_OpsisWpfDeployedIdentity.Name)' != 'Opsis.UI.Wpf' Or '%(_OpsisWpfDeployedIdentity.Version)' != '0.6.1.0'" Text="Deployed WPF ABI differs from the admitted identity." />
   </Target>
+  <!-- Publish can use a separate output directory from Build. Check the actual
+       packaged library, not just the intermediate build output. -->
+  <Target Name="VerifyPublishedOpsisWpf" AfterTargets="Publish" Condition="'$(DesignTimeBuild)' != 'true'">
+    <Error Condition="'$(PublishSingleFile)' == 'true'" Text="The pinned WPF shared library requires a separately verifiable publish payload." />
+    <Error Condition="!Exists('$(PublishDir)Opsis.UI.Wpf.dll')" Text="Missing published shared WPF library." />
+    <GetFileHash Files="$(PublishDir)Opsis.UI.Wpf.dll" Algorithm="SHA256"><Output TaskParameter="Hash" PropertyName="_OpsisWpfPublishedHash"/></GetFileHash>
+    <Error Condition="'$(_OpsisWpfPublishedHash)' != '7DBA792BC8721780EF1F405CE485A4E7798D7AE316D3DFBFE58B5049A9C086AB'" Text="Published shared WPF binary differs from the admitted production pin." />
+    <GetAssemblyIdentity AssemblyFiles="$(PublishDir)Opsis.UI.Wpf.dll"><Output TaskParameter="Assemblies" ItemName="_OpsisWpfPublishedIdentity"/></GetAssemblyIdentity>
+    <Error Condition="'%(_OpsisWpfPublishedIdentity.Name)' != 'Opsis.UI.Wpf' Or '%(_OpsisWpfPublishedIdentity.Version)' != '0.6.1.0'" Text="Published WPF ABI differs from the admitted identity." />
+  </Target>
   <Target Name="RejectUnpromotedWpfCandidatePublish" BeforeTargets="PrepareForPublish" Condition="'$(OpsisWpfCertification)' == 'true'">
     <Error Text="Candidate certification builds cannot be published. Promote the verified DLL and update the production pin first." />
   </Target>
