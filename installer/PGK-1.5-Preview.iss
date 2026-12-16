@@ -42,6 +42,9 @@ OutputBaseFilename=PGK-1.5-Preview-Setup-x64
 Compression=lzma2
 SolidCompression=yes
 UninstallDisplayIcon={app}\{#PreviewExe}
+; The running preview holds this exact presence marker. Do not overwrite or
+; uninstall its files while open; never stop the stable application.
+AppMutex=Local\GSAppLabs.PGK.Preview15.Running
 CloseApplications=no
 RestartApplications=no
 SetupIconFile=..\PGK.Desktop.Wpf\Resources\App15-preview.ico
@@ -55,6 +58,10 @@ Name: "greek"; MessagesFile: "languages\Greek.isl"
 [CustomMessages]
 english.PlayIntro=Play the introduction video
 greek.PlayIntro=Αναπαραγωγή εισαγωγικού βίντεο
+english.LaunchPreview=Launch World Literature Preview
+greek.LaunchPreview=Εκκίνηση Παγκόσμιας Λογοτεχνίας Preview
+english.ClosePreview=Close the running World Literature 1.5 Preview before continuing.
+greek.ClosePreview=Κλείστε την ενεργή Παγκόσμια Λογοτεχνία 1.5 Preview πριν συνεχίσετε.
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
 [Files]
@@ -64,10 +71,16 @@ Name: "{autoprograms}\PGK 1.5 Preview"; Filename: "{app}\{#PreviewExe}"
 Name: "{autodesktop}\PGK 1.5 Preview"; Filename: "{app}\{#PreviewExe}"; Tasks: desktopicon
 [Run]
 Filename: "{app}\{#PreviewExe}"; Parameters: "--installer-intro {language}"; Description: "{cm:PlayIntro}"; Flags: waituntilterminated postinstall skipifsilent runasoriginaluser unchecked
+Filename: "{app}\{#PreviewExe}"; Description: "{cm:LaunchPreview}"; Flags: nowait postinstall skipifsilent runasoriginaluser unchecked
 [Code]
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 begin
   Result := '';
+  if CheckForMutexes('Local\GSAppLabs.PGK.Preview15.Running') then
+  begin
+    Result := CustomMessage('ClosePreview');
+    exit;
+  end;
   if CompareText(ExpandConstant('{app}'), ExpandConstant('{localappdata}\Programs\{#ProductID}')) <> 0 then
     Result := 'Preview must use its isolated installation directory.';
 end;
