@@ -190,7 +190,7 @@ public partial class MainWindow : Window
    index=Array.FindIndex(s.Blocks,s.Start,end-s.Start,b=>b.Id==id);
    if(index>=0)break;
   }
-  if(index>=0&&index!=s.Visible){s.Visible=index;Remember();UpdatePosition(s);ScheduleSave();}
+  if(index>=0&&index!=s.Visible){speech.Stop();s.Visible=index;Remember();UpdatePosition(s);ScheduleSave();}
  }
  static void ApplyHighlight(Border b,string color){b.Background=color switch{"Χρυσό"=>new SolidColorBrush(Color.FromArgb(58,184,154,101)),"Πράσινο"=>new SolidColorBrush(Color.FromArgb(58,73,164,102)),"Μπλε"=>new SolidColorBrush(Color.FromArgb(58,68,143,220)),_=>Brushes.Transparent};}
  void FavoriteClick(object s,RoutedEventArgs e){if(current==null)return;var id=current.Work.Id;if(!state.Favorites.Add(id))state.Favorites.Remove(id);Status.Text=state.Favorites.Contains(id)?"Στα αγαπημένα":"Αφαιρέθηκε από τα αγαπημένα";UpdateAnnotationState15(current);RefreshLibrary();ScheduleSave();}
@@ -427,7 +427,24 @@ public partial class MainWindow : Window
   menu.IsOpen=true;
  }
  void SettingsClick(object s,RoutedEventArgs e){var dialog=new ReadingSettingsDialog(this,state);if(dialog.ShowDialog()!=true)return;dialog.Apply(state);ApplyTheme();if(current is Session active){active.Start=active.Visible;Render();}ScheduleSave();}
- void SpeakClick(object s,RoutedEventArgs e){if(current is not Session c||c.Blocks.Length==0)return;var b=c.Blocks[c.Visible];string mode=c.Mode;string lang=mode=="Πρωτότυπο"?c.Work.OriginalLanguage:mode=="English"||mode.EndsWith("EN",StringComparison.Ordinal)?"en":"el";string content=lang==c.Work.OriginalLanguage&&mode=="Πρωτότυπο"?b.Original:lang=="en"?b.English:b.Greek;speech.Speak(content,lang,out string message);Status.Text=message;}
+ void SpeakClick(object s,RoutedEventArgs e)
+ {
+  if(current is not Session c||c.Blocks.Length==0)return;
+  var b=c.Blocks[Math.Clamp(c.Visible,0,c.Blocks.Length-1)];
+  void Speak(string text,string language){speech.Speak(text,language,out string message);Status.Text=message;}
+  if(c.Mode=="Τρίγλωσσο"||c.Mode.StartsWith("Πρωτότυπο +",StringComparison.Ordinal))
+  {
+   var menu=new ContextMenu();
+   void Add(string name,string text,string language){var item=new MenuItem{Header=name,IsEnabled=!string.IsNullOrWhiteSpace(text)&&!string.IsNullOrWhiteSpace(language)};item.Click+=(_,_)=>{if(ReferenceEquals(current,c)&&c.Blocks[Math.Clamp(c.Visible,0,c.Blocks.Length-1)]==b)Speak(text,language);};menu.Items.Add(item);}
+   Add("Εκφώνηση πρωτοτύπου",b.Original,c.Work.OriginalLanguage);
+   if(c.Mode!="Πρωτότυπο + EN")Add("Εκφώνηση νέων ελληνικών",b.Greek,"el");
+   if(c.Mode is "Πρωτότυπο + EN" or "Τρίγλωσσο")Add("Εκφώνηση αγγλικών",b.English,"en");
+   menu.PlacementTarget=s as UIElement??this;menu.IsOpen=true;return;
+  }
+  if(c.Mode=="Πρωτότυπο")Speak(b.Original,c.Work.OriginalLanguage);
+  else if(c.Mode=="English")Speak(b.English,"en");
+  else Speak(b.Greek,"el");
+ }
  void StopSpeechClick(object s,RoutedEventArgs e){speech.Stop();Status.Text="Η εκφώνηση σταμάτησε.";}
  void SourcesClick(object s,RoutedEventArgs e){if(current is Session c)MessageBox.Show(string.Join("\n\n",new[]{c.Work.Source,c.Work.SourceLabel,c.Work.Status}.Concat(c.Work.Intro)),"Πηγές και εκδοτική κατάσταση");}
  internal static ReadingJournalEntry[] FilterJournal15(IEnumerable<ReadingJournalEntry> entries,string query,string? workId=null)
@@ -707,12 +724,32 @@ public partial class MainWindow : Window
   finally{dialog.Closed-=onClosed;cancel.IsEnabled=false;}
  }
  void HelpClick(object s,RoutedEventArgs e)=>MessageBox.Show("1.5.0 ALPHA · UI/UX preview\nF11: εστίαση (Esc: έξοδος) · Ctrl+F: αναζήτηση · Enter: σε όλα τα κείμενα\nCtrl+Shift+F / F3: εύρεση στο έργο · Ctrl+Page Up/Down: προηγούμενο/επόμενο\nCtrl+T: περιεχόμενα · Ctrl+D: αγαπημένο · Ctrl+B: σελιδοδείκτης · Ctrl+W: κλείσιμο\nCtrl + / −: μέγεθος γραμμάτων\nΔιπλό κλικ: άνοιγμα έργου\nΔεξί κλικ σε παράγραφο: σημείωση/σελιδοδείκτης\nΟι παλαιές εξαγωγές δεν έχουν ανανεωθεί.\nΔεν έχει πιστοποιηθεί η τελική εκδοτική διάταξη.","Βοήθεια");
- void PreviewClick(object s,RoutedEventArgs e){if(current is not Session c||c.Blocks.Length==0)return;try{new A5Preview(this,repo,new Edition(c.Work,c.Blocks,c.Mode)).ShowDialog();}catch(Exception ex){Status.Text=ex.Message;}}
+ void PreviewClick(object s,RoutedEventArgs e)
+ {
+  if(current is not Session c||c.Blocks.Length==0)return;
+  void Show(string mode)
+  {
+   if(!ReferenceEquals(current,c))return;
+   try{speech.Stop();new A5Preview(this,repo,new Edition(c.Work,c.Blocks,mode)).ShowDialog();}
+   catch(Exception ex){Status.Text=ex.Message;}
+  }
+  if(Edition.Available(c.Work,c.Blocks,c.Mode)){Show(c.Mode);return;}
+  // The reader supports three columns; the approved physical edition supports
+  // a single language or facing bilingual pages, not three physical columns.
+  var menu=new ContextMenu();
+  foreach(var mode in Edition.Modes)
+  {
+   var chosen=mode;var item=new MenuItem{Header=chosen,IsEnabled=Edition.Available(c.Work,c.Blocks,chosen)};
+   item.Click+=(_,_)=>Show(chosen);menu.Items.Add(item);
+  }
+  Status.Text="Επιλέξτε διαθέσιμη μονόγλωσση ή δίγλωσση έκδοση Α5.";
+  menu.PlacementTarget=s as UIElement??this;menu.IsOpen=true;
+ }
  static readonly (string Extension,string Label,string Filter)[] ExportFormats=[
   ("pdf","PDF Α5 (δοκιμαστικό)","PDF A5 (*.pdf)|*.pdf"),("epub","EPUB","EPUB (*.epub)|*.epub"),("docx","Word Α5","Word A5 (*.docx)|*.docx"),("html","HTML","HTML (*.html)|*.html"),("txt","Κείμενο UTF-8","Κείμενο UTF-8 (*.txt)|*.txt")];
  internal ContextMenu BuildExportMenu(Work work,Block[] blocks){var menu=new ContextMenu();foreach(var format in ExportFormats){var group=new MenuItem{Header=format.Label};foreach(var mode in Edition.Modes){var ext=format.Extension;var chosen=mode;var item=new MenuItem{Header=mode,Tag=ext+"|"+chosen,IsEnabled=Edition.Available(work,blocks,mode)};item.Click+=(_,_)=>ExportAs(ext,chosen);group.Items.Add(item);}menu.Items.Add(group);}return menu;}
  void ExportClick(object s,RoutedEventArgs e){if(current is not Session c||c.Blocks.Length==0)return;var menu=BuildExportMenu(c.Work,c.Blocks);menu.PlacementTarget=ExportMenuButton;menu.IsOpen=true;}
- void ExportAs(string format,string mode){if(current is not Session c||c.Blocks.Length==0)return;var dlg=new SaveFileDialog{Filter=ExportFormats.First(f=>f.Extension==format).Filter,FileName=string.Join("_",c.Work.Title.Split(Path.GetInvalidFileNameChars())),AddExtension=true};if(dlg.ShowDialog()!=true)return;try{var ext=Path.GetExtension(dlg.FileName).ToLowerInvariant();if(ext is not (".epub" or ".docx" or ".pdf" or ".html" or ".txt"))throw new InvalidOperationException("Μη υποστηριζόμενη μορφή.");var edition=new Edition(c.Work,c.Blocks,mode);if(edition.Missing>0&&MessageBox.Show($"Η έκδοση περιέχει {edition.Missing} ελλείπουσες ενότητες. Να εξαχθεί ως προσχέδιο;","Εκδοτική κατάσταση",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;if(ext is ".epub" or ".docx" or ".pdf"){if(ext==".epub")EpubEdition.Write(repo,edition,dlg.FileName);else if(ext==".pdf"){if(MessageBox.Show("Δοκιμαστικό PDF με εικόνες 300 dpi, ενεργά περιεχόμενα και στρώμα Unicode από τις σελίδες. Η αναζήτηση και η επιλογή κειμένου χρειάζονται ακόμη επαλήθευση στα Windows. Συνέχεια;","PDF Α5",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;if(!new PdfExportDialog(this,repo,edition,dlg.FileName).Run()){Status.Text="Η εξαγωγή ακυρώθηκε.";return;}}else {bool facing=false;if(edition.Pair){var choice=MessageBox.Show("Ναι: επεξεργάσιμο Word με ζυγές/μονές ενότητες ανά ομάδα. Η ακριβής αντιστοίχιση φυσικών σελίδων απαιτεί έλεγχο στο Word. Όχι: παράλληλες στήλες. Ακύρωση: καμία εξαγωγή.","Διάταξη δίγλωσσου Word",MessageBoxButton.YesNoCancel);if(choice==MessageBoxResult.Cancel)return;facing=choice==MessageBoxResult.Yes;}WordEdition.Write(repo,edition,dlg.FileName,facing);}}else ExportDraft.Write(repo,c.Work,c.Blocks,mode,dlg.FileName);Status.Text="Αποθηκεύτηκε εξαγωγή ανάγνωσης. Εκκρεμεί πιστοποίηση έκδοσης.";}catch(Exception ex){Status.Text=ex.Message;}}
+ void ExportAs(string format,string mode){if(current is not Session c||c.Blocks.Length==0)return;var dlg=new SaveFileDialog{Filter=ExportFormats.First(f=>f.Extension==format).Filter,FileName=string.Join("_",c.Work.Title.Split(Path.GetInvalidFileNameChars())),DefaultExt="."+format.TrimStart('.'),AddExtension=true,OverwritePrompt=true};if(dlg.ShowDialog()!=true)return;try{var ext=Path.GetExtension(dlg.FileName).ToLowerInvariant();if(ext!="."+format.TrimStart('.').ToLowerInvariant())throw new InvalidOperationException("Η επέκταση αρχείου πρέπει να αντιστοιχεί στην επιλεγμένη μορφή εξαγωγής.");if(ext is not (".epub" or ".docx" or ".pdf" or ".html" or ".txt"))throw new InvalidOperationException("Μη υποστηριζόμενη μορφή.");var edition=new Edition(c.Work,c.Blocks,mode);if(edition.Missing>0&&MessageBox.Show($"Η έκδοση περιέχει {edition.Missing} ελλείπουσες ενότητες. Να εξαχθεί ως προσχέδιο;","Εκδοτική κατάσταση",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;if(ext is ".epub" or ".docx" or ".pdf"){if(ext==".epub")EpubEdition.Write(repo,edition,dlg.FileName);else if(ext==".pdf"){if(MessageBox.Show("Δοκιμαστικό PDF με εικόνες 300 dpi, ενεργά περιεχόμενα και στρώμα Unicode από τις σελίδες. Η αναζήτηση και η επιλογή κειμένου χρειάζονται ακόμη επαλήθευση στα Windows. Συνέχεια;","PDF Α5",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;if(!new PdfExportDialog(this,repo,edition,dlg.FileName).Run()){Status.Text="Η εξαγωγή ακυρώθηκε.";return;}}else {bool facing=false;if(edition.Pair){var choice=MessageBox.Show("Ναι: επεξεργάσιμο Word με ζυγές/μονές ενότητες ανά ομάδα. Η ακριβής αντιστοίχιση φυσικών σελίδων απαιτεί έλεγχο στο Word. Όχι: παράλληλες στήλες. Ακύρωση: καμία εξαγωγή.","Διάταξη δίγλωσσου Word",MessageBoxButton.YesNoCancel);if(choice==MessageBoxResult.Cancel)return;facing=choice==MessageBoxResult.Yes;}WordEdition.Write(repo,edition,dlg.FileName,facing);}}else ExportDraft.Write(repo,c.Work,c.Blocks,mode,dlg.FileName);Status.Text="Αποθηκεύτηκε εξαγωγή ανάγνωσης. Εκκρεμεί πιστοποίηση έκδοσης.";}catch(Exception ex){Status.Text=ex.Message;}}
  internal void VerifyReader()
  {
   var w=repo.Works.First(x=>x.Id=="cases/blue");Search.Text=w.Title;RefreshLibrary();if(!filtered.Any(x=>x.Id==w.Id))throw new InvalidOperationException("Catalogue search failed");Search.Clear();RefreshLibrary();
