@@ -538,14 +538,20 @@ public partial class MainWindow : Window
   new("Αστυνομική λογοτεχνία","Αγγλόφωνη λογοτεχνία","https://www.english-heritage.org.uk/visit/blue-plaques/arthur-conan-doyle/",["Arthur Conan Doyle","Sir Arthur Conan Doyle","Doyle, Arthur Conan","Άρθουρ Κόναν Ντόιλ","Αρθούρος Κόναν Ντόιλ","Άρθουρ Κόναν Ντόυλ","Arthur Ignatius Conan Doyle"],"Συγγραφική δραστηριότητα / είδος"),
   new("Αστυνομική λογοτεχνία","Γαλλική λογοτεχνία","https://www.larousse.fr/encyclopedie/personnage/Maurice_Leblanc/129165",["Maurice Leblanc","Leblanc, Maurice","Μωρίς Λεμπλάν","Μορίς Λεμπλάν","Μωρίς Λεμπλάνκ"],"Συγγραφική δραστηριότητα / είδος"),
   new("Αστυνομική λογοτεχνία","Αγγλόφωνη λογοτεχνία","https://www.rlf.org.uk/estate/gilbert-keith-g-k-chesterton/",["G. K. Chesterton","G.K. Chesterton","Gilbert Keith Chesterton","Chesterton, G. K.","Γκίλμπερτ Κιθ Τσέστερτον","Γ. Κ. Τσέστερτον"],"Συγγραφική δραστηριότητα / είδος"),
-  new("Επιστημονική φαντασία","Αγγλόφωνη λογοτεχνία","https://www.penguinrandomhouse.com/authors/2140115/h-g-wells/",["H. G. Wells","H.G. Wells","Herbert George Wells","Wells, H. G.","Χέρμπερτ Τζορτζ Γουέλς","Χ. Τζ. Γουέλς","Χ. Γ. Γουέλς"],"Συγγραφική δραστηριότητα / είδος")
+  new("Επιστημονική φαντασία","Αγγλόφωνη λογοτεχνία","https://www.penguinrandomhouse.com/authors/2140115/h-g-wells/",["H. G. Wells","H.G. Wells","Herbert George Wells","Wells, H. G.","Χέρμπερτ Τζορτζ Γουέλς","Χ. Τζ. Γουέλς","Χ. Γ. Γουέλς"],"Συγγραφική δραστηριότητα / είδος"),
+  new("Επιστημονική φαντασία και περιπέτεια","Γαλλική λογοτεχνία","https://www.mopop.org/sffhof/jules-verne",["Jules Verne","Verne, Jules","Ιούλιος Βερν","Ιούλιος Βερνέ","Ιούλιος Βέρνη","Ιούλιος Βέρν"],"Συγγραφική δραστηριότητα / είδος"),
+  new("Ιστορικό μυθιστόρημα και θέατρο","Γαλλική λογοτεχνία","https://jacksonbibliography.library.utoronto.ca/author/details/dumas-alexander/4387",["Alexandre Dumas","Alexandre Dumas père","Dumas, Alexandre","Alexandre Davy de la Pailleterie","Αλέξανδρος Δουμάς","Αλέξανδρος Δουμάς (πατήρ)","Αλέξανδρος Δουμάς (πατέρας)"],"Συγγραφική δραστηριότητα / είδος")
  ];
+ // Exact normalized aliases only: do not infer identity from a surname or fuzzy match.
+ static string AuthorAliasKey15(string author)=>string.Join(" ",LibraryRepository.Fold(author).Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries));
+ static readonly ILookup<string,LiteraryContext15> AuthorAliases15=LiteraryContexts15.SelectMany(c=>c.Names.Select(n=>(Key:AuthorAliasKey15(n),Context:c))).ToLookup(x=>x.Key,x=>x.Context,StringComparer.Ordinal);
  static LiteraryContext15? ContextFor15(string author)
  {
-  var key=LibraryRepository.Fold(author).Trim();
-  var matches=LiteraryContexts15.Where(c=>c.Names.Any(n=>LibraryRepository.Fold(n).Trim()==key)).Take(2).ToArray();
+  var matches=AuthorAliases15[AuthorAliasKey15(author)].Distinct().Take(2).ToArray();
   return matches.Length==1?matches[0]:null;
  }
+ static string AuthorGroup15(string author)=>ContextFor15(author) is { } known?"known:"+known.Names[0]:"unknown:"+author;
+ static string AuthorSearch15(string author)=>ContextFor15(author) is { } known?author+" "+string.Join(" ",known.Names):author;
  sealed record LiteraryPlace15(string Name,double Lat,double Lon,string Source);
  static readonly Dictionary<string,LiteraryPlace15> Birthplaces15=new(StringComparer.Ordinal){
   ["Victor Hugo"]=new("Μπεζανσόν",47.24,6.02,"https://maisonvictorhugo.besancon.fr/en/maison-victor-hugo-2/"),
@@ -561,7 +567,9 @@ public partial class MainWindow : Window
   ["Arthur Conan Doyle"]=new("Εδιμβούργο",55.95,-3.19,"https://www.english-heritage.org.uk/visit/blue-plaques/arthur-conan-doyle/"),
   ["Maurice Leblanc"]=new("Ρουέν",49.44,1.10,"https://catalogue.bnf.fr/ark%3A/12148/cb11911878f"),
   ["G. K. Chesterton"]=new("Κένσινγκτον (Λονδίνο)",51.50,-.19,"https://www.rlf.org.uk/estate/gilbert-keith-g-k-chesterton/"),
-  ["H. G. Wells"]=new("Μπρόμλεϊ",51.40,.02,"https://www.penguinrandomhouse.com/authors/2140115/h-g-wells/")
+  ["H. G. Wells"]=new("Μπρόμλεϊ",51.40,.02,"https://www.penguinrandomhouse.com/authors/2140115/h-g-wells/"),
+  ["Jules Verne"]=new("Νάντη",47.22,-1.55,"https://www.mopop.org/sffhof/jules-verne"),
+  ["Alexandre Dumas"]=new("Βιλέ-Κοτερέ",49.25,3.09,"https://jacksonbibliography.library.utoronto.ca/author/details/dumas-alexander/4387")
  };
  sealed record GeoAuthor15(string Author,LiteraryPlace15? Place,Work[] Works)
  {
@@ -576,12 +584,13 @@ public partial class MainWindow : Window
   var filter=new TextBox{MaxLength=120,Margin=new Thickness(0,8,0,6),ToolTip="Συγγραφέας ή τόπος γέννησης"};top.Children.Add(filter);
   System.Windows.Automation.AutomationProperties.SetName(filter,"Αναζήτηση συγγραφέα ή τόπου");
   var status=new TextBlock{TextWrapping=TextWrapping.Wrap};top.Children.Add(status);
-  var authors=repo.Works.GroupBy(w=>w.Author,StringComparer.Ordinal).ToArray();
+  var authors=repo.Works.GroupBy(w=>AuthorGroup15(w.Author),StringComparer.Ordinal).ToArray();
   var rows=authors.Select(g=>{
-   var context=ContextFor15(g.Key);
+   var display=g.First().Author;
+   var context=ContextFor15(display);
    LiteraryPlace15? place=context!=null&&Birthplaces15.TryGetValue(context.Names[0],out var known)?known:null;
-   return new GeoAuthor15(g.Key,place,g.ToArray());
-  }).ToArray();
+   return new GeoAuthor15(display,place,g.ToArray());
+  }).OrderBy(r=>r.Author,StringComparer.CurrentCulture).ToArray();
   int knownCount=rows.Count(r=>r.Place!=null);
   var coverage=new ComboBox{ItemsSource=new[]{"Τεκμηριωμένοι τόποι","Όλοι οι συγγραφείς","Χωρίς τεκμηριωμένο τόπο"},SelectedIndex=0,Margin=new Thickness(0,0,0,6)};
   System.Windows.Automation.AutomationProperties.SetName(coverage,"Κάλυψη γεωγραφικού άτλαντα");top.Children.Insert(top.Children.IndexOf(status),coverage);
@@ -601,7 +610,7 @@ public partial class MainWindow : Window
   void Refresh()
   {
    var words=LibraryRepository.Fold(filter.Text).Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries);
-   var shown=rows.Where(r=>(coverage.SelectedIndex==1||(coverage.SelectedIndex==2?r.Place==null:r.Place!=null))&&words.All(q=>LibraryRepository.Fold(r.Caption).Contains(q,StringComparison.Ordinal))).ToArray();
+   var shown=rows.Where(r=>(coverage.SelectedIndex==1||(coverage.SelectedIndex==2?r.Place==null:r.Place!=null))&&words.All(q=>LibraryRepository.Fold(r.Caption+" "+AuthorSearch15(r.Author)).Contains(q,StringComparison.Ordinal))).ToArray();
    list.ItemsSource=shown;atlas.Update(shown.Where(r=>r.Place!=null).Select(r=>new Views.App15Atlas<GeoAuthor15>.Point(r,r.Caption,r.Place!.Lat,r.Place.Lon)));
    status.Text=$"{shown.Length:N0} αποτελέσματα · {knownCount:N0}/{authors.Length:N0} συγγραφείς με τόπο γέννησης · {authors.Length-knownCount:N0} χωρίς τεκμηρίωση.";
   }
@@ -625,7 +634,7 @@ public partial class MainWindow : Window
   var dlg=new Window{Owner=this,Title="Λογοτεχνικά ρεύματα και γεωγραφικές παραδόσεις",Width=950,Height=640,MinWidth=520,MinHeight=350,WindowStartupLocation=WindowStartupLocation.CenterOwner};
   dlg.SetResourceReference(BackgroundProperty,"Shell");dlg.SetResourceReference(ForegroundProperty,"Ink");
   var root=new DockPanel{Margin=new Thickness(12)};var top=new StackPanel();DockPanel.SetDock(top,Dock.Top);root.Children.Add(top);
-  top.Children.Add(new TextBlock{Text="Αρχικές βιβλιογραφικές συσχετίσεις σε επίπεδο συγγραφέα, όχι ταξινόμηση κάθε έργου ούτε τόπος γέννησης ή πλοκής. Οι μη τεκμηριωμένες εγγραφές παραμένουν άγνωστες.",TextWrapping=TextWrapping.Wrap});
+  top.Children.Add(new TextBlock{Text="Τεκμηριωμένες βιβλιογραφικές συσχετίσεις σε επίπεδο συγγραφέα, όχι ταξινόμηση κάθε έργου ούτε τόπος γέννησης ή πλοκής. Οι μη τεκμηριωμένες εγγραφές παραμένουν άγνωστες.",TextWrapping=TextWrapping.Wrap});
   var all=repo.Works.Select(w=>new ContextWork15(w,ContextFor15(w.Author))).ToArray();
   var filter=new TextBox{MaxLength=120,Margin=new Thickness(0,8,0,8),ToolTip="Τίτλος, συγγραφέας, ρεύμα, παράδοση"};
   System.Windows.Automation.AutomationProperties.SetName(filter,"Αναζήτηση λογοτεχνικού πλαισίου");top.Children.Add(filter);
@@ -645,7 +654,7 @@ public partial class MainWindow : Window
    string selected=category.SelectedItem as string??"";
    var words=LibraryRepository.Fold(filter.Text).Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries);
    var shown=all.Where(r=>(category.SelectedIndex<=0||(selected=="Χωρίς τεκμηρίωση"?r.Context==null:r.Context?.Movement==selected||r.Context?.Region==selected))&&
-      words.All(q=>LibraryRepository.Fold(r.Caption+" "+r.Context?.Movement+" "+r.Context?.Region).Contains(q,StringComparison.Ordinal))).ToArray();
+      words.All(q=>LibraryRepository.Fold(r.Caption+" "+AuthorSearch15(r.Work.Author)+" "+r.Context?.Movement+" "+r.Context?.Region).Contains(q,StringComparison.Ordinal))).ToArray();
    list.ItemsSource=shown;
    status.Text=$"{shown.Length:N0} έργα · {all.Count(r=>r.Context!=null):N0}/{all.Length:N0} έργα με τεκμηριωμένο πλαίσιο συγγραφέα";
    detail.Text="";source.Clear();
