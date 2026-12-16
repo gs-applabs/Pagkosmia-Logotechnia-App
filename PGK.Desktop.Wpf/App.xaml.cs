@@ -75,7 +75,7 @@ public partial class App : Application
    var presentation=StartupPresentation15.Load();
    if(presentation.IntroAtStartup&&StartupPresentation15.IntroAvailable)
    {
-    try{new InstallerIntro(presentation.IntroLanguage).ShowDialog();}catch(Exception){}
+    try{new InstallerIntro(presentation.IntroLanguage,startMuted:presentation.IntroMuted).ShowDialog();}catch(Exception){}
    }
    var splash=StartupPresentation15.ShowSplash(presentation);
    try{
