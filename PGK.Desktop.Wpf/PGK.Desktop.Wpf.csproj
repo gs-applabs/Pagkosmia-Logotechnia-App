@@ -51,6 +51,9 @@
   <ItemGroup>
     <Reference Include="$(OpsisWpfDll)"><HintPath>$(OpsisWpfDll)</HintPath><Private>true</Private></Reference>
   </ItemGroup>
+  <!-- WPF has its own ABI. The 0.7.0 WinForms product is not a WPF substitute.
+       Claude can admit a future exact WPF candidate through the existing CI-only path;
+       the production pin must not be changed before independent acceptance. -->
   <Target Name="RequireOpsisWpf061" BeforeTargets="ResolveReferences">
     <Error Condition="!Exists('$(OpsisWpfDll)')" Text="Supply the certified .NET 11 Opsis.UI.Wpf 0.6.1 DLL using -p:OpsisWpfDll=path. No WinForms or .NET 10 DLL substitution." />
     <GetFileHash Files="$(OpsisWpfDll)" Algorithm="SHA256"><Output TaskParameter="Hash" PropertyName="_OpsisWpfActualHash"/></GetFileHash>
@@ -60,12 +63,14 @@
     <Error Condition="'$(OpsisWpfCertification)' != 'true' And '$(_OpsisWpfActualHash)' != '7DBA792BC8721780EF1F405CE485A4E7798D7AE316D3DFBFE58B5049A9C086AB'" Text="WPF binary differs from the pinned 0.6.1 package." />
     <Error Condition="'$(OpsisWpfCertification)' == 'true' And '$(_OpsisWpfActualHash)' != '$(OpsisWpfExpectedSha256)'" Text="WPF binary differs from the verified CI candidate." />
     <GetAssemblyIdentity AssemblyFiles="$(OpsisWpfDll)"><Output TaskParameter="Assemblies" ItemName="_OpsisWpfIdentity"/></GetAssemblyIdentity>
-    <Error Condition="'%(_OpsisWpfIdentity.Name)' != 'Opsis.UI.Wpf' Or '%(_OpsisWpfIdentity.Version)' != '0.6.1.0'" Text="Wrong WPF assembly identity." />
+    <Error Condition="'%(_OpsisWpfIdentity.Name)' != 'Opsis.UI.Wpf' Or '%(_OpsisWpfIdentity.Version)' != '0.6.1.0'" Text="Wrong WPF assembly identity. Product version and WPF ABI are separate; no WinForms DLL substitution." />
   </Target>
   <Target Name="VerifyDeployedOpsisWpf" AfterTargets="Build" Condition="'$(DesignTimeBuild)' != 'true'">
     <Error Condition="!Exists('$(TargetDir)Opsis.UI.Wpf.dll')" Text="Missing deployed shared WPF library." />
     <GetFileHash Files="$(TargetDir)Opsis.UI.Wpf.dll" Algorithm="SHA256"><Output TaskParameter="Hash" PropertyName="_OpsisWpfDeployedHash"/></GetFileHash>
     <Error Condition="'$(_OpsisWpfDeployedHash)' != '$(_OpsisWpfActualHash)'" Text="Deployed shared WPF library differs from the verified reference." />
+    <GetAssemblyIdentity AssemblyFiles="$(TargetDir)Opsis.UI.Wpf.dll"><Output TaskParameter="Assemblies" ItemName="_OpsisWpfDeployedIdentity"/></GetAssemblyIdentity>
+    <Error Condition="'%(_OpsisWpfDeployedIdentity.Name)' != 'Opsis.UI.Wpf' Or '%(_OpsisWpfDeployedIdentity.Version)' != '0.6.1.0'" Text="Deployed WPF ABI differs from the admitted identity." />
   </Target>
   <Target Name="RejectUnpromotedWpfCandidatePublish" BeforeTargets="PrepareForPublish" Condition="'$(OpsisWpfCertification)' == 'true'">
     <Error Text="Candidate certification builds cannot be published. Promote the verified DLL and update the production pin first." />
