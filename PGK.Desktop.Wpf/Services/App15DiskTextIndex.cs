@@ -15,7 +15,25 @@ internal sealed class App15DiskTextIndex
     static readonly object Gate=new();
     readonly string root;
     internal App15DiskTextIndex(string root)=>this.root=root;
-    string FileFor(string key)=>Path.Combine(root,Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes("index-v1\n"+key)))+".idx");
+    string FileFor(string key)=>Path.Combine(root,Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes("index-v2\n"+key)))+".idx");
+    // Bind integrity to the exact cache key as well as payload. A renamed or
+    // misplaced valid entry must not masquerade as another corpus revision.
+    static byte[] EntryDigest(string key,byte[] payload)
+    {
+        using var hash=IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
+        var keyBytes=Encoding.UTF8.GetBytes(key);
+        hash.AppendData(BitConverter.GetBytes(keyBytes.Length));hash.AppendData(keyBytes);hash.AppendData(payload);
+        return hash.GetHashAndReset();
+    }
+    static bool IsLinked(string path)
+    {
+        for(string? current=Path.GetFullPath(path);current!=null;current=Path.GetDirectoryName(current))
+        {
+            try{if((File.GetAttributes(current)&FileAttributes.ReparsePoint)!=0)return true;}
+            catch(FileNotFoundException){}catch(DirectoryNotFoundException){}
+        }
+        return false;
+    }
     internal T? Read<T>(string key) where T:class
     {
         lock(Gate)
@@ -23,6 +41,7 @@ internal sealed class App15DiskTextIndex
             try
             {
                 string path=FileFor(key);
+                if(IsLinked(path))return null;
                 byte[] digest=new byte[32],payload;
                 using(var input=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read))
                 {
@@ -30,7 +49,7 @@ internal sealed class App15DiskTextIndex
                     input.ReadExactly(digest);
                     payload=new byte[(int)input.Length-32];input.ReadExactly(payload);
                 }
-                if(!CryptographicOperations.FixedTimeEquals(digest,SHA256.HashData(payload)))return null;
+                if(!CryptographicOperations.FixedTimeEquals(digest,EntryDigest(key,payload)))return null;
                 var value=JsonSerializer.Deserialize<T>(payload);
                 try{File.SetLastWriteTimeUtc(path,DateTime.UtcNow);}catch(IOException){}catch(UnauthorizedAccessException){}
                 return value;
@@ -45,13 +64,16 @@ internal sealed class App15DiskTextIndex
             string? temp=null;
             try
             {
+                if(IsLinked(root))return;
                 Directory.CreateDirectory(root);
+                if(IsLinked(root))return;
                 var payload=JsonSerializer.SerializeToUtf8Bytes(value);
                 if(payload.Length>MaxEntryBytes)return;
                 string path=FileFor(key);
+                if(IsLinked(path))return;
                 temp=path+"."+Guid.NewGuid().ToString("N")+".tmp";
                 using(var output=new FileStream(temp,FileMode.CreateNew,FileAccess.Write,FileShare.None))
-                {output.Write(SHA256.HashData(payload));output.Write(payload);output.Flush(true);}
+                {output.Write(EntryDigest(key,payload));output.Write(payload);output.Flush(true);}
                 File.Move(temp,path,true);temp=null;
                 var files=new DirectoryInfo(root).EnumerateFiles("*.idx").Where(f=>IsOwnedIndex(f.Name)&&(f.Attributes&FileAttributes.ReparsePoint)==0).OrderBy(f=>f.LastWriteTimeUtc).ToArray();
                 long bytes=files.Sum(f=>f.Length);int count=files.Length;
