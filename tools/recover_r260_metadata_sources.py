@@ -9,7 +9,6 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-import shutil
 import subprocess
 import tempfile
 import zipfile
@@ -84,7 +83,8 @@ def recover(sources, output, allow_download=False):
                 if not target.is_file():
                     observations.append({"source": number, "member": name, "status": "missing"})
                     continue
-                require(target.resolve().is_relative_to(path) and not target.is_symlink(),
+                require(target.resolve().is_relative_to(path) and not target.is_symlink()
+                        and not any(p.is_symlink() or p.is_junction() for p in target.parents if p != path and p.is_relative_to(path)),
                         "Linked/outside metadata member")
                 with target.open("rb") as stream:
                     raw = stream.read(MAX_MEMBER_BYTES + 1)
