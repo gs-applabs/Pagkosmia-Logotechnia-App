@@ -4,8 +4,11 @@ namespace PGK.Desktop.Wpf;
 public partial class App : Application
 {
  private FileStream? stateLock;
- protected override void OnExit(ExitEventArgs e){stateLock?.Dispose();base.OnExit(e);}
- private void Start(object sender, StartupEventArgs e)
+ // A named presence marker is shared with the preview installer; the file lease
+ // remains the authoritative per-user profile lock across Windows sessions.
+ private Mutex? installerPresence;
+ protected override void OnExit(ExitEventArgs e){try{stateLock?.Dispose();}finally{installerPresence?.Dispose();base.OnExit(e);}}
+ private async void Start(object sender, StartupEventArgs e)
  {
   // Setup-only intro, before the library and the reader state. A failure never blocks the installation.
   if(e.Args.Length==2 && e.Args[0]=="--installer-intro"){
@@ -18,6 +21,8 @@ public partial class App : Application
     try{var path=Path.Combine(temp,"reader.json");var a=new ReaderState();a.Favorites.Add("test");a.SaveAt(path);a.Theme="Σκοτεινό";a.SaveAt(path);File.WriteAllText(path,"broken");var recovered=ReaderState.LoadAt(path);if(!recovered.Favorites.Contains("test")||recovered.Theme!="Ιβουάρ")throw new InvalidDataException("State recovery failed");recovered.SaveAt(path);if(ReaderState.LoadAt(path).Favorites.Count!=1)throw new InvalidDataException("State persistence failed");}finally{Directory.Delete(temp,true);}Shutdown(0);return;
    }
    if(Smoke.Handles(e.Args)){ShutdownMode=ShutdownMode.OnExplicitShutdown;Shutdown(Smoke.Run(e.Args));return;}
+   if(e.Args.Any(arg=>arg is "--screenshots" or "--verify-reader" or "--verify-performance" or "--verify-corpus" or "--verify-exports"))
+   {
    var repo = new LibraryRepository(Path.Combine(AppContext.BaseDirectory,"Corpus"));
    if(e.Args.Length==2 && e.Args[0]=="--screenshots"){ShutdownMode=ShutdownMode.OnExplicitShutdown;Smoke.Screenshots(repo,Path.GetFullPath(e.Args[1]));Shutdown(0);return;}
    if(e.Args.Contains("--verify-reader")) {
@@ -58,11 +63,14 @@ public partial class App : Application
     EpubEdition.Write(repo,new Edition(figureWork,repo.Read(figureWork),"Νέα ελληνικά"),Path.Combine(dir,"gold-el.epub"));
     Shutdown(0);return;
    }
+   Shutdown(1);return; // malformed diagnostic arguments never enter the interactive profile
+   }
    // Keep a per-user exclusive state lease for the entire interactive session.
    // Smoke tests above use isolated state paths and do not acquire this lease.
    Directory.CreateDirectory(Path.GetDirectoryName(ReaderState.PathName)!);
    try{stateLock=new FileStream(ReaderState.PathName+".session.lock",FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None);}
    catch(IOException){MessageBox.Show("Υπάρχει άλλη ενεργή συνεδρία ή δεν είναι δυνατή η πρόσβαση στις ρυθμίσεις.","Παγκόσμια Λογοτεχνία");Shutdown(1);return;}
+   installerPresence=new Mutex(false,@"Local\GSAppLabs.PGK.Preview15.Running");
    ShutdownMode=ShutdownMode.OnExplicitShutdown;
    var presentation=StartupPresentation15.Load();
    if(presentation.IntroAtStartup&&StartupPresentation15.IntroAvailable)
@@ -70,7 +78,12 @@ public partial class App : Application
     try{new InstallerIntro(presentation.IntroLanguage).ShowDialog();}catch(Exception){}
    }
    var splash=StartupPresentation15.ShowSplash(presentation);
-   try{MainWindow = new MainWindow(repo); MainWindow.Show();}finally{splash?.Close();}
+   try{
+    // The catalogue/overlay loader only reads JSON and builds managed indices.
+    // WPF windows, image decoding and reader controls stay on the dispatcher.
+    var library=await Task.Run(()=>new LibraryRepository(Path.Combine(AppContext.BaseDirectory,"Corpus")));
+    MainWindow = new MainWindow(library); MainWindow.Show();
+   }finally{splash?.Close();}
    ShutdownMode=ShutdownMode.OnMainWindowClose;
   } catch(Exception ex) { if(e.Args.Contains("--screenshots")||e.Args.Contains("--verify-corpus")||e.Args.Contains("--verify-exports")||e.Args.Contains("--verify-state")||e.Args.Contains("--verify-reader")||e.Args.Contains("--verify-performance")) { Console.Error.WriteLine(ex); Shutdown(1); } else { MessageBox.Show(ex.Message,"Παγκόσμια Λογοτεχνία"); Shutdown(1); } }
  }
