@@ -613,7 +613,7 @@ public partial class MainWindow : Window
   new("Ρομαντισμός","Αγγλική λογοτεχνία","https://poets.org/poet/percy-bysshe-shelley",["Percy Bysshe Shelley","Shelley, Percy Bysshe","Πέρσι Μπις Σέλεϊ"]),
   new("Ποίηση και διήγημα","Αμερικανική λογοτεχνία","https://www.poetryfoundation.org/poets/edgar-allan-poe",["Edgar Allan Poe","Poe, Edgar Allan","Έντγκαρ Άλαν Πόε","Έντγκαρ Άλλαν Πόε","Εντγκαρ Αλαν Ποε"],"Συγγραφική δραστηριότητα / είδος"),
   new("Ποίηση","Αμερικανική λογοτεχνία","https://www.poetryfoundation.org/articles/162413/eternity-only-will-answer",["Emily Dickinson","Dickinson, Emily","Έμιλι Ντίκινσον","Έμιλυ Ντίκινσον"],"Συγγραφική δραστηριότητα / είδος"),
-  new("Μοντερνισμός","Γερμανόφωνη λογοτεχνία","https://www.rem.routledge.com/articles/kafka-franz-1883-1924",["Franz Kafka","Kafka, Franz","Φραντς Κάφκα","Φραντς Κάφκα"]),
+  new("Μοντερνισμός","Γερμανόφωνη λογοτεχνία","https://www.rem.routledge.com/articles/kafka-franz-1883-1924",["Franz Kafka","Kafka, Franz","Φραντς Κάφκα"]),
   new("Αστυνομική λογοτεχνία","Αγγλόφωνη λογοτεχνία","https://www.english-heritage.org.uk/visit/blue-plaques/arthur-conan-doyle/",["Arthur Conan Doyle","Sir Arthur Conan Doyle","Doyle, Arthur Conan","Άρθουρ Κόναν Ντόιλ","Αρθούρος Κόναν Ντόιλ","Άρθουρ Κόναν Ντόυλ","Arthur Ignatius Conan Doyle"],"Συγγραφική δραστηριότητα / είδος"),
   new("Αστυνομική λογοτεχνία","Γαλλική λογοτεχνία","https://www.larousse.fr/encyclopedie/personnage/Maurice_Leblanc/129165",["Maurice Leblanc","Leblanc, Maurice","Μωρίς Λεμπλάν","Μορίς Λεμπλάν","Μωρίς Λεμπλάνκ"],"Συγγραφική δραστηριότητα / είδος"),
   new("Αστυνομική λογοτεχνία","Αγγλόφωνη λογοτεχνία","https://www.rlf.org.uk/estate/gilbert-keith-g-k-chesterton/",["G. K. Chesterton","G.K. Chesterton","Gilbert Keith Chesterton","Chesterton, G. K.","Γκίλμπερτ Κιθ Τσέστερτον","Γ. Κ. Τσέστερτον"],"Συγγραφική δραστηριότητα / είδος"),
@@ -653,6 +653,41 @@ public partial class MainWindow : Window
  sealed record ContextWork15(Work Work,LiteraryContext15? Context)
  {
   public string Caption=>$"{Work.Title} — {Work.Author}";
+  public string Genre=>Work.Genre?.Trim()??"";
+  public string Series=>Work.Series?.Trim()??"";
+  public string WorkSource=>Work.Source?.Trim()??"";
+  public string AuthorStatus=>string.IsNullOrWhiteSpace(Work.Author)?"Λείπει όνομα":Context!=null?"Τεκμηριωμένο πλαίσιο":AuthorAliases15[AuthorAliasKey15(Work.Author)].Distinct().Skip(1).Any()?"Αμφίσημη αντιστοίχιση":"Άγνωστη αντιστοίχιση";
+  public bool HasWorkSource=>Uri.TryCreate(WorkSource,UriKind.Absolute,out var uri)&&uri.Scheme==Uri.UriSchemeHttps&&uri.IsDefaultPort&&uri.UserInfo.Length==0;
+ }
+ static string ContextFacet15(string value)=>string.IsNullOrWhiteSpace(value)?"":value.Trim();
+ static string ContextLabel15(string value)=>string.IsNullOrWhiteSpace(value)?"Δεν έχει δηλωθεί":value;
+ static void ExportContextInventory15(string filename,ContextWork15[] rows)
+ {
+  // This is a catalogue provenance inventory, never an editorial or source certification.
+  var authors=rows.GroupBy(r=>AuthorGroup15(r.Work.Author??""),StringComparer.Ordinal)
+    .Select(g=>new{key=g.Key,aliases=g.Select(r=>r.Work.Author??"").Distinct(StringComparer.Ordinal).OrderBy(n=>n,StringComparer.Ordinal).ToArray(),
+       status=g.First().AuthorStatus,workCount=g.Count(),authorSource=g.First().Context?.Source})
+    .OrderBy(a=>a.key,StringComparer.Ordinal).ToArray();
+  var works=rows.OrderBy(r=>r.Work.Id,StringComparer.Ordinal).ThenBy(r=>r.Work.Path,StringComparer.Ordinal)
+    .Select(r=>new{id=r.Work.Id,path=r.Work.Path,title=r.Work.Title,author=r.Work.Author,authorStatus=r.AuthorStatus,
+      movementOrActivity=r.Context?.Movement,relation=r.Context?.Relation,tradition=r.Context?.Region,authorSource=r.Context?.Source,
+      catalogueGenre=r.Genre,catalogueSeries=r.Series,catalogueSource=r.WorkSource,hasHttpsWorkSource=r.HasWorkSource,
+      workClassificationIndependentlyVerified=false}).ToArray();
+  var report=new{schema="pgk-context-inventory-v1",scope="local catalogue only; author associations are not work-level literary classification",
+    independentlyCertified=false,workCount=rows.Length,distinctAuthorGroups=authors.Length,
+    authorContextWorkCount=rows.Count(r=>r.Context!=null),catalogueGenreCount=rows.Count(r=>r.Genre.Length>0),
+    catalogueSeriesCount=rows.Count(r=>r.Series.Length>0),httpsWorkSourceCount=rows.Count(r=>r.HasWorkSource),
+    ambiguousWorkIds=rows.GroupBy(r=>r.Work.Id,StringComparer.Ordinal).Where(g=>g.Count()>1||string.IsNullOrWhiteSpace(g.Key)).Select(g=>g.Key).OrderBy(k=>k,StringComparer.Ordinal).ToArray(),
+    authors,works};
+  var full=Path.GetFullPath(filename);var dir=Path.GetDirectoryName(full)??throw new IOException("Δεν βρέθηκε φάκελος εξαγωγής.");
+  var temp=Path.Combine(dir,".pgk-context-"+Guid.NewGuid().ToString("N")+".tmp");
+  try
+  {
+   using(var stream=new FileStream(temp,FileMode.CreateNew,FileAccess.Write,FileShare.None))
+   {System.Text.Json.JsonSerializer.Serialize(stream,report,new System.Text.Json.JsonSerializerOptions{WriteIndented=true});stream.Flush(true);}
+   File.Move(temp,full,true);
+  }
+  finally{if(File.Exists(temp))File.Delete(temp);}
  }
  void LiteraryContextBrowser15()
  {
@@ -665,11 +700,27 @@ public partial class MainWindow : Window
   System.Windows.Automation.AutomationProperties.SetName(filter,"Αναζήτηση λογοτεχνικού πλαισίου");top.Children.Add(filter);
   var category=new ComboBox{ItemsSource=new[]{"Όλες οι καταχωρίσεις"}.Concat(LiteraryContexts15.Select(c=>c.Movement).Concat(LiteraryContexts15.Select(c=>c.Region)).Distinct().OrderBy(x=>x,StringComparer.CurrentCulture)).Append("Χωρίς τεκμηρίωση").ToArray(),SelectedIndex=0,Margin=new Thickness(0,0,0,6)};
   System.Windows.Automation.AutomationProperties.SetName(category,"Λογοτεχνικό ρεύμα ή παράδοση");top.Children.Add(category);
+  var facets=new WrapPanel{Margin=new Thickness(0,0,0,6)};top.Children.Add(facets);
+  ComboBox Facet(string name,IEnumerable<string> values)
+  {
+   var box=new ComboBox{MinWidth=155,MaxWidth=260,Margin=new Thickness(0,0,8,4)};
+   box.Items.Add(new ComboBoxItem{Content=name+": όλα",Tag=null});
+   foreach(var value in values.Select(ContextFacet15).Distinct(StringComparer.Ordinal).OrderBy(v=>v,StringComparer.CurrentCulture))
+    box.Items.Add(new ComboBoxItem{Content=name+": "+ContextLabel15(value),Tag=value});
+   box.SelectedIndex=0;System.Windows.Automation.AutomationProperties.SetName(box,name);facets.Children.Add(box);return box;
+  }
+  var relation=Facet("Είδος συσχέτισης",all.Select(r=>r.Context?.Relation??""));
+  var genre=Facet("Είδος έργου (κατάλογος)",all.Select(r=>r.Genre));
+  var series=Facet("Σειρά (κατάλογος)",all.Select(r=>r.Series));
+  var authorStatus=Facet("Κατάσταση συγγραφέα",all.Select(r=>r.AuthorStatus));
+  var inventory=new Button{Content="Εξαγωγή απογραφής JSON…",Margin=new Thickness(0,0,0,4)};facets.Children.Add(inventory);
+  inventory.Click+=(_,_)=>{var save=new SaveFileDialog{Filter="JSON (*.json)|*.json",FileName="pgk-context-inventory.json",AddExtension=true,OverwritePrompt=true};if(save.ShowDialog(dlg)!=true)return;try{ExportContextInventory15(save.FileName,all);Status.Text="Η απογραφή λογοτεχνικού πλαισίου αποθηκεύτηκε.";}catch(Exception ex){MessageBox.Show(dlg,ex.Message,"Αποτυχία εξαγωγής",MessageBoxButton.OK,MessageBoxImage.Error);}};
   var status=new TextBlock{TextWrapping=TextWrapping.Wrap};top.Children.Add(status);
   System.Windows.Automation.AutomationProperties.SetLiveSetting(status,System.Windows.Automation.AutomationLiveSetting.Polite);
   var bottom=new StackPanel();DockPanel.SetDock(bottom,Dock.Bottom);root.Children.Add(bottom);
   var detail=new TextBlock{TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,6,0,4)};bottom.Children.Add(detail);
-  var source=new TextBox{IsReadOnly=true,TextWrapping=TextWrapping.Wrap};System.Windows.Automation.AutomationProperties.SetName(source,"Πηγή λογοτεχνικής συσχέτισης");bottom.Children.Add(source);
+  var source=new TextBox{IsReadOnly=true,TextWrapping=TextWrapping.Wrap};System.Windows.Automation.AutomationProperties.SetName(source,"Πηγή λογοτεχνικής συσχέτισης συγγραφέα");bottom.Children.Add(source);
+  var workSource=new TextBox{IsReadOnly=true,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,4,0,0)};System.Windows.Automation.AutomationProperties.SetName(workSource,"Δηλωμένη πηγή έργου στον κατάλογο");bottom.Children.Add(workSource);
   var open=new Button{Content="Στοιχεία έργου",Margin=new Thickness(0,6,0,0)};bottom.Children.Add(open);
   Views.App15IconMotion.SetButtonCaption(open,"Στοιχεία έργου","Book","M12,6 Q8,3 3,5 V19 Q8,17 12,20 Q16,17 21,19 V5 Q16,3 12,6 V20","Accent");
   var list=new ListBox{DisplayMemberPath="Caption",Margin=new Thickness(0,8,0,0)};root.Children.Add(list);dlg.Content=root;
@@ -678,16 +729,29 @@ public partial class MainWindow : Window
   {
    string selected=category.SelectedItem as string??"";
    var words=LibraryRepository.Fold(filter.Text).Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries);
+   bool Matches(ComboBox box,string value)=>box.SelectedIndex<=0||(box.SelectedItem is ComboBoxItem item&&item.Tag is string tag&&string.Equals(tag,ContextFacet15(value),StringComparison.Ordinal));
    var shown=all.Where(r=>(category.SelectedIndex<=0||(selected=="Χωρίς τεκμηρίωση"?r.Context==null:r.Context?.Movement==selected||r.Context?.Region==selected))&&
-      words.All(q=>LibraryRepository.Fold(r.Caption+" "+AuthorSearch15(r.Work.Author)+" "+r.Context?.Movement+" "+r.Context?.Region).Contains(q,StringComparison.Ordinal))).ToArray();
+      Matches(relation,r.Context?.Relation??"")&&Matches(genre,r.Genre)&&Matches(series,r.Series)&&Matches(authorStatus,r.AuthorStatus)&&
+      words.All(q=>LibraryRepository.Fold(r.Caption+" "+AuthorSearch15(r.Work.Author??"")+" "+r.Context?.Movement+" "+r.Context?.Region+" "+r.Genre+" "+r.Series+" "+r.AuthorStatus).Contains(q,StringComparison.Ordinal))).ToArray();
    list.ItemsSource=shown;
-   status.Text=$"{shown.Length:N0} έργα · {all.Count(r=>r.Context!=null):N0}/{all.Length:N0} έργα με τεκμηριωμένο πλαίσιο συγγραφέα";
-   detail.Text="";source.Clear();
+   int groups=all.Select(r=>AuthorGroup15(r.Work.Author??"")).Distinct(StringComparer.Ordinal).Count();
+   int known=all.Where(r=>r.Context!=null).Select(r=>AuthorGroup15(r.Work.Author??"")).Distinct(StringComparer.Ordinal).Count();
+   status.Text=$"{shown.Length:N0}/{all.Length:N0} έργα · {known:N0}/{groups:N0} ομάδες συγγραφέων με πλαίσιο · {all.Count(r=>r.HasWorkSource):N0}/{all.Length:N0} έργα με δηλωμένο σύνδεσμο HTTPS (όχι έλεγχος πηγής)";
+   list.SelectedIndex=-1;open.IsEnabled=false;detail.Text="";source.Clear();workSource.Clear();
   }
   void Go(){if(list.SelectedItem is ContextWork15 row){dlg.Close();WorkDetails15(row.Work);}}
-  list.SelectionChanged+=(_,_)=>{open.IsEnabled=list.SelectedItem is ContextWork15;var c=(list.SelectedItem as ContextWork15)?.Context;detail.Text=c==null?"Δεν υπάρχει τεκμηριωμένη συσχέτιση":c.Relation+": "+c.Movement+" · "+c.Region;source.Text=c?.Source??"";};
+  list.SelectionChanged+=(_,_)=>{
+   var row=list.SelectedItem as ContextWork15;open.IsEnabled=row!=null;
+   if(row==null){detail.Text="";source.Clear();workSource.Clear();return;}
+   var c=row.Context;
+   detail.Text=(c==null?row.AuthorStatus:c.Relation+": "+c.Movement+" · "+c.Region)+
+     "\nΔηλωμένο είδος έργου: "+ContextLabel15(row.Genre)+" · Σειρά: "+ContextLabel15(row.Series);
+   source.Text=c?.Source??"";workSource.Text=row.WorkSource;
+  };
   open.Click+=(_,_)=>Go();list.MouseDoubleClick+=(_,_)=>Go();list.KeyDown+=(_,e)=>{if(e.Key==Key.Enter){Go();e.Handled=true;}};
-  filter.TextChanged+=(_,_)=>Refresh();category.SelectionChanged+=(_,_)=>Refresh();Refresh();dlg.ShowDialog();
+  filter.TextChanged+=(_,_)=>Refresh();category.SelectionChanged+=(_,_)=>Refresh();
+  foreach(var box in new[]{relation,genre,series,authorStatus})box.SelectionChanged+=(_,_)=>Refresh();
+  Refresh();dlg.ShowDialog();
  }
  sealed record TimelineRow15(Work Work){public string Caption=>$"{(Work.Year==0?"Άγνωστο":Work.Year.ToString())} · {Work.Title} — {Work.Author}";}
  void PersonalClick(object s,RoutedEventArgs e)
