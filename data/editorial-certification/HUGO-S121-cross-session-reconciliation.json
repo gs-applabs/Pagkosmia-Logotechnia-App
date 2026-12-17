@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-17",
+  "scope": "Cross-session recovery and duplicate prevention; confirmed staged rows, not canonical production certification.",
+  "repositories": [
+    {
+      "repository": "gs-applabs/Pagkosmia-Logotechnia-App",
+      "branchesScanned": 12
+    },
+    {
+      "repository": "gs-applabs/Pagkosmia-Logotechnia",
+      "branchesScanned": 11
+    }
+  ],
+  "evidence": [
+    {
+      "commit": "93640a0d2fc902eabcaba8f4889d02b2982b7791",
+      "path": "data/editorial-staging/hugo/multi1500-01/README.md",
+      "work": "hugo/miserables-1.json",
+      "firstId": "miserables-1-01052",
+      "lastId": "miserables-1-02551",
+      "rows": 1500,
+      "classification": "existing bilingual"
+    },
+    {
+      "commit": "ca6441479944ed952292ae45708fcd9b05e087fc",
+      "path": "data/editorial-staging/hugo/petit-gervais/gervais.json",
+      "work": "hugo/miserables-1.json",
+      "firstId": "miserables-1-00968",
+      "lastId": "miserables-1-01051",
+      "rows": 84,
+      "classification": "existing bilingual; S120 is rereview, zero new coverage",
+      "preferredPath": "data/editorial-staging/hugo/petit-gervais/S120-reviewed.json",
+      "preferredBlob": "84d2e3648e132addd94e768affab1d5fb997126e"
+    },
+    {
+      "commit": "a19afef6301d82e0d87b72b665edd55b134a2d18",
+      "path": "data/visual-staging/reader-05/review.json",
+      "blob": "c5abb29a33fad729cfd06b6752dadbcaa0b74d9d",
+      "groups": {
+        "hugo/miserables-1.json": [
+          "miserables-1-00946",
+          "miserables-1-00947",
+          "miserables-1-00948",
+          "miserables-1-00949",
+          "miserables-1-00950",
+          "miserables-1-00951",
+          "miserables-1-00952",
+          "miserables-1-00953",
+          "miserables-1-00954",
+          "miserables-1-00955",
+          "miserables-1-00956",
+          "miserables-1-00957",
+          "miserables-1-00958",
+          "miserables-1-00959",
+          "miserables-1-00960",
+          "miserables-1-00961",
+          "miserables-1-00962",
+          "miserables-1-00963",
+          "miserables-1-00964",
+          "miserables-1-00965",
+          "miserables-1-00966",
+          "miserables-1-00967"
+        ],
+        "hugo/miserables-2.json": [
+          "miserables-2-00503",
+          "miserables-2-00504",
+          "miserables-2-00505",
+          "miserables-2-00506",
+          "miserables-2-00507",
+          "miserables-2-00508",
+          "miserables-2-00509",
+          "miserables-2-00510"
+        ],
+        "lupin/dents.json": [
+          "chapter-02-229",
+          "chapter-03-098",
+          "chapter-03-336"
+        ]
+      },
+      "rows": 33,
+      "classification": "existing bilingual staged; preserve exactly by work and ID"
+    }
+  ],
+  "hugo": {
+    "uniqueRows": 1614,
+    "works": [
+      {
+        "work": "hugo/miserables-1.json",
+        "firstId": "miserables-1-00946",
+        "lastId": "miserables-1-02551",
+        "uniqueRows": 1606,
+        "changedAgainstR260": 1537,
+        "retainedAgainstR260": 69,
+        "unverifiedOpeningThrough": "miserables-1-00945",
+        "tailStatus": "not verified"
+      },
+      {
+        "work": "hugo/miserables-2.json",
+        "firstId": "miserables-2-00503",
+        "lastId": "miserables-2-00510",
+        "uniqueRows": 8,
+        "changedAgainstR260": 8,
+        "retainedAgainstR260": 0
+      }
+    ],
+    "other11Works": "No additional identifiable editorial ranges found in retrieved chats or scanned named paths; not a claim that no work exists."
+  },
+  "leblancReaderRows": {
+    "work": "lupin/dents.json",
+    "ids": [
+      "chapter-02-229",
+      "chapter-03-098",
+      "chapter-03-336"
+    ],
+    "classification": "prior staging, reconcile against existing Dents ledger before any new count"
+  },
+  "rules": [
+    "Before each pass reconcile accessible related conversation evidence, current main and active branches, editorial and visual-staging JSON and historical ledger.",
+    "Key by work + stable ID, compare hashes and use latest verified version without overwriting newer edits.",
+    "Do not equate previous proposals or rereview with newly covered rows; no canonical credit without production replay.",
+    "No blanket assertion that every conversation or archive has been retrieved; unknown ranges remain unverified."
+  ],
+  "newEditorialRows": 0,
+  "canonicalCredit": 0,
+  "productionIntegrated": false
+}
