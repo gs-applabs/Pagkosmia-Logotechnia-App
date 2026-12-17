@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S126",
+        "id": "HUGO-S127",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Continue Fantine Book II chapters VI onward, check chapter XII existing Reader05 span and avoid chapter XIII Petit-Gervais; preserve prior exact staged IDs 00946–02551. Align source candidates against existing Greek before claiming new editorial coverage.",
+        "next": "Book I and II now have candidate or previously staged text across all chapters. Preserve Book II chapter XII ending and XIII and Book III onward staged span 01052–02551. Determine Fantine end from exact source corpus and align 1010 witness candidates to stable IDs before advancing to Cosette; avoid repeat translation.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 283,
+        "newSourceBasedTranslationCandidates": 210,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 800,
+        "cumulativeSourceBasedTranslationCandidates": 1010,
         "candidateChapters": [
           1,
           2,
@@ -1981,14 +1981,141 @@
                 156
               ]
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/fantine-fall/S127-book-02-chapter-06.json",
+            "blob": "bb1c28da494808b3258dab542829ee7e03261442",
+            "book": 2,
+            "chapter": 6,
+            "rows": 32,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                155,
+                162
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_1/Livre_2/06&oldid=7060292",
+              "lines": [
+                123,
+                156
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/fantine-fall/S127-book-02-chapter-07.json",
+            "blob": "64b1a36778db72ed7303918cbe70916268ae9d54",
+            "book": 2,
+            "chapter": 7,
+            "rows": 55,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                163,
+                174
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_1/Livre_2/07&oldid=7060293",
+              "lines": [
+                123,
+                188
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/fantine-fall/S127-book-02-chapter-08.json",
+            "blob": "d4e7e6d3f2443cfc95368317f38170f6cab7674c",
+            "book": 2,
+            "chapter": 8,
+            "rows": 23,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                175,
+                178
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_1/Livre_2/08&oldid=7060294",
+              "lines": [
+                123,
+                156
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/fantine-fall/S127-book-02-chapter-09.json",
+            "blob": "8a598be9bcf0f911ac6467338bd1242ac394300a",
+            "book": 2,
+            "chapter": 9,
+            "rows": 9,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_1/Livre_2/09&oldid=7060295",
+              "lines": [
+                123,
+                134
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/fantine-fall/S127-book-02-chapter-10.json",
+            "blob": "44612b7332c7f1eb108d37b2ee363525e0412b96",
+            "book": 2,
+            "chapter": 10,
+            "rows": 21,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_1/Livre_2/10",
+              "lines": [
+                123,
+                146
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/fantine-fall/S127-book-02-chapter-11.json",
+            "blob": "b6650242c397ac901c2d3adbf070717523043d2a",
+            "book": 2,
+            "chapter": 11,
+            "rows": 34,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                189,
+                194
+              ],
+              "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_1/Livre_2/11",
+              "lines": [
+                123,
+                166
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/fantine-fall/S127-book-02-chapter-12.json",
+            "blob": "38d1dda97c6fa6c2c2bbd9666ed7c2b7515253f1",
+            "book": 2,
+            "chapter": 12,
+            "rows": 36,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                195,
+                200
+              ],
+              "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_1/Livre_2/12",
+              "lines": [
+                123,
+                184
+              ]
+            }
           }
         ],
         "newCandidateCommits": [
-          "61cc236672b643978799a0476813ae5795ac2d52",
-          "abda17217f4ed9966a7cbab8a54b416e318fea04",
-          "490bed1128e1240a5758fa284f50b147e464a514",
-          "f24b70412ba47a98ae4add723075b0ae15ea4bfa",
-          "83f9cb4aad166faa8614d5905833ff7165beab2a"
+          "91364f090c6e1ce817cff988eee6abd3ae882695",
+          "29c3a8d3cc3c2d35066f1e745362e82d0bf1bae1",
+          "b2964ee130f28f12c1132476eb98927ffe515583",
+          "08812ec7e25b3d185c4c9e12d1b4dfcba7f550ff",
+          "ae04ce325314abc4db20d889cf8610bacb1fe863",
+          "2706c0835d92d866f28e685e128fb4de07df7550",
+          "ceac0d15719f30d8a7dce880e3929411dd44d278"
         ],
         "bookOneCandidateChaptersComplete": 14,
         "bookOneCanonicalAlignmentComplete": false,
@@ -1997,12 +2124,29 @@
           2,
           3,
           4,
-          5
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
         ],
-        "bookTwoCandidateRows": 283,
+        "bookTwoCandidateRows": 493,
         "bookTwoPreviouslyStagedChapters": [
           13
-        ]
+        ],
+        "bookTwoMixedChapterCoverage": {
+          "chapter": 12,
+          "newWitnessRows": 36,
+          "existingBilingualRows": 22,
+          "firstExistingId": "miserables-1-00946",
+          "lastExistingId": "miserables-1-00967",
+          "sourceBoundary": 186
+        },
+        "bookTwoChaptersWithCandidateOrStagedText": 13,
+        "bookTwoCanonicalAlignmentComplete": false
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
