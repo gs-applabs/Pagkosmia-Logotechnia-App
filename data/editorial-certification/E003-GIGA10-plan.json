@@ -1299,21 +1299,22 @@
     "aiguille": {
       "work": "lupin/aiguille.json",
       "expectedHistoricalRows": 2406,
-      "reviewedHistoricalRows": 864,
-      "remainingHistoricalRows": 1542,
-      "changedHistoricalRows": 257,
+      "reviewedHistoricalRows": 1105,
+      "remainingHistoricalRows": 1301,
+      "changedHistoricalRows": 353,
       "completedChapters": [
         1,
         2,
-        3
+        3,
+        4
       ],
       "expectedChapters": 10,
-      "sourceRangeThrough": "chapter-03-292",
-      "nextId": "chapter-04",
-      "latestPass": "E003-S110",
-      "latestReviewedRows": 293,
-      "latestChangedRows": 99,
-      "verifiedUniqueIds": 864,
+      "sourceRangeThrough": "chapter-04-240",
+      "nextId": "chapter-05",
+      "latestPass": "E003-S111",
+      "latestReviewedRows": 241,
+      "latestChangedRows": 96,
+      "verifiedUniqueIds": 1105,
       "duplicateIds": 0,
       "latestRecordedSourceHashesMatch": true,
       "latestCanonicalSourceHashesRecomputed": false,
@@ -1369,20 +1370,30 @@
           "revision": "R120",
           "rows": 84,
           "changed": 37
+        },
+        {
+          "path": "data/corpus-recovery/R376/lupin/aiguille/S111-R120-IV-corrected-text.json",
+          "blob": "a2dc77bf2978226c2c10c6779e0763b2a3ba5c04",
+          "revision": "R120",
+          "rows": 171,
+          "changed": 61
+        },
+        {
+          "path": "data/corpus-recovery/R376/lupin/aiguille/S111-R121-IV-corrected-text.json",
+          "blob": "758f1b8e98af3a88eb2eefbbdf5b70e856f6125d",
+          "revision": "R121",
+          "rows": 70,
+          "changed": 35
         }
       ],
       "nextHistoricalSources": [
         {
-          "revision": "R120",
-          "path": "history/legacy-release-snapshots/by-blob/e15019e81d96d8c69da63acfea9bbae7e6f87d6a/R120.json",
-          "startId": "chapter-04"
-        },
-        {
           "revision": "R121",
-          "path": "history/legacy-release-snapshots/by-blob/4766cf4bf2efca366450d0e86be08479f4199025/R121.json"
+          "path": "history/legacy-release-snapshots/by-blob/4766cf4bf2efca366450d0e86be08479f4199025/R121.json",
+          "startId": "chapter-05"
         }
       ],
-      "nextWitness": "https://fr.wikisource.org/wiki/L%E2%80%99Aiguille_creuse/IV",
+      "nextWitness": "https://fr.wikisource.org/wiki/L%E2%80%99Aiguille_creuse/V",
       "commits": [
         "6d46973fa60c149a4346d8b25ea64d06f1c9eba1",
         "09003ef77a12eb7b386900e03ae222fdd0370756",
@@ -1390,9 +1401,11 @@
         "372722331fa59c08b5df3924cd7515917bd41948",
         "4f801fa6334e91faca54b29031c55a0243a30f75",
         "9cc4d55550f9e743b2bd62967595c12d467a270f",
-        "8b9b2926f3e3b3cafac9a1c52f14b869d7e79785"
+        "8b9b2926f3e3b3cafac9a1c52f14b869d7e79785",
+        "034d16a01df3f23978aa753ef60bd1b3a4fd4ce0",
+        "64a504b8755cf5dfc83007ccc88607fb0ff3564b"
       ],
-      "qualification": "Chapters I–III historical-witness editorial review; exact canonical hashes not recomputed and no production replay. Chapter II diagram not checked for integration. Chapter III stored cipher unchanged; typography still to be compared with scan.",
+      "qualification": "Chapters I–IV historical-witness editorial review; exact canonical hashes not recomputed and no production replay. Chapter II diagram not checked for integration. Chapter III stored cipher unchanged; typography still to be compared with scan. Chapter IV footnote texts recorded for layout.",
       "cipherHistoricalTextPreserved": true
     },
     "authorPriority": {
