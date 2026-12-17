@@ -1060,19 +1060,20 @@
   "hugoMulti1500Review": {
     "asOf": "2026-12-17",
     "scope": "hugo/miserables-1.json, R260 staging against intended R376; 1500 unique IDs 01052–02551",
-    "latestPass": "01P",
+    "latestPass": "01Q",
     "priorBilingualRows": 814,
-    "newBilingualRows": 419,
-    "newChangedAgainstR260": 415,
+    "newBilingualRows": 476,
+    "newChangedAgainstR260": 472,
     "newRetainedAgainstR260": 4,
-    "bilingualRows": 1233,
-    "bilingualChangedAgainstR260": 1170,
+    "bilingualRows": 1290,
+    "bilingualChangedAgainstR260": 1227,
     "bilingualRetainedAgainstR260": 63,
-    "mechanicalOnlyRows": 267,
+    "mechanicalOnlyRows": 210,
     "fullyBilingualParts": [
       2,
       3,
       5,
+      6,
       7,
       8,
       9,
@@ -1085,21 +1086,21 @@
     "remainingByPart": {
       "11": 78,
       "01": 58,
-      "04": 74,
-      "06": 57
+      "04": 74
     },
     "commits": {
       "01G": "3962720856edaf9bb978811603704f2b439930b5",
       "01H": "f315a95ad116d8a34166751321a49c076c92dffa",
       "01I": "fa898956c6b9500cb56828825e9fde853c611ded",
       "01J": "384e2a0a4131a4fb5a475dfb16b2814c74f1f353",
-      "readbackSummary": "715ea8f8c8ca7758f66aef5377105c7428b6de3b",
+      "readbackSummary": "17962fd412afac1e62b5a0c0d043c55de356b58a",
       "01K": "3935db2fc1098f67e80e32e622a8653e0652331e",
       "01L": "bd5a6f6e19f731108cf85a925d11c7377168c23d",
       "01M": "af67d5b9534f70f4cd80aaa5a7f08327e5d8f0b9",
       "01N": "61ef2424285b5af05537a24ad92c3a9c60f05a52",
       "01O": "c3277cdccbf616ceb51dadb4fc2ba7a7b35c2411",
-      "01P": "d59dc4fcccac64b6527459d70c9b4b6ee2e3973a"
+      "01P": "d59dc4fcccac64b6527459d70c9b4b6ee2e3973a",
+      "01Q": "de43a0346e8357a60fad452431fd5cf41e8d17c1"
     },
     "sourceAndBaseRowHashesCheckedBeforeEdit": true,
     "uniqueIdsReadback": 1500,
@@ -1107,8 +1108,8 @@
     "independentReview": false,
     "productionReplay": false,
     "qualification": "Separate staging progress. Do not add to the 10355 snapshot-bound canonical review count; full R260 source archive and R376 replay not verified. Historical and literary allusions flagged for independent review.",
-    "latestPassBilingualRows": 56,
-    "latestPassChangedAgainstR260": 56,
+    "latestPassBilingualRows": 57,
+    "latestPassChangedAgainstR260": 57,
     "latestPassRetainedAgainstR260": 0
   }
 }
