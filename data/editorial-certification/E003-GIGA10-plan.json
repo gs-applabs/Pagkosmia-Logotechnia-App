@@ -1295,6 +1295,70 @@
         "R171"
       ],
       "qualification": "Complete historical-witness editorial review as recorded in 16 packets; exact canonical source hashes not recomputed and production replay not performed. No new canonical credit."
+    },
+    "aiguille": {
+      "work": "lupin/aiguille.json",
+      "expectedHistoricalRows": 2406,
+      "reviewedHistoricalRows": 306,
+      "remainingHistoricalRows": 2100,
+      "changedHistoricalRows": 80,
+      "completedChapters": [
+        1
+      ],
+      "expectedChapters": 10,
+      "sourceRangeThrough": "chapter-01-305",
+      "nextId": "chapter-02",
+      "latestPass": "E003-S108",
+      "latestReviewedRows": 306,
+      "latestChangedRows": 80,
+      "verifiedUniqueIds": 306,
+      "duplicateIds": 0,
+      "latestRecordedSourceHashesMatch": true,
+      "latestCanonicalSourceHashesRecomputed": false,
+      "canonicalCredit": 0,
+      "productionIntegrated": false,
+      "historicalWitnessReviewComplete": false,
+      "packets": [
+        {
+          "path": "data/corpus-recovery/R376/lupin/aiguille/S108-R117-I-001-corrected-text.json",
+          "blob": "9d37ac1bde35a1467e5bcd5f8e8d0e5ec6b00094",
+          "revision": "R117",
+          "rows": 125,
+          "changed": 27
+        },
+        {
+          "path": "data/corpus-recovery/R376/lupin/aiguille/S108-R117-I-002-corrected-text.json",
+          "blob": "aaa9c4de0bbd6783f38753128426383940925f8d",
+          "revision": "R117",
+          "rows": 160,
+          "changed": 45
+        },
+        {
+          "path": "data/corpus-recovery/R376/lupin/aiguille/S108-R118-I-corrected-text.json",
+          "blob": "0addac4c6f65c4eb28e869c08c5032163ca83a09",
+          "revision": "R118",
+          "rows": 21,
+          "changed": 8
+        }
+      ],
+      "nextHistoricalSources": [
+        {
+          "revision": "R118",
+          "path": "history/legacy-release-snapshots/by-blob/224fdb56328c462f2ae28a7604f0d4a167517f57/R118.json",
+          "startId": "chapter-02"
+        },
+        {
+          "revision": "R119",
+          "path": "history/legacy-release-snapshots/by-blob/2d9e8b8821956bf3589d2490628e29a33d39a569/R119.json"
+        }
+      ],
+      "nextWitness": "https://fr.wikisource.org/wiki/L%E2%80%99Aiguille_creuse/II",
+      "commits": [
+        "6d46973fa60c149a4346d8b25ea64d06f1c9eba1",
+        "09003ef77a12eb7b386900e03ae222fdd0370756",
+        "2c89703fa287c2d8611a1d9421ae8959b794c86d"
+      ],
+      "qualification": "Chapter I historical-witness editorial review; exact canonical hashes not recomputed and no production replay."
     }
   }
 }
