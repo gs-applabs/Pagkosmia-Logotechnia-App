@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S131",
+        "id": "HUGO-S132",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Cosette Book III chapter IV onward. Preserve Reader05 exact French and existing Greek IDs 00503–00510 at the water-bucket scene; no duplicate candidates. Canonical alignment pending.",
+        "next": "Cosette Book III chapter VIII onward. Reader05 IDs 00503–00510 already mapped to witness chapter V lines 152–166, with edition variants; no duplicate translation. Canonical alignment pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 209,
+        "newSourceBasedTranslationCandidates": 165,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 2077,
+        "cumulativeSourceBasedTranslationCandidates": 2242,
         "candidateChapters": [
           1,
           2,
@@ -2796,6 +2796,86 @@
                 193
               ]
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-montfermeil/S132-book-03-chapter-04.json",
+            "blob": "fddf8b2e147a340d2295c4310bfd14cf4770661f",
+            "work": "hugo/miserables-2.json",
+            "book": 3,
+            "chapter": 4,
+            "rows": 9,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                157,
+                160
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_3/04&oldid=7061267",
+              "lines": [
+                122,
+                132
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-montfermeil/S132-book-03-chapter-05.json",
+            "blob": "683f2f55c919eb59213474b7fe4b04aea19ae233",
+            "work": "hugo/miserables-2.json",
+            "book": 3,
+            "chapter": 5,
+            "rows": 27,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                161,
+                170
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_3/05&oldid=7061368",
+              "lines": [
+                122,
+                166
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-montfermeil/S132-book-03-chapter-06.json",
+            "blob": "74f7fb0487c8ef49ad174e4ca82e254b37830d8f",
+            "work": "hugo/miserables-2.json",
+            "book": 3,
+            "chapter": 6,
+            "rows": 49,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                171,
+                178
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_3/06&oldid=7061376",
+              "lines": [
+                123,
+                191
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-montfermeil/S132-book-03-chapter-07.json",
+            "blob": "b4b03f635132482c129cd707c21f05bee4407653",
+            "work": "hugo/miserables-2.json",
+            "book": 3,
+            "chapter": 7,
+            "rows": 80,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                179,
+                184
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_3/07&oldid=7061386",
+              "lines": [
+                123,
+                271
+              ]
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -2840,15 +2920,13 @@
         "fantineCandidateAndStagedTextReachesEnd": true,
         "fantineCanonicalAlignmentComplete": false,
         "newCandidateCommits": [
-          "9ff8e47ee96dc7835d824158549691a56918ee0d",
-          "abef33bf6afbc5082897018c163126e552527848",
-          "4dd4aef78f15b46b282d1a8e076f81bdead7672a",
-          "f42dcd0ea3bab054c69edf0c7b6175dc29d74426",
-          "fb1c690a97ae00c205aea695e11104eaafb58450",
-          "9a1c7492ca4f23b21622b2820111d377610752f6"
+          "635c221cc5ea8335c8371da27a202de96bf9c139",
+          "9c0705f389af4327b644184c2f7ccf611e1cd356",
+          "cb4b68cb28e011f3dc4d21edcca36024f7bfc8e2",
+          "ba12f9c6b7aa14db75bfbf773adedcfb178a9e12"
         ],
         "fantineCandidateRows": 1436,
-        "cosetteCandidateRows": 641,
+        "cosetteCandidateRows": 806,
         "cosetteBookOneCandidateChapters": [
           1,
           2,
@@ -2887,9 +2965,72 @@
         "cosetteBookThreeCandidateChapters": [
           1,
           2,
-          3
+          3,
+          4,
+          5,
+          6,
+          7
         ],
-        "cosetteBookThreeCandidateRows": 103
+        "cosetteBookThreeCandidateRows": 268,
+        "cosetteBookThreePreservedExistingRows": [
+          {
+            "sourceLines": [
+              152,
+              153
+            ],
+            "canonicalId": "miserables-2-00503"
+          },
+          {
+            "sourceLines": [
+              154,
+              156
+            ],
+            "canonicalId": "miserables-2-00504"
+          },
+          {
+            "sourceLines": [
+              157,
+              157
+            ],
+            "canonicalId": "miserables-2-00505"
+          },
+          {
+            "sourceLines": [
+              159,
+              159
+            ],
+            "canonicalId": "miserables-2-00506"
+          },
+          {
+            "sourceLines": [
+              161,
+              161
+            ],
+            "canonicalId": "miserables-2-00507"
+          },
+          {
+            "sourceLines": [
+              162,
+              163
+            ],
+            "canonicalId": "miserables-2-00508"
+          },
+          {
+            "sourceLines": [
+              164,
+              164
+            ],
+            "canonicalId": "miserables-2-00509"
+          },
+          {
+            "sourceLines": [
+              166,
+              166
+            ],
+            "canonicalId": "miserables-2-00510"
+          }
+        ],
+        "cosetteBookThreeCanonicalAlignmentComplete": false
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
