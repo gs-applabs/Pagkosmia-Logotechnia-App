@@ -18,9 +18,10 @@ internal sealed class Edition
  public bool Pair => Mode.StartsWith("Πρωτότυπο +",StringComparison.Ordinal);
  public int Missing {get;}
  public EditionChapter[] Chapters {get;}
- public Edition(Work work,Block[] blocks,string mode)
+ public ReaderTypography Typography {get;}
+ public Edition(Work work,Block[] blocks,string mode,ReaderTypography? typography=null)
  {
-  Work=work;Mode=mode;
+  Work=work;Mode=mode;Typography=typography??ReaderTypography.Default;
   if(!new[]{"Πρωτότυπο","Νέα ελληνικά","English","Πρωτότυπο + ΝΕ","Πρωτότυπο + EN"}.Contains(mode))throw new ArgumentException("Μη διαθέσιμη γλώσσα.");
   if(mode=="Πρωτότυπο"&&!blocks.Any(b=>b.Original.Length>0)||mode=="English"&&!blocks.Any(b=>b.English.Length>0)||mode=="Νέα ελληνικά"&&!blocks.Any(b=>b.Greek.Length>0)||Pair&&!blocks.Any(b=>b.Original.Length>0&&Target(b).Length>0))throw new InvalidOperationException("Δεν υπάρχει το επιλεγμένο κείμενο.");
   Missing=blocks.Count(b=>(b.Kind is "paragraph" or "heading") && ((Pair&&b.Original.Length==0)||Target(b).Length==0));
@@ -54,13 +55,13 @@ internal static class EpubEdition
   EditionPackage.Put(z,"mimetype","application/epub+zip",CompressionLevel.NoCompression);
   XNamespace C="urn:oasis:names:tc:opendocument:xmlns:container";
   EditionPackage.Put(z,"META-INF/container.xml",new XElement(C+"container",new XAttribute("version","1.0"),new XElement(C+"rootfiles",new XElement(C+"rootfile",new XAttribute("full-path","EPUB/package.opf"),new XAttribute("media-type","application/oebps-package+xml")))));
-  EditionPackage.Put(z,"EPUB/style.css","body{font-family:Georgia,serif;line-height:1.42;margin:5%;} h1,h2{line-height:1.2;} p{margin:0 0 .65em;white-space:pre-line;} img{max-width:100%;max-height:90vh;object-fit:contain;} figure{text-align:center;margin:1em 0;} figcaption,aside{font-size:.9em;} .cover{text-align:center;} .pair{display:table;width:100%;table-layout:fixed;} .pair>div{display:table-cell;width:50%;padding:.35em;vertical-align:top;} .notice{white-space:pre-wrap;} ");Item("css","style.css","text/css");
+  EditionPackage.Put(z,"EPUB/style.css","body{"+ed.Typography.Css+";line-height:1.42;margin:5%;} h1,h2{line-height:1.2;} p{margin:0 0 .65em;white-space:pre-line;} img{max-width:100%;max-height:90vh;object-fit:contain;} figure{text-align:center;margin:1em 0;} figcaption,aside{font-size:.9em;} .cover{text-align:center;} .pair{display:table;width:100%;table-layout:fixed;} .pair>div{display:table-cell;width:50%;padding:.35em;vertical-align:top;} .notice{white-space:pre-wrap;} ");Item("css","style.css","text/css");
   if(w.Cover.Length>0)Section("cover","Εξώφυλλο",Page(w.Title,ed.Language, new XElement(H+"section",new XAttribute(E+"type","cover"),new XAttribute("class","cover"),Picture(w.Cover,w.Title,true))));
   Section("title","Σελίδα τίτλου",Page(w.Title,ed.Language,new XElement(H+"p","ΠΑΓΚΟΣΜΙΑ ΛΟΓΟΤΕΧΝΙΑ"),new XElement(H+"p",w.Series),new XElement(H+"h1",Edition.Heading(w.Title)),new XElement(H+"h2",w.Author),new XElement(H+"p",ed.Mode+" · 0.8.0"),new XElement(H+"p",new XAttribute("class","notice"),ed.Notice)));
   if(w.Intro.Length>0 && !(w.BackCover.Length==0 && w.SynopsisInIntro))Section("intro","Εκδοτικό σημείωμα",Page(w.Title,ed.Language,new XElement(H+"h1","ΕΚΔΟΤΙΚΟ ΣΗΜΕΙΩΜΑ"),w.Intro.Select(s=>new XElement(H+"p",s))));
   foreach(var chapter in ed.Chapters){var content=new List<XElement>();int num=0;foreach(var b in chapter.Blocks){string anchor="b"+(++num);if(b.Kind=="art"){content.Add(b.Asset.Length>0?Picture("figures/"+b.Asset,b.Caption):new XElement(H+"p","[Εκκρεμεί εικόνα]"));continue;}if(b.Kind=="separator"){content.Add(new XElement(H+"hr"));continue;}
    var tag=b.Kind=="heading"?H+"h1":H+"p";string T(string s)=>b.Kind=="heading"?Edition.Heading(Edition.Visible(s)):Edition.Visible(s);
-   var t=new XElement(tag,T(ed.Target(b)));var box=new XElement(H+"div",new XAttribute("id",anchor),new XAttribute("data-block-id",b.Id));if(ed.Pair){box.Add(new XAttribute("class","pair"),new XElement(H+"div",new XAttribute("lang",w.OriginalLanguage),new XElement(tag,T(b.Original))),new XElement(H+"div",t));}else box.Add(t);
+   var t=new XElement(tag,T(ed.Target(b)));var box=new XElement(H+"div",new XAttribute("id",anchor),new XAttribute("data-block-id",b.Id));if(ed.Pair){box.Add(new XAttribute("class","pair"),new XElement(H+"div",new XAttribute("lang",w.OriginalLanguage),new XAttribute(XNamespace.Xml+"lang",w.OriginalLanguage),new XElement(tag,T(b.Original))),new XElement(H+"div",t));}else box.Add(t);
    int note=0;foreach(var n in b.Notes){string id=anchor+"-note-"+(++note),refid=id+"-ref";t.Add(new XElement(H+"sup",new XElement(H+"a",new XAttribute("id",refid),new XAttribute("href","#"+id),new XAttribute(E+"type","noteref"),note)));}content.Add(box);note=0;foreach(var n in b.Notes){string id=anchor+"-note-"+(++note);content.Add(new XElement(H+"aside",new XAttribute("id",id),new XAttribute(E+"type","footnote"),new XElement(H+"p",n," ",new XElement(H+"a",new XAttribute("href","#"+id+"-ref"),"↩"))));}}
    Section(chapter.Anchor,chapter.Title,Page(chapter.Title,ed.Language,content));}
   if(w.BackCover.Length>0){if(w.HasSynopsis && !w.SynopsisInIntro)Section("synopsis","Σύνοψη",Page("Σύνοψη",ed.Language,new XElement(H+"h1","ΣΥΝΟΨΗ"),w.Synopsis!.Select(s=>new XElement(H+"p",s))));Section("back","Οπισθόφυλλο",Page("Οπισθόφυλλο",ed.Language,Picture(w.BackCover,"Οπισθόφυλλο")));}
@@ -107,10 +108,11 @@ internal static class WordEdition
     XElement last;if(body.Count>0&&body[^1].Name==W+"p")last=body[^1];else{last=Para("");body.Add(last);}
     var pr=last.Element(W+"pPr");if(pr==null){pr=new XElement(W+"pPr");last.AddFirst(pr);}pr.Add(SectionProperties(sectionType));sectionType=next;
    }
+   void SetLanguage(XElement paragraph,string lang){foreach(var run in paragraph.Elements(W+"r")){var props=run.Element(W+"rPr");if(props==null){props=new XElement(W+"rPr");run.AddFirst(props);}props.Add(new XElement(W+"lang",new XAttribute(W+"val",lang)));}}
    void AddFacingBlock(Block b,bool original){
     if(b.Kind=="art"){if(original)return;if(b.Asset.Length>0)body.Add(Image("figures/"+b.Asset,b.Caption,false));else body.Add(Para("[Εκκρεμεί εικόνα]"));if(b.Caption.Length>0)body.Add(Para(b.Caption,"Caption"));return;}
     if(b.Kind=="separator"){body.Add(Para("⁂","Title"));return;}
-    bool heading=b.Kind=="heading";string text=Edition.Visible(original?b.Original:ed.Target(b));var p=Para(heading?Edition.Heading(text):text,heading?"Heading1":null);if(!original)Notes(p,b);body.Add(p);
+    bool heading=b.Kind=="heading";string text=Edition.Visible(original?b.Original:ed.Target(b));var p=Para(heading?Edition.Heading(text):text,heading?"Heading1":null);SetLanguage(p,original?w.OriginalLanguage:ed.Language);if(!original)Notes(p,b);body.Add(p);
    }
    foreach(var c in ed.Chapters){int n=++chapterId;string mark="pgk_ch_"+n;
     if(facing){
@@ -134,7 +136,7 @@ internal static class WordEdition
        if(b.Asset.Length>0)body.Add(Image("figures/"+b.Asset,b.Caption,false));else body.Add(Para("[Εκκρεμεί εικόνα]"));if(b.Caption.Length>0)body.Add(Para(b.Caption,"Caption"));table=NewPairedTable();continue;
       }
       bool heading=b.Kind=="heading";string T(string value)=>b.Kind=="separator"?"⁂":heading?Edition.Heading(Edition.Visible(value)):Edition.Visible(value);
-      var left=Para(T(b.Original),heading?"Heading1":null);var right=Para(T(ed.Target(b)),heading?"Heading1":null);if(!anchored){Bookmark(left,n,mark);anchored=true;}Notes(right,b);table.Add(new XElement(W+"tr",Cell(left),Cell(right)));
+      var left=Para(T(b.Original),heading?"Heading1":null);var right=Para(T(ed.Target(b)),heading?"Heading1":null);SetLanguage(left,w.OriginalLanguage);SetLanguage(right,ed.Language);if(!anchored){Bookmark(left,n,mark);anchored=true;}Notes(right,b);table.Add(new XElement(W+"tr",Cell(left),Cell(right)));
      }
      if(table.Elements(W+"tr").Count()>1)body.Add(table);continue;
     }
@@ -154,8 +156,8 @@ internal static class WordEdition
    EditionPackage.Put(z,"word/_rels/document.xml.rels",new XElement(P+"Relationships",rels));EditionPackage.Put(z,"_rels/.rels",new XElement(P+"Relationships",new XElement(P+"Relationship",new XAttribute("Id","rId1"),new XAttribute("Type",R.NamespaceName+"/officeDocument"),new XAttribute("Target","word/document.xml"))));
    XElement Center()=>new(W+"pPr",new XElement(W+"jc",new XAttribute(W+"val","center")));
    EditionPackage.Put(z,"word/header1.xml",new XElement(W+"hdr",new XElement(W+"p",Center(),Run(w.Author+" — "+w.Title))));EditionPackage.Put(z,"word/footer1.xml",new XElement(W+"ftr",new XElement(W+"p",Center(),Field(" PAGE "))));
-   EditionPackage.Put(z,"word/settings.xml",new XElement(W+"settings",new XElement(W+"mirrorMargins"),new XElement(W+"updateFields",new XAttribute(W+"val","true"))));
-   XElement Style(string id,string name,int size,bool bold,bool center=false)=>new(W+"style",new XAttribute(W+"type","paragraph"),new XAttribute(W+"styleId",id),id=="Normal"?new XAttribute(W+"default",1):null,new XElement(W+"name",new XAttribute(W+"val",name)),new XElement(W+"pPr",new XElement(W+"spacing",new XAttribute(W+"after",100),new XAttribute(W+"line",341),new XAttribute(W+"lineRule","auto")),center?new XElement(W+"jc",new XAttribute(W+"val","center")):null,id=="Heading1"?new XElement(W+"outlineLvl",new XAttribute(W+"val",0)):null),new XElement(W+"rPr",new XElement(W+"rFonts",new XAttribute(W+"ascii","Georgia"),new XAttribute(W+"hAnsi","Georgia"),new XAttribute(W+"cs","Georgia")),bold?new XElement(W+"b"):null,new XElement(W+"sz",new XAttribute(W+"val",size))));
+   EditionPackage.Put(z,"word/settings.xml",new XElement(W+"settings",new XElement(W+"autoHyphenation",new XAttribute(W+"val",ed.Typography.Hyphenation?"true":"false")),new XElement(W+"mirrorMargins"),new XElement(W+"updateFields",new XAttribute(W+"val","true"))));
+   XElement Style(string id,string name,int size,bool bold,bool center=false)=>new(W+"style",new XAttribute(W+"type","paragraph"),new XAttribute(W+"styleId",id),id=="Normal"?new XAttribute(W+"default",1):null,new XElement(W+"name",new XAttribute(W+"val",name)),new XElement(W+"pPr",new XElement(W+"spacing",new XAttribute(W+"after",100),new XAttribute(W+"line",341),new XAttribute(W+"lineRule","auto")),new XElement(W+"jc",new XAttribute(W+"val",center?"center":id=="Normal"?ed.Typography.WordAlignment:"left")),id=="Heading1"?new XElement(W+"outlineLvl",new XAttribute(W+"val",0)):null),new XElement(W+"rPr",new XElement(W+"rFonts",new XAttribute(W+"ascii",ed.Typography.Font),new XAttribute(W+"hAnsi",ed.Typography.Font),new XAttribute(W+"cs",ed.Typography.Font)),bold?new XElement(W+"b"):null,new XElement(W+"sz",new XAttribute(W+"val",id=="Normal"?ed.Typography.HalfPoints:size)),new XElement(W+"lang",new XAttribute(W+"val",ed.Language))));
    EditionPackage.Put(z,"word/styles.xml",new XElement(W+"styles",Style("Normal","Normal",21,false),Style("Title","Title",30,true,true),Style("Heading1","Heading 1",26,true),Style("Caption","Caption",18,false,true)));
    XElement Sep(int id,string type,string element)=>new(W+"footnote",new XAttribute(W+"id",id),new XAttribute(W+"type",type),new XElement(W+"p",new XElement(W+"r",new XElement(W+element))));
    EditionPackage.Put(z,"word/footnotes.xml",new XElement(W+"footnotes",Sep(-1,"separator","separator"),Sep(0,"continuationSeparator","continuationSeparator"),footnotes));

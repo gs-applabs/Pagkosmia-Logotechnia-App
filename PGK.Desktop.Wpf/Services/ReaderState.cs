@@ -11,7 +11,7 @@ public sealed record ReadingJournalEntry(string Id,string WorkId,string Title,Da
 }
 public sealed class ReaderState
 {
- public string Theme{get;set;}="Ιβουάρ";public int ReaderPaperMode{get;set;}public bool ReduceMotion{get;set;}public double FontSize{get;set;}=19;public double Margin{get;set;}=32;public double LineHeight{get;set;}=28;public string Font{get;set;}="Georgia";
+ public string Theme{get;set;}="Ιβουάρ";public int ReaderPaperMode{get;set;}public bool ReduceMotion{get;set;}public double FontSize{get;set;}=19;public double Margin{get;set;}=32;public double LineHeight{get;set;}=28;public string Font{get;set;}="Georgia";public int Alignment{get;set;} public bool Hyphenation{get;set;}
  public Dictionary<string,string> Positions{get;set;}=new();public HashSet<string> Favorites{get;set;}=new();public HashSet<string> Bookmarks{get;set;}=new();public List<string> History{get;set;}=new();public List<PersonalNote> Notes{get;set;}=new();public Dictionary<string,HashSet<string>> Collections{get;set;}=new();
  public List<ReadingJournalEntry> Journal{get;set;}=new();
  public string? ActiveWork{get;set;}
@@ -77,7 +77,7 @@ public sealed class ReaderState
    return new ReaderState{loadedPrimaryHash=primaryHash};
   }
  }
- void Normalize(){Journal??=new();Journal=Journal.Where(x=>x!=null&&!string.IsNullOrWhiteSpace(x.Id)&&!string.IsNullOrWhiteSpace(x.WorkId)&&!string.IsNullOrWhiteSpace(x.Note)).DistinctBy(x=>x.Id).ToList();ReaderPaperMode=Math.Clamp(ReaderPaperMode,0,3);Positions??=new();Favorites??=new();Bookmarks??=new();History??=new();Notes??=new();Notes=Notes.Where(n=>n!=null).ToList();Collections??=new();Highlights??=new();Highlights=Highlights.Where(n=>n!=null).ToList();OpenTabs??=new();Modes??=new();Font=string.IsNullOrWhiteSpace(Font)?"Georgia":Font;FontSize=double.IsFinite(FontSize)?Math.Clamp(FontSize,12,36):19;LineHeight=double.IsFinite(LineHeight)?Math.Clamp(LineHeight,FontSize,70):28;Margin=double.IsFinite(Margin)?Math.Clamp(Margin,8,80):32;}
+ void Normalize(){Journal??=new();Journal=Journal.Where(x=>x!=null&&!string.IsNullOrWhiteSpace(x.Id)&&!string.IsNullOrWhiteSpace(x.WorkId)&&!string.IsNullOrWhiteSpace(x.Note)).DistinctBy(x=>x.Id).ToList();ReaderPaperMode=Math.Clamp(ReaderPaperMode,0,3);Alignment=Math.Clamp(Alignment,0,2);Positions??=new();Favorites??=new();Bookmarks??=new();History??=new();Notes??=new();Notes=Notes.Where(n=>n!=null).ToList();Collections??=new();Highlights??=new();Highlights=Highlights.Where(n=>n!=null).ToList();OpenTabs??=new();Modes??=new();Font=string.IsNullOrWhiteSpace(Font)?"Georgia":Font;FontSize=double.IsFinite(FontSize)?Math.Clamp(FontSize,12,36):19;LineHeight=double.IsFinite(LineHeight)?Math.Clamp(LineHeight,FontSize,70):28;Margin=double.IsFinite(Margin)?Math.Clamp(Margin,8,80):32;}
  public void ExportSnapshot(string destination,string activePath)
  {
   var target=Path.GetFullPath(destination);var root=Path.TrimEndingDirectorySeparator(Path.GetDirectoryName(Path.GetFullPath(activePath))!)+Path.DirectorySeparatorChar;
