@@ -35,7 +35,8 @@ internal sealed class InstalledCoverage
     internal IReadOnlyList<Metric> Works(IEnumerable<Work> works)
     {
         var all=works.ToArray();
-        var available=all.Where(w=>_available.Contains(w.Id)).ToArray();
+        var available=all.Where(w=>!string.IsNullOrWhiteSpace(w.Id)).GroupBy(w=>w.Id,StringComparer.Ordinal)
+            .Where(g=>g.Count()==1).Select(g=>g.Single()).Where(w=>_available.Contains(w.Id)).ToArray();
         bool Greek(Work w)=>w.GreekBlocks>0&&w.GreekAligned>=0&&w.GreekAligned<=w.GreekBlocks;
         bool Complete(Work w)=>w.OriginalBlocks>0&&w.GreekAligned==w.OriginalBlocks&&Greek(w);
         return
@@ -80,14 +81,18 @@ internal sealed class InstalledCoverage
             AutomationProperties.SetName(card,metric.Accessible);card.ToolTip=metric.Accessible;
             var row=new StackPanel{Orientation=Orientation.Horizontal};card.Child=row;
             var canvas=new Grid{Width=48,Height=48};
-            canvas.Children.Add(Theme(new System.Windows.Shapes.Ellipse{Margin=new Thickness(1.5),StrokeThickness=3},System.Windows.Shapes.Shape.StrokeProperty,"Stroke"));
-            var ring=new System.Windows.Shapes.Path{Data=Ring(metric.Ratio),StrokeThickness=3,StrokeStartLineCap=PenLineCap.Round,StrokeEndLineCap=PenLineCap.Round,Stretch=Stretch.None,HorizontalAlignment=HorizontalAlignment.Left,VerticalAlignment=VerticalAlignment.Top};
-            canvas.Children.Add(Theme(ring,System.Windows.Shapes.Shape.StrokeProperty,"Accent"));
-            canvas.Children.Add(Theme(new TextBlock{Text=metric.Percent,FontSize=10,FontWeight=FontWeights.SemiBold,HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Center},TextBlock.ForegroundProperty,"Ink"));
-            row.Children.Add(new Viewbox{Width=52,Height=52,Child=canvas,Margin=new Thickness(0,0,8,0)});
+            var track=new System.Windows.Shapes.Ellipse{Margin=new Thickness(1.5),StrokeThickness=3};
+            if(!metric.Known)track.StrokeDashArray=new DoubleCollection{2,2};
+            canvas.Children.Add(Theme(track,System.Windows.Shapes.Shape.StrokeProperty,"Stroke"));
+            var layer=new Canvas{Width=48,Height=48,IsHitTestVisible=false};
+            var ring=new System.Windows.Shapes.Path{Data=Ring(metric.Ratio),StrokeThickness=3,StrokeStartLineCap=PenLineCap.Round,StrokeEndLineCap=PenLineCap.Round,Stretch=Stretch.None,Width=48,Height=48};
+            Canvas.SetLeft(ring,0);Canvas.SetTop(ring,0);
+            layer.Children.Add(Theme(ring,System.Windows.Shapes.Shape.StrokeProperty,"Accent"));canvas.Children.Add(layer);
+            canvas.Children.Add(Theme(new TextBlock{Text=metric.Percent,FontSize=9.5,FontWeight=FontWeights.SemiBold,HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Center},TextBlock.ForegroundProperty,"Ink"));
+            row.Children.Add(new Viewbox{Width=58,Height=58,Child=canvas,Margin=new Thickness(0,0,10,0),IsHitTestVisible=false});
             var labels=new StackPanel{VerticalAlignment=VerticalAlignment.Center,MaxWidth=152};row.Children.Add(labels);
             labels.Children.Add(Theme(new TextBlock{Text=metric.Label,TextWrapping=TextWrapping.Wrap,FontSize=12,FontWeight=FontWeights.SemiBold},TextBlock.ForegroundProperty,"Accent"));
-            labels.Children.Add(Theme(new TextBlock{Text=metric.Counts,FontSize=11},TextBlock.ForegroundProperty,"Muted"));
+            labels.Children.Add(Theme(new TextBlock{Text=metric.Counts,FontSize=11,TextWrapping=TextWrapping.Wrap},TextBlock.ForegroundProperty,"Ink"));
             wrap.Children.Add(card);
         }
         return root;
