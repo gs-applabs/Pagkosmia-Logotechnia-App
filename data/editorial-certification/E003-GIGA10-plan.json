@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Cosette Book I Waterloo; preserve eight existing Reader05 rows 00503–00510; verify chapter boundary against their French. Fantine candidates require stable-ID alignment and independent full coverage check.",
+        "next": "Cosette Book I Waterloo chapter IV onward. Preserve Reader05 IDs miserables-2-00503–00510. Fantine candidates require stable-ID alignment and independent full coverage check.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 133,
+        "newSourceBasedTranslationCandidates": 207,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 1436,
+        "cumulativeSourceBasedTranslationCandidates": 1510,
         "candidateChapters": [
           1,
           2,
@@ -2296,6 +2296,66 @@
                 235
               ]
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-waterloo/S129-book-01-chapter-01.json",
+            "blob": "6bb8a8ef6549203b21012b3d0d67edd8fd645369",
+            "work": "hugo/miserables-2.json",
+            "book": 1,
+            "chapter": 1,
+            "rows": 16,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                5,
+                7
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_1/01&oldid=7060994",
+              "lines": [
+                122,
+                143
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-waterloo/S129-book-01-chapter-02.json",
+            "blob": "8994899885d00a17d8d4b86ec59ca144eb69bf12",
+            "work": "hugo/miserables-2.json",
+            "book": 1,
+            "chapter": 2,
+            "rows": 45,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                8,
+                17
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_1/02&oldid=7061011",
+              "lines": [
+                123,
+                173
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-waterloo/S129-book-01-chapter-03.json",
+            "blob": "5579a0e133c58188c4862aa371d029025ffc6943",
+            "work": "hugo/miserables-2.json",
+            "book": 1,
+            "chapter": 3,
+            "rows": 13,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                18,
+                22
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_1/03&oldid=7061015",
+              "lines": [
+                123,
+                137
+              ]
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -2341,7 +2401,22 @@
         "fantineCanonicalAlignmentComplete": false,
         "newCandidateCommits": [
           "92de19a8a6988849c2b9d801616ee83d05c2452a",
-          "bad0276e5549e80bd9991d354bea60405652f623"
+          "bad0276e5549e80bd9991d354bea60405652f623",
+          "8f6accca4699ae7ffaf3f7e6414bf63796735bbf",
+          "cc22f079d3d564b593b32f2d8cb9ce03d05a28ed",
+          "daefa0b4ee6afe063bb6e50f87045452b08d54b3"
+        ],
+        "fantineCandidateRows": 1436,
+        "cosetteCandidateRows": 74,
+        "cosetteBookOneCandidateChapters": [
+          1,
+          2,
+          3
+        ],
+        "cosetteExistingBilingualRows": 8,
+        "cosetteExistingIdRange": [
+          "miserables-2-00503",
+          "miserables-2-00510"
         ]
       },
       "correctedPriorPass": {
