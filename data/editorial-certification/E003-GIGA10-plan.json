@@ -1545,7 +1545,19 @@
         "qualification": "Existing proposals; methods not recorded on individual rows. Reconcile evidence before counting as bilingual completion."
       },
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
-      "status": "priority-registered-not-completed"
+      "status": "hugo-active-staging-inventory-verified",
+      "latestHugoPass": {
+        "id": "HUGO-S119",
+        "work": "hugo/miserables-1.json",
+        "inventoryPath": "data/editorial-certification/HUGO-S119-miserables-1-staging-inventory.json",
+        "commit": "eb5651a3883aa508805ac6995cfcb04813151774",
+        "uniqueExistingRows": 1584,
+        "bilingualLabelledRows": 1500,
+        "unclassifiedRows": 84,
+        "newEditorialRows": 0,
+        "canonicalCredit": 0,
+        "next": "Inventory remaining work ranges, then review only missing or unclassified rows."
+      }
     }
   }
 }
