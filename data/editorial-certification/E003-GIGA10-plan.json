@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S123",
+        "id": "HUGO-S124",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Continue only uncovered chapters after cross-session reconciliation; align all witness candidates with existing Greek and stable IDs before counting as bilingual editorial coverage.",
+        "next": "Book I chapters IX–XIV after checking live branch and prior chat evidence; align witness candidates with existing Greek and stable IDs before claiming canonical coverage.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 79,
+        "newSourceBasedTranslationCandidates": 179,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,11 +1597,16 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 98,
+        "cumulativeSourceBasedTranslationCandidates": 277,
         "candidateChapters": [
           1,
           2,
-          3
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
         ],
         "candidatePackets": [
           {
@@ -1659,11 +1664,104 @@
                 132
               ]
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/fantine-opening/S124-book-01-chapter-04.json",
+            "blob": "0bb1a728e677c3252e18209dad5dec9704cc41bc",
+            "chapter": 4,
+            "rows": 52,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                25,
+                36
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_1/Livre_1/04&oldid=7060052",
+              "lines": [
+                124,
+                184
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/fantine-opening/S124-book-01-chapter-05.json",
+            "blob": "0a8f7da44ca626808eb21aef9fe9fc003c752843",
+            "chapter": 5,
+            "rows": 22,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                37,
+                41
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_1/Livre_1/05&oldid=7060056",
+              "lines": [
+                122,
+                148
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/fantine-opening/S124-book-01-chapter-06.json",
+            "blob": "080a04a65adb92ffcafb04e40f78330b9524ec32",
+            "chapter": 6,
+            "rows": 38,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                43,
+                51
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_1/Livre_1/06&oldid=7060130",
+              "lines": [
+                121,
+                161
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/fantine-opening/S124-book-01-chapter-07.json",
+            "blob": "4719a6ad0bf823a973e4ba176c1888ad370d08f4",
+            "chapter": 7,
+            "rows": 40,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                53,
+                58
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_1/Livre_1/07&oldid=7060133",
+              "lines": [
+                123,
+                182
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/fantine-opening/S124-book-01-chapter-08.json",
+            "blob": "6d966667df48dcf7b098d4e0d226730f00100bc2",
+            "chapter": 8,
+            "rows": 27,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                59,
+                64
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_1/Livre_1/08&oldid=7060136",
+              "lines": [
+                122,
+                155
+              ]
+            }
           }
         ],
         "newCandidateCommits": [
-          "7b05a8012e402da05640d565bf13bf0526784f41",
-          "f8ec92954c09608e2e252db72a1d5407b1f7f562"
+          "592c02803e294a79a850b7402cd299f39501d7f2",
+          "e3feb354fe6a9ae414067407107c8fe400e397e3",
+          "5950a95d13654ea5a341bf6bc07667d731881ab7",
+          "0b6397e4364dc6ba6636aa37579ef40a56632403",
+          "552668ca8f6a012a9791f017da41cde71ca4ba8e"
         ]
       },
       "correctedPriorPass": {
