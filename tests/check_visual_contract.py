@@ -73,3 +73,8 @@ for marker in ('SAPI.SpVoice', 'GetVoices', 'GetCultureInfo(language)'):
     assert marker in speech, marker
 assert 'http://' not in speech and 'https://' not in speech
 print('PASS: durable reading state, local collections and installed offline speech voices (static)')
+
+
+# Isolated 1.5 preview: additional source gate, without replacing existing contracts.
+import runpy
+runpy.run_path(str(Path(__file__).with_name("check_app15_ui_contract.py")), run_name="__main__")

@@ -1,0 +1,3 @@
+# Intro logo refresh 1.5 — review only
+
+Approved PGK source: tools/intro/master/intro.webm, R5, 1920×1080 at 20 fps, 15.028 s; original SHA-256 pinned. Final poster visually inspected (old green globe/book at x=822 y=222, 276×276). New emblem is Resources/App15-preview.svg (burgundy/gold, blob ecf420ab6b30290ddc30c13660e3d6fd8d444b14). New workflow renders a candidate only using verified template matches, maintains exact audio packet hashes, produces poster/contact sheet/report. No edits to master/intro.json, master/intro.webm, build pins, original poster or Claude's MP4 branch. Opening lineup and full transition review remain open; no successful render claimed until artifact exists. No approved HELLENIKA master located in current branches.
