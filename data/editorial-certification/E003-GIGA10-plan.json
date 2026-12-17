@@ -1156,16 +1156,16 @@
     },
     "femme": {
       "work": "lupin/femme.json",
-      "reviewedHistoricalRows": 1914,
+      "reviewedHistoricalRows": 2685,
       "expectedHistoricalRows": 2685,
-      "remainingHistoricalRows": 771,
-      "changedHistoricalRows": 260,
-      "sourceRangeThrough": "chapter-18-034",
-      "nextId": "chapter-18-035",
-      "latestPass": "E003-S105",
-      "latestReviewedRows": 271,
-      "latestChangedRows": 44,
-      "latestSourceBlob": "2f97e4711ffd3be40ba50b92972a32413c725625",
+      "remainingHistoricalRows": 0,
+      "changedHistoricalRows": 415,
+      "sourceRangeThrough": "chapter-22-228",
+      "nextId": null,
+      "latestPass": "E003-S107",
+      "latestReviewedRows": 685,
+      "latestChangedRows": 143,
+      "latestSourceBlob": "0f0fcf484ca46036f673461b9026d5dca13cb977",
       "latestRecordedSourceHashesMatch": true,
       "latestCanonicalSourceHashesRecomputed": false,
       "canonicalCredit": 0,
@@ -1224,28 +1224,77 @@
           "blob": "97c3b297787d2514dab1ed30bbcacb1f31a2f6bd",
           "rows": 91,
           "changed": 15
-        }
-      ],
-      "nextHistoricalSources": [
-        {
-          "revision": "R169",
-          "path": "history/legacy-release-snapshots/by-blob/6520396cb15cec07aa49fd251a4f734e3bae7529/R169.json"
         },
         {
-          "revision": "R170",
-          "path": "history/legacy-release-snapshots/by-blob/27988063aac14a4821b9493c09cfdf3eadf48b18/R170.json"
+          "path": "data/corpus-recovery/R376/lupin/femme/S106-R169-XVIII-corrected-text.json",
+          "blob": "dd4439191bcf9e0f4bb626b91a293a25d6ff8875",
+          "rows": 86,
+          "changed": 12
         },
         {
-          "revision": "R171",
-          "path": "history/legacy-release-snapshots/by-blob/0f0fcf484ca46036f673461b9026d5dca13cb977/R171.json"
+          "path": "data/corpus-recovery/R376/lupin/femme/S107-R169-XIX-corrected-text.json",
+          "blob": "4fcc0b88ce809d11533047b958dba59c8a8ab9cf",
+          "rows": 163,
+          "changed": 32
+        },
+        {
+          "path": "data/corpus-recovery/R376/lupin/femme/S107-R169-XX-corrected-text.json",
+          "blob": "689da9f8439194f8e31876a31b7a4752c3ddf424",
+          "rows": 45,
+          "changed": 8
+        },
+        {
+          "path": "data/corpus-recovery/R376/lupin/femme/S107-R170-XX-corrected-text.json",
+          "blob": "01df98a5c3a9bd57aab15e3b9e30a6ff848ce798",
+          "rows": 91,
+          "changed": 22
+        },
+        {
+          "path": "data/corpus-recovery/R376/lupin/femme/S107-R170-XXI-corrected-text.json",
+          "blob": "3efb7bdb74bbe7625555e5ba0135bab173db6a70",
+          "rows": 157,
+          "changed": 34
+        },
+        {
+          "path": "data/corpus-recovery/R376/lupin/femme/S107-R170-XXII-corrected-text.json",
+          "blob": "f29e8a25813a6f50bd25c1f96297d5c0a123372c",
+          "rows": 73,
+          "changed": 14
+        },
+        {
+          "path": "data/corpus-recovery/R376/lupin/femme/S107-R171-XXII-corrected-text.json",
+          "blob": "53b4d7b7c631166733f9e38c1ac59366b4b06acb",
+          "rows": 156,
+          "changed": 33
         }
       ],
-      "nextWitness": "https://fr.wikisource.org/wiki/La_Femme_aux_deux_sourires/Chapitre_XVIII",
+      "nextHistoricalSources": [],
+      "nextWitness": null,
       "commits": [
         "1e3a27d5eb6b3dff15b3ca8496f681c51b7536c1",
         "ac76c2814850661c900e92c542418872612b68d6",
-        "dbcc71f3a64efb7ec93e632c370c6be6bc9f6c85"
-      ]
+        "dbcc71f3a64efb7ec93e632c370c6be6bc9f6c85",
+        "1ed12c354968ea7c3e60f4c8a252801fb0e6f2c6",
+        "f990af7fc389482637aca53097f974729f9efe7c",
+        "df1680c26883b8aafc78beb3520971795594fc1c",
+        "0610be1909dd153d62911c41c3f7b51ebe487e3d",
+        "a5bf111df7b1eb811e03bbf30911fa46b5dd4f8f",
+        "22e498d0dde599d048c5437dd08255dfa8529514",
+        "0813f66cda4b743e723ce97b4c6959b6f9e0d77f",
+        "096703f716478631f5894183de6e8a560a39a9bb",
+        "21e8cb9856e7999dcf078659cc57bbf2060d03f7"
+      ],
+      "historicalWitnessReviewComplete": true,
+      "verifiedUniqueIds": 2685,
+      "duplicateIds": 0,
+      "chaptersCovered": 22,
+      "readbackPackets": 16,
+      "verifiedHistoricalSourceRevisions": [
+        "R169",
+        "R170",
+        "R171"
+      ],
+      "qualification": "Complete historical-witness editorial review as recorded in 16 packets; exact canonical source hashes not recomputed and production replay not performed. No new canonical credit."
     }
   }
 }
