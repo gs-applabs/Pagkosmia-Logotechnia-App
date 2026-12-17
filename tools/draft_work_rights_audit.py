@@ -97,6 +97,16 @@ def audit(corpus, authors, as_of):
         raise ValueError("Duplicate or missing work identity")
     if not isinstance(authors, dict) or set(authors) - set(ids):
         raise ValueError("Authorship evidence references unknown work IDs")
+    artwork = index.get("Artwork", {})
+    if not isinstance(artwork, dict):
+        raise ValueError("Invalid artwork mapping")
+    # prepare_corpus.py stores original paths as keys and reader-compatible
+    # fallback paths as values. Both byte identities require review.
+    originals_by_fallback = {}
+    for original, fallback in artwork.items():
+        if safe_member(original) != original or safe_member(fallback) != fallback:
+            raise ValueError("Unsafe artwork mapping")
+        originals_by_fallback.setdefault(fallback, []).append(original)
     claimed = {}
     rows = []
     def member(work_id, role, value):
@@ -105,11 +115,27 @@ def audit(corpus, authors, as_of):
             return {"role": role, "status": "missing-or-unresolved", "path": name}
         claimed.setdefault(name, []).append({"workId": work_id, "role": role})
         return {"role": role, "status": "review-required", "path": name, "sha256": hashes[name]}
+    def artwork_members(work_id, role, value):
+        name = safe_member(value)
+        result = [member(work_id, role, value)]
+        if name is None:
+            return result
+        # A book block may name the original, whereas an index cover names
+        # the fallback. Preserve every candidate when the reverse map is
+        # ambiguous; never select a rights holder from a similar filename.
+        if name in artwork and artwork[name] != name:
+            result.append(member(work_id, role + "-reader-fallback", artwork[name]))
+        for original in sorted(originals_by_fallback.get(name, [])):
+            if original != name:
+                result.append(member(work_id, role + "-original", original))
+        return result
+
     for w in works:
         ident = w["Id"]
         path = member(ident, "book-container", w.get("Path"))
-        elements = [path, member(ident, "cover", w.get("Cover")),
-                    member(ident, "back-cover", w.get("BackCover"))]
+        elements = [path]
+        elements.extend(artwork_members(ident, "cover", w.get("Cover")))
+        elements.extend(artwork_members(ident, "back-cover", w.get("BackCover")))
         if path["status"] == "review-required":
             book = strict_json((root / path["path"]).read_bytes())
             if not isinstance(book, dict) or not isinstance(book.get("blocks"), list):
@@ -119,7 +145,7 @@ def audit(corpus, authors, as_of):
                     raise ValueError("Invalid book block: " + ident)
                 asset = block.get("asset")
                 if block.get("kind") in {"art", "figure"} and isinstance(asset, str):
-                    elements.append(member(ident, "illustration", "figures/" + asset))
+                    elements.extend(artwork_members(ident, "illustration", "figures/" + asset))
         downloads = w.get("Downloads") or []
         if not isinstance(downloads, list):
             raise ValueError("Invalid downloads: " + ident)
@@ -144,7 +170,11 @@ def audit(corpus, authors, as_of):
         })
     # Every actual byte-bearing member is included, even if it is not referenced
     # by the index; unclaimed assets never disappear from the review scope.
-    files = {name: {"sha256": digest, "references": claimed.get(name, []),
+    def unique_references(name):
+        return [{"workId": ident, "role": role}
+                for ident, role in sorted({(r["workId"], r["role"]) for r in claimed.get(name, [])})]
+
+    files = {name: {"sha256": digest, "references": unique_references(name),
                     "basis": None, "evidence": None, "status": "review-required"}
              for name, digest in hashes.items()}
     return {
@@ -155,6 +185,9 @@ def audit(corpus, authors, as_of):
         "approvedBy": None, "distributionApproved": False,
         "counts": {"catalogueEntries": len(rows), "actualFiles": len(files),
                    "unreferencedFiles": sum(not x["references"] for x in files.values()),
+                   "artworkMappings": len(artwork),
+                   "unresolvedComponentReferences": sum(c["status"] == "missing-or-unresolved"
+                       for row in rows for c in row["components"]),
                    "approvedFiles": 0, "approvedWorks": 0},
         "works": rows, "files": files,
     }
