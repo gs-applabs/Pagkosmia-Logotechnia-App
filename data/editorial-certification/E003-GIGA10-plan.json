@@ -1060,18 +1060,19 @@
   "hugoMulti1500Review": {
     "asOf": "2026-12-17",
     "scope": "hugo/miserables-1.json, R260 staging against intended R376; 1500 unique IDs 01052–02551",
-    "latestPass": "01O",
+    "latestPass": "01P",
     "priorBilingualRows": 814,
-    "newBilingualRows": 363,
-    "newChangedAgainstR260": 359,
+    "newBilingualRows": 419,
+    "newChangedAgainstR260": 415,
     "newRetainedAgainstR260": 4,
-    "bilingualRows": 1177,
-    "bilingualChangedAgainstR260": 1114,
+    "bilingualRows": 1233,
+    "bilingualChangedAgainstR260": 1170,
     "bilingualRetainedAgainstR260": 63,
-    "mechanicalOnlyRows": 323,
+    "mechanicalOnlyRows": 267,
     "fullyBilingualParts": [
       2,
       3,
+      5,
       7,
       8,
       9,
@@ -1085,7 +1086,6 @@
       "11": 78,
       "01": 58,
       "04": 74,
-      "05": 56,
       "06": 57
     },
     "commits": {
@@ -1093,12 +1093,13 @@
       "01H": "f315a95ad116d8a34166751321a49c076c92dffa",
       "01I": "fa898956c6b9500cb56828825e9fde853c611ded",
       "01J": "384e2a0a4131a4fb5a475dfb16b2814c74f1f353",
-      "readbackSummary": "9cf8c35c3468c227cd0176162e2b5c6528651ac6",
+      "readbackSummary": "715ea8f8c8ca7758f66aef5377105c7428b6de3b",
       "01K": "3935db2fc1098f67e80e32e622a8653e0652331e",
       "01L": "bd5a6f6e19f731108cf85a925d11c7377168c23d",
       "01M": "af67d5b9534f70f4cd80aaa5a7f08327e5d8f0b9",
       "01N": "61ef2424285b5af05537a24ad92c3a9c60f05a52",
-      "01O": "c3277cdccbf616ceb51dadb4fc2ba7a7b35c2411"
+      "01O": "c3277cdccbf616ceb51dadb4fc2ba7a7b35c2411",
+      "01P": "d59dc4fcccac64b6527459d70c9b4b6ee2e3973a"
     },
     "sourceAndBaseRowHashesCheckedBeforeEdit": true,
     "uniqueIdsReadback": 1500,
@@ -1106,8 +1107,8 @@
     "independentReview": false,
     "productionReplay": false,
     "qualification": "Separate staging progress. Do not add to the 10355 snapshot-bound canonical review count; full R260 source archive and R376 replay not verified. Historical and literary allusions flagged for independent review.",
-    "latestPassBilingualRows": 55,
-    "latestPassChangedAgainstR260": 55,
+    "latestPassBilingualRows": 56,
+    "latestPassChangedAgainstR260": 56,
     "latestPassRetainedAgainstR260": 0
   }
 }
