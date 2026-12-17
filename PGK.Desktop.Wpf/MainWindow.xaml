@@ -29,6 +29,7 @@
     <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
      <StackPanel>
       <DockPanel><Button DockPanel.Dock="Right" Click="AuthorsClick"><StackPanel Orientation="Horizontal"><Viewbox Width="16" Height="16" Margin="0,0,8,0" VerticalAlignment="Center" IsHitTestVisible="False" motion:App15IconMotion.Mode="Authors"><Canvas Width="24" Height="24"><Path Data="{StaticResource App15Icon4}" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/></Canvas></Viewbox><TextBlock Text="Συγγραφείς Α–Ω"/></StackPanel></Button><TextBlock Text="Βιβλιοθήκη" FontSize="21" FontFamily="Georgia" Margin="4,0" VerticalAlignment="Center"/></DockPanel>
+      <Button Content="Κάλυψη εγκατεστημένων έργων" Click="InstalledCoverageClick" HorizontalAlignment="Left" Margin="3,4,0,0" AutomationProperties.Name="Κάλυψη εγκατεστημένων έργων"/>
       <Expander x:Name="Filters" AutomationProperties.Name="Φίλτρα και ταξινόμηση" Foreground="{DynamicResource Ink}" Margin="3,8,3,2">
        <Expander.Header>
         <StackPanel Orientation="Horizontal">

@@ -380,6 +380,19 @@ public partial class MainWindow : Window
   TocColumn.Width=new GridLength(showToc?(width-library<840?145:210):0);
  }
  void WindowResized(object s,SizeChangedEventArgs e)=>UpdateLayout15(e.NewSize.Width);
+ void InstalledCoverageClick(object s,RoutedEventArgs e)
+ {
+  var content=new StackPanel{Margin=new Thickness(16)};
+  content.Children.Add(Views.InstalledCoverage.Panel(installedCoverage.Works(repo.Works),"Τοπική βιβλιοθήκη · ποσοστά κάλυψης καταλόγου και αρχείων, όχι επιμέλεια"));
+  var work=(Library.SelectedItem as ListBoxItem)?.Tag as Work??current?.Work;
+  if(work!=null)
+  {
+   content.Children.Add(Views.InstalledCoverage.Panel(Views.InstalledCoverage.Sections(repo,work),work.Title+" · τοπικές ενότητες"));
+   content.Children.Add(Views.InstalledCoverage.Panel(installedCoverage.Works(repo.Works.Where(w=>AuthorGroup15(w.Author)==AuthorGroup15(work.Author))),work.Author+" · τοπικά έργα"));
+  }
+  var dialog=new Window{Owner=this,Title="Κάλυψη εγκατεστημένων έργων",Width=720,Height=560,MinWidth=420,MinHeight=300,WindowStartupLocation=WindowStartupLocation.CenterOwner,Content=new ScrollViewer{Content=content,VerticalScrollBarVisibility=ScrollBarVisibility.Auto}};
+  dialog.SetResourceReference(BackgroundProperty,"Shell");dialog.SetResourceReference(ForegroundProperty,"Ink");dialog.ShowDialog();
+ }
  void AuthorsClick(object s,RoutedEventArgs e)
  {
   var names=repo.Works.GroupBy(w=>AuthorGroup15(w.Author),StringComparer.Ordinal).Select(g=>new AuthorEntry(g.First().Author,g.Count())).OrderBy(a=>LibraryRepository.Fold(a.Name)).ToArray();
