@@ -1060,17 +1060,18 @@
   "hugoMulti1500Review": {
     "asOf": "2026-12-17",
     "scope": "hugo/miserables-1.json, R260 staging against intended R376; 1500 unique IDs 01052–02551",
-    "latestPass": "01L",
+    "latestPass": "01M",
     "priorBilingualRows": 814,
-    "newBilingualRows": 211,
-    "newChangedAgainstR260": 210,
-    "newRetainedAgainstR260": 1,
-    "bilingualRows": 1025,
-    "bilingualChangedAgainstR260": 965,
-    "bilingualRetainedAgainstR260": 60,
-    "mechanicalOnlyRows": 475,
+    "newBilingualRows": 258,
+    "newChangedAgainstR260": 256,
+    "newRetainedAgainstR260": 2,
+    "bilingualRows": 1072,
+    "bilingualChangedAgainstR260": 1011,
+    "bilingualRetainedAgainstR260": 61,
+    "mechanicalOnlyRows": 428,
     "fullyBilingualParts": [
       2,
+      3,
       8,
       9,
       12,
@@ -1082,7 +1083,6 @@
       "10": 50,
       "11": 78,
       "01": 58,
-      "03": 47,
       "04": 74,
       "05": 56,
       "06": 57,
@@ -1093,9 +1093,10 @@
       "01H": "f315a95ad116d8a34166751321a49c076c92dffa",
       "01I": "fa898956c6b9500cb56828825e9fde853c611ded",
       "01J": "384e2a0a4131a4fb5a475dfb16b2814c74f1f353",
-      "readbackSummary": "24224ae5841010a3ad74f39e7d17ab5471901147",
+      "readbackSummary": "16ac6cc283e2681555e712037597632671c07dd1",
       "01K": "3935db2fc1098f67e80e32e622a8653e0652331e",
-      "01L": "bd5a6f6e19f731108cf85a925d11c7377168c23d"
+      "01L": "bd5a6f6e19f731108cf85a925d11c7377168c23d",
+      "01M": "af67d5b9534f70f4cd80aaa5a7f08327e5d8f0b9"
     },
     "sourceAndBaseRowHashesCheckedBeforeEdit": true,
     "uniqueIdsReadback": 1500,
@@ -1104,6 +1105,7 @@
     "productionReplay": false,
     "qualification": "Separate staging progress. Do not add to the 10355 snapshot-bound canonical review count; full R260 source archive and R376 replay not verified. Historical and literary allusions flagged for independent review.",
     "latestPassBilingualRows": 47,
-    "latestPassChangedAgainstR260": 47
+    "latestPassChangedAgainstR260": 46,
+    "latestPassRetainedAgainstR260": 1
   }
 }
