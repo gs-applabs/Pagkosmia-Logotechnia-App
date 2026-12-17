@@ -67,4 +67,13 @@
   <Target Name="RejectUnpromotedWpfCandidatePublish" BeforeTargets="PrepareForPublish" Condition="'$(OpsisWpfCertification)' == 'true'">
     <Error Text="Candidate certification builds cannot be published. Promote the verified DLL and update the production pin first." />
   </Target>
+  <Target Name="PrepareReaderImages" BeforeTargets="AssignTargetPaths" Condition="'$(DesignTimeBuild)' != 'true'">
+    <PropertyGroup>
+      <PlateDir>$(IntermediateOutputPath)ReaderImages</PlateDir>
+    </PropertyGroup>
+    <Exec Command="python &quot;$(MSBuildProjectDirectory)\..\tools\reader_images.py&quot; &quot;$(PlateDir)&quot;" />
+    <ItemGroup>
+      <Content Include="$(PlateDir)\*.png;$(PlateDir)\index.json" Link="Corpus\ReaderImages\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
 </Project>

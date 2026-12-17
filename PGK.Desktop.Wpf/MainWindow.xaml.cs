@@ -63,7 +63,7 @@ public partial class MainWindow : Window
  static T Themed<T>(T element,DependencyProperty property,string key) where T:FrameworkElement{element.SetResourceReference(property,key);return element;}
  static TextBlock Line(string text,double size,string brush="Ink")=>Themed(new TextBlock{Text=text,FontSize=size,TextWrapping=TextWrapping.Wrap,TextTrimming=TextTrimming.CharacterEllipsis,MaxHeight=size*2.8,Margin=new Thickness(0,2,0,0)},TextBlock.ForegroundProperty,brush);
  FrameworkElement Cover(Work w,double width,double height){
-  FrameworkElement content;try{var bmp=repo.Art(w.Cover,240);content=bmp!=null?new Image{Source=bmp,Stretch=Stretch.Uniform}:Missing("Δεν υπάρχει εξώφυλλο");}catch(Exception){content=Missing("Μη αναγνώσιμη εικόνα");}
+  FrameworkElement content;try{var bmp=repo.Art(BookImage(w,false),240);content=bmp!=null?new Image{Source=bmp,Stretch=Stretch.Uniform}:Missing("Δεν υπάρχει εξώφυλλο");}catch(Exception){content=Missing("Μη αναγνώσιμη εικόνα");}
   return new Border{Width=width,Height=height,Child=content,HorizontalAlignment=HorizontalAlignment.Center};
   FrameworkElement Missing(string text){var label=Line(text,11,"Muted");label.TextAlignment=TextAlignment.Center;label.VerticalAlignment=VerticalAlignment.Center;var frame=Themed(new Border{Child=label,CornerRadius=new CornerRadius(6),BorderThickness=new Thickness(1),Padding=new Thickness(6)},Border.BorderBrushProperty,"Stroke");return Themed(frame,Border.BackgroundProperty,"Paper");}
  }
@@ -98,7 +98,8 @@ public partial class MainWindow : Window
  string TextFor(Block b,string mode)=>mode switch{"Πρωτότυπο"=>b.Original,"English"=>b.English,_=>b.Greek};
  TextBlock TextView(string text,bool heading=false){var t=new TextBlock{Text=text,TextWrapping=TextWrapping.Wrap,FontFamily=new FontFamily(state.Font),FontSize=heading?state.FontSize+3:state.FontSize,LineHeight=state.LineHeight,Margin=new Thickness(0,5,0,heading?16:10)};if(heading)t.FontWeight=FontWeights.Bold;return t;}
  void Render(){if(current is not Session s)return;speech.Stop();rendering=true;try{s.Visible=s.Start;Reading.Children.Clear();Reading.Margin=new Thickness(state.Margin,15,state.Margin,15);var tri=s.Mode=="Τρίγλωσσο";var pair=tri||s.Mode.StartsWith("Πρωτότυπο +",StringComparison.Ordinal);if(s.Blocks.Length==0){Reading.Children.Add(TextView("Δεν υπάρχει διαθέσιμο ενσωματωμένο κείμενο."));Position.Text="";return;}
- if(s.Start==0){try{if(repo.Art(s.Work.Cover,700) is BitmapSource c)Reading.Children.Add(new Image{Source=c,MaxHeight=420,Stretch=Stretch.Uniform,Margin=new Thickness(0,0,0,20)});}catch(Exception ex){Reading.Children.Add(TextView("Εξώφυλλο: "+ex.Message));}}
+ if(s.Start==0){try{if(repo.Art(BookImage(s.Work,false),700) is BitmapSource c)Reading.Children.Add(new Image{Source=c,MaxHeight=420,Stretch=Stretch.Uniform,Margin=new Thickness(0,0,0,20)});}catch(Exception ex){Reading.Children.Add(TextView("Εξώφυλλο: "+ex.Message));}}
+ var illustrations=Plates(s.Work).Where(p=>p.Role=="interior").ToArray();
  foreach(var b in s.Blocks.Skip(s.Start).Take(ReaderPage)){
   if(b.Kind=="art"){try{if(repo.Art("figures/"+b.Asset,900) is BitmapSource art)Reading.Children.Add(new Image{Source=art,Stretch=Stretch.Uniform,MaxHeight=520,Margin=new Thickness(0,10,0,6)});else Reading.Children.Add(TextView("Εκκρεμεί εικόνα"));}catch(Exception){Reading.Children.Add(TextView("Η εικόνα δεν είναι διαθέσιμη."));}if(b.Caption.Length>0)Reading.Children.Add(TextView(b.Caption));continue;}
   if(b.Kind=="separator"){Reading.Children.Add(new Separator());continue;}
@@ -110,9 +111,14 @@ public partial class MainWindow : Window
   if(state.Bookmarks.Contains(s.Work.Id+"|"+b.Id)){wrapper.SetResourceReference(Border.BorderBrushProperty,"Accent");wrapper.BorderThickness=new Thickness(3,0,0,0);}
   var menu=new ContextMenu();var mark=new MenuItem{Header="Σελιδοδείκτης στην παράγραφο"};mark.Click+=(_,_)=>{if(!state.Bookmarks.Add(s.Work.Id+"|"+b.Id))state.Bookmarks.Remove(s.Work.Id+"|"+b.Id);ScheduleSave();wrapper.BorderBrush=Brushes.Goldenrod;wrapper.BorderThickness=state.Bookmarks.Contains(s.Work.Id+"|"+b.Id)?new Thickness(2,0,0,0):new Thickness(0);Status.Text="Ενημερώθηκε σελιδοδείκτης";};var note=new MenuItem{Header="Προσωπική σημείωση"};note.Click+=(_,_)=>AddNote(s,b);menu.Items.Add(mark);menu.Items.Add(note);
   var colors=new MenuItem{Header="Επισήμανση παραγράφου"};foreach(var color in new[]{"Χρυσό","Πράσινο","Μπλε","Αφαίρεση"}){var choice=new MenuItem{Header=color};choice.Click+=(_,_)=>{state.Highlights.RemoveAll(x=>x.Work==s.Work.Id&&x.Block==b.Id);if(color!="Αφαίρεση")state.Highlights.Add(new(s.Work.Id,b.Id,ReaderState.Hash(b),color));ApplyHighlight(wrapper,color);ScheduleSave();};colors.Items.Add(choice);}menu.Items.Add(colors);wrapper.ContextMenu=menu;Reading.Children.Add(wrapper);
+  foreach(var plate in illustrations.Where(p=>AtParagraph(p,b))) ShowPlate(plate,b.Id);
   foreach(var n in b.Notes){var t=TextView("Σημείωση: "+n);t.FontSize=Math.Max(11,state.FontSize-4);Reading.Children.Add(t);}
  }
- if(s.Start+ReaderPage>=s.Blocks.Length){try{if(repo.Art(s.Work.BackCover,700) is BitmapSource back)Reading.Children.Add(new Image{Source=back,MaxHeight=420,Stretch=Stretch.Uniform});else Reading.Children.Add(TextView("Εκκρεμεί εξώφυλλο/οπισθόφυλλο"));}catch(Exception){Reading.Children.Add(TextView("Μη αναγνώσιμο οπισθόφυλλο"));}}
+ if(s.Start+ReaderPage>=s.Blocks.Length){
+  var gallery=illustrations.Where(p=>!s.Blocks.Any(block=>AtParagraph(p,block))).ToArray();
+  if(gallery.Length>0) Reading.Children.Add(TextView("Εικονογραφήσεις",true));
+  foreach(var plate in gallery) ShowPlate(plate,null);
+  try{if(repo.Art(BookImage(s.Work,true),700) is BitmapSource back)Reading.Children.Add(new Image{Source=back,MaxHeight=420,Stretch=Stretch.Uniform});else Reading.Children.Add(TextView("Εκκρεμεί εξώφυλλο/οπισθόφυλλο"));}catch(Exception){Reading.Children.Add(TextView("Μη αναγνώσιμο οπισθόφυλλο"));}}
  ReaderScroll.ScrollToTop();Remember();ScheduleSave();UpdatePosition(s);
  }finally{rendering=false;}
  }
