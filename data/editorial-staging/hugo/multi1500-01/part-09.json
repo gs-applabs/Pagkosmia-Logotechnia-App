@@ -234,12 +234,13 @@
    "id": "miserables-1-01870",
    "fr_sha256": "43bd91465dbde1c682ffd5c6041b47844f4d5aef24f022037feb2e34f28dc253",
    "base_el_sha256": "f910025555ed4fa3ca4de53a8eb27cf5c2e3dd89aab75376d80ca8d87dafcdcb",
-   "el_sha256": "f910025555ed4fa3ca4de53a8eb27cf5c2e3dd89aab75376d80ca8d87dafcdcb",
+   "el_sha256": "cfb8f46d1d680ae598aef6177a1a5f8ce957156fd92e7d5cf91bc0326145a361",
    "fr": "— Il faut bien, puisque le véritable Jean Valjean est trouvé.",
    "base_el": "— Πρέπει να είναι, εφόσον ο πραγματικός Ιωάννης Βαλτζίν βρίσκεται.",
-   "el": "— Πρέπει να είναι, εφόσον ο πραγματικός Ιωάννης Βαλτζίν βρίσκεται.",
-   "method": "mechanical_retained",
-   "flags": []
+   "el": "— Πώς να μην το παραδεχτώ, αφού βρέθηκε ο πραγματικός Γιάννης Αγιάννης;",
+   "method": "bilingual_changed",
+   "flags": [],
+   "pass_id": "01F"
   },
   {
    "work": "hugo/miserables-1.json",
@@ -313,14 +314,15 @@
    "id": "miserables-1-01876",
    "fr_sha256": "910b59894166bc8c1f13e0289174eb0d88752b8d237b74769fd04a03b3834085",
    "base_el_sha256": "6c25aaf5b42ca81f0e7665b4f46c7e5642bf2fe7e63d1e9e0b7eb2213f6d309a",
-   "el_sha256": "6c25aaf5b42ca81f0e7665b4f46c7e5642bf2fe7e63d1e9e0b7eb2213f6d309a",
+   "el_sha256": "396fa224ef4a7bd592bfe0b1d7b4731843b5c55a74ea2a14f6cf30f019d59ce3",
    "fr": "Javert répondit avec son visage incorruptible et triste :",
    "base_el": "Javert απάντησε με το άφθαρτο και λυπηρό πρόσωπο:",
-   "el": "Javert απάντησε με το άφθαρτο και λυπηρό πρόσωπο:",
-   "method": "mechanical_retained",
+   "el": "Ο Ιαβέρης αποκρίθηκε με την αδέκαστη και θλιμμένη του όψη:",
+   "method": "bilingual_changed",
    "flags": [
     "latin"
-   ]
+   ],
+   "pass_id": "01F"
   },
   {
    "work": "hugo/miserables-1.json",
@@ -613,12 +615,13 @@
    "id": "miserables-1-01900",
    "fr_sha256": "404753c11bee1beedb1db4454b84f96291377fada4faf90af8d2e6a5af421133",
    "base_el_sha256": "ba7a0571f746550455bd3f27875f3b8936e9b66d58216c43bd9b4e5030f85472",
-   "el_sha256": "ba7a0571f746550455bd3f27875f3b8936e9b66d58216c43bd9b4e5030f85472",
+   "el_sha256": "d075f929248bbf6d5e71f909c13f020e4339eeafcdfe31aa53b05f9419ac284b",
    "fr": "— Monsieur le maire, il me reste une chose à vous rappeler.",
    "base_el": "— Κύριε Δήμαρχε, έχω κάτι ακόμα να σας υπενθυμίσω.",
-   "el": "— Κύριε Δήμαρχε, έχω κάτι ακόμα να σας υπενθυμίσω.",
-   "method": "mechanical_retained",
-   "flags": []
+   "el": "— Κύριε δήμαρχε, μου μένει να σας θυμίσω κάτι ακόμη.",
+   "method": "bilingual_changed",
+   "flags": [],
+   "pass_id": "01F"
   },
   {
    "work": "hugo/miserables-1.json",
@@ -699,12 +702,13 @@
    "id": "miserables-1-01907",
    "fr_sha256": "54dbfadcf8ab850659f9e4a8636c52942622dac24f9b65d0325a7c7378a22510",
    "base_el_sha256": "f4c2120a013c68ff8cb7222e3666996cd87080f7379bbb9dc833ada06c727c91",
-   "el_sha256": "f4c2120a013c68ff8cb7222e3666996cd87080f7379bbb9dc833ada06c727c91",
+   "el_sha256": "0223c4d6417503c78a903a611239307ff88a118ae7fc017dd4504f0d8560463e",
    "fr": "— Je vous répète, répliqua M. Madeleine, que la chose me regarde.",
    "base_el": "— Σας επαναλαμβάνω, απάντησε ο κ. Μαντλέν, ότι το πράγμα είναι δική μου υπόθεση.",
-   "el": "— Σας επαναλαμβάνω, απάντησε ο κ. Μαντλέν, ότι το πράγμα είναι δική μου υπόθεση.",
-   "method": "mechanical_retained",
-   "flags": []
+   "el": "— Σας επαναλαμβάνω, αποκρίθηκε ο κύριος Μαντλέν, πως αυτό είναι δική μου υπόθεση.",
+   "method": "bilingual_changed",
+   "flags": [],
+   "pass_id": "01F"
   },
   {
    "work": "hugo/miserables-1.json",
@@ -831,8 +835,9 @@
    "fr": "Puis il salua profondément, et se dirigea vers la porte.",
    "base_el": "Έπειτα υποκλίθηκε βαθιά και κατευθύνθηκε προς την πόρτα.",
    "el": "Έπειτα υποκλίθηκε βαθιά και κατευθύνθηκε προς την πόρτα.",
-   "method": "mechanical_retained",
-   "flags": []
+   "method": "bilingual_retained",
+   "flags": [],
+   "pass_id": "01F"
   },
   {
    "work": "hugo/miserables-1.json",
@@ -1178,12 +1183,13 @@
    "id": "miserables-1-01946",
    "fr_sha256": "14928f6d65e2d479316a58e0318dcdcc228bce833e80eece645ac838324cf114",
    "base_el_sha256": "318680800ca3c3c776c916d1f6097aa974cba80ec91746fcba9582c5b254dd37",
-   "el_sha256": "318680800ca3c3c776c916d1f6097aa974cba80ec91746fcba9582c5b254dd37",
+   "el_sha256": "9b03c68d63eb3fd68ece5206d6bfc4036ec80ea84dd4cbba2c4c339c25aa7e40",
    "fr": "— Maître Scaufflaire, demanda-t-il, avez-vous un bon cheval ?",
    "base_el": "— Δάσκαλε Σκάουλερ, ρώτησε, έχετε ένα καλό άλογο;",
-   "el": "— Δάσκαλε Σκάουλερ, ρώτησε, έχετε ένα καλό άλογο;",
-   "method": "mechanical_retained",
-   "flags": []
+   "el": "— Μαστρο-Σκοφλέρ, ρώτησε, έχετε κανένα καλό άλογο;",
+   "method": "bilingual_changed",
+   "flags": [],
+   "pass_id": "01F"
   },
   {
    "work": "hugo/miserables-1.json",
@@ -1202,14 +1208,15 @@
    "id": "miserables-1-01948",
    "fr_sha256": "3a7e1718c0d2d4474b6c7ba739456d40331fcc2d46cfe0637077049726d2dc79",
    "base_el_sha256": "ad898b0669ea903f109b907d4a399256565d54effd5416c2ec8242eda439d483",
-   "el_sha256": "ad898b0669ea903f109b907d4a399256565d54effd5416c2ec8242eda439d483",
+   "el_sha256": "bcc3d2540155335c1c9974afd4eeab48f6f66e472d71b81dce193984643be0ba",
    "fr": "— J’entends un cheval qui puisse faire vingt lieues en un jour.",
    "base_el": "— Ακούω ένα άλογο που μπορεί να κάνει 20 λεύγες σε μια μέρα.",
-   "el": "— Ακούω ένα άλογο που μπορεί να κάνει 20 λεύγες σε μια μέρα.",
-   "method": "mechanical_retained",
+   "el": "— Εννοώ άλογο που να μπορεί να κάνει είκοσι λεύγες σε μια μέρα.",
+   "method": "bilingual_changed",
    "flags": [
     "digits"
-   ]
+   ],
+   "pass_id": "01F"
   },
   {
    "work": "hugo/miserables-1.json",
