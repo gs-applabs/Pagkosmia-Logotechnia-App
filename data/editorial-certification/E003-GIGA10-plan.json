@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S129",
+        "id": "HUGO-S130",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Cosette Book I Waterloo chapter IV onward. Preserve Reader05 IDs miserables-2-00503–00510. Fantine candidates require stable-ID alignment and independent full coverage check.",
+        "next": "Cosette Book II. Preserve Reader05 IDs miserables-2-00503–00510; all witness candidates require stable-ID alignment and independent coverage checks.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 207,
+        "newSourceBasedTranslationCandidates": 358,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 1510,
+        "cumulativeSourceBasedTranslationCandidates": 1868,
         "candidateChapters": [
           1,
           2,
@@ -2356,6 +2356,326 @@
                 137
               ]
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-waterloo/S130-book-01-chapter-04.json",
+            "blob": "bc21ec4d10cfc54f18a2a16968f720d92c38530c",
+            "work": "hugo/miserables-2.json",
+            "book": 1,
+            "chapter": 4,
+            "rows": 14,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                23,
+                26
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_1/04&oldid=7061017",
+              "lines": [
+                122,
+                137
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-waterloo/S130-book-01-chapter-05.json",
+            "blob": "941ab166a2331be948179d0f4c30429a95013dea",
+            "work": "hugo/miserables-2.json",
+            "book": 1,
+            "chapter": 5,
+            "rows": 20,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                27,
+                32
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_1/05&oldid=7061021",
+              "lines": [
+                123,
+                143
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-waterloo/S130-book-01-chapter-06.json",
+            "blob": "0e03d41e292e4485630e52590febc41301f285ac",
+            "work": "hugo/miserables-2.json",
+            "book": 1,
+            "chapter": 6,
+            "rows": 17,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                33,
+                38
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_1/06&oldid=7061024",
+              "lines": [
+                121,
+                137
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-waterloo/S130-book-01-chapter-07.json",
+            "blob": "2fcd6bd506c02414ef6d0da978145cc7979e1632",
+            "work": "hugo/miserables-2.json",
+            "book": 1,
+            "chapter": 7,
+            "rows": 32,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                39,
+                47
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_1/07&oldid=7061032",
+              "lines": [
+                122,
+                153
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-waterloo/S130-book-01-chapter-08.json",
+            "blob": "86a4560cec9567a0930b72f0721a81b19d0626c9",
+            "work": "hugo/miserables-2.json",
+            "book": 1,
+            "chapter": 8,
+            "rows": 17,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                48,
+                51
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_1/08&oldid=7061035",
+              "lines": [
+                123,
+                147
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-waterloo/S130-book-01-chapter-09.json",
+            "blob": "48c835a5d0d579f79534dff617d20398e582a2fb",
+            "work": "hugo/miserables-2.json",
+            "book": 1,
+            "chapter": 9,
+            "rows": 31,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                52,
+                58
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_1/09&oldid=7061041",
+              "lines": [
+                121,
+                159
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-waterloo/S130-book-01-chapter-10.json",
+            "blob": "993db9e1ec5bcac6e358c399111ff208f5148e3b",
+            "work": "hugo/miserables-2.json",
+            "book": 1,
+            "chapter": 10,
+            "rows": 39,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                59,
+                66
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_1/10&oldid=7061130",
+              "lines": [
+                122,
+                169
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-waterloo/S130-book-01-chapter-11.json",
+            "blob": "0505dcde2f445b862282949824a819d86c06f58b",
+            "work": "hugo/miserables-2.json",
+            "book": 1,
+            "chapter": 11,
+            "rows": 11,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                67,
+                70
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_1/11&oldid=7061136",
+              "lines": [
+                123,
+                134
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-waterloo/S130-book-01-chapter-12.json",
+            "blob": "288f2e77d7c538b9269dcfdb4f3c98c693c48441",
+            "work": "hugo/miserables-2.json",
+            "book": 1,
+            "chapter": 12,
+            "rows": 9,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                71,
+                74
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_1/12&oldid=7061137",
+              "lines": [
+                122,
+                131
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-waterloo/S130-book-01-chapter-13.json",
+            "blob": "7090fef41282aaa255f06760a98036bdba03e583",
+            "work": "hugo/miserables-2.json",
+            "book": 1,
+            "chapter": 13,
+            "rows": 14,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                75,
+                78
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_1/13&oldid=7061142",
+              "lines": [
+                123,
+                136
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-waterloo/S130-book-01-chapter-14.json",
+            "blob": "0c69a352fd4dfd32124c5abb0f46cc18dc0c17ab",
+            "work": "hugo/miserables-2.json",
+            "book": 1,
+            "chapter": 14,
+            "rows": 7,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                79,
+                81
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_1/14&oldid=7061149",
+              "lines": [
+                122,
+                128
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-waterloo/S130-book-01-chapter-15.json",
+            "blob": "b0cc6c4bea6badf5197114a4e577cbc92b4cfc57",
+            "work": "hugo/miserables-2.json",
+            "book": 1,
+            "chapter": 15,
+            "rows": 16,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                82,
+                85
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=LLes_Mis%C3%A9rables/Tome_2/Livre_1/15&oldid=7061154",
+              "lines": [
+                121,
+                140
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-waterloo/S130-book-01-chapter-16.json",
+            "blob": "22bdde212409aaeddd22a2a39e140ccdb01d3e23",
+            "work": "hugo/miserables-2.json",
+            "book": 1,
+            "chapter": 16,
+            "rows": 34,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                86,
+                93
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_1/16&oldid=7061158",
+              "lines": [
+                122,
+                159
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-waterloo/S130-book-01-chapter-17.json",
+            "blob": "9f4c3063b987ff407c252c2fa7239a27107dc73b",
+            "work": "hugo/miserables-2.json",
+            "book": 1,
+            "chapter": 17,
+            "rows": 10,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                94,
+                96
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_1/17&oldid=7061170",
+              "lines": [
+                122,
+                131
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-waterloo/S130-book-01-chapter-18.json",
+            "blob": "4766dafdacc60b95bfa6ac135fda1d130bb9e250",
+            "work": "hugo/miserables-2.json",
+            "book": 1,
+            "chapter": 18,
+            "rows": 17,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                97,
+                100
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_1/18&oldid=7061207",
+              "lines": [
+                122,
+                139
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-waterloo/S130-book-01-chapter-19.json",
+            "blob": "535e2e849ed1352a889bae0cb36a361b32c9fa6e",
+            "work": "hugo/miserables-2.json",
+            "book": 1,
+            "chapter": 19,
+            "rows": 70,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                101,
+                110
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_1/19&oldid=7061219",
+              "lines": [
+                122,
+                227
+              ]
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -2400,24 +2720,53 @@
         "fantineCandidateAndStagedTextReachesEnd": true,
         "fantineCanonicalAlignmentComplete": false,
         "newCandidateCommits": [
-          "92de19a8a6988849c2b9d801616ee83d05c2452a",
-          "bad0276e5549e80bd9991d354bea60405652f623",
-          "8f6accca4699ae7ffaf3f7e6414bf63796735bbf",
-          "cc22f079d3d564b593b32f2d8cb9ce03d05a28ed",
-          "daefa0b4ee6afe063bb6e50f87045452b08d54b3"
+          "9c4e28c1a3dddb54d27e2469e5ccd89b49a11441",
+          "8f708aba6f1a51227a8373664208f28d77a4feef",
+          "3b4cf8b2eaa58fbf291c21fe858c0999d3f59169",
+          "aa25d3be973e53a4987c9c12513c2c03da659edc",
+          "221dc8804867b6f731bd3e5d2323e74cc8caad39",
+          "d04b1f3abe49e07f4a6bb426de0fdd49add417f2",
+          "5fb702b3e92cb8fcb8a0f7a4664b1098b60f4195",
+          "99c7384b3a267ff3bbfab902cfc9d55df9b64d1b",
+          "3f76289d9b77bbe55ea761bc34e4bb86fd16155b",
+          "885ce2a7f1a717c36eb05f0a5a6509651f4b8a32",
+          "645724cfaea981ffd3e997a7c2f05ae649cd407d",
+          "80b302cf1f1b913fbeac827d2727faefd71ebbed",
+          "f59cde224e604f0ed453c728a96aea4a5109a49f",
+          "27f61406e1dccbb121dcafe7bd011ae285b6459e",
+          "6b049081745f8b7545a068fd1f808cb54d9f3b11",
+          "ef468a9028f427f46bc131c1a411f001c2191848"
         ],
         "fantineCandidateRows": 1436,
-        "cosetteCandidateRows": 74,
+        "cosetteCandidateRows": 432,
         "cosetteBookOneCandidateChapters": [
           1,
           2,
-          3
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
         ],
         "cosetteExistingBilingualRows": 8,
         "cosetteExistingIdRange": [
           "miserables-2-00503",
           "miserables-2-00510"
-        ]
+        ],
+        "cosetteBookOneCandidateChaptersComplete": 19,
+        "cosetteBookOneCanonicalAlignmentComplete": false
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
