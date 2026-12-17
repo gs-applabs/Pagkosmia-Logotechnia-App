@@ -1,0 +1,37 @@
+{
+  "schema": "pgk-opsis-wpf070-source-handoff-v1",
+  "provider": "gs-applabs/Opsis.UI-public",
+  "candidateBranch": "candidate/ui-0.7.0",
+  "observedSource": "2f97efb8800a459d5b9b1dc0ac6d40a18eeff178",
+  "observedProject": "src/Opsis.UI.Wpf/Opsis.UI.Wpf.csproj",
+  "observedVersionProps": "Directory.Build.props",
+  "productVersion": "0.7.0",
+  "fileVersion": "0.7.0.0",
+  "assemblyName": "Opsis.UI.Wpf",
+  "assemblyVersion": "0.6.1.0",
+  "targetFramework": "net11.0-windows",
+  "status": "source-observed-binary-not-admitted",
+  "candidateDllSha256": null,
+  "providerRun": null,
+  "providerArtifact": null,
+  "consumerRun": null,
+  "productionPinChanged": false,
+  "releaseApproved": false,
+  "consumerAdmission": {
+    "mode": "CI only",
+    "properties": [
+      "OpsisWpfCertification=true",
+      "OpsisWpfCandidateProductVersion=0.7.0.0",
+      "OpsisWpfExpectedSha256=<independently verified candidate DLL SHA256>",
+      "OpsisWpfDll=<exact candidate DLL path>"
+    ],
+    "publishAllowed": false
+  },
+  "pending": [
+    "Confirm latest approved provider source and artifact identity before execution",
+    "Verify provider build, artifact hash, manifest and actual DLL identity",
+    "Execute consumer build and native fixture/real corpus acceptance",
+    "Review resource compatibility and approve exact binary before promotion",
+    "Update lock, manifest, production pin, installer and publish checks together only after approval"
+  ]
+}
