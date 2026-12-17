@@ -1299,9 +1299,9 @@
     "aiguille": {
       "work": "lupin/aiguille.json",
       "expectedHistoricalRows": 2406,
-      "reviewedHistoricalRows": 1884,
-      "remainingHistoricalRows": 522,
-      "changedHistoricalRows": 635,
+      "reviewedHistoricalRows": 2075,
+      "remainingHistoricalRows": 331,
+      "changedHistoricalRows": 692,
       "completedChapters": [
         1,
         2,
@@ -1310,15 +1310,16 @@
         5,
         6,
         7,
-        8
+        8,
+        9
       ],
       "expectedChapters": 10,
-      "sourceRangeThrough": "chapter-08-137",
-      "nextId": "chapter-09",
-      "latestPass": "E003-S116",
-      "latestReviewedRows": 138,
-      "latestChangedRows": 46,
-      "verifiedUniqueIds": 1884,
+      "sourceRangeThrough": "chapter-09-190",
+      "nextId": "chapter-10",
+      "latestPass": "E003-S117",
+      "latestReviewedRows": 191,
+      "latestChangedRows": 57,
+      "verifiedUniqueIds": 2075,
       "duplicateIds": 0,
       "latestRecordedSourceHashesMatch": true,
       "latestCanonicalSourceHashesRecomputed": false,
@@ -1437,17 +1438,27 @@
           "revision": "R124",
           "rows": 138,
           "changed": 46
+        },
+        {
+          "path": "data/corpus-recovery/R376/lupin/aiguille/S117-R124-IX-corrected-text.json",
+          "blob": "2863a639086367e59da887755266b7c4ede3b764",
+          "revision": "R124",
+          "rows": 4,
+          "changed": 0
+        },
+        {
+          "path": "data/corpus-recovery/R376/lupin/aiguille/S117-R125-IX-corrected-text.json",
+          "blob": "a3707fa7fb5756ce408e6a01976155f8f00d6a3f",
+          "revision": "R125",
+          "rows": 187,
+          "changed": 57
         }
       ],
       "nextHistoricalSources": [
         {
-          "revision": "R124",
-          "path": "history/legacy-release-snapshots/by-blob/a19d1b5b8d74a0c704b69c76888eccf029cad458/R124.json",
-          "startId": "chapter-09"
-        },
-        {
           "revision": "R125",
-          "path": "history/legacy-release-snapshots/by-blob/867d22bb51a04d1a621ed09f230552879db8a5c4/R125.json"
+          "path": "history/legacy-release-snapshots/by-blob/867d22bb51a04d1a621ed09f230552879db8a5c4/R125.json",
+          "startId": "chapter-10"
         },
         {
           "revision": "R126",
@@ -1458,7 +1469,7 @@
           "path": "history/legacy-release-snapshots/by-blob/3ef7e5cbe42ceef34c8692a7eeced04d6f6af26f/R127.json"
         }
       ],
-      "nextWitness": "https://fr.wikisource.org/wiki/L%E2%80%99Aiguille_creuse/IX",
+      "nextWitness": "https://fr.wikisource.org/wiki/L%E2%80%99Aiguille_creuse/X",
       "commits": [
         "6d46973fa60c149a4346d8b25ea64d06f1c9eba1",
         "09003ef77a12eb7b386900e03ae222fdd0370756",
@@ -1475,9 +1486,11 @@
         "b95cd90bc1d83bdbb3ffdc27b23b9fb7bab034cc",
         "a717d412d2f22e78c84a81f235085280363ec988",
         "c4e61262e0ab22a4ccd2cd3380e41f4fd2f2748d",
-        "84d4c4a8350a2c1a61f7630d8ff046c8ef8add10"
+        "84d4c4a8350a2c1a61f7630d8ff046c8ef8add10",
+        "872e96fd65600b214d628705813f5a8fa2b98b9e",
+        "c07935f7f194e193d4d8d9c40f772afd71d3de77"
       ],
-      "qualification": "Chapters I–VIII historical-witness editorial review; exact canonical hashes not recomputed and no production replay. Chapter II diagram not checked for integration. Chapter III stored cipher unchanged; typography still to be compared with scan. Chapter IV footnote texts recorded for layout. Chapter VI historical claims treated as fiction. Chapter VII and VIII cipher diagram/layout pending; chapter VIII five footnotes recorded.",
+      "qualification": "Chapters I–IX historical-witness editorial review; exact canonical hashes not recomputed and no production replay. Chapter II diagram not checked for integration. Chapter III stored cipher unchanged; typography still to be compared with scan. Chapter IV footnote texts recorded for layout. Chapter VI historical claims treated as fiction. Chapter VII–IX cipher diagram/layout pending; chapters VIII and IX footnotes recorded.",
       "cipherHistoricalTextPreserved": true
     },
     "authorPriority": {
