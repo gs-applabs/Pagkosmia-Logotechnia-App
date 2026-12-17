@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S127",
+        "id": "HUGO-S128",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Book I and II now have candidate or previously staged text across all chapters. Preserve Book II chapter XII ending and XIII and Book III onward staged span 01052–02551. Determine Fantine end from exact source corpus and align 1010 witness candidates to stable IDs before advancing to Cosette; avoid repeat translation.",
+        "next": "Continue Book VIII from chapter IV to end of Fantine. No repeat of existing 00946–02551 or S122–S128 witnesses; align to exact canonical source and Greek before production credit.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 210,
+        "newSourceBasedTranslationCandidates": 293,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 1010,
+        "cumulativeSourceBasedTranslationCandidates": 1303,
         "candidateChapters": [
           1,
           2,
@@ -2106,16 +2106,159 @@
                 184
               ]
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/fantine-tail/S128-book-07-chapter-07.json",
+            "blob": "ea565c99d2a51c9b08df921dd9fece674a0a027a",
+            "book": 7,
+            "chapter": 7,
+            "rows": 9,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                477,
+                477
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_1/Livre_7/07&oldid=9370880",
+              "lines": [
+                223,
+                235
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/fantine-tail/S128-book-07-chapter-08.json",
+            "blob": "eacf917a0e32f9777edf447dbe293991881c45fc",
+            "book": 7,
+            "chapter": 8,
+            "rows": 30,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                478,
+                482
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_1/Livre_7/08&oldid=9370881",
+              "lines": [
+                121,
+                157
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/fantine-tail/S128-book-07-chapter-09.json",
+            "blob": "2010cce379536df27e361c196241b388290cd475",
+            "book": 7,
+            "chapter": 9,
+            "rows": 45,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                483,
+                492
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_1/Livre_7/09&oldid=9370882",
+              "lines": [
+                122,
+                175
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/fantine-tail/S128-book-07-chapter-10.json",
+            "blob": "5bf88e389adabfc2178672143301a634fec3cf18",
+            "book": 7,
+            "chapter": 10,
+            "rows": 63,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                493,
+                502
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_1/Livre_7/10&oldid=9370883",
+              "lines": [
+                122,
+                201
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/fantine-tail/S128-book-07-chapter-11.json",
+            "blob": "cc9fb1e6873fc10eee99546d54f840474b672ce3",
+            "book": 7,
+            "chapter": 11,
+            "rows": 42,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                503,
+                510
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_1/Livre_7/11&oldid=9370884",
+              "lines": [
+                124,
+                183
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/fantine-tail/S128-book-08-chapter-01.json",
+            "blob": "57b84505c021af0524c35ac7a59a1922f434d995",
+            "book": 8,
+            "chapter": 1,
+            "rows": 34,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                513,
+                517
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_1/Livre_8/01&oldid=9370886",
+              "lines": [
+                121,
+                174
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/fantine-tail/S128-book-08-chapter-02.json",
+            "blob": "026c34d78ce499fd0ff427b46d1bc30c66b0944c",
+            "book": 8,
+            "chapter": 2,
+            "rows": 42,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                518,
+                523
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_1/Livre_8/02&oldid=9370887",
+              "lines": [
+                123,
+                184
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/fantine-tail/S128-book-08-chapter-03.json",
+            "blob": "5adf497411e9516f0c8da479b71d9aa93394676c",
+            "book": 8,
+            "chapter": 3,
+            "rows": 28,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                524,
+                528
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_1/Livre_8/03&oldid=9370888",
+              "lines": [
+                123,
+                157
+              ]
+            }
           }
-        ],
-        "newCandidateCommits": [
-          "91364f090c6e1ce817cff988eee6abd3ae882695",
-          "29c3a8d3cc3c2d35066f1e745362e82d0bf1bae1",
-          "b2964ee130f28f12c1132476eb98927ffe515583",
-          "08812ec7e25b3d185c4c9e12d1b4dfcba7f550ff",
-          "ae04ce325314abc4db20d889cf8610bacb1fe863",
-          "2706c0835d92d866f28e685e128fb4de07df7550",
-          "ceac0d15719f30d8a7dce880e3929411dd44d278"
         ],
         "bookOneCandidateChaptersComplete": 14,
         "bookOneCanonicalAlignmentComplete": false,
@@ -2146,7 +2289,14 @@
           "sourceBoundary": 186
         },
         "bookTwoChaptersWithCandidateOrStagedText": 13,
-        "bookTwoCanonicalAlignmentComplete": false
+        "bookTwoCanonicalAlignmentComplete": false,
+        "bookSevenTailCandidateRows": 189,
+        "bookEightCandidateRows": 104,
+        "bookEightCandidateChapters": [
+          1,
+          2,
+          3
+        ]
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
