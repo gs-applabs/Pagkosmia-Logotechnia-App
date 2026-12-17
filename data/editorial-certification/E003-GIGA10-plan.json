@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S136",
+        "id": "HUGO-S137",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Cosette Book VI chapter VI onward; Book VI chapters I–V represented. Canonical alignment and production replay pending. Review Catholic terminology and source line-wrap continuations before integration.",
+        "next": "Cosette Book VII chapter I onward; Book VI chapters I–XI represented. Canonical alignment and production replay pending. Review Catholic terminology and source line-wrap continuations before integration.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 171,
+        "newSourceBasedTranslationCandidates": 76,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 3334,
+        "cumulativeSourceBasedTranslationCandidates": 3410,
         "candidateChapters": [
           1,
           2,
@@ -3356,6 +3356,126 @@
                 154
               ]
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-picpus/S137-book-06-chapter-06.json",
+            "blob": "7a48be533224a9e46918fd09cafa7b3616190ff2",
+            "work": "hugo/miserables-2.json",
+            "book": 6,
+            "chapter": 6,
+            "rows": 19,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                361,
+                364
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_6/06&oldid=7061547",
+              "lines": [
+                122,
+                140
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-picpus/S137-book-06-chapter-07.json",
+            "blob": "aa7d219e2d023c8e8971c586c5ef60d2630cc082",
+            "work": "hugo/miserables-2.json",
+            "book": 6,
+            "chapter": 7,
+            "rows": 14,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                365,
+                368
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_6/07&oldid=7061549",
+              "lines": [
+                121,
+                137
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-picpus/S137-book-06-chapter-08.json",
+            "blob": "dc437f7cc60cb7a2d94039480b7866dc5ace4f81",
+            "work": "hugo/miserables-2.json",
+            "book": 6,
+            "chapter": 8,
+            "rows": 10,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                369,
+                371
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_6/08&oldid=7061550",
+              "lines": [
+                122,
+                131
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-picpus/S137-book-06-chapter-09.json",
+            "blob": "09543cc8d25cdcb89da86e81f1b5f9c183add749",
+            "work": "hugo/miserables-2.json",
+            "book": 6,
+            "chapter": 9,
+            "rows": 12,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                372,
+                374
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_6/09&oldid=7061551",
+              "lines": [
+                122,
+                133
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-picpus/S137-book-06-chapter-10.json",
+            "blob": "4fd676140d1e036c37641744a296becd5712c747",
+            "work": "hugo/miserables-2.json",
+            "book": 6,
+            "chapter": 10,
+            "rows": 10,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                375,
+                377
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_6/10&oldid=7061552",
+              "lines": [
+                121,
+                130
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-picpus/S137-book-06-chapter-11.json",
+            "blob": "440950c4a5febb326c1512f260b19f1a2126b9d1",
+            "work": "hugo/miserables-2.json",
+            "book": 6,
+            "chapter": 11,
+            "rows": 11,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                378,
+                380
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_6/11&oldid=7061554",
+              "lines": [
+                123,
+                133
+              ]
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -3400,14 +3520,15 @@
         "fantineCandidateAndStagedTextReachesEnd": true,
         "fantineCanonicalAlignmentComplete": false,
         "newCandidateCommits": [
-          "73e7ea9394b59dbc36617760305fa827b9c33a2c",
-          "2e42867e6bdc0d4c80968cdbfcb86a201fe07e16",
-          "0679c37d3ef320061283c74db5d85576e31575ae",
-          "303e610fe80f17466762308b49a4c3ed0745630c",
-          "389629f0c9871d1bbee7201d6130f21dd7f233be"
+          "4cdfcb21e7b503ddc459dd4992ff85f5fa175e86",
+          "81586df8735cb750972b78c84a7b9dfd5d809180",
+          "f1bb1a77d37dc70b076dd630ca195eb4a65970ae",
+          "ecf4b3c64d968c85b13c454c2cc21137a89da651",
+          "5267fffcf24a6562396845d101fd4d4c5a8004b5",
+          "54b317dd48a068b07fc31900d6bdcb86418d3908"
         ],
         "fantineCandidateRows": 1436,
-        "cosetteCandidateRows": 1898,
+        "cosetteCandidateRows": 1974,
         "cosetteBookOneCandidateChapters": [
           1,
           2,
@@ -3542,15 +3663,22 @@
         ],
         "cosetteBookFiveCanonicalAlignmentComplete": false,
         "cosetteBookFiveCandidateChaptersComplete": 10,
-        "cosetteBookSixCandidateRows": 171,
+        "cosetteBookSixCandidateRows": 247,
         "cosetteBookSixCandidateChapters": [
           1,
           2,
           3,
           4,
-          5
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
         ],
-        "cosetteBookSixCanonicalAlignmentComplete": false
+        "cosetteBookSixCanonicalAlignmentComplete": false,
+        "cosetteBookSixCandidateChaptersComplete": 11
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
