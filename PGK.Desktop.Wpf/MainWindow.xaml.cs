@@ -20,7 +20,7 @@ public partial class MainWindow : Window
         catch (Exception ex) { Status.Text="Αποτυχία αποθήκευσης: "+ex.Message; return false; }
     }
 
- readonly LibraryRepository repo; readonly ReaderState state; readonly DispatcherTimer debounce; readonly Dictionary<string,Session> sessions=new();
+ readonly LibraryRepository repo; readonly Views.InstalledCoverage installedCoverage; readonly ReaderState state; readonly DispatcherTimer debounce; readonly Dictionary<string,Session> sessions=new();
  Work[] filtered=[]; Session? current; int page; bool ready, updating, focus, rendering; CancellationTokenSource? searchCancel;
  const int LibraryPage=20,ReaderPage=50,MaxTabs=12;
  readonly DispatcherTimer saveTimer;
@@ -37,6 +37,8 @@ public partial class MainWindow : Window
  internal MainWindow(LibraryRepository repo,string? testStatePath)
  {
   this.repo=repo;statePath=testStatePath;state=statePath is null?ReaderState.Load():ReaderState.LoadAt(statePath);searchKeys=repo.Works.ToDictionary(w=>w.Id,w=>LibraryRepository.Fold(w.Title+" "+w.Author+" "+w.Series+" "+w.OriginalTitle));InitializeComponent();
+  installedCoverage=new Views.InstalledCoverage(repo);
+  InstalledCoverageHost.Content=Views.InstalledCoverage.Panel(installedCoverage.Works(repo.Works),"Τοπικός κατάλογος και διαθέσιμα αρχεία · κάλυψη, όχι πιστοποίηση επιμέλειας.");
   debounce=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(250)};debounce.Tick+=(_,_)=>{debounce.Stop();RefreshLibrary();};
   saveTimer=new DispatcherTimer{Interval=TimeSpan.FromSeconds(3)};saveTimer.Tick+=(_,_)=>{saveTimer.Stop();SaveState();};
   SetOptions(Author,repo.Works.Select(x=>x.Author));SetOptions(Series,repo.Works.Select(x=>x.Series));SetOptions(Genre,repo.Works.Select(x=>x.Genre));
@@ -66,7 +68,7 @@ public partial class MainWindow : Window
   FrameworkElement Missing(string text){var label=Line(text,11,"Muted");label.TextAlignment=TextAlignment.Center;label.VerticalAlignment=VerticalAlignment.Center;var frame=Themed(new Border{Child=label,CornerRadius=new CornerRadius(6),BorderThickness=new Thickness(1),Padding=new Thickness(6)},Border.BorderBrushProperty,"Stroke");return Themed(frame,Border.BackgroundProperty,"Paper");}
  }
  static FrameworkElement CoverageBar(Work w){
-  double share=w.OriginalBlocks>0?Math.Clamp((double)w.GreekAligned/w.OriginalBlocks,0,1):w.GreekBlocks>0?1:0;
+  double share=w.OriginalBlocks>0&&w.GreekAligned>=0&&w.GreekAligned<=w.OriginalBlocks?(double)w.GreekAligned/w.OriginalBlocks:0;
   var grid=new Grid{Height=4,Margin=new Thickness(0,6,0,0)};grid.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(share,GridUnitType.Star)});grid.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(1-share,GridUnitType.Star)});
   var track=Themed(new Border{CornerRadius=new CornerRadius(2)},Border.BackgroundProperty,"Stroke");Grid.SetColumnSpan(track,2);grid.Children.Add(track);grid.Children.Add(Themed(new Border{CornerRadius=new CornerRadius(2)},Border.BackgroundProperty,"Accent"));
   System.Windows.Automation.AutomationProperties.SetName(grid,w.Coverage);return grid;
@@ -165,6 +167,19 @@ public partial class MainWindow : Window
  void ChangeFontSize(double step){state.FontSize=Math.Clamp(state.FontSize+step,12,36);state.LineHeight=Math.Clamp(state.LineHeight,state.FontSize,70);if(current is Session s){s.Start=s.Visible;Render();}Status.Text="Μέγεθος γραμμάτων: "+state.FontSize;ScheduleSave();}
  // Narrow windows keep the icon only, so the search box stays usable.
  void WindowResized(object s,SizeChangedEventArgs e)=>BrandText.Visibility=e.NewSize.Width<1250?Visibility.Collapsed:Visibility.Visible;
+ void InstalledCoverageClick(object s,RoutedEventArgs e)
+ {
+  var content=new StackPanel{Margin=new Thickness(16)};
+  content.Children.Add(Views.InstalledCoverage.Panel(installedCoverage.Works(repo.Works),"Τοπική βιβλιοθήκη · ποσοστά κάλυψης καταλόγου και αρχείων, όχι επιμέλεια"));
+  var work=(Library.SelectedItem as ListBoxItem)?.Tag as Work??current?.Work;
+  if(work!=null)
+  {
+   content.Children.Add(Views.InstalledCoverage.Panel(Views.InstalledCoverage.Sections(repo,work),work.Title+" · τοπικές ενότητες"));
+   content.Children.Add(Views.InstalledCoverage.Panel(installedCoverage.Works(repo.Works.Where(w=>w.Author==work.Author)),work.Author+" · τοπικά έργα"));
+  }
+  var dialog=new Window{Owner=this,Title="Κάλυψη εγκατεστημένων έργων",Width=720,Height=560,MinWidth=420,MinHeight=300,WindowStartupLocation=WindowStartupLocation.CenterOwner,Content=new ScrollViewer{Content=content,VerticalScrollBarVisibility=ScrollBarVisibility.Auto}};
+  dialog.SetResourceReference(BackgroundProperty,"Shell");dialog.SetResourceReference(ForegroundProperty,"Ink");dialog.ShowDialog();
+ }
  void AuthorsClick(object s,RoutedEventArgs e){var names=repo.Works.GroupBy(w=>w.Author).OrderBy(g=>LibraryRepository.Fold(g.Key)).Select(g=>new AuthorEntry(g.Key,g.Count())).ToArray();var list=new ListBox{ItemsSource=names,Margin=new Thickness(10)};var choose=new Button{Content="Εμφάνιση έργων",IsDefault=true};var panel=new DockPanel();DockPanel.SetDock(choose,Dock.Bottom);panel.Children.Add(choose);panel.Children.Add(list);var dialog=new Window{Owner=this,Title="Συγγραφείς Α–Ω",Width=500,Height=520,Content=panel,WindowStartupLocation=WindowStartupLocation.CenterOwner};void Go(){if(list.SelectedItem is AuthorEntry entry){dialog.Close();Search.Clear();Author.SelectedItem=entry.Name;Series.SelectedIndex=Genre.SelectedIndex=Coverage.SelectedIndex=LanguageFilter.SelectedIndex=0;OnlyFavorites.IsChecked=false;page=0;RefreshLibrary();}}choose.Click+=(_,_)=>Go();list.MouseDoubleClick+=(_,_)=>Go();dialog.ShowDialog();}
  sealed record AuthorEntry(string Name,int Count){public override string ToString()=>Name+" · "+Count+" έργα";}
  void TocClick(object s,RoutedEventArgs e){TocColumn.Width=TocColumn.Width.Value>0?new GridLength(0):new GridLength(210);}

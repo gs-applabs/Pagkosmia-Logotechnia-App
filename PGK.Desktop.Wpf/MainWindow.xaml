@@ -27,6 +27,7 @@
     <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
      <StackPanel>
       <DockPanel><Button DockPanel.Dock="Right" Click="AuthorsClick"><StackPanel Orientation="Horizontal"><TextBlock Style="{StaticResource Icon}" Text="&#xE716;"/><TextBlock Text="Συγγραφείς Α–Ω"/></StackPanel></Button><TextBlock Text="Βιβλιοθήκη" FontSize="21" FontFamily="Georgia" Margin="4,0" VerticalAlignment="Center"/></DockPanel>
+      <Button Content="Κάλυψη εγκατεστημένων έργων" Click="InstalledCoverageClick" HorizontalAlignment="Left" Margin="3,4,0,0" AutomationProperties.Name="Κάλυψη εγκατεστημένων έργων"/>
       <Expander x:Name="Filters" AutomationProperties.Name="Φίλτρα και ταξινόμηση" Foreground="{DynamicResource Ink}" Margin="3,8,3,2">
        <Expander.Header>
         <StackPanel Orientation="Horizontal">
@@ -98,6 +99,9 @@
       </Viewbox>
       <TextBlock Text="Διαλέξτε ένα βιβλίο" FontFamily="Georgia" FontSize="30" HorizontalAlignment="Center"/>
       <TextBlock Text="Διπλό κλικ σε εξώφυλλο της βιβλιοθήκης, ή Enter στο επιλεγμένο έργο." Foreground="{DynamicResource Muted}" TextAlignment="Center" TextWrapping="Wrap" Margin="0,8,0,0"/>
+      <Expander Header="Τοπική βιβλιοθήκη · πληρότητα" IsExpanded="True" Margin="0,10,0,0">
+       <ScrollViewer MaxHeight="180" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><ContentControl x:Name="InstalledCoverageHost" HorizontalContentAlignment="Stretch"/></ScrollViewer>
+      </Expander>
       <Button x:Name="Resume" Click="ResumeClick" Visibility="Collapsed" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Center" Margin="0,18,0,0" MaxWidth="420"/>
      </StackPanel>
     </Grid>
