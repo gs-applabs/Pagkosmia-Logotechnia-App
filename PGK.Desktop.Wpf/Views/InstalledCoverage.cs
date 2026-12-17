@@ -41,9 +41,9 @@ internal sealed class InstalledCoverage
         return
         [
             new("Έργα με αρχείο κειμένου",available.Length,all.Length),
-            new("Έργα με ΝΕ",available.Count(Greek),all.Length),
-            new("Πλήρης αντιστοίχιση ΝΕ",available.Count(Complete),all.Length),
-            new("Συνόψεις 2 παραγράφων",all.Count(w=>w.HasSynopsis),all.Length)
+            new("Έργα με ΝΕ",available.Count(Greek),available.Length),
+            new("Πλήρης αντιστοίχιση ΝΕ",available.Count(Complete),available.Length),
+            new("Συνόψεις εγκατεστημένων",available.Count(w=>w.HasSynopsis),available.Length)
         ];
     }
     internal static IReadOnlyList<Metric> Sections(LibraryRepository repo,Work w)
@@ -62,7 +62,7 @@ internal sealed class InstalledCoverage
                 new("Αντιστοιχισμένες ΝΕ",original.Count(b=>!string.IsNullOrWhiteSpace(b.Greek)),expected)
             ];
         }
-        catch(Exception ex) when(ex is IOException or UnauthorizedAccessException or System.Text.Json.JsonException or ArgumentException or NotSupportedException)
+        catch(Exception ex) when(ex is IOException or InvalidDataException or UnauthorizedAccessException or System.Text.Json.JsonException or ArgumentException or NotSupportedException or InvalidOperationException or KeyNotFoundException)
         {return [new("Πρωτότυπες ενότητες",0,0),new("Αντιστοιχισμένες ΝΕ",0,0)];}
     }
 
