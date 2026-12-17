@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S128",
+        "id": "HUGO-S129",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Continue Book VIII from chapter IV to end of Fantine. No repeat of existing 00946–02551 or S122–S128 witnesses; align to exact canonical source and Greek before production credit.",
+        "next": "Cosette Book I Waterloo; preserve eight existing Reader05 rows 00503–00510; verify chapter boundary against their French. Fantine candidates require stable-ID alignment and independent full coverage check.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 293,
+        "newSourceBasedTranslationCandidates": 133,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 1303,
+        "cumulativeSourceBasedTranslationCandidates": 1436,
         "candidateChapters": [
           1,
           2,
@@ -2258,6 +2258,44 @@
                 157
               ]
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/fantine-tail/S129-book-08-chapter-04.json",
+            "blob": "f079669fff824376ca0204ca4fcb9541f102df67",
+            "book": 8,
+            "chapter": 4,
+            "rows": 60,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                529,
+                534
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_1/Livre_8/04&oldid=9370889",
+              "lines": [
+                123,
+                220
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/fantine-tail/S129-book-08-chapter-05.json",
+            "blob": "cf5aa9b372ee5836f584f3e964ab9b94aa212e01",
+            "book": 8,
+            "chapter": 5,
+            "rows": 73,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                535,
+                544
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_1/Livre_8/05&oldid=9370890",
+              "lines": [
+                121,
+                235
+              ]
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -2291,11 +2329,19 @@
         "bookTwoChaptersWithCandidateOrStagedText": 13,
         "bookTwoCanonicalAlignmentComplete": false,
         "bookSevenTailCandidateRows": 189,
-        "bookEightCandidateRows": 104,
+        "bookEightCandidateRows": 237,
         "bookEightCandidateChapters": [
           1,
           2,
-          3
+          3,
+          4,
+          5
+        ],
+        "fantineCandidateAndStagedTextReachesEnd": true,
+        "fantineCanonicalAlignmentComplete": false,
+        "newCandidateCommits": [
+          "92de19a8a6988849c2b9d801616ee83d05c2452a",
+          "bad0276e5549e80bd9991d354bea60405652f623"
         ]
       },
       "correctedPriorPass": {
