@@ -1299,9 +1299,9 @@
     "aiguille": {
       "work": "lupin/aiguille.json",
       "expectedHistoricalRows": 2406,
-      "reviewedHistoricalRows": 1746,
-      "remainingHistoricalRows": 660,
-      "changedHistoricalRows": 589,
+      "reviewedHistoricalRows": 1884,
+      "remainingHistoricalRows": 522,
+      "changedHistoricalRows": 635,
       "completedChapters": [
         1,
         2,
@@ -1309,15 +1309,16 @@
         4,
         5,
         6,
-        7
+        7,
+        8
       ],
       "expectedChapters": 10,
-      "sourceRangeThrough": "chapter-07-235",
-      "nextId": "chapter-08",
-      "latestPass": "E003-S115",
-      "latestReviewedRows": 236,
-      "latestChangedRows": 89,
-      "verifiedUniqueIds": 1746,
+      "sourceRangeThrough": "chapter-08-137",
+      "nextId": "chapter-09",
+      "latestPass": "E003-S116",
+      "latestReviewedRows": 138,
+      "latestChangedRows": 46,
+      "verifiedUniqueIds": 1884,
       "duplicateIds": 0,
       "latestRecordedSourceHashesMatch": true,
       "latestCanonicalSourceHashesRecomputed": false,
@@ -1429,20 +1430,35 @@
           "revision": "R124",
           "rows": 46,
           "changed": 21
+        },
+        {
+          "path": "data/corpus-recovery/R376/lupin/aiguille/S116-R124-VIII-corrected-text.json",
+          "blob": "78dfca88613504715ef38ef7e16de44d495456be",
+          "revision": "R124",
+          "rows": 138,
+          "changed": 46
         }
       ],
       "nextHistoricalSources": [
         {
           "revision": "R124",
           "path": "history/legacy-release-snapshots/by-blob/a19d1b5b8d74a0c704b69c76888eccf029cad458/R124.json",
-          "startId": "chapter-08"
+          "startId": "chapter-09"
         },
         {
           "revision": "R125",
           "path": "history/legacy-release-snapshots/by-blob/867d22bb51a04d1a621ed09f230552879db8a5c4/R125.json"
+        },
+        {
+          "revision": "R126",
+          "path": "history/legacy-release-snapshots/by-blob/fc848c9cb1822d13bf4e88726fac08051d6f2eb8/R126.json"
+        },
+        {
+          "revision": "R127",
+          "path": "history/legacy-release-snapshots/by-blob/3ef7e5cbe42ceef34c8692a7eeced04d6f6af26f/R127.json"
         }
       ],
-      "nextWitness": "https://fr.wikisource.org/wiki/L%E2%80%99Aiguille_creuse/VIII",
+      "nextWitness": "https://fr.wikisource.org/wiki/L%E2%80%99Aiguille_creuse/IX",
       "commits": [
         "6d46973fa60c149a4346d8b25ea64d06f1c9eba1",
         "09003ef77a12eb7b386900e03ae222fdd0370756",
@@ -1458,9 +1474,10 @@
         "840e885c2a30add708e4d7d267226aeee19af079",
         "b95cd90bc1d83bdbb3ffdc27b23b9fb7bab034cc",
         "a717d412d2f22e78c84a81f235085280363ec988",
-        "c4e61262e0ab22a4ccd2cd3380e41f4fd2f2748d"
+        "c4e61262e0ab22a4ccd2cd3380e41f4fd2f2748d",
+        "84d4c4a8350a2c1a61f7630d8ff046c8ef8add10"
       ],
-      "qualification": "Chapters I–VII historical-witness editorial review; exact canonical hashes not recomputed and no production replay. Chapter II diagram not checked for integration. Chapter III stored cipher unchanged; typography still to be compared with scan. Chapter IV footnote texts recorded for layout. Chapter VI historical claims treated as fiction. Chapter VII cipher diagram/layout pending; deliberate textual discontinuity preserved.",
+      "qualification": "Chapters I–VIII historical-witness editorial review; exact canonical hashes not recomputed and no production replay. Chapter II diagram not checked for integration. Chapter III stored cipher unchanged; typography still to be compared with scan. Chapter IV footnote texts recorded for layout. Chapter VI historical claims treated as fiction. Chapter VII and VIII cipher diagram/layout pending; chapter VIII five footnotes recorded.",
       "cipherHistoricalTextPreserved": true
     },
     "authorPriority": {
