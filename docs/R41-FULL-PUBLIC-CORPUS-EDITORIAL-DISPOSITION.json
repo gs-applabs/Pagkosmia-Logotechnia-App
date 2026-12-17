@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "sourceParent": "d0cf82caef66f7384bbe0b7aa48803c9005bcdee",
+  "candidateParent": "5f58a2d4b3e95d309f1bc7235d0204e3742bcdb7",
+  "decision": "Preserve current source rows, do not auto-apply older alternatives. All historical sourceLine identities covered; 65 wording variants and one additional current source line. Editorial approval remains independent.",
+  "rows": [
+    {
+      "path": "data/translation-candidates/R182-comtesse-XIII.json",
+      "currentBlob": "3e184810c5a574d1047b393db288db985064f2e8",
+      "historicalBlob": "44d384bae4420a49b24398aa89b2073b1367d6d0",
+      "currentRows": 88,
+      "historicalRows": 88,
+      "changedSourceLines": [
+        313,
+        314,
+        316,
+        323,
+        331,
+        350,
+        352,
+        401,
+        403,
+        404,
+        415,
+        436,
+        441
+      ],
+      "additionalCurrentSourceLines": [],
+      "disposition": "keep newer main-derived candidate; historical variant available in merge parent; no editorial certification"
+    },
+    {
+      "path": "data/translation-candidates/R183-comtesse-XIV-part1.json",
+      "currentBlob": "63bfd9a036005db317ded4cacfd660b6ea01d2da",
+      "historicalBlob": "d95b9d3d5a9b1cdb7ac5e8336b8baf86f37fa7a0",
+      "currentRows": 172,
+      "historicalRows": 172,
+      "changedSourceLines": [
+        130,
+        132,
+        138,
+        151,
+        168,
+        171,
+        205,
+        207,
+        215,
+        245,
+        257,
+        262,
+        275,
+        280,
+        333,
+        359,
+        387,
+        398,
+        399,
+        405,
+        410
+      ],
+      "additionalCurrentSourceLines": [],
+      "disposition": "keep newer main-derived candidate; historical variant available in merge parent; no editorial certification"
+    },
+    {
+      "path": "data/translation-candidates/R183-comtesse-XIV-part2.json",
+      "currentBlob": "41f88f0e8311a269198ed3650151b372afffc99a",
+      "historicalBlob": "555e9c97d803e5cbd311f311dae1dd3f245f24aa",
+      "currentRows": 155,
+      "historicalRows": 154,
+      "changedSourceLines": [
+        455,
+        456,
+        457,
+        463,
+        466,
+        471,
+        480,
+        483,
+        501,
+        506,
+        516,
+        528,
+        530,
+        550,
+        557,
+        590,
+        597,
+        609,
+        627,
+        630,
+        633,
+        643
+      ],
+      "additionalCurrentSourceLines": [
+        620
+      ],
+      "disposition": "keep newer main-derived candidate; historical variant available in merge parent; no editorial certification"
+    },
+    {
+      "path": "data/translation-candidates/R188-comtesse-epilogue.json",
+      "currentBlob": "44d954e6c38a53d4c44a653d891fcaaef7b7d466",
+      "historicalBlob": "fff1e6fae346bb52dc0b98244541016235c6d867",
+      "currentRows": 22,
+      "historicalRows": 22,
+      "changedSourceLines": [
+        118,
+        128,
+        130,
+        131,
+        137,
+        138,
+        139,
+        142,
+        145
+      ],
+      "additionalCurrentSourceLines": [],
+      "disposition": "keep newer main-derived candidate; historical variant available in merge parent; no editorial certification"
+    }
+  ],
+  "changedDataPathsPreviouslyAudited": 504,
+  "identicalDataPaths": 498,
+  "otherDataDispositions": [
+    "retain current application-integration-target.json with same canonical counts and revision",
+    "retain newer E003-GIGA10 plan"
+  ],
+  "sourceDispositions": [
+    "retain current replay and tests with member-verification and overlap handling",
+    "existing candidate CI trigger and shell retained",
+    "profile safeguards and exact recovery implemented a685bd9",
+    "historical recovery docs retained 83a8c48"
+  ],
+  "certified": false
+}
