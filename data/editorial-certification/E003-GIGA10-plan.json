@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S133",
+        "id": "HUGO-S134",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Cosette Book IV chapter I onward; Book III witness chapters I–XI now represented, preserve existing Reader05 IDs 00503–00510. Canonical alignment and production replay pending.",
+        "next": "Cosette Book V chapter II onward; Book IV chapters I–V represented, Book V chapter I represented. Canonical alignment and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 431,
+        "newSourceBasedTranslationCandidates": 175,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 2673,
+        "cumulativeSourceBasedTranslationCandidates": 2848,
         "candidateChapters": [
           1,
           2,
@@ -2956,6 +2956,126 @@
                 131
               ]
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-gorbeau/S134-book-04-chapter-01.json",
+            "blob": "a9a85455a0d2cb5ea8f2e84d645ef6860be64fbf",
+            "work": "hugo/miserables-2.json",
+            "book": 4,
+            "chapter": 1,
+            "rows": 45,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                237,
+                246
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_4/01&oldid=7061444",
+              "lines": [
+                122,
+                171
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-gorbeau/S134-book-04-chapter-02.json",
+            "blob": "b1aa124afcfea25383a736d65228d349c03161e8",
+            "work": "hugo/miserables-2.json",
+            "book": 4,
+            "chapter": 2,
+            "rows": 21,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                247,
+                249
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_4/02&oldid=7061469",
+              "lines": [
+                122,
+                154
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-gorbeau/S134-book-04-chapter-03.json",
+            "blob": "c64b243a738ddd3f697d09eefd3bf755cc62ddc3",
+            "work": "hugo/miserables-2.json",
+            "book": 4,
+            "chapter": 3,
+            "rows": 34,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                250,
+                256
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_4/03&oldid=7061475",
+              "lines": [
+                122,
+                166
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-gorbeau/S134-book-04-chapter-04.json",
+            "blob": "cf390c1c6b5d8f8f25771d1ef7f190757654e41e",
+            "work": "hugo/miserables-2.json",
+            "book": 4,
+            "chapter": 4,
+            "rows": 15,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                257,
+                260
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_4/04&oldid=7061476",
+              "lines": [
+                121,
+                138
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-gorbeau/S134-book-04-chapter-05.json",
+            "blob": "5f42af5fa5e505649fca7c2b55341d292590a610",
+            "work": "hugo/miserables-2.json",
+            "book": 4,
+            "chapter": 5,
+            "rows": 36,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                261,
+                266
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_4/05&oldid=7061480",
+              "lines": [
+                123,
+                177
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-hunt/S134-book-05-chapter-01.json",
+            "blob": "a7eb1678fb74c27e71f90618ffa17c4763fa16ff",
+            "work": "hugo/miserables-2.json",
+            "book": 5,
+            "chapter": 1,
+            "rows": 24,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                269,
+                274
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_5/01&oldid=7061485",
+              "lines": [
+                122,
+                149
+              ]
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -3000,13 +3120,15 @@
         "fantineCandidateAndStagedTextReachesEnd": true,
         "fantineCanonicalAlignmentComplete": false,
         "newCandidateCommits": [
-          "90c7261a4870b4e805a439b1b7dec347b72b98ed",
-          "806d3b66e7f4cdd541e2b8b4753e4bc1fc2c930b",
-          "4cf114a9bb2bf8dd32e3d4e774fbd8ad438a31ab",
-          "91d2639f997f0d5a3410b2daaaa51d5aac4400c2"
+          "6d92bea45d997a84c26b2b1b84bb38de2750ffad",
+          "20430fd6aa701a131c5c328cc8dcf0be8573206e",
+          "1156611ca2274291063794b6320b00a6fb0cd2c8",
+          "66ba2fce463a7f11f2c4e3639e4e8bd8fb4c3859",
+          "5f1bee4642637ff93f984c8eb2d29acc692b7e60",
+          "83d55784a7b4153eb0689d7e863b65855adf5c7d"
         ],
         "fantineCandidateRows": 1436,
-        "cosetteCandidateRows": 1237,
+        "cosetteCandidateRows": 1412,
         "cosetteBookOneCandidateChapters": [
           1,
           2,
@@ -3115,7 +3237,22 @@
           }
         ],
         "cosetteBookThreeCanonicalAlignmentComplete": false,
-        "cosetteBookThreeCandidateChaptersComplete": 11
+        "cosetteBookThreeCandidateChaptersComplete": 11,
+        "cosetteBookFourCandidateRows": 151,
+        "cosetteBookFourCandidateChapters": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "cosetteBookFourCandidateChaptersComplete": 5,
+        "cosetteBookFourCanonicalAlignmentComplete": false,
+        "cosetteBookFiveCandidateRows": 24,
+        "cosetteBookFiveCandidateChapters": [
+          1
+        ],
+        "cosetteBookFiveCanonicalAlignmentComplete": false
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
