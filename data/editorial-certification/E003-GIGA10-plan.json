@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S130",
+        "id": "HUGO-S131",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Cosette Book II. Preserve Reader05 IDs miserables-2-00503–00510; all witness candidates require stable-ID alignment and independent coverage checks.",
+        "next": "Cosette Book III; preserve Reader05 stable IDs 00503–00510 by matching exact French before translating the corresponding passage; canonical alignment remains pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 358,
+        "newSourceBasedTranslationCandidates": 106,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 1868,
+        "cumulativeSourceBasedTranslationCandidates": 1974,
         "candidateChapters": [
           1,
           2,
@@ -2676,6 +2676,66 @@
                 227
               ]
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-orion/S131-book-02-chapter-01.json",
+            "blob": "da3ecca662d11faad0a0382aae690d7359465c4f",
+            "work": "hugo/miserables-2.json",
+            "book": 2,
+            "chapter": 1,
+            "rows": 23,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                113,
+                117
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_2/01&oldid=7061228",
+              "lines": [
+                124,
+                150
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-orion/S131-book-02-chapter-02.json",
+            "blob": "d48b18e212443a6627048dd68a703f2b818f8819",
+            "work": "hugo/miserables-2.json",
+            "book": 2,
+            "chapter": 2,
+            "rows": 31,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                118,
+                124
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_2/02&oldid=7061232",
+              "lines": [
+                123,
+                157
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-orion/S131-book-02-chapter-03.json",
+            "blob": "79700724f7cd5812ab1a6e8ac19fb8f9145e3c0d",
+            "work": "hugo/miserables-2.json",
+            "book": 2,
+            "chapter": 3,
+            "rows": 52,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                125,
+                136
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_2/03&oldid=7061242",
+              "lines": [
+                122,
+                177
+              ]
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -2720,25 +2780,12 @@
         "fantineCandidateAndStagedTextReachesEnd": true,
         "fantineCanonicalAlignmentComplete": false,
         "newCandidateCommits": [
-          "9c4e28c1a3dddb54d27e2469e5ccd89b49a11441",
-          "8f708aba6f1a51227a8373664208f28d77a4feef",
-          "3b4cf8b2eaa58fbf291c21fe858c0999d3f59169",
-          "aa25d3be973e53a4987c9c12513c2c03da659edc",
-          "221dc8804867b6f731bd3e5d2323e74cc8caad39",
-          "d04b1f3abe49e07f4a6bb426de0fdd49add417f2",
-          "5fb702b3e92cb8fcb8a0f7a4664b1098b60f4195",
-          "99c7384b3a267ff3bbfab902cfc9d55df9b64d1b",
-          "3f76289d9b77bbe55ea761bc34e4bb86fd16155b",
-          "885ce2a7f1a717c36eb05f0a5a6509651f4b8a32",
-          "645724cfaea981ffd3e997a7c2f05ae649cd407d",
-          "80b302cf1f1b913fbeac827d2727faefd71ebbed",
-          "f59cde224e604f0ed453c728a96aea4a5109a49f",
-          "27f61406e1dccbb121dcafe7bd011ae285b6459e",
-          "6b049081745f8b7545a068fd1f808cb54d9f3b11",
-          "ef468a9028f427f46bc131c1a411f001c2191848"
+          "9ff8e47ee96dc7835d824158549691a56918ee0d",
+          "abef33bf6afbc5082897018c163126e552527848",
+          "4dd4aef78f15b46b282d1a8e076f81bdead7672a"
         ],
         "fantineCandidateRows": 1436,
-        "cosetteCandidateRows": 432,
+        "cosetteCandidateRows": 538,
         "cosetteBookOneCandidateChapters": [
           1,
           2,
@@ -2766,7 +2813,14 @@
           "miserables-2-00510"
         ],
         "cosetteBookOneCandidateChaptersComplete": 19,
-        "cosetteBookOneCanonicalAlignmentComplete": false
+        "cosetteBookOneCanonicalAlignmentComplete": false,
+        "cosetteBookTwoCandidateChapters": [
+          1,
+          2,
+          3
+        ],
+        "cosetteBookTwoCandidateRows": 106,
+        "cosetteBookTwoCanonicalAlignmentComplete": false
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
