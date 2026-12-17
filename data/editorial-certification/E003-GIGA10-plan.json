@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S125",
+        "id": "HUGO-S126",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Fantine Book II, only unverified opening before 00946; align new witnesses with exact Greek before credit, preserve existing 00946–02551. All Book I chapters now have candidate translations; prior chapter completeness and canonical correspondence still require verification.",
+        "next": "Continue Fantine Book II chapters VI onward, check chapter XII existing Reader05 span and avoid chapter XIII Petit-Gervais; preserve prior exact staged IDs 00946–02551. Align source candidates against existing Greek before claiming new editorial coverage.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 240,
+        "newSourceBasedTranslationCandidates": 283,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 517,
+        "cumulativeSourceBasedTranslationCandidates": 800,
         "candidateChapters": [
           1,
           2,
@@ -1886,19 +1886,123 @@
                 139
               ]
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/fantine-fall/S126-book-02-chapter-01.json",
+            "blob": "8f21675f86d93183713cff0c8e0553d1c082ec23",
+            "book": 2,
+            "chapter": 1,
+            "rows": 153,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                113,
+                129
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_1/Livre_2/01&oldid=7060286",
+              "lines": [
+                122,
+                401
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/fantine-fall/S126-book-02-chapter-02.json",
+            "blob": "455921669dbab6dbcb96388a2c8a5aae0e24a565",
+            "book": 2,
+            "chapter": 2,
+            "rows": 29,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                130,
+                136
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_1/Livre_2/02&oldid=7060287",
+              "lines": [
+                121,
+                158
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/fantine-fall/S126-book-02-chapter-03.json",
+            "blob": "b8dd8f5b28c2eab379de6e0a3d0e8c3d374a450e",
+            "book": 2,
+            "chapter": 3,
+            "rows": 53,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                137,
+                144
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_1/Livre_2/03&oldid=15896345",
+              "lines": [
+                122,
+                209
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/fantine-fall/S126-book-02-chapter-04.json",
+            "blob": "fe72a3e8b19071ac9932d11d3fc3666e9fec3f32",
+            "book": 2,
+            "chapter": 4,
+            "rows": 28,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                145,
+                150
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_1/Livre_2/04&oldid=7060289",
+              "lines": [
+                122,
+                166
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/fantine-fall/S126-book-02-chapter-05.json",
+            "blob": "fc7078c0b9830d798bf27ff79734fbe44cf8ac65",
+            "book": 2,
+            "chapter": 5,
+            "rows": 20,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                151,
+                154
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_1/Livre_2/05&oldid=7060291",
+              "lines": [
+                123,
+                156
+              ]
+            }
           }
         ],
         "newCandidateCommits": [
-          "8193df0b986c4dce292ca77538294133de6a15f0",
-          "853255812587bac3a77ccc94e0e8bc2a063f0909",
-          "2aef42352b89f152762ef0b06804ba974f66b3c2",
-          "c7df1a4e425c4396e8d9fb9e2522ff14582d846e",
-          "8f8a1947cf9a669f4e8b3190d41c95eb483864ef",
-          "c8500e48b8d24e9359bd9ef73f53ffcacb139127",
-          "1a2695cb4b61fae02821da5ec43f99d1eaf8be91"
+          "61cc236672b643978799a0476813ae5795ac2d52",
+          "abda17217f4ed9966a7cbab8a54b416e318fea04",
+          "490bed1128e1240a5758fa284f50b147e464a514",
+          "f24b70412ba47a98ae4add723075b0ae15ea4bfa",
+          "83f9cb4aad166faa8614d5905833ff7165beab2a"
         ],
         "bookOneCandidateChaptersComplete": 14,
-        "bookOneCanonicalAlignmentComplete": false
+        "bookOneCanonicalAlignmentComplete": false,
+        "bookTwoCandidateChapters": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "bookTwoCandidateRows": 283,
+        "bookTwoPreviouslyStagedChapters": [
+          13
+        ]
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
