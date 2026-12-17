@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S121",
+        "id": "HUGO-S122",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,7 +1576,27 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Review only currently unverified opening through 00945 and potential tail beyond 02551 after cross-session reconciliation; preserve Cozette 00503–00510."
+        "next": "Continue with missing opening only after checking cross-session evidence; align witness candidates against exact existing Greek and preserve prior 00946–02551 interval.",
+        "previousRegistryPass": "HUGO-S121",
+        "newSourceBasedTranslationCandidates": 19,
+        "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
+        "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
+        "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
+        "candidateScope": "Fantine book I chapter I, full witness chapter; no R260 IDs assigned",
+        "sourceWitness": {
+          "edition": "Émile Testard, 1890",
+          "pages": [
+            7,
+            12
+          ],
+          "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_1/Livre_1/01&oldid=7060042",
+          "lines": [
+            125,
+            151
+          ],
+          "author": "Victor Hugo",
+          "originalPublication": 1862
+        }
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
