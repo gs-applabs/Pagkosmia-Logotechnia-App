@@ -1060,17 +1060,18 @@
   "hugoMulti1500Review": {
     "asOf": "2026-12-17",
     "scope": "hugo/miserables-1.json, R260 staging against intended R376; 1500 unique IDs 01052–02551",
-    "latestPass": "01J",
+    "latestPass": "01K",
     "priorBilingualRows": 814,
-    "newBilingualRows": 121,
-    "newChangedAgainstR260": 120,
+    "newBilingualRows": 164,
+    "newChangedAgainstR260": 163,
     "newRetainedAgainstR260": 1,
-    "bilingualRows": 935,
-    "bilingualChangedAgainstR260": 875,
+    "bilingualRows": 978,
+    "bilingualChangedAgainstR260": 918,
     "bilingualRetainedAgainstR260": 60,
-    "mechanicalOnlyRows": 565,
+    "mechanicalOnlyRows": 522,
     "fullyBilingualParts": [
       2,
+      9,
       12,
       13,
       14,
@@ -1085,21 +1086,23 @@
       "05": 56,
       "06": 57,
       "07": 55,
-      "08": 47,
-      "09": 43
+      "08": 47
     },
     "commits": {
       "01G": "3962720856edaf9bb978811603704f2b439930b5",
       "01H": "f315a95ad116d8a34166751321a49c076c92dffa",
       "01I": "fa898956c6b9500cb56828825e9fde853c611ded",
       "01J": "384e2a0a4131a4fb5a475dfb16b2814c74f1f353",
-      "readbackSummary": "cabb210993bfe4058946078cf0779da242a11b00"
+      "readbackSummary": "fbece0d3b0e58e0166e246ebea6c3680884646b4",
+      "01K": "3935db2fc1098f67e80e32e622a8653e0652331e"
     },
     "sourceAndBaseRowHashesCheckedBeforeEdit": true,
     "uniqueIdsReadback": 1500,
     "canonicalCreditedRows": 0,
     "independentReview": false,
     "productionReplay": false,
-    "qualification": "Separate staging progress. Do not add to the 10355 snapshot-bound canonical review count; full R260 source archive and R376 replay not verified. Historical and literary allusions flagged for independent review."
+    "qualification": "Separate staging progress. Do not add to the 10355 snapshot-bound canonical review count; full R260 source archive and R376 replay not verified. Historical and literary allusions flagged for independent review.",
+    "latestPassBilingualRows": 43,
+    "latestPassChangedAgainstR260": 43
   }
 }
