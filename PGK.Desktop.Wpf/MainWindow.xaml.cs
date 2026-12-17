@@ -524,10 +524,27 @@ public partial class MainWindow : Window
   System.Windows.Automation.AutomationProperties.SetName(filter,"Αναζήτηση τίτλου και σημειώσεων");
   var onlyCurrent=new CheckBox{Content="Τρέχον έργο",IsEnabled=current!=null,VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(4)};
   var open=new Button{Content="Άνοιγμα έργου",IsEnabled=false};
+  var export=new Button{Content="Εξαγωγή επιλογής JSON",Margin=new Thickness(4)};
+  System.Windows.Automation.AutomationProperties.SetName(export,"Τοπική εξαγωγή φιλτραρισμένου ημερολογίου");
   System.Windows.Automation.AutomationProperties.SetLiveSetting(summary,System.Windows.Automation.AutomationLiveSetting.Polite);
-  top.Children.Add(add);top.Children.Add(edit);top.Children.Add(remove);top.Children.Add(open);top.Children.Add(filter);top.Children.Add(onlyCurrent);top.Children.Add(summary);root.Children.Add(list);dlg.Content=root;
+  top.Children.Add(add);top.Children.Add(edit);top.Children.Add(remove);top.Children.Add(open);top.Children.Add(export);top.Children.Add(filter);top.Children.Add(onlyCurrent);top.Children.Add(summary);root.Children.Add(list);dlg.Content=root;
   void Refresh(){string? selected=(list.SelectedItem as ReadingJournalEntry)?.Id;var matches=FilterJournal15(state.Journal,filter.Text,onlyCurrent.IsChecked==true?current?.Work.Id:null);list.ItemsSource=matches;list.SelectedItem=matches.FirstOrDefault(e=>e.Id==selected);summary.Text=$"{matches.Length:N0}/{state.Journal.Count:N0} καταχωρίσεις · τοπικά";}
   filter.TextChanged+=(_,_)=>Refresh();onlyCurrent.Checked+=(_,_)=>Refresh();onlyCurrent.Unchecked+=(_,_)=>Refresh();
+  export.Click+=(_,_)=>{
+   var entries=FilterJournal15(state.Journal,filter.Text,onlyCurrent.IsChecked==true?current?.Work.Id:null);
+   if(entries.Length==0){summary.Text="Δεν υπάρχουν καταχωρίσεις στην επιλογή.";return;}
+   var picker=new SaveFileDialog{Title="Τοπική εξαγωγή ημερολογίου",Filter="JSON (*.json)|*.json",DefaultExt=".json",AddExtension=true,OverwritePrompt=true,FileName="PGK-reading-journal.json"};
+   if(picker.ShowDialog(dlg)!=true)return;
+   string? temp=null;
+   try{
+    string full=Path.GetFullPath(picker.FileName);
+    var report=new{schema="pgk-reading-journal-export-v1",scope="filtered local reading journal",exportedUtc=DateTimeOffset.UtcNow,count=entries.Length,entries=entries.Select(e=>new{id=e.Id,workId=e.WorkId,title=e.Title,createdUtc=e.CreatedUtc,note=e.Note}).ToArray()};
+    temp=full+"."+Guid.NewGuid().ToString("N")+".tmp";
+    using(var stream=new FileStream(temp,FileMode.CreateNew,FileAccess.Write,FileShare.None)){System.Text.Json.JsonSerializer.Serialize(stream,report,new System.Text.Json.JsonSerializerOptions{WriteIndented=true});stream.Flush(true);}
+    File.Move(temp,full,true);temp=null;summary.Text=$"Εξήχθησαν {entries.Length:N0} τοπικές καταχωρίσεις.";
+   }catch(Exception ex){summary.Text="Αποτυχία εξαγωγής: "+ex.Message;}
+   finally{if(temp!=null)try{File.Delete(temp);}catch(IOException){}catch(UnauthorizedAccessException){}}
+  };
   void SaveJournal(){try{Persist();Refresh();}catch(Exception ex){Refresh();summary.Text="Δεν αποθηκεύτηκε: "+ex.Message;Status.Text=summary.Text;ScheduleSave();}}
   add.Click+=(_,_)=>{if(current is not Session c)return;var note=Prompt("Σημείωση ημερολογίου","");if(string.IsNullOrWhiteSpace(note))return;if(note.Length>2000||state.Journal.Count>=2000){MessageBox.Show(dlg,"Όριο 2.000 χαρακτήρων και 2.000 καταχωρίσεων.");return;}state.Journal.Add(new ReadingJournalEntry(Guid.NewGuid().ToString("N"),c.Work.Id,c.Work.Title,DateTimeOffset.UtcNow,note.Trim()));SaveJournal();};
   list.SelectionChanged+=(_,_)=>{edit.IsEnabled=remove.IsEnabled=open.IsEnabled=list.SelectedItem is ReadingJournalEntry;};
