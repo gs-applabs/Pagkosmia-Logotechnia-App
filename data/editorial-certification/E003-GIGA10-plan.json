@@ -1545,14 +1545,46 @@
         "qualification": "Existing proposals; methods not recorded on individual rows. Reconcile evidence before counting as bilingual completion."
       },
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
-      "status": "hugo-active-bilingual-staging",
+      "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
+        "id": "HUGO-S121",
+        "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
+        "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
+        "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
+        "newEditorialRows": 0,
+        "recoveredPreviousHugoRows": 30,
+        "bilingualStagedUniqueRows": 1614,
+        "works": [
+          {
+            "work": "hugo/miserables-1.json",
+            "firstId": "miserables-1-00946",
+            "lastId": "miserables-1-02551",
+            "uniqueRows": 1606,
+            "changedAgainstR260": 1537,
+            "retainedAgainstR260": 69,
+            "unverifiedOpeningThrough": "miserables-1-00945",
+            "tailStatus": "not verified"
+          },
+          {
+            "work": "hugo/miserables-2.json",
+            "firstId": "miserables-2-00503",
+            "lastId": "miserables-2-00510",
+            "uniqueRows": 8,
+            "changedAgainstR260": 8,
+            "retainedAgainstR260": 0
+          }
+        ],
+        "canonicalCredit": 0,
+        "productionIntegrated": false,
+        "next": "Review only currently unverified opening through 00945 and potential tail beyond 02551 after cross-session reconciliation; preserve Cozette 00503–00510."
+      },
+      "correctedPriorPass": {
         "id": "HUGO-S120",
         "work": "hugo/miserables-1.json",
         "reviewPath": "data/editorial-staging/hugo/petit-gervais/S120-reviewed.json",
         "reviewBlob": "84d2e3648e132addd94e768affab1d5fb997126e",
         "commit": "69024f65ff9298224c4e1c3fdbb119cf3cf36ff9",
-        "newEditorialRows": 84,
+        "newEditorialRows": 0,
         "changedPreviousProposals": 25,
         "retainedPreviousProposals": 59,
         "bilingualLabelledRows": 1584,
@@ -1563,8 +1595,16 @@
         "productionIntegrated": false,
         "firstId": "miserables-1-00968",
         "lastId": "miserables-1-02551",
-        "next": "Review the opening range 00001–00967 and check whether any IDs follow 02551; do not repeat the confirmed staging interval. Work-wide denominator not verified."
-      }
+        "next": "Review the opening range 00001–00967 and check whether any IDs follow 02551; do not repeat the confirmed staging interval. Work-wide denominator not verified.",
+        "rereviewRows": 84,
+        "correction": "ca64414 already established full bilingual review before S120; S120 improved 25 prior proposals, did not extend coverage."
+      },
+      "crossSessionReconciliationRules": [
+        "Before each pass reconcile accessible related conversation evidence, current main and active branches, editorial and visual-staging JSON and historical ledger.",
+        "Key by work + stable ID, compare hashes and use latest verified version without overwriting newer edits.",
+        "Do not equate previous proposals or rereview with newly covered rows; no canonical credit without production replay.",
+        "No blanket assertion that every conversation or archive has been retrieved; unknown ranges remain unverified."
+      ]
     }
   }
 }
