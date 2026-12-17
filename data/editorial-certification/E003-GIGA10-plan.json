@@ -1545,18 +1545,25 @@
         "qualification": "Existing proposals; methods not recorded on individual rows. Reconcile evidence before counting as bilingual completion."
       },
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
-      "status": "hugo-active-staging-inventory-verified",
+      "status": "hugo-active-bilingual-staging",
       "latestHugoPass": {
-        "id": "HUGO-S119",
+        "id": "HUGO-S120",
         "work": "hugo/miserables-1.json",
-        "inventoryPath": "data/editorial-certification/HUGO-S119-miserables-1-staging-inventory.json",
-        "commit": "eb5651a3883aa508805ac6995cfcb04813151774",
-        "uniqueExistingRows": 1584,
-        "bilingualLabelledRows": 1500,
-        "unclassifiedRows": 84,
-        "newEditorialRows": 0,
+        "reviewPath": "data/editorial-staging/hugo/petit-gervais/S120-reviewed.json",
+        "reviewBlob": "84d2e3648e132addd94e768affab1d5fb997126e",
+        "commit": "69024f65ff9298224c4e1c3fdbb119cf3cf36ff9",
+        "newEditorialRows": 84,
+        "changedPreviousProposals": 25,
+        "retainedPreviousProposals": 59,
+        "bilingualLabelledRows": 1584,
+        "bilingualChangedAgainstBase": 1515,
+        "bilingualRetainedAgainstBase": 69,
+        "unclassifiedRows": 0,
         "canonicalCredit": 0,
-        "next": "Inventory remaining work ranges, then review only missing or unclassified rows."
+        "productionIntegrated": false,
+        "firstId": "miserables-1-00968",
+        "lastId": "miserables-1-02551",
+        "next": "Review the opening range 00001–00967 and check whether any IDs follow 02551; do not repeat the confirmed staging interval. Work-wide denominator not verified."
       }
     }
   }
