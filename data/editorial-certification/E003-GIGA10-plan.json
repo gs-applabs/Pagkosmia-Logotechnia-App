@@ -1299,9 +1299,9 @@
     "aiguille": {
       "work": "lupin/aiguille.json",
       "expectedHistoricalRows": 2406,
-      "reviewedHistoricalRows": 2075,
-      "remainingHistoricalRows": 331,
-      "changedHistoricalRows": 692,
+      "reviewedHistoricalRows": 2406,
+      "remainingHistoricalRows": 0,
+      "changedHistoricalRows": 776,
       "completedChapters": [
         1,
         2,
@@ -1311,21 +1311,22 @@
         6,
         7,
         8,
-        9
+        9,
+        10
       ],
       "expectedChapters": 10,
-      "sourceRangeThrough": "chapter-09-190",
-      "nextId": "chapter-10",
-      "latestPass": "E003-S117",
-      "latestReviewedRows": 191,
-      "latestChangedRows": 57,
-      "verifiedUniqueIds": 2075,
+      "sourceRangeThrough": "chapter-10-330",
+      "nextId": null,
+      "latestPass": "E003-S118",
+      "latestReviewedRows": 331,
+      "latestChangedRows": 84,
+      "verifiedUniqueIds": 2406,
       "duplicateIds": 0,
       "latestRecordedSourceHashesMatch": true,
       "latestCanonicalSourceHashesRecomputed": false,
       "canonicalCredit": 0,
       "productionIntegrated": false,
-      "historicalWitnessReviewComplete": false,
+      "historicalWitnessReviewComplete": true,
       "packets": [
         {
           "path": "data/corpus-recovery/R376/lupin/aiguille/S108-R117-I-001-corrected-text.json",
@@ -1452,24 +1453,31 @@
           "revision": "R125",
           "rows": 187,
           "changed": 57
-        }
-      ],
-      "nextHistoricalSources": [
+        },
         {
+          "path": "data/corpus-recovery/R376/lupin/aiguille/S118-R125-X-corrected-text.json",
+          "blob": "e918928d6a879a8ce5d830b935a4a3f5776d8fa0",
           "revision": "R125",
-          "path": "history/legacy-release-snapshots/by-blob/867d22bb51a04d1a621ed09f230552879db8a5c4/R125.json",
-          "startId": "chapter-10"
+          "rows": 46,
+          "changed": 13
         },
         {
+          "path": "data/corpus-recovery/R376/lupin/aiguille/S118-R126-X-corrected-text.json",
+          "blob": "d1e0cb73a1a25757e324e634bb06e463af1f1e17",
           "revision": "R126",
-          "path": "history/legacy-release-snapshots/by-blob/fc848c9cb1822d13bf4e88726fac08051d6f2eb8/R126.json"
+          "rows": 264,
+          "changed": 67
         },
         {
+          "path": "data/corpus-recovery/R376/lupin/aiguille/S118-R127-X-corrected-text.json",
+          "blob": "8bd8b016a148d5946e9db65ccf6611650d85ba31",
           "revision": "R127",
-          "path": "history/legacy-release-snapshots/by-blob/3ef7e5cbe42ceef34c8692a7eeced04d6f6af26f/R127.json"
+          "rows": 21,
+          "changed": 4
         }
       ],
-      "nextWitness": "https://fr.wikisource.org/wiki/L%E2%80%99Aiguille_creuse/X",
+      "nextHistoricalSources": [],
+      "nextWitness": null,
       "commits": [
         "6d46973fa60c149a4346d8b25ea64d06f1c9eba1",
         "09003ef77a12eb7b386900e03ae222fdd0370756",
@@ -1488,9 +1496,12 @@
         "c4e61262e0ab22a4ccd2cd3380e41f4fd2f2748d",
         "84d4c4a8350a2c1a61f7630d8ff046c8ef8add10",
         "872e96fd65600b214d628705813f5a8fa2b98b9e",
-        "c07935f7f194e193d4d8d9c40f772afd71d3de77"
+        "c07935f7f194e193d4d8d9c40f772afd71d3de77",
+        "3702736e39c79bf7522c898d30156a2b0ae806d1",
+        "5a18a70c9612baa285b9857bd70e3a63b3a6aaad",
+        "bf3bf8997cae3ab64210f6ba19bde5df982a16a9"
       ],
-      "qualification": "Chapters I–IX historical-witness editorial review; exact canonical hashes not recomputed and no production replay. Chapter II diagram not checked for integration. Chapter III stored cipher unchanged; typography still to be compared with scan. Chapter IV footnote texts recorded for layout. Chapter VI historical claims treated as fiction. Chapter VII–IX cipher diagram/layout pending; chapters VIII and IX footnotes recorded.",
+      "qualification": "Chapters I–X historical editorial packets complete. No canonical hashes recomputed, no production replay or canonical credit. Chapter II diagram not checked for integration; chapter III stored cipher unchanged; chapters VII–IX cipher diagram/layout pending; footnotes in IV, VIII, IX, X recorded for layout. Historical claims treated as fiction. Chapter X witness: Lafitte 1912 pp.302–344; chapter end verified.",
       "cipherHistoricalTextPreserved": true
     },
     "authorPriority": {
