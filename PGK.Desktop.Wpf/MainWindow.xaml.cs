@@ -85,7 +85,7 @@ public partial class MainWindow : Window
  void PrevPage(object s,RoutedEventArgs e){page=Math.Max(0,page-1);RefreshLibrary();}void NextPage(object s,RoutedEventArgs e){page++;RefreshLibrary();}
  void OpenSelected(object s,MouseButtonEventArgs e){if(Library.SelectedItem is ListBoxItem {Tag:Work w})Open(w);}
  void LibraryKey(object s,KeyEventArgs e){if(e.Key==Key.Enter&&Library.SelectedItem is ListBoxItem {Tag:Work w}){Open(w);e.Handled=true;}}
- void Open(Work w,int? index=null,string? blockId=null){try{if(string.IsNullOrWhiteSpace(w.Path)){Status.Text="Το έργο υπάρχει στον κατάλογο, αλλά δεν διαθέτει ενσωματωμένο κείμενο.";WorkDetails15(w);return;}if(repo.Works.Count(candidate=>candidate.Id==w.Id)!=1){Status.Text="Αμφίσημη ταυτότητα έργου. Δεν άλλαξε η θέση ανάγνωσης.";return;}if(current!=null)Remember();if(!sessions.TryGetValue(w.Id,out var sess)){if(sessions.Count>=MaxTabs){Status.Text="Όριο 12 ανοιχτών βιβλίων. Κλείστε μια καρτέλα.";return;}var blocks=repo.Read(w);if(blockId!=null&&blocks.Count(b=>b.Id==blockId)!=1){Status.Text="Η ενότητα λείπει ή έχει αμφίσημη ταυτότητα στην τρέχουσα έκδοση.";return;}sess=new Session(w,blocks);if(state.Modes.TryGetValue(w.Id,out var savedMode))sess.Mode=savedMode;if(state.Positions.TryGetValue(w.Id,out var id)){int i=Array.FindIndex(blocks,b=>b.Id==id);if(i>=0&&blocks.Count(b=>b.Id==id)==1)sess.Start=sess.Visible=i;}sessions[w.Id]=sess;updating=true;Tabs.Items.Add(w);}
+ void Open(Work w,int? index=null,string? blockId=null){try{if(string.IsNullOrWhiteSpace(w.Path)){Status.Text="Το έργο υπάρχει στον κατάλογο, αλλά δεν διαθέτει ενσωματωμένο κείμενο.";return;}if(repo.Works.Count(candidate=>candidate.Id==w.Id)!=1){Status.Text="Αμφίσημη ταυτότητα έργου. Δεν άλλαξε η θέση ανάγνωσης.";return;}if(current!=null)Remember();if(!sessions.TryGetValue(w.Id,out var sess)){if(sessions.Count>=MaxTabs){Status.Text="Όριο 12 ανοιχτών βιβλίων. Κλείστε μια καρτέλα.";return;}var blocks=repo.Read(w);if(blockId!=null&&blocks.Count(b=>b.Id==blockId)!=1){Status.Text="Η ενότητα λείπει ή έχει αμφίσημη ταυτότητα στην τρέχουσα έκδοση.";return;}sess=new Session(w,blocks);if(state.Modes.TryGetValue(w.Id,out var savedMode))sess.Mode=savedMode;if(state.Positions.TryGetValue(w.Id,out var id)){int i=Array.FindIndex(blocks,b=>b.Id==id);if(i>=0&&blocks.Count(b=>b.Id==id)==1)sess.Start=sess.Visible=i;}sessions[w.Id]=sess;updating=true;Tabs.Items.Add(w);}
  if(blockId!=null){int resolved=Array.FindIndex(sess.Blocks,b=>b.Id==blockId);if(resolved<0||sess.Blocks.Count(b=>b.Id==blockId)!=1){Status.Text="Η ενότητα λείπει ή έχει αμφίσημη ταυτότητα στην τρέχουσα έκδοση.";return;}index=resolved;}
  current=sess;sess.Start=index??sess.Visible;state.History.Remove(w.Id);state.History.Insert(0,w.Id);if(state.History.Count>200)state.History.RemoveAt(200);Welcome.Visibility=Visibility.Collapsed;ReaderArea.Visibility=Visibility.Visible;updating=true;Tabs.SelectedItem=w;TitleText.Text=w.Title;Details.Text=$"{w.Author} · {w.Coverage} · {w.Status}";
  var modes=new List<string>();if(w.GreekBlocks>0)modes.Add("Νέα ελληνικά");if(w.OriginalBlocks>0)modes.Add("Πρωτότυπο");if(w.OriginalLanguage!="en"&&w.Languages.Contains("en"))modes.Add("English");if(w.GreekAligned>0)modes.Add("Πρωτότυπο + ΝΕ");if(w.OriginalLanguage!="en"&&sess.Blocks.Any(b=>b.Original.Length>0&&b.English.Length>0))modes.Add("Πρωτότυπο + EN");if(w.OriginalLanguage is not ("en" or "el")&&sess.Blocks.Any(b=>b.Original.Length>0&&b.Greek.Length>0&&b.English.Length>0))modes.Add("Τρίγλωσσο");Mode.ItemsSource=modes;Mode.SelectedItem=modes.Contains(sess.Mode)?sess.Mode:modes.FirstOrDefault();sess.Mode=Mode.SelectedItem as string??"";
@@ -444,11 +444,13 @@ public partial class MainWindow : Window
    count.Text=$"{shown.Length:N0} / {books.Length:N0} έργα";
   }
   Work? Selected()=> (list.SelectedItem as ListBoxItem)?.Tag as Work;
-  void Read(){if(Selected() is Work w){dialog.Close();Open(w);}}
-  read.Click+=(_,_)=>Read();details.Click+=(_,_)=>{if(Selected() is Work w){dialog.Close();WorkDetails15(w);}};
+  void Read(){if(Selected() is Work w&&!string.IsNullOrWhiteSpace(w.Path)){dialog.Close();Open(w);}}
+  void Details(){if(Selected() is Work w){dialog.Close();WorkDetails15(w);}}
+  void Activate(){if(Selected() is Work w){if(string.IsNullOrWhiteSpace(w.Path))Details();else Read();}}
+  read.Click+=(_,_)=>Read();details.Click+=(_,_)=>Details();
   filter.Click+=(_,_)=>{dialog.Close();FilterAuthor15(name);};close.Click+=(_,_)=>dialog.Close();
-  list.SelectionChanged+=(_,_)=>read.IsEnabled=details.IsEnabled=Selected()!=null;
-  list.MouseDoubleClick+=(_,_)=>Read();list.KeyDown+=(_,e)=>{if(e.Key==Key.Enter){Read();e.Handled=true;}};
+  list.SelectionChanged+=(_,_)=>{var selected=Selected();details.IsEnabled=selected!=null;read.IsEnabled=selected!=null&&!string.IsNullOrWhiteSpace(selected.Path);};
+  list.MouseDoubleClick+=(_,_)=>Activate();list.KeyDown+=(_,e)=>{if(e.Key==Key.Enter){Activate();e.Handled=true;}};
   search.TextChanged+=(_,_)=>Refresh();dialog.Content=root;Refresh();dialog.ShowDialog();
  }
  void TocClick(object s,RoutedEventArgs e){tocOverride15=TocColumn.Width.Value<=0;UpdateLayout15(ActualWidth);}
