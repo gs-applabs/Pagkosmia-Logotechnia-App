@@ -5,11 +5,11 @@ namespace PGK.Desktop.Wpf;
 internal sealed record ReaderTypography(string Font,double Dip,int AlignmentIndex,bool Hyphenation)
 {
  internal static ReaderTypography Default {get;}=new("Georgia",10.6*96/72,0,false);
- internal static ReaderTypography From(ReaderState s)=>new(string.IsNullOrWhiteSpace(s.Font)?"Georgia":s.Font,Math.Clamp(s.FontSize,12,36),Math.Clamp(s.Alignment,0,2),s.Hyphenation);
+ internal static ReaderTypography From(ReaderState s)=>new(string.IsNullOrWhiteSpace(s.Font)?"Georgia":s.Font,double.IsFinite(s.FontSize)?Math.Clamp(s.FontSize,12,36):19,Math.Clamp(s.Alignment,0,2),s.Hyphenation);
  internal static TextAlignment Align(int index)=>index==2?TextAlignment.Justify:index==1?TextAlignment.Right:TextAlignment.Left;
  internal TextAlignment Alignment=>Align(AlignmentIndex);
  internal string WordAlignment=>AlignmentIndex==2?"both":AlignmentIndex==1?"right":"left";
  internal int HalfPoints=>(int)Math.Round(Dip*72/96*2);
  internal string Css=>"font-family:'"+string.Concat(Font.Select(c=>c<' '||"'\\<>&\"".Contains(c)?"\\"+((int)c).ToString("x",CultureInfo.InvariantCulture)+" ":c.ToString()))+"',serif;font-size:"+(Dip*72/96).ToString("0.##",CultureInfo.InvariantCulture)+"pt;text-align:"+(AlignmentIndex==2?"justify":WordAlignment)+";hyphens:"+(Hyphenation?"auto":"none");
- internal static XmlLanguage Language(string? code){try{return XmlLanguage.GetLanguage(string.IsNullOrWhiteSpace(code)?"el-GR":code);}catch(ArgumentException){return XmlLanguage.GetLanguage("el-GR");}}
+ internal static XmlLanguage Language(string? code){try{return XmlLanguage.GetLanguage(string.IsNullOrWhiteSpace(code)||code=="el"?"el-GR":code=="en"?"en-US":code);}catch(ArgumentException){return XmlLanguage.GetLanguage("el-GR");}}
 }
