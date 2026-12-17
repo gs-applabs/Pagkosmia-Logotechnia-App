@@ -536,19 +536,58 @@ public partial class MainWindow : Window
  }
  void PublicationTimeline15()
  {
-  var dlg=new Window{Owner=this,Title="Χρονολόγιο εκδόσεων",Width=800,Height=580,MinWidth=480,MinHeight=320,WindowStartupLocation=WindowStartupLocation.CenterOwner};
+  var dlg=new Window{Owner=this,Title="Χρονολόγιο εκδόσεων",Width=850,Height=620,MinWidth=480,MinHeight=350,WindowStartupLocation=WindowStartupLocation.CenterOwner};
   dlg.SetResourceReference(BackgroundProperty,"Shell");dlg.SetResourceReference(ForegroundProperty,"Ink");
   var root=new DockPanel{Margin=new Thickness(12)};var top=new StackPanel();DockPanel.SetDock(top,Dock.Top);root.Children.Add(top);
-  top.Children.Add(new TextBlock{Text="Έτη έκδοσης από τον κατάλογο, όχι χρονολογία πλοκής ή υποθετική ταξινόμηση σε λογοτεχνικά κινήματα.",TextWrapping=TextWrapping.Wrap});
-  var filter=new TextBox{MaxLength=120,Margin=new Thickness(0,8,0,8)};System.Windows.Automation.AutomationProperties.SetName(filter,"Φίλτρο χρονολογίου εκδόσεων");top.Children.Add(filter);
-  var count=new TextBlock{Margin=new Thickness(0,0,0,8)};top.Children.Add(count);
+  top.Children.Add(new TextBlock{Text="Έτη έκδοσης όπως δηλώνονται στον κατάλογο, όχι χρονολογία πλοκής. Η πηγή έργου δεν πιστοποιεί αυτομάτως το έτος έκδοσης.",TextWrapping=TextWrapping.Wrap});
+  var filter=new TextBox{MaxLength=120,Margin=new Thickness(0,8,0,8)};System.Windows.Automation.AutomationProperties.SetName(filter,"Αναζήτηση τίτλου, συγγραφέα, σειράς ή έτους");top.Children.Add(filter);
+  var facets=new WrapPanel{Margin=new Thickness(0,0,0,6)};top.Children.Add(facets);
+  var author=new ComboBox{MinWidth=165,MaxWidth=260,Margin=new Thickness(0,0,8,4)};
+  var yearMode=new ComboBox{ItemsSource=new[]{"Όλα τα έτη","Με έτος","Χωρίς έτος","Διάστημα ετών"},SelectedIndex=0,MinWidth=145,Margin=new Thickness(0,0,8,4)};
+  var first=new TextBox{Width=64,MaxLength=4,Margin=new Thickness(0,0,4,4),IsEnabled=false};
+  var last=new TextBox{Width=64,MaxLength=4,Margin=new Thickness(0,0,8,4),IsEnabled=false};
+  System.Windows.Automation.AutomationProperties.SetName(author,"Συγγραφική απόδοση");
+  System.Windows.Automation.AutomationProperties.SetName(yearMode,"Διαθεσιμότητα έτους έκδοσης");
+  System.Windows.Automation.AutomationProperties.SetName(first,"Από έτος έκδοσης");
+  System.Windows.Automation.AutomationProperties.SetName(last,"Έως έτος έκδοσης");
+  facets.Children.Add(author);facets.Children.Add(yearMode);
+  facets.Children.Add(new TextBlock{Text="Από",VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(0,0,4,4)});facets.Children.Add(first);
+  facets.Children.Add(new TextBlock{Text="έως",VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(0,0,4,4)});facets.Children.Add(last);
+  var count=new TextBlock{Margin=new Thickness(0,0,0,8),TextWrapping=TextWrapping.Wrap};top.Children.Add(count);
   System.Windows.Automation.AutomationProperties.SetLiveSetting(count,System.Windows.Automation.AutomationLiveSetting.Polite);
+  var bottom=new StackPanel{Margin=new Thickness(0,8,0,0)};DockPanel.SetDock(bottom,Dock.Bottom);root.Children.Add(bottom);
+  var detail=new TextBlock{TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,0,0,4)};bottom.Children.Add(detail);
+  var source=new TextBox{IsReadOnly=true,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,0,0,4),MaxHeight=80,VerticalScrollBarVisibility=ScrollBarVisibility.Auto};bottom.Children.Add(source);
+  System.Windows.Automation.AutomationProperties.SetName(source,"Δηλωμένη πηγή έργου");
+  var buttons=new WrapPanel();bottom.Children.Add(buttons);
+  var open=new Button{Content="Στοιχεία έργου",IsEnabled=false,Margin=new Thickness(0,0,8,4)};buttons.Children.Add(open);
+  var read=new Button{Content="Ανάγνωση",IsEnabled=false,Margin=new Thickness(0,0,8,4)};buttons.Children.Add(read);
   var list=new ListBox{DisplayMemberPath="Caption"};root.Children.Add(list);dlg.Content=root;
   System.Windows.Automation.AutomationProperties.SetName(list,"Έργα κατά έτος έκδοσης");
-  var rows=repo.Works.OrderBy(w=>w.Year==0?int.MaxValue:w.Year).ThenBy(w=>w.SortKey).Select(w=>new TimelineRow15(w)).ToArray();
-  void Refresh(){var words=LibraryRepository.Fold(filter.Text).Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries);var shown=rows.Where(r=>words.All(q=>LibraryRepository.Fold(r.Caption).Contains(q,StringComparison.Ordinal))).ToArray();list.ItemsSource=shown;count.Text=$"{shown.Length} έργα · {shown.Count(r=>r.Work.Year==0)} χωρίς καταγεγραμμένο έτος";}
-  void Go(){if(list.SelectedItem is TimelineRow15 row){dlg.Close();Open(row.Work);}}
-  filter.TextChanged+=(_,_)=>Refresh();list.MouseDoubleClick+=(_,_)=>Go();list.KeyDown+=(_,e)=>{if(e.Key==Key.Enter){Go();e.Handled=true;}};Refresh();dlg.ShowDialog();
+  var rows=repo.Works.OrderBy(w=>w.Year<=0?int.MaxValue:w.Year).ThenBy(w=>w.SortKey).ThenBy(w=>w.Id,StringComparer.Ordinal).Select(w=>new TimelineRow15(w)).ToArray();
+  var authors=rows.GroupBy(r=>AuthorGroup15(r.Work.Author??""),StringComparer.Ordinal)
+   .Select(g=>(Key:g.Key,Label:ContextFor15(g.First().Work.Author??"")?.Names[0]??g.First().Work.Author??""))
+   .OrderBy(x=>x.Label,StringComparer.CurrentCultureIgnoreCase).ToArray();
+  author.ItemsSource=new[]{"Όλοι οι συγγραφείς"}.Concat(authors.Select(a=>string.IsNullOrWhiteSpace(a.Label)?"Άγνωστη απόδοση":a.Label)).ToArray();author.SelectedIndex=0;
+  bool ValidYear(string value,out int year)=>int.TryParse(value,System.Globalization.NumberStyles.None,System.Globalization.CultureInfo.InvariantCulture,out year)&&year>=1&&year<=9999;
+  void ShowSelection(){var row=list.SelectedItem as TimelineRow15;open.IsEnabled=row!=null;read.IsEnabled=row!=null&&!string.IsNullOrWhiteSpace(row.Work.Path);detail.Text=row==null?"Επιλέξτε έργο για στοιχεία.":$"{row.Work.Title} · {row.Work.Author} · {row.Work.Series} · {(row.Work.Year>0?row.Work.Year.ToString():"Άγνωστο έτος")}";source.Text=row==null?"":string.IsNullOrWhiteSpace(row.Work.Source)?"Δεν έχει δηλωθεί πηγή έργου.":row.Work.Source;}
+  void Refresh(){
+   string? selected=(list.SelectedItem as TimelineRow15)?.Work.Id;
+   bool range=yearMode.SelectedIndex==3;first.IsEnabled=last.IsEnabled=range;
+   int lo=1,hi=9999;
+   if(range&&(!ValidYear(first.Text,out lo)||!ValidYear(last.Text,out hi)||lo>hi)){list.ItemsSource=Array.Empty<TimelineRow15>();count.Text="Δώστε έγκυρο διάστημα (1–9999), με το αρχικό έτος έως το τελικό.";ShowSelection();return;}
+   var words=LibraryRepository.Fold(filter.Text).Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries);
+   string? key=author.SelectedIndex>0&&author.SelectedIndex<=authors.Length?authors[author.SelectedIndex-1].Key:null;
+   var shown=rows.Where(r=>(key==null||AuthorGroup15(r.Work.Author??"")==key)&&
+    (yearMode.SelectedIndex switch{1=>r.Work.Year>0,2=>r.Work.Year<=0,3=>r.Work.Year>=lo&&r.Work.Year<=hi,_=>true})&&
+    words.All(q=>LibraryRepository.Fold(r.Caption+" "+AuthorSearch15(r.Work.Author??"")+" "+r.Work.Series+" "+r.Work.OriginalTitle).Contains(q,StringComparison.Ordinal))).ToArray();
+   list.ItemsSource=shown;list.SelectedItem=shown.FirstOrDefault(r=>r.Work.Id==selected);
+   count.Text=$"{shown.Length:N0}/{rows.Length:N0} έργα · {shown.Count(r=>r.Work.Year<=0):N0} χωρίς έτος στην επιλογή · {rows.Count(r=>r.Work.Year<=0):N0} στον κατάλογο";ShowSelection();
+  }
+  void Go(bool reading){if(list.SelectedItem is not TimelineRow15 row)return;if(reading&&string.IsNullOrWhiteSpace(row.Work.Path))return;dlg.Close();if(reading)Open(row.Work);else WorkDetails15(row.Work);}
+  filter.TextChanged+=(_,_)=>Refresh();author.SelectionChanged+=(_,_)=>Refresh();yearMode.SelectionChanged+=(_,_)=>Refresh();first.TextChanged+=(_,_)=>Refresh();last.TextChanged+=(_,_)=>Refresh();
+  list.SelectionChanged+=(_,_)=>ShowSelection();open.Click+=(_,_)=>Go(false);read.Click+=(_,_)=>Go(true);
+  list.MouseDoubleClick+=(_,_)=>Go(false);list.KeyDown+=(_,e)=>{if(e.Key==Key.Enter){Go(false);e.Handled=true;}};Refresh();dlg.ShowDialog();
  }
  sealed record CatalogueGroup15(string Label,Work[] Works){public string Caption=>$"{Label} · {Works.Length:N0} έργα";}
  static CatalogueGroup15[] CatalogueGroups15(IEnumerable<Work> works,int mode,string query)
@@ -754,7 +793,7 @@ public partial class MainWindow : Window
   foreach(var box in new[]{relation,genre,series,authorStatus})box.SelectionChanged+=(_,_)=>Refresh();
   Refresh();dlg.ShowDialog();
  }
- sealed record TimelineRow15(Work Work){public string Caption=>$"{(Work.Year==0?"Άγνωστο":Work.Year.ToString())} · {Work.Title} — {Work.Author}";}
+ sealed record TimelineRow15(Work Work){public string Caption=>$"{(Work.Year<=0?"Άγνωστο":Work.Year.ToString())} · {Work.Title} — {Work.Author}";}
  void PersonalClick(object s,RoutedEventArgs e)
  {
   var menu=new ContextMenu();
