@@ -1060,15 +1060,15 @@
   "hugoMulti1500Review": {
     "asOf": "2026-12-17",
     "scope": "hugo/miserables-1.json, R260 staging against intended R376; 1500 unique IDs 01052–02551",
-    "latestPass": "01S",
+    "latestPass": "01T",
     "priorBilingualRows": 814,
-    "newBilingualRows": 608,
-    "newChangedAgainstR260": 602,
-    "newRetainedAgainstR260": 6,
-    "bilingualRows": 1422,
-    "bilingualChangedAgainstR260": 1357,
-    "bilingualRetainedAgainstR260": 65,
-    "mechanicalOnlyRows": 78,
+    "newBilingualRows": 686,
+    "newChangedAgainstR260": 679,
+    "newRetainedAgainstR260": 7,
+    "bilingualRows": 1500,
+    "bilingualChangedAgainstR260": 1434,
+    "bilingualRetainedAgainstR260": 66,
+    "mechanicalOnlyRows": 0,
     "fullyBilingualParts": [
       1,
       2,
@@ -1080,20 +1080,19 @@
       8,
       9,
       10,
+      11,
       12,
       13,
       14,
       15
     ],
-    "remainingByPart": {
-      "11": 78
-    },
+    "remainingByPart": {},
     "commits": {
       "01G": "3962720856edaf9bb978811603704f2b439930b5",
       "01H": "f315a95ad116d8a34166751321a49c076c92dffa",
       "01I": "fa898956c6b9500cb56828825e9fde853c611ded",
       "01J": "384e2a0a4131a4fb5a475dfb16b2814c74f1f353",
-      "readbackSummary": "6ccac58fa8312f2144f887e87e4c4df913fa86e5",
+      "readbackSummary": "081ebcb7e3b5298a41b30674bec08ee9a8db508d",
       "01K": "3935db2fc1098f67e80e32e622a8653e0652331e",
       "01L": "bd5a6f6e19f731108cf85a925d11c7377168c23d",
       "01M": "af67d5b9534f70f4cd80aaa5a7f08327e5d8f0b9",
@@ -1103,7 +1102,8 @@
       "01Q": "de43a0346e8357a60fad452431fd5cf41e8d17c1",
       "01R-initial": "b7c826c3d20c28721d30bd2358d157840e267a9d",
       "01R": "b12a5ec491f3779fe04c42501b8c12430b3ffb60",
-      "01S": "39c81df3da2655be7e1c8baa3bb11b80259b3dd4"
+      "01S": "39c81df3da2655be7e1c8baa3bb11b80259b3dd4",
+      "01T": "93640a0d2fc902eabcaba8f4889d02b2982b7791"
     },
     "sourceAndBaseRowHashesCheckedBeforeEdit": true,
     "uniqueIdsReadback": 1500,
@@ -1111,8 +1111,23 @@
     "independentReview": false,
     "productionReplay": false,
     "qualification": "Separate staging progress. Do not add to the 10355 snapshot-bound canonical review count; full R260 source archive and R376 replay not verified. Historical and literary allusions flagged for independent review.",
-    "latestPassBilingualRows": 74,
-    "latestPassChangedAgainstR260": 72,
-    "latestPassRetainedAgainstR260": 2
+    "latestPassBilingualRows": 78,
+    "latestPassChangedAgainstR260": 77,
+    "latestPassRetainedAgainstR260": 1,
+    "stagingBatchComplete": true,
+    "greekWhitespaceWords": 52515,
+    "rowsWithReviewNotes": 150
+  },
+  "editorialAcceleration": {
+    "asOf": "2026-12-17",
+    "status": "planning-not-editorial-credit",
+    "priority": "Complete whole works where paired texts are available; avoid repeated edits and mechanical-only credit.",
+    "batchTarget": 1500,
+    "execution": "Group adjacent passages by work and chapter; prefetch paired source and Greek rows in batches; retain stable IDs and original hashes; record actual reviewed counts only; reconcile once per batch; defer independent certification and production replay to separate gates.",
+    "nextSource": "Select next unreviewed paired rows from verified historical workbooks or Hugo source staging after checking latest repository state. Do not treat 1500 rows as entire Fantine without checking work coverage.",
+    "canonicalRemainingRows": 118564,
+    "canonicalCreditFromHugoStaging": 0,
+    "conditionalMinimumPassesAtTarget": 80,
+    "qualification": "Target, not measured throughput. Raw pinned R260 remains unavailable for complete canonical replay. Existing independent review and integration gates unchanged."
   }
 }
