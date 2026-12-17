@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S134",
+        "id": "HUGO-S135",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Cosette Book V chapter II onward; Book IV chapters I–V represented, Book V chapter I represented. Canonical alignment and production replay pending.",
+        "next": "Cosette Book VI chapter I onward; Book V chapters I–X represented. Canonical alignment and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 175,
+        "newSourceBasedTranslationCandidates": 315,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 2848,
+        "cumulativeSourceBasedTranslationCandidates": 3163,
         "candidateChapters": [
           1,
           2,
@@ -3076,6 +3076,186 @@
                 149
               ]
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-hunt/S135-book-05-chapter-02.json",
+            "blob": "6a145e0ce76b1e863c63ee4bf3586e9bc89d616a",
+            "work": "hugo/miserables-2.json",
+            "book": 5,
+            "chapter": 2,
+            "rows": 25,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                275,
+                277
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_5/02&oldid=7061489",
+              "lines": [
+                122,
+                160
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-hunt/S135-book-05-chapter-03.json",
+            "blob": "a609a68785ae9e9ebeaa44dc08602868cd41f7a4",
+            "work": "hugo/miserables-2.json",
+            "book": 5,
+            "chapter": 3,
+            "rows": 30,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                278,
+                282
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_5/03&oldid=7061494",
+              "lines": [
+                122,
+                163
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-hunt/S135-book-05-chapter-04.json",
+            "blob": "2c3436cdf43e17b08f1648a3f4bbe9f97be1502a",
+            "work": "hugo/miserables-2.json",
+            "book": 5,
+            "chapter": 4,
+            "rows": 19,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                283,
+                286
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_5/04&oldid=7061496",
+              "lines": [
+                121,
+                142
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-hunt/S135-book-05-chapter-05.json",
+            "blob": "c8580ad5e9c065d76ea77e8c1bccb42f2fa8550e",
+            "work": "hugo/miserables-2.json",
+            "book": 5,
+            "chapter": 5,
+            "rows": 38,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                287,
+                292
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_5/05&oldid=7061505",
+              "lines": [
+                123,
+                178
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-hunt/S135-book-05-chapter-06.json",
+            "blob": "6f01e0751bd07da636ab177e7655b4b8521531fc",
+            "work": "hugo/miserables-2.json",
+            "book": 5,
+            "chapter": 6,
+            "rows": 22,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                293,
+                296
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_5/06&oldid=7061507",
+              "lines": [
+                121,
+                149
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-hunt/S135-book-05-chapter-07.json",
+            "blob": "a42612b2921bebf088fd98017980e6c8902fb4fa",
+            "work": "hugo/miserables-2.json",
+            "book": 5,
+            "chapter": 7,
+            "rows": 25,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                297,
+                300
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_5/07&oldid=7061510",
+              "lines": [
+                123,
+                161
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-hunt/S135-book-05-chapter-08.json",
+            "blob": "aa7919422495125f1648eaf6807c20314bb7d4bf",
+            "work": "hugo/miserables-2.json",
+            "book": 5,
+            "chapter": 8,
+            "rows": 24,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                301,
+                304
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_5/08&oldid=7061513",
+              "lines": [
+                123,
+                159
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-hunt/S135-book-05-chapter-09.json",
+            "blob": "b0015c243264794342a9e37c42744ccca2c7a98b",
+            "work": "hugo/miserables-2.json",
+            "book": 5,
+            "chapter": 9,
+            "rows": 65,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                305,
+                310
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_5/09&oldid=7061518",
+              "lines": [
+                122,
+                233
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-hunt/S135-book-05-chapter-10.json",
+            "blob": "e5717efacfb39f5090918f9b4bb517cfc073dfcc",
+            "work": "hugo/miserables-2.json",
+            "book": 5,
+            "chapter": 10,
+            "rows": 67,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                311,
+                324
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_5/10&oldid=7061526",
+              "lines": [
+                123,
+                203
+              ]
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -3120,15 +3300,18 @@
         "fantineCandidateAndStagedTextReachesEnd": true,
         "fantineCanonicalAlignmentComplete": false,
         "newCandidateCommits": [
-          "6d92bea45d997a84c26b2b1b84bb38de2750ffad",
-          "20430fd6aa701a131c5c328cc8dcf0be8573206e",
-          "1156611ca2274291063794b6320b00a6fb0cd2c8",
-          "66ba2fce463a7f11f2c4e3639e4e8bd8fb4c3859",
-          "5f1bee4642637ff93f984c8eb2d29acc692b7e60",
-          "83d55784a7b4153eb0689d7e863b65855adf5c7d"
+          "3acbefedb1efa531a35d68dc2b5f54fb23baf0e2",
+          "64ff25262dbf69242e700f03da589756eeaa7d61",
+          "968bc4f18c74f27774dbf4d0f469e498250111b0",
+          "5d14a2368180bb37de4e8b99871c34064602dce7",
+          "684011deebf08b6fc498a3cfb3d7fae416fe5556",
+          "ab042139bafe7cf837b10a1c1ebe753974b670fb",
+          "43cac4bba99cd21112f046d730041e4ef73c0881",
+          "47eecf34428c97a85f4bd690d8979dd0dcb6be5a",
+          "f902d77a0171d44a21eea419cc768ec0ed46ffcd"
         ],
         "fantineCandidateRows": 1436,
-        "cosetteCandidateRows": 1412,
+        "cosetteCandidateRows": 1727,
         "cosetteBookOneCandidateChapters": [
           1,
           2,
@@ -3248,11 +3431,21 @@
         ],
         "cosetteBookFourCandidateChaptersComplete": 5,
         "cosetteBookFourCanonicalAlignmentComplete": false,
-        "cosetteBookFiveCandidateRows": 24,
+        "cosetteBookFiveCandidateRows": 339,
         "cosetteBookFiveCandidateChapters": [
-          1
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
         ],
-        "cosetteBookFiveCanonicalAlignmentComplete": false
+        "cosetteBookFiveCanonicalAlignmentComplete": false,
+        "cosetteBookFiveCandidateChaptersComplete": 10
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
