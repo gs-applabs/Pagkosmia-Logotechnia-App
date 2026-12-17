@@ -4,12 +4,14 @@ namespace PGK.Desktop.Wpf;
 public partial class App : Application
 {
  private FileStream? stateLock;
+ private Mutex? introRunning; // held while the setup intro plays: a normal start waits for it
+ const string IntroMutex=@"Local\PGK.InstallerIntro";
  protected override void OnExit(ExitEventArgs e){stateLock?.Dispose();base.OnExit(e);}
  private void Start(object sender, StartupEventArgs e)
  {
   // Setup-only intro, before the library and the reader state. A failure never blocks the installation.
   if(e.Args.Length==2 && e.Args[0]=="--installer-intro"){
-   try{ShutdownMode=ShutdownMode.OnExplicitShutdown;var intro=new InstallerIntro(e.Args[1]);intro.Closed+=(_,_)=>Shutdown(0);intro.Show();}catch(Exception){Shutdown(0);}
+   try{ShutdownMode=ShutdownMode.OnExplicitShutdown;introRunning=new Mutex(true,IntroMutex);var intro=new InstallerIntro(e.Args[1]);intro.Closed+=(_,_)=>Shutdown(0);intro.Show();}catch(Exception){Shutdown(0);}
    return;
   }
   try {
@@ -57,6 +59,9 @@ public partial class App : Application
     var figureWork=repo.Works.First(w=>w.Id=="cases/gold");
     EpubEdition.Write(repo,new Edition(figureWork,repo.Read(figureWork),"Νέα ελληνικά"),Path.Combine(dir,"gold-el.epub"));
     Shutdown(0);return;
+   }
+   if(Mutex.TryOpenExisting(IntroMutex,out var playing))using(playing){
+    try{if(playing.WaitOne(TimeSpan.FromSeconds(30)))playing.ReleaseMutex();}catch(AbandonedMutexException){playing.ReleaseMutex();}
    }
    // Keep a per-user exclusive state lease for the entire interactive session.
    // Smoke tests above use isolated state paths and do not acquire this lease.

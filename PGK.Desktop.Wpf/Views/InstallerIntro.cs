@@ -51,7 +51,7 @@ public sealed class InstallerIntro : Window
   deadline.Start();
   try
   {
-   if(!File.Exists(Path.Combine(folder,"intro.webm"))){Finish("missing video");return;}
+   if(!File.Exists(Path.Combine(folder,"intro.mp4"))){Finish("missing video");return;}
    // The browser profile goes to %TEMP%, not beside the program; the video may start with sound without a click.
    var environment=await CoreWebView2Environment.CreateAsync(null,Path.Combine(Path.GetTempPath(),"PGK-intro-webview2"),new CoreWebView2EnvironmentOptions("--autoplay-policy=no-user-gesture-required"));
    if(closed)return;

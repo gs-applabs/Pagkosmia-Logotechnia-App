@@ -1,11 +1,11 @@
 <Project>
-  <!-- The approved intro of this application. Copied unchanged; the build fails when its bytes differ. -->
+  <!-- The approved intro of this application. MP4 (H.264/AAC) copy of the approved WebM master, copied unchanged; the build fails when its bytes differ. -->
   <PropertyGroup>
-    <PgkIntroMaster>$(MSBuildThisFileDirectory)master/intro.webm</PgkIntroMaster>
-    <PgkIntroSha256>2c282e6347563b6db58bab4bd5a49230d8f5ece1220b62a8714fc81e22046074</PgkIntroSha256>
+    <PgkIntroMaster>$(MSBuildThisFileDirectory)master/intro.mp4</PgkIntroMaster>
+    <PgkIntroSha256>8121dfbcbc0f67fc7e38fb3514ef74aee5ee9ce2766cdd47054d23b3fff780ee</PgkIntroSha256>
   </PropertyGroup>
   <ItemGroup>
-    <None Include="$(PgkIntroMaster)" Link="assets/intro/intro.webm" TargetPath="assets/intro/intro.webm"
+    <None Include="$(PgkIntroMaster)" Link="assets/intro/intro.mp4" TargetPath="assets/intro/intro.mp4"
           CopyToOutputDirectory="Always" CopyToPublishDirectory="Always" />
   </ItemGroup>
   <Target Name="VerifyPgkIntroMaster" BeforeTargets="PrepareForBuild" Condition="'$(DesignTimeBuild)' != 'true'">

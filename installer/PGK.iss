@@ -44,19 +44,19 @@ SetupIconFile=..\PGK.Desktop.Wpf\Resources\pagkosmia-logotechnia.ico
 Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "greek"; MessagesFile: "languages\Greek.isl"
 #define IntroDir PayloadDir + "\assets\intro\"
-#if !FileExists(IntroDir + "intro.webm") || !FileExists(IntroDir + "index.html") || !FileExists(IntroDir + "intro.css") || !FileExists(IntroDir + "intro.js") || !FileExists(IntroDir + "poster-clean.png")
+#if !FileExists(IntroDir + "intro.mp4") || !FileExists(IntroDir + "index.html") || !FileExists(IntroDir + "intro.css") || !FileExists(IntroDir + "intro.js") || !FileExists(IntroDir + "poster-clean.png")
   #error Required intro assets missing from the payload
 #endif
-[CustomMessages]
-english.PlayIntro=Play the introduction video
-greek.PlayIntro=Αναπαραγωγή εισαγωγικού βίντεο
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 [Files]
 Source: "{#PayloadDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+[InstallDelete]
+; The intro is MP4 now: remove the earlier WebM copy.
+Type: files; Name: "{app}\assets\intro\intro.webm"
 [Icons]
 Name: "{autoprograms}\{#ProductName}"; Filename: "{app}\PGK.Desktop.Wpf.exe"
 Name: "{autodesktop}\{#ProductName}"; Filename: "{app}\PGK.Desktop.Wpf.exe"; Tasks: desktopicon
 [Run]
-Filename: "{app}\PGK.Desktop.Wpf.exe"; Parameters: "--installer-intro {language}"; Description: "{cm:PlayIntro}"; Flags: waituntilterminated postinstall skipifsilent runasoriginaluser
+Filename: "{app}\PGK.Desktop.Wpf.exe"; Parameters: "--installer-intro {language}"; Flags: waituntilterminated skipifsilent runasoriginaluser
 Filename: "{app}\PGK.Desktop.Wpf.exe"; Description: "{cm:LaunchProgram,{#ProductName}}"; Flags: nowait postinstall skipifsilent
