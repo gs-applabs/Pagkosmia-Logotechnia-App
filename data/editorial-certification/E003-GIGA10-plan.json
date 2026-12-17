@@ -1299,22 +1299,23 @@
     "aiguille": {
       "work": "lupin/aiguille.json",
       "expectedHistoricalRows": 2406,
-      "reviewedHistoricalRows": 1233,
-      "remainingHistoricalRows": 1173,
-      "changedHistoricalRows": 403,
+      "reviewedHistoricalRows": 1299,
+      "remainingHistoricalRows": 1107,
+      "changedHistoricalRows": 429,
       "completedChapters": [
         1,
         2,
         3,
-        4
+        4,
+        5
       ],
       "expectedChapters": 10,
-      "sourceRangeThrough": "chapter-05-127",
-      "nextId": "chapter-05-128",
-      "latestPass": "E003-S112",
-      "latestReviewedRows": 128,
-      "latestChangedRows": 50,
-      "verifiedUniqueIds": 1233,
+      "sourceRangeThrough": "chapter-05-193",
+      "nextId": "chapter-06",
+      "latestPass": "E003-S113",
+      "latestReviewedRows": 66,
+      "latestChangedRows": 26,
+      "verifiedUniqueIds": 1299,
       "duplicateIds": 0,
       "latestRecordedSourceHashesMatch": true,
       "latestCanonicalSourceHashesRecomputed": false,
@@ -1391,16 +1392,27 @@
           "revision": "R121",
           "rows": 128,
           "changed": 50
+        },
+        {
+          "path": "data/corpus-recovery/R376/lupin/aiguille/S113-R122-V-corrected-text.json",
+          "blob": "6a6e7f869f82786cc79d425ae69241f444cd3583",
+          "revision": "R122",
+          "rows": 66,
+          "changed": 26
         }
       ],
       "nextHistoricalSources": [
         {
           "revision": "R122",
-          "startId": "chapter-05-128",
-          "status": "locate historical snapshot before review"
+          "path": "history/legacy-release-snapshots/by-blob/3c6f5a465f5e6006759320fff9d2b9bdce8c8d43/R122.json",
+          "startId": "chapter-06"
+        },
+        {
+          "revision": "R123",
+          "path": "history/legacy-release-snapshots/by-blob/7a77fa6734b291d837321cfe1e75e6385c8b07c5/R123.json"
         }
       ],
-      "nextWitness": "https://fr.wikisource.org/wiki/L%E2%80%99Aiguille_creuse/V",
+      "nextWitness": "https://fr.wikisource.org/wiki/L%E2%80%99Aiguille_creuse/VI",
       "commits": [
         "6d46973fa60c149a4346d8b25ea64d06f1c9eba1",
         "09003ef77a12eb7b386900e03ae222fdd0370756",
@@ -1411,9 +1423,10 @@
         "8b9b2926f3e3b3cafac9a1c52f14b869d7e79785",
         "034d16a01df3f23978aa753ef60bd1b3a4fd4ce0",
         "64a504b8755cf5dfc83007ccc88607fb0ff3564b",
-        "e419a53677eed8aa00ed976f33a60b573e05f7c6"
+        "e419a53677eed8aa00ed976f33a60b573e05f7c6",
+        "316f71c33335eb55d5cd5295a4f64e3627ebc3f5"
       ],
-      "qualification": "Chapters I–IV and chapter V through 127 historical-witness editorial review; exact canonical hashes not recomputed and no production replay. Chapter II diagram not checked for integration. Chapter III stored cipher unchanged; typography still to be compared with scan. Chapter IV footnote texts recorded for layout.",
+      "qualification": "Chapters I–V historical-witness editorial review; exact canonical hashes not recomputed and no production replay. Chapter II diagram not checked for integration. Chapter III stored cipher unchanged; typography still to be compared with scan. Chapter IV footnote texts recorded for layout.",
       "cipherHistoricalTextPreserved": true
     },
     "authorPriority": {
