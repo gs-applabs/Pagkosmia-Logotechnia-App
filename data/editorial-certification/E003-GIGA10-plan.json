@@ -1299,9 +1299,9 @@
     "aiguille": {
       "work": "lupin/aiguille.json",
       "expectedHistoricalRows": 2406,
-      "reviewedHistoricalRows": 1105,
-      "remainingHistoricalRows": 1301,
-      "changedHistoricalRows": 353,
+      "reviewedHistoricalRows": 1233,
+      "remainingHistoricalRows": 1173,
+      "changedHistoricalRows": 403,
       "completedChapters": [
         1,
         2,
@@ -1309,12 +1309,12 @@
         4
       ],
       "expectedChapters": 10,
-      "sourceRangeThrough": "chapter-04-240",
-      "nextId": "chapter-05",
-      "latestPass": "E003-S111",
-      "latestReviewedRows": 241,
-      "latestChangedRows": 96,
-      "verifiedUniqueIds": 1105,
+      "sourceRangeThrough": "chapter-05-127",
+      "nextId": "chapter-05-128",
+      "latestPass": "E003-S112",
+      "latestReviewedRows": 128,
+      "latestChangedRows": 50,
+      "verifiedUniqueIds": 1233,
       "duplicateIds": 0,
       "latestRecordedSourceHashesMatch": true,
       "latestCanonicalSourceHashesRecomputed": false,
@@ -1384,13 +1384,20 @@
           "revision": "R121",
           "rows": 70,
           "changed": 35
+        },
+        {
+          "path": "data/corpus-recovery/R376/lupin/aiguille/S112-R121-V-corrected-text.json",
+          "blob": "44db01b9dc5b4df7c90c600f78378831e026a906",
+          "revision": "R121",
+          "rows": 128,
+          "changed": 50
         }
       ],
       "nextHistoricalSources": [
         {
-          "revision": "R121",
-          "path": "history/legacy-release-snapshots/by-blob/4766cf4bf2efca366450d0e86be08479f4199025/R121.json",
-          "startId": "chapter-05"
+          "revision": "R122",
+          "startId": "chapter-05-128",
+          "status": "locate historical snapshot before review"
         }
       ],
       "nextWitness": "https://fr.wikisource.org/wiki/L%E2%80%99Aiguille_creuse/V",
@@ -1403,9 +1410,10 @@
         "9cc4d55550f9e743b2bd62967595c12d467a270f",
         "8b9b2926f3e3b3cafac9a1c52f14b869d7e79785",
         "034d16a01df3f23978aa753ef60bd1b3a4fd4ce0",
-        "64a504b8755cf5dfc83007ccc88607fb0ff3564b"
+        "64a504b8755cf5dfc83007ccc88607fb0ff3564b",
+        "e419a53677eed8aa00ed976f33a60b573e05f7c6"
       ],
-      "qualification": "Chapters I–IV historical-witness editorial review; exact canonical hashes not recomputed and no production replay. Chapter II diagram not checked for integration. Chapter III stored cipher unchanged; typography still to be compared with scan. Chapter IV footnote texts recorded for layout.",
+      "qualification": "Chapters I–IV and chapter V through 127 historical-witness editorial review; exact canonical hashes not recomputed and no production replay. Chapter II diagram not checked for integration. Chapter III stored cipher unchanged; typography still to be compared with scan. Chapter IV footnote texts recorded for layout.",
       "cipherHistoricalTextPreserved": true
     },
     "authorPriority": {
