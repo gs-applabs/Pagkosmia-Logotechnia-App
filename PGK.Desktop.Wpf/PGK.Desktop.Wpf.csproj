@@ -10,15 +10,18 @@
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <AssemblyName>PGK.Desktop.Wpf</AssemblyName>
     <RootNamespace>PGK.Desktop.Wpf</RootNamespace>
-    <Version>0.8.0-beta</Version>
-    <AssemblyVersion>0.8.0.76</AssemblyVersion>
-    <FileVersion>0.8.0.76</FileVersion>
+    <Version>1.5.0-alpha.16</Version>
+    <AssemblyVersion>1.5.0.0</AssemblyVersion>
+    <FileVersion>1.5.0.0</FileVersion>
     <Product>Παγκόσμια Λογοτεχνία BETA</Product>
     <Company>GS App Labs</Company>
-    <ApplicationIcon>Resources\pagkosmia-logotechnia.ico</ApplicationIcon>
+    <ApplicationIcon>Resources\App15-preview.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
+    <!-- Atlas ownership moved to Chronikologio R4.1; preserve historical sources but exclude map code and payload from this application. -->
+    <Compile Remove="Views\App15Atlas.cs" />
     <Resource Include="Resources\pagkosmia-logotechnia.ico" />
+    <Resource Include="Resources\App15-preview.ico" />
   </ItemGroup>
   <!-- Installer intro: the player page lives here, the approved video is pinned in tools/intro. -->
   <ItemGroup>
@@ -48,6 +51,9 @@
   <ItemGroup>
     <Reference Include="$(OpsisWpfDll)"><HintPath>$(OpsisWpfDll)</HintPath><Private>true</Private></Reference>
   </ItemGroup>
+  <!-- WPF has its own ABI. The 0.7.0 WinForms product is not a WPF substitute.
+       Claude can admit a future exact WPF candidate through the existing CI-only path;
+       the production pin must not be changed before independent acceptance. -->
   <Target Name="RequireOpsisWpf061" BeforeTargets="ResolveReferences">
     <Error Condition="!Exists('$(OpsisWpfDll)')" Text="Supply the certified .NET 11 Opsis.UI.Wpf 0.6.1 DLL using -p:OpsisWpfDll=path. No WinForms or .NET 10 DLL substitution." />
     <GetFileHash Files="$(OpsisWpfDll)" Algorithm="SHA256"><Output TaskParameter="Hash" PropertyName="_OpsisWpfActualHash"/></GetFileHash>
@@ -57,15 +63,42 @@
     <Error Condition="'$(OpsisWpfCertification)' != 'true' And '$(_OpsisWpfActualHash)' != '7DBA792BC8721780EF1F405CE485A4E7798D7AE316D3DFBFE58B5049A9C086AB'" Text="WPF binary differs from the pinned 0.6.1 package." />
     <Error Condition="'$(OpsisWpfCertification)' == 'true' And '$(_OpsisWpfActualHash)' != '$(OpsisWpfExpectedSha256)'" Text="WPF binary differs from the verified CI candidate." />
     <GetAssemblyIdentity AssemblyFiles="$(OpsisWpfDll)"><Output TaskParameter="Assemblies" ItemName="_OpsisWpfIdentity"/></GetAssemblyIdentity>
-    <Error Condition="'%(_OpsisWpfIdentity.Name)' != 'Opsis.UI.Wpf' Or '%(_OpsisWpfIdentity.Version)' != '0.6.1.0'" Text="Wrong WPF assembly identity." />
+    <Error Condition="'%(_OpsisWpfIdentity.Name)' != 'Opsis.UI.Wpf' Or '%(_OpsisWpfIdentity.Version)' != '0.6.1.0'" Text="Wrong WPF assembly identity. Product version and WPF ABI are separate; no WinForms DLL substitution." />
   </Target>
   <Target Name="VerifyDeployedOpsisWpf" AfterTargets="Build" Condition="'$(DesignTimeBuild)' != 'true'">
     <Error Condition="!Exists('$(TargetDir)Opsis.UI.Wpf.dll')" Text="Missing deployed shared WPF library." />
     <GetFileHash Files="$(TargetDir)Opsis.UI.Wpf.dll" Algorithm="SHA256"><Output TaskParameter="Hash" PropertyName="_OpsisWpfDeployedHash"/></GetFileHash>
     <Error Condition="'$(_OpsisWpfDeployedHash)' != '$(_OpsisWpfActualHash)'" Text="Deployed shared WPF library differs from the verified reference." />
+    <GetAssemblyIdentity AssemblyFiles="$(TargetDir)Opsis.UI.Wpf.dll"><Output TaskParameter="Assemblies" ItemName="_OpsisWpfDeployedIdentity"/></GetAssemblyIdentity>
+    <Error Condition="'%(_OpsisWpfDeployedIdentity.Name)' != 'Opsis.UI.Wpf' Or '%(_OpsisWpfDeployedIdentity.Version)' != '0.6.1.0'" Text="Deployed WPF ABI differs from the admitted identity." />
+  </Target>
+  <!-- Publish can use a separate output directory from Build. Check the actual
+       packaged library, not just the intermediate build output. -->
+  <Target Name="VerifyPublishedOpsisWpf" AfterTargets="Publish" Condition="'$(DesignTimeBuild)' != 'true'">
+    <Error Condition="'$(PublishSingleFile)' == 'true'" Text="The pinned WPF shared library requires a separately verifiable publish payload." />
+    <Error Condition="!Exists('$(PublishDir)Opsis.UI.Wpf.dll')" Text="Missing published shared WPF library." />
+    <GetFileHash Files="$(PublishDir)Opsis.UI.Wpf.dll" Algorithm="SHA256"><Output TaskParameter="Hash" PropertyName="_OpsisWpfPublishedHash"/></GetFileHash>
+    <Error Condition="'$(_OpsisWpfPublishedHash)' != '7DBA792BC8721780EF1F405CE485A4E7798D7AE316D3DFBFE58B5049A9C086AB'" Text="Published shared WPF binary differs from the admitted production pin." />
+    <GetAssemblyIdentity AssemblyFiles="$(PublishDir)Opsis.UI.Wpf.dll"><Output TaskParameter="Assemblies" ItemName="_OpsisWpfPublishedIdentity"/></GetAssemblyIdentity>
+    <Error Condition="'%(_OpsisWpfPublishedIdentity.Name)' != 'Opsis.UI.Wpf' Or '%(_OpsisWpfPublishedIdentity.Version)' != '0.6.1.0'" Text="Published WPF ABI differs from the admitted identity." />
   </Target>
   <Target Name="RejectUnpromotedWpfCandidatePublish" BeforeTargets="PrepareForPublish" Condition="'$(OpsisWpfCertification)' == 'true'">
     <Error Text="Candidate certification builds cannot be published. Promote the verified DLL and update the production pin first." />
+  </Target>
+  <!-- The historical 0.6.1 candidate workflow remains valid. A separate
+       0.7.0 product candidate may use the same WPF ABI, but never the
+       production publish path until independently admitted. -->
+  <PropertyGroup Condition="'$(OpsisWpfCertification)' == 'true'">
+    <OpsisWpfCandidateProductVersion Condition="'$(OpsisWpfCandidateProductVersion)' == ''">0.6.1.0</OpsisWpfCandidateProductVersion>
+  </PropertyGroup>
+  <Target Name="VerifyOpsisWpfCandidateProductVersion" BeforeTargets="ResolveReferences">
+    <Error Condition="'$(OpsisWpfCertification)' != 'true' And '$(OpsisWpfCandidateProductVersion)' != ''" Text="Candidate product version requires explicit certification mode." />
+    <Error Condition="'$(OpsisWpfCertification)' == 'true' And '$(OpsisWpfCandidateProductVersion)' != '0.6.1.0' And '$(OpsisWpfCandidateProductVersion)' != '0.7.0.0'" Text="Unsupported WPF product candidate version." />
+    <Error Condition="'$(OpsisWpfCertification)' == 'true' And '$(GITHUB_ACTIONS)' != 'true'" Text="Candidate version admission requires GitHub Actions." />
+    <Error Condition="'$(OpsisWpfCertification)' == 'true' And !Exists('$(OpsisWpfDll)')" Text="OPSIS.UI WPF candidate missing." />
+    <Exec Condition="'$(OpsisWpfCertification)' == 'true'"
+          EnvironmentVariables="OPSIS_WPF_CANDIDATE=$(OpsisWpfDll);OPSIS_WPF_CANDIDATE_VERSION=$(OpsisWpfCandidateProductVersion)"
+          Command="powershell.exe -NoProfile -NonInteractive -Command &quot;if ([Diagnostics.FileVersionInfo]::GetVersionInfo($env:OPSIS_WPF_CANDIDATE).FileVersion -ne $env:OPSIS_WPF_CANDIDATE_VERSION) { throw 'Unexpected OPSIS.UI.Wpf product file version' }&quot;" />
   </Target>
   <Target Name="PrepareReaderImages" BeforeTargets="AssignTargetPaths" Condition="'$(DesignTimeBuild)' != 'true'">
     <PropertyGroup>

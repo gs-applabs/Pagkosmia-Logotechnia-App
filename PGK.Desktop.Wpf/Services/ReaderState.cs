@@ -5,13 +5,18 @@ using System.Text;
 namespace PGK.Desktop.Wpf;
 public sealed record PersonalNote(string Work,string Block,string Hash,string Text);
 public sealed record PersonalHighlight(string Work,string Block,string Hash,string Color);
+public sealed record ReadingJournalEntry(string Id,string WorkId,string Title,DateTimeOffset CreatedUtc,string Note)
+{
+ [System.Text.Json.Serialization.JsonIgnore] public string Caption=>$"{CreatedUtc.ToLocalTime():dd/MM/yyyy HH:mm} · {Title} — {Note}";
+}
 public sealed class ReaderState
 {
- public string Theme{get;set;}="Ιβουάρ";public double FontSize{get;set;}=19;public double Margin{get;set;}=32;public double LineHeight{get;set;}=28;public string Font{get;set;}="Georgia";
+ public string Theme{get;set;}="Ιβουάρ";public int ReaderPaperMode{get;set;}public bool ReduceMotion{get;set;}public double FontSize{get;set;}=19;public double Margin{get;set;}=32;public double LineHeight{get;set;}=28;public string Font{get;set;}="Georgia";public int Alignment{get;set;} public bool Hyphenation{get;set;}
  public Dictionary<string,string> Positions{get;set;}=new();public HashSet<string> Favorites{get;set;}=new();public HashSet<string> Bookmarks{get;set;}=new();public List<string> History{get;set;}=new();public List<PersonalNote> Notes{get;set;}=new();public Dictionary<string,HashSet<string>> Collections{get;set;}=new();
+ public List<ReadingJournalEntry> Journal{get;set;}=new();
  public string? ActiveWork{get;set;}
  public List<PersonalHighlight> Highlights{get;set;}=new();public List<string> OpenTabs{get;set;}=new();public Dictionary<string,string> Modes{get;set;}=new();
- internal static string PathName=>Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"PagkosmiaLogotechnia","reader.json");
+ internal static string PathName=>Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"PagkosmiaLogotechnia-1.5-preview","reader.json");
  internal const int MaximumStateBytes=16*1024*1024;
  static readonly object SaveGate=new();
  string? loadedPrimaryHash;
@@ -72,7 +77,49 @@ public sealed class ReaderState
    return new ReaderState{loadedPrimaryHash=primaryHash};
   }
  }
- void Normalize(){Positions??=new();Favorites??=new();Bookmarks??=new();History??=new();Notes??=new();Collections??=new();Highlights??=new();OpenTabs??=new();Modes??=new();Font=string.IsNullOrWhiteSpace(Font)?"Georgia":Font;FontSize=double.IsFinite(FontSize)?Math.Clamp(FontSize,12,36):19;LineHeight=double.IsFinite(LineHeight)?Math.Clamp(LineHeight,FontSize,70):28;Margin=double.IsFinite(Margin)?Math.Clamp(Margin,8,80):32;}
+ void Normalize(){Journal??=new();Journal=Journal.Where(x=>x!=null&&!string.IsNullOrWhiteSpace(x.Id)&&!string.IsNullOrWhiteSpace(x.WorkId)&&!string.IsNullOrWhiteSpace(x.Note)).DistinctBy(x=>x.Id).ToList();ReaderPaperMode=Math.Clamp(ReaderPaperMode,0,3);Alignment=Math.Clamp(Alignment,0,2);Positions??=new();Favorites??=new();Bookmarks??=new();History??=new();Notes??=new();Notes=Notes.Where(n=>n!=null).ToList();Collections??=new();Highlights??=new();Highlights=Highlights.Where(n=>n!=null).ToList();OpenTabs??=new();Modes??=new();Font=string.IsNullOrWhiteSpace(Font)?"Georgia":Font;FontSize=double.IsFinite(FontSize)?Math.Clamp(FontSize,12,36):19;LineHeight=double.IsFinite(LineHeight)?Math.Clamp(LineHeight,FontSize,70):28;Margin=double.IsFinite(Margin)?Math.Clamp(Margin,8,80):32;}
+ public void ExportSnapshot(string destination,string activePath)
+ {
+  var target=Path.GetFullPath(destination);var root=Path.TrimEndingDirectorySeparator(Path.GetDirectoryName(Path.GetFullPath(activePath))!)+Path.DirectorySeparatorChar;
+  if(target.StartsWith(root,StringComparison.OrdinalIgnoreCase)||!Path.GetExtension(target).Equals(".json",StringComparison.OrdinalIgnoreCase))throw new IOException("Επιλέξτε νέο αρχείο JSON εκτός του ενεργού προφίλ.");
+  // Never overwrite an existing destination or the active state.
+  var bytes=JsonSerializer.SerializeToUtf8Bytes(this);
+  if(bytes.Length>MaximumStateBytes)throw new InvalidDataException("Reader profile exceeds 16 MiB.");
+  string tmp=target+"."+Guid.NewGuid().ToString("N")+".tmp";
+  try{using(var f=new FileStream(tmp,FileMode.CreateNew,FileAccess.Write,FileShare.None)){f.Write(bytes);f.Flush(true);}File.Move(tmp,target);}
+  finally{if(File.Exists(tmp))File.Delete(tmp);}
+ }
+ public (int Added,int Conflicts) MergeSnapshot(string source)
+ {
+  var bytes=ReadBounded(source);
+  using(var doc=JsonDocument.Parse(bytes.AsMemory(bytes.AsSpan().StartsWith(new byte[]{0xEF,0xBB,0xBF})?3:0)))
+   if(doc.RootElement.ValueKind!=JsonValueKind.Object||!doc.RootElement.TryGetProperty("Theme",out _)||!doc.RootElement.TryGetProperty("Notes",out var notes)||notes.ValueKind!=JsonValueKind.Array)throw new InvalidDataException("Δεν αναγνωρίζεται αντίγραφο Παγκόσμιας Λογοτεχνίας.");
+  var from=Parse(bytes)??throw new InvalidDataException("Μη αναγνώσιμο αντίγραφο.");from.Normalize();
+  // Prepare the additive merge on a private copy. If it exceeds the profile limit,
+  // keep every live collection and the optimistic-save lease unchanged.
+  var baseline=JsonSerializer.SerializeToUtf8Bytes(this);
+  if(baseline.Length>MaximumStateBytes)throw new InvalidDataException("Το ενεργό προφίλ υπερβαίνει το όριο των 16 MiB.");
+  var staged=Parse(baseline)??throw new InvalidDataException("Μη αναγνώσιμο ενεργό προφίλ.");
+  staged.Normalize();
+  var result=staged.MergeAdditive(from);
+  if(JsonSerializer.SerializeToUtf8Bytes(staged).Length>MaximumStateBytes)
+   throw new InvalidDataException("Η συγχώνευση υπερβαίνει τα 16 MiB. Δεν εφαρμόστηκε καμία αλλαγή.");
+  Positions=staged.Positions;Modes=staged.Modes;Favorites=staged.Favorites;Bookmarks=staged.Bookmarks;
+  Collections=staged.Collections;Notes=staged.Notes;Highlights=staged.Highlights;Journal=staged.Journal;
+  return result;
+ }
+ private (int Added,int Conflicts) MergeAdditive(ReaderState from)
+ {
+  int added=0,conflicts=0;
+  void Map(Dictionary<string,string> target,Dictionary<string,string> input){foreach(var pair in input){if(string.IsNullOrWhiteSpace(pair.Key)||pair.Value==null)continue;if(target.TryAdd(pair.Key,pair.Value))added++;else if(target[pair.Key]!=pair.Value)conflicts++;}}
+  void Set(HashSet<string> target,IEnumerable<string> input){foreach(var x in input)if(!string.IsNullOrWhiteSpace(x)&&target.Add(x))added++;}
+  Map(Positions,from.Positions);Map(Modes,from.Modes);Set(Favorites,from.Favorites);Set(Bookmarks,from.Bookmarks);
+  foreach(var pair in from.Collections){if(string.IsNullOrWhiteSpace(pair.Key)||pair.Value==null)continue;if(!Collections.TryGetValue(pair.Key,out var set)||set==null){Collections[pair.Key]=set=new(StringComparer.Ordinal);added++;}Set(set,pair.Value);}
+  foreach(var n in from.Notes){if(n==null||string.IsNullOrWhiteSpace(n.Work)||string.IsNullOrWhiteSpace(n.Block))continue;var old=Notes.FirstOrDefault(x=>x!=null&&x.Work==n.Work&&x.Block==n.Block);if(old==null){Notes.Add(n);added++;}else if(old!=n)conflicts++;}
+  foreach(var n in from.Highlights){if(n==null||string.IsNullOrWhiteSpace(n.Work)||string.IsNullOrWhiteSpace(n.Block))continue;var old=Highlights.FirstOrDefault(x=>x!=null&&x.Work==n.Work&&x.Block==n.Block);if(old==null){Highlights.Add(n);added++;}else if(old!=n)conflicts++;}
+  foreach(var n in from.Journal){var old=Journal.FirstOrDefault(x=>x.Id==n.Id);if(old==null){Journal.Add(n);added++;}else if(old!=n)conflicts++;}
+  return (added,conflicts);
+ }
  public void Save()=>SaveAt(PathName);
  internal void SaveAt(string path)
  {

@@ -95,8 +95,8 @@ internal sealed class A5BookLayout
   }else{var back=NewDocument();if(work.HasSynopsis){AddText(back,"ΣΥΝΟΨΗ",true);foreach(var line in work.Synopsis!)AddText(back,line);}AddText(back,"[Εκκρεμεί εγκεκριμένο οπισθόφυλλο]",true,true);AddDocument(back);}
   if(PageCount==0)throw new InvalidOperationException("Δεν δημιουργήθηκαν σελίδες.");
  }
- static FlowDocument NewDocument()=>new(){PageWidth=A5.Width,PageHeight=A5.Height,PagePadding=new Thickness(19*Mm,19*Mm,14*Mm,19*Mm),ColumnWidth=A5.Width-33*Mm,ColumnGap=0,FontFamily=new FontFamily("Georgia"),FontSize=10.6*96/72,LineHeight=10.6*96/72*1.42,Foreground=Brushes.Black};
- static void AddText(FlowDocument d,string text,bool heading=false,bool centered=false){if(text.Length==0)return;d.Blocks.Add(new Paragraph(new Run(text)){FontWeight=heading?FontWeights.Bold:FontWeights.Normal,FontSize=heading?17:d.FontSize,Margin=new Thickness(0,0,0,8),KeepWithNext=heading,TextAlignment=centered?TextAlignment.Center:TextAlignment.Left});}
+ FlowDocument NewDocument()=>new(){PageWidth=A5.Width,PageHeight=A5.Height,PagePadding=new Thickness(19*Mm,19*Mm,14*Mm,19*Mm),ColumnWidth=A5.Width-33*Mm,ColumnGap=0,FontFamily=new FontFamily(edition.Typography.Font),FontSize=edition.Typography.Dip,LineHeight=edition.Typography.Dip*1.42,TextAlignment=edition.Typography.Alignment,IsHyphenationEnabled=edition.Typography.Hyphenation,Language=ReaderTypography.Language(edition.Language),Foreground=Brushes.Black};
+ static void AddText(FlowDocument d,string text,bool heading=false,bool centered=false){if(text.Length==0)return;d.Blocks.Add(new Paragraph(new Run(text)){FontWeight=heading?FontWeights.Bold:FontWeights.Normal,FontSize=heading?17:d.FontSize,Margin=new Thickness(0,0,0,8),KeepWithNext=heading,TextAlignment=centered?TextAlignment.Center:heading?TextAlignment.Left:d.TextAlignment});}
  sealed record Side(FlowDocument Document,DocumentPaginator Paginator,FooterNote[] Notes);
  Side PlanSide(EditionChapter chapter,int start,int count,bool original)
  {
@@ -112,7 +112,7 @@ internal sealed class A5BookLayout
  static double NoteHeight(FooterNote[] notes)=>notes.Length==0?0:8+notes.Sum(n=>NoteText(n).Height+3);
  FlowDocument Chapter(EditionChapter chapter,bool original)
  {
-  var d=NewDocument();foreach(var b in chapter.Blocks){
+  var d=NewDocument();d.Language=ReaderTypography.Language(original?edition.Work.OriginalLanguage:edition.Language);foreach(var b in chapter.Blocks){
    if(b.Kind=="art"){
     // Show art on translation side in paired editions; never duplicate it in a spread.
     if(original&&edition.Pair)continue;
