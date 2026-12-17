@@ -7,12 +7,26 @@ public partial class App : Application
  // A named presence marker is shared with the preview installer; the file lease
  // remains the authoritative per-user profile lock across Windows sessions.
  private Mutex? installerPresence;
- protected override void OnExit(ExitEventArgs e){try{stateLock?.Dispose();}finally{installerPresence?.Dispose();base.OnExit(e);}}
+ private Mutex? startupGate;
+ private bool startupGateHeld;
+ const string StartupGateName=@"Local\GSAppLabs.PGK.Preview15.Startup";
+ private bool AcquireStartupGate(int milliseconds)
+ {
+  startupGate=new Mutex(false,StartupGateName);
+  try{startupGateHeld=startupGate.WaitOne(milliseconds);}catch(AbandonedMutexException){startupGateHeld=true;}
+  return startupGateHeld;
+ }
+ private void ReleaseStartupGate()
+ {
+  if(startupGateHeld){startupGate!.ReleaseMutex();startupGateHeld=false;}
+  startupGate?.Dispose();startupGate=null;
+ }
+ protected override void OnExit(ExitEventArgs e){try{stateLock?.Dispose();}finally{try{ReleaseStartupGate();}finally{installerPresence?.Dispose();base.OnExit(e);}}}
  private async void Start(object sender, StartupEventArgs e)
  {
   // Setup-only intro, before the library and the reader state. A failure never blocks the installation.
   if(e.Args.Length==2 && e.Args[0]=="--installer-intro"){
-   try{ShutdownMode=ShutdownMode.OnExplicitShutdown;var intro=new InstallerIntro(e.Args[1]);intro.Closed+=(_,_)=>Shutdown(0);intro.Show();}catch(Exception){Shutdown(0);}
+   try{ShutdownMode=ShutdownMode.OnExplicitShutdown;if(!AcquireStartupGate(0)){Shutdown(0);return;}var intro=new InstallerIntro(e.Args[1]);intro.Closed+=(_,_)=>Shutdown(0);intro.Show();}catch(Exception){Shutdown(0);}
    return;
   }
   try {
@@ -70,6 +84,8 @@ public partial class App : Application
    Directory.CreateDirectory(Path.GetDirectoryName(ReaderState.PathName)!);
    try{stateLock=new FileStream(ReaderState.PathName+".session.lock",FileMode.OpenOrCreate,FileAccess.ReadWrite,FileShare.None);}
    catch(IOException){MessageBox.Show("Υπάρχει άλλη ενεργή συνεδρία ή δεν είναι δυνατή η πρόσβαση στις ρυθμίσεις.","Παγκόσμια Λογοτεχνία");Shutdown(1);return;}
+   // The state lease excludes a second normal reader; the gate also excludes a setup-only intro.
+   if(!AcquireStartupGate(30000)){MessageBox.Show("Το εισαγωγικό βίντεο εγκατάστασης δεν έχει ολοκληρωθεί. Δοκιμάστε ξανά.","Παγκόσμια Λογοτεχνία");Shutdown(1);return;}
    installerPresence=new Mutex(false,@"Local\GSAppLabs.PGK.Preview15.Running");
    ShutdownMode=ShutdownMode.OnExplicitShutdown;
    var presentation=StartupPresentation15.Load();
