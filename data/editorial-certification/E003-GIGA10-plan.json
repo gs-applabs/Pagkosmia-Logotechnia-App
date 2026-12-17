@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S122",
+        "id": "HUGO-S123",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Continue with missing opening only after checking cross-session evidence; align witness candidates against exact existing Greek and preserve prior 00946–02551 interval.",
+        "next": "Continue only uncovered chapters after cross-session reconciliation; align all witness candidates with existing Greek and stable IDs before counting as bilingual editorial coverage.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 19,
+        "newSourceBasedTranslationCandidates": 79,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1596,7 +1596,75 @@
           ],
           "author": "Victor Hugo",
           "originalPublication": 1862
-        }
+        },
+        "cumulativeSourceBasedTranslationCandidates": 98,
+        "candidateChapters": [
+          1,
+          2,
+          3
+        ],
+        "candidatePackets": [
+          {
+            "path": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
+            "blob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
+            "chapter": 1,
+            "rows": 19,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                7,
+                12
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_1/Livre_1/01&oldid=7060042",
+              "lines": [
+                125,
+                151
+              ],
+              "author": "Victor Hugo",
+              "originalPublication": 1862
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/fantine-opening/S123-book-01-chapter-02.json",
+            "blob": "ee972398dc429f2a356297b60f0a2e889328c258",
+            "chapter": 2,
+            "rows": 70,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                13,
+                20
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_1/Livre_1/02&oldid=7060046",
+              "lines": [
+                119,
+                215
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/fantine-opening/S123-book-01-chapter-03.json",
+            "blob": "c43ad3b4e94258bcc4a823e59886f8f925479957",
+            "chapter": 3,
+            "rows": 9,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                21,
+                24
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_1/Livre_1/03&oldid=7060049",
+              "lines": [
+                119,
+                132
+              ]
+            }
+          }
+        ],
+        "newCandidateCommits": [
+          "7b05a8012e402da05640d565bf13bf0526784f41",
+          "f8ec92954c09608e2e252db72a1d5407b1f7f562"
+        ]
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
