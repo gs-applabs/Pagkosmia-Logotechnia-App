@@ -1394,6 +1394,49 @@
       ],
       "qualification": "Chapters I–III historical-witness editorial review; exact canonical hashes not recomputed and no production replay. Chapter II diagram not checked for integration. Chapter III stored cipher unchanged; typography still to be compared with scan.",
       "cipherHistoricalTextPreserved": true
+    },
+    "authorPriority": {
+      "asOf": "2026-12-17",
+      "requestedOrder": [
+        "Complete current Aiguille historical editorial review",
+        "Complete all existing Victor Hugo catalogue works"
+      ],
+      "scope": "All 13 Hugo reading files listed in the historical R259 consolidated manifest, to be reconciled against the current installed catalogue before marking any work complete.",
+      "hugoWorks": [
+        "hugo/bug-jargal.json",
+        "hugo/claude-gueux.json",
+        "hugo/dernier-jour.json",
+        "hugo/han-islande.json",
+        "hugo/homme-rit.json",
+        "hugo/miserables-1.json",
+        "hugo/miserables-2.json",
+        "hugo/miserables-3.json",
+        "hugo/miserables-4.json",
+        "hugo/miserables-5.json",
+        "hugo/notre-dame.json",
+        "hugo/quatrevingt.json",
+        "hugo/travailleurs.json"
+      ],
+      "firstHugoPriority": "miserables-1",
+      "knownCompletedStaging": {
+        "work": "hugo/miserables-1.json",
+        "firstId": "miserables-1-01052",
+        "lastId": "miserables-1-02551",
+        "rows": 1500,
+        "changed": 1434,
+        "retained": 66,
+        "commit": "93640a0d2fc902eabcaba8f4889d02b2982b7791"
+      },
+      "adjacentExistingStaging": {
+        "path": "data/editorial-staging/hugo/petit-gervais/gervais.json",
+        "blob": "96fa9e24e9f7cf68a2020deb40e74997f34cf34d",
+        "firstId": "miserables-1-00968",
+        "lastId": "miserables-1-01051",
+        "rows": 84,
+        "qualification": "Existing proposals; methods not recorded on individual rows. Reconcile evidence before counting as bilingual completion."
+      },
+      "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
+      "status": "priority-registered-not-completed"
     }
   }
 }
