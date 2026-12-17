@@ -21,7 +21,7 @@ public partial class MainWindow : Window
         catch (Exception ex) { Status.Text="Αποτυχία αποθήκευσης: "+ex.Message; return false; }
     }
 
- readonly LibraryRepository repo; readonly ReaderState state; readonly DispatcherTimer debounce; readonly Dictionary<string,Session> sessions=new();
+ readonly LibraryRepository repo; readonly Views.InstalledCoverage installedCoverage; readonly ReaderState state; readonly DispatcherTimer debounce; readonly Dictionary<string,Session> sessions=new();
  Work[] filtered=[]; Session? current; int page; bool ready, updating, focus, rendering; CancellationTokenSource? searchCancel;
  const int LibraryPage=20,ReaderPage=50,MaxTabs=12;
  readonly DispatcherTimer saveTimer;
@@ -39,6 +39,8 @@ public partial class MainWindow : Window
  internal MainWindow(LibraryRepository repo,string? testStatePath)
  {
   this.repo=repo;statePath=testStatePath;searchIndex=new App15SearchCache(testStatePath==null?null:Path.Combine(Path.GetDirectoryName(testStatePath)!,"search-index"));state=statePath is null?ReaderState.Load():ReaderState.LoadAt(statePath);searchKeys=repo.Works.GroupBy(w=>w.Id,StringComparer.Ordinal).Where(g=>g.Count()==1).ToDictionary(g=>g.Key,g=>MetadataKey15(g.Single()),StringComparer.Ordinal);InitializeComponent();
+  installedCoverage=new Views.InstalledCoverage(repo);
+  InstalledCoverageHost.Content=Views.InstalledCoverage.Panel(installedCoverage.Works(repo.Works),"Τοπικός κατάλογος και διαθέσιμα αρχεία · κάλυψη, όχι πιστοποίηση επιμέλειας.");
   debounce=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(250)};debounce.Tick+=(_,_)=>{debounce.Stop();RefreshLibrary();};
   saveTimer=new DispatcherTimer{Interval=TimeSpan.FromSeconds(3)};saveTimer.Tick+=(_,_)=>{saveTimer.Stop();SaveState();};
   SetOptions(Author,repo.Works.GroupBy(x=>AuthorGroup15(x.Author),StringComparer.Ordinal).Select(g=>g.First().Author));SetOptions(Series,repo.Works.Select(x=>x.Series));SetOptions(Genre,repo.Works.Select(x=>x.Genre));
@@ -70,7 +72,7 @@ public partial class MainWindow : Window
   FrameworkElement Missing(string text){var label=Line(text,11,"Muted");label.TextAlignment=TextAlignment.Center;label.VerticalAlignment=VerticalAlignment.Center;var frame=Themed(new Border{Child=label,CornerRadius=new CornerRadius(6),BorderThickness=new Thickness(1),Padding=new Thickness(6)},Border.BorderBrushProperty,"Stroke");return Themed(frame,Border.BackgroundProperty,"Paper");}
  }
  static FrameworkElement CoverageBar(Work w){
-  double share=w.OriginalBlocks>0?Math.Clamp((double)w.GreekAligned/w.OriginalBlocks,0,1):w.GreekBlocks>0?1:0;
+  double share=w.OriginalBlocks>0&&w.GreekAligned>=0&&w.GreekAligned<=w.OriginalBlocks?(double)w.GreekAligned/w.OriginalBlocks:0;
   var grid=new Grid{Height=4,Margin=new Thickness(0,6,0,0)};grid.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(share,GridUnitType.Star)});grid.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(1-share,GridUnitType.Star)});
   var track=Themed(new Border{CornerRadius=new CornerRadius(2)},Border.BackgroundProperty,"Stroke");Grid.SetColumnSpan(track,2);grid.Children.Add(track);grid.Children.Add(Themed(new Border{CornerRadius=new CornerRadius(2)},Border.BackgroundProperty,"Accent"));
   System.Windows.Automation.AutomationProperties.SetName(grid,w.Coverage);return grid;
@@ -318,6 +320,7 @@ public partial class MainWindow : Window
   var cover=Cover(w,100,142);cover.Margin=new Thickness(0,0,14,0);hero.Children.Add(cover);
   var title=new StackPanel();var heading=Line(w.Title,24);heading.FontFamily=new FontFamily("Georgia");heading.FontWeight=FontWeights.SemiBold;title.Children.Add(heading);
   title.Children.Add(Line(w.Author,17));title.Children.Add(Line(w.Coverage,12,"Muted"));hero.Children.Add(title);panel.Children.Add(hero);
+  panel.Children.Add(Views.InstalledCoverage.Panel(Views.InstalledCoverage.Sections(repo,w),"Τοπικές ενότητες του έργου · άγνωστος παρονομαστής εμφανίζεται ως —."));
   void Add(string label,string value){if(string.IsNullOrWhiteSpace(value))return;var h=Line(label,15);h.FontWeight=FontWeights.SemiBold;panel.Children.Add(h);var t=Themed(new TextBlock{Text=value,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,4,0,14),FontSize=14},TextBlock.ForegroundProperty,"Ink");panel.Children.Add(t);}
   Add("Είδος",w.Genre);Add("Σειρά",w.Series);if(!string.IsNullOrWhiteSpace(w.Series)){var related=repo.Works.Where(x=>string.Equals(x.Series,w.Series,StringComparison.OrdinalIgnoreCase)).OrderBy(x=>x.Year==0?int.MaxValue:x.Year).ThenBy(x=>x.SortKey).ToArray();Add("Έργα της σειράς",$"{related.Length} εγγραφές · {related.Count(x=>x.Year!=0)} με καταγεγραμμένο έτος");}Add("Πρωτότυπος τίτλος",w.OriginalTitle);Add("Εκδοτική κατάσταση",w.Status);
   Add("Έτος έκδοσης",w.Year<=0?"Δεν καταγράφεται":w.Year.ToString());Add("Γλώσσες",string.Join(", ",w.Languages));
@@ -410,7 +413,8 @@ public partial class MainWindow : Window
   var info=new StackPanel{Margin=new Thickness(0,0,0,8)};DockPanel.SetDock(info,Dock.Top);root.Children.Add(info);
   var title=new TextBlock{Text=name,FontSize=26,FontWeight=FontWeights.SemiBold,TextWrapping=TextWrapping.Wrap};info.Children.Add(title);
   void Detail(string text){info.Children.Add(new TextBlock{Text=text,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,4,0,0)});}
-  Detail($"{books.Length:N0} έργα · {books.Count(w=>w.OriginalBlocks>0&&w.GreekAligned==w.OriginalBlocks):N0} με πλήρη ελληνική αντιστοίχιση · {books.Count(w=>w.Year>0):N0} με έτος έκδοσης");
+  Detail($"{books.Length:N0} έργα · {books.Count(w=>w.Year>0):N0} με έτος έκδοσης");
+  info.Children.Add(Views.InstalledCoverage.Panel(installedCoverage.Works(books),"Πληρότητα έργων συγγραφέα · τοπικός κατάλογος και αρχεία"));
   if(ContextFor15(name) is { } context)
   {
    Detail(context.Relation+": "+context.Movement+" · "+context.Region);
