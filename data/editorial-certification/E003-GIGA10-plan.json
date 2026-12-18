@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Marius Book III chapter IV onward; Book III chapters I–III represented. Canonical alignment and production replay pending.",
+        "next": "Marius Book III chapter VI onward; Book III chapters I–V represented. Canonical alignment and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 85,
+        "newSourceBasedTranslationCandidates": 149,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 4658,
+        "cumulativeSourceBasedTranslationCandidates": 4722,
         "candidateChapters": [
           1,
           2,
@@ -4296,6 +4296,46 @@
                 172
               ]
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-grandfather/S142-book-03-chapter-04.json",
+            "blob": "e1f804e4079b45add44cb815dcbe22ce373ad1b7",
+            "work": "hugo/miserables-3.json",
+            "book": 3,
+            "chapter": 4,
+            "rows": 43,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                99,
+                null
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_3/04&oldid=7217470",
+              "lines": [
+                122,
+                189
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-grandfather/S142-book-03-chapter-05.json",
+            "blob": "f0a381e80191604fdbdd4b931618033d67c4394c",
+            "work": "hugo/miserables-3.json",
+            "book": 3,
+            "chapter": 5,
+            "rows": 21,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                105,
+                107
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_3/05&oldid=7217471",
+              "lines": [
+                122,
+                154
+              ]
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -4341,7 +4381,9 @@
         "fantineCanonicalAlignmentComplete": false,
         "newCandidateCommits": [
           "d00663bdcd7c2e29fb2a45098ec26e7dacb04107",
-          "c0b89bdc56f2fd42c92feca09f5cdba3e14ef1be"
+          "c0b89bdc56f2fd42c92feca09f5cdba3e14ef1be",
+          "0388d934a3de47827440a777af21ea5c201248a0",
+          "df208c443b4ba2f5e298d4fb588fa7e9addae07d"
         ],
         "fantineCandidateRows": 1436,
         "cosetteCandidateRows": 2902,
@@ -4525,7 +4567,7 @@
         "cosetteWitnessChaptersRepresented": 76,
         "cosetteWitnessBooksRepresented": 8,
         "cosetteCanonicalAlignmentComplete": false,
-        "mariusCandidateRows": 320,
+        "mariusCandidateRows": 384,
         "mariusBookOneCandidateRows": 142,
         "mariusBookOneCandidateChapters": [
           1,
@@ -4546,7 +4588,7 @@
         "mariusBookOneCanonicalAlignmentComplete": false,
         "mariusCanonicalAlignmentComplete": false,
         "mariusWitnessBooksRepresented": 2,
-        "mariusWitnessChaptersRepresented": 24,
+        "mariusWitnessChaptersRepresented": 26,
         "mariusBookTwoCandidateRows": 61,
         "mariusBookTwoCandidateChapters": [
           1,
@@ -4560,11 +4602,13 @@
         ],
         "mariusBookTwoCandidateChaptersComplete": 8,
         "mariusBookTwoCanonicalAlignmentComplete": false,
-        "mariusBookThreeCandidateRows": 117,
+        "mariusBookThreeCandidateRows": 181,
         "mariusBookThreeCandidateChapters": [
           1,
           2,
-          3
+          3,
+          4,
+          5
         ],
         "mariusBookThreeCanonicalAlignmentComplete": false
       },
