@@ -147,5 +147,15 @@ try {
     (Get-FileHash $setup -Algorithm SHA256).Hash.ToLowerInvariant() | Set-Content "$setup.sha256" -Encoding ascii
     Write-Host "All gates passed: $setup"
 } finally {
-    Remove-Item $stage -Recurse -Force -ErrorAction SilentlyContinue
+    # Inno's detached uninstaller may still remove files while the QA stage is cleaned.
+    # Retry only this uniquely created temporary directory; fail if it really remains.
+    for ($attempt = 0; $attempt -lt 6 -and (Test-Path -LiteralPath $stage); $attempt++) {
+        try { Remove-Item -LiteralPath $stage -Recurse -Force -ErrorAction Stop }
+        catch {
+            if (!(Test-Path -LiteralPath $stage)) { break }
+            if ($attempt -eq 5) { throw }
+            Start-Sleep -Milliseconds 500
+        }
+    }
+    if (Test-Path -LiteralPath $stage) { throw "QA staging cleanup failed: $stage" }
 }
