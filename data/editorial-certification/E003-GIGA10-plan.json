@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S137",
+        "id": "HUGO-S138",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Cosette Book VIII chapter I onward; Books VI and VII represented in full. Canonical alignment and production replay pending. Review Catholic terminology, historical polemical voice and line-wrap continuations before integration.",
+        "next": "Marius (hugo/miserables-3.json), Book I chapter I onward; Cosette Books I–VIII all 76 witness chapters represented. Canonical alignment, production replay and final philological review pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 205,
+        "newSourceBasedTranslationCandidates": 799,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 3539,
+        "cumulativeSourceBasedTranslationCandidates": 4338,
         "candidateChapters": [
           1,
           2,
@@ -3636,6 +3636,186 @@
                 161
               ]
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-cemeteries/S138-book-08-chapter-01.json",
+            "blob": "41123983219f2898ac7c0a2fda35225b0b970b21",
+            "work": "hugo/miserables-2.json",
+            "book": 8,
+            "chapter": 1,
+            "rows": 84,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                413,
+                423
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_8/01&oldid=7061569",
+              "lines": [
+                123,
+                245
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-cemeteries/S138-book-08-chapter-02.json",
+            "blob": "0b4f9cb122bcefe9ac794ef77bc89fc10d56af47",
+            "work": "hugo/miserables-2.json",
+            "book": 8,
+            "chapter": 2,
+            "rows": 26,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                424,
+                427
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_8/02&oldid=7061571",
+              "lines": [
+                123,
+                163
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-cemeteries/S138-book-08-chapter-03.json",
+            "blob": "57ef763f84e6390c7e2abf46f92591b04bd28f57",
+            "work": "hugo/miserables-2.json",
+            "book": 8,
+            "chapter": 3,
+            "rows": 204,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                428,
+                442
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_8/03&oldid=7061581",
+              "lines": [
+                122,
+                485
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-cemeteries/S138-book-08-chapter-04.json",
+            "blob": "e16b2e41e8ac5c71513e3b281ec5c575f4a3bc51",
+            "work": "hugo/miserables-2.json",
+            "book": 8,
+            "chapter": 4,
+            "rows": 102,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                443,
+                452
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_8/04&oldid=7061586",
+              "lines": [
+                123,
+                298
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-cemeteries/S138-book-08-chapter-05.json",
+            "blob": "f3c16e49f51c24a3e43f92de9bfbe6fa6bbfe704",
+            "work": "hugo/miserables-2.json",
+            "book": 8,
+            "chapter": 5,
+            "rows": 88,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                453,
+                462
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_8/05&oldid=7061592",
+              "lines": [
+                122,
+                265
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-cemeteries/S138-book-08-chapter-06.json",
+            "blob": "4caf4476f20153e47d3ed768bc31ed342e712af2",
+            "work": "hugo/miserables-2.json",
+            "book": 8,
+            "chapter": 6,
+            "rows": 33,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                463,
+                466
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_8/06&oldid=7061594",
+              "lines": [
+                122,
+                179
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-cemeteries/S138-book-08-chapter-07.json",
+            "blob": "9220e19a3a013c1486f283c65affd0c43b2fbdd6",
+            "work": "hugo/miserables-2.json",
+            "book": 8,
+            "chapter": 7,
+            "rows": 145,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                467,
+                478
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_8/07&oldid=7061601",
+              "lines": [
+                123,
+                376
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-cemeteries/S138-book-08-chapter-08.json",
+            "blob": "e1650d9c92262fd7e28fc5a98c1b1d3e926615cb",
+            "work": "hugo/miserables-2.json",
+            "book": 8,
+            "chapter": 8,
+            "rows": 53,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                479,
+                484
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_8/08&oldid=7061604",
+              "lines": [
+                122,
+                211
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-cemeteries/S138-book-08-chapter-09.json",
+            "blob": "46c4a6f90cf3f10d531a909c89bdded37c277a28",
+            "work": "hugo/miserables-2.json",
+            "book": 8,
+            "chapter": 9,
+            "rows": 64,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                485,
+                495
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_8/09&oldid=7061609",
+              "lines": [
+                121,
+                202
+              ]
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -3680,24 +3860,18 @@
         "fantineCandidateAndStagedTextReachesEnd": true,
         "fantineCanonicalAlignmentComplete": false,
         "newCandidateCommits": [
-          "4cdfcb21e7b503ddc459dd4992ff85f5fa175e86",
-          "81586df8735cb750972b78c84a7b9dfd5d809180",
-          "f1bb1a77d37dc70b076dd630ca195eb4a65970ae",
-          "ecf4b3c64d968c85b13c454c2cc21137a89da651",
-          "5267fffcf24a6562396845d101fd4d4c5a8004b5",
-          "54b317dd48a068b07fc31900d6bdcb86418d3908",
-          "a8f6514565caa3a1b3290be3a3c83464da9c9520",
-          "edbd7acc1261f6b1fcbedc8f06325ea179da50d8",
-          "6b601ee4a381d02ec8fa9ac6956ab7e244481320",
-          "ddfb4ce238016f9595fbe6423f9baa0dac83dd17",
-          "b04ff1a80491ebedfa46e59b634bb13f0f2225bc",
-          "661dc61536c760601d38b9a4631ef9b4a2638cea",
-          "82d8032e80c8009b053ba9dfe082283a2be610b1",
-          "4a723eaf93da9c114f439cc753256e0970b37b7c",
-          "b8b51215da3aee31d909d1a27797f236daff77dc"
+          "09cfbed83580e6ced943afef4db8a34b460c98fe",
+          "9a93f65b505fcc13d294b0ee12032aba6c424cd3",
+          "884cc318190c404f137bc4b8bd57f333a2f6317f",
+          "9e07f6bd64ee211a50a8282f4f76ee77de514022",
+          "d7bffee1eedea405500d3ac851fc5d16b97cba0a",
+          "e15506ba4921ec143839d5e718fb0f5d8bc51f9b",
+          "a9295d6797a50b285de156db9a2e2d84c6ebec54",
+          "c05077ab63bd2c6d616a889318d223ea47cf4881",
+          "06fb2de2f8c3f12dc9360d2aa34093dd1b65f0e0"
         ],
         "fantineCandidateRows": 1436,
-        "cosetteCandidateRows": 2103,
+        "cosetteCandidateRows": 2902,
         "cosetteBookOneCandidateChapters": [
           1,
           2,
@@ -3860,7 +4034,24 @@
           8
         ],
         "cosetteBookSevenCandidateChaptersComplete": 8,
-        "cosetteBookSevenCanonicalAlignmentComplete": false
+        "cosetteBookSevenCanonicalAlignmentComplete": false,
+        "cosetteBookEightCandidateRows": 799,
+        "cosetteBookEightCandidateChapters": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "cosetteBookEightCandidateChaptersComplete": 9,
+        "cosetteBookEightCanonicalAlignmentComplete": false,
+        "cosetteWitnessChaptersRepresented": 76,
+        "cosetteWitnessBooksRepresented": 8,
+        "cosetteCanonicalAlignmentComplete": false
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
