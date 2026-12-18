@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Part V book I chapters II–V full witness drafts; I and VI partial; next VII. Printed facsimiles, prior partial chapters, canonical alignment and production replay pending.",
+        "next": "Part V book I chapters II–V, VIII–IX full witness drafts; I, VI–VII partial; next X. Printed facsimiles, prior partial chapters, canonical alignment and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 127,
+        "newSourceBasedTranslationCandidates": 237,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 11059,
+        "cumulativeSourceBasedTranslationCandidates": 11169,
         "candidateChapters": [
           1,
           2,
@@ -8122,6 +8122,93 @@
                 "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_5/Livre_1/06&oldid=11001442"
               }
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/jean-valjean/S161-book-01-chapter-07-partial.json",
+            "blob": "d36085514e94a60e0998a4236ac82da6fba1c659",
+            "work": "hugo/miserables-5.json",
+            "book": 1,
+            "chapter": 7,
+            "rows": 41,
+            "chapterCoverage": "partial-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                45,
+                50
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_5/Livre_1/07&oldid=7218307",
+              "lines": [
+                121,
+                179
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  30,
+                  33
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_5/Livre_1/07&oldid=11001444"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/jean-valjean/S161-book-01-chapter-08.json",
+            "blob": "e862a45a9b20b3e1611d77891cba75bb6b1efe57",
+            "work": "hugo/miserables-5.json",
+            "book": 1,
+            "chapter": 8,
+            "rows": 41,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                51,
+                55
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_5/Livre_1/08&oldid=7218310",
+              "lines": [
+                123,
+                189
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  34,
+                  36
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_5/Livre_1/08&oldid=11001446"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/jean-valjean/S161-book-01-chapter-09.json",
+            "blob": "ff94fab4b02932df2b2c2fbc199d7293bf3905f8",
+            "work": "hugo/miserables-5.json",
+            "book": 1,
+            "chapter": 9,
+            "rows": 28,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                56,
+                58
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_5/Livre_1/09&oldid=7218313",
+              "lines": [
+                122,
+                167
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  37,
+                  38
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_5/Livre_1/09&oldid=11001448"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -8476,7 +8563,7 @@
         ],
         "mariusBookEightCandidateChaptersComplete": 22,
         "mariusBookEightCanonicalAlignmentComplete": false,
-        "newGreekWordCount": 4287,
+        "newGreekWordCount": 6803,
         "greekWordCountMethod": "Unicode letter/number word tokens containing Greek script; marked condensed rows and author footnotes excluded.",
         "greekWordTarget": 12001,
         "greekWordTargetMet": false,
@@ -8558,7 +8645,7 @@
         ],
         "idylleBookSevenCandidateChaptersComplete": 4,
         "idylleBookSevenCanonicalAlignmentComplete": false,
-        "newAllLanguageWordCount": 4287,
+        "newAllLanguageWordCount": 6804,
         "idylleBookEightCandidateRows": 502,
         "idylleBookEightCandidateChapters": [
           1,
@@ -8658,18 +8745,21 @@
         ],
         "idylleBookFifteenCandidateChaptersComplete": 4,
         "idylleBookFifteenCanonicalAlignmentComplete": false,
-        "valjeanCandidateRows": 228,
-        "valjeanBookOneCandidateRows": 228,
+        "valjeanCandidateRows": 338,
+        "valjeanBookOneCandidateRows": 338,
         "valjeanBookOneCandidateChapters": [
           2,
           3,
           4,
-          5
+          5,
+          8,
+          9
         ],
-        "valjeanBookOneCandidateChaptersComplete": 4,
+        "valjeanBookOneCandidateChaptersComplete": 6,
         "valjeanBookOnePartialChapters": [
           1,
-          6
+          6,
+          7
         ],
         "valjeanBookOneCanonicalAlignmentComplete": false,
         "valjeanCanonicalAlignmentComplete": false
