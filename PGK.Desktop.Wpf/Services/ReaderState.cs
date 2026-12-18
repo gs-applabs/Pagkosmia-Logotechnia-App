@@ -45,6 +45,11 @@ public sealed class ReaderState
    int start=bytes.AsSpan().StartsWith(new byte[]{0xEF,0xBB,0xBF})?3:0;
    using var doc=JsonDocument.Parse(new UTF8Encoding(false,true).GetString(bytes,start,bytes.Length-start));
    RequireUniqueProperties(doc.RootElement);
+   // Do not treat arbitrary JSON as a valid empty reading profile.
+   if(doc.RootElement.ValueKind!=JsonValueKind.Object||
+      !doc.RootElement.TryGetProperty(nameof(Theme),out var theme)||theme.ValueKind!=JsonValueKind.String||
+      !doc.RootElement.TryGetProperty(nameof(Notes),out var notes)||notes.ValueKind!=JsonValueKind.Array)
+    throw new JsonException("Unrecognized reader profile.");
    return doc.RootElement.Deserialize<ReaderState>();
   }
   catch(DecoderFallbackException ex){throw new JsonException("Invalid UTF-8 reader profile.",ex);}
