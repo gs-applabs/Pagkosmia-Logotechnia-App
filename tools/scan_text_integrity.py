@@ -136,6 +136,12 @@ def main():
     args.output.parent.mkdir(parents=True,exist_ok=True)
     args.output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({k:v for k,v in report.items() if k!="files"},ensure_ascii=False,indent=2))
+    for item in report["files"]:
+        if item["flags"]:
+            kinds=collections.Counter(x["kind"] for x in item["flags"])
+            # Current review gets all identifiers; large historical repetitions are summarized.
+            limit=100 if item["scope"]=="repository-current" else 5
+            print("REVIEW " + json.dumps({"path":item["path"],"scope":item["scope"],"kinds":dict(kinds),"examples":item["flags"][:limit]},ensure_ascii=False))
 
 if __name__=="__main__":
     main()
