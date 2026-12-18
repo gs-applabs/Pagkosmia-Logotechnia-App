@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S159",
+        "id": "HUGO-S160",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Part IV book XIV I–III full witness drafts, IV partial narrative draft; next XIV.V. Book XIII I–III full witness drafts. Book XII I and VIII full witness drafts; II–VII partial. Prior partial chapters X III–V, VIII.IV, VI II–III, I.V, IV.II and Marius VIII.XX review, printed facsimiles, canonical alignment and production replay pending.",
+        "next": "Part IV book XIV I–III and V–VII full witness drafts, IV partial narrative draft; next XV.I. Book XIII I–III full witness drafts. Book XII I and VIII full witness drafts; II–VII partial. Prior partial chapters, printed facsimiles, canonical alignment and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 452,
+        "newSourceBasedTranslationCandidates": 151,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 10454,
+        "cumulativeSourceBasedTranslationCandidates": 10605,
         "candidateChapters": [
           1,
           2,
@@ -7745,6 +7745,93 @@
                 "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_14/04&oldid=10835505"
               }
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-corinthe/S160-book-14-chapter-05.json",
+            "blob": "ea35172ff80edaba754e94c7dac80ca79d0c5f76",
+            "work": "hugo/miserables-4.json",
+            "book": 14,
+            "chapter": 5,
+            "rows": 30,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                551,
+                553
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_14/05&oldid=7218093",
+              "lines": [
+                122,
+                174
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  316,
+                  317
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_14/05&oldid=10835507"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-corinthe/S160-book-14-chapter-06.json",
+            "blob": "a699e742ce0c304a29168dbbb69cf7cb7664ca27",
+            "work": "hugo/miserables-4.json",
+            "book": 14,
+            "chapter": 6,
+            "rows": 82,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                554,
+                560
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_14/06&oldid=7218094",
+              "lines": [
+                121,
+                265
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  318,
+                  321
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_14/06&oldid=10835508"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-corinthe/S160-book-14-chapter-07.json",
+            "blob": "954c523d4e45eca5a74488ea389ba0b83b74ecc9",
+            "work": "hugo/miserables-4.json",
+            "book": 14,
+            "chapter": 7,
+            "rows": 39,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                561,
+                566
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_14/07&oldid=7218096",
+              "lines": [
+                122,
+                181
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  322,
+                  324
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_14/07&oldid=10835540"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -8099,11 +8186,11 @@
         ],
         "mariusBookEightCandidateChaptersComplete": 22,
         "mariusBookEightCanonicalAlignmentComplete": false,
-        "newGreekWordCount": 12436,
+        "newGreekWordCount": 3057,
         "greekWordCountMethod": "Unicode letter/number word tokens containing Greek script; marked condensed rows and author footnotes excluded.",
         "greekWordTarget": 12001,
-        "greekWordTargetMet": true,
-        "idylleCandidateRows": 3465,
+        "greekWordTargetMet": false,
+        "idylleCandidateRows": 3616,
         "idylleBookOneCandidateRows": 381,
         "idylleBookOneCandidateChapters": [
           1,
@@ -8181,7 +8268,7 @@
         ],
         "idylleBookSevenCandidateChaptersComplete": 4,
         "idylleBookSevenCanonicalAlignmentComplete": false,
-        "newAllLanguageWordCount": 12447,
+        "newAllLanguageWordCount": 3064,
         "idylleBookEightCandidateRows": 502,
         "idylleBookEightCandidateChapters": [
           1,
@@ -8250,17 +8337,28 @@
         ],
         "idylleBookThirteenCandidateChaptersComplete": 3,
         "idylleBookThirteenCanonicalAlignmentComplete": false,
-        "idylleBookFourteenCandidateRows": 107,
+        "idylleBookFourteenCandidateRows": 258,
         "idylleBookFourteenCandidateChapters": [
           1,
           2,
-          3
+          3,
+          5,
+          6,
+          7
         ],
-        "idylleBookFourteenCandidateChaptersComplete": 3,
+        "idylleBookFourteenCandidateChaptersComplete": 6,
         "idylleBookFourteenCanonicalAlignmentComplete": false,
         "idylleBookFourteenPartialChapters": [
           4
-        ]
+        ],
+        "previousProductionPass": {
+          "id": "HUGO-S159",
+          "commit": "75529574b9c637c66de6561afad72a1f4db784d9",
+          "greekWords": 12436,
+          "rows": 452,
+          "target": 12001,
+          "targetMet": true
+        }
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
