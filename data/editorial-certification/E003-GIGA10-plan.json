@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Part IV book IX full witness drafts; next X.I. Prior partial chapters VIII.IV, VI II–III, I.V, IV.II and Marius VIII.XX review, printed facsimiles, canonical alignment and production replay pending.",
+        "next": "Part IV book X I–II full witness drafts; next X.III. Prior partial chapters VIII.IV, VI II–III, I.V, IV.II and Marius VIII.XX review, printed facsimiles, canonical alignment and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 73,
+        "newSourceBasedTranslationCandidates": 146,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 9475,
+        "cumulativeSourceBasedTranslationCandidates": 9548,
         "candidateChapters": [
           1,
           2,
@@ -6991,6 +6991,64 @@
                 "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_9/03&oldid=10831482"
               }
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-june/S158-book-10-chapter-01.json",
+            "blob": "455ff630a863a3b182654dc8baaa83160636c48c",
+            "work": "hugo/miserables-4.json",
+            "book": 10,
+            "chapter": 1,
+            "rows": 27,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                391,
+                396
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_10/01&oldid=7218054",
+              "lines": [
+                122,
+                151
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  225,
+                  228
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_10/01&oldid=10831769"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-june/S158-book-10-chapter-02.json",
+            "blob": "95ac1c2bb47b45a195392b6cc4f264f3be01ac00",
+            "work": "hugo/miserables-4.json",
+            "book": 10,
+            "chapter": 2,
+            "rows": 46,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                397,
+                405
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_10/02&oldid=7218056",
+              "lines": [
+                121,
+                178
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  229,
+                  233
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_10/02&oldid=10831770"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -7345,11 +7403,11 @@
         ],
         "mariusBookEightCandidateChaptersComplete": 22,
         "mariusBookEightCanonicalAlignmentComplete": false,
-        "newGreekWordCount": 2694,
+        "newGreekWordCount": 6056,
         "greekWordCountMethod": "Unicode letter/number word tokens containing Greek script; author footnotes excluded; foreign examples counted separately.",
         "greekWordTarget": 12001,
         "greekWordTargetMet": false,
-        "idylleCandidateRows": 2486,
+        "idylleCandidateRows": 2559,
         "idylleBookOneCandidateRows": 381,
         "idylleBookOneCandidateChapters": [
           1,
@@ -7361,7 +7419,7 @@
         "idylleBookOneCandidateChaptersComplete": 5,
         "idylleBookOneCanonicalAlignmentComplete": false,
         "idylleCanonicalAlignmentComplete": false,
-        "idylleWitnessChaptersRepresented": 38,
+        "idylleWitnessChaptersRepresented": 40,
         "idylleWitnessBooksRepresented": 5,
         "idylleBookOnePartialChapters": [
           5
@@ -7427,7 +7485,7 @@
         ],
         "idylleBookSevenCandidateChaptersComplete": 4,
         "idylleBookSevenCanonicalAlignmentComplete": false,
-        "newAllLanguageWordCount": 2709,
+        "newAllLanguageWordCount": 6079,
         "idylleBookEightCandidateRows": 502,
         "idylleBookEightCandidateChapters": [
           1,
@@ -7449,7 +7507,14 @@
           3
         ],
         "idylleBookNineCandidateChaptersComplete": 3,
-        "idylleBookNineCanonicalAlignmentComplete": false
+        "idylleBookNineCanonicalAlignmentComplete": false,
+        "idylleBookTenCandidateRows": 73,
+        "idylleBookTenCandidateChapters": [
+          1,
+          2
+        ],
+        "idylleBookTenCandidateChaptersComplete": 2,
+        "idylleBookTenCanonicalAlignmentComplete": false
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
