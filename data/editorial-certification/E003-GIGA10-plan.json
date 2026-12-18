@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Part IV book XIV I–III and V–VII full witness drafts, IV partial narrative draft; next XV.I. Book XIII I–III full witness drafts. Book XII I and VIII full witness drafts; II–VII partial. Prior partial chapters, printed facsimiles, canonical alignment and production replay pending.",
+        "next": "Part IV book XV.I full witness draft; next XV.II. Book XIV I–III and V–VII full witness drafts, IV partial. Prior partial chapters, printed facsimiles, canonical alignment and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 151,
+        "newSourceBasedTranslationCandidates": 222,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 10605,
+        "cumulativeSourceBasedTranslationCandidates": 10676,
         "candidateChapters": [
           1,
           2,
@@ -7832,6 +7832,35 @@
                 "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_14/07&oldid=10835540"
               }
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-corinthe/S160-book-15-chapter-01.json",
+            "blob": "d7000d406a6ae7a3d9ad91daf3485883b0c30506",
+            "work": "hugo/miserables-4.json",
+            "book": 15,
+            "chapter": 1,
+            "rows": 71,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                569,
+                581
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_15/01&oldid=7218103",
+              "lines": [
+                121,
+                210
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  325,
+                  332
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_15/01&oldid=10835545"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -8186,11 +8215,11 @@
         ],
         "mariusBookEightCandidateChaptersComplete": 22,
         "mariusBookEightCanonicalAlignmentComplete": false,
-        "newGreekWordCount": 3057,
+        "newGreekWordCount": 6240,
         "greekWordCountMethod": "Unicode letter/number word tokens containing Greek script; marked condensed rows and author footnotes excluded.",
         "greekWordTarget": 12001,
         "greekWordTargetMet": false,
-        "idylleCandidateRows": 3616,
+        "idylleCandidateRows": 3687,
         "idylleBookOneCandidateRows": 381,
         "idylleBookOneCandidateChapters": [
           1,
@@ -8268,7 +8297,7 @@
         ],
         "idylleBookSevenCandidateChaptersComplete": 4,
         "idylleBookSevenCanonicalAlignmentComplete": false,
-        "newAllLanguageWordCount": 3064,
+        "newAllLanguageWordCount": 6249,
         "idylleBookEightCandidateRows": 502,
         "idylleBookEightCandidateChapters": [
           1,
@@ -8358,7 +8387,13 @@
           "rows": 452,
           "target": 12001,
           "targetMet": true
-        }
+        },
+        "idylleBookFifteenCandidateRows": 71,
+        "idylleBookFifteenCandidateChapters": [
+          1
+        ],
+        "idylleBookFifteenCandidateChaptersComplete": 1,
+        "idylleBookFifteenCanonicalAlignmentComplete": false
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
