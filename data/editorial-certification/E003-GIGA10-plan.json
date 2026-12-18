@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Part IV book VIII I–III full witness drafts; IV narrative end reached with six condensed loci and one condensed footnote; next VIII.V. Prior partial chapters VI II–III, I.V, IV.II and Marius VIII.XX review, printed facsimiles, canonical alignment and production replay pending.",
+        "next": "Part IV book VIII I–III and V–VI full witness drafts; IV partial with six condensed loci and one condensed footnote; next VIII.VII. Prior partial chapters VI II–III, I.V, IV.II and Marius VIII.XX review, printed facsimiles, canonical alignment and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 311,
+        "newSourceBasedTranslationCandidates": 420,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 9146,
+        "cumulativeSourceBasedTranslationCandidates": 9255,
         "candidateChapters": [
           1,
           2,
@@ -6817,6 +6817,64 @@
                 "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_8/04&oldid=10826008"
               }
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-enchantments/S157-book-08-chapter-05.json",
+            "blob": "e6178c184bff3ece1c2b3be87deb915e2107446b",
+            "work": "hugo/miserables-4.json",
+            "book": 8,
+            "chapter": 5,
+            "rows": 5,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                343,
+                344
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_08/05&oldid=7218047",
+              "lines": [
+                122,
+                126
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  196,
+                  196
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_8/05&oldid=10826011"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-enchantments/S157-book-08-chapter-06.json",
+            "blob": "7b86e74d9228dec7efbe3963e655e79953be38d9",
+            "work": "hugo/miserables-4.json",
+            "book": 8,
+            "chapter": 6,
+            "rows": 104,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                345,
+                353
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_08/06&oldid=7218048",
+              "lines": [
+                122,
+                300
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  197,
+                  202
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_8/06&oldid=10826017"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -7171,11 +7229,11 @@
         ],
         "mariusBookEightCandidateChaptersComplete": 22,
         "mariusBookEightCanonicalAlignmentComplete": false,
-        "newGreekWordCount": 8789,
+        "newGreekWordCount": 10931,
         "greekWordCountMethod": "Unicode letter/number word tokens containing Greek script; six VIII.IV condensed rows and author footnotes excluded; foreign examples counted separately.",
         "greekWordTarget": 12001,
         "greekWordTargetMet": false,
-        "idylleCandidateRows": 2157,
+        "idylleCandidateRows": 2266,
         "idylleBookOneCandidateRows": 381,
         "idylleBookOneCandidateChapters": [
           1,
@@ -7187,7 +7245,7 @@
         "idylleBookOneCandidateChaptersComplete": 5,
         "idylleBookOneCanonicalAlignmentComplete": false,
         "idylleCanonicalAlignmentComplete": false,
-        "idylleWitnessChaptersRepresented": 32,
+        "idylleWitnessChaptersRepresented": 34,
         "idylleWitnessBooksRepresented": 4,
         "idylleBookOnePartialChapters": [
           5
@@ -7253,14 +7311,16 @@
         ],
         "idylleBookSevenCandidateChaptersComplete": 4,
         "idylleBookSevenCanonicalAlignmentComplete": false,
-        "newAllLanguageWordCount": 8827,
-        "idylleBookEightCandidateRows": 246,
+        "newAllLanguageWordCount": 10971,
+        "idylleBookEightCandidateRows": 355,
         "idylleBookEightCandidateChapters": [
           1,
           2,
-          3
+          3,
+          5,
+          6
         ],
-        "idylleBookEightCandidateChaptersComplete": 3,
+        "idylleBookEightCandidateChaptersComplete": 5,
         "idylleBookEightCanonicalAlignmentComplete": false,
         "idylleBookEightPartialChapters": [
           4
