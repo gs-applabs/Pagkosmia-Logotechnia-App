@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Part IV book II complete witness drafts, book III chapters I–II staged; next III. Book I V remains partial; printed facsimiles, canonical alignment, Marius VIII.XX review and production replay pending.",
+        "next": "Part IV book II complete witness drafts, book III chapters I–IV staged; next V. Book I V remains partial; printed facsimiles, canonical alignment, Marius VIII.XX review and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 177,
+        "newSourceBasedTranslationCandidates": 244,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 7628,
+        "cumulativeSourceBasedTranslationCandidates": 7695,
         "candidateChapters": [
           1,
           2,
@@ -6103,6 +6103,64 @@
                 "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_3/02"
               }
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-plumet/S154-book-03-chapter-03.json",
+            "blob": "eb4aaf7a380519837cf0392eb0a577cb8ae60b15",
+            "work": "hugo/miserables-4.json",
+            "book": 3,
+            "chapter": 3,
+            "rows": 19,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                113,
+                118
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_03/03&oldid=7217922",
+              "lines": [
+                121,
+                139
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  64,
+                  66
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_3/03&oldid=10817353"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-plumet/S154-book-03-chapter-04.json",
+            "blob": "06845c5176e92f9c6690c5a1c10a972c569a2f88",
+            "work": "hugo/miserables-4.json",
+            "book": 3,
+            "chapter": 4,
+            "rows": 48,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                119,
+                126
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_03/04&oldid=7217923",
+              "lines": [
+                121,
+                185
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  67,
+                  71
+                ],
+                "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_3/04"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -6457,11 +6515,11 @@
         ],
         "mariusBookEightCandidateChaptersComplete": 22,
         "mariusBookEightCanonicalAlignmentComplete": false,
-        "newGreekWordCount": 5437,
+        "newGreekWordCount": 8534,
         "greekWordCountMethod": "Unicode letter/number word tokens, internal hyphens/apostrophes retained; illustration captions excluded.",
         "greekWordTarget": 12001,
         "greekWordTargetMet": false,
-        "idylleCandidateRows": 639,
+        "idylleCandidateRows": 706,
         "idylleBookOneCandidateRows": 381,
         "idylleBookOneCandidateChapters": [
           1,
@@ -6473,7 +6531,7 @@
         "idylleBookOneCandidateChaptersComplete": 5,
         "idylleBookOneCanonicalAlignmentComplete": false,
         "idylleCanonicalAlignmentComplete": false,
-        "idylleWitnessChaptersRepresented": 11,
+        "idylleWitnessChaptersRepresented": 13,
         "idylleWitnessBooksRepresented": 1,
         "idylleBookOnePartialChapters": [
           5
@@ -6487,12 +6545,14 @@
         ],
         "idylleBookTwoCandidateChaptersComplete": 4,
         "idylleBookTwoCanonicalAlignmentComplete": false,
-        "idylleBookThreeCandidateRows": 51,
+        "idylleBookThreeCandidateRows": 118,
         "idylleBookThreeCandidateChapters": [
           1,
-          2
+          2,
+          3,
+          4
         ],
-        "idylleBookThreeCandidateChaptersComplete": 2,
+        "idylleBookThreeCandidateChaptersComplete": 4,
         "idylleBookThreeCanonicalAlignmentComplete": false
       },
       "correctedPriorPass": {
