@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S148",
+        "id": "HUGO-S149",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Marius Book VIII chapter XII onward. Books I–VII represented, VIII.I–XI represented. S148 dual-witness collation recorded; printed facsimiles pending for substantive variants, including VIII.VI age, crown, and frame. Canonical alignment and production replay pending.",
+        "next": "Marius Book VIII chapter XIV onward. Books I–VII represented, VIII.I–XIII represented. Printed facsimiles pending including VIII.VI age/crown/frame and VIII.XIII grelottant/se grattant. Canonical alignment and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 293,
+        "newSourceBasedTranslationCandidates": 126,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 6154,
+        "cumulativeSourceBasedTranslationCandidates": 6280,
         "candidateChapters": [
           1,
           2,
@@ -5440,6 +5440,64 @@
                 "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_8/11"
               }
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-poor/S149-book-08-chapter-12.json",
+            "blob": "f62f9dafefd272d321b2d00b3b2798948ad60d63",
+            "work": "hugo/miserables-3.json",
+            "book": 8,
+            "chapter": 12,
+            "rows": 92,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                353,
+                360
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_8/12&oldid=7217764",
+              "lines": [
+                123,
+                283
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  477,
+                  481
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_8/12&oldid=10787365"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-poor/S149-book-08-chapter-13.json",
+            "blob": "77e9cc4a8051a84ac464e4ba4420a1f4337ac81f",
+            "work": "hugo/miserables-3.json",
+            "book": 8,
+            "chapter": 13,
+            "rows": 34,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                361,
+                364
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_8/13&oldid=7217765",
+              "lines": [
+                121,
+                173
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  482,
+                  484
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_8/13&oldid=10787367"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -5673,7 +5731,7 @@
         "cosetteWitnessChaptersRepresented": 76,
         "cosetteWitnessBooksRepresented": 8,
         "cosetteCanonicalAlignmentComplete": false,
-        "mariusCandidateRows": 1816,
+        "mariusCandidateRows": 1942,
         "mariusBookOneCandidateRows": 142,
         "mariusBookOneCandidateChapters": [
           1,
@@ -5694,7 +5752,7 @@
         "mariusBookOneCanonicalAlignmentComplete": false,
         "mariusCanonicalAlignmentComplete": false,
         "mariusWitnessBooksRepresented": 7,
-        "mariusWitnessChaptersRepresented": 65,
+        "mariusWitnessChaptersRepresented": 67,
         "mariusBookTwoCandidateRows": 61,
         "mariusBookTwoCandidateChapters": [
           1,
@@ -5767,7 +5825,7 @@
         ],
         "mariusBookSevenCandidateChaptersComplete": 4,
         "mariusBookSevenCanonicalAlignmentComplete": false,
-        "mariusBookEightCandidateRows": 500,
+        "mariusBookEightCandidateRows": 626,
         "mariusBookEightCandidateChapters": [
           1,
           2,
@@ -5779,9 +5837,11 @@
           8,
           9,
           10,
-          11
+          11,
+          12,
+          13
         ],
-        "mariusBookEightCandidateChaptersComplete": 11,
+        "mariusBookEightCandidateChaptersComplete": 13,
         "mariusBookEightCanonicalAlignmentComplete": false
       },
       "correctedPriorPass": {
