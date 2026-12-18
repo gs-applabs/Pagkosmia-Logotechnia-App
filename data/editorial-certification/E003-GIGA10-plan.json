@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S143",
+        "id": "HUGO-S144",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Marius Book IV chapter III onward. Chapters I–II represented, dual-edition variants and likely transcription error recorded. Printed facsimile verification, canonical alignment and production replay pending.",
+        "next": "Marius Book V chapter I onward. Books I–IV represented. Targeted alternate-edition comparison recorded in S144; full collation, printed facsimiles, canonical alignment and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 141,
+        "newSourceBasedTranslationCandidates": 182,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 5064,
+        "cumulativeSourceBasedTranslationCandidates": 5246,
         "candidateChapters": [
           1,
           2,
@@ -4489,6 +4489,127 @@
                 "oldid": 10781681
               }
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-friends-abc/S144-book-04-chapter-03.json",
+            "blob": "f0ed5075acff0e587395f3b5d52b8f49c246c56c",
+            "work": "hugo/miserables-3.json",
+            "book": 4,
+            "chapter": 3,
+            "rows": 23,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                163,
+                166
+              ],
+              "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_3/Livre_4/03",
+              "oldid": 7217566,
+              "lines": [
+                122,
+                156
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  376,
+                  377
+                ],
+                "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_4/03",
+                "oldid": 10781682
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-friends-abc/S144-book-04-chapter-04.json",
+            "blob": "5a215c70322ae1ce7337c2a1734812714ac67d4e",
+            "work": "hugo/miserables-3.json",
+            "book": 4,
+            "chapter": 4,
+            "rows": 67,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                167,
+                177
+              ],
+              "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_3/Livre_4/04",
+              "oldid": 7217567,
+              "lines": [
+                122,
+                215
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  378,
+                  383
+                ],
+                "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_4/04"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-friends-abc/S144-book-04-chapter-05.json",
+            "blob": "d345fbb8c375013ea6879a1524071caefd61d5d8",
+            "work": "hugo/miserables-3.json",
+            "book": 4,
+            "chapter": 5,
+            "rows": 36,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                179,
+                184
+              ],
+              "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_3/Livre_4/05",
+              "oldid": 7217569,
+              "lines": [
+                121,
+                168
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  384,
+                  387
+                ],
+                "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_4/05"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-friends-abc/S144-book-04-chapter-06.json",
+            "blob": "de253cb1aadfd607c9af8f86aa68533472b217c6",
+            "work": "hugo/miserables-3.json",
+            "book": 4,
+            "chapter": 6,
+            "rows": 56,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                185,
+                189
+              ],
+              "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_3/Livre_4/06",
+              "oldid": 7217570,
+              "lines": [
+                123,
+                222
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  388,
+                  390
+                ],
+                "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_4/06"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -4533,9 +4654,10 @@
         "fantineCandidateAndStagedTextReachesEnd": true,
         "fantineCanonicalAlignmentComplete": false,
         "newCandidateCommits": [
-          "6c8d8a5fc91351fdcb91b2a9d92b3b05d6794d9d",
-          "b3be5ff1b1ebc410ba0803d5a18d9be7184720a3",
-          "c28c8d3a7816f30837c4f43e2481dcebf5adaf52"
+          "77ea2704d1c1edf4f92b7ca7ece3fe1529db8778",
+          "00921fab800cd28151f504b3cef7a68d1c7f4e5a",
+          "c709bba063df7f042345c0ec525f81ee5e73f194",
+          "c5e2c82ca86add2dde6dcb13ed1f4a04345a1adc"
         ],
         "fantineCandidateRows": 1436,
         "cosetteCandidateRows": 2902,
@@ -4719,7 +4841,7 @@
         "cosetteWitnessChaptersRepresented": 76,
         "cosetteWitnessBooksRepresented": 8,
         "cosetteCanonicalAlignmentComplete": false,
-        "mariusCandidateRows": 726,
+        "mariusCandidateRows": 908,
         "mariusBookOneCandidateRows": 142,
         "mariusBookOneCandidateChapters": [
           1,
@@ -4739,8 +4861,8 @@
         "mariusBookOneCandidateChaptersComplete": 13,
         "mariusBookOneCanonicalAlignmentComplete": false,
         "mariusCanonicalAlignmentComplete": false,
-        "mariusWitnessBooksRepresented": 3,
-        "mariusWitnessChaptersRepresented": 31,
+        "mariusWitnessBooksRepresented": 4,
+        "mariusWitnessChaptersRepresented": 35,
         "mariusBookTwoCandidateRows": 61,
         "mariusBookTwoCandidateChapters": [
           1,
@@ -4767,13 +4889,17 @@
         ],
         "mariusBookThreeCanonicalAlignmentComplete": false,
         "mariusBookThreeCandidateChaptersComplete": 8,
-        "mariusBookFourCandidateRows": 141,
+        "mariusBookFourCandidateRows": 323,
         "mariusBookFourPartialChapters": [],
-        "mariusBookFourCandidateChaptersComplete": 2,
+        "mariusBookFourCandidateChaptersComplete": 6,
         "mariusBookFourCanonicalAlignmentComplete": false,
         "mariusBookFourCandidateChapters": [
           1,
-          2
+          2,
+          3,
+          4,
+          5,
+          6
         ]
       },
       "correctedPriorPass": {
