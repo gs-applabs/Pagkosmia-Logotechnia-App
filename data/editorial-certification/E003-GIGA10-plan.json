@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Part IV book XII I and VIII full witness drafts; II–VII partial narrative drafts, 8/8 narrative coverage. Next XIII.I. Prior partial chapters X III–V, VIII.IV, VI II–III, I.V, IV.II and Marius VIII.XX review, printed facsimiles, canonical alignment and production replay pending.",
+        "next": "Part IV book XIII I–III full witness drafts; next XIV.I. Book XII I and VIII full witness drafts; II–VII partial. Prior partial chapters X III–V, VIII.IV, VI II–III, I.V, IV.II and Marius VIII.XX review, printed facsimiles, canonical alignment and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 269,
+        "newSourceBasedTranslationCandidates": 345,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 10271,
+        "cumulativeSourceBasedTranslationCandidates": 10347,
         "candidateChapters": [
           1,
           2,
@@ -7542,6 +7542,93 @@
                 "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_12/08&oldid=10835244"
               }
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-corinthe/S159-book-13-chapter-01.json",
+            "blob": "d741552b67d43ce12c717de79007aa6926f47ff6",
+            "work": "hugo/miserables-4.json",
+            "book": 13,
+            "chapter": 1,
+            "rows": 21,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                513,
+                517
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_13/01&oldid=7218082",
+              "lines": [
+                121,
+                146
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  293,
+                  295
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_13/01&oldid=10835262"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-corinthe/S159-book-13-chapter-02.json",
+            "blob": "2d5081796602b64b746dcc31c9ac278ba14ab9d3",
+            "work": "hugo/miserables-4.json",
+            "book": 13,
+            "chapter": 2,
+            "rows": 17,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                518,
+                521
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_13/02&oldid=7218084",
+              "lines": [
+                122,
+                138
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  296,
+                  298
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_13/02&oldid=10835287"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-corinthe/S159-book-13-chapter-03.json",
+            "blob": "13a8c8336171e2a6a56c9c64eec6d06e91548506",
+            "work": "hugo/miserables-4.json",
+            "book": 13,
+            "chapter": 3,
+            "rows": 38,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                522,
+                530
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_13/03&oldid=7218086",
+              "lines": [
+                122,
+                163
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  299,
+                  304
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_13/03&oldid=10835291"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -7896,11 +7983,11 @@
         ],
         "mariusBookEightCandidateChaptersComplete": 22,
         "mariusBookEightCanonicalAlignmentComplete": false,
-        "newGreekWordCount": 5362,
+        "newGreekWordCount": 9583,
         "greekWordCountMethod": "Unicode letter/number word tokens containing Greek script; marked condensed rows and author footnotes excluded.",
         "greekWordTarget": 12001,
         "greekWordTargetMet": false,
-        "idylleCandidateRows": 3282,
+        "idylleCandidateRows": 3358,
         "idylleBookOneCandidateRows": 381,
         "idylleBookOneCandidateChapters": [
           1,
@@ -7978,7 +8065,7 @@
         ],
         "idylleBookSevenCandidateChaptersComplete": 4,
         "idylleBookSevenCanonicalAlignmentComplete": false,
-        "newAllLanguageWordCount": 5371,
+        "newAllLanguageWordCount": 9593,
         "idylleBookEightCandidateRows": 502,
         "idylleBookEightCandidateChapters": [
           1,
@@ -8038,7 +8125,15 @@
           5,
           6,
           7
-        ]
+        ],
+        "idylleBookThirteenCandidateRows": 76,
+        "idylleBookThirteenCandidateChapters": [
+          1,
+          2,
+          3
+        ],
+        "idylleBookThirteenCandidateChaptersComplete": 3,
+        "idylleBookThirteenCanonicalAlignmentComplete": false
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
