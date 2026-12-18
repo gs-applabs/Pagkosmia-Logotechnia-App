@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Part IV book XI 6/6 full witness drafts; XII.I full witness draft, next XII.II. Book X III–V and earlier VIII.IV, VI II–III, I.V, IV.II partial, Marius VIII.XX review, printed facsimiles, canonical alignment and production replay pending.",
+        "next": "Part IV book XI 6/6 full witness drafts; XII.I full witness draft, XII.II partial (narrative end reached, line 267 condensed); next XII.III. Book X III–V and earlier VIII.IV, VI II–III, I.V, IV.II partial, Marius VIII.XX review, printed facsimiles, canonical alignment and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 486,
+        "newSourceBasedTranslationCandidates": 600,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 9888,
+        "cumulativeSourceBasedTranslationCandidates": 10002,
         "candidateChapters": [
           1,
           2,
@@ -7339,6 +7339,35 @@
                 "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_12/01&oldid=10832423"
               }
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-corinthe/S158-book-12-chapter-02-partial.json",
+            "blob": "7f02d7b017e0606db1eb7feae0a7dcf619270195",
+            "work": "hugo/miserables-4.json",
+            "book": 12,
+            "chapter": 2,
+            "rows": 114,
+            "chapterCoverage": "partial-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                463,
+                476
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_12/02&oldid=7218069",
+              "lines": [
+                121,
+                298
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  266,
+                  273
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_12/02&oldid=10835228"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -7693,11 +7722,11 @@
         ],
         "mariusBookEightCandidateChaptersComplete": 22,
         "mariusBookEightCanonicalAlignmentComplete": false,
-        "newGreekWordCount": 12825,
-        "greekWordCountMethod": "Unicode letter/number word tokens containing Greek script; condensed rows and author footnotes excluded; foreign examples counted separately.",
+        "newGreekWordCount": 16030,
+        "greekWordCountMethod": "Unicode letter/number word tokens containing Greek script; explicitly condensed rows and author footnotes excluded.",
         "greekWordTarget": 12001,
         "greekWordTargetMet": true,
-        "idylleCandidateRows": 2899,
+        "idylleCandidateRows": 3013,
         "idylleBookOneCandidateRows": 381,
         "idylleBookOneCandidateChapters": [
           1,
@@ -7775,7 +7804,7 @@
         ],
         "idylleBookSevenCandidateChaptersComplete": 4,
         "idylleBookSevenCanonicalAlignmentComplete": false,
-        "newAllLanguageWordCount": 12875,
+        "newAllLanguageWordCount": 16090,
         "idylleBookEightCandidateRows": 502,
         "idylleBookEightCandidateChapters": [
           1,
@@ -7821,12 +7850,15 @@
         ],
         "idylleBookElevenCandidateChaptersComplete": 6,
         "idylleBookElevenCanonicalAlignmentComplete": false,
-        "idylleBookTwelveCandidateRows": 48,
+        "idylleBookTwelveCandidateRows": 162,
         "idylleBookTwelveCandidateChapters": [
           1
         ],
         "idylleBookTwelveCandidateChaptersComplete": 1,
-        "idylleBookTwelveCanonicalAlignmentComplete": false
+        "idylleBookTwelveCanonicalAlignmentComplete": false,
+        "idylleBookTwelvePartialChapters": [
+          2
+        ]
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
