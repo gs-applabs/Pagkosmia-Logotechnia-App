@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Part IV book I chapters I–IV represented, chapter V partial with explicit omitted formula and four condensed technical passages; chapter VI next. V must not be marked complete; source facsimiles, canonical alignment, Marius VIII.XX review and production replay pending.",
+        "next": "Part IV book I chapters I–IV and VI have full draft coverage; V remains partial with explicit omitted formula and condensed passages. Next Part IV book II chapter I. Printed facsimiles, canonical alignment, Marius VIII.XX review and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 219,
+        "newSourceBasedTranslationCandidates": 303,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 7286,
+        "cumulativeSourceBasedTranslationCandidates": 7370,
         "candidateChapters": [
           1,
           2,
@@ -5904,6 +5904,35 @@
                 "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_1/05&oldid=10815178"
               }
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-history/S153-book-01-chapter-06.json",
+            "blob": "8d90a0532b206e483b838f2e56b87efcd9d10e5a",
+            "work": "hugo/miserables-4.json",
+            "book": 1,
+            "chapter": 6,
+            "rows": 84,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                59,
+                65
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_01/06&oldid=7217909",
+              "lines": [
+                122,
+                267
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  35,
+                  38
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_1/06&oldid=10815181"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -6258,22 +6287,23 @@
         ],
         "mariusBookEightCandidateChaptersComplete": 22,
         "mariusBookEightCanonicalAlignmentComplete": false,
-        "newGreekWordCount": 8470,
+        "newGreekWordCount": 9749,
         "greekWordCountMethod": "Unicode letter/number word tokens, internal hyphens/apostrophes retained; four condensed rows in chapter V excluded from literal-translation throughput.",
         "greekWordTarget": 12001,
         "greekWordTargetMet": false,
-        "idylleCandidateRows": 297,
-        "idylleBookOneCandidateRows": 297,
+        "idylleCandidateRows": 381,
+        "idylleBookOneCandidateRows": 381,
         "idylleBookOneCandidateChapters": [
           1,
           2,
           3,
-          4
+          4,
+          6
         ],
-        "idylleBookOneCandidateChaptersComplete": 4,
+        "idylleBookOneCandidateChaptersComplete": 5,
         "idylleBookOneCanonicalAlignmentComplete": false,
         "idylleCanonicalAlignmentComplete": false,
-        "idylleWitnessChaptersRepresented": 4,
+        "idylleWitnessChaptersRepresented": 5,
         "idylleWitnessBooksRepresented": 0,
         "idylleBookOnePartialChapters": [
           5
