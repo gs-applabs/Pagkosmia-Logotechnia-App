@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Marius Book IV chapter II onward. Chapter I fully represented across S143 parts 01–02. Dual-edition variants recorded; printed facsimiles and canonical alignment pending.",
+        "next": "Marius Book IV chapter III onward. Chapters I–II represented, dual-edition variants and likely transcription error recorded. Printed facsimile verification, canonical alignment and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 86,
+        "newSourceBasedTranslationCandidates": 141,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 5009,
+        "cumulativeSourceBasedTranslationCandidates": 5064,
         "candidateChapters": [
           1,
           2,
@@ -4458,6 +4458,37 @@
                 "oldid": 10781679
               }
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-friends-abc/S143-book-04-chapter-02.json",
+            "blob": "afa3b225ea094cf08e22c74cf083bdeeb470aa9f",
+            "work": "hugo/miserables-3.json",
+            "book": 4,
+            "chapter": 2,
+            "rows": 55,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                157,
+                162
+              ],
+              "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_3/Livre_4/02",
+              "oldid": 7217564,
+              "lines": [
+                121,
+                213
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  372,
+                  375
+                ],
+                "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_4/02",
+                "oldid": 10781681
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -4503,7 +4534,8 @@
         "fantineCanonicalAlignmentComplete": false,
         "newCandidateCommits": [
           "6c8d8a5fc91351fdcb91b2a9d92b3b05d6794d9d",
-          "b3be5ff1b1ebc410ba0803d5a18d9be7184720a3"
+          "b3be5ff1b1ebc410ba0803d5a18d9be7184720a3",
+          "c28c8d3a7816f30837c4f43e2481dcebf5adaf52"
         ],
         "fantineCandidateRows": 1436,
         "cosetteCandidateRows": 2902,
@@ -4687,7 +4719,7 @@
         "cosetteWitnessChaptersRepresented": 76,
         "cosetteWitnessBooksRepresented": 8,
         "cosetteCanonicalAlignmentComplete": false,
-        "mariusCandidateRows": 671,
+        "mariusCandidateRows": 726,
         "mariusBookOneCandidateRows": 142,
         "mariusBookOneCandidateChapters": [
           1,
@@ -4708,7 +4740,7 @@
         "mariusBookOneCanonicalAlignmentComplete": false,
         "mariusCanonicalAlignmentComplete": false,
         "mariusWitnessBooksRepresented": 3,
-        "mariusWitnessChaptersRepresented": 30,
+        "mariusWitnessChaptersRepresented": 31,
         "mariusBookTwoCandidateRows": 61,
         "mariusBookTwoCandidateChapters": [
           1,
@@ -4735,12 +4767,13 @@
         ],
         "mariusBookThreeCanonicalAlignmentComplete": false,
         "mariusBookThreeCandidateChaptersComplete": 8,
-        "mariusBookFourCandidateRows": 86,
+        "mariusBookFourCandidateRows": 141,
         "mariusBookFourPartialChapters": [],
-        "mariusBookFourCandidateChaptersComplete": 1,
+        "mariusBookFourCandidateChaptersComplete": 2,
         "mariusBookFourCanonicalAlignmentComplete": false,
         "mariusBookFourCandidateChapters": [
-          1
+          1,
+          2
         ]
       },
       "correctedPriorPass": {
