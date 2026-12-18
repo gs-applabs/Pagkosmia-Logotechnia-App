@@ -1,0 +1,684 @@
+{
+  "schemaVersion": 1,
+  "pass": "HUGO-S156",
+  "work": "hugo/miserables-4.json",
+  "book": 6,
+  "chapter": 2,
+  "title": "Όπου ο μικρός Γαβριάς αξιοποιεί τον Μέγα Ναπολέοντα",
+  "source": {
+    "edition": "Émile Testard, 1890",
+    "pages": [
+      219,
+      252
+    ],
+    "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_4/Livre_06/02",
+    "lines": [
+      121,
+      291
+    ],
+    "alternative": {
+      "edition": "Gustave Simon, 1909",
+      "pages": [
+        124,
+        143
+      ],
+      "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_6/02"
+    }
+  },
+  "kind": "new-source-based-translation-candidate",
+  "status": "partial-awaiting-editorial-review-and-existing-Greek-comparison",
+  "chapterCoverage": "partial-witness-text",
+  "canonicalCredit": 0,
+  "newEditorialRows": 0,
+  "productionIntegrated": false,
+  "notes": [
+    "Partial contiguous narrative, base lines 121–291; resume at line 293. Full chapter and source footnotes not yet translated. Printed facsimiles and canonical alignment pending. Street slang and historical cultural references require further review."
+  ],
+  "sourceIntegrityObservations": [
+    {
+      "line": 133,
+      "base": "Windsor-soap",
+      "comparison": "Windsor-soaps",
+      "classification": "orthographic-variant",
+      "decision": "Greek plural."
+    },
+    {
+      "line": 134,
+      "base": "les poussa",
+      "comparison": "les poussa tous deux",
+      "classification": "minor-wording-variant",
+      "decision": "Retain base."
+    },
+    {
+      "line": 220,
+      "base": "Être",
+      "comparison": "Erre",
+      "classification": "probable-transcription-or-print-error",
+      "decision": "Retain grammatical infinitive."
+    },
+    {
+      "line": 235,
+      "base": "momignards",
+      "comparison": "momigpards",
+      "classification": "probable-transcription-or-print-error",
+      "decision": "Retain base; slang review pending."
+    },
+    {
+      "line": 249,
+      "classification": "wordplay",
+      "decision": "Greek contracted phrase Τιντούτο preserves narrator's explanation; original Keksekça recorded."
+    },
+    {
+      "line": 253,
+      "classification": "historical-argot",
+      "decision": "Provisional translation of larton brutal and larton savonné; author footnote pending."
+    },
+    {
+      "line": 257,
+      "classification": "wordplay",
+      "decision": "toiser/toise rendered μετράτε/οργιά; review."
+    }
+  ],
+  "rows": [
+    {
+      "witnessId": "idylle-IV-VI-II-p001",
+      "sourceLine": 121,
+      "el": "Την άνοιξη στο Παρίσι φυσούν αρκετά συχνά διαπεραστικοί και σκληροί βοριάδες, που δεν σε ψυχραίνουν απλώς, αλλά σε παγώνουν· αυτοί οι βοριάδες, που θλιβαίνουν τις ωραιότερες ημέρες, έχουν ακριβώς την επίδραση εκείνων των ρευμάτων ψυχρού αέρα που μπαίνουν σε ένα ζεστό δωμάτιο από τις χαραμάδες ενός παραθύρου ή μιας πόρτας που δεν έκλεισε καλά. Μοιάζει σαν η σκοτεινή πόρτα του χειμώνα να έχει μείνει μισάνοιχτη και να φυσά από εκεί ο άνεμος.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p002",
+      "sourceLine": 122,
+      "el": "Την άνοιξη του 1832, την εποχή που ξέσπασε η πρώτη μεγάλη επιδημία του αιώνα αυτού στην Ευρώπη, εκείνοι οι βοριάδες ήταν πιο δριμείς και πιο οδυνηροί από ποτέ. Μια πόρτα ακόμη πιο παγωμένη από του χειμώνα ήταν μισάνοιχτη. Ήταν η πόρτα του τάφου. Ένιωθε κανείς μέσα σε αυτούς τους βοριάδες την πνοή της χολέρας.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p003",
+      "sourceLine": 123,
+      "el": "Από μετεωρολογική άποψη, οι ψυχροί αυτοί άνεμοι είχαν την ιδιαιτερότητα ότι δεν απέκλειαν μια ισχυρή ηλεκτρική ένταση. Συχνές καταιγίδες, συνοδευόμενες από αστραπές και βροντές, ξέσπασαν εκείνη την εποχή.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p004",
+      "sourceLine": 124,
+      "el": "Ένα βράδυ που οι βοριάδες φυσούσαν με τόση σφοδρότητα ώστε έμοιαζε να είχε επιστρέψει ο Ιανουάριος και οι αστοί είχαν ξαναφορέσει τα πανωφόρια τους, ο μικρός Γαβριάς, που πάντοτε τουρτούριζε εύθυμα κάτω από τα κουρέλια του, στεκόταν σαν εκστατικός μπροστά στο κατάστημα ενός περουκιέρη στα περίχωρα του Ορμ-Σαιν-Ζερβαί. Στολιζόταν με ένα γυναικείο μάλλινο σάλι, μαζεμένο άγνωστο από πού, που το είχε κάνει κασκόλ.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p005",
+      "sourceLine": 125,
+      "el": "Ο μικρός Γαβριάς έμοιαζε να θαυμάζει βαθιά μια κέρινη νύφη, με ανοιχτό μπούστο και άνθη πορτοκαλιάς στα μαλλιά, που περιστρεφόταν πίσω από το τζάμι δείχνοντας στους περαστικούς, ανάμεσα σε δύο λυχνάρια, το χαμόγελό της· στην πραγματικότητα όμως παρατηρούσε το μαγαζί για να δει αν θα μπορούσε να «βουτήξει» από τη βιτρίνα μια πλάκα σαπούνι και κατόπιν να την πουλήσει για ένα σου σε κάποιον «κουρέα» των προαστίων. Συχνά το πρωινό του το χρωστούσε σε μια τέτοια πλάκα.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p006",
+      "sourceLine": 126,
+      "el": "Αυτό το είδος εργασίας, στο οποίο είχε ταλέντο, το ονόμαζε «ξυρίζω τους κουρείς».",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p007",
+      "sourceLine": 127,
+      "el": "Ενώ ατένιζε τη νύφη και λοξοκοιτούσε την πλάκα του σαπουνιού, μουρμούριζε ανάμεσα στα δόντια του: — Τρίτη. — Δεν είναι Τρίτη. — Είναι Τρίτη; — Ίσως να είναι Τρίτη. — Ναι, είναι Τρίτη.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p008",
+      "sourceLine": 129,
+      "el": "Ποτέ δεν μαθεύτηκε σε τι αναφερόταν αυτός ο μονόλογος.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p009",
+      "sourceLine": 131,
+      "el": "Αν τυχόν ο μονόλογος αναφερόταν στην τελευταία φορά που είχε γευματίσει, είχαν περάσει τρεις ημέρες, γιατί ήταν Παρασκευή.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p010",
+      "sourceLine": 132,
+      "el": "Ο κουρέας, μέσα στο μαγαζί του που το ζέσταινε μια καλή σόμπα, ξύριζε έναν πελάτη και έριχνε κάπου κάπου μια λοξή ματιά σε εκείνον τον εχθρό, το παγωμένο και αναιδέστατο χαμίνι που είχε και τα δύο χέρια στις τσέπες του, αλλά το πνεύμα του προφανώς έξω από τη θήκη.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p011",
+      "sourceLine": 133,
+      "el": "Ενώ ο Γαβριάς εξέταζε τη νύφη, το τζάμι και τα σαπούνια Ουίνδσορ, δύο παιδιά διαφορετικού αναστήματος, αρκετά καθαρά ντυμένα και ακόμη μικρότερα από αυτόν, που φαίνονταν το ένα επτά ετών και το άλλο πέντε, άνοιξαν δειλά την πόρτα του μαγαζιού και μπήκαν ζητώντας δεν ξέρω τι, ίσως ελεημοσύνη, με ένα παραπονιάρικο μουρμουρητό που έμοιαζε περισσότερο με στεναγμό παρά με παράκληση.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p012",
+      "sourceLine": 134,
+      "el": "Μιλούσαν και τα δύο μαζί και τα λόγια τους ήταν ακατάληπτα, επειδή οι λυγμοί έκοβαν τη φωνή του μικρότερου και το κρύο έκανε τα δόντια του μεγαλύτερου να χτυπούν. Ο κουρέας στράφηκε με πρόσωπο εξαγριωμένο και, χωρίς να αφήσει το ξυράφι του, απωθώντας τον μεγαλύτερο με το αριστερό χέρι και τον μικρό με το γόνατο, τα έσπρωξε στον δρόμο και ξανάκλεισε την πόρτα λέγοντας:",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p013",
+      "sourceLine": 135,
+      "el": "— Να έρχονται να ξεπαγιάζουν τον κόσμο για το τίποτε!",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p014",
+      "sourceLine": 137,
+      "el": "Τα δύο παιδιά συνέχισαν να βαδίζουν κλαίγοντας. Στο μεταξύ είχε έρθει ένα σύννεφο και άρχιζε να βρέχει.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p015",
+      "sourceLine": 139,
+      "el": "Ο μικρός Γαβριάς έτρεξε πίσω τους και τα πλησίασε:",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p016",
+      "sourceLine": 141,
+      "el": "— Τι έχετε λοιπόν, πιτσιρίκια;",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p017",
+      "sourceLine": 143,
+      "el": "— Δεν ξέρουμε πού να κοιμηθούμε, απάντησε ο μεγαλύτερος.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p018",
+      "sourceLine": 145,
+      "el": "— Αυτό είναι; είπε ο Γαβριάς. Σπουδαίο πράγμα! Κλαίνε γι’ αυτό; Τι κουτά που είναι!",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p019",
+      "sourceLine": 147,
+      "el": "Και παίρνοντας, μέσα από την κάπως περιπαικτική ανωτερότητά του, έναν τόνο συγκινημένης εξουσίας και ήπιας προστασίας:",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p020",
+      "sourceLine": 148,
+      "el": "— Μικρούλια, ελάτε μαζί μου.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p021",
+      "sourceLine": 150,
+      "el": "— Μάλιστα, κύριε, είπε ο μεγαλύτερος.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p022",
+      "sourceLine": 152,
+      "el": "Και τα δύο παιδιά τον ακολούθησαν όπως θα ακολουθούσαν έναν αρχιεπίσκοπο. Είχαν πάψει να κλαίνε.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p023",
+      "sourceLine": 154,
+      "el": "Ο Γαβριάς τα οδήγησε προς τα πάνω στην οδό Σαιν-Αντουάν, προς την κατεύθυνση της Βαστίλης.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p024",
+      "sourceLine": 156,
+      "el": "Ενώ βάδιζε, έριξε πίσω του μια αγανακτισμένη ματιά στο μαγαζί του κουρέα.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p025",
+      "sourceLine": 158,
+      "el": "— Δεν έχει καρδιά αυτός ο μπακαλιάρος, μουρμούρισε. Είναι Εγγλέζος.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p026",
+      "sourceLine": 159,
+      "el": "Μια κοπέλα, βλέποντάς τους να προχωρούν και οι τρεις στη σειρά, με τον Γαβριά επικεφαλής, ξέσπασε σε τρανταχτό γέλιο. Αυτό το γέλιο στερούνταν σεβασμού προς την ομάδα.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p027",
+      "sourceLine": 161,
+      "el": "— Καλημέρα, δεσποινίς Λεωφορείο, της είπε ο Γαβριάς.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p028",
+      "sourceLine": 163,
+      "el": "Μια στιγμή αργότερα, καθώς του ξανάρθε στον νου ο περουκιέρης, πρόσθεσε:",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p029",
+      "sourceLine": 165,
+      "el": "— Έκανα λάθος στο ζώο· δεν είναι μπακαλιάρος, είναι φίδι. Περουκιέρη, θα πάω να βρω έναν κλειδαρά να σου βάλει κουδουνάκι στην ουρά.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p030",
+      "sourceLine": 166,
+      "el": "Αυτός ο περουκιέρης τον είχε κάνει επιθετικό. Καθώς δρασκελούσε ένα ρείθρο, απευθύνθηκε σε μια γενειοφόρα θυρωρό, άξια να συναντήσει τον Φάουστ στο Μπρόκεν, που κρατούσε τη σκούπα της στο χέρι.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p031",
+      "sourceLine": 168,
+      "el": "— Κυρία, της είπε, βγαίνετε λοιπόν με το άλογό σας;",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p032",
+      "sourceLine": 170,
+      "el": "Και με αυτά πιτσίλισε τις λουστρινένιες μπότες ενός περαστικού.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p033",
+      "sourceLine": 172,
+      "el": "— Παλιόπαιδο! φώναξε ο περαστικός εξαγριωμένος.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p034",
+      "sourceLine": 174,
+      "el": "Ο Γαβριάς σήκωσε τη μύτη του πάνω από το σάλι.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p035",
+      "sourceLine": 176,
+      "el": "— Ο κύριος έχει παράπονο;",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p036",
+      "sourceLine": 178,
+      "el": "— Από σένα! είπε ο περαστικός.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p037",
+      "sourceLine": 180,
+      "el": "— Το γραφείο έκλεισε, είπε ο Γαβριάς, δεν δέχομαι πια παράπονα.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p038",
+      "sourceLine": 181,
+      "el": "Στο μεταξύ, συνεχίζοντας να ανεβαίνει τον δρόμο, διέκρινε, ξεπαγιασμένη κάτω από μια αυλόπορτα, μια ζητιάνα δεκατριών ή δεκατεσσάρων ετών, τόσο κοντά ντυμένη ώστε φαίνονταν τα γόνατά της. Η μικρή άρχιζε να μεγαλώνει υπερβολικά για κάτι τέτοιο. Η ανάπτυξη σου παίζει τέτοια παιχνίδια. Η φούστα κονταίνει τη στιγμή που η γύμνια γίνεται απρεπής.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p039",
+      "sourceLine": 183,
+      "el": "— Καημένο κορίτσι! είπε ο Γαβριάς. Ούτε βρακί δεν έχει. Ορίστε, πάρε τουλάχιστον αυτό.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p040",
+      "sourceLine": 184,
+      "el": "Και ξετυλίγοντας όλο εκείνο το καλό μαλλί που είχε γύρω από τον λαιμό του, το έριξε στους αδύνατους και μελανιασμένους ώμους της ζητιάνας, όπου το κασκόλ ξανάγινε σάλι.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p041",
+      "sourceLine": 186,
+      "el": "Η μικρή τον κοίταξε με έκπληξη και δέχτηκε σιωπηλά το σάλι. Σε κάποιον βαθμό δυστυχίας ο φτωχός, μέσα στην αποχαύνωσή του, δεν στενάζει πια για το κακό ούτε ευχαριστεί για το καλό.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p042",
+      "sourceLine": 188,
+      "el": "Αφού το έκανε αυτό:",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p043",
+      "sourceLine": 190,
+      "el": "— Μπρρρ! είπε ο Γαβριάς, που τουρτούριζε περισσότερο από τον άγιο Μαρτίνο, ο οποίος τουλάχιστον είχε κρατήσει το μισό πανωφόρι του.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p044",
+      "sourceLine": 191,
+      "el": "Με αυτό το μπρρρ! η μπόρα, διπλασιάζοντας την κακοκεφιά της, ξέσπασε με μανία. Τέτοιοι κακοί ουρανοί τιμωρούν τις καλές πράξεις.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p045",
+      "sourceLine": 193,
+      "el": "— Για στάσου, αναφώνησε ο Γαβριάς, τι σημαίνει αυτό; Ξαναβρέχει! Θεέ μου, αν συνεχιστεί, διακόπτω τη συνδρομή μου. Και συνέχισε τον δρόμο του.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p046",
+      "sourceLine": 195,
+      "el": "— Δεν πειράζει, ξανάπε ρίχνοντας μια ματιά στη ζητιάνα που είχε κουλουριαστεί κάτω από το σάλι, να μία που έχει σπουδαίο πανωφόρι.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p047",
+      "sourceLine": 197,
+      "el": "Και κοιτάζοντας το σύννεφο, φώναξε:",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p048",
+      "sourceLine": 199,
+      "el": "— Την πάτησες!",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p049",
+      "sourceLine": 201,
+      "el": "Τα δύο παιδιά βάδιζαν πίσω του στο ίδιο βήμα.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p050",
+      "sourceLine": 202,
+      "el": "Καθώς περνούσαν μπροστά από ένα από εκείνα τα πυκνά κιγκλιδώματα που φανερώνουν το μαγαζί ενός φούρναρη, γιατί το ψωμί, όπως και ο χρυσός, το βάζουν πίσω από σιδερένια κάγκελα, ο Γαβριάς στράφηκε:",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p051",
+      "sourceLine": 204,
+      "el": "— Για πείτε, μικρά, φάγαμε;",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p052",
+      "sourceLine": 206,
+      "el": "— Κύριε, αποκρίθηκε ο μεγαλύτερος, δεν έχουμε φάει από σήμερα το πρωί.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p053",
+      "sourceLine": 208,
+      "el": "— Είστε λοιπόν χωρίς πατέρα και μητέρα; ξαναρώτησε μεγαλόπρεπα ο Γαβριάς.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p054",
+      "sourceLine": 210,
+      "el": "— Με συγχωρείτε, κύριε, έχουμε μπαμπά και μαμά, αλλά δεν ξέρουμε πού βρίσκονται.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p055",
+      "sourceLine": 211,
+      "el": "— Καμιά φορά αυτό είναι καλύτερο από το να ξέρεις, είπε ο Γαβριάς που ήταν στοχαστής.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p056",
+      "sourceLine": 213,
+      "el": "— Να, συνέχισε ο μεγαλύτερος, δυο ώρες περπατάμε, ψάξαμε πράγματα στις γωνιές των πέτρινων κολωνακίων, αλλά δεν βρίσκουμε τίποτε.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p057",
+      "sourceLine": 215,
+      "el": "— Ξέρω, έκανε ο Γαβριάς. Τα σκυλιά τα τρώνε όλα.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p058",
+      "sourceLine": 217,
+      "el": "Ξανάρχισε ύστερα από μια σιωπή:",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p059",
+      "sourceLine": 219,
+      "el": "— Α! Χάσαμε τους γεννήτορές μας. Δεν ξέρουμε πια τι τους κάναμε. Δεν είναι σωστό αυτό, παιδιά. Είναι ανοησία να χάνει κανείς έτσι ανθρώπους κάποιας ηλικίας. Για στάσου! Πρέπει όμως να μασήσουμε κάτι.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p060",
+      "sourceLine": 220,
+      "el": "Κατά τα άλλα δεν τους έκανε ερωτήσεις. Να μην έχει κανείς κατοικία, τι απλούστερο;",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p061",
+      "sourceLine": 222,
+      "el": "Ο μεγαλύτερος από τους δύο μικρούς, έχοντας σχεδόν επιστρέψει στη γοργή ανεμελιά της παιδικής ηλικίας, αναφώνησε:",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p062",
+      "sourceLine": 224,
+      "el": "— Παράξενο πάντως. Η μαμά είχε πει πως θα μας πήγαινε να πάρουμε ευλογημένο πυξάρι την Κυριακή των Βαΐων.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p063",
+      "sourceLine": 226,
+      "el": "— Ναι καλά, αποκρίθηκε ο Γαβριάς.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p064",
+      "sourceLine": 228,
+      "el": "— Η μαμά, ξανάρχισε ο μεγαλύτερος, είναι μια κυρία που μένει με τη δεσποινιδούλα Μις.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p065",
+      "sourceLine": 230,
+      "el": "— Σιγά το πράγμα, ανταπάντησε ο Γαβριάς.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p066",
+      "sourceLine": 231,
+      "el": "Στο μεταξύ είχε σταματήσει και εδώ και μερικά λεπτά ψηλαφούσε και έψαχνε κάθε λογής γωνιές μέσα στα κουρέλια του.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p067",
+      "sourceLine": 233,
+      "el": "Τέλος σήκωσε το κεφάλι με ένα ύφος που ήθελε να είναι απλώς ικανοποιημένο, αλλά ήταν στην πραγματικότητα θριαμβευτικό.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p068",
+      "sourceLine": 235,
+      "el": "— Ησυχάζουμε, μικρούλια. Να με τι θα δειπνήσουμε και οι τρεις.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p069",
+      "sourceLine": 237,
+      "el": "Και έβγαλε από μια τσέπη του ένα σου.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p070",
+      "sourceLine": 239,
+      "el": "Χωρίς να αφήσει στα δύο μικρά καιρό να αποσβολωθούν, τα έσπρωξε και τα δύο μπροστά του μέσα στο μαγαζί του φούρναρη και έβαλε το σου του στον πάγκο φωνάζοντας:",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p071",
+      "sourceLine": 240,
+      "el": "— Γκαρσόν! Πέντε λεπτά ψωμί.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p072",
+      "sourceLine": 242,
+      "el": "Ο φούρναρης, που ήταν ο ίδιος ο ιδιοκτήτης, πήρε ένα καρβέλι και ένα μαχαίρι.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p073",
+      "sourceLine": 244,
+      "el": "— Σε τρία κομμάτια, γκαρσόν! ξανάπε ο Γαβριάς και πρόσθεσε με αξιοπρέπεια:",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p074",
+      "sourceLine": 246,
+      "el": "— Είμαστε τρεις.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p075",
+      "sourceLine": 247,
+      "el": "Και βλέποντας πως ο φούρναρης, αφού εξέτασε τους τρεις συνδαιτυμόνες, είχε πάρει ένα καρβέλι μαύρο ψωμί, έχωσε βαθιά το δάχτυλο στη μύτη του με μια τόσο επιτακτική εισπνοή σαν να είχε στην άκρη του αντίχειρα μια πρέζα από τον ταμπάκο του Μεγάλου Φρειδερίκου και πέταξε κατάμουτρα στον φούρναρη αυτή την αγανακτισμένη προσφώνηση:",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p076",
+      "sourceLine": 249,
+      "el": "— Τιντούτο;",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p077",
+      "sourceLine": 250,
+      "el": "Όσοι από τους αναγνώστες μας θα έμπαιναν στον πειρασμό να δουν σε αυτή την ερώτηση του Γαβριά προς τον φούρναρη μια ρωσική ή πολωνική λέξη, ή μία από εκείνες τις άγριες κραυγές που ανταλλάσσουν οι Ιόουεϊ και οι Μποτοκούντο από τη μια όχθη ενός ποταμού στην άλλη μέσα στις ερημιές, ειδοποιούνται ότι πρόκειται για μια λέξη που λένε κάθε μέρα (αυτοί οι αναγνώστες μας) και που αντικαθιστά τη φράση: Τι είναι τούτο; Ο φούρναρης κατάλαβε πολύ καλά και απάντησε:",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p078",
+      "sourceLine": 251,
+      "el": "— Μα λοιπόν! Ψωμί είναι, πολύ καλό ψωμί δεύτερης ποιότητας.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p079",
+      "sourceLine": 253,
+      "el": "— Θέλετε να πείτε μαύρο καρβέλι, ξανάπε ο Γαβριάς, ήρεμος και ψυχρά περιφρονητικός. Άσπρο ψωμί, γκαρσόν! Καρβέλι σαπουνισμένο! Εγώ κερνάω.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p080",
+      "sourceLine": 255,
+      "el": "Ο φούρναρης δεν μπόρεσε να μη χαμογελάσει, και ενώ έκοβε το άσπρο ψωμί, τους παρατηρούσε με έναν συμπονετικό τρόπο που ενόχλησε τον Γαβριά.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p081",
+      "sourceLine": 257,
+      "el": "— Για στάσου, φουρναράκο! είπε, γιατί μας μετράτε έτσι με το μάτι;",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p082",
+      "sourceLine": 259,
+      "el": "Αν τους έβαζαν και τους τρεις τον έναν μετά τον άλλο, μόλις που θα έφταναν μια οργιά.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p083",
+      "sourceLine": 260,
+      "el": "Όταν κόπηκε το ψωμί, ο φούρναρης εισέπραξε το σου και ο Γαβριάς είπε στα δύο παιδιά:",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p084",
+      "sourceLine": 262,
+      "el": "— Χλαπακιάστε.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p085",
+      "sourceLine": 264,
+      "el": "Τα μικρά αγόρια τον κοίταξαν σαστισμένα.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p086",
+      "sourceLine": 266,
+      "el": "Ο Γαβριάς άρχισε να γελά:",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p087",
+      "sourceLine": 268,
+      "el": "— Α! Για δες, σωστά, δεν τα ξέρουν ακόμη αυτά, είναι τόσο μικρά.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p088",
+      "sourceLine": 270,
+      "el": "Και ξανάπε:",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p089",
+      "sourceLine": 272,
+      "el": "— Φάτε.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p090",
+      "sourceLine": 274,
+      "el": "Ταυτόχρονα έδινε στο καθένα ένα κομμάτι ψωμί.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p091",
+      "sourceLine": 275,
+      "el": "Και, σκεπτόμενος πως ο μεγαλύτερος, που του φαινόταν πιο άξιος της συζήτησής του, άξιζε κάποια ιδιαίτερη ενθάρρυνση και έπρεπε να απαλλαγεί από κάθε δισταγμό να ικανοποιήσει την όρεξή του, πρόσθεσε δίνοντάς του το μεγαλύτερο κομμάτι:",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p092",
+      "sourceLine": 277,
+      "el": "— Ρίξ' το στο στομάχι σου.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p093",
+      "sourceLine": 279,
+      "el": "Υπήρχε ένα κομμάτι μικρότερο από τα άλλα δύο· το πήρε για τον εαυτό του.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p094",
+      "sourceLine": 280,
+      "el": "Τα φτωχά παιδιά λιμοκτονούσαν, μαζί τους κι ο Γαβριάς. Καθώς καταβρόχθιζαν το ψωμί τους με μεγάλες δαγκωματιές, έφραζαν το μαγαζί του φούρναρη που, τώρα που είχε πληρωθεί, τα κοιτούσε κατσούφης.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p095",
+      "sourceLine": 282,
+      "el": "— Ας ξαναβγούμε στον δρόμο, είπε ο Γαβριάς.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p096",
+      "sourceLine": 284,
+      "el": "Ξαναπήραν την κατεύθυνση της Βαστίλης.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p097",
+      "sourceLine": 286,
+      "el": "Από καιρό σε καιρό, όταν περνούσαν μπροστά από φωτισμένες βιτρίνες, ο μικρότερος σταματούσε να κοιτάξει την ώρα σε ένα μολυβένιο ρολόι που κρεμόταν από τον λαιμό του με ένα σπάγκο.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p098",
+      "sourceLine": 287,
+      "el": "— Να λοιπόν ένα πραγματικό κουτό, έλεγε ο Γαβριάς.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p099",
+      "sourceLine": 289,
+      "el": "Ύστερα, σκεφτικός, μουρμούριζε ανάμεσα στα δόντια του:",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VI-II-p100",
+      "sourceLine": 291,
+      "el": "— Όπως και να ’χει, αν είχα παιδιά, θα τα κρατούσα πιο κοντά μου από αυτό.",
+      "canonicalId": null
+    }
+  ]
+}

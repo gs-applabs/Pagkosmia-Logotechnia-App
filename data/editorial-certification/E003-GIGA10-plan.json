@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Part IV book VI chapter I full draft; next VI.II. Prior partial chapters I.V and IV.II, Marius VIII.XX review, printed facsimiles, canonical alignment and production replay pending.",
+        "next": "Part IV book VI chapter I full draft; II partial lines 121–291, resume at 293 and include author footnotes. Prior partial chapters I.V and IV.II, Marius VIII.XX review, printed facsimiles, canonical alignment and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 23,
+        "newSourceBasedTranslationCandidates": 123,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 8201,
+        "cumulativeSourceBasedTranslationCandidates": 8301,
         "candidateChapters": [
           1,
           2,
@@ -6530,6 +6530,35 @@
                 "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_6/01&oldid=10821058"
               }
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-gavroche/S156-book-06-chapter-02-partial.json",
+            "blob": "852567db82b95df12806b672b4e9be7dc3d40589",
+            "work": "hugo/miserables-4.json",
+            "book": 6,
+            "chapter": 2,
+            "rows": 100,
+            "chapterCoverage": "partial-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                219,
+                252
+              ],
+              "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_4/Livre_06/02",
+              "lines": [
+                121,
+                291
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  124,
+                  143
+                ],
+                "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_6/02"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -6884,11 +6913,11 @@
         ],
         "mariusBookEightCandidateChaptersComplete": 22,
         "mariusBookEightCanonicalAlignmentComplete": false,
-        "newGreekWordCount": 1199,
+        "newGreekWordCount": 3001,
         "greekWordCountMethod": "Unicode letter/number word tokens, internal hyphens/apostrophes retained; narrative text only.",
         "greekWordTarget": 12001,
         "greekWordTargetMet": false,
-        "idylleCandidateRows": 1212,
+        "idylleCandidateRows": 1312,
         "idylleBookOneCandidateRows": 381,
         "idylleBookOneCandidateChapters": [
           1,
@@ -6947,12 +6976,15 @@
         ],
         "idylleBookFiveCandidateChaptersComplete": 6,
         "idylleBookFiveCanonicalAlignmentComplete": false,
-        "idylleBookSixCandidateRows": 23,
+        "idylleBookSixCandidateRows": 123,
         "idylleBookSixCandidateChapters": [
           1
         ],
         "idylleBookSixCandidateChaptersComplete": 1,
-        "idylleBookSixCanonicalAlignmentComplete": false
+        "idylleBookSixCanonicalAlignmentComplete": false,
+        "idylleBookSixPartialChapters": [
+          2
+        ]
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
