@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S138",
+        "id": "HUGO-S139",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Marius (hugo/miserables-3.json), Book I chapter I onward; Cosette Books I–VIII all 76 witness chapters represented. Canonical alignment, production replay and final philological review pending.",
+        "next": "Marius Book II chapter I onward; Book I chapters I–XIII represented. Existing Greek comparison, canonical alignment, production replay and final philological review pending, especially Parisian slang and classical allusions.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 799,
+        "newSourceBasedTranslationCandidates": 142,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 4338,
+        "cumulativeSourceBasedTranslationCandidates": 4480,
         "candidateChapters": [
           1,
           2,
@@ -3816,6 +3816,266 @@
                 202
               ]
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-paris/S139-book-01-chapter-01.json",
+            "blob": "8f7ac9f414f1d8a6973799954c3c2086a9393c36",
+            "work": "hugo/miserables-3.json",
+            "book": 1,
+            "chapter": 1,
+            "rows": 6,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                5,
+                6
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_1/01&oldid=7217367",
+              "lines": [
+                123,
+                129
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-paris/S139-book-01-chapter-02.json",
+            "blob": "2a8fc3628c195645336e0354a3eeda3000eb1b82",
+            "work": "hugo/miserables-3.json",
+            "book": 1,
+            "chapter": 2,
+            "rows": 9,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                7,
+                9
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_1/02&oldid=7217375",
+              "lines": [
+                122,
+                130
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-paris/S139-book-01-chapter-03.json",
+            "blob": "a4ce8d51c7e3385a44af54bd7d9f6b455ee11567",
+            "work": "hugo/miserables-3.json",
+            "book": 1,
+            "chapter": 3,
+            "rows": 8,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                10,
+                11
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_1/03&oldid=7217379",
+              "lines": [
+                122,
+                131
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-paris/S139-book-01-chapter-04.json",
+            "blob": "dd77c3c7f7fb873120943cc34944ceac2d48c6c1",
+            "work": "hugo/miserables-3.json",
+            "book": 1,
+            "chapter": 4,
+            "rows": 5,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                12,
+                13
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_1/04&oldid=7217380",
+              "lines": [
+                123,
+                128
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-paris/S139-book-01-chapter-05.json",
+            "blob": "a498bbc2cfde67192e4dd1b774596a555d528ac7",
+            "work": "hugo/miserables-3.json",
+            "book": 1,
+            "chapter": 5,
+            "rows": 15,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                14,
+                17
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_1/05&oldid=7217382",
+              "lines": [
+                123,
+                137
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-paris/S139-book-01-chapter-06.json",
+            "blob": "ef00463b16010c9260567f5137fca54b637f2fd0",
+            "work": "hugo/miserables-3.json",
+            "book": 1,
+            "chapter": 6,
+            "rows": 12,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                18,
+                20
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_1/06&oldid=7217384",
+              "lines": [
+                121,
+                133
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-paris/S139-book-01-chapter-07.json",
+            "blob": "276b55250748f106c98216b24bba466825899f39",
+            "work": "hugo/miserables-3.json",
+            "book": 1,
+            "chapter": 7,
+            "rows": 14,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                21,
+                23
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_1/07&oldid=7217386",
+              "lines": [
+                123,
+                138
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-paris/S139-book-01-chapter-08.json",
+            "blob": "a44a9a1947adccee45c18888d81d2706bf8cb653",
+            "work": "hugo/miserables-3.json",
+            "book": 1,
+            "chapter": 8,
+            "rows": 9,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                25,
+                27
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_1/08&oldid=7217388",
+              "lines": [
+                121,
+                129
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-paris/S139-book-01-chapter-09.json",
+            "blob": "70cfa9bd92c26aecbe2c5c902529145460dbe137",
+            "work": "hugo/miserables-3.json",
+            "book": 1,
+            "chapter": 9,
+            "rows": 6,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                28,
+                29
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_1/09&oldid=7217390",
+              "lines": [
+                121,
+                127
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-paris/S139-book-01-chapter-10.json",
+            "blob": "08988dc649b9ff377c6a22465ec4dac2a91e4958",
+            "work": "hugo/miserables-3.json",
+            "book": 1,
+            "chapter": 10,
+            "rows": 20,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                30,
+                34
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_1/10&oldid=7217393",
+              "lines": [
+                123,
+                146
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-paris/S139-book-01-chapter-11.json",
+            "blob": "f81c79b7f7759ece752e7ba2b34ac2d86a92c9d7",
+            "work": "hugo/miserables-3.json",
+            "book": 1,
+            "chapter": 11,
+            "rows": 10,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                35,
+                38
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_1/11&oldid=7217395",
+              "lines": [
+                122,
+                133
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-paris/S139-book-01-chapter-12.json",
+            "blob": "16c4b1d0f3512a27e28ac27b456b4a3ab7379ff8",
+            "work": "hugo/miserables-3.json",
+            "book": 1,
+            "chapter": 12,
+            "rows": 6,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                39,
+                40
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_1/12&oldid=7217396",
+              "lines": [
+                123,
+                128
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-paris/S139-book-01-chapter-13.json",
+            "blob": "831bb92654e5281666d77c4acb7cbac26c636eb3",
+            "work": "hugo/miserables-3.json",
+            "book": 1,
+            "chapter": 13,
+            "rows": 22,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                41,
+                44
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_1/13&oldid=7217402",
+              "lines": [
+                122,
+                150
+              ]
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -3860,15 +4120,19 @@
         "fantineCandidateAndStagedTextReachesEnd": true,
         "fantineCanonicalAlignmentComplete": false,
         "newCandidateCommits": [
-          "09cfbed83580e6ced943afef4db8a34b460c98fe",
-          "9a93f65b505fcc13d294b0ee12032aba6c424cd3",
-          "884cc318190c404f137bc4b8bd57f333a2f6317f",
-          "9e07f6bd64ee211a50a8282f4f76ee77de514022",
-          "d7bffee1eedea405500d3ac851fc5d16b97cba0a",
-          "e15506ba4921ec143839d5e718fb0f5d8bc51f9b",
-          "a9295d6797a50b285de156db9a2e2d84c6ebec54",
-          "c05077ab63bd2c6d616a889318d223ea47cf4881",
-          "06fb2de2f8c3f12dc9360d2aa34093dd1b65f0e0"
+          "85554152a424579b3485eebb3a20f4ac52da62ad",
+          "252c9efd67bdf2428a582456ce0ee53d9cb47c59",
+          "b4bdb0603c79db3e89ea0e367f30f8fa4e2202d4",
+          "d940e24e2b33004f620f2caee6e1b5ce08a09ad2",
+          "0ae88ab1f6e3134d5319cb76e573a65ddcddee13",
+          "6c4ae67f187763759d580bb60ab02e8e9063465b",
+          "bce7e3a3c0a9d2e0ae32cc6f4f0b596e3ca88446",
+          "1bd82469f5d5a86e2642c49b2b3fc5d7f5b7f1b2",
+          "830d8a188b529d537e63763d332d680104dc251a",
+          "4251fa9881f22f085b4884b9232fa43bc9f4e03c",
+          "84e669a53ff8a3a7986c98753e126ecfc732a920",
+          "101390b8aae4bcc66c93e33c0b0402cf8797d65e",
+          "f51f4a3d8b0179d2eadde21b3373f543082eefbc"
         ],
         "fantineCandidateRows": 1436,
         "cosetteCandidateRows": 2902,
@@ -4051,7 +4315,29 @@
         "cosetteBookEightCanonicalAlignmentComplete": false,
         "cosetteWitnessChaptersRepresented": 76,
         "cosetteWitnessBooksRepresented": 8,
-        "cosetteCanonicalAlignmentComplete": false
+        "cosetteCanonicalAlignmentComplete": false,
+        "mariusCandidateRows": 142,
+        "mariusBookOneCandidateRows": 142,
+        "mariusBookOneCandidateChapters": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "mariusBookOneCandidateChaptersComplete": 13,
+        "mariusBookOneCanonicalAlignmentComplete": false,
+        "mariusCanonicalAlignmentComplete": false,
+        "mariusWitnessBooksRepresented": 1,
+        "mariusWitnessChaptersRepresented": 13
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
