@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Part IV book VI chapter I full draft; II narrative reaches end, six condensed rows remain partial, four author footnotes translated. Next VI.III. Prior partial chapters I.V and IV.II, Marius VIII.XX review, printed facsimiles, canonical alignment and production replay pending.",
+        "next": "Part IV book VI III still pending; book VII I–II staged; next VI.III then VII.III–IV. Prior partial chapters I.V and IV.II, Marius VIII.XX review, printed facsimiles, canonical alignment and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 391,
+        "newSourceBasedTranslationCandidates": 506,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 8569,
+        "cumulativeSourceBasedTranslationCandidates": 8684,
         "candidateChapters": [
           1,
           2,
@@ -6559,6 +6559,64 @@
                 "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_6/02&oldid=10821060"
               }
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-argot/S156-book-07-chapter-01.json",
+            "blob": "bb692b46bb3d138af1b5b97e7c087b1066583506",
+            "work": "hugo/miserables-4.json",
+            "book": 7,
+            "chapter": 1,
+            "rows": 56,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                275,
+                285
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_07/01&oldid=7218035",
+              "lines": [
+                122,
+                192
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  157,
+                  163
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_7/01&oldid=10823228"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-argot/S156-book-07-chapter-02.json",
+            "blob": "ae5c63370959a746fe5069b9571eb378ec219ca4",
+            "work": "hugo/miserables-4.json",
+            "book": 7,
+            "chapter": 2,
+            "rows": 59,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                286,
+                297
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_07/02&oldid=7218039",
+              "lines": [
+                121,
+                186
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  164,
+                  170
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_7/02&oldid=10823230"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -6913,11 +6971,11 @@
         ],
         "mariusBookEightCandidateChaptersComplete": 22,
         "mariusBookEightCanonicalAlignmentComplete": false,
-        "newGreekWordCount": 8166,
-        "greekWordCountMethod": "Unicode letter/number word tokens, internal hyphens/apostrophes retained; six condensed rows and four author footnotes excluded from narrative word count.",
+        "newGreekWordCount": 13762,
+        "greekWordCountMethod": "Unicode letter/number word tokens, internal hyphens/apostrophes retained; six condensed VI.II rows and all author footnotes excluded; retained foreign linguistic examples counted as text tokens.",
         "greekWordTarget": 12001,
-        "greekWordTargetMet": false,
-        "idylleCandidateRows": 1580,
+        "greekWordTargetMet": true,
+        "idylleCandidateRows": 1695,
         "idylleBookOneCandidateRows": 381,
         "idylleBookOneCandidateChapters": [
           1,
@@ -6929,7 +6987,7 @@
         "idylleBookOneCandidateChaptersComplete": 5,
         "idylleBookOneCanonicalAlignmentComplete": false,
         "idylleCanonicalAlignmentComplete": false,
-        "idylleWitnessChaptersRepresented": 25,
+        "idylleWitnessChaptersRepresented": 27,
         "idylleWitnessBooksRepresented": 3,
         "idylleBookOnePartialChapters": [
           5
@@ -6984,7 +7042,14 @@
         "idylleBookSixCanonicalAlignmentComplete": false,
         "idylleBookSixPartialChapters": [
           2
-        ]
+        ],
+        "idylleBookSevenCandidateRows": 115,
+        "idylleBookSevenCandidateChapters": [
+          1,
+          2
+        ],
+        "idylleBookSevenCandidateChaptersComplete": 2,
+        "idylleBookSevenCanonicalAlignmentComplete": false
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
