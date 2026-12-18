@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Part IV book XI I and III full witness drafts; XI.II upload retry pending. Book X III–V and earlier VIII.IV, VI II–III, I.V, IV.II partial, Marius VIII.XX review, printed facsimiles, canonical alignment and production replay pending.",
+        "next": "Part IV book XI I–III full witness drafts; next XI.IV. Book X III–V and earlier VIII.IV, VI II–III, I.V, IV.II partial, Marius VIII.XX review, printed facsimiles, canonical alignment and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 287,
+        "newSourceBasedTranslationCandidates": 338,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 9689,
+        "cumulativeSourceBasedTranslationCandidates": 9740,
         "candidateChapters": [
           1,
           2,
@@ -7194,6 +7194,35 @@
                 "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_11/03&oldid=10832414"
               }
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-atom/S158-book-11-chapter-02.json",
+            "blob": "39c5711a25417c14dd80ae0418a5e088212c1771",
+            "work": "hugo/miserables-4.json",
+            "book": 11,
+            "chapter": 2,
+            "rows": 51,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                435,
+                440
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_11/02&oldid=7218061",
+              "lines": [
+                122,
+                205
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  250,
+                  252
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_11/02&oldid=10832012"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -7548,11 +7577,11 @@
         ],
         "mariusBookEightCandidateChaptersComplete": 22,
         "mariusBookEightCanonicalAlignmentComplete": false,
-        "newGreekWordCount": 8671,
+        "newGreekWordCount": 9712,
         "greekWordCountMethod": "Unicode letter/number word tokens containing Greek script; condensed rows and author footnotes excluded; foreign examples counted separately.",
         "greekWordTarget": 12001,
         "greekWordTargetMet": false,
-        "idylleCandidateRows": 2700,
+        "idylleCandidateRows": 2751,
         "idylleBookOneCandidateRows": 381,
         "idylleBookOneCandidateChapters": [
           1,
@@ -7564,7 +7593,7 @@
         "idylleBookOneCandidateChaptersComplete": 5,
         "idylleBookOneCanonicalAlignmentComplete": false,
         "idylleCanonicalAlignmentComplete": false,
-        "idylleWitnessChaptersRepresented": 42,
+        "idylleWitnessChaptersRepresented": 43,
         "idylleWitnessBooksRepresented": 5,
         "idylleBookOnePartialChapters": [
           5
@@ -7630,7 +7659,7 @@
         ],
         "idylleBookSevenCandidateChaptersComplete": 4,
         "idylleBookSevenCanonicalAlignmentComplete": false,
-        "newAllLanguageWordCount": 8701,
+        "newAllLanguageWordCount": 9742,
         "idylleBookEightCandidateRows": 502,
         "idylleBookEightCandidateChapters": [
           1,
@@ -7665,12 +7694,13 @@
           4,
           5
         ],
-        "idylleBookElevenCandidateRows": 50,
+        "idylleBookElevenCandidateRows": 101,
         "idylleBookElevenCandidateChapters": [
           1,
+          2,
           3
         ],
-        "idylleBookElevenCandidateChaptersComplete": 2,
+        "idylleBookElevenCandidateChaptersComplete": 3,
         "idylleBookElevenCanonicalAlignmentComplete": false
       },
       "correctedPriorPass": {
