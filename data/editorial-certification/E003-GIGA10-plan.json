@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S154",
+        "id": "HUGO-S155",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Part IV book II complete witness drafts, book III chapters I–VII staged; next VIII. Book I V remains partial; printed facsimiles, canonical alignment, Marius VIII.XX review and production replay pending.",
+        "next": "Part IV book V complete witness drafts; next VI.I (Le petit Gavroche). Book I V and IV II remain partial; printed facsimiles, canonical alignment, Marius VIII.XX review and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 350,
+        "newSourceBasedTranslationCandidates": 377,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 7801,
+        "cumulativeSourceBasedTranslationCandidates": 8178,
         "candidateChapters": [
           1,
           2,
@@ -6248,6 +6248,259 @@
                 "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_3/07&oldid=10817360"
               }
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-plumet/S155-book-03-chapter-08.json",
+            "blob": "5dbfb1739b5e04cc15d372a64d4ea507d2ba5fcb",
+            "work": "hugo/miserables-4.json",
+            "book": 3,
+            "chapter": 8,
+            "rows": 70,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_03/08&oldid=7217934",
+              "lines": [
+                122,
+                203
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  84,
+                  92
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_3/08&oldid=10817361"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-secours/S155-book-04-chapter-01.json",
+            "blob": "0e1cb5adf4345b66f0a06daa220746443b79f124",
+            "work": "hugo/miserables-4.json",
+            "book": 4,
+            "chapter": 1,
+            "rows": 22,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                163,
+                166
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_04/01&oldid=7217936",
+              "lines": [
+                122,
+                150
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  93,
+                  95
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_4/01&oldid=10821041"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-secours/S155-book-04-chapter-02-partial.json",
+            "blob": "dce5f99f09793699a98124573a7e9a792ffbdd7e",
+            "work": "hugo/miserables-4.json",
+            "book": 4,
+            "chapter": 2,
+            "rows": 95,
+            "chapterCoverage": "partial-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                167,
+                178
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_04/02&oldid=7217938",
+              "lines": [
+                122,
+                271
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_4/02&oldid=10821042"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-beginning-end/S155-book-05-chapter-01.json",
+            "blob": "f9ae01065ec71f042eb0b9242ae3875b379379cd",
+            "work": "hugo/miserables-4.json",
+            "book": 5,
+            "chapter": 1,
+            "rows": 16,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                181,
+                183
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_05/01&oldid=7217939",
+              "lines": [
+                121,
+                142
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  103,
+                  104
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_5/01&oldid=10821048"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-beginning-end/S155-book-05-chapter-02.json",
+            "blob": "f21030e59cfd3a26e1221dff04b1a9494d5b780f",
+            "work": "hugo/miserables-4.json",
+            "book": 5,
+            "chapter": 2,
+            "rows": 42,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                184,
+                188
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_05/02&oldid=7217941",
+              "lines": [
+                121,
+                186
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  105,
+                  107
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_5/02&oldid=10821050"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-beginning-end/S155-book-05-chapter-03.json",
+            "blob": "be4e8cc2a6761976aac8f2180a5b749aa720c3ec",
+            "work": "hugo/miserables-4.json",
+            "book": 5,
+            "chapter": 3,
+            "rows": 33,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                189,
+                193
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_05/03&oldid=7217942",
+              "lines": [
+                122,
+                168
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  108,
+                  110
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_5/03&oldid=10821051"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-beginning-end/S155-book-05-chapter-04.json",
+            "blob": "595ee3539aca5a118e52818d62ea65c07a0fdc78",
+            "work": "hugo/miserables-4.json",
+            "book": 5,
+            "chapter": 4,
+            "rows": 38,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                194,
+                201
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_05/04&oldid=7217943",
+              "lines": [
+                122,
+                235
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  111,
+                  114
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_5/04&oldid=10821052"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-beginning-end/S155-book-05-chapter-05.json",
+            "blob": "8e9612e16f4cb5b88308b56d81543aa97cab482c",
+            "work": "hugo/miserables-4.json",
+            "book": 5,
+            "chapter": 5,
+            "rows": 18,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                202,
+                205
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_05/05&oldid=7217944",
+              "lines": [
+                122,
+                143
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  115,
+                  116
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_5/05&oldid=10821053"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-beginning-end/S155-book-05-chapter-06.json",
+            "blob": "098bb73d18e2241cfffbb85479c401d587ebf0b4",
+            "work": "hugo/miserables-4.json",
+            "book": 5,
+            "chapter": 6,
+            "rows": 43,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                206,
+                210
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_05/06&oldid=7217945",
+              "lines": [
+                122,
+                188
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  117,
+                  120
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_5/06&oldid=10821055"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -6602,11 +6855,11 @@
         ],
         "mariusBookEightCandidateChaptersComplete": 22,
         "mariusBookEightCanonicalAlignmentComplete": false,
-        "newGreekWordCount": 13110,
-        "greekWordCountMethod": "Unicode letter/number word tokens, internal hyphens/apostrophes retained; illustration captions excluded.",
+        "newGreekWordCount": 12375,
+        "greekWordCountMethod": "Unicode letter/number word tokens, internal hyphens/apostrophes retained; illustration captions and five condensed rows of IV.II excluded.",
         "greekWordTarget": 12001,
         "greekWordTargetMet": true,
-        "idylleCandidateRows": 812,
+        "idylleCandidateRows": 1189,
         "idylleBookOneCandidateRows": 381,
         "idylleBookOneCandidateChapters": [
           1,
@@ -6618,8 +6871,8 @@
         "idylleBookOneCandidateChaptersComplete": 5,
         "idylleBookOneCanonicalAlignmentComplete": false,
         "idylleCanonicalAlignmentComplete": false,
-        "idylleWitnessChaptersRepresented": 16,
-        "idylleWitnessBooksRepresented": 1,
+        "idylleWitnessChaptersRepresented": 24,
+        "idylleWitnessBooksRepresented": 3,
         "idylleBookOnePartialChapters": [
           5
         ],
@@ -6632,7 +6885,7 @@
         ],
         "idylleBookTwoCandidateChaptersComplete": 4,
         "idylleBookTwoCanonicalAlignmentComplete": false,
-        "idylleBookThreeCandidateRows": 224,
+        "idylleBookThreeCandidateRows": 294,
         "idylleBookThreeCandidateChapters": [
           1,
           2,
@@ -6640,10 +6893,31 @@
           4,
           5,
           6,
-          7
+          7,
+          8
         ],
-        "idylleBookThreeCandidateChaptersComplete": 7,
-        "idylleBookThreeCanonicalAlignmentComplete": false
+        "idylleBookThreeCandidateChaptersComplete": 8,
+        "idylleBookThreeCanonicalAlignmentComplete": false,
+        "idylleBookFourCandidateRows": 117,
+        "idylleBookFourCandidateChapters": [
+          1
+        ],
+        "idylleBookFourCandidateChaptersComplete": 1,
+        "idylleBookFourCanonicalAlignmentComplete": false,
+        "idylleBookFourPartialChapters": [
+          2
+        ],
+        "idylleBookFiveCandidateRows": 190,
+        "idylleBookFiveCandidateChapters": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "idylleBookFiveCandidateChaptersComplete": 6,
+        "idylleBookFiveCanonicalAlignmentComplete": false
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
