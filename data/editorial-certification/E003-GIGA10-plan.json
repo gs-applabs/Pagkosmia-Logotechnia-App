@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Part IV book XII I full witness draft, II–VI partial narrative drafts; next XII.VII. Prior partial chapters X III–V, VIII.IV, VI II–III, I.V, IV.II and Marius VIII.XX review, printed facsimiles, canonical alignment and production replay pending.",
+        "next": "Part IV book XII I and VIII full witness drafts; II–VII partial narrative drafts, 8/8 narrative coverage. Next XIII.I. Prior partial chapters X III–V, VIII.IV, VI II–III, I.V, IV.II and Marius VIII.XX review, printed facsimiles, canonical alignment and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 164,
+        "newSourceBasedTranslationCandidates": 269,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 10166,
+        "cumulativeSourceBasedTranslationCandidates": 10271,
         "candidateChapters": [
           1,
           2,
@@ -7484,6 +7484,64 @@
                 "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_12/06&oldid=10835238"
               }
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-corinthe/S159-book-12-chapter-07-partial.json",
+            "blob": "d4da673a1405e83df7de327b1f9b34c2ce2d9bb0",
+            "work": "hugo/miserables-4.json",
+            "book": 12,
+            "chapter": 7,
+            "rows": 49,
+            "chapterCoverage": "partial-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                497,
+                502
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_12/07&oldid=7218078",
+              "lines": [
+                122,
+                202
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  286,
+                  288
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_12/07&oldid=10835240"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-corinthe/S159-book-12-chapter-08.json",
+            "blob": "12d62494eceb45d9b428fe589e58693b22a2dad2",
+            "work": "hugo/miserables-4.json",
+            "book": 12,
+            "chapter": 8,
+            "rows": 56,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                503,
+                509
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_12/08&oldid=7218080",
+              "lines": [
+                121,
+                208
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  289,
+                  292
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_12/08&oldid=10835244"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -7838,11 +7896,11 @@
         ],
         "mariusBookEightCandidateChaptersComplete": 22,
         "mariusBookEightCanonicalAlignmentComplete": false,
-        "newGreekWordCount": 2838,
+        "newGreekWordCount": 5362,
         "greekWordCountMethod": "Unicode letter/number word tokens containing Greek script; marked condensed rows and author footnotes excluded.",
         "greekWordTarget": 12001,
         "greekWordTargetMet": false,
-        "idylleCandidateRows": 3177,
+        "idylleCandidateRows": 3282,
         "idylleBookOneCandidateRows": 381,
         "idylleBookOneCandidateChapters": [
           1,
@@ -7854,7 +7912,7 @@
         "idylleBookOneCandidateChaptersComplete": 5,
         "idylleBookOneCanonicalAlignmentComplete": false,
         "idylleCanonicalAlignmentComplete": false,
-        "idylleWitnessChaptersRepresented": 47,
+        "idylleWitnessChaptersRepresented": 48,
         "idylleWitnessBooksRepresented": 6,
         "idylleBookOnePartialChapters": [
           5
@@ -7920,7 +7978,7 @@
         ],
         "idylleBookSevenCandidateChaptersComplete": 4,
         "idylleBookSevenCanonicalAlignmentComplete": false,
-        "newAllLanguageWordCount": 2845,
+        "newAllLanguageWordCount": 5371,
         "idylleBookEightCandidateRows": 502,
         "idylleBookEightCandidateChapters": [
           1,
@@ -7966,18 +8024,20 @@
         ],
         "idylleBookElevenCandidateChaptersComplete": 6,
         "idylleBookElevenCanonicalAlignmentComplete": false,
-        "idylleBookTwelveCandidateRows": 326,
+        "idylleBookTwelveCandidateRows": 431,
         "idylleBookTwelveCandidateChapters": [
-          1
+          1,
+          8
         ],
-        "idylleBookTwelveCandidateChaptersComplete": 1,
+        "idylleBookTwelveCandidateChaptersComplete": 2,
         "idylleBookTwelveCanonicalAlignmentComplete": false,
         "idylleBookTwelvePartialChapters": [
           2,
           3,
           4,
           5,
-          6
+          6,
+          7
         ]
       },
       "correctedPriorPass": {
