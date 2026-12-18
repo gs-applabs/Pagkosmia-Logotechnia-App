@@ -1123,7 +1123,7 @@
     "status": "direct-historical-read-path-active",
     "priority": "Continue work-level bilingual review from persistent readable source and Greek packets. Never restart full R260 transfer as a prerequisite to historical editorial work.",
     "batchTarget": 1500,
-    "execution": "Group adjacent passages by work and chapter; prefetch paired source and Greek rows in batches; retain stable IDs and original hashes; record actual reviewed counts only; reconcile once per batch; defer independent certification and production replay to separate gates.",
+    "execution": "Group adjacent passages by work and chapter; prefetch paired source and Greek rows in batches; retain stable IDs and original hashes; record actual reviewed counts only; reconcile once per batch; defer independent certification and production replay to separate gates. User target >12000 new Greek words per pass; retain row target independently. Count actual new words only; do not pad, duplicate or use existing drafts as new production. Record shortfalls explicitly.",
     "nextSource": "Select next unreviewed paired rows from verified historical workbooks or Hugo source staging after checking latest repository state. Do not treat 1500 rows as entire Fantine without checking work coverage.",
     "canonicalRemainingRows": 118564,
     "canonicalCreditFromHugoStaging": 0,
@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S151",
+        "id": "HUGO-S152",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Marius Book VIII chapter XX onward. Books I–VII represented, VIII.I–XIX represented. Printed facsimiles pending including VIII.VI age/crown/frame, VIII.XIII grelottant/se grattant, VIII.XIV immenses, VIII.XVI Ah/Mais, VIII.XVII masses/massues and VIII.XIX tranchet/trancher. Canonical alignment and production replay pending.",
+        "next": "Marius Books I–VIII, all 76 chapters represented by draft/staged text. VIII.XX lines 484–485 condensed, literal editorial review pending. Exhaustive alternate-witness collation of VIII.XX and printed facsimiles for variants pending. Canonical alignment and production replay pending. Proceed to part IV, book I, chapter I, with actual word-count reporting.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 119,
+        "newSourceBasedTranslationCandidates": 408,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 6581,
+        "cumulativeSourceBasedTranslationCandidates": 6989,
         "candidateChapters": [
           1,
           2,
@@ -5672,6 +5672,93 @@
                 "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_8/19&oldid=10788167"
               }
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-poor/S152-book-08-chapter-20.json",
+            "blob": "7089c25cbd28c45a9445f4fd0017b2454849c090",
+            "work": "hugo/miserables-3.json",
+            "book": 8,
+            "chapter": 20,
+            "rows": 295,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                399,
+                433
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_8/20&oldid=7217798",
+              "lines": [
+                121,
+                585
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  506,
+                  526
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_8/20&oldid=10788168"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-poor/S152-book-08-chapter-21.json",
+            "blob": "b438f79929e74cfc087a6838514c05858252c832",
+            "work": "hugo/miserables-3.json",
+            "book": 8,
+            "chapter": 21,
+            "rows": 73,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                435,
+                440
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_8/21&oldid=7217810",
+              "lines": [
+                121,
+                249
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  527,
+                  530
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_8/21&oldid=15039386"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-poor/S152-book-08-chapter-22.json",
+            "blob": "4f5587e0c1dae40a6a5d89fdca86907fae245dc1",
+            "work": "hugo/miserables-3.json",
+            "book": 8,
+            "chapter": 22,
+            "rows": 40,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                441,
+                443
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_8/22&oldid=7217825",
+              "lines": [
+                120,
+                184
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  531,
+                  532
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_8/22&oldid=15039388"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -5905,7 +5992,7 @@
         "cosetteWitnessChaptersRepresented": 76,
         "cosetteWitnessBooksRepresented": 8,
         "cosetteCanonicalAlignmentComplete": false,
-        "mariusCandidateRows": 2243,
+        "mariusCandidateRows": 2651,
         "mariusBookOneCandidateRows": 142,
         "mariusBookOneCandidateChapters": [
           1,
@@ -5925,8 +6012,8 @@
         "mariusBookOneCandidateChaptersComplete": 13,
         "mariusBookOneCanonicalAlignmentComplete": false,
         "mariusCanonicalAlignmentComplete": false,
-        "mariusWitnessBooksRepresented": 7,
-        "mariusWitnessChaptersRepresented": 73,
+        "mariusWitnessBooksRepresented": 8,
+        "mariusWitnessChaptersRepresented": 76,
         "mariusBookTwoCandidateRows": 61,
         "mariusBookTwoCandidateChapters": [
           1,
@@ -5999,7 +6086,7 @@
         ],
         "mariusBookSevenCandidateChaptersComplete": 4,
         "mariusBookSevenCanonicalAlignmentComplete": false,
-        "mariusBookEightCandidateRows": 927,
+        "mariusBookEightCandidateRows": 1335,
         "mariusBookEightCandidateChapters": [
           1,
           2,
@@ -6019,10 +6106,17 @@
           16,
           17,
           18,
-          19
+          19,
+          20,
+          21,
+          22
         ],
-        "mariusBookEightCandidateChaptersComplete": 19,
-        "mariusBookEightCanonicalAlignmentComplete": false
+        "mariusBookEightCandidateChaptersComplete": 22,
+        "mariusBookEightCanonicalAlignmentComplete": false,
+        "newGreekWordCount": 9924,
+        "greekWordCountMethod": "Unicode letter/number word tokens, internal hyphens/apostrophes retained",
+        "greekWordTarget": 12001,
+        "greekWordTargetMet": false
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
@@ -6051,7 +6145,8 @@
         "Do not equate previous proposals or rereview with newly covered rows; no canonical credit without production replay.",
         "No blanket assertion that every conversation or archive has been retrieved; unknown ranges remain unverified."
       ]
-    }
+    },
+    "wordTargetPerPass": 12001
   },
   "sourceIntegrity": {
     "policy": "docs/SOURCE-INTEGRITY-EL.md",
