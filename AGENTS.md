@@ -18,3 +18,7 @@ py -3 tools/prepare_legacy_migration.py --workspace "$HOME\\Downloads\\PGK-Migra
 ````
 
 Run from the public clone. Requires Python 3.12+, Git, current GitHub CLI and a new empty workspace with adequate space (release assets alone are approximately 3.94 GB). The utility makes a mirror and bundle of all refs, downloads and verifies every release asset against its published SHA-256, records branch-specific files, extracts exact missing/divergent files to local review storage, and clones the public migration branch. It does not publish private bytes or delete the source. It has not yet been executed against the actual legacy repository. Use its report for reviewed import, public readback and final retirement, never as proof of completed migration.
+
+## Mandatory literary source integrity (2026-12-18)
+
+Follow `docs/SOURCE-INTEGRITY-EL.md` for all prior and future texts, translations and philological reviews. Run `tools/scan_text_integrity.py` across available text, then collate suspicious loci against at least two genuinely independent editions or scans. Preserve authorial wording, IDs, variants and rights. Never infer missing text, silently replace a source, or claim complete certification from a mechanical screen. Recheck all affected languages and existing corrections before continuing ordinary production. Record unresolved loci and do not promote them.
