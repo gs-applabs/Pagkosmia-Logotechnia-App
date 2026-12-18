@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S140",
+        "id": "HUGO-S141",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Marius Book III chapter I onward; Books I–II represented. Canonical alignment and production replay pending.",
+        "next": "Marius Book III chapter II onward; Books I–II represented, Book III chapter I represented. Canonical alignment and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 61,
+        "newSourceBasedTranslationCandidates": 32,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 4541,
+        "cumulativeSourceBasedTranslationCandidates": 4573,
         "candidateChapters": [
           1,
           2,
@@ -4236,6 +4236,26 @@
                 137
               ]
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-grandfather/S141-book-03-chapter-01.json",
+            "blob": "93efc23948d499610a57475c6b7744dab868a30a",
+            "work": "hugo/miserables-3.json",
+            "book": 3,
+            "chapter": 1,
+            "rows": 32,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                71,
+                76
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_3/01&oldid=7217467",
+              "lines": [
+                122,
+                158
+              ]
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -4280,14 +4300,7 @@
         "fantineCandidateAndStagedTextReachesEnd": true,
         "fantineCanonicalAlignmentComplete": false,
         "newCandidateCommits": [
-          "3d5fd6307299851ed53a1096c4c7a1bc0d830cbb",
-          "2a9ad57e108b19a0452919edbf7cb181cfd04680",
-          "be0a778356fd0e230f2319b4309d00daac81ce27",
-          "bb5a6bf5689806351797a6c72d033db2533f6451",
-          "25ccab26bb430cd1a576de629838f357537a4715",
-          "b82f7861a80b5a126074cf470790dc445e1841e4",
-          "28bdd1bd747e9807d87c2a2fa47ac874ae02f853",
-          "d099221cb5397121af4dc541750511e7116139de"
+          "6fdb6dfc897d114ed5c3c4d6df318b42f0d82bc4"
         ],
         "fantineCandidateRows": 1436,
         "cosetteCandidateRows": 2902,
@@ -4471,7 +4484,7 @@
         "cosetteWitnessChaptersRepresented": 76,
         "cosetteWitnessBooksRepresented": 8,
         "cosetteCanonicalAlignmentComplete": false,
-        "mariusCandidateRows": 203,
+        "mariusCandidateRows": 235,
         "mariusBookOneCandidateRows": 142,
         "mariusBookOneCandidateChapters": [
           1,
@@ -4492,7 +4505,7 @@
         "mariusBookOneCanonicalAlignmentComplete": false,
         "mariusCanonicalAlignmentComplete": false,
         "mariusWitnessBooksRepresented": 2,
-        "mariusWitnessChaptersRepresented": 21,
+        "mariusWitnessChaptersRepresented": 22,
         "mariusBookTwoCandidateRows": 61,
         "mariusBookTwoCandidateChapters": [
           1,
@@ -4505,7 +4518,12 @@
           8
         ],
         "mariusBookTwoCandidateChaptersComplete": 8,
-        "mariusBookTwoCanonicalAlignmentComplete": false
+        "mariusBookTwoCanonicalAlignmentComplete": false,
+        "mariusBookThreeCandidateRows": 32,
+        "mariusBookThreeCandidateChapters": [
+          1
+        ],
+        "mariusBookThreeCanonicalAlignmentComplete": false
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
