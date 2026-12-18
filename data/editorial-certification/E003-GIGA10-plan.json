@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S156",
+        "id": "HUGO-S157",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Part IV book VI I full, II–III narrative drafts partial with condensed loci; book VII I–II full draft; next VII.III–IV. Prior partial chapters I.V and IV.II, Marius VIII.XX review, printed facsimiles, canonical alignment and production replay pending.",
+        "next": "Part IV book VII full witness drafts; next VIII.I. Book VI II–III and earlier I.V, IV.II partial, Marius VIII.XX review, printed facsimiles, canonical alignment and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 657,
+        "newSourceBasedTranslationCandidates": 65,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 8835,
+        "cumulativeSourceBasedTranslationCandidates": 8900,
         "candidateChapters": [
           1,
           2,
@@ -6646,6 +6646,64 @@
                 "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_6/03&oldid=10821061"
               }
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-argot/S157-book-07-chapter-03.json",
+            "blob": "0479cd6238aea824867e9096b98c269d84555927",
+            "work": "hugo/miserables-4.json",
+            "book": 7,
+            "chapter": 3,
+            "rows": 36,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                298,
+                304
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_07/03&oldid=7218040",
+              "lines": [
+                121,
+                161
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  171,
+                  174
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_7/03&oldid=10823231"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-argot/S157-book-07-chapter-04.json",
+            "blob": "1ed8adc8a4c7932f3a0dd05ebaeb336ef15e2432",
+            "work": "hugo/miserables-4.json",
+            "book": 7,
+            "chapter": 4,
+            "rows": 29,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                305,
+                310
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_07/04&oldid=7218041",
+              "lines": [
+                122,
+                157
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  175,
+                  178
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_7/04&oldid=10823232"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -7000,11 +7058,11 @@
         ],
         "mariusBookEightCandidateChaptersComplete": 22,
         "mariusBookEightCanonicalAlignmentComplete": false,
-        "newGreekWordCount": 15871,
-        "greekWordCountMethod": "Unicode letter/number word tokens, internal hyphens/apostrophes retained; six condensed VI.II rows, explicitly condensed VI.III rows and all author footnotes excluded; retained foreign linguistic examples counted as text tokens.",
+        "newGreekWordCount": 2986,
+        "greekWordCountMethod": "Unicode letter/number word tokens containing Greek script; author footnotes excluded; foreign examples counted separately.",
         "greekWordTarget": 12001,
-        "greekWordTargetMet": true,
-        "idylleCandidateRows": 1846,
+        "greekWordTargetMet": false,
+        "idylleCandidateRows": 1911,
         "idylleBookOneCandidateRows": 381,
         "idylleBookOneCandidateChapters": [
           1,
@@ -7016,8 +7074,8 @@
         "idylleBookOneCandidateChaptersComplete": 5,
         "idylleBookOneCanonicalAlignmentComplete": false,
         "idylleCanonicalAlignmentComplete": false,
-        "idylleWitnessChaptersRepresented": 27,
-        "idylleWitnessBooksRepresented": 3,
+        "idylleWitnessChaptersRepresented": 29,
+        "idylleWitnessBooksRepresented": 4,
         "idylleBookOnePartialChapters": [
           5
         ],
@@ -7073,13 +7131,16 @@
           2,
           3
         ],
-        "idylleBookSevenCandidateRows": 115,
+        "idylleBookSevenCandidateRows": 180,
         "idylleBookSevenCandidateChapters": [
           1,
-          2
+          2,
+          3,
+          4
         ],
-        "idylleBookSevenCandidateChaptersComplete": 2,
-        "idylleBookSevenCanonicalAlignmentComplete": false
+        "idylleBookSevenCandidateChaptersComplete": 4,
+        "idylleBookSevenCanonicalAlignmentComplete": false,
+        "newAllLanguageWordCount": 3019
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
