@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S153",
+        "id": "HUGO-S154",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Part IV book II chapters I–II staged; next chapter III. Book I V remains partial with explicit omitted formula and condensed passages; printed facsimiles, canonical alignment, Marius VIII.XX review and production replay pending.",
+        "next": "Part IV book II all four chapters staged; next book III chapter I. Book I V remains partial; printed facsimiles, canonical alignment, Marius VIII.XX review and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 384,
+        "newSourceBasedTranslationCandidates": 126,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 7451,
+        "cumulativeSourceBasedTranslationCandidates": 7577,
         "candidateChapters": [
           1,
           2,
@@ -5991,6 +5991,60 @@
                 "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_2/02&oldid=10816692"
               }
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-eponine/S154-book-02-chapter-03.json",
+            "blob": "1194928918b6940677029de9c90bc9d94c56de0b",
+            "work": "hugo/miserables-4.json",
+            "book": 2,
+            "chapter": 3,
+            "rows": 49,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_02/03&oldid=7217918",
+              "lines": [
+                122,
+                197
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  48,
+                  51
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_2/03&oldid=10816694"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-eponine/S154-book-02-chapter-04.json",
+            "blob": "f3f6cb6fef98fe1ab9a0ca3f680fecd411d26de5",
+            "work": "hugo/miserables-4.json",
+            "book": 2,
+            "chapter": 4,
+            "rows": 77,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                91,
+                98
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_02/04&oldid=7217919",
+              "lines": [
+                121,
+                251
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  52,
+                  55
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_2/04&oldid=10816695"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -6345,11 +6399,11 @@
         ],
         "mariusBookEightCandidateChaptersComplete": 22,
         "mariusBookEightCanonicalAlignmentComplete": false,
-        "newGreekWordCount": 13430,
-        "greekWordCountMethod": "Unicode letter/number word tokens, internal hyphens/apostrophes retained; four condensed rows in chapter V excluded from literal-translation throughput.",
+        "newGreekWordCount": 2839,
+        "greekWordCountMethod": "Unicode letter/number word tokens, internal hyphens/apostrophes retained; illustration captions excluded.",
         "greekWordTarget": 12001,
-        "greekWordTargetMet": true,
-        "idylleCandidateRows": 462,
+        "greekWordTargetMet": false,
+        "idylleCandidateRows": 588,
         "idylleBookOneCandidateRows": 381,
         "idylleBookOneCandidateChapters": [
           1,
@@ -6361,17 +6415,19 @@
         "idylleBookOneCandidateChaptersComplete": 5,
         "idylleBookOneCanonicalAlignmentComplete": false,
         "idylleCanonicalAlignmentComplete": false,
-        "idylleWitnessChaptersRepresented": 7,
-        "idylleWitnessBooksRepresented": 0,
+        "idylleWitnessChaptersRepresented": 9,
+        "idylleWitnessBooksRepresented": 1,
         "idylleBookOnePartialChapters": [
           5
         ],
-        "idylleBookTwoCandidateRows": 81,
+        "idylleBookTwoCandidateRows": 207,
         "idylleBookTwoCandidateChapters": [
           1,
-          2
+          2,
+          3,
+          4
         ],
-        "idylleBookTwoCandidateChaptersComplete": 2,
+        "idylleBookTwoCandidateChaptersComplete": 4,
         "idylleBookTwoCanonicalAlignmentComplete": false
       },
       "correctedPriorPass": {
