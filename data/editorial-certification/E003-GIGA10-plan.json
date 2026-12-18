@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Marius Book VII chapter I onward. Books I–VI represented. S146 digital witness comparisons recorded; physical facsimiles and canonical alignment pending. V.VI provisional restoration still pending confirmation.",
+        "next": "Marius Book VIII chapter I onward. Books I–VII represented. S146 digital witness comparisons recorded; physical facsimiles and canonical alignment pending. V.VI provisional restoration still pending confirmation.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 118,
+        "newSourceBasedTranslationCandidates": 195,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 5577,
+        "cumulativeSourceBasedTranslationCandidates": 5654,
         "candidateChapters": [
           1,
           2,
@@ -5021,6 +5021,106 @@
                 "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_6/09&oldid=15039370"
               }
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-patron-minette/S146-book-07-chapter-01.json",
+            "blob": "8e81673211fe131f19873d6c1b4b58e3dbbad0c1",
+            "work": "hugo/miserables-3.json",
+            "book": 7,
+            "chapter": 1,
+            "rows": 18,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                269,
+                272
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_7/01&oldid=7217718",
+              "lines": [
+                122,
+                142
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_7/01&oldid=10782820"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-patron-minette/S146-book-07-chapter-02.json",
+            "blob": "8ca5d9f147044bd5b3603ae2b195ffe56956c21e",
+            "work": "hugo/miserables-3.json",
+            "book": 7,
+            "chapter": 2,
+            "rows": 11,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                273,
+                275
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_7/02&oldid=7217721",
+              "lines": [
+                122,
+                134
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_7/02&oldid=10786606"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-patron-minette/S146-book-07-chapter-03.json",
+            "blob": "0d57a7d3c7bee6d4ecc327916512f81bfff005cc",
+            "work": "hugo/miserables-3.json",
+            "book": 7,
+            "chapter": 3,
+            "rows": 14,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                276,
+                279
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_7/03&oldid=7217723",
+              "lines": [
+                123,
+                136
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_7/03&oldid=10786607"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-patron-minette/S146-book-07-chapter-04.json",
+            "blob": "b691fe7c9674daac78c8e984a2a15b20a005ab80",
+            "work": "hugo/miserables-3.json",
+            "book": 7,
+            "chapter": 4,
+            "rows": 34,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                280,
+                284
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_7/04&oldid=7217725",
+              "lines": [
+                121,
+                174
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_7/04&oldid=10786608"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -5070,7 +5170,11 @@
           "718d4e7842af2f25aaf2cf9c8655c96b0158dba0",
           "a060b06ad613ba2b02cc8163e60b0416dee997be",
           "7950d333e6dca891adc93ef953ea1e9af04eef01",
-          "9aa83278d381b870f9e0116eae008624fca67bb7"
+          "9aa83278d381b870f9e0116eae008624fca67bb7",
+          "e2972eedc330849aa0090567bfd4cf586b6ed00d",
+          "78df9eb2454b9b3f2ed901ff939da5c94ed713b2",
+          "1838130a97213047298d2b5e7a0dc157ed729fc4",
+          "3d9ccc19949fbca88596ff6d631864d5188b3198"
         ],
         "fantineCandidateRows": 1436,
         "cosetteCandidateRows": 2902,
@@ -5254,7 +5358,7 @@
         "cosetteWitnessChaptersRepresented": 76,
         "cosetteWitnessBooksRepresented": 8,
         "cosetteCanonicalAlignmentComplete": false,
-        "mariusCandidateRows": 1239,
+        "mariusCandidateRows": 1316,
         "mariusBookOneCandidateRows": 142,
         "mariusBookOneCandidateChapters": [
           1,
@@ -5274,8 +5378,8 @@
         "mariusBookOneCandidateChaptersComplete": 13,
         "mariusBookOneCanonicalAlignmentComplete": false,
         "mariusCanonicalAlignmentComplete": false,
-        "mariusWitnessBooksRepresented": 6,
-        "mariusWitnessChaptersRepresented": 50,
+        "mariusWitnessBooksRepresented": 7,
+        "mariusWitnessChaptersRepresented": 54,
         "mariusBookTwoCandidateRows": 61,
         "mariusBookTwoCandidateChapters": [
           1,
@@ -5338,7 +5442,16 @@
           9
         ],
         "mariusBookSixCandidateChaptersComplete": 9,
-        "mariusBookSixCanonicalAlignmentComplete": false
+        "mariusBookSixCanonicalAlignmentComplete": false,
+        "mariusBookSevenCandidateRows": 77,
+        "mariusBookSevenCandidateChapters": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "mariusBookSevenCandidateChaptersComplete": 4,
+        "mariusBookSevenCanonicalAlignmentComplete": false
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
