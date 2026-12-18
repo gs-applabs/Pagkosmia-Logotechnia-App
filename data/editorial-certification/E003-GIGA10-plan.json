@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S141",
+        "id": "HUGO-S142",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Marius Book III chapter II onward; Books I–II represented, Book III chapter I represented. Canonical alignment and production replay pending.",
+        "next": "Marius Book III chapter IV onward; Book III chapters I–III represented. Canonical alignment and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 32,
+        "newSourceBasedTranslationCandidates": 85,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 4573,
+        "cumulativeSourceBasedTranslationCandidates": 4658,
         "candidateChapters": [
           1,
           2,
@@ -4256,6 +4256,46 @@
                 158
               ]
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-grandfather/S142-book-03-chapter-02.json",
+            "blob": "4e95bf3971ad03afe697580380a09881ab782d36",
+            "work": "hugo/miserables-3.json",
+            "book": 3,
+            "chapter": 2,
+            "rows": 38,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                77,
+                86
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_3/02&oldid=7217468",
+              "lines": [
+                121,
+                160
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-grandfather/S142-book-03-chapter-03.json",
+            "blob": "4e706ce56725109b212f9b9eae637fec6a8043a1",
+            "work": "hugo/miserables-3.json",
+            "book": 3,
+            "chapter": 3,
+            "rows": 47,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                87,
+                97
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_3/03&oldid=7217469",
+              "lines": [
+                122,
+                172
+              ]
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -4300,7 +4340,8 @@
         "fantineCandidateAndStagedTextReachesEnd": true,
         "fantineCanonicalAlignmentComplete": false,
         "newCandidateCommits": [
-          "6fdb6dfc897d114ed5c3c4d6df318b42f0d82bc4"
+          "d00663bdcd7c2e29fb2a45098ec26e7dacb04107",
+          "c0b89bdc56f2fd42c92feca09f5cdba3e14ef1be"
         ],
         "fantineCandidateRows": 1436,
         "cosetteCandidateRows": 2902,
@@ -4484,7 +4525,7 @@
         "cosetteWitnessChaptersRepresented": 76,
         "cosetteWitnessBooksRepresented": 8,
         "cosetteCanonicalAlignmentComplete": false,
-        "mariusCandidateRows": 235,
+        "mariusCandidateRows": 320,
         "mariusBookOneCandidateRows": 142,
         "mariusBookOneCandidateChapters": [
           1,
@@ -4505,7 +4546,7 @@
         "mariusBookOneCanonicalAlignmentComplete": false,
         "mariusCanonicalAlignmentComplete": false,
         "mariusWitnessBooksRepresented": 2,
-        "mariusWitnessChaptersRepresented": 22,
+        "mariusWitnessChaptersRepresented": 24,
         "mariusBookTwoCandidateRows": 61,
         "mariusBookTwoCandidateChapters": [
           1,
@@ -4519,9 +4560,11 @@
         ],
         "mariusBookTwoCandidateChaptersComplete": 8,
         "mariusBookTwoCanonicalAlignmentComplete": false,
-        "mariusBookThreeCandidateRows": 32,
+        "mariusBookThreeCandidateRows": 117,
         "mariusBookThreeCandidateChapters": [
-          1
+          1,
+          2,
+          3
         ],
         "mariusBookThreeCanonicalAlignmentComplete": false
       },
