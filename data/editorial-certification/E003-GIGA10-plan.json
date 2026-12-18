@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Part IV book XV.I full witness draft; next XV.II. Book XIV I–III and V–VII full witness drafts, IV partial. Prior partial chapters, printed facsimiles, canonical alignment and production replay pending.",
+        "next": "Part IV book XV I–IV full witness drafts; next Part V book I chapter I. Part IV narrative reaches the end; prior partial chapters, printed facsimiles, canonical alignment and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 222,
+        "newSourceBasedTranslationCandidates": 377,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 10676,
+        "cumulativeSourceBasedTranslationCandidates": 10831,
         "candidateChapters": [
           1,
           2,
@@ -7861,6 +7861,93 @@
                 "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_15/01&oldid=10835545"
               }
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-corinthe/S160-book-15-chapter-02.json",
+            "blob": "bbe549e1fc646eb922e191ca770552679013f981",
+            "work": "hugo/miserables-4.json",
+            "book": 15,
+            "chapter": 2,
+            "rows": 72,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                583,
+                589
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_15/02&oldid=7218104",
+              "lines": [
+                122,
+                245
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  333,
+                  336
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_15/02&oldid=10836640"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-corinthe/S160-book-15-chapter-03.json",
+            "blob": "205c60b7b68afcd3961edd762deb8247169ee025",
+            "work": "hugo/miserables-4.json",
+            "book": 15,
+            "chapter": 3,
+            "rows": 11,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                590,
+                592
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_15/03&oldid=7218105",
+              "lines": [
+                122,
+                135
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  337,
+                  338
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_15/03&oldid=10836641"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-corinthe/S160-book-15-chapter-04.json",
+            "blob": "6e6e3979027821dee5ef34a71aaaec862900668f",
+            "work": "hugo/miserables-4.json",
+            "book": 15,
+            "chapter": 4,
+            "rows": 72,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                593,
+                600
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_15/04&oldid=7218107",
+              "lines": [
+                120,
+                280
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  339,
+                  344
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_15/04&oldid=10836642"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -8215,11 +8302,11 @@
         ],
         "mariusBookEightCandidateChaptersComplete": 22,
         "mariusBookEightCanonicalAlignmentComplete": false,
-        "newGreekWordCount": 6240,
+        "newGreekWordCount": 9420,
         "greekWordCountMethod": "Unicode letter/number word tokens containing Greek script; marked condensed rows and author footnotes excluded.",
         "greekWordTarget": 12001,
         "greekWordTargetMet": false,
-        "idylleCandidateRows": 3687,
+        "idylleCandidateRows": 3842,
         "idylleBookOneCandidateRows": 381,
         "idylleBookOneCandidateChapters": [
           1,
@@ -8297,7 +8384,7 @@
         ],
         "idylleBookSevenCandidateChaptersComplete": 4,
         "idylleBookSevenCanonicalAlignmentComplete": false,
-        "newAllLanguageWordCount": 6249,
+        "newAllLanguageWordCount": 9432,
         "idylleBookEightCandidateRows": 502,
         "idylleBookEightCandidateChapters": [
           1,
@@ -8388,11 +8475,14 @@
           "target": 12001,
           "targetMet": true
         },
-        "idylleBookFifteenCandidateRows": 71,
+        "idylleBookFifteenCandidateRows": 226,
         "idylleBookFifteenCandidateChapters": [
-          1
+          1,
+          2,
+          3,
+          4
         ],
-        "idylleBookFifteenCandidateChaptersComplete": 1,
+        "idylleBookFifteenCandidateChaptersComplete": 4,
         "idylleBookFifteenCanonicalAlignmentComplete": false
       },
       "correctedPriorPass": {
