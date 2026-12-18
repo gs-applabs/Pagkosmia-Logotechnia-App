@@ -22,7 +22,11 @@ public partial class MainWindow
             {
                 var file = repo.Resolve("ReaderImages/index.json");
                 var items = JsonSerializer.Deserialize<Plate[]>(File.ReadAllText(file)) ?? [];
-                plates = items.GroupBy(p => p.Work).ToDictionary(g => g.Key, g => g.ToArray());
+                // A malformed optional entry must not suppress all valid illustrations.
+                plates = items.Where(p => p != null && !string.IsNullOrWhiteSpace(p.Work) &&
+                    !string.IsNullOrWhiteSpace(p.Role) && !string.IsNullOrWhiteSpace(p.File) &&
+                    p.Anchor != null && p.Caption != null && p.Hashes != null)
+                    .GroupBy(p => p.Work).ToDictionary(g => g.Key, g => g.ToArray());
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or JsonException or InvalidDataException)
             {
@@ -37,8 +41,15 @@ public partial class MainWindow
     private string BookImage(Work work, bool back)
     {
         var plate = Plates(work).FirstOrDefault(p => p.Role == (back ? "backcover" : "frontcover"));
-        if (plate != null && File.Exists(repo.Resolve("ReaderImages/" + plate.File)))
-            return "ReaderImages/" + plate.File;
+        try
+        {
+            if (plate != null && File.Exists(repo.Resolve("ReaderImages/" + plate.File)))
+                return "ReaderImages/" + plate.File;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or ArgumentException or NotSupportedException)
+        {
+            // Preserve the work’s approved fallback cover when the optional index path is invalid.
+        }
         return back ? work.BackCover : work.Cover;
     }
 
