@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Part IV book VIII I–III and V–VI full witness drafts; IV partial with six condensed loci and one condensed footnote; next VIII.VII. Prior partial chapters VI II–III, I.V, IV.II and Marius VIII.XX review, printed facsimiles, canonical alignment and production replay pending.",
+        "next": "Part IV book VIII narrative draft coverage 7/7; I–III and V–VII full witness drafts, IV partial with six condensed loci and one condensed footnote. Next IX.I (Où vont-ils ?). Prior partial chapters VI II–III, I.V, IV.II and Marius VIII.XX review, printed facsimiles, canonical alignment and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 420,
+        "newSourceBasedTranslationCandidates": 567,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 9255,
+        "cumulativeSourceBasedTranslationCandidates": 9402,
         "candidateChapters": [
           1,
           2,
@@ -6875,6 +6875,35 @@
                 "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_8/06&oldid=10826017"
               }
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-enchantments/S157-book-08-chapter-07.json",
+            "blob": "2d5e5a9eaaf6080945f617886a81524a6398f3ab",
+            "work": "hugo/miserables-4.json",
+            "book": 8,
+            "chapter": 7,
+            "rows": 147,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                355,
+                372
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_08/07&oldid=7218050",
+              "lines": [
+                122,
+                351
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  203,
+                  214
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_8/07&oldid=10826019"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -7229,11 +7258,11 @@
         ],
         "mariusBookEightCandidateChaptersComplete": 22,
         "mariusBookEightCanonicalAlignmentComplete": false,
-        "newGreekWordCount": 10931,
+        "newGreekWordCount": 15134,
         "greekWordCountMethod": "Unicode letter/number word tokens containing Greek script; six VIII.IV condensed rows and author footnotes excluded; foreign examples counted separately.",
         "greekWordTarget": 12001,
-        "greekWordTargetMet": false,
-        "idylleCandidateRows": 2266,
+        "greekWordTargetMet": true,
+        "idylleCandidateRows": 2413,
         "idylleBookOneCandidateRows": 381,
         "idylleBookOneCandidateChapters": [
           1,
@@ -7245,7 +7274,7 @@
         "idylleBookOneCandidateChaptersComplete": 5,
         "idylleBookOneCanonicalAlignmentComplete": false,
         "idylleCanonicalAlignmentComplete": false,
-        "idylleWitnessChaptersRepresented": 34,
+        "idylleWitnessChaptersRepresented": 35,
         "idylleWitnessBooksRepresented": 4,
         "idylleBookOnePartialChapters": [
           5
@@ -7311,16 +7340,17 @@
         ],
         "idylleBookSevenCandidateChaptersComplete": 4,
         "idylleBookSevenCanonicalAlignmentComplete": false,
-        "newAllLanguageWordCount": 10971,
-        "idylleBookEightCandidateRows": 355,
+        "newAllLanguageWordCount": 15177,
+        "idylleBookEightCandidateRows": 502,
         "idylleBookEightCandidateChapters": [
           1,
           2,
           3,
           5,
-          6
+          6,
+          7
         ],
-        "idylleBookEightCandidateChaptersComplete": 5,
+        "idylleBookEightCandidateChaptersComplete": 6,
         "idylleBookEightCanonicalAlignmentComplete": false,
         "idylleBookEightPartialChapters": [
           4
