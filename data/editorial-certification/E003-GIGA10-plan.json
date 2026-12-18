@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Part IV book II complete witness drafts, book III chapters I–VI staged; next VII. Book I V remains partial; printed facsimiles, canonical alignment, Marius VIII.XX review and production replay pending.",
+        "next": "Part IV book II complete witness drafts, book III chapters I–VII staged; next VIII. Book I V remains partial; printed facsimiles, canonical alignment, Marius VIII.XX review and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 301,
+        "newSourceBasedTranslationCandidates": 350,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 7752,
+        "cumulativeSourceBasedTranslationCandidates": 7801,
         "candidateChapters": [
           1,
           2,
@@ -6219,6 +6219,35 @@
                 "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_3/06&oldid=10817358"
               }
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-plumet/S154-book-03-chapter-07.json",
+            "blob": "c3c638d2e57c13c9dfad04e004ef663eea787c1b",
+            "work": "hugo/miserables-4.json",
+            "book": 3,
+            "chapter": 7,
+            "rows": 49,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                139,
+                146
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_03/07&oldid=7217931",
+              "lines": [
+                121,
+                190
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  79,
+                  83
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_3/07&oldid=10817360"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -6573,11 +6602,11 @@
         ],
         "mariusBookEightCandidateChaptersComplete": 22,
         "mariusBookEightCanonicalAlignmentComplete": false,
-        "newGreekWordCount": 11280,
+        "newGreekWordCount": 13110,
         "greekWordCountMethod": "Unicode letter/number word tokens, internal hyphens/apostrophes retained; illustration captions excluded.",
         "greekWordTarget": 12001,
-        "greekWordTargetMet": false,
-        "idylleCandidateRows": 763,
+        "greekWordTargetMet": true,
+        "idylleCandidateRows": 812,
         "idylleBookOneCandidateRows": 381,
         "idylleBookOneCandidateChapters": [
           1,
@@ -6589,7 +6618,7 @@
         "idylleBookOneCandidateChaptersComplete": 5,
         "idylleBookOneCanonicalAlignmentComplete": false,
         "idylleCanonicalAlignmentComplete": false,
-        "idylleWitnessChaptersRepresented": 15,
+        "idylleWitnessChaptersRepresented": 16,
         "idylleWitnessBooksRepresented": 1,
         "idylleBookOnePartialChapters": [
           5
@@ -6603,16 +6632,17 @@
         ],
         "idylleBookTwoCandidateChaptersComplete": 4,
         "idylleBookTwoCanonicalAlignmentComplete": false,
-        "idylleBookThreeCandidateRows": 175,
+        "idylleBookThreeCandidateRows": 224,
         "idylleBookThreeCandidateChapters": [
           1,
           2,
           3,
           4,
           5,
-          6
+          6,
+          7
         ],
-        "idylleBookThreeCandidateChaptersComplete": 6,
+        "idylleBookThreeCandidateChaptersComplete": 7,
         "idylleBookThreeCanonicalAlignmentComplete": false
       },
       "correctedPriorPass": {
