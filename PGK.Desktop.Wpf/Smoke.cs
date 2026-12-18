@@ -125,6 +125,21 @@ internal static class Smoke
    Check(rejected,"Corpus path rejected: "+invalidCorpusPath);
   }
   Check(File.Exists(repo.Resolve("wpf-index.json")),"Canonical corpus path remains readable");
+  var profile=Path.Combine(dir,"profile-safety.json");
+  var profileFirst=ReaderState.LoadAt(profile);var profileStale=ReaderState.LoadAt(profile);
+  profileFirst.Favorites.Add("profileFirst");profileFirst.SaveAt(profile);
+  profileStale.Favorites.Add("profileStale");bool profileRefused=false;
+  try{profileStale.SaveAt(profile);}catch(IOException){profileRefused=true;}
+  Check(profileRefused&&ReaderState.LoadAt(profile).Favorites.SetEquals(new[]{"profileFirst"}),"Stale reader replaced newer profile");
+  profileFirst.Favorites.Add("second");profileFirst.SaveAt(profile);
+  File.WriteAllText(profile,"{broken");var profileRecovered=ReaderState.LoadAt(profile);
+  Check(profileRecovered.Favorites.SetEquals(new[]{"profileFirst"}),"Backup recovery failed");
+  profileRecovered.SaveAt(profile);
+  Check(ReaderState.LoadAt(profile).Favorites.SetEquals(new[]{"profileFirst"}),"Recovered profile failed to persist");
+  var profileOversizePath=Path.Combine(dir,"oversize.json");
+  using(var f=File.Create(profileOversizePath))f.SetLength(16L*1024*1024+1);
+  profileRefused=false;try{ReaderState.LoadAt(profileOversizePath).SaveAt(profileOversizePath);}catch(IOException){profileRefused=true;}catch(InvalidDataException){profileRefused=true;}
+  Check(profileRefused&&new FileInfo(profileOversizePath).Length==16L*1024*1024+1,"Oversized profile was overwritten");
   var protection=Path.Combine(dir,"reader-protection.json");
   var state=new ReaderState{FontSize=23};
   state.SaveAt(protection);
@@ -157,6 +172,18 @@ internal static class Smoke
   Check(conflict&&ReaderState.LoadAt(shared).FontSize==24,"Stale reader cannot overwrite newer profile");
   first.FontSize=25;first.SaveAt(shared);
   Check(ReaderState.LoadAt(shared).FontSize==25,"Current reader may save again");
+  var unrelated=Path.Combine(dir,"unrelated-profile.json");
+  new ReaderState{FontSize=22,Positions=new(){["work"]="saved"}}.SaveAt(unrelated);
+  File.Copy(unrelated,unrelated+".bak");
+  File.WriteAllText(unrelated,"{\"unrelated\":true}");
+  var unrelatedRecovered=ReaderState.LoadAt(unrelated);
+  Check(unrelatedRecovered.Positions["work"]=="saved","Unrelated JSON cannot replace a valid reading profile");
+  unrelatedRecovered.SaveAt(unrelated);
+  Check(File.ReadAllText(Directory.GetFiles(dir,"unrelated-profile.json.damaged-*").Single())=="{\"unrelated\":true}","Unrelated primary bytes were not preserved");
+  var noBackup=Path.Combine(dir,"unrelated-no-backup.json");
+  File.WriteAllText(noBackup,"{}");
+  bool unrelatedRefused=false;try{ReaderState.LoadAt(noBackup).SaveAt(noBackup);}catch(IOException){unrelatedRefused=true;}
+  Check(unrelatedRefused&&File.ReadAllText(noBackup)=="{}","Unknown profile without backup cannot be overwritten");
   var path=Path.Combine(dir,"reader.json");var window=new MainWindow(repo,path);window.Show();
   try{return window.VerifyReaderFeatures(Paired(repo).Work)+";boundedReaderProfile=True";}finally{window.Close();}
  });

@@ -32,6 +32,8 @@ internal sealed class ReleaseUpdateWindow : Window
     private CancellationTokenSource? active;
     private bool closed;
     private readonly Func<bool> saveReader;
+    // Approval is supplied by the release owner at compile time, never by user preferences or remote metadata.
+    private readonly bool channelAuthorized;
     private readonly Button check = new() { Content = "Έλεγχος τώρα", MinWidth = 140 };
     private readonly Button install = new() { Content = "Λήψη και εγκατάσταση", MinWidth = 180, Visibility = Visibility.Collapsed };
     private readonly Button notes = new() { Content = "Τι νέο υπάρχει", MinWidth = 140, Visibility = Visibility.Collapsed };
@@ -43,31 +45,37 @@ internal sealed class ReleaseUpdateWindow : Window
         Http.DefaultRequestHeaders.UserAgent.ParseAdd("GSAppLabs-ReaderUpdater");
         Http.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
     }
-    internal ReleaseUpdateWindow(Window owner, Func<bool> saveReader)
+    internal ReleaseUpdateWindow(Window owner, Func<bool> saveReader, bool channelAuthorized = false)
     {
         this.saveReader = saveReader;
+        this.channelAuthorized = channelAuthorized;
         Owner = owner; Title = "Έκδοση και ενημερώσεις"; Width = 620;
         SizeToContent = SizeToContent.Height; WindowStartupLocation = WindowStartupLocation.CenterOwner;
-        Background = owner.Background; Foreground = owner.Foreground; ShowInTaskbar = false;
+        SetResourceReference(BackgroundProperty,"Shell"); SetResourceReference(ForegroundProperty,"Ink"); ShowInTaskbar = false;
         var panel = new StackPanel { Margin = new Thickness(20) };
         panel.Children.Add(new TextBlock { Text = "Ενημερώσεις εφαρμογής", FontSize = 18, FontWeight = FontWeights.SemiBold });
         panel.Children.Add(new TextBlock { Text = "Τρέχουσα έκδοση: " + CurrentLabel, Margin = new Thickness(0,8,0,8) });
+        panel.Children.Add(new TextBlock { Text = channelAuthorized ? "Κανάλι: εγκεκριμένη σταθερή έκδοση" : "Κανάλι: απομονωμένη προεπισκόπηση · διανομή μη εγκεκριμένη", TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0,0,0,8) });
         var buttons = new WrapPanel();
         foreach (var b in new[] { check, install, notes, cancel })
         { b.Padding = new Thickness(12,6,12,6); b.Margin = new Thickness(0,0,8,6); buttons.Children.Add(b); }
         panel.Children.Add(buttons); panel.Children.Add(bar); panel.Children.Add(status);
-        Content = panel; status.Text = "Έτοιμο για έλεγχο. Δεν γίνεται αυτόματη λήψη.";
+        Content = panel; status.Text = channelAuthorized ? "Έτοιμο για έλεγχο. Δεν γίνεται αυτόματη λήψη." : "Η εγκατάσταση και το προφίλ Preview παραμένουν χωριστά από τη σταθερή έκδοση. Δεν εκτελείται δικτυακός έλεγχος μέχρι να εγκριθεί το κανάλι διανομής.";
+        System.Windows.Automation.AutomationProperties.SetName(bar,"Πρόοδος ενημέρωσης");
+        System.Windows.Automation.AutomationProperties.SetLiveSetting(status,System.Windows.Automation.AutomationLiveSetting.Polite);
+        var close = new Button { Content = "Κλείσιμο", IsCancel = true, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0,6,0,0) }; panel.Children.Add(close); close.Click += (_,_) => Close();
         check.Click += async (_,_) => await Run(CheckAsync);
         install.Click += async (_,_) => await Run(InstallAsync);
         notes.Click += (_,_) => { if (offer != null) try { Process.Start(new ProcessStartInfo(offer.Page) { UseShellExecute = true })?.Dispose(); } catch (Exception ex) { status.Text = ex.Message; } };
         cancel.Click += (_,_) => active?.Cancel();
         Closed += (_,_) => { closed = true; active?.Cancel(); };
+        Refresh();
     }
     private void Refresh()
     {
         if (closed) return;
         bool busy = active != null;
-        check.IsEnabled = !busy; install.IsEnabled = notes.IsEnabled = !busy;
+        check.IsEnabled = channelAuthorized && !busy; install.IsEnabled = notes.IsEnabled = channelAuthorized && !busy;
         install.Visibility = offer?.Sha256 != null && offer.Url != null ? Visibility.Visible : Visibility.Collapsed;
         notes.Visibility = offer != null ? Visibility.Visible : Visibility.Collapsed;
         cancel.Visibility = busy ? Visibility.Visible : Visibility.Collapsed;
@@ -75,7 +83,7 @@ internal sealed class ReleaseUpdateWindow : Window
     }
     private async Task Run(Func<CancellationToken,Task> action)
     {
-        if (active != null || closed) return;
+        if (!channelAuthorized || active != null || closed) return;
         if (!Operation.Wait(0)) { status.Text = "Μια ενημέρωση εκτελείται ήδη."; return; }
         using var cts = new CancellationTokenSource();
         active = cts; Refresh();
@@ -116,6 +124,7 @@ internal sealed class ReleaseUpdateWindow : Window
     }
     private async Task CheckAsync(CancellationToken ct)
     {
+        if (!channelAuthorized) return;
         offer = null; Refresh(); status.Text = "Έλεγχος…";
         using var response = await Http.GetAsync($"https://api.github.com/repos/gs-applabs/{Repo}/releases/latest", ct);
         if (response.StatusCode == HttpStatusCode.NotFound) { if (!closed) status.Text = "Δεν υπάρχει προσβάσιμη δημοσιευμένη έκδοση. Τα δοκιμαστικά ή ιδιωτικά πακέτα δεν διανέμονται."; return; }
@@ -196,6 +205,7 @@ internal sealed class ReleaseUpdateWindow : Window
     }
     private async Task InstallAsync(CancellationToken ct)
     {
+        if (!channelAuthorized) return;
         var chosen = offer;
         if (chosen?.Sha256 == null || chosen.Url == null || chosen.Asset == null || !IsNewer(chosen.Tag,out _)) return;
         using var identity = WindowsIdentity.GetCurrent();
