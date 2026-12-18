@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S142",
+        "id": "HUGO-S143",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Marius Book IV chapter I onward; Books I–III represented. Canonical alignment and production replay pending.",
+        "next": "Marius Book IV chapter I from Testard source line 156, next witness ID marius-IV-I-p033. Complete chapter before counting it. Canonical alignment and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 350,
+        "newSourceBasedTranslationCandidates": 32,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 4923,
+        "cumulativeSourceBasedTranslationCandidates": 4955,
         "candidateChapters": [
           1,
           2,
@@ -4396,6 +4396,36 @@
                 208
               ]
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-friends-abc/S143-book-04-chapter-01-part-01.json",
+            "blob": "663e4c6b9daea58492ba1b072d5cb01fe2ab31dd",
+            "work": "hugo/miserables-3.json",
+            "book": 4,
+            "chapter": 1,
+            "rows": 32,
+            "chapterCoverage": "partial",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                137,
+                155
+              ],
+              "pagesScope": "whole chapter",
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_4/01&oldid=7217563",
+              "lines": [
+                121,
+                155
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, Imprimerie nationale / Ollendorff, 1909",
+                "pages": [
+                  361,
+                  371
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_4/01&oldid=10781679"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -4440,13 +4470,7 @@
         "fantineCandidateAndStagedTextReachesEnd": true,
         "fantineCanonicalAlignmentComplete": false,
         "newCandidateCommits": [
-          "d00663bdcd7c2e29fb2a45098ec26e7dacb04107",
-          "c0b89bdc56f2fd42c92feca09f5cdba3e14ef1be",
-          "0388d934a3de47827440a777af21ea5c201248a0",
-          "df208c443b4ba2f5e298d4fb588fa7e9addae07d",
-          "056adf71c2937a850122dc08ab7ca3f118e89343",
-          "884a18c08436b7d5ef91e71b1c233d8c80f8a442",
-          "cad3f2791db9c17de29e600c0ed37e9391cbcde7"
+          "6c8d8a5fc91351fdcb91b2a9d92b3b05d6794d9d"
         ],
         "fantineCandidateRows": 1436,
         "cosetteCandidateRows": 2902,
@@ -4630,7 +4654,7 @@
         "cosetteWitnessChaptersRepresented": 76,
         "cosetteWitnessBooksRepresented": 8,
         "cosetteCanonicalAlignmentComplete": false,
-        "mariusCandidateRows": 585,
+        "mariusCandidateRows": 617,
         "mariusBookOneCandidateRows": 142,
         "mariusBookOneCandidateChapters": [
           1,
@@ -4677,7 +4701,21 @@
           8
         ],
         "mariusBookThreeCanonicalAlignmentComplete": false,
-        "mariusBookThreeCandidateChaptersComplete": 8
+        "mariusBookThreeCandidateChaptersComplete": 8,
+        "mariusBookFourCandidateRows": 32,
+        "mariusBookFourPartialChapters": [
+          {
+            "chapter": 1,
+            "sourceLines": [
+              121,
+              155
+            ],
+            "nextSourceLine": 156,
+            "rows": 32
+          }
+        ],
+        "mariusBookFourCandidateChaptersComplete": 0,
+        "mariusBookFourCanonicalAlignmentComplete": false
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
@@ -4715,8 +4753,8 @@
     "correctionRows": 1,
     "sourceRows": 0,
     "fullCorpusCertified": false,
-    "latestScreenRun": 50237819051,
-    "screenedFiles": 1483,
+    "latestScreenRun": 50238242535,
+    "screenedFiles": 1484,
     "screenedTextFields": 234839,
     "originalFlags": 1081,
     "currentFlags": 31,
@@ -4725,9 +4763,16 @@
       "exactRevisionChains": 9,
       "metadataNotTranslationRows": 2
     },
-    "historyFlagsPendingReclassification": 1050,
+    "historyFlagsPendingReclassification": 0,
     "sourceCollationComplete": false,
     "canonicalCoverageVerified": false,
-    "triageReport": "data/editorial-certification/SOURCE-INTEGRITY-001-triage.json"
+    "triageReport": "data/editorial-certification/SOURCE-INTEGRITY-001-triage.json",
+    "historyDisposition": {
+      "differentWorkSameLocalId": 1041,
+      "exactRevisionChains": 9
+    },
+    "remainingAutomatedFlags": 0,
+    "testsPassed": 4,
+    "screenReportArtifact": 17200582610
   }
 }
