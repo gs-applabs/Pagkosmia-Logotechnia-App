@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Marius Book III chapter VI onward; Book III chapters I–V represented. Canonical alignment and production replay pending.",
+        "next": "Marius Book IV chapter I onward; Books I–III represented. Canonical alignment and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 149,
+        "newSourceBasedTranslationCandidates": 350,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 4722,
+        "cumulativeSourceBasedTranslationCandidates": 4923,
         "candidateChapters": [
           1,
           2,
@@ -4336,6 +4336,66 @@
                 154
               ]
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-grandfather/S142-book-03-chapter-06.json",
+            "blob": "9c76b3b1410477a370cc6e679b0e61874c077efb",
+            "work": "hugo/miserables-3.json",
+            "book": 3,
+            "chapter": 6,
+            "rows": 49,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                108,
+                117
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_3/06&oldid=7217472",
+              "lines": [
+                123,
+                181
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-grandfather/S142-book-03-chapter-07.json",
+            "blob": "66d83aed00f681c8806858d1f4158233a7eff88f",
+            "work": "hugo/miserables-3.json",
+            "book": 3,
+            "chapter": 7,
+            "rows": 94,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                119,
+                126
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_3/07&oldid=7217475",
+              "lines": [
+                122,
+                284
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-grandfather/S142-book-03-chapter-08.json",
+            "blob": "d220d4f5bc52bc2a5c36315cc132f61411e7f6c8",
+            "work": "hugo/miserables-3.json",
+            "book": 3,
+            "chapter": 8,
+            "rows": 58,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                127,
+                134
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_3/08&oldid=7217476",
+              "lines": [
+                123,
+                208
+              ]
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -4383,7 +4443,10 @@
           "d00663bdcd7c2e29fb2a45098ec26e7dacb04107",
           "c0b89bdc56f2fd42c92feca09f5cdba3e14ef1be",
           "0388d934a3de47827440a777af21ea5c201248a0",
-          "df208c443b4ba2f5e298d4fb588fa7e9addae07d"
+          "df208c443b4ba2f5e298d4fb588fa7e9addae07d",
+          "056adf71c2937a850122dc08ab7ca3f118e89343",
+          "884a18c08436b7d5ef91e71b1c233d8c80f8a442",
+          "cad3f2791db9c17de29e600c0ed37e9391cbcde7"
         ],
         "fantineCandidateRows": 1436,
         "cosetteCandidateRows": 2902,
@@ -4567,7 +4630,7 @@
         "cosetteWitnessChaptersRepresented": 76,
         "cosetteWitnessBooksRepresented": 8,
         "cosetteCanonicalAlignmentComplete": false,
-        "mariusCandidateRows": 384,
+        "mariusCandidateRows": 585,
         "mariusBookOneCandidateRows": 142,
         "mariusBookOneCandidateChapters": [
           1,
@@ -4587,8 +4650,8 @@
         "mariusBookOneCandidateChaptersComplete": 13,
         "mariusBookOneCanonicalAlignmentComplete": false,
         "mariusCanonicalAlignmentComplete": false,
-        "mariusWitnessBooksRepresented": 2,
-        "mariusWitnessChaptersRepresented": 26,
+        "mariusWitnessBooksRepresented": 3,
+        "mariusWitnessChaptersRepresented": 29,
         "mariusBookTwoCandidateRows": 61,
         "mariusBookTwoCandidateChapters": [
           1,
@@ -4602,15 +4665,19 @@
         ],
         "mariusBookTwoCandidateChaptersComplete": 8,
         "mariusBookTwoCanonicalAlignmentComplete": false,
-        "mariusBookThreeCandidateRows": 181,
+        "mariusBookThreeCandidateRows": 382,
         "mariusBookThreeCandidateChapters": [
           1,
           2,
           3,
           4,
-          5
+          5,
+          6,
+          7,
+          8
         ],
-        "mariusBookThreeCanonicalAlignmentComplete": false
+        "mariusBookThreeCanonicalAlignmentComplete": false,
+        "mariusBookThreeCandidateChaptersComplete": 8
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
