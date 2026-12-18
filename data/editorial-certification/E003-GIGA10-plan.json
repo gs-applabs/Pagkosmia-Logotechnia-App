@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S155",
+        "id": "HUGO-S156",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Part IV book V complete witness drafts; next VI.I (Le petit Gavroche). Book I V and IV II remain partial; printed facsimiles, canonical alignment, Marius VIII.XX review and production replay pending.",
+        "next": "Part IV book VI chapter I full draft; next VI.II. Prior partial chapters I.V and IV.II, Marius VIII.XX review, printed facsimiles, canonical alignment and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 377,
+        "newSourceBasedTranslationCandidates": 23,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 8178,
+        "cumulativeSourceBasedTranslationCandidates": 8201,
         "candidateChapters": [
           1,
           2,
@@ -6501,6 +6501,35 @@
                 "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_5/06&oldid=10821055"
               }
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-gavroche/S156-book-06-chapter-01.json",
+            "blob": "bf62cb37b99fa1a5d06f1e99319fbc3c7e3611f5",
+            "work": "hugo/miserables-4.json",
+            "book": 6,
+            "chapter": 1,
+            "rows": 23,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                213,
+                218
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_06/01&oldid=7218021",
+              "lines": [
+                122,
+                147
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  121,
+                  123
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_6/01&oldid=10821058"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -6855,11 +6884,11 @@
         ],
         "mariusBookEightCandidateChaptersComplete": 22,
         "mariusBookEightCanonicalAlignmentComplete": false,
-        "newGreekWordCount": 12375,
-        "greekWordCountMethod": "Unicode letter/number word tokens, internal hyphens/apostrophes retained; illustration captions and five condensed rows of IV.II excluded.",
+        "newGreekWordCount": 1199,
+        "greekWordCountMethod": "Unicode letter/number word tokens, internal hyphens/apostrophes retained; narrative text only.",
         "greekWordTarget": 12001,
-        "greekWordTargetMet": true,
-        "idylleCandidateRows": 1189,
+        "greekWordTargetMet": false,
+        "idylleCandidateRows": 1212,
         "idylleBookOneCandidateRows": 381,
         "idylleBookOneCandidateChapters": [
           1,
@@ -6871,7 +6900,7 @@
         "idylleBookOneCandidateChaptersComplete": 5,
         "idylleBookOneCanonicalAlignmentComplete": false,
         "idylleCanonicalAlignmentComplete": false,
-        "idylleWitnessChaptersRepresented": 24,
+        "idylleWitnessChaptersRepresented": 25,
         "idylleWitnessBooksRepresented": 3,
         "idylleBookOnePartialChapters": [
           5
@@ -6917,7 +6946,13 @@
           6
         ],
         "idylleBookFiveCandidateChaptersComplete": 6,
-        "idylleBookFiveCanonicalAlignmentComplete": false
+        "idylleBookFiveCanonicalAlignmentComplete": false,
+        "idylleBookSixCandidateRows": 23,
+        "idylleBookSixCandidateChapters": [
+          1
+        ],
+        "idylleBookSixCandidateChaptersComplete": 1,
+        "idylleBookSixCanonicalAlignmentComplete": false
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
