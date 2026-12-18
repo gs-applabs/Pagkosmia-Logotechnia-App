@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S139",
+        "id": "HUGO-S140",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Marius Book II chapter I onward; Book I chapters I–XIII represented. Existing Greek comparison, canonical alignment, production replay and final philological review pending, especially Parisian slang and classical allusions.",
+        "next": "Marius Book III chapter I onward; Books I–II represented. Canonical alignment and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 142,
+        "newSourceBasedTranslationCandidates": 61,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 4480,
+        "cumulativeSourceBasedTranslationCandidates": 4541,
         "candidateChapters": [
           1,
           2,
@@ -4076,6 +4076,166 @@
                 150
               ]
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-gillenormand/S140-book-02-chapter-01.json",
+            "blob": "9bd028b4de49b4165efacae609f05103aef7fb6f",
+            "work": "hugo/miserables-3.json",
+            "book": 2,
+            "chapter": 1,
+            "rows": 10,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                47,
+                49
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_2/01&oldid=7217444",
+              "lines": [
+                121,
+                130
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-gillenormand/S140-book-02-chapter-02.json",
+            "blob": "5b51a95e1289b5ee189727ea57f35a58e58cd0d5",
+            "work": "hugo/miserables-3.json",
+            "book": 2,
+            "chapter": 2,
+            "rows": 6,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                50,
+                51
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_2/02&oldid=7217447",
+              "lines": [
+                122,
+                127
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-gillenormand/S140-book-02-chapter-03.json",
+            "blob": "010524c664f7afe3712ed5e9e0415aa60f3d4eaa",
+            "work": "hugo/miserables-3.json",
+            "book": 2,
+            "chapter": 3,
+            "rows": 5,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                52,
+                53
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_2/03&oldid=7217448",
+              "lines": [
+                122,
+                126
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-gillenormand/S140-book-02-chapter-04.json",
+            "blob": "ef2f0330ac5e79ed7cbef3a9b7c95055c1c069b6",
+            "work": "hugo/miserables-3.json",
+            "book": 2,
+            "chapter": 4,
+            "rows": 4,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                54,
+                55
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_2/04&oldid=7217449",
+              "lines": [
+                122,
+                125
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-gillenormand/S140-book-02-chapter-05.json",
+            "blob": "2e83befface6c195115627000a3b8254febb33f0",
+            "work": "hugo/miserables-3.json",
+            "book": 2,
+            "chapter": 5,
+            "rows": 6,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                56,
+                57
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_2/05&oldid=7217450",
+              "lines": [
+                121,
+                126
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-gillenormand/S140-book-02-chapter-06.json",
+            "blob": "65720bf8753f6a2cab15799c4238982b227e320c",
+            "work": "hugo/miserables-3.json",
+            "book": 2,
+            "chapter": 6,
+            "rows": 10,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                58,
+                62
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_2/06&oldid=7217452",
+              "lines": [
+                122,
+                131
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-gillenormand/S140-book-02-chapter-07.json",
+            "blob": "10dc6035d5d121674af299b84aa206b9f5429048",
+            "work": "hugo/miserables-3.json",
+            "book": 2,
+            "chapter": 7,
+            "rows": 5,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                63,
+                64
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_2/07&oldid=7217453",
+              "lines": [
+                122,
+                127
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-gillenormand/S140-book-02-chapter-08.json",
+            "blob": "cb11ea3c8c26b1734d8a03c2703020cc4d9f7ac8",
+            "work": "hugo/miserables-3.json",
+            "book": 2,
+            "chapter": 8,
+            "rows": 15,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                65,
+                68
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_2/08&oldid=7217455",
+              "lines": [
+                121,
+                137
+              ]
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -4120,19 +4280,14 @@
         "fantineCandidateAndStagedTextReachesEnd": true,
         "fantineCanonicalAlignmentComplete": false,
         "newCandidateCommits": [
-          "85554152a424579b3485eebb3a20f4ac52da62ad",
-          "252c9efd67bdf2428a582456ce0ee53d9cb47c59",
-          "b4bdb0603c79db3e89ea0e367f30f8fa4e2202d4",
-          "d940e24e2b33004f620f2caee6e1b5ce08a09ad2",
-          "0ae88ab1f6e3134d5319cb76e573a65ddcddee13",
-          "6c4ae67f187763759d580bb60ab02e8e9063465b",
-          "bce7e3a3c0a9d2e0ae32cc6f4f0b596e3ca88446",
-          "1bd82469f5d5a86e2642c49b2b3fc5d7f5b7f1b2",
-          "830d8a188b529d537e63763d332d680104dc251a",
-          "4251fa9881f22f085b4884b9232fa43bc9f4e03c",
-          "84e669a53ff8a3a7986c98753e126ecfc732a920",
-          "101390b8aae4bcc66c93e33c0b0402cf8797d65e",
-          "f51f4a3d8b0179d2eadde21b3373f543082eefbc"
+          "3d5fd6307299851ed53a1096c4c7a1bc0d830cbb",
+          "2a9ad57e108b19a0452919edbf7cb181cfd04680",
+          "be0a778356fd0e230f2319b4309d00daac81ce27",
+          "bb5a6bf5689806351797a6c72d033db2533f6451",
+          "25ccab26bb430cd1a576de629838f357537a4715",
+          "b82f7861a80b5a126074cf470790dc445e1841e4",
+          "28bdd1bd747e9807d87c2a2fa47ac874ae02f853",
+          "d099221cb5397121af4dc541750511e7116139de"
         ],
         "fantineCandidateRows": 1436,
         "cosetteCandidateRows": 2902,
@@ -4316,7 +4471,7 @@
         "cosetteWitnessChaptersRepresented": 76,
         "cosetteWitnessBooksRepresented": 8,
         "cosetteCanonicalAlignmentComplete": false,
-        "mariusCandidateRows": 142,
+        "mariusCandidateRows": 203,
         "mariusBookOneCandidateRows": 142,
         "mariusBookOneCandidateChapters": [
           1,
@@ -4336,8 +4491,21 @@
         "mariusBookOneCandidateChaptersComplete": 13,
         "mariusBookOneCanonicalAlignmentComplete": false,
         "mariusCanonicalAlignmentComplete": false,
-        "mariusWitnessBooksRepresented": 1,
-        "mariusWitnessChaptersRepresented": 13
+        "mariusWitnessBooksRepresented": 2,
+        "mariusWitnessChaptersRepresented": 21,
+        "mariusBookTwoCandidateRows": 61,
+        "mariusBookTwoCandidateChapters": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "mariusBookTwoCandidateChaptersComplete": 8,
+        "mariusBookTwoCanonicalAlignmentComplete": false
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
