@@ -1,0 +1,950 @@
+{
+  "schemaVersion": 1,
+  "pass": "HUGO-S157",
+  "work": "hugo/miserables-4.json",
+  "book": 8,
+  "chapter": 4,
+  "title": "Το cab κυλά στα αγγλικά και γαβγίζει στην αργκό",
+  "source": {
+    "edition": "Émile Testard, 1890",
+    "rawPageLabel": "331-6",
+    "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_08/04&oldid=7218046",
+    "lines": [
+      121,
+      344
+    ],
+    "alternative": {
+      "edition": "Gustave Simon, 1909",
+      "pages": [
+        189,
+        195
+      ],
+      "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_8/04&oldid=10826008"
+    }
+  },
+  "kind": "new-source-based-translation-candidate",
+  "status": "partial-awaiting-editorial-review-and-existing-Greek-comparison",
+  "chapterCoverage": "partial-witness-text",
+  "canonicalCredit": 0,
+  "newEditorialRows": 0,
+  "productionIntegrated": false,
+  "notes": [
+    "Public-domain Greek draft; selected variant loci compared; printed facsimiles and canonical alignment pending.",
+    "Six condensed narrative loci and author footnote 4 excluded from literal coverage; do not mark chapter complete. Repeated illustration caption excluded. Historical argot and discriminatory gloss preserved as authorial vocabulary, not endorsement."
+  ],
+  "condensedSourceLines": [
+    153,
+    158,
+    159,
+    173,
+    314,
+    330
+  ],
+  "authorFootnotes": [
+    {
+      "number": 1,
+      "sourceLine": 354,
+      "anchorLine": 149,
+      "el": "Σκύλος."
+    },
+    {
+      "number": 2,
+      "sourceLine": 355,
+      "anchorLine": 151,
+      "el": "Φερμένο. Από το ισπανικό llevar."
+    },
+    {
+      "number": 3,
+      "sourceLine": 356,
+      "anchorLine": 151,
+      "el": "Τρώω."
+    },
+    {
+      "number": 4,
+      "sourceLine": 357,
+      "anchorLine": 153,
+      "el": "Θραύση τζαμιού με τρόπο που περιορίζει τον θόρυβο.",
+      "translationKind": "condensed-nonliteral"
+    },
+    {
+      "number": 5,
+      "sourceLine": 358,
+      "anchorLine": 158,
+      "el": "Θα φωνάξει."
+    },
+    {
+      "number": 6,
+      "sourceLine": 359,
+      "anchorLine": 158,
+      "el": "Το πριόνι."
+    },
+    {
+      "number": 7,
+      "sourceLine": 360,
+      "anchorLine": 158,
+      "el": "Κόβω."
+    },
+    {
+      "number": 8,
+      "sourceLine": 361,
+      "anchorLine": 209,
+      "el": "Δουλεύω εδώ."
+    },
+    {
+      "number": 9,
+      "sourceLine": 362,
+      "anchorLine": 212,
+      "el": "Μαχαίρι."
+    },
+    {
+      "number": 10,
+      "sourceLine": 363,
+      "anchorLine": 231,
+      "el": "Φράγκα, σου ή λιάρδια."
+    },
+    {
+      "number": 11,
+      "sourceLine": 364,
+      "anchorLine": 310,
+      "el": "Εβραίος (ιστορική, στερεοτυπική χρήση στην αργκό του έργου)."
+    },
+    {
+      "number": 12,
+      "sourceLine": 365,
+      "anchorLine": 339,
+      "el": "Παντέν: Παρίσι."
+    }
+  ],
+  "sourceIntegrityObservations": [
+    {
+      "line": 120,
+      "base": "anglais",
+      "comparison": "aglais",
+      "classification": "probable-transcription-or-print-error",
+      "decision": "Retain grammatical title."
+    },
+    {
+      "line": 121,
+      "classification": "punctuation-variant",
+      "decision": "1890 period vs 1909 comma after chargés."
+    },
+    {
+      "line": 276,
+      "base": "Pas même de vous, mon père !",
+      "comparison": "Pas même de vous !",
+      "classification": "substantive-witness-variant",
+      "decision": "Retain father's address from 1890."
+    },
+    {
+      "lines": [
+        346,
+        353
+      ],
+      "classification": "illustration-caption-duplicate",
+      "decision": "Exclude repeated title and quoted scene; 1909 has no repetition."
+    },
+    {
+      "classification": "page-metadata-anomaly",
+      "decision": "Base header prints 331-6; retain raw label without inferred endpoint."
+    },
+    {
+      "line": 364,
+      "classification": "historical-stereotype",
+      "decision": "Retain author’s discriminatory historical gloss as quoted source vocabulary with explanatory note."
+    }
+  ],
+  "rows": [
+    {
+      "witnessId": "idylle-IV-VIII-IV-p001",
+      "sourceLine": 121,
+      "el": "Την επομένη ήταν η 3η Ιουνίου, η 3η Ιουνίου 1832, ημερομηνία που πρέπει να σημειώσουμε εξαιτίας των σοβαρών γεγονότων που αιωρούνταν εκείνη την εποχή στον ορίζοντα του Παρισιού σαν βαριά φορτωμένα σύννεφα. Ο Μάριος, καθώς έπεφτε η νύχτα, ακολουθούσε τον ίδιο δρόμο με την προηγουμένη, με τις ίδιες εκστατικές σκέψεις στην καρδιά, όταν αντίκρισε ανάμεσα στα δέντρα της λεωφόρου την Επονίνα που ερχόταν προς το μέρος του. Δυο μέρες στη σειρά ήταν υπερβολή.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p002",
+      "sourceLine": 122,
+      "el": "Στράφηκε ζωηρά, εγκατέλειψε τη λεωφόρο, άλλαξε δρόμο και πήγε στην οδό Πλυμέ από την οδό Μεσιέ.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p003",
+      "sourceLine": 123,
+      "el": "Αυτό έκανε την Επονίνα να τον ακολουθήσει ως την οδό Πλυμέ, πράγμα που δεν είχε κάνει ακόμη. Ως τότε είχε αρκεστεί στο να τον βλέπει καθώς περνούσε από τη λεωφόρο, δίχως ούτε καν να προσπαθεί να τον συναντήσει. Μόνο την προηγουμένη είχε επιχειρήσει να του μιλήσει.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p004",
+      "sourceLine": 125,
+      "el": "Η Επονίνα τον ακολούθησε λοιπόν χωρίς εκείνος να το υποψιαστεί. Τον είδε να παραμερίζει τη ράβδο της καγκελόπορτας και να γλιστρά στον κήπο.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p005",
+      "sourceLine": 127,
+      "el": "— Για δες! είπε, μπαίνει στο σπίτι!",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p006",
+      "sourceLine": 128,
+      "el": "Πλησίασε στην καγκελόπορτα, ψηλάφησε τις ράβδους τη μία μετά την άλλη και αναγνώρισε εύκολα εκείνη που είχε μετακινήσει ο Μάριος.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p007",
+      "sourceLine": 130,
+      "el": "Μουρμούρισε μισόφωνα, με πένθιμο τόνο:",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p008",
+      "sourceLine": 132,
+      "el": "— Δεν θα περάσει αυτό, Λιζέτα!",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p009",
+      "sourceLine": 134,
+      "el": "Κάθισε στην πέτρινη βάση των κιγκλιδωμάτων, δίπλα ακριβώς στη ράβδο, σαν να τη φύλαγε. Ήταν ακριβώς το σημείο όπου τα κιγκλιδώματα συναντούσαν τον διπλανό τοίχο. Υπήρχε εκεί μια σκοτεινή γωνία όπου η Επονίνα εξαφανιζόταν εντελώς.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p010",
+      "sourceLine": 135,
+      "el": "Έμεινε έτσι πάνω από μια ώρα χωρίς να κουνιέται και χωρίς να βγάζει άχνα, παραδομένη στις σκέψεις της.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p011",
+      "sourceLine": 137,
+      "el": "Κατά τις δέκα το βράδυ ένας από τους δυο τρεις περαστικούς της οδού Πλυμέ, ένας γέρος αστός που είχε αργήσει και βιαζόταν μέσα σ' εκείνον τον έρημο και κακόφημο τόπο, καθώς περνούσε δίπλα από τα κάγκελα του κήπου και έφτασε στη γωνία που σχημάτιζαν με τον τοίχο, άκουσε μια υπόκωφη και απειλητική φωνή να λέει:",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p012",
+      "sourceLine": 139,
+      "el": "— Δεν απορώ πια που έρχεται κάθε βράδυ!",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p013",
+      "sourceLine": 140,
+      "el": "Ο περαστικός έστρεψε το βλέμμα γύρω του, δεν είδε κανέναν, δεν τόλμησε να κοιτάξει στη σκοτεινή γωνιά και φοβήθηκε πολύ. Διπλασίασε το βήμα του.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p014",
+      "sourceLine": 142,
+      "el": "Ο περαστικός είχε δίκιο να βιαστεί, γιατί πολύ λίγες στιγμές αργότερα έξι άντρες που βάδιζαν χωριστά και σε κάποια απόσταση ο ένας από τον άλλο κατά μήκος του τοίχου, και που θα μπορούσε κανείς να τους περάσει για γκρίζα περίπολο, μπήκαν στην οδό Πλυμέ.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p015",
+      "sourceLine": 144,
+      "el": "Ο πρώτος που έφτασε στην καγκελόπορτα του κήπου σταμάτησε και περίμενε τους άλλους· ένα δευτερόλεπτο αργότερα είχαν συγκεντρωθεί και οι έξι.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p016",
+      "sourceLine": 145,
+      "el": "Οι άντρες αυτοί άρχισαν να μιλούν χαμηλόφωνα.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p017",
+      "sourceLine": 147,
+      "el": "— Εδώ είναι, είπε ένας τους.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p018",
+      "sourceLine": 149,
+      "el": "— Υπάρχει κανένα cab στον κήπο; ρώτησε ένας άλλος.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p019",
+      "sourceLine": 151,
+      "el": "— Δεν ξέρω. Πάντως έχω φέρει μια μπουκιά που θα του δώσουμε να φάει.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p020",
+      "sourceLine": 153,
+      "el": "— Έχεις ό,τι χρειάζεται για να σπάσουμε το τζάμι;",
+      "canonicalId": null,
+      "translationKind": "condensed-nonliteral"
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p021",
+      "sourceLine": 155,
+      "el": "— Ναι.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p022",
+      "sourceLine": 157,
+      "el": "— Η καγκελόπορτα είναι παλιά, ξανάπε ένας πέμπτος που είχε φωνή εγγαστρίμυθου.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p023",
+      "sourceLine": 158,
+      "el": "— Τόσο το καλύτερο, είπε ο δεύτερος που είχε μιλήσει. Θα μας δυσκολέψει λιγότερο και θα κάνει λιγότερο θόρυβο.",
+      "canonicalId": null,
+      "translationKind": "condensed-nonliteral"
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p024",
+      "sourceLine": 159,
+      "el": "Ο έκτος, που δεν είχε ακόμη ανοίξει το στόμα του, άρχισε να εξετάζει την καγκελόπορτα όπως είχε κάνει η Επονίνα μια ώρα νωρίτερα. Όταν έφτασε στη ράβδο που είχε μετακινήσει ο Μάριος και ετοιμαζόταν να την πιάσει, ένα χέρι που ξεπρόβαλε απότομα από τη σκιά έπεσε πάνω στο μπράτσο του, ένιωσε να τον απωθούν ζωηρά από τη μέση του στήθους και μια βραχνή φωνή τού είπε χωρίς να φωνάξει:",
+      "canonicalId": null,
+      "translationKind": "condensed-nonliteral"
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p025",
+      "sourceLine": 161,
+      "el": "— Υπάρχει ένα cab.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p026",
+      "sourceLine": 162,
+      "el": "Ταυτόχρονα είδε ένα χλωμό κορίτσι όρθιο μπροστά του.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p027",
+      "sourceLine": 164,
+      "el": "Ο άντρας υπέστη εκείνο το τίναγμα που προκαλεί πάντοτε το απροσδόκητο. Ανατρίχιασε απαίσια· τίποτε δεν είναι πιο τρομερό στην όψη από τα ανήσυχα άγρια θηρία· η τρομαγμένη όψη τους είναι τρομακτική. Υποχώρησε και τραύλισε:",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p028",
+      "sourceLine": 166,
+      "el": "— Ποια είναι αυτή η αχρεία;",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p029",
+      "sourceLine": 168,
+      "el": "— Η κόρη σας.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p030",
+      "sourceLine": 170,
+      "el": "Πράγματι, η Επονίνα μιλούσε στον Θεναρδιέ.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p031",
+      "sourceLine": 171,
+      "el": "Μόλις εμφανίστηκε η Επονίνα, οι άλλοι πέντε, δηλαδή ο Κλακσού, ο Γκελμέρ, ο Μπαμπέ, ο Μονπαρνάς και ο Μπρυζόν, είχαν πλησιάσει αθόρυβα, χωρίς βιασύνη, χωρίς να πουν λέξη, με τη ζοφερή βραδύτητα που χαρακτηρίζει αυτούς τους ανθρώπους της νύχτας.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p032",
+      "sourceLine": 173,
+      "el": "Διέκρινε κανείς στα χέρια τους κάποια απαίσια εργαλεία. Ο Γκελμέρ κρατούσε ένα από τα εργαλεία που οι νυχτοπερπατητές ονομάζουν fanchons.",
+      "canonicalId": null,
+      "translationKind": "condensed-nonliteral"
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p033",
+      "sourceLine": 174,
+      "el": "— Α, για στάσου, τι κάνεις εδώ; Τι μας θέλεις; Είσαι τρελή; αναφώνησε ο Θεναρδιέ, όσο μπορεί κανείς να αναφωνεί μιλώντας χαμηλόφωνα. Τι έρχεσαι να μας εμποδίσεις να δουλέψουμε;",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p034",
+      "sourceLine": 176,
+      "el": "Η Επονίνα άρχισε να γελά και ρίχτηκε στον λαιμό του.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p035",
+      "sourceLine": 177,
+      "el": "— Είμαι εδώ, πατερούλη μου, γιατί είμαι εδώ. Δεν επιτρέπεται πια να κάθεται κανείς στις πέτρες; Εσείς είστε που δεν θα έπρεπε να βρίσκεστε εδώ. Τι έρχεστε να κάνετε, αφού είναι μπισκότο; Το είχα πει στη Μανιόν. Δεν υπάρχει τίποτε να γίνει εδώ. Μα φιλήστε με λοιπόν, καλέ μου πατερούλη! Πόσος καιρός πέρασε από τότε που σας είδα! Βγήκατε λοιπόν;",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p036",
+      "sourceLine": 179,
+      "el": "Ο Θεναρδιέ προσπάθησε να απαλλαγεί από τα μπράτσα της Επονίνας και γρύλισε:",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p037",
+      "sourceLine": 180,
+      "el": "— Καλά. Με φίλησες. Ναι, είμαι έξω. Δεν είμαι μέσα. Τώρα φύγε.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p038",
+      "sourceLine": 182,
+      "el": "Αλλά η Επονίνα δεν τον άφηνε και διπλασίαζε τα χάδια της.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p039",
+      "sourceLine": 184,
+      "el": "— Πατερούλη μου, πώς τα καταφέρατε λοιπόν; Πρέπει να έχετε πολύ μυαλό για να βγείτε από εκεί. Διηγηθείτε μου! Και η μητέρα μου; Πού είναι η μητέρα μου; Πείτε μου λοιπόν νέα της μαμάς.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p040",
+      "sourceLine": 186,
+      "el": "Ο Θεναρδιέ αποκρίθηκε:",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p041",
+      "sourceLine": 188,
+      "el": "— Είναι καλά, δεν ξέρω, άσε με, σου λέω φύγε.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p042",
+      "sourceLine": 189,
+      "el": "— Ακριβώς δεν θέλω να φύγω, είπε η Επονίνα με νάζι κακομαθημένου παιδιού, με διώχνετε ενώ έχω τέσσερις μήνες να σας δω και μόλις πρόλαβα να σας φιλήσω.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p043",
+      "sourceLine": 191,
+      "el": "Και ξανάπιασε τον πατέρα της από τον λαιμό.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p044",
+      "sourceLine": 193,
+      "el": "— Α, μα αυτό είναι ανόητο! είπε ο Μπαμπέ.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p045",
+      "sourceLine": 195,
+      "el": "— Ας βιαστούμε! είπε ο Γκελμέρ, μπορεί να περάσουν οι μπάτσοι.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p046",
+      "sourceLine": 197,
+      "el": "Η φωνή του εγγαστρίμυθου απήγγειλε ρυθμικά αυτό το δίστιχο:",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p047",
+      "sourceLine": 199,
+      "el": "Δεν είναι δα Πρωτοχρονιά,",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p048",
+      "sourceLine": 200,
+      "el": "για φιλάκια στον μπαμπά, στη μαμά.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p049",
+      "sourceLine": 202,
+      "el": "Η Επονίνα στράφηκε προς τους πέντε κακοποιούς.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p050",
+      "sourceLine": 203,
+      "el": "— Για δες, είναι ο κύριος Μπρυζόν. — Καλημέρα, κύριε Μπαμπέ. Καλημέρα, κύριε Κλακσού. — Δεν με αναγνωρίζετε, κύριε Γκελμέρ; — Τι κάνεις, Μονπαρνάς;",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p051",
+      "sourceLine": 205,
+      "el": "— Ναι, σε αναγνωρίζουμε! έκανε ο Θεναρδιέ. Αλλά καλημέρα, καληνύχτα, δρόμο! Άφησέ μας ήσυχους.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p052",
+      "sourceLine": 207,
+      "el": "— Είναι η ώρα των αλεπούδων, όχι των κοτών, είπε ο Μονπαρνάς.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p053",
+      "sourceLine": 209,
+      "el": "— Βλέπεις καλά πως έχουμε δουλειά εδώ, πρόσθεσε ο Μπαμπέ.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p054",
+      "sourceLine": 211,
+      "el": "Η Επονίνα έπιασε το χέρι του Μονπαρνάς.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p055",
+      "sourceLine": 212,
+      "el": "— Πρόσεχε! είπε εκείνος, θα κοπείς, κρατώ ένα ανοιχτό μαχαίρι.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p056",
+      "sourceLine": 214,
+      "el": "— Μικρέ μου Μονπαρνάς, αποκρίθηκε η Επονίνα πολύ γλυκά, πρέπει να έχει κανείς εμπιστοσύνη στους ανθρώπους. Είμαι η κόρη του πατέρα μου, θαρρώ. Κύριε Μπαμπέ, κύριε Γκελμέρ, εμένα ανέθεσαν να εξακριβώσω την υπόθεση.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p057",
+      "sourceLine": 216,
+      "el": "Αξίζει να σημειωθεί πως η Επονίνα δεν μιλούσε αργκό. Από τότε που γνώριζε τον Μάριο, αυτή η απαίσια γλώσσα της είχε γίνει αδύνατη.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p058",
+      "sourceLine": 217,
+      "el": "Έσφιξε μέσα στο μικρό οστεώδες και αδύναμο σαν χέρι σκελετού χέρι της τα χοντρά τραχιά δάχτυλα του Γκελμέρ και συνέχισε:",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p059",
+      "sourceLine": 219,
+      "el": "— Ξέρετε καλά πως δεν είμαι χαζή. Συνήθως με πιστεύουν. Σας έχω προσφέρει υπηρεσίες όταν χρειάστηκε. Λοιπόν, πήρα πληροφορίες, άδικα θα κινδυνεύατε, βλέπετε. Σας ορκίζομαι πως δεν υπάρχει τίποτε να γίνει σ' αυτό το σπίτι.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p060",
+      "sourceLine": 221,
+      "el": "— Υπάρχουν γυναίκες μόνες, είπε ο Γκελμέρ.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p061",
+      "sourceLine": 223,
+      "el": "— Όχι. Οι άνθρωποι μετακόμισαν.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p062",
+      "sourceLine": 224,
+      "el": "— Τα κεριά πάντως δεν μετακόμισαν! έκανε ο Μπαμπέ.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p063",
+      "sourceLine": 226,
+      "el": "Και έδειξε στην Επονίνα, μέσα από τις κορυφές των δέντρων, ένα φως που περιφερόταν στη σοφίτα του μικρού σπιτιού. Ήταν η Τουσαίν που είχε ξαγρυπνήσει για να απλώσει τα ασπρόρουχα να στεγνώσουν.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p064",
+      "sourceLine": 228,
+      "el": "Η Επονίνα επιχείρησε μια τελευταία προσπάθεια.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p065",
+      "sourceLine": 230,
+      "el": "— Λοιπόν, είπε, είναι πολύ φτωχοί άνθρωποι και μια παράγκα όπου δεν έχουν δεκάρα.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p066",
+      "sourceLine": 231,
+      "el": "— Στον διάολο! φώναξε ο Θεναρδιέ. Όταν φέρουμε το σπίτι άνω κάτω και βάλουμε το υπόγειο ψηλά και τη σοφίτα κάτω, θα σου πούμε τι έχει μέσα και αν είναι φράγκα, σου ή λιάρδια.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p067",
+      "sourceLine": 233,
+      "el": "Και την έσπρωξε για να περάσει παραπέρα.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p068",
+      "sourceLine": 235,
+      "el": "— Καλέ μου φίλε κύριε Μονπαρνάς, είπε η Επονίνα, σας παρακαλώ, εσείς που είστε καλό παιδί, μην μπείτε!",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p069",
+      "sourceLine": 237,
+      "el": "— Πρόσεχε λοιπόν, θα κοπείς! ανταπάντησε ο Μονπαρνάς.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p070",
+      "sourceLine": 239,
+      "el": "Ο Θεναρδιέ ξανάρχισε με τον αποφασιστικό τόνο που είχε:",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p071",
+      "sourceLine": 240,
+      "el": "— Δρόμο, κοπέλα, κι άσε τους άντρες να κάνουν τις δουλειές τους.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p072",
+      "sourceLine": 242,
+      "el": "Η Επονίνα άφησε το χέρι του Μονπαρνάς, που είχε ξαναπιάσει, και είπε:",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p073",
+      "sourceLine": 244,
+      "el": "— Θέλετε λοιπόν να μπείτε σ' αυτό το σπίτι;",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p074",
+      "sourceLine": 246,
+      "el": "— Και πολύ μάλιστα! έκανε ο εγγαστρίμυθος χασκογελώντας.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p075",
+      "sourceLine": 248,
+      "el": "Τότε εκείνη ακούμπησε την πλάτη της στην καγκελόπορτα, στάθηκε αντιμέτωπη με τους έξι κακοποιούς, οπλισμένους ως τα δόντια, στους οποίους η νύχτα έδινε πρόσωπα δαιμόνων, και είπε με φωνή σταθερή και χαμηλή:",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p076",
+      "sourceLine": 250,
+      "el": "— Ε, λοιπόν, εγώ δεν θέλω.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p077",
+      "sourceLine": 251,
+      "el": "Σταμάτησαν αποσβολωμένοι. Ο εγγαστρίμυθος ωστόσο ολοκλήρωσε τον καγχασμό του. Εκείνη συνέχισε:",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p078",
+      "sourceLine": 253,
+      "el": "— Φίλοι! Ακούστε καλά. Δεν πάει έτσι. Τώρα μιλώ εγώ. Πρώτα πρώτα, αν μπείτε σ' αυτόν τον κήπο, αν αγγίξετε αυτά τα κάγκελα, φωνάζω, χτυπώ τις πόρτες, ξυπνώ τον κόσμο, κάνω να σας πιάσουν και τους έξι, φωνάζω τους αστυνομικούς.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p079",
+      "sourceLine": 255,
+      "el": "— Θα το έκανε, είπε χαμηλόφωνα ο Θεναρδιέ στον Μπρυζόν και στον εγγαστρίμυθο.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p080",
+      "sourceLine": 257,
+      "el": "Εκείνη κούνησε το κεφάλι και πρόσθεσε:",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p081",
+      "sourceLine": 259,
+      "el": "— Αρχίζοντας από τον πατέρα μου.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p082",
+      "sourceLine": 261,
+      "el": "Ο Θεναρδιέ πλησίασε.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p083",
+      "sourceLine": 262,
+      "el": "— Όχι τόσο κοντά, ανθρωπάκο! είπε εκείνη.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p084",
+      "sourceLine": 264,
+      "el": "Εκείνος υποχώρησε γρυλίζοντας μέσα από τα δόντια του: — Μα τι έχει λοιπόν; Και πρόσθεσε:",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p085",
+      "sourceLine": 266,
+      "el": "— Σκύλα!",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p086",
+      "sourceLine": 268,
+      "el": "Εκείνη άρχισε να γελά με τρομερό τρόπο.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p087",
+      "sourceLine": 269,
+      "el": "— Όπως θέλετε, δεν θα μπείτε. Δεν είμαι κόρη του σκύλου, αφού είμαι κόρη του λύκου. Είστε έξι, τι με νοιάζει; Είστε άντρες. Ε, λοιπόν, εγώ είμαι γυναίκα. Δεν με φοβίζετε, άντε. Σας λέω πως δεν θα μπείτε σ' αυτό το σπίτι, επειδή δεν μου αρέσει. Αν πλησιάσετε, γαβγίζω. Σας το είπα, εγώ είμαι ο σκύλος. Δεν δίνω δεκάρα για σας.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p088",
+      "sourceLine": 270,
+      "el": "Πηγαίνετε στον δρόμο σας, με ενοχλείτε! Πηγαίνετε όπου θέλετε, αλλά μην έρθετε εδώ, σας το απαγορεύω! Εσείς με τις μαχαιριές, εγώ με τις κλοτσιές, δεν με νοιάζει, εμπρός λοιπόν!",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p089",
+      "sourceLine": 271,
+      "el": "Έκανε ένα βήμα προς τους κακοποιούς, ήταν τρομακτική, ξανάρχισε να γελά.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p090",
+      "sourceLine": 273,
+      "el": "— Μα βέβαια! Δεν φοβάμαι. Αυτό το καλοκαίρι θα πεινάω, αυτόν τον χειμώνα θα κρυώνω. Τι αστείοι που είναι αυτοί οι κουτοί άντρες, να πιστεύουν πως φοβίζουν ένα κορίτσι! Τι λέτε! Φόβο; Ναι, καλά! Επειδή έχετε κάτι μέγαιρες ερωμένες που κρύβονται κάτω από το κρεβάτι όταν αγριεύετε τη φωνή σας, σπουδαίο πράγμα! Εγώ δεν φοβάμαι τίποτε!",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p091",
+      "sourceLine": 275,
+      "el": "Κάρφωσε στον Θεναρδιέ το ακίνητο βλέμμα της και είπε:",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p092",
+      "sourceLine": 276,
+      "el": "— Ούτε καν εσάς, πατέρα μου!",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p093",
+      "sourceLine": 278,
+      "el": "Ύστερα συνέχισε περιφέροντας πάνω στους κακοποιούς τις ματωμένες κόρες των φασματικών ματιών της:",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p094",
+      "sourceLine": 280,
+      "el": "— Τι με νοιάζει αν αύριο με μαζέψουν από το λιθόστρωτο της οδού Πλυμέ, μαχαιρωμένη από τον πατέρα μου, ή αν με βρουν σε έναν χρόνο στα δίχτυα του Σαιν-Κλου ή στο Νησί των Κύκνων ανάμεσα στους παλιούς σάπιους φελλούς και στα πνιγμένα σκυλιά!",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p095",
+      "sourceLine": 282,
+      "el": "Αναγκάστηκε να διακόψει, την έπιασε ένας ξερός βήχας, η αναπνοή της έβγαινε σαν επιθανάτιος ρόγχος από το στενό και αδύναμο στήθος της.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p096",
+      "sourceLine": 283,
+      "el": "Ξανάρχισε:",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p097",
+      "sourceLine": 285,
+      "el": "— Δεν έχω παρά να φωνάξω, έρχονται, και πάρ' τους κάτω. Εσείς είστε έξι· εγώ είμαι όλος ο κόσμος.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p098",
+      "sourceLine": 287,
+      "el": "Ο Θεναρδιέ έκανε μια κίνηση προς το μέρος της.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p099",
+      "sourceLine": 289,
+      "el": "— Μη ζυγώνετε! φώναξε εκείνη.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p100",
+      "sourceLine": 291,
+      "el": "Σταμάτησε και της είπε με γλυκύτητα:",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p101",
+      "sourceLine": 293,
+      "el": "— Ε, λοιπόν όχι. Δεν θα πλησιάσω, αλλά μη μιλάς τόσο δυνατά. Κόρη μου, θέλεις λοιπόν να μας εμποδίσεις να δουλέψουμε; Πρέπει όμως να κερδίσουμε τη ζωή μας. Δεν έχεις πια καθόλου αγάπη για τον πατέρα σου;",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p102",
+      "sourceLine": 295,
+      "el": "— Με ζαλίζετε, είπε η Επονίνα.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p103",
+      "sourceLine": 297,
+      "el": "— Πρέπει όμως να ζούμε, να τρώμε…",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p104",
+      "sourceLine": 298,
+      "el": "— Ψοφήστε.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p105",
+      "sourceLine": 300,
+      "el": "Αφού το είπε αυτό, κάθισε στην πέτρινη βάση των κιγκλιδωμάτων τραγουδώντας σιγανά:",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p106",
+      "sourceLine": 302,
+      "el": "Το μπράτσο μου το παχουλό,",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p107",
+      "sourceLine": 303,
+      "el": "το πόδι μου το καλοφτιαγμένο,",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p108",
+      "sourceLine": 304,
+      "el": "κι ο χρόνος ο χαμένος.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p109",
+      "sourceLine": 306,
+      "el": "Είχε τον αγκώνα στο γόνατο και το πιγούνι μέσα στο χέρι της, και κουνούσε το πόδι της με ύφος αδιαφορίας. Το τρύπιο φόρεμά της άφηνε να φαίνονται οι ισχνές κλείδες της. Το διπλανό φανάρι φώτιζε το προφίλ και τη στάση της. Τίποτε πιο αποφασιστικό και πιο εκπληκτικό δεν μπορούσε κανείς να δει.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p110",
+      "sourceLine": 307,
+      "el": "Οι έξι κακοποιοί, αποσβολωμένοι και σκυθρωποί που τους κρατούσε σε αδιέξοδο ένα κορίτσι, πήγαν στη σκιά που έριχνε το φανάρι και έκαναν συμβούλιο, ανασηκώνοντας τους ώμους ταπεινωμένοι και έξαλλοι.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p111",
+      "sourceLine": 309,
+      "el": "Εκείνη ωστόσο τους κοιτούσε με ύφος ήρεμο και άγριο.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p112",
+      "sourceLine": 310,
+      "el": "— Κάτι έχει, είπε ο Μπαμπέ. Κάποιον λόγο. Μήπως είναι ερωτευμένη με τον σκύλο; Κρίμα πάντως να το χάσουμε αυτό. Δυο γυναίκες, ένας γέρος που μένει σε πίσω αυλή· υπάρχουν αρκετά καλές κουρτίνες στα παράθυρα. Ο γέρος πρέπει να είναι guinal. Νομίζω πως η υπόθεση είναι καλή.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p113",
+      "sourceLine": 312,
+      "el": "— Ε, λοιπόν, μπείτε εσείς οι άλλοι, αναφώνησε ο Μονπαρνάς. Κάντε τη δουλειά. Εγώ θα μείνω εδώ με το κορίτσι, κι αν κάνει καμιά κίνηση…",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p114",
+      "sourceLine": 314,
+      "el": "Έκανε να αστράψει στο φως του φαναριού το ανοιχτό μαχαίρι που κρατούσε.",
+      "canonicalId": null,
+      "translationKind": "condensed-nonliteral"
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p115",
+      "sourceLine": 315,
+      "el": "Ο Θεναρδιέ δεν έλεγε λέξη και φαινόταν έτοιμος για ό,τι θα ήθελαν.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p116",
+      "sourceLine": 317,
+      "el": "Ο Μπρυζόν, που ήταν κάπως χρησμοδότης και που είχε, όπως ξέρουμε, «δώσει την υπόθεση», δεν είχε ακόμη μιλήσει. Φαινόταν σκεφτικός. Είχε τη φήμη πως δεν υποχωρούσε μπροστά σε τίποτε, και ήξεραν πως μια μέρα είχε ληστέψει, μόνο και μόνο από παλικαριά, ένα αστυνομικό φυλάκιο. Επιπλέον έγραφε στίχους και τραγούδια, πράγμα που του έδινε μεγάλο κύρος.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p117",
+      "sourceLine": 319,
+      "el": "Ο Μπαμπέ τον ρώτησε.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p118",
+      "sourceLine": 321,
+      "el": "— Δεν λες τίποτε, Μπρυζόν;",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p119",
+      "sourceLine": 322,
+      "el": "Ο Μπρυζόν έμεινε μια στιγμή ακόμη σιωπηλός, ύστερα κούνησε το κεφάλι με διάφορους τρόπους και αποφάσισε τελικά να υψώσει τη φωνή.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p120",
+      "sourceLine": 324,
+      "el": "— Να τι έγινε: σήμερα το πρωί συνάντησα δυο σπουργίτια που μαλώνανε· απόψε πέφτω πάνω σε μια γυναίκα που καβγαδίζει. Όλα αυτά είναι κακό σημάδι. Ας φύγουμε.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p121",
+      "sourceLine": 326,
+      "el": "Έφυγαν.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p122",
+      "sourceLine": 328,
+      "el": "Καθώς έφευγε, ο Μονπαρνάς μουρμούρισε:",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p123",
+      "sourceLine": 330,
+      "el": "— Δεν πειράζει, αν το θέλαμε, θα είχα κάνει τη δουλειά.",
+      "canonicalId": null,
+      "translationKind": "condensed-nonliteral"
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p124",
+      "sourceLine": 332,
+      "el": "Ο Μπαμπέ τού αποκρίθηκε:",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p125",
+      "sourceLine": 334,
+      "el": "— Εγώ όχι. Δεν χτυπώ κυρία.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p126",
+      "sourceLine": 335,
+      "el": "Στη γωνία του δρόμου σταμάτησαν και αντάλλαξαν χαμηλόφωνα αυτόν τον αινιγματικό διάλογο:",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p127",
+      "sourceLine": 337,
+      "el": "— Πού θα πάμε να κοιμηθούμε απόψε;",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p128",
+      "sourceLine": 339,
+      "el": "— Κάτω από το Παντέν.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p129",
+      "sourceLine": 341,
+      "el": "— Έχεις πάνω σου το κλειδί της καγκελόπορτας, Θεναρδιέ;",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p130",
+      "sourceLine": 343,
+      "el": "— Φυσικά.",
+      "canonicalId": null
+    },
+    {
+      "witnessId": "idylle-IV-VIII-IV-p131",
+      "sourceLine": 344,
+      "el": "Η Επονίνα, που δεν τους έχανε από τα μάτια της, τους είδε να παίρνουν πάλι τον δρόμο από όπου είχαν έρθει. Σηκώθηκε και άρχισε να γλιστρά πίσω τους κατά μήκος των τοίχων και των σπιτιών. Τους ακολούθησε έτσι ως τη λεωφόρο. Εκεί χωρίστηκαν, και είδε τους έξι άντρες να βυθίζονται μέσα στο σκοτάδι όπου έμοιαζαν να λιώνουν.",
+      "canonicalId": null
+    }
+  ]
+}
