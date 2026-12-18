@@ -1,0 +1,31 @@
+name: Literary source integrity
+on:
+  push:
+    branches: [main, integration/full-public-corpus]
+    paths: ['data/**', 'history/**', 'tools/scan_text_integrity.py', 'tests/test_scan_text_integrity.py', '.github/workflows/source-integrity.yml']
+  pull_request:
+    branches: [main]
+    paths: ['data/**', 'history/**', 'tools/scan_text_integrity.py', 'tests/test_scan_text_integrity.py', '.github/workflows/source-integrity.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p test_scan_text_integrity.py -v
+      - run: python tools/scan_text_integrity.py --output integrity-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: literary-source-integrity-report
+          path: integrity-report.json
+          retention-days: 30
+          if-no-files-found: warn

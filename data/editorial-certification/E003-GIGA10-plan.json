@@ -1123,7 +1123,7 @@
     "status": "direct-historical-read-path-active",
     "priority": "Continue work-level bilingual review from persistent readable source and Greek packets. Never restart full R260 transfer as a prerequisite to historical editorial work.",
     "batchTarget": 1500,
-    "execution": "Group adjacent passages by work and chapter; prefetch paired source and Greek rows in batches; retain stable IDs and original hashes; record actual reviewed counts only; reconcile once per batch; defer independent certification and production replay to separate gates.",
+    "execution": "Group adjacent passages by work and chapter; prefetch paired source and Greek rows in batches; retain stable IDs and original hashes; record actual reviewed counts only; reconcile once per batch; defer independent certification and production replay to separate gates. User target >12000 new Greek words per pass; retain row target independently. Count actual new words only; do not pad, duplicate or use existing drafts as new production. Record shortfalls explicitly.",
     "nextSource": "Select next unreviewed paired rows from verified historical workbooks or Hugo source staging after checking latest repository state. Do not treat 1500 rows as entire Fantine without checking work coverage.",
     "canonicalRemainingRows": 118564,
     "canonicalCreditFromHugoStaging": 0,
@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S128",
+        "id": "HUGO-S154",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Continue Book VIII from chapter IV to end of Fantine. No repeat of existing 00946–02551 or S122–S128 witnesses; align to exact canonical source and Greek before production credit.",
+        "next": "Part IV book II complete witness drafts, book III chapters I–VII staged; next VIII. Book I V remains partial; printed facsimiles, canonical alignment, Marius VIII.XX review and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 293,
+        "newSourceBasedTranslationCandidates": 350,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 1303,
+        "cumulativeSourceBasedTranslationCandidates": 7801,
         "candidateChapters": [
           1,
           2,
@@ -2258,6 +2258,3996 @@
                 157
               ]
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/fantine-tail/S129-book-08-chapter-04.json",
+            "blob": "f079669fff824376ca0204ca4fcb9541f102df67",
+            "book": 8,
+            "chapter": 4,
+            "rows": 60,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                529,
+                534
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_1/Livre_8/04&oldid=9370889",
+              "lines": [
+                123,
+                220
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/fantine-tail/S129-book-08-chapter-05.json",
+            "blob": "cf5aa9b372ee5836f584f3e964ab9b94aa212e01",
+            "book": 8,
+            "chapter": 5,
+            "rows": 73,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                535,
+                544
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_1/Livre_8/05&oldid=9370890",
+              "lines": [
+                121,
+                235
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-waterloo/S129-book-01-chapter-01.json",
+            "blob": "6bb8a8ef6549203b21012b3d0d67edd8fd645369",
+            "work": "hugo/miserables-2.json",
+            "book": 1,
+            "chapter": 1,
+            "rows": 16,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                5,
+                7
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_1/01&oldid=7060994",
+              "lines": [
+                122,
+                143
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-waterloo/S129-book-01-chapter-02.json",
+            "blob": "8994899885d00a17d8d4b86ec59ca144eb69bf12",
+            "work": "hugo/miserables-2.json",
+            "book": 1,
+            "chapter": 2,
+            "rows": 45,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                8,
+                17
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_1/02&oldid=7061011",
+              "lines": [
+                123,
+                173
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-waterloo/S129-book-01-chapter-03.json",
+            "blob": "5579a0e133c58188c4862aa371d029025ffc6943",
+            "work": "hugo/miserables-2.json",
+            "book": 1,
+            "chapter": 3,
+            "rows": 13,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                18,
+                22
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_1/03&oldid=7061015",
+              "lines": [
+                123,
+                137
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-waterloo/S130-book-01-chapter-04.json",
+            "blob": "bc21ec4d10cfc54f18a2a16968f720d92c38530c",
+            "work": "hugo/miserables-2.json",
+            "book": 1,
+            "chapter": 4,
+            "rows": 14,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                23,
+                26
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_1/04&oldid=7061017",
+              "lines": [
+                122,
+                137
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-waterloo/S130-book-01-chapter-05.json",
+            "blob": "941ab166a2331be948179d0f4c30429a95013dea",
+            "work": "hugo/miserables-2.json",
+            "book": 1,
+            "chapter": 5,
+            "rows": 20,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                27,
+                32
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_1/05&oldid=7061021",
+              "lines": [
+                123,
+                143
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-waterloo/S130-book-01-chapter-06.json",
+            "blob": "0e03d41e292e4485630e52590febc41301f285ac",
+            "work": "hugo/miserables-2.json",
+            "book": 1,
+            "chapter": 6,
+            "rows": 17,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                33,
+                38
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_1/06&oldid=7061024",
+              "lines": [
+                121,
+                137
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-waterloo/S130-book-01-chapter-07.json",
+            "blob": "2fcd6bd506c02414ef6d0da978145cc7979e1632",
+            "work": "hugo/miserables-2.json",
+            "book": 1,
+            "chapter": 7,
+            "rows": 32,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                39,
+                47
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_1/07&oldid=7061032",
+              "lines": [
+                122,
+                153
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-waterloo/S130-book-01-chapter-08.json",
+            "blob": "86a4560cec9567a0930b72f0721a81b19d0626c9",
+            "work": "hugo/miserables-2.json",
+            "book": 1,
+            "chapter": 8,
+            "rows": 17,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                48,
+                51
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_1/08&oldid=7061035",
+              "lines": [
+                123,
+                147
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-waterloo/S130-book-01-chapter-09.json",
+            "blob": "48c835a5d0d579f79534dff617d20398e582a2fb",
+            "work": "hugo/miserables-2.json",
+            "book": 1,
+            "chapter": 9,
+            "rows": 31,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                52,
+                58
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_1/09&oldid=7061041",
+              "lines": [
+                121,
+                159
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-waterloo/S130-book-01-chapter-10.json",
+            "blob": "993db9e1ec5bcac6e358c399111ff208f5148e3b",
+            "work": "hugo/miserables-2.json",
+            "book": 1,
+            "chapter": 10,
+            "rows": 39,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                59,
+                66
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_1/10&oldid=7061130",
+              "lines": [
+                122,
+                169
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-waterloo/S130-book-01-chapter-11.json",
+            "blob": "0505dcde2f445b862282949824a819d86c06f58b",
+            "work": "hugo/miserables-2.json",
+            "book": 1,
+            "chapter": 11,
+            "rows": 11,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                67,
+                70
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_1/11&oldid=7061136",
+              "lines": [
+                123,
+                134
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-waterloo/S130-book-01-chapter-12.json",
+            "blob": "288f2e77d7c538b9269dcfdb4f3c98c693c48441",
+            "work": "hugo/miserables-2.json",
+            "book": 1,
+            "chapter": 12,
+            "rows": 9,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                71,
+                74
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_1/12&oldid=7061137",
+              "lines": [
+                122,
+                131
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-waterloo/S130-book-01-chapter-13.json",
+            "blob": "7090fef41282aaa255f06760a98036bdba03e583",
+            "work": "hugo/miserables-2.json",
+            "book": 1,
+            "chapter": 13,
+            "rows": 14,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                75,
+                78
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_1/13&oldid=7061142",
+              "lines": [
+                123,
+                136
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-waterloo/S130-book-01-chapter-14.json",
+            "blob": "0c69a352fd4dfd32124c5abb0f46cc18dc0c17ab",
+            "work": "hugo/miserables-2.json",
+            "book": 1,
+            "chapter": 14,
+            "rows": 7,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                79,
+                81
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_1/14&oldid=7061149",
+              "lines": [
+                122,
+                128
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-waterloo/S130-book-01-chapter-15.json",
+            "blob": "b0cc6c4bea6badf5197114a4e577cbc92b4cfc57",
+            "work": "hugo/miserables-2.json",
+            "book": 1,
+            "chapter": 15,
+            "rows": 16,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                82,
+                85
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=LLes_Mis%C3%A9rables/Tome_2/Livre_1/15&oldid=7061154",
+              "lines": [
+                121,
+                140
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-waterloo/S130-book-01-chapter-16.json",
+            "blob": "22bdde212409aaeddd22a2a39e140ccdb01d3e23",
+            "work": "hugo/miserables-2.json",
+            "book": 1,
+            "chapter": 16,
+            "rows": 34,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                86,
+                93
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_1/16&oldid=7061158",
+              "lines": [
+                122,
+                159
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-waterloo/S130-book-01-chapter-17.json",
+            "blob": "9f4c3063b987ff407c252c2fa7239a27107dc73b",
+            "work": "hugo/miserables-2.json",
+            "book": 1,
+            "chapter": 17,
+            "rows": 10,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                94,
+                96
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_1/17&oldid=7061170",
+              "lines": [
+                122,
+                131
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-waterloo/S130-book-01-chapter-18.json",
+            "blob": "4766dafdacc60b95bfa6ac135fda1d130bb9e250",
+            "work": "hugo/miserables-2.json",
+            "book": 1,
+            "chapter": 18,
+            "rows": 17,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                97,
+                100
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_1/18&oldid=7061207",
+              "lines": [
+                122,
+                139
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-waterloo/S130-book-01-chapter-19.json",
+            "blob": "535e2e849ed1352a889bae0cb36a361b32c9fa6e",
+            "work": "hugo/miserables-2.json",
+            "book": 1,
+            "chapter": 19,
+            "rows": 70,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                101,
+                110
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_1/19&oldid=7061219",
+              "lines": [
+                122,
+                227
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-orion/S131-book-02-chapter-01.json",
+            "blob": "da3ecca662d11faad0a0382aae690d7359465c4f",
+            "work": "hugo/miserables-2.json",
+            "book": 2,
+            "chapter": 1,
+            "rows": 23,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                113,
+                117
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_2/01&oldid=7061228",
+              "lines": [
+                124,
+                150
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-orion/S131-book-02-chapter-02.json",
+            "blob": "d48b18e212443a6627048dd68a703f2b818f8819",
+            "work": "hugo/miserables-2.json",
+            "book": 2,
+            "chapter": 2,
+            "rows": 31,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                118,
+                124
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_2/02&oldid=7061232",
+              "lines": [
+                123,
+                157
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-orion/S131-book-02-chapter-03.json",
+            "blob": "79700724f7cd5812ab1a6e8ac19fb8f9145e3c0d",
+            "work": "hugo/miserables-2.json",
+            "book": 2,
+            "chapter": 3,
+            "rows": 52,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                125,
+                136
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_2/03&oldid=7061242",
+              "lines": [
+                122,
+                177
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-montfermeil/S131-book-03-chapter-01.json",
+            "blob": "7532817c601ea6919ae78538f129f3cc242b1aab",
+            "work": "hugo/miserables-2.json",
+            "book": 3,
+            "chapter": 1,
+            "rows": 26,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                139,
+                144
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_3/01&oldid=7061258",
+              "lines": [
+                121,
+                151
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-montfermeil/S131-book-03-chapter-02.json",
+            "blob": "a3e5c010c054bf8c2dceccaef36305773302561e",
+            "work": "hugo/miserables-2.json",
+            "book": 3,
+            "chapter": 2,
+            "rows": 36,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                145,
+                152
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_3/02&oldid=7061261",
+              "lines": [
+                122,
+                161
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-montfermeil/S131-book-03-chapter-03.json",
+            "blob": "231f8e0a43f94145fa27dc451cdb6c1ac6df533c",
+            "work": "hugo/miserables-2.json",
+            "book": 3,
+            "chapter": 3,
+            "rows": 41,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                153,
+                156
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_3/03&oldid=7061265",
+              "lines": [
+                123,
+                193
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-montfermeil/S132-book-03-chapter-04.json",
+            "blob": "fddf8b2e147a340d2295c4310bfd14cf4770661f",
+            "work": "hugo/miserables-2.json",
+            "book": 3,
+            "chapter": 4,
+            "rows": 9,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                157,
+                160
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_3/04&oldid=7061267",
+              "lines": [
+                122,
+                132
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-montfermeil/S132-book-03-chapter-05.json",
+            "blob": "683f2f55c919eb59213474b7fe4b04aea19ae233",
+            "work": "hugo/miserables-2.json",
+            "book": 3,
+            "chapter": 5,
+            "rows": 27,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                161,
+                170
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_3/05&oldid=7061368",
+              "lines": [
+                122,
+                166
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-montfermeil/S132-book-03-chapter-06.json",
+            "blob": "74f7fb0487c8ef49ad174e4ca82e254b37830d8f",
+            "work": "hugo/miserables-2.json",
+            "book": 3,
+            "chapter": 6,
+            "rows": 49,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                171,
+                178
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_3/06&oldid=7061376",
+              "lines": [
+                123,
+                191
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-montfermeil/S132-book-03-chapter-07.json",
+            "blob": "b4b03f635132482c129cd707c21f05bee4407653",
+            "work": "hugo/miserables-2.json",
+            "book": 3,
+            "chapter": 7,
+            "rows": 80,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                179,
+                184
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_3/07&oldid=7061386",
+              "lines": [
+                123,
+                271
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-montfermeil/S133-book-03-chapter-08.json",
+            "blob": "79a0618222e523077da5b2814a7f807e70023b71",
+            "work": "hugo/miserables-2.json",
+            "book": 3,
+            "chapter": 8,
+            "rows": 240,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                185,
+                210
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_3/08&oldid=7061421",
+              "lines": [
+                123,
+                511
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-montfermeil/S133-book-03-chapter-09.json",
+            "blob": "9843e86a8ec060eac25f0ae084f079652b0d2610",
+            "work": "hugo/miserables-2.json",
+            "book": 3,
+            "chapter": 9,
+            "rows": 114,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                211,
+                222
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_3/09&oldid=7061429",
+              "lines": [
+                122,
+                303
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-montfermeil/S133-book-03-chapter-10.json",
+            "blob": "c55ef8157045d0355881a3a53b23052d61bdd902",
+            "work": "hugo/miserables-2.json",
+            "book": 3,
+            "chapter": 10,
+            "rows": 68,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                223,
+                230
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_3/10&oldid=7061436",
+              "lines": [
+                122,
+                231
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-montfermeil/S133-book-03-chapter-11.json",
+            "blob": "936a33c1da0ebc123869ac68a1096876365d3fa4",
+            "work": "hugo/miserables-2.json",
+            "book": 3,
+            "chapter": 11,
+            "rows": 9,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                231,
+                234
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_3/11&oldid=7061437",
+              "lines": [
+                122,
+                131
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-gorbeau/S134-book-04-chapter-01.json",
+            "blob": "a9a85455a0d2cb5ea8f2e84d645ef6860be64fbf",
+            "work": "hugo/miserables-2.json",
+            "book": 4,
+            "chapter": 1,
+            "rows": 45,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                237,
+                246
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_4/01&oldid=7061444",
+              "lines": [
+                122,
+                171
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-gorbeau/S134-book-04-chapter-02.json",
+            "blob": "b1aa124afcfea25383a736d65228d349c03161e8",
+            "work": "hugo/miserables-2.json",
+            "book": 4,
+            "chapter": 2,
+            "rows": 21,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                247,
+                249
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_4/02&oldid=7061469",
+              "lines": [
+                122,
+                154
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-gorbeau/S134-book-04-chapter-03.json",
+            "blob": "c64b243a738ddd3f697d09eefd3bf755cc62ddc3",
+            "work": "hugo/miserables-2.json",
+            "book": 4,
+            "chapter": 3,
+            "rows": 34,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                250,
+                256
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_4/03&oldid=7061475",
+              "lines": [
+                122,
+                166
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-gorbeau/S134-book-04-chapter-04.json",
+            "blob": "cf390c1c6b5d8f8f25771d1ef7f190757654e41e",
+            "work": "hugo/miserables-2.json",
+            "book": 4,
+            "chapter": 4,
+            "rows": 15,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                257,
+                260
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_4/04&oldid=7061476",
+              "lines": [
+                121,
+                138
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-gorbeau/S134-book-04-chapter-05.json",
+            "blob": "5f42af5fa5e505649fca7c2b55341d292590a610",
+            "work": "hugo/miserables-2.json",
+            "book": 4,
+            "chapter": 5,
+            "rows": 36,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                261,
+                266
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_4/05&oldid=7061480",
+              "lines": [
+                123,
+                177
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-hunt/S134-book-05-chapter-01.json",
+            "blob": "a7eb1678fb74c27e71f90618ffa17c4763fa16ff",
+            "work": "hugo/miserables-2.json",
+            "book": 5,
+            "chapter": 1,
+            "rows": 24,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                269,
+                274
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_5/01&oldid=7061485",
+              "lines": [
+                122,
+                149
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-hunt/S135-book-05-chapter-02.json",
+            "blob": "6a145e0ce76b1e863c63ee4bf3586e9bc89d616a",
+            "work": "hugo/miserables-2.json",
+            "book": 5,
+            "chapter": 2,
+            "rows": 25,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                275,
+                277
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_5/02&oldid=7061489",
+              "lines": [
+                122,
+                160
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-hunt/S135-book-05-chapter-03.json",
+            "blob": "a609a68785ae9e9ebeaa44dc08602868cd41f7a4",
+            "work": "hugo/miserables-2.json",
+            "book": 5,
+            "chapter": 3,
+            "rows": 30,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                278,
+                282
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_5/03&oldid=7061494",
+              "lines": [
+                122,
+                163
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-hunt/S135-book-05-chapter-04.json",
+            "blob": "2c3436cdf43e17b08f1648a3f4bbe9f97be1502a",
+            "work": "hugo/miserables-2.json",
+            "book": 5,
+            "chapter": 4,
+            "rows": 19,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                283,
+                286
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_5/04&oldid=7061496",
+              "lines": [
+                121,
+                142
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-hunt/S135-book-05-chapter-05.json",
+            "blob": "c8580ad5e9c065d76ea77e8c1bccb42f2fa8550e",
+            "work": "hugo/miserables-2.json",
+            "book": 5,
+            "chapter": 5,
+            "rows": 38,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                287,
+                292
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_5/05&oldid=7061505",
+              "lines": [
+                123,
+                178
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-hunt/S135-book-05-chapter-06.json",
+            "blob": "6f01e0751bd07da636ab177e7655b4b8521531fc",
+            "work": "hugo/miserables-2.json",
+            "book": 5,
+            "chapter": 6,
+            "rows": 22,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                293,
+                296
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_5/06&oldid=7061507",
+              "lines": [
+                121,
+                149
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-hunt/S135-book-05-chapter-07.json",
+            "blob": "a42612b2921bebf088fd98017980e6c8902fb4fa",
+            "work": "hugo/miserables-2.json",
+            "book": 5,
+            "chapter": 7,
+            "rows": 25,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                297,
+                300
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_5/07&oldid=7061510",
+              "lines": [
+                123,
+                161
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-hunt/S135-book-05-chapter-08.json",
+            "blob": "aa7919422495125f1648eaf6807c20314bb7d4bf",
+            "work": "hugo/miserables-2.json",
+            "book": 5,
+            "chapter": 8,
+            "rows": 24,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                301,
+                304
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_5/08&oldid=7061513",
+              "lines": [
+                123,
+                159
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-hunt/S135-book-05-chapter-09.json",
+            "blob": "b0015c243264794342a9e37c42744ccca2c7a98b",
+            "work": "hugo/miserables-2.json",
+            "book": 5,
+            "chapter": 9,
+            "rows": 65,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                305,
+                310
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_5/09&oldid=7061518",
+              "lines": [
+                122,
+                233
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-hunt/S135-book-05-chapter-10.json",
+            "blob": "e5717efacfb39f5090918f9b4bb517cfc073dfcc",
+            "work": "hugo/miserables-2.json",
+            "book": 5,
+            "chapter": 10,
+            "rows": 67,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                311,
+                324
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_5/10&oldid=7061526",
+              "lines": [
+                123,
+                203
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-picpus/S136-book-06-chapter-01.json",
+            "blob": "51057aeb84148238b2d46c39ec6ee0e22d7257bf",
+            "work": "hugo/miserables-2.json",
+            "book": 6,
+            "chapter": 1,
+            "rows": 31,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                327,
+                332
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_6/01&oldid=7061533",
+              "lines": [
+                121,
+                159
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-picpus/S136-book-06-chapter-02.json",
+            "blob": "6b2bc1f26a68911307abeda2b09c432d22d250c8",
+            "work": "hugo/miserables-2.json",
+            "book": 6,
+            "chapter": 2,
+            "rows": 51,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                333,
+                342
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_6/02&oldid=7061536",
+              "lines": [
+                123,
+                177
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-picpus/S136-book-06-chapter-03.json",
+            "blob": "bbb8913438b37f5c51f0dca9a473df444570692d",
+            "work": "hugo/miserables-2.json",
+            "book": 6,
+            "chapter": 3,
+            "rows": 9,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                343,
+                346
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_6/03&oldid=7061539",
+              "lines": [
+                123,
+                132
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-picpus/S136-book-06-chapter-04.json",
+            "blob": "e08953ac47ed3e7882238f1ffdbe358e51846253",
+            "work": "hugo/miserables-2.json",
+            "book": 6,
+            "chapter": 4,
+            "rows": 49,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                347,
+                352
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_6/04&oldid=7061543",
+              "lines": [
+                123,
+                201
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-picpus/S136-book-06-chapter-05.json",
+            "blob": "75d0454d4e98f1692bcc8e3beb4437056a242f3b",
+            "work": "hugo/miserables-2.json",
+            "book": 6,
+            "chapter": 5,
+            "rows": 31,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                353,
+                360
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_6/05&oldid=7061546",
+              "lines": [
+                123,
+                154
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-picpus/S137-book-06-chapter-06.json",
+            "blob": "7a48be533224a9e46918fd09cafa7b3616190ff2",
+            "work": "hugo/miserables-2.json",
+            "book": 6,
+            "chapter": 6,
+            "rows": 19,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                361,
+                364
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_6/06&oldid=7061547",
+              "lines": [
+                122,
+                140
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-picpus/S137-book-06-chapter-07.json",
+            "blob": "aa7d219e2d023c8e8971c586c5ef60d2630cc082",
+            "work": "hugo/miserables-2.json",
+            "book": 6,
+            "chapter": 7,
+            "rows": 14,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                365,
+                368
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_6/07&oldid=7061549",
+              "lines": [
+                121,
+                137
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-picpus/S137-book-06-chapter-08.json",
+            "blob": "dc437f7cc60cb7a2d94039480b7866dc5ace4f81",
+            "work": "hugo/miserables-2.json",
+            "book": 6,
+            "chapter": 8,
+            "rows": 10,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                369,
+                371
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_6/08&oldid=7061550",
+              "lines": [
+                122,
+                131
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-picpus/S137-book-06-chapter-09.json",
+            "blob": "09543cc8d25cdcb89da86e81f1b5f9c183add749",
+            "work": "hugo/miserables-2.json",
+            "book": 6,
+            "chapter": 9,
+            "rows": 12,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                372,
+                374
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_6/09&oldid=7061551",
+              "lines": [
+                122,
+                133
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-picpus/S137-book-06-chapter-10.json",
+            "blob": "4fd676140d1e036c37641744a296becd5712c747",
+            "work": "hugo/miserables-2.json",
+            "book": 6,
+            "chapter": 10,
+            "rows": 10,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                375,
+                377
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_6/10&oldid=7061552",
+              "lines": [
+                121,
+                130
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-picpus/S137-book-06-chapter-11.json",
+            "blob": "440950c4a5febb326c1512f260b19f1a2126b9d1",
+            "work": "hugo/miserables-2.json",
+            "book": 6,
+            "chapter": 11,
+            "rows": 11,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                378,
+                380
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_6/11&oldid=7061554",
+              "lines": [
+                123,
+                133
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-parenthesis/S137-book-07-chapter-01.json",
+            "blob": "76b3a460e59d573ff1434ed78aba637a52d85472",
+            "work": "hugo/miserables-2.json",
+            "book": 7,
+            "chapter": 1,
+            "rows": 5,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                383,
+                384
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_7/01&oldid=7061555",
+              "lines": [
+                122,
+                128
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-parenthesis/S137-book-07-chapter-02.json",
+            "blob": "42f2c972c1a0cebb65959abfdd6e64fed37a1c3a",
+            "work": "hugo/miserables-2.json",
+            "book": 7,
+            "chapter": 2,
+            "rows": 18,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                385,
+                389
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_7/02&oldid=7061556",
+              "lines": [
+                122,
+                139
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-parenthesis/S137-book-07-chapter-03.json",
+            "blob": "d8873ae4ac6208aa4a39c0a96cf7790d7ec7d6ec",
+            "work": "hugo/miserables-2.json",
+            "book": 7,
+            "chapter": 3,
+            "rows": 18,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                390,
+                394
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_7/03&oldid=7061557",
+              "lines": [
+                122,
+                141
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-parenthesis/S137-book-07-chapter-04.json",
+            "blob": "e5bb30b795e0e0933de90b3fabac24cdaacfdff6",
+            "work": "hugo/miserables-2.json",
+            "book": 7,
+            "chapter": 4,
+            "rows": 17,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                395,
+                397
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_7/04&oldid=7061559",
+              "lines": [
+                123,
+                148
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-parenthesis/S137-book-07-chapter-05.json",
+            "blob": "e8e9cf41e354aca944d1039abf4bc9eba5793e9c",
+            "work": "hugo/miserables-2.json",
+            "book": 7,
+            "chapter": 5,
+            "rows": 11,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                398,
+                399
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_7/05&oldid=7061560",
+              "lines": [
+                123,
+                136
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-parenthesis/S137-book-07-chapter-06.json",
+            "blob": "644f341c4ec02e016218ab5091a3443d26535c0c",
+            "work": "hugo/miserables-2.json",
+            "book": 7,
+            "chapter": 6,
+            "rows": 28,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                400,
+                403
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_7/06&oldid=7061563",
+              "lines": [
+                122,
+                165
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-parenthesis/S137-book-07-chapter-07.json",
+            "blob": "0d764e90f3a6eb90ec2a9000da489960b33b5322",
+            "work": "hugo/miserables-2.json",
+            "book": 7,
+            "chapter": 7,
+            "rows": 8,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                404,
+                405
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_7/07&oldid=7061564",
+              "lines": [
+                122,
+                134
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-parenthesis/S137-book-07-chapter-08.json",
+            "blob": "d7b6d9604b8d6bafd1faf1d3cb0eca7d7652d608",
+            "work": "hugo/miserables-2.json",
+            "book": 7,
+            "chapter": 8,
+            "rows": 24,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                406,
+                409
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_7/08&oldid=7061565",
+              "lines": [
+                123,
+                161
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-cemeteries/S138-book-08-chapter-01.json",
+            "blob": "41123983219f2898ac7c0a2fda35225b0b970b21",
+            "work": "hugo/miserables-2.json",
+            "book": 8,
+            "chapter": 1,
+            "rows": 84,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                413,
+                423
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_8/01&oldid=7061569",
+              "lines": [
+                123,
+                245
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-cemeteries/S138-book-08-chapter-02.json",
+            "blob": "0b4f9cb122bcefe9ac794ef77bc89fc10d56af47",
+            "work": "hugo/miserables-2.json",
+            "book": 8,
+            "chapter": 2,
+            "rows": 26,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                424,
+                427
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_8/02&oldid=7061571",
+              "lines": [
+                123,
+                163
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-cemeteries/S138-book-08-chapter-03.json",
+            "blob": "c9c014e282346d9685dfb7f2ce8eec822bf071cc",
+            "work": "hugo/miserables-2.json",
+            "book": 8,
+            "chapter": 3,
+            "rows": 204,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                428,
+                442
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_8/03&oldid=7061581",
+              "lines": [
+                122,
+                485
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-cemeteries/S138-book-08-chapter-04.json",
+            "blob": "e16b2e41e8ac5c71513e3b281ec5c575f4a3bc51",
+            "work": "hugo/miserables-2.json",
+            "book": 8,
+            "chapter": 4,
+            "rows": 102,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                443,
+                452
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_8/04&oldid=7061586",
+              "lines": [
+                123,
+                298
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-cemeteries/S138-book-08-chapter-05.json",
+            "blob": "f3c16e49f51c24a3e43f92de9bfbe6fa6bbfe704",
+            "work": "hugo/miserables-2.json",
+            "book": 8,
+            "chapter": 5,
+            "rows": 88,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                453,
+                462
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_8/05&oldid=7061592",
+              "lines": [
+                122,
+                265
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-cemeteries/S138-book-08-chapter-06.json",
+            "blob": "4caf4476f20153e47d3ed768bc31ed342e712af2",
+            "work": "hugo/miserables-2.json",
+            "book": 8,
+            "chapter": 6,
+            "rows": 33,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                463,
+                466
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_8/06&oldid=7061594",
+              "lines": [
+                122,
+                179
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-cemeteries/S138-book-08-chapter-07.json",
+            "blob": "9220e19a3a013c1486f283c65affd0c43b2fbdd6",
+            "work": "hugo/miserables-2.json",
+            "book": 8,
+            "chapter": 7,
+            "rows": 145,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                467,
+                478
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_8/07&oldid=7061601",
+              "lines": [
+                123,
+                376
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-cemeteries/S138-book-08-chapter-08.json",
+            "blob": "e1650d9c92262fd7e28fc5a98c1b1d3e926615cb",
+            "work": "hugo/miserables-2.json",
+            "book": 8,
+            "chapter": 8,
+            "rows": 53,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                479,
+                484
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_8/08&oldid=7061604",
+              "lines": [
+                122,
+                211
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/cosette-cemeteries/S138-book-08-chapter-09.json",
+            "blob": "46c4a6f90cf3f10d531a909c89bdded37c277a28",
+            "work": "hugo/miserables-2.json",
+            "book": 8,
+            "chapter": 9,
+            "rows": 64,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                485,
+                495
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_2/Livre_8/09&oldid=7061609",
+              "lines": [
+                121,
+                202
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-paris/S139-book-01-chapter-01.json",
+            "blob": "8f7ac9f414f1d8a6973799954c3c2086a9393c36",
+            "work": "hugo/miserables-3.json",
+            "book": 1,
+            "chapter": 1,
+            "rows": 6,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                5,
+                6
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_1/01&oldid=7217367",
+              "lines": [
+                123,
+                129
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-paris/S139-book-01-chapter-02.json",
+            "blob": "2a8fc3628c195645336e0354a3eeda3000eb1b82",
+            "work": "hugo/miserables-3.json",
+            "book": 1,
+            "chapter": 2,
+            "rows": 9,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                7,
+                9
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_1/02&oldid=7217375",
+              "lines": [
+                122,
+                130
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-paris/S139-book-01-chapter-03.json",
+            "blob": "a4ce8d51c7e3385a44af54bd7d9f6b455ee11567",
+            "work": "hugo/miserables-3.json",
+            "book": 1,
+            "chapter": 3,
+            "rows": 8,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                10,
+                11
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_1/03&oldid=7217379",
+              "lines": [
+                122,
+                131
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-paris/S139-book-01-chapter-04.json",
+            "blob": "dd77c3c7f7fb873120943cc34944ceac2d48c6c1",
+            "work": "hugo/miserables-3.json",
+            "book": 1,
+            "chapter": 4,
+            "rows": 5,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                12,
+                13
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_1/04&oldid=7217380",
+              "lines": [
+                123,
+                128
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-paris/S139-book-01-chapter-05.json",
+            "blob": "a498bbc2cfde67192e4dd1b774596a555d528ac7",
+            "work": "hugo/miserables-3.json",
+            "book": 1,
+            "chapter": 5,
+            "rows": 15,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                14,
+                17
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_1/05&oldid=7217382",
+              "lines": [
+                123,
+                137
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-paris/S139-book-01-chapter-06.json",
+            "blob": "ef00463b16010c9260567f5137fca54b637f2fd0",
+            "work": "hugo/miserables-3.json",
+            "book": 1,
+            "chapter": 6,
+            "rows": 12,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                18,
+                20
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_1/06&oldid=7217384",
+              "lines": [
+                121,
+                133
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-paris/S139-book-01-chapter-07.json",
+            "blob": "276b55250748f106c98216b24bba466825899f39",
+            "work": "hugo/miserables-3.json",
+            "book": 1,
+            "chapter": 7,
+            "rows": 14,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                21,
+                23
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_1/07&oldid=7217386",
+              "lines": [
+                123,
+                138
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-paris/S139-book-01-chapter-08.json",
+            "blob": "a44a9a1947adccee45c18888d81d2706bf8cb653",
+            "work": "hugo/miserables-3.json",
+            "book": 1,
+            "chapter": 8,
+            "rows": 9,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                25,
+                27
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_1/08&oldid=7217388",
+              "lines": [
+                121,
+                129
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-paris/S139-book-01-chapter-09.json",
+            "blob": "70cfa9bd92c26aecbe2c5c902529145460dbe137",
+            "work": "hugo/miserables-3.json",
+            "book": 1,
+            "chapter": 9,
+            "rows": 6,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                28,
+                29
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_1/09&oldid=7217390",
+              "lines": [
+                121,
+                127
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-paris/S139-book-01-chapter-10.json",
+            "blob": "08988dc649b9ff377c6a22465ec4dac2a91e4958",
+            "work": "hugo/miserables-3.json",
+            "book": 1,
+            "chapter": 10,
+            "rows": 20,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                30,
+                34
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_1/10&oldid=7217393",
+              "lines": [
+                123,
+                146
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-paris/S139-book-01-chapter-11.json",
+            "blob": "973b54eca1f3712615fa1e14a3276602b13f6422",
+            "work": "hugo/miserables-3.json",
+            "book": 1,
+            "chapter": 11,
+            "rows": 10,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                35,
+                38
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_1/11&oldid=7217395",
+              "lines": [
+                122,
+                133
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-paris/S139-book-01-chapter-12.json",
+            "blob": "16c4b1d0f3512a27e28ac27b456b4a3ab7379ff8",
+            "work": "hugo/miserables-3.json",
+            "book": 1,
+            "chapter": 12,
+            "rows": 6,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                39,
+                40
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_1/12&oldid=7217396",
+              "lines": [
+                123,
+                128
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-paris/S139-book-01-chapter-13.json",
+            "blob": "831bb92654e5281666d77c4acb7cbac26c636eb3",
+            "work": "hugo/miserables-3.json",
+            "book": 1,
+            "chapter": 13,
+            "rows": 22,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                41,
+                44
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_1/13&oldid=7217402",
+              "lines": [
+                122,
+                150
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-gillenormand/S140-book-02-chapter-01.json",
+            "blob": "9bd028b4de49b4165efacae609f05103aef7fb6f",
+            "work": "hugo/miserables-3.json",
+            "book": 2,
+            "chapter": 1,
+            "rows": 10,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                47,
+                49
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_2/01&oldid=7217444",
+              "lines": [
+                121,
+                130
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-gillenormand/S140-book-02-chapter-02.json",
+            "blob": "5b51a95e1289b5ee189727ea57f35a58e58cd0d5",
+            "work": "hugo/miserables-3.json",
+            "book": 2,
+            "chapter": 2,
+            "rows": 6,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                50,
+                51
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_2/02&oldid=7217447",
+              "lines": [
+                122,
+                127
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-gillenormand/S140-book-02-chapter-03.json",
+            "blob": "010524c664f7afe3712ed5e9e0415aa60f3d4eaa",
+            "work": "hugo/miserables-3.json",
+            "book": 2,
+            "chapter": 3,
+            "rows": 5,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                52,
+                53
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_2/03&oldid=7217448",
+              "lines": [
+                122,
+                126
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-gillenormand/S140-book-02-chapter-04.json",
+            "blob": "ef2f0330ac5e79ed7cbef3a9b7c95055c1c069b6",
+            "work": "hugo/miserables-3.json",
+            "book": 2,
+            "chapter": 4,
+            "rows": 4,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                54,
+                55
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_2/04&oldid=7217449",
+              "lines": [
+                122,
+                125
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-gillenormand/S140-book-02-chapter-05.json",
+            "blob": "2e83befface6c195115627000a3b8254febb33f0",
+            "work": "hugo/miserables-3.json",
+            "book": 2,
+            "chapter": 5,
+            "rows": 6,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                56,
+                57
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_2/05&oldid=7217450",
+              "lines": [
+                121,
+                126
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-gillenormand/S140-book-02-chapter-06.json",
+            "blob": "65720bf8753f6a2cab15799c4238982b227e320c",
+            "work": "hugo/miserables-3.json",
+            "book": 2,
+            "chapter": 6,
+            "rows": 10,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                58,
+                62
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_2/06&oldid=7217452",
+              "lines": [
+                122,
+                131
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-gillenormand/S140-book-02-chapter-07.json",
+            "blob": "10dc6035d5d121674af299b84aa206b9f5429048",
+            "work": "hugo/miserables-3.json",
+            "book": 2,
+            "chapter": 7,
+            "rows": 5,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                63,
+                64
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_2/07&oldid=7217453",
+              "lines": [
+                122,
+                127
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-gillenormand/S140-book-02-chapter-08.json",
+            "blob": "cb11ea3c8c26b1734d8a03c2703020cc4d9f7ac8",
+            "work": "hugo/miserables-3.json",
+            "book": 2,
+            "chapter": 8,
+            "rows": 15,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                65,
+                68
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_2/08&oldid=7217455",
+              "lines": [
+                121,
+                137
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-grandfather/S141-book-03-chapter-01.json",
+            "blob": "93efc23948d499610a57475c6b7744dab868a30a",
+            "work": "hugo/miserables-3.json",
+            "book": 3,
+            "chapter": 1,
+            "rows": 32,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                71,
+                76
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_3/01&oldid=7217467",
+              "lines": [
+                122,
+                158
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-grandfather/S142-book-03-chapter-02.json",
+            "blob": "4e95bf3971ad03afe697580380a09881ab782d36",
+            "work": "hugo/miserables-3.json",
+            "book": 3,
+            "chapter": 2,
+            "rows": 38,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                77,
+                86
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_3/02&oldid=7217468",
+              "lines": [
+                121,
+                160
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-grandfather/S142-book-03-chapter-03.json",
+            "blob": "4e706ce56725109b212f9b9eae637fec6a8043a1",
+            "work": "hugo/miserables-3.json",
+            "book": 3,
+            "chapter": 3,
+            "rows": 47,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                87,
+                97
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_3/03&oldid=7217469",
+              "lines": [
+                122,
+                172
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-grandfather/S142-book-03-chapter-04.json",
+            "blob": "e1f804e4079b45add44cb815dcbe22ce373ad1b7",
+            "work": "hugo/miserables-3.json",
+            "book": 3,
+            "chapter": 4,
+            "rows": 43,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                99,
+                null
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_3/04&oldid=7217470",
+              "lines": [
+                122,
+                189
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-grandfather/S142-book-03-chapter-05.json",
+            "blob": "f0a381e80191604fdbdd4b931618033d67c4394c",
+            "work": "hugo/miserables-3.json",
+            "book": 3,
+            "chapter": 5,
+            "rows": 21,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                105,
+                107
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_3/05&oldid=7217471",
+              "lines": [
+                122,
+                154
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-grandfather/S142-book-03-chapter-06.json",
+            "blob": "9c76b3b1410477a370cc6e679b0e61874c077efb",
+            "work": "hugo/miserables-3.json",
+            "book": 3,
+            "chapter": 6,
+            "rows": 49,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                108,
+                117
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_3/06&oldid=7217472",
+              "lines": [
+                123,
+                181
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-grandfather/S142-book-03-chapter-07.json",
+            "blob": "66d83aed00f681c8806858d1f4158233a7eff88f",
+            "work": "hugo/miserables-3.json",
+            "book": 3,
+            "chapter": 7,
+            "rows": 94,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                119,
+                126
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_3/07&oldid=7217475",
+              "lines": [
+                122,
+                284
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-grandfather/S142-book-03-chapter-08.json",
+            "blob": "d220d4f5bc52bc2a5c36315cc132f61411e7f6c8",
+            "work": "hugo/miserables-3.json",
+            "book": 3,
+            "chapter": 8,
+            "rows": 58,
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                127,
+                134
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_3/08&oldid=7217476",
+              "lines": [
+                123,
+                208
+              ]
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-friends-abc/S143-book-04-chapter-01-part-01.json",
+            "blob": "663e4c6b9daea58492ba1b072d5cb01fe2ab31dd",
+            "work": "hugo/miserables-3.json",
+            "book": 4,
+            "chapter": 1,
+            "rows": 32,
+            "chapterCoverage": "complete-with-part-02",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                137,
+                155
+              ],
+              "pagesScope": "whole chapter",
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_4/01&oldid=7217563",
+              "lines": [
+                121,
+                155
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, Imprimerie nationale / Ollendorff, 1909",
+                "pages": [
+                  361,
+                  371
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_4/01&oldid=10781679"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-friends-abc/S143-book-04-chapter-01-part-02.json",
+            "blob": "4873e2483dc1a7ff7050569bd29878dd58df0308",
+            "work": "hugo/miserables-3.json",
+            "book": 4,
+            "chapter": 1,
+            "rows": 54,
+            "chapterCoverage": "complete-with-part-01",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                137,
+                155
+              ],
+              "pagesScope": "whole chapter",
+              "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_3/Livre_4/01",
+              "oldid": 7217563,
+              "lines": [
+                156,
+                216
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, Imprimerie nationale / Ollendorff, 1909",
+                "pages": [
+                  361,
+                  371
+                ],
+                "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_4/01",
+                "oldid": 10781679
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-friends-abc/S143-book-04-chapter-02.json",
+            "blob": "afa3b225ea094cf08e22c74cf083bdeeb470aa9f",
+            "work": "hugo/miserables-3.json",
+            "book": 4,
+            "chapter": 2,
+            "rows": 55,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                157,
+                162
+              ],
+              "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_3/Livre_4/02",
+              "oldid": 7217564,
+              "lines": [
+                121,
+                213
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  372,
+                  375
+                ],
+                "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_4/02",
+                "oldid": 10781681
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-friends-abc/S144-book-04-chapter-03.json",
+            "blob": "f0ed5075acff0e587395f3b5d52b8f49c246c56c",
+            "work": "hugo/miserables-3.json",
+            "book": 4,
+            "chapter": 3,
+            "rows": 23,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                163,
+                166
+              ],
+              "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_3/Livre_4/03",
+              "oldid": 7217566,
+              "lines": [
+                122,
+                156
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  376,
+                  377
+                ],
+                "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_4/03",
+                "oldid": 10781682
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-friends-abc/S144-book-04-chapter-04.json",
+            "blob": "5a215c70322ae1ce7337c2a1734812714ac67d4e",
+            "work": "hugo/miserables-3.json",
+            "book": 4,
+            "chapter": 4,
+            "rows": 67,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                167,
+                177
+              ],
+              "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_3/Livre_4/04",
+              "oldid": 7217567,
+              "lines": [
+                122,
+                215
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  378,
+                  383
+                ],
+                "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_4/04"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-friends-abc/S144-book-04-chapter-05.json",
+            "blob": "d345fbb8c375013ea6879a1524071caefd61d5d8",
+            "work": "hugo/miserables-3.json",
+            "book": 4,
+            "chapter": 5,
+            "rows": 36,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                179,
+                184
+              ],
+              "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_3/Livre_4/05",
+              "oldid": 7217569,
+              "lines": [
+                121,
+                168
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  384,
+                  387
+                ],
+                "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_4/05"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-friends-abc/S144-book-04-chapter-06.json",
+            "blob": "de253cb1aadfd607c9af8f86aa68533472b217c6",
+            "work": "hugo/miserables-3.json",
+            "book": 4,
+            "chapter": 6,
+            "rows": 56,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                185,
+                189
+              ],
+              "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_3/Livre_4/06",
+              "oldid": 7217570,
+              "lines": [
+                123,
+                222
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  388,
+                  390
+                ],
+                "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_4/06"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-adversity/S145-book-05-chapter-01.json",
+            "blob": "94c76ef86125f6d68bd6cb706bee230d9f12accf",
+            "work": "hugo/miserables-3.json",
+            "book": 5,
+            "chapter": 1,
+            "rows": 16,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                193,
+                196
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_5/01&oldid=7217593",
+              "lines": [
+                122,
+                138
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  391,
+                  393
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_5/01&oldid=10781994"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-adversity/S145-book-05-chapter-02.json",
+            "blob": "00ade1fef59b2175b99b75435b4b827faf476174",
+            "work": "hugo/miserables-3.json",
+            "book": 5,
+            "chapter": 2,
+            "rows": 20,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                197,
+                201
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_5/02&oldid=7217596",
+              "lines": [
+                123,
+                142
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  394,
+                  396
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_5/02&oldid=10781995"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-adversity/S145-book-05-chapter-03.json",
+            "blob": "292a9de43832efee40c5a8f0dc14bc4fe7d8ce40",
+            "work": "hugo/miserables-3.json",
+            "book": 5,
+            "chapter": 3,
+            "rows": 30,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                202,
+                208
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_5/03&oldid=7217599",
+              "lines": [
+                123,
+                154
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  397,
+                  400
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_5/03&oldid=10781998"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-adversity/S145-book-05-chapter-04.json",
+            "blob": "bb46709f8dc4d3d665787ba90a3dd404a0341b9a",
+            "work": "hugo/miserables-3.json",
+            "book": 5,
+            "chapter": 4,
+            "rows": 28,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                209,
+                215
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_5/04&oldid=7217602",
+              "lines": [
+                122,
+                153
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  401,
+                  404
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_5/04&oldid=10782000"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-adversity/S145-book-05-chapter-05.json",
+            "blob": "4f1c8a2b9fe27059af23f443b96d359df9e11669",
+            "work": "hugo/miserables-3.json",
+            "book": 5,
+            "chapter": 5,
+            "rows": 20,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                216,
+                219
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_5/05&oldid=7217613",
+              "lines": [
+                123,
+                147
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  405,
+                  406
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_5/05&oldid=10782002"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-adversity/S145-book-05-chapter-06.json",
+            "blob": "f6ae15769789782fc85824dc82ccb1d7f4279f48",
+            "work": "hugo/miserables-3.json",
+            "book": 5,
+            "chapter": 6,
+            "rows": 49,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                221,
+                227
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_5/06&oldid=7217615",
+              "lines": [
+                123,
+                192
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  407,
+                  410
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_5/06&oldid=10782005"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-stars/S145-book-06-chapter-01.json",
+            "blob": "67d07310292f87745c41324cb9643bcaa3ed717c",
+            "work": "hugo/miserables-3.json",
+            "book": 6,
+            "chapter": 1,
+            "rows": 23,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                231,
+                235
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_6/01&oldid=7217638",
+              "lines": [
+                122,
+                148
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  411,
+                  413
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_6/01&oldid=15039359"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-stars/S145-book-06-chapter-02.json",
+            "blob": "473ee5c3041f248832d357464b37c0080e8f21d7",
+            "work": "hugo/miserables-3.json",
+            "book": 6,
+            "chapter": 2,
+            "rows": 18,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                236,
+                239
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_6/02&oldid=7217642",
+              "lines": [
+                121,
+                141
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  414,
+                  415
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_6/02&oldid=10782508"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-stars/S145-book-06-chapter-03.json",
+            "blob": "4d6bfadace50fc6355776254fc3a0e4990d8304f",
+            "work": "hugo/miserables-3.json",
+            "book": 6,
+            "chapter": 3,
+            "rows": 9,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                240,
+                241
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_6/03&oldid=7217643",
+              "lines": [
+                123,
+                134
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  416,
+                  416
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_6/03&oldid=10782509"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-stars/S146-book-06-chapter-04.json",
+            "blob": "01f3a9b306d5aa0a7d268e58e12275676e55d6d8",
+            "work": "hugo/miserables-3.json",
+            "book": 6,
+            "chapter": 4,
+            "rows": 20,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                243,
+                null
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_6/04&oldid=7217646",
+              "lines": [
+                122,
+                145
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_6/04&oldid=10782510"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-stars/S146-book-06-chapter-05.json",
+            "blob": "d4a17c81a9b748caddadbda9722b92d98fa3c985",
+            "work": "hugo/miserables-3.json",
+            "book": 6,
+            "chapter": 5,
+            "rows": 10,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                248,
+                250
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_6/05&oldid=7217648",
+              "lines": [
+                123,
+                134
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_6/05&oldid=10782651"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-stars/S146-book-06-chapter-06.json",
+            "blob": "8fbeb3ed1e2a7805332e5f4b32a52c2d596d89ff",
+            "work": "hugo/miserables-3.json",
+            "book": 6,
+            "chapter": 6,
+            "rows": 23,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                251,
+                254
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_6/06&oldid=7217650",
+              "lines": [
+                121,
+                152
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_6/06&oldid=10782654"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-stars/S146-book-06-chapter-07.json",
+            "blob": "db37cb19823dc100dcd43ea1d39bd3e9283451c8",
+            "work": "hugo/miserables-3.json",
+            "book": 6,
+            "chapter": 7,
+            "rows": 14,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                255,
+                257
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_6/07&oldid=7217652",
+              "lines": [
+                122,
+                138
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_6/07&oldid=10782655"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-stars/S146-book-06-chapter-08.json",
+            "blob": "ae3a3cc56ea170c7ed5429cc1fdbe11d7311ece5",
+            "work": "hugo/miserables-3.json",
+            "book": 6,
+            "chapter": 8,
+            "rows": 13,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                259,
+                261
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_6/08&oldid=7217656",
+              "lines": [
+                122,
+                136
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_6/08&oldid=15039366"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-stars/S146-book-06-chapter-09.json",
+            "blob": "4b7a286243b8659088bd4a9479993813c56f5710",
+            "work": "hugo/miserables-3.json",
+            "book": 6,
+            "chapter": 9,
+            "rows": 38,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                262,
+                265
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_6/09&oldid=7217659",
+              "lines": [
+                123,
+                187
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_6/09&oldid=15039370"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-patron-minette/S146-book-07-chapter-01.json",
+            "blob": "8e81673211fe131f19873d6c1b4b58e3dbbad0c1",
+            "work": "hugo/miserables-3.json",
+            "book": 7,
+            "chapter": 1,
+            "rows": 18,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                269,
+                272
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_7/01&oldid=7217718",
+              "lines": [
+                122,
+                142
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_7/01&oldid=10782820"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-patron-minette/S146-book-07-chapter-02.json",
+            "blob": "8ca5d9f147044bd5b3603ae2b195ffe56956c21e",
+            "work": "hugo/miserables-3.json",
+            "book": 7,
+            "chapter": 2,
+            "rows": 11,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                273,
+                275
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_7/02&oldid=7217721",
+              "lines": [
+                122,
+                134
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_7/02&oldid=10786606"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-patron-minette/S146-book-07-chapter-03.json",
+            "blob": "0d57a7d3c7bee6d4ecc327916512f81bfff005cc",
+            "work": "hugo/miserables-3.json",
+            "book": 7,
+            "chapter": 3,
+            "rows": 14,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                276,
+                279
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_7/03&oldid=7217723",
+              "lines": [
+                123,
+                136
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_7/03&oldid=10786607"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-patron-minette/S146-book-07-chapter-04.json",
+            "blob": "b691fe7c9674daac78c8e984a2a15b20a005ab80",
+            "work": "hugo/miserables-3.json",
+            "book": 7,
+            "chapter": 4,
+            "rows": 34,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                280,
+                284
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_7/04&oldid=7217725",
+              "lines": [
+                121,
+                174
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_7/04&oldid=10786608"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-poor/S147-book-08-chapter-01.json",
+            "blob": "bddbffd1bcccc41d90d707d497aa6fe58c83bee5",
+            "work": "hugo/miserables-3.json",
+            "book": 8,
+            "chapter": 1,
+            "rows": 12,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                287,
+                290
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_8/01&oldid=7217749",
+              "lines": [
+                122,
+                133
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  441,
+                  442
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_8/01&oldid=10786612"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-poor/S147-book-08-chapter-02.json",
+            "blob": "18dd924e943d1387574788ef207cbc1d51e28ff7",
+            "work": "hugo/miserables-3.json",
+            "book": 8,
+            "chapter": 2,
+            "rows": 23,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                291,
+                294
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_8/02&oldid=7217750",
+              "lines": [
+                122,
+                156
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  443,
+                  444
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_8/02&oldid=10787118"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-poor/S147-book-08-chapter-03.json",
+            "blob": "041dfc1e75f84757c5300b31bd0f064c5df2591d",
+            "work": "hugo/miserables-3.json",
+            "book": 8,
+            "chapter": 3,
+            "rows": 62,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                295,
+                302
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_8/03&oldid=7217753",
+              "lines": [
+                123,
+                220
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  445,
+                  448
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_8/03&oldid=10787123"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-poor/S147-book-08-chapter-04.json",
+            "blob": "5ee6bddfd0e44d2fa0d946d232927c11ad46c629",
+            "work": "hugo/miserables-3.json",
+            "book": 8,
+            "chapter": 4,
+            "rows": 95,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                303,
+                null
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_8/04&oldid=7217754",
+              "lines": [
+                122,
+                266
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  449,
+                  454
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_8/04&oldid=10787124"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-poor/S147-book-08-chapter-05.json",
+            "blob": "f990e9feab21e0a091d847b15974f1e90257a55f",
+            "work": "hugo/miserables-3.json",
+            "book": 8,
+            "chapter": 5,
+            "rows": 15,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                314,
+                317
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_8/05&oldid=7217755",
+              "lines": [
+                122,
+                137
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  455,
+                  456
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_8/05&oldid=10787127"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-poor/S148-book-08-chapter-06.json",
+            "blob": "0db560ae22dea92b35e513c082bfa350efce73e3",
+            "work": "hugo/miserables-3.json",
+            "book": 8,
+            "chapter": 6,
+            "rows": 45,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                319,
+                325
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_8/06&oldid=7217756",
+              "lines": [
+                123,
+                183
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  457,
+                  460
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_8/06&oldid=10787128"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-poor/S148-book-08-chapter-07.json",
+            "blob": "15eda455ad6a091d6677acf454de4d82e44aa7e1",
+            "work": "hugo/miserables-3.json",
+            "book": 8,
+            "chapter": 7,
+            "rows": 76,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                326,
+                331
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_8/07&oldid=7217757",
+              "lines": [
+                123,
+                257
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  461,
+                  464
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_8/07&oldid=10787129"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-poor/S148-book-08-chapter-08.json",
+            "blob": "4072f98b37ffaa12b1df78d984636d5ca7703e63",
+            "work": "hugo/miserables-3.json",
+            "book": 8,
+            "chapter": 8,
+            "rows": 27,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                333,
+                336
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_8/08&oldid=7217758",
+              "lines": [
+                123,
+                167
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  465,
+                  466
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_8/08&oldid=10787130"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-poor/S148-book-08-chapter-09.json",
+            "blob": "4441dc6e6c048e1c5e222c0e0a09b9d75c874d95",
+            "work": "hugo/miserables-3.json",
+            "book": 8,
+            "chapter": 9,
+            "rows": 60,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                337,
+                342
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_8/09&oldid=7217760",
+              "lines": [
+                122,
+                221
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  467,
+                  470
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_8/09&oldid=10787131"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-poor/S148-book-08-chapter-10.json",
+            "blob": "eb69e10cb206f7a51e449b21bf5c172ac0ab6fdc",
+            "work": "hugo/miserables-3.json",
+            "book": 8,
+            "chapter": 10,
+            "rows": 28,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                343,
+                347
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_8/10&oldid=7217762",
+              "lines": [
+                122,
+                158
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  471,
+                  473
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_8/10&oldid=10787134"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-poor/S148-book-08-chapter-11.json",
+            "blob": "eb1cfb518c64d919c3b2c584a77f3369a47d9dfa",
+            "work": "hugo/miserables-3.json",
+            "book": 8,
+            "chapter": 11,
+            "rows": 57,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                348,
+                352
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_8/11&oldid=7217763",
+              "lines": [
+                122,
+                221
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  474,
+                  476
+                ],
+                "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_8/11"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-poor/S149-book-08-chapter-12.json",
+            "blob": "f62f9dafefd272d321b2d00b3b2798948ad60d63",
+            "work": "hugo/miserables-3.json",
+            "book": 8,
+            "chapter": 12,
+            "rows": 92,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                353,
+                360
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_8/12&oldid=7217764",
+              "lines": [
+                123,
+                283
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  477,
+                  481
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_8/12&oldid=10787365"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-poor/S149-book-08-chapter-13.json",
+            "blob": "77e9cc4a8051a84ac464e4ba4420a1f4337ac81f",
+            "work": "hugo/miserables-3.json",
+            "book": 8,
+            "chapter": 13,
+            "rows": 34,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                361,
+                364
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_8/13&oldid=7217765",
+              "lines": [
+                121,
+                173
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  482,
+                  484
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_8/13&oldid=10787367"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-poor/S150-book-08-chapter-14.json",
+            "blob": "c11d8e3fd6afc42eb1e38e299a43700b69dc8941",
+            "work": "hugo/miserables-3.json",
+            "book": 8,
+            "chapter": 14,
+            "rows": 72,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                365,
+                370
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_8/14&oldid=7217766",
+              "lines": [
+                123,
+                249
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  485,
+                  488
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_8/14&oldid=10787368"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-poor/S150-book-08-chapter-15.json",
+            "blob": "edf676f9b8982be361461cdacf169544ca5e7859",
+            "work": "hugo/miserables-3.json",
+            "book": 8,
+            "chapter": 15,
+            "rows": 36,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                371,
+                374
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_8/15&oldid=7217769",
+              "lines": [
+                122,
+                180
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  489,
+                  491
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_8/15&oldid=10787370"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-poor/S150-book-08-chapter-16.json",
+            "blob": "b2aebd9afc912e19768d291bf0ca438bf12560ba",
+            "work": "hugo/miserables-3.json",
+            "book": 8,
+            "chapter": 16,
+            "rows": 74,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                375,
+                380
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_8/16&oldid=7217770",
+              "lines": [
+                122,
+                248
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  492,
+                  495
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_8/16&oldid=10788163"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-poor/S151-book-08-chapter-17.json",
+            "blob": "62201698eea09f705612cc6a58f4b18c18551d93",
+            "work": "hugo/miserables-3.json",
+            "book": 8,
+            "chapter": 17,
+            "rows": 54,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                381,
+                387
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_8/17&oldid=7217773",
+              "lines": [
+                122,
+                207
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  496,
+                  499
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_8/17&oldid=10788165"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-poor/S151-book-08-chapter-18.json",
+            "blob": "2fe42d4cbd16c80c6091332f20a550a6af832a4e",
+            "work": "hugo/miserables-3.json",
+            "book": 8,
+            "chapter": 18,
+            "rows": 23,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                388,
+                390
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_8/18&oldid=7217775",
+              "lines": [
+                123,
+                161
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  500,
+                  501
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_8/18&oldid=10788166"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-poor/S151-book-08-chapter-19.json",
+            "blob": "7aa25e8a400eda7a5d598e295343a1d7c67ae181",
+            "work": "hugo/miserables-3.json",
+            "book": 8,
+            "chapter": 19,
+            "rows": 42,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                391,
+                397
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_8/19&oldid=7217781",
+              "lines": [
+                122,
+                182
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  502,
+                  505
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_8/19&oldid=10788167"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-poor/S152-book-08-chapter-20.json",
+            "blob": "7089c25cbd28c45a9445f4fd0017b2454849c090",
+            "work": "hugo/miserables-3.json",
+            "book": 8,
+            "chapter": 20,
+            "rows": 295,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                399,
+                433
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_8/20&oldid=7217798",
+              "lines": [
+                121,
+                585
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  506,
+                  526
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_8/20&oldid=10788168"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-poor/S152-book-08-chapter-21.json",
+            "blob": "b438f79929e74cfc087a6838514c05858252c832",
+            "work": "hugo/miserables-3.json",
+            "book": 8,
+            "chapter": 21,
+            "rows": 73,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                435,
+                440
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_8/21&oldid=7217810",
+              "lines": [
+                121,
+                249
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  527,
+                  530
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_8/21&oldid=15039386"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-poor/S152-book-08-chapter-22.json",
+            "blob": "4f5587e0c1dae40a6a5d89fdca86907fae245dc1",
+            "work": "hugo/miserables-3.json",
+            "book": 8,
+            "chapter": 22,
+            "rows": 40,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                441,
+                443
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_8/22&oldid=7217825",
+              "lines": [
+                120,
+                184
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  531,
+                  532
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_8/22&oldid=15039388"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-history/S152-book-01-chapter-01.json",
+            "blob": "3a406274a394098487d5e2c94ee657b40200a308",
+            "work": "hugo/miserables-4.json",
+            "book": 1,
+            "chapter": 1,
+            "rows": 41,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                5,
+                13
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_01/01&oldid=7217879",
+              "lines": [
+                121,
+                169
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  5,
+                  9
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_1/01&oldid=10815142"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-history/S152-book-01-chapter-02.json",
+            "blob": "176c81597f137a4a978b12fc17d2e599417428ca",
+            "work": "hugo/miserables-4.json",
+            "book": 1,
+            "chapter": 2,
+            "rows": 37,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                14,
+                18
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_01/02&oldid=7217893",
+              "lines": [
+                122,
+                179
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  10,
+                  12
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_1/02&oldid=10815172"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-history/S153-book-01-chapter-03.json",
+            "blob": "a94e142715b870ca1f00e4dcd04fb41c2da367a8",
+            "work": "hugo/miserables-4.json",
+            "book": 1,
+            "chapter": 3,
+            "rows": 33,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                19,
+                28
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_01/03&oldid=7217900",
+              "lines": [
+                122,
+                159
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  13,
+                  18
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_1/03&oldid=10815175"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-history/S153-book-01-chapter-04.json",
+            "blob": "7f4cc49ec51dda02e4b3dc89a49f2e1023858be6",
+            "work": "hugo/miserables-4.json",
+            "book": 1,
+            "chapter": 4,
+            "rows": 64,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                29,
+                39
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_01/04&oldid=7217907",
+              "lines": [
+                122,
+                208
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  19,
+                  24
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_1/04&oldid=10815176"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-history/S153-book-01-chapter-05-partial.json",
+            "blob": "d2599cea19065b9d89e6e6487362739dd5f47de0",
+            "work": "hugo/miserables-4.json",
+            "book": 1,
+            "chapter": 5,
+            "rows": 122,
+            "chapterCoverage": "partial-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                41,
+                57
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_01/05&oldid=7217908",
+              "lines": [
+                121,
+                296
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  25,
+                  34
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_1/05&oldid=10815178"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-history/S153-book-01-chapter-06.json",
+            "blob": "8d90a0532b206e483b838f2e56b87efcd9d10e5a",
+            "work": "hugo/miserables-4.json",
+            "book": 1,
+            "chapter": 6,
+            "rows": 84,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                59,
+                65
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_01/06&oldid=7217909",
+              "lines": [
+                122,
+                267
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  35,
+                  38
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_1/06&oldid=10815181"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-eponine/S153-book-02-chapter-01.json",
+            "blob": "da9aea15a0f72b99170683379385cb92f0f09124",
+            "work": "hugo/miserables-4.json",
+            "book": 2,
+            "chapter": 1,
+            "rows": 42,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                69,
+                77
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_02/01&oldid=7217916",
+              "lines": [
+                121,
+                169
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  39,
+                  43
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_2/01&oldid=10816690"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-eponine/S153-book-02-chapter-02.json",
+            "blob": "aa95cba7f8d233d4eb6d4cb228d58f7d346d2118",
+            "work": "hugo/miserables-4.json",
+            "book": 2,
+            "chapter": 2,
+            "rows": 39,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                78,
+                84
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_02/02&oldid=7217917",
+              "lines": [
+                122,
+                172
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  44,
+                  47
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_2/02&oldid=10816692"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-eponine/S154-book-02-chapter-03.json",
+            "blob": "1194928918b6940677029de9c90bc9d94c56de0b",
+            "work": "hugo/miserables-4.json",
+            "book": 2,
+            "chapter": 3,
+            "rows": 49,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_02/03&oldid=7217918",
+              "lines": [
+                122,
+                197
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  48,
+                  51
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_2/03&oldid=10816694"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-eponine/S154-book-02-chapter-04.json",
+            "blob": "f3f6cb6fef98fe1ab9a0ca3f680fecd411d26de5",
+            "work": "hugo/miserables-4.json",
+            "book": 2,
+            "chapter": 4,
+            "rows": 77,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                91,
+                98
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_02/04&oldid=7217919",
+              "lines": [
+                121,
+                251
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  52,
+                  55
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_2/04&oldid=10816695"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-plumet/S154-book-03-chapter-01.json",
+            "blob": "b393e7a85db61501e8640e8429366c429ff4db7b",
+            "work": "hugo/miserables-4.json",
+            "book": 3,
+            "chapter": 1,
+            "rows": 34,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                101,
+                107
+              ],
+              "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_4/Livre_03/01",
+              "lines": [
+                122,
+                160
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  57,
+                  60
+                ],
+                "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_3/01"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-plumet/S154-book-03-chapter-02.json",
+            "blob": "893d4b986416ab16a7db22e0971f2484d990f918",
+            "work": "hugo/miserables-4.json",
+            "book": 3,
+            "chapter": 2,
+            "rows": 17,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                108,
+                111
+              ],
+              "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_4/Livre_03/02",
+              "lines": [
+                122,
+                139
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  61,
+                  63
+                ],
+                "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_3/02"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-plumet/S154-book-03-chapter-03.json",
+            "blob": "eb4aaf7a380519837cf0392eb0a577cb8ae60b15",
+            "work": "hugo/miserables-4.json",
+            "book": 3,
+            "chapter": 3,
+            "rows": 19,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                113,
+                118
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_03/03&oldid=7217922",
+              "lines": [
+                121,
+                139
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  64,
+                  66
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_3/03&oldid=10817353"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-plumet/S154-book-03-chapter-04.json",
+            "blob": "06845c5176e92f9c6690c5a1c10a972c569a2f88",
+            "work": "hugo/miserables-4.json",
+            "book": 3,
+            "chapter": 4,
+            "rows": 48,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                119,
+                126
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_03/04&oldid=7217923",
+              "lines": [
+                121,
+                185
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  67,
+                  71
+                ],
+                "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_3/04"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-plumet/S154-book-03-chapter-05.json",
+            "blob": "36ca190df1bf05880fa63a2d2f29b333015b7330",
+            "work": "hugo/miserables-4.json",
+            "book": 3,
+            "chapter": 5,
+            "rows": 33,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                127,
+                133
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_03/05&oldid=7217924",
+              "lines": [
+                121,
+                161
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  72,
+                  75
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_3/05&oldid=10817356"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-plumet/S154-book-03-chapter-06.json",
+            "blob": "bc6e2776832f87799bc0b5c1233dfa409a8e01f4",
+            "work": "hugo/miserables-4.json",
+            "book": 3,
+            "chapter": 6,
+            "rows": 24,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                134,
+                138
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_03/06&oldid=7217926",
+              "lines": [
+                122,
+                150
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  76,
+                  78
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_3/06&oldid=10817358"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-plumet/S154-book-03-chapter-07.json",
+            "blob": "c3c638d2e57c13c9dfad04e004ef663eea787c1b",
+            "work": "hugo/miserables-4.json",
+            "book": 3,
+            "chapter": 7,
+            "rows": 49,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                139,
+                146
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_03/07&oldid=7217931",
+              "lines": [
+                121,
+                190
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  79,
+                  83
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_3/07&oldid=10817360"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -2291,12 +6281,369 @@
         "bookTwoChaptersWithCandidateOrStagedText": 13,
         "bookTwoCanonicalAlignmentComplete": false,
         "bookSevenTailCandidateRows": 189,
-        "bookEightCandidateRows": 104,
+        "bookEightCandidateRows": 237,
         "bookEightCandidateChapters": [
           1,
           2,
+          3,
+          4,
+          5
+        ],
+        "fantineCandidateAndStagedTextReachesEnd": true,
+        "fantineCanonicalAlignmentComplete": false,
+        "newCandidateCommits": [
+          "3d16b19ec3b3d7c8896f8d824a42db312b163de6",
+          "5cfb509f068b9e033a6065ef599b48c6ced4205e",
+          "319e6134dc3716ca8607867aee740d8e40a15c64",
+          "b479592f7115ccfc612d0d847247c2b32eb7eab7",
+          "ad0bc1a25473741bfd2ef75de492ef16ae4b017b",
+          "fe1ec1541afc53e6b24935f0299955eb962c69bf"
+        ],
+        "fantineCandidateRows": 1436,
+        "cosetteCandidateRows": 2902,
+        "cosetteBookOneCandidateChapters": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "cosetteExistingBilingualRows": 8,
+        "cosetteExistingIdRange": [
+          "miserables-2-00503",
+          "miserables-2-00510"
+        ],
+        "cosetteBookOneCandidateChaptersComplete": 19,
+        "cosetteBookOneCanonicalAlignmentComplete": false,
+        "cosetteBookTwoCandidateChapters": [
+          1,
+          2,
           3
-        ]
+        ],
+        "cosetteBookTwoCandidateRows": 106,
+        "cosetteBookTwoCanonicalAlignmentComplete": false,
+        "cosetteBookThreeCandidateChapters": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "cosetteBookThreeCandidateRows": 699,
+        "cosetteBookThreePreservedExistingRows": [
+          {
+            "sourceLines": [
+              152,
+              153
+            ],
+            "canonicalId": "miserables-2-00503"
+          },
+          {
+            "sourceLines": [
+              154,
+              156
+            ],
+            "canonicalId": "miserables-2-00504"
+          },
+          {
+            "sourceLines": [
+              157,
+              157
+            ],
+            "canonicalId": "miserables-2-00505"
+          },
+          {
+            "sourceLines": [
+              159,
+              159
+            ],
+            "canonicalId": "miserables-2-00506"
+          },
+          {
+            "sourceLines": [
+              161,
+              161
+            ],
+            "canonicalId": "miserables-2-00507"
+          },
+          {
+            "sourceLines": [
+              162,
+              163
+            ],
+            "canonicalId": "miserables-2-00508"
+          },
+          {
+            "sourceLines": [
+              164,
+              164
+            ],
+            "canonicalId": "miserables-2-00509"
+          },
+          {
+            "sourceLines": [
+              166,
+              166
+            ],
+            "canonicalId": "miserables-2-00510"
+          }
+        ],
+        "cosetteBookThreeCanonicalAlignmentComplete": false,
+        "cosetteBookThreeCandidateChaptersComplete": 11,
+        "cosetteBookFourCandidateRows": 151,
+        "cosetteBookFourCandidateChapters": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "cosetteBookFourCandidateChaptersComplete": 5,
+        "cosetteBookFourCanonicalAlignmentComplete": false,
+        "cosetteBookFiveCandidateRows": 339,
+        "cosetteBookFiveCandidateChapters": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "cosetteBookFiveCanonicalAlignmentComplete": false,
+        "cosetteBookFiveCandidateChaptersComplete": 10,
+        "cosetteBookSixCandidateRows": 247,
+        "cosetteBookSixCandidateChapters": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "cosetteBookSixCanonicalAlignmentComplete": false,
+        "cosetteBookSixCandidateChaptersComplete": 11,
+        "cosetteBookSevenCandidateRows": 129,
+        "cosetteBookSevenCandidateChapters": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "cosetteBookSevenCandidateChaptersComplete": 8,
+        "cosetteBookSevenCanonicalAlignmentComplete": false,
+        "cosetteBookEightCandidateRows": 799,
+        "cosetteBookEightCandidateChapters": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "cosetteBookEightCandidateChaptersComplete": 9,
+        "cosetteBookEightCanonicalAlignmentComplete": false,
+        "cosetteWitnessChaptersRepresented": 76,
+        "cosetteWitnessBooksRepresented": 8,
+        "cosetteCanonicalAlignmentComplete": false,
+        "mariusCandidateRows": 2651,
+        "mariusBookOneCandidateRows": 142,
+        "mariusBookOneCandidateChapters": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ],
+        "mariusBookOneCandidateChaptersComplete": 13,
+        "mariusBookOneCanonicalAlignmentComplete": false,
+        "mariusCanonicalAlignmentComplete": false,
+        "mariusWitnessBooksRepresented": 8,
+        "mariusWitnessChaptersRepresented": 76,
+        "mariusBookTwoCandidateRows": 61,
+        "mariusBookTwoCandidateChapters": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "mariusBookTwoCandidateChaptersComplete": 8,
+        "mariusBookTwoCanonicalAlignmentComplete": false,
+        "mariusBookThreeCandidateRows": 382,
+        "mariusBookThreeCandidateChapters": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "mariusBookThreeCanonicalAlignmentComplete": false,
+        "mariusBookThreeCandidateChaptersComplete": 8,
+        "mariusBookFourCandidateRows": 323,
+        "mariusBookFourPartialChapters": [],
+        "mariusBookFourCandidateChaptersComplete": 6,
+        "mariusBookFourCanonicalAlignmentComplete": false,
+        "mariusBookFourCandidateChapters": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "mariusBookFiveCandidateRows": 163,
+        "mariusBookFiveCandidateChapters": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "mariusBookFiveCandidateChaptersComplete": 6,
+        "mariusBookFiveCanonicalAlignmentComplete": false,
+        "mariusBookSixCandidateRows": 168,
+        "mariusBookSixCandidateChapters": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "mariusBookSixCandidateChaptersComplete": 9,
+        "mariusBookSixCanonicalAlignmentComplete": false,
+        "mariusBookSevenCandidateRows": 77,
+        "mariusBookSevenCandidateChapters": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "mariusBookSevenCandidateChaptersComplete": 4,
+        "mariusBookSevenCanonicalAlignmentComplete": false,
+        "mariusBookEightCandidateRows": 1335,
+        "mariusBookEightCandidateChapters": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22
+        ],
+        "mariusBookEightCandidateChaptersComplete": 22,
+        "mariusBookEightCanonicalAlignmentComplete": false,
+        "newGreekWordCount": 13110,
+        "greekWordCountMethod": "Unicode letter/number word tokens, internal hyphens/apostrophes retained; illustration captions excluded.",
+        "greekWordTarget": 12001,
+        "greekWordTargetMet": true,
+        "idylleCandidateRows": 812,
+        "idylleBookOneCandidateRows": 381,
+        "idylleBookOneCandidateChapters": [
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
+        "idylleBookOneCandidateChaptersComplete": 5,
+        "idylleBookOneCanonicalAlignmentComplete": false,
+        "idylleCanonicalAlignmentComplete": false,
+        "idylleWitnessChaptersRepresented": 16,
+        "idylleWitnessBooksRepresented": 1,
+        "idylleBookOnePartialChapters": [
+          5
+        ],
+        "idylleBookTwoCandidateRows": 207,
+        "idylleBookTwoCandidateChapters": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "idylleBookTwoCandidateChaptersComplete": 4,
+        "idylleBookTwoCanonicalAlignmentComplete": false,
+        "idylleBookThreeCandidateRows": 224,
+        "idylleBookThreeCandidateChapters": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "idylleBookThreeCandidateChaptersComplete": 7,
+        "idylleBookThreeCanonicalAlignmentComplete": false
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
@@ -2325,6 +6672,36 @@
         "Do not equate previous proposals or rereview with newly covered rows; no canonical credit without production replay.",
         "No blanket assertion that every conversation or archive has been retrieved; unknown ranges remain unverified."
       ]
-    }
+    },
+    "wordTargetPerPass": 12001
+  },
+  "sourceIntegrity": {
+    "policy": "docs/SOURCE-INTEGRITY-EL.md",
+    "lastCollation": "data/editorial-certification/SOURCE-INTEGRITY-001-collation.json",
+    "screen": "data/editorial-certification/SOURCE-INTEGRITY-001-scan-01.json",
+    "correctionRows": 1,
+    "sourceRows": 0,
+    "fullCorpusCertified": false,
+    "latestScreenRun": 50238242535,
+    "screenedFiles": 1484,
+    "screenedTextFields": 234839,
+    "originalFlags": 1081,
+    "currentFlags": 31,
+    "currentDisposition": {
+      "distinctEditAnchors": 20,
+      "exactRevisionChains": 9,
+      "metadataNotTranslationRows": 2
+    },
+    "historyFlagsPendingReclassification": 0,
+    "sourceCollationComplete": false,
+    "canonicalCoverageVerified": false,
+    "triageReport": "data/editorial-certification/SOURCE-INTEGRITY-001-triage.json",
+    "historyDisposition": {
+      "differentWorkSameLocalId": 1041,
+      "exactRevisionChains": 9
+    },
+    "remainingAutomatedFlags": 0,
+    "testsPassed": 4,
+    "screenReportArtifact": 17200582610
   }
 }

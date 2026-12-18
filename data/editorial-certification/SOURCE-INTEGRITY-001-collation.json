@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "pass": "SOURCE-INTEGRITY-001",
+  "baseCommit": "db2ce023572b2c1b8818d0bef30ded4529b14ac4",
+  "scope": "Targeted dual-edition collation of three loci, not whole-book review",
+  "decisions": [
+    {
+      "id": "SI-001-001",
+      "witnessId": "marius-I-XI-p004",
+      "classification": "translation-error",
+      "sourceReadingsAgree": true,
+      "reading": "il fait de sa logique le muscle de la volonté unanime",
+      "before": "κάνει τη λογική του μυ της ομόφωνης βούλησης",
+      "after": "μετατρέπει τη λογική του σε κινητήρια δύναμη της ομόφωνης βούλησης",
+      "sources": [
+        {
+          "edition": "Émile Testard, 1890",
+          "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_3/Livre_1/11",
+          "locator": "p. 35–38, paragraph beginning Il est superbe"
+        },
+        {
+          "edition": "Gustave Simon, Imprimerie nationale / Ollendorff, 1909",
+          "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_1/11",
+          "locator": "p. 304–305, same paragraph"
+        }
+      ],
+      "canonicalCredit": 0,
+      "independentReview": false
+    },
+    {
+      "id": "SI-001-002",
+      "witnessIds": [
+        "cosette-VIII-III-p060",
+        "cosette-VIII-III-p061",
+        "cosette-VIII-III-p062",
+        "cosette-VIII-III-p063",
+        "cosette-VIII-III-p064",
+        "cosette-VIII-III-p065",
+        "cosette-VIII-III-p066",
+        "cosette-VIII-III-p067",
+        "cosette-VIII-III-p068",
+        "cosette-VIII-III-p069",
+        "cosette-VIII-III-p070",
+        "cosette-VIII-III-p071",
+        "cosette-VIII-III-p072",
+        "cosette-VIII-III-p073",
+        "cosette-VIII-III-p074"
+      ],
+      "classification": "authorial-wordplay-not-corruption",
+      "sources": [
+        {
+          "edition": "Émile Testard, 1890",
+          "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_2/Livre_8/03",
+          "locator": "p. 428–442, dialogue Plus souvent and deux surnoms"
+        },
+        {
+          "edition": "Gustave Simon, Imprimerie nationale / Ollendorff, 1909",
+          "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_2/Livre_8/03",
+          "locator": "p. 242–251, same dialogue"
+        },
+        {
+          "edition": "DVLF / CNRTL lexical evidence",
+          "url": "https://dvlf.uchicago.edu/mot/souvent",
+          "locator": "plus souvent que, locution of refusal"
+        }
+      ],
+      "decision": "Retain literal phrase for the misunderstanding, add note for Greek readers; not a textual lacuna.",
+      "editorialAnnotationEl": "Το γαλλικό «Plus souvent !» είναι ειρωνική άρνηση («Ούτε λόγος!»). Η κυριολεκτική σημασία «Πιο συχνά» προκαλεί τη σκόπιμη παρανόηση της ηγουμένης."
+    },
+    {
+      "id": "SI-001-003",
+      "witnessIds": [
+        "cosette-VIII-III-p183",
+        "cosette-VIII-III-p184"
+      ],
+      "classification": "edition-variant-and-authorial-wordplay",
+      "sources": [
+        {
+          "edition": "Émile Testard, 1890",
+          "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_2/Livre_8/03",
+          "locator": "p. 428–442, dialogue Plus souvent and deux surnoms"
+        },
+        {
+          "edition": "Gustave Simon, Imprimerie nationale / Ollendorff, 1909",
+          "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_2/Livre_8/03",
+          "locator": "p. 242–251, same dialogue"
+        }
+      ],
+      "readings": {
+        "Testard": "deux surtout",
+        "Simon": "deux surtouts"
+      },
+      "decision": "The plural in Simon clarifies the pun; the scanned print has not been checked here, so no assertion whether Testard's reading is print or transcription error.",
+      "editorialAnnotationEl": "Ο Φωσλεβάν παρακούει το surnoms (προσωνύμια) ως surtouts (πανωφόρια). Η έκδοση του 1909 καταγράφει τον πληθυντικό surtouts. Η ελληνική απόδοση των πανωφοριών διατηρείται."
+    }
+  ],
+  "corrections": {
+    "translationRows": 1,
+    "sourceRows": 0,
+    "annotations": 2
+  },
+  "canonicalCredit": 0,
+  "productionIntegrated": false,
+  "independentReview": false
+}
