@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S145",
+        "id": "HUGO-S146",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Marius Book VI chapter IV onward. Books I–V represented, VI.I–III represented. S145 digital dual-witness review recorded; printed facsimiles, canonical alignment and production replay pending. V.VI line 133 expanded from Simon witness provisionally; not yet certified as OCR defect.",
+        "next": "Marius Book VII chapter I onward. Books I–VI represented. S146 digital witness comparisons recorded; physical facsimiles and canonical alignment pending. V.VI provisional restoration still pending confirmation.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 213,
+        "newSourceBasedTranslationCandidates": 118,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 5459,
+        "cumulativeSourceBasedTranslationCandidates": 5577,
         "candidateChapters": [
           1,
           2,
@@ -4871,6 +4871,156 @@
                 "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_6/03&oldid=10782509"
               }
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-stars/S146-book-06-chapter-04.json",
+            "blob": "01f3a9b306d5aa0a7d268e58e12275676e55d6d8",
+            "work": "hugo/miserables-3.json",
+            "book": 6,
+            "chapter": 4,
+            "rows": 20,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                243,
+                null
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_6/04&oldid=7217646",
+              "lines": [
+                122,
+                145
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_6/04&oldid=10782510"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-stars/S146-book-06-chapter-05.json",
+            "blob": "d4a17c81a9b748caddadbda9722b92d98fa3c985",
+            "work": "hugo/miserables-3.json",
+            "book": 6,
+            "chapter": 5,
+            "rows": 10,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                248,
+                250
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_6/05&oldid=7217648",
+              "lines": [
+                123,
+                134
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_6/05&oldid=10782651"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-stars/S146-book-06-chapter-06.json",
+            "blob": "8fbeb3ed1e2a7805332e5f4b32a52c2d596d89ff",
+            "work": "hugo/miserables-3.json",
+            "book": 6,
+            "chapter": 6,
+            "rows": 23,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                251,
+                254
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_6/06&oldid=7217650",
+              "lines": [
+                121,
+                152
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_6/06&oldid=10782654"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-stars/S146-book-06-chapter-07.json",
+            "blob": "db37cb19823dc100dcd43ea1d39bd3e9283451c8",
+            "work": "hugo/miserables-3.json",
+            "book": 6,
+            "chapter": 7,
+            "rows": 14,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                255,
+                257
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_6/07&oldid=7217652",
+              "lines": [
+                122,
+                138
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_6/07&oldid=10782655"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-stars/S146-book-06-chapter-08.json",
+            "blob": "ae3a3cc56ea170c7ed5429cc1fdbe11d7311ece5",
+            "work": "hugo/miserables-3.json",
+            "book": 6,
+            "chapter": 8,
+            "rows": 13,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                259,
+                261
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_6/08&oldid=7217656",
+              "lines": [
+                122,
+                136
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_6/08&oldid=15039366"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-stars/S146-book-06-chapter-09.json",
+            "blob": "4b7a286243b8659088bd4a9479993813c56f5710",
+            "work": "hugo/miserables-3.json",
+            "book": 6,
+            "chapter": 9,
+            "rows": 38,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                262,
+                265
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_6/09&oldid=7217659",
+              "lines": [
+                123,
+                187
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_6/09&oldid=15039370"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -4915,15 +5065,12 @@
         "fantineCandidateAndStagedTextReachesEnd": true,
         "fantineCanonicalAlignmentComplete": false,
         "newCandidateCommits": [
-          "ed8099403500585a464b663b7be1098667ea328e",
-          "454a44c2d62327a29f51f917165df3f92158f41f",
-          "1b3ab45c4102dd1b3454a4031be648bc6f4937af",
-          "8bb2c70106ecddc234f10bd8f8408422b3554dc6",
-          "5507e88da49b03a9f83371f1ba6e02e73ab02689",
-          "0e13d46b51ae430c88e0e8c9cb935db609cec970",
-          "c07db5b543f0c0d1f3de95db722efe1e40fdb23f",
-          "79d2b0a6cb2c598cb3e0c63aed61470e6cfcd19f",
-          "c52aff4ae33af26e3723fa689027d3d0b7c7cc57"
+          "d3bcf7a36dcf18f0de53ff8061cf8fe023323bcc",
+          "161df104356a02b2d35f23b498b915f22a6761e4",
+          "718d4e7842af2f25aaf2cf9c8655c96b0158dba0",
+          "a060b06ad613ba2b02cc8163e60b0416dee997be",
+          "7950d333e6dca891adc93ef953ea1e9af04eef01",
+          "9aa83278d381b870f9e0116eae008624fca67bb7"
         ],
         "fantineCandidateRows": 1436,
         "cosetteCandidateRows": 2902,
@@ -5107,7 +5254,7 @@
         "cosetteWitnessChaptersRepresented": 76,
         "cosetteWitnessBooksRepresented": 8,
         "cosetteCanonicalAlignmentComplete": false,
-        "mariusCandidateRows": 1121,
+        "mariusCandidateRows": 1239,
         "mariusBookOneCandidateRows": 142,
         "mariusBookOneCandidateChapters": [
           1,
@@ -5127,8 +5274,8 @@
         "mariusBookOneCandidateChaptersComplete": 13,
         "mariusBookOneCanonicalAlignmentComplete": false,
         "mariusCanonicalAlignmentComplete": false,
-        "mariusWitnessBooksRepresented": 5,
-        "mariusWitnessChaptersRepresented": 44,
+        "mariusWitnessBooksRepresented": 6,
+        "mariusWitnessChaptersRepresented": 50,
         "mariusBookTwoCandidateRows": 61,
         "mariusBookTwoCandidateChapters": [
           1,
@@ -5178,13 +5325,19 @@
         ],
         "mariusBookFiveCandidateChaptersComplete": 6,
         "mariusBookFiveCanonicalAlignmentComplete": false,
-        "mariusBookSixCandidateRows": 50,
+        "mariusBookSixCandidateRows": 168,
         "mariusBookSixCandidateChapters": [
           1,
           2,
-          3
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
         ],
-        "mariusBookSixCandidateChaptersComplete": 3,
+        "mariusBookSixCandidateChaptersComplete": 9,
         "mariusBookSixCanonicalAlignmentComplete": false
       },
       "correctedPriorPass": {
