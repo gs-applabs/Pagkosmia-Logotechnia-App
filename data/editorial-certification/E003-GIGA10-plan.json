@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Marius Book IV chapter I from Testard source line 156, next witness ID marius-IV-I-p033. Complete chapter before counting it. Canonical alignment and production replay pending.",
+        "next": "Marius Book IV chapter II onward. Chapter I fully represented across S143 parts 01–02. Dual-edition variants recorded; printed facsimiles and canonical alignment pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 32,
+        "newSourceBasedTranslationCandidates": 86,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 4955,
+        "cumulativeSourceBasedTranslationCandidates": 5009,
         "candidateChapters": [
           1,
           2,
@@ -4404,7 +4404,7 @@
             "book": 4,
             "chapter": 1,
             "rows": 32,
-            "chapterCoverage": "partial",
+            "chapterCoverage": "complete-with-part-02",
             "source": {
               "edition": "Émile Testard, 1890",
               "pages": [
@@ -4424,6 +4424,38 @@
                   371
                 ],
                 "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_4/01&oldid=10781679"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-friends-abc/S143-book-04-chapter-01-part-02.json",
+            "blob": "4873e2483dc1a7ff7050569bd29878dd58df0308",
+            "work": "hugo/miserables-3.json",
+            "book": 4,
+            "chapter": 1,
+            "rows": 54,
+            "chapterCoverage": "complete-with-part-01",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                137,
+                155
+              ],
+              "pagesScope": "whole chapter",
+              "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_3/Livre_4/01",
+              "oldid": 7217563,
+              "lines": [
+                156,
+                216
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, Imprimerie nationale / Ollendorff, 1909",
+                "pages": [
+                  361,
+                  371
+                ],
+                "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_4/01",
+                "oldid": 10781679
               }
             }
           }
@@ -4470,7 +4502,8 @@
         "fantineCandidateAndStagedTextReachesEnd": true,
         "fantineCanonicalAlignmentComplete": false,
         "newCandidateCommits": [
-          "6c8d8a5fc91351fdcb91b2a9d92b3b05d6794d9d"
+          "6c8d8a5fc91351fdcb91b2a9d92b3b05d6794d9d",
+          "b3be5ff1b1ebc410ba0803d5a18d9be7184720a3"
         ],
         "fantineCandidateRows": 1436,
         "cosetteCandidateRows": 2902,
@@ -4654,7 +4687,7 @@
         "cosetteWitnessChaptersRepresented": 76,
         "cosetteWitnessBooksRepresented": 8,
         "cosetteCanonicalAlignmentComplete": false,
-        "mariusCandidateRows": 617,
+        "mariusCandidateRows": 671,
         "mariusBookOneCandidateRows": 142,
         "mariusBookOneCandidateChapters": [
           1,
@@ -4675,7 +4708,7 @@
         "mariusBookOneCanonicalAlignmentComplete": false,
         "mariusCanonicalAlignmentComplete": false,
         "mariusWitnessBooksRepresented": 3,
-        "mariusWitnessChaptersRepresented": 29,
+        "mariusWitnessChaptersRepresented": 30,
         "mariusBookTwoCandidateRows": 61,
         "mariusBookTwoCandidateChapters": [
           1,
@@ -4702,20 +4735,13 @@
         ],
         "mariusBookThreeCanonicalAlignmentComplete": false,
         "mariusBookThreeCandidateChaptersComplete": 8,
-        "mariusBookFourCandidateRows": 32,
-        "mariusBookFourPartialChapters": [
-          {
-            "chapter": 1,
-            "sourceLines": [
-              121,
-              155
-            ],
-            "nextSourceLine": 156,
-            "rows": 32
-          }
-        ],
-        "mariusBookFourCandidateChaptersComplete": 0,
-        "mariusBookFourCanonicalAlignmentComplete": false
+        "mariusBookFourCandidateRows": 86,
+        "mariusBookFourPartialChapters": [],
+        "mariusBookFourCandidateChaptersComplete": 1,
+        "mariusBookFourCanonicalAlignmentComplete": false,
+        "mariusBookFourCandidateChapters": [
+          1
+        ]
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
