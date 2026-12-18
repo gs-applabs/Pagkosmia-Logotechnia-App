@@ -7,7 +7,12 @@ layout = (src / 'A5BookLayout.cs').read_text(encoding='utf-8-sig')
 export = (src / 'EditionExport.cs').read_text(encoding='utf-8-sig')
 html = (src / 'ExportDraft.cs').read_text(encoding='utf-8-sig')
 assert 'new(148*Mm,210*Mm)' in layout, 'ISO A5 page'
-assert '"Georgia"' in layout and 'FontSize=10.6*96/72' in layout and '1.42' in layout, 'Body typography'
+typography = (src / 'ReaderTypography.cs').read_text(encoding='utf-8-sig')
+assert 'Default {get;}=new("Georgia",10.6*96/72,0,false)' in typography, 'Default book typography'
+for fragment in ('FontFamily=new FontFamily(edition.Typography.Font)', 'FontSize=edition.Typography.Dip', 'LineHeight=edition.Typography.Dip*1.42', 'TextAlignment=edition.Typography.Alignment', 'IsHyphenationEnabled=edition.Typography.Hyphenation'):
+    assert fragment in layout, 'PDF typography: '+fragment
+for fragment in ('ed.Typography.Css', 'ed.Typography.Font', 'ed.Typography.HalfPoints', 'ed.Typography.WordAlignment', 'ed.Typography.Hyphenation', 'autoHyphenation'):
+    assert fragment in export, 'EPUB/DOCX typography: '+fragment
 assert '19*Mm,19*Mm,14*Mm' in layout, 'Mirrored 19/14 mm margins'
 assert 'συνέχεια' not in layout, 'Chapter headings are never repeated'
 assert 'Links(int index)' in layout and 'd.Page+1' in layout, 'Clickable contents with physical page numbers'

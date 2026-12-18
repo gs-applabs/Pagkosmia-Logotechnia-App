@@ -77,7 +77,7 @@ internal sealed class InstalledCoverage
         AutomationProperties.SetName(wrap,caption);
         foreach(var metric in metrics)
         {
-            var card=Theme(Theme(new Border{CornerRadius=new CornerRadius(8),BorderThickness=new Thickness(1),Padding=new Thickness(7,5),Margin=new Thickness(0,0,7,5)},Border.BackgroundProperty,"Paper"),Border.BorderBrushProperty,"Stroke");
+            var card=Theme(Theme(new Border{CornerRadius=new CornerRadius(8),BorderThickness=new Thickness(1),Padding=new Thickness(7,5,7,5),Margin=new Thickness(0,0,7,5)},Border.BackgroundProperty,"Paper"),Border.BorderBrushProperty,"Stroke");
             AutomationProperties.SetName(card,metric.Accessible);card.ToolTip=metric.Accessible;
             var row=new StackPanel{Orientation=Orientation.Horizontal};card.Child=row;
             var canvas=new Grid{Width=48,Height=48};
