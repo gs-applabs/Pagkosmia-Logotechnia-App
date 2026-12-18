@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S146",
+        "id": "HUGO-S147",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Marius Book VIII chapter I onward. Books I–VII represented. S146 digital witness comparisons recorded; physical facsimiles and canonical alignment pending. V.VI provisional restoration still pending confirmation.",
+        "next": "Marius Book VIII chapter VI onward. Books I–VII represented, VIII.I–V represented. S147 compared Testard and Simon transcriptions; VIII.III valediction fragments require printed-layout review; intentional misspellings and argot must not be normalized automatically. Physical facsimiles, canonical alignment and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 195,
+        "newSourceBasedTranslationCandidates": 207,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 5654,
+        "cumulativeSourceBasedTranslationCandidates": 5861,
         "candidateChapters": [
           1,
           2,
@@ -5121,6 +5121,151 @@
                 "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_7/04&oldid=10786608"
               }
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-poor/S147-book-08-chapter-01.json",
+            "blob": "bddbffd1bcccc41d90d707d497aa6fe58c83bee5",
+            "work": "hugo/miserables-3.json",
+            "book": 8,
+            "chapter": 1,
+            "rows": 12,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                287,
+                290
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_8/01&oldid=7217749",
+              "lines": [
+                122,
+                133
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  441,
+                  442
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_8/01&oldid=10786612"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-poor/S147-book-08-chapter-02.json",
+            "blob": "18dd924e943d1387574788ef207cbc1d51e28ff7",
+            "work": "hugo/miserables-3.json",
+            "book": 8,
+            "chapter": 2,
+            "rows": 23,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                291,
+                294
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_8/02&oldid=7217750",
+              "lines": [
+                122,
+                156
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  443,
+                  444
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_8/02&oldid=10787118"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-poor/S147-book-08-chapter-03.json",
+            "blob": "041dfc1e75f84757c5300b31bd0f064c5df2591d",
+            "work": "hugo/miserables-3.json",
+            "book": 8,
+            "chapter": 3,
+            "rows": 62,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                295,
+                302
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_8/03&oldid=7217753",
+              "lines": [
+                123,
+                220
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  445,
+                  448
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_8/03&oldid=10787123"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-poor/S147-book-08-chapter-04.json",
+            "blob": "5ee6bddfd0e44d2fa0d946d232927c11ad46c629",
+            "work": "hugo/miserables-3.json",
+            "book": 8,
+            "chapter": 4,
+            "rows": 95,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                303,
+                null
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_8/04&oldid=7217754",
+              "lines": [
+                122,
+                266
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  449,
+                  454
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_8/04&oldid=10787124"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/marius-poor/S147-book-08-chapter-05.json",
+            "blob": "f990e9feab21e0a091d847b15974f1e90257a55f",
+            "work": "hugo/miserables-3.json",
+            "book": 8,
+            "chapter": 5,
+            "rows": 15,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                314,
+                317
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_8/05&oldid=7217755",
+              "lines": [
+                122,
+                137
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  455,
+                  456
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_8/05&oldid=10787127"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -5165,16 +5310,11 @@
         "fantineCandidateAndStagedTextReachesEnd": true,
         "fantineCanonicalAlignmentComplete": false,
         "newCandidateCommits": [
-          "d3bcf7a36dcf18f0de53ff8061cf8fe023323bcc",
-          "161df104356a02b2d35f23b498b915f22a6761e4",
-          "718d4e7842af2f25aaf2cf9c8655c96b0158dba0",
-          "a060b06ad613ba2b02cc8163e60b0416dee997be",
-          "7950d333e6dca891adc93ef953ea1e9af04eef01",
-          "9aa83278d381b870f9e0116eae008624fca67bb7",
-          "e2972eedc330849aa0090567bfd4cf586b6ed00d",
-          "78df9eb2454b9b3f2ed901ff939da5c94ed713b2",
-          "1838130a97213047298d2b5e7a0dc157ed729fc4",
-          "3d9ccc19949fbca88596ff6d631864d5188b3198"
+          "72af52bb7111c6cf8284152f12637a9058be810f",
+          "613369cad3c12fc2e89069120c8eac0b589b2d45",
+          "13a405da333c7ec57a98355f17188c0ef97cc16a",
+          "1f5eff6f31e54b327e33ac19543b5b8ff3be96ec",
+          "ff2f5f5b98d89fbcb7d89987e0021ed3019eac08"
         ],
         "fantineCandidateRows": 1436,
         "cosetteCandidateRows": 2902,
@@ -5358,7 +5498,7 @@
         "cosetteWitnessChaptersRepresented": 76,
         "cosetteWitnessBooksRepresented": 8,
         "cosetteCanonicalAlignmentComplete": false,
-        "mariusCandidateRows": 1316,
+        "mariusCandidateRows": 1523,
         "mariusBookOneCandidateRows": 142,
         "mariusBookOneCandidateChapters": [
           1,
@@ -5379,7 +5519,7 @@
         "mariusBookOneCanonicalAlignmentComplete": false,
         "mariusCanonicalAlignmentComplete": false,
         "mariusWitnessBooksRepresented": 7,
-        "mariusWitnessChaptersRepresented": 54,
+        "mariusWitnessChaptersRepresented": 59,
         "mariusBookTwoCandidateRows": 61,
         "mariusBookTwoCandidateChapters": [
           1,
@@ -5451,7 +5591,17 @@
           4
         ],
         "mariusBookSevenCandidateChaptersComplete": 4,
-        "mariusBookSevenCanonicalAlignmentComplete": false
+        "mariusBookSevenCanonicalAlignmentComplete": false,
+        "mariusBookEightCandidateRows": 207,
+        "mariusBookEightCandidateChapters": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "mariusBookEightCandidateChaptersComplete": 5,
+        "mariusBookEightCanonicalAlignmentComplete": false
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
