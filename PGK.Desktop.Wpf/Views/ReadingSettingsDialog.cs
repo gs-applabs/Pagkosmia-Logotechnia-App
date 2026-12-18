@@ -18,7 +18,7 @@ internal sealed class ReadingSettingsDialog : Window
  static Slider Range(double min,double max,double step)=>new(){Minimum=min,Maximum=max,TickFrequency=step,IsSnapToTickEnabled=true,VerticalAlignment=VerticalAlignment.Center};
  internal ReadingSettingsDialog(Window owner,ReaderState state)
  {
-  Owner=owner;Title="Ρυθμίσεις ανάγνωσης";Width=480;SizeToContent=SizeToContent.Height;ResizeMode=ResizeMode.NoResize;WindowStartupLocation=WindowStartupLocation.CenterOwner;
+  Owner=owner;Title="Ρυθμίσεις ανάγνωσης";Width=480;MaxHeight=SystemParameters.WorkArea.Height;SizeToContent=SizeToContent.Height;ResizeMode=ResizeMode.NoResize;WindowStartupLocation=WindowStartupLocation.CenterOwner;
   SetResourceReference(BackgroundProperty,"Shell");SetResourceReference(ForegroundProperty,"Ink");
   font.ItemsSource=Fonts.Contains(state.Font)?Fonts:Fonts.Append(state.Font).ToArray();font.SelectedItem=state.Font;
   theme.ItemsSource=ThemePalette.All.Select(p=>p.Name).ToArray();theme.SelectedItem=ThemePalette.Named(state.Theme).Name;
@@ -30,14 +30,15 @@ internal sealed class ReadingSettingsDialog : Window
   {
    var row=new DockPanel{Margin=new Thickness(0,4,0,4)};var title=new TextBlock{Text=label,Width=110,VerticalAlignment=VerticalAlignment.Center};row.Children.Add(title);
    if(value!=null){var number=new TextBlock{Width=34,TextAlignment=TextAlignment.Right,VerticalAlignment=VerticalAlignment.Center,Text=value.Value.ToString("0")};DockPanel.SetDock(number,Dock.Right);row.Children.Add(number);value.ValueChanged+=(_,_)=>{number.Text=value.Value.ToString("0");Preview();};}
-   System.Windows.Automation.AutomationProperties.SetName(control,label);row.Children.Add(control);panel.Children.Add(row);
+   System.Windows.Automation.AutomationProperties.SetName(control,label);if(value!=null)System.Windows.Automation.AutomationProperties.SetHelpText(control,"Τιμή σε ανεξάρτητα από τη συσκευή pixel (DIP).");row.Children.Add(control);panel.Children.Add(row);
   }
   Row("Θέμα",theme);Row("Χρώμα χαρτιού",paper);Row("Γραμματοσειρά",font);Row("Μέγεθος",size,size);Row("Διάστιχο",line,line);Row("Περιθώριο",margin,margin);Row("Στοίχιση",alignment);Row("Συλλαβισμός",hyphenation);
-  previewFrame.Child=sample;panel.Children.Add(previewFrame);
+  previewFrame.Child=new ScrollViewer{Content=sample,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled};panel.Children.Add(previewFrame);
   var buttons=new StackPanel{Orientation=Orientation.Horizontal,HorizontalAlignment=HorizontalAlignment.Right};
   var cancel=new Button{IsCancel=true};var ok=new Button{IsDefault=true,Style=(Style)Application.Current.FindResource("PrimaryButton")};
   Views.App15IconMotion.SetButtonCaption(cancel,"Ακύρωση","Close","M5,5 L19,19 M19,5 L5,19","Ink");Views.App15IconMotion.SetButtonCaption(ok,"Εφαρμογή","Focus","M4,12 L9,17 L20,6","AccentInk");
-  ok.Click+=(_,_)=>DialogResult=true;buttons.Children.Add(cancel);buttons.Children.Add(ok);panel.Children.Add(buttons);Content=panel;
+  ok.Click+=(_,_)=>DialogResult=true;buttons.Children.Add(cancel);buttons.Children.Add(ok);buttons.Margin=new Thickness(18,0,18,14);
+  var layout=new DockPanel();DockPanel.SetDock(buttons,Dock.Bottom);layout.Children.Add(buttons);layout.Children.Add(new ScrollViewer{Content=panel,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled});Content=layout;
   font.SelectionChanged+=(_,_)=>Preview();theme.SelectionChanged+=(_,_)=>Preview();paper.SelectionChanged+=(_,_)=>Preview();alignment.SelectionChanged+=(_,_)=>Preview();hyphenation.Checked+=(_,_)=>Preview();hyphenation.Unchecked+=(_,_)=>Preview();Preview();
  }
  void Preview(){var palette=ThemePalette.Named(theme.SelectedItem as string??"Ιβουάρ");
