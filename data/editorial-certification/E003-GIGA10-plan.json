@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Part V book I chapters II–V, VIII–XI full witness drafts; I, VI–VII and XII partial; next XIII. Printed facsimiles, prior partial chapters, canonical alignment and production replay pending.",
+        "next": "Part V book I chapters XVII onward; previous partial witness chapters, printed facsimiles, canonical alignment and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 300,
+        "newSourceBasedTranslationCandidates": 483,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 11232,
+        "cumulativeSourceBasedTranslationCandidates": 11415,
         "candidateChapters": [
           1,
           2,
@@ -8296,6 +8296,122 @@
                 "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_5/Livre_1/12&oldid=11002007"
               }
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/jean-valjean/S161-book-01-chapter-13-partial.json",
+            "blob": "62b56fa72d919a73f5b115faeae1517b09c4b103",
+            "work": "hugo/miserables-5.json",
+            "book": 1,
+            "chapter": 13,
+            "rows": 16,
+            "chapterCoverage": "partial-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                72,
+                74
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_5/Livre_1/13&oldid=7218322",
+              "lines": [
+                122,
+                142
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  48,
+                  49
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_5/Livre_1/13&oldid=11002008"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/jean-valjean/S161-book-01-chapter-14-partial.json",
+            "blob": "a20acac02927b39895f4cb45837c9cf728b0837a",
+            "work": "hugo/miserables-5.json",
+            "book": 1,
+            "chapter": 14,
+            "rows": 27,
+            "chapterCoverage": "partial-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                75,
+                78
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_5/Livre_1/14&oldid=7218323",
+              "lines": [
+                122,
+                164
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  50,
+                  51
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_5/Livre_1/14&oldid=11002015"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/jean-valjean/S161-book-01-chapter-15.json",
+            "blob": "e10ade0dbfbbb1d598961c8ab24d65c021e038e8",
+            "work": "hugo/miserables-5.json",
+            "book": 1,
+            "chapter": 15,
+            "rows": 53,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                79,
+                84
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_5/Livre_1/15&oldid=7218332",
+              "lines": [
+                122,
+                200
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  52,
+                  54
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_5/Livre_1/15&oldid=11002017"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/jean-valjean/S161-book-01-chapter-16.json",
+            "blob": "0949dd146b0da38ce9b49cc50a609829a51f9802",
+            "work": "hugo/miserables-5.json",
+            "book": 1,
+            "chapter": 16,
+            "rows": 87,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                85,
+                97
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_5/Livre_1/16&oldid=7218329",
+              "lines": [
+                122,
+                250
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  55,
+                  61
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_5/Livre_1/16&oldid=11002019"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -8650,10 +8766,10 @@
         ],
         "mariusBookEightCandidateChaptersComplete": 22,
         "mariusBookEightCanonicalAlignmentComplete": false,
-        "newGreekWordCount": 9475,
+        "newGreekWordCount": 14072,
         "greekWordCountMethod": "Unicode letter/number word tokens containing Greek script; marked condensed rows and author footnotes excluded.",
         "greekWordTarget": 12001,
-        "greekWordTargetMet": false,
+        "greekWordTargetMet": true,
         "idylleCandidateRows": 3842,
         "idylleBookOneCandidateRows": 381,
         "idylleBookOneCandidateChapters": [
@@ -8732,7 +8848,7 @@
         ],
         "idylleBookSevenCandidateChaptersComplete": 4,
         "idylleBookSevenCanonicalAlignmentComplete": false,
-        "newAllLanguageWordCount": 9483,
+        "newAllLanguageWordCount": 14092,
         "idylleBookEightCandidateRows": 502,
         "idylleBookEightCandidateChapters": [
           1,
@@ -8832,8 +8948,8 @@
         ],
         "idylleBookFifteenCandidateChaptersComplete": 4,
         "idylleBookFifteenCanonicalAlignmentComplete": false,
-        "valjeanCandidateRows": 401,
-        "valjeanBookOneCandidateRows": 401,
+        "valjeanCandidateRows": 584,
+        "valjeanBookOneCandidateRows": 584,
         "valjeanBookOneCandidateChapters": [
           2,
           3,
@@ -8842,14 +8958,18 @@
           8,
           9,
           10,
-          11
+          11,
+          15,
+          16
         ],
-        "valjeanBookOneCandidateChaptersComplete": 8,
+        "valjeanBookOneCandidateChaptersComplete": 10,
         "valjeanBookOnePartialChapters": [
           1,
           6,
           7,
-          12
+          12,
+          13,
+          14
         ],
         "valjeanBookOneCanonicalAlignmentComplete": false,
         "valjeanCanonicalAlignmentComplete": false
