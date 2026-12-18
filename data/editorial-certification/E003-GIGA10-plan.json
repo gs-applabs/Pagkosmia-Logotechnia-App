@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Marius Books I–VIII, all 76 chapters represented by draft/staged text. VIII.XX lines 484–485 condensed, literal editorial review pending. Exhaustive alternate-witness collation of VIII.XX and printed facsimiles for variants pending. Canonical alignment and production replay pending. Proceed to part IV, book I, chapter I, with actual word-count reporting.",
+        "next": "Marius all 76 chapters represented by draft/staged text; VIII.XX lines 484–485 condensed, literal editorial review pending. Exhaustive alternate-witness collation of VIII.XX and printed facsimiles pending. Part IV book I chapters I–II represented; next chapter III Louis-Philippe. Canonical alignment and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 408,
+        "newSourceBasedTranslationCandidates": 486,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 6989,
+        "cumulativeSourceBasedTranslationCandidates": 7067,
         "candidateChapters": [
           1,
           2,
@@ -5759,6 +5759,64 @@
                 "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_8/22&oldid=15039388"
               }
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-history/S152-book-01-chapter-01.json",
+            "blob": "3a406274a394098487d5e2c94ee657b40200a308",
+            "work": "hugo/miserables-4.json",
+            "book": 1,
+            "chapter": 1,
+            "rows": 41,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                5,
+                13
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_01/01&oldid=7217879",
+              "lines": [
+                121,
+                169
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  5,
+                  9
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_1/01&oldid=10815142"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-history/S152-book-01-chapter-02.json",
+            "blob": "176c81597f137a4a978b12fc17d2e599417428ca",
+            "work": "hugo/miserables-4.json",
+            "book": 1,
+            "chapter": 2,
+            "rows": 37,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                14,
+                18
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_01/02&oldid=7217893",
+              "lines": [
+                122,
+                179
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  10,
+                  12
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_1/02&oldid=10815172"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -6113,10 +6171,21 @@
         ],
         "mariusBookEightCandidateChaptersComplete": 22,
         "mariusBookEightCanonicalAlignmentComplete": false,
-        "newGreekWordCount": 9924,
+        "newGreekWordCount": 13050,
         "greekWordCountMethod": "Unicode letter/number word tokens, internal hyphens/apostrophes retained",
         "greekWordTarget": 12001,
-        "greekWordTargetMet": false
+        "greekWordTargetMet": true,
+        "idylleCandidateRows": 78,
+        "idylleBookOneCandidateRows": 78,
+        "idylleBookOneCandidateChapters": [
+          1,
+          2
+        ],
+        "idylleBookOneCandidateChaptersComplete": 2,
+        "idylleBookOneCanonicalAlignmentComplete": false,
+        "idylleCanonicalAlignmentComplete": false,
+        "idylleWitnessChaptersRepresented": 2,
+        "idylleWitnessBooksRepresented": 0
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
