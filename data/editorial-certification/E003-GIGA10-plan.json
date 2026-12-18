@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Part IV book VI III still pending; book VII I–II staged; next VI.III then VII.III–IV. Prior partial chapters I.V and IV.II, Marius VIII.XX review, printed facsimiles, canonical alignment and production replay pending.",
+        "next": "Part IV book VI I full, II–III narrative drafts partial with condensed loci; book VII I–II full draft; next VII.III–IV. Prior partial chapters I.V and IV.II, Marius VIII.XX review, printed facsimiles, canonical alignment and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 506,
+        "newSourceBasedTranslationCandidates": 657,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 8684,
+        "cumulativeSourceBasedTranslationCandidates": 8835,
         "candidateChapters": [
           1,
           2,
@@ -6617,6 +6617,35 @@
                 "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_7/02&oldid=10823230"
               }
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/idylle-gavroche/S156-book-06-chapter-03-partial.json",
+            "blob": "a7888d2e81426ac62c50f306a8fd3ebb2627f365",
+            "work": "hugo/miserables-4.json",
+            "book": 6,
+            "chapter": 3,
+            "rows": 151,
+            "chapterCoverage": "partial-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                253,
+                272
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_4/Livre_06/03&oldid=7218030",
+              "lines": [
+                122,
+                346
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  144,
+                  156
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_4/Livre_6/03&oldid=10821061"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -6971,11 +7000,11 @@
         ],
         "mariusBookEightCandidateChaptersComplete": 22,
         "mariusBookEightCanonicalAlignmentComplete": false,
-        "newGreekWordCount": 13762,
-        "greekWordCountMethod": "Unicode letter/number word tokens, internal hyphens/apostrophes retained; six condensed VI.II rows and all author footnotes excluded; retained foreign linguistic examples counted as text tokens.",
+        "newGreekWordCount": 15871,
+        "greekWordCountMethod": "Unicode letter/number word tokens, internal hyphens/apostrophes retained; six condensed VI.II rows, explicitly condensed VI.III rows and all author footnotes excluded; retained foreign linguistic examples counted as text tokens.",
         "greekWordTarget": 12001,
         "greekWordTargetMet": true,
-        "idylleCandidateRows": 1695,
+        "idylleCandidateRows": 1846,
         "idylleBookOneCandidateRows": 381,
         "idylleBookOneCandidateChapters": [
           1,
@@ -7034,14 +7063,15 @@
         ],
         "idylleBookFiveCandidateChaptersComplete": 6,
         "idylleBookFiveCanonicalAlignmentComplete": false,
-        "idylleBookSixCandidateRows": 391,
+        "idylleBookSixCandidateRows": 542,
         "idylleBookSixCandidateChapters": [
           1
         ],
         "idylleBookSixCandidateChaptersComplete": 1,
         "idylleBookSixCanonicalAlignmentComplete": false,
         "idylleBookSixPartialChapters": [
-          2
+          2,
+          3
         ],
         "idylleBookSevenCandidateRows": 115,
         "idylleBookSevenCandidateChapters": [
