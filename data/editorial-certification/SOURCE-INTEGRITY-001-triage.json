@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "pass": "SOURCE-INTEGRITY-001",
+  "baseCommit": "b0ecb0630b655040e65d923a81919ff658fddb5e",
+  "screenRuns": [
+    50237550751,
+    50237819051
+  ],
+  "mechanicalScreen": {
+    "files": 1483,
+    "fields": 234839,
+    "currentFlags": 31,
+    "historyFlags": 1050,
+    "artifactId": 17200283426
+  },
+  "currentDisposition": [
+    {
+      "classification": "distinct-edit-anchors-same-block",
+      "count": 20,
+      "scope": "Eight femme recovery/review packets; compared both before/after anchors; preserve every operation."
+    },
+    {
+      "classification": "chained-editorial-revision",
+      "count": 9,
+      "scope": "data/recovered-history/barre/editorial-changes.json",
+      "evidence": "Earlier after exactly equals later before for all nine."
+    },
+    {
+      "classification": "metadata-not-translation-row",
+      "count": 2,
+      "scope": "Correction record and packet annotation for marius-I-XI-p004; Greek row exists."
+    }
+  ],
+  "history": {
+    "path": "history/work-history/consolidated-history.json",
+    "flags": 1050,
+    "status": "pending-full-run-reclassification",
+    "qualification": "Large historical file not fully accessible through direct connector read; CI can read the entire file. Do not equate repeated IDs across works with lost text."
+  },
+  "sourceCollationComplete": false,
+  "canonicalCoverageVerified": false,
+  "productionIntegrated": false
+}

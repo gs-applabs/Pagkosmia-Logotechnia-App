@@ -34,6 +34,16 @@ class IntegrityTest(unittest.TestCase):
             self.assertFalse(out["editorialCertification"])
             self.assertFalse(out["sourceCollationComplete"])
 
+    def test_edit_anchors_and_history_are_not_source_duplicates(self):
+        rows=[{"work":"a","id":"same","before":"a","after":"b"},
+              {"work":"b","id":"same","before":"x","after":"y"},
+              {"work":"a","id":"same","before":"b","after":"c"}]
+        doc={"changes":rows,"edits":[{"id":"x","before":"one","after":"first"},{"id":"x","before":"two","after":"second"}],
+             "sourceIntegrityReviews":[{"witnessId":"x","classification":"translation-error"}]}
+        result=analyze(json.dumps(doc).encode(),"x.json","test")
+        self.assertEqual(result["flags"],[])
+        self.assertEqual(result["classifiedRepeated"],{"different-work-same-local-id":1,"chained-editorial-revision":1,"distinct-edit-anchors-same-block":1})
+
     def test_bad_json(self):
         self.assertEqual(analyze(b"{","x","test")["flags"][0]["kind"],"invalid-json-or-encoding")
 

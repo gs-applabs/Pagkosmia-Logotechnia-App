@@ -30,7 +30,7 @@ def identifier(row):
     return next((str(row[k]) for k in ID_KEYS if row.get(k) is not None), None)
 
 def analyze(raw, name, scope):
-    result = {"path":name,"scope":scope,"sha256":digest(raw),"fields":0,"rowObjects":0,"flags":[]}
+    result = {"path":name,"scope":scope,"sha256":digest(raw),"fields":0,"rowObjects":0,"flags":[],"classifiedRepeated":{}}
     def flag(pointer, row, field, kind, value=None, severity="review"):
         r = {"pointer":pointer,"id":identifier(row),"field":field,"kind":kind,"severity":severity}
         if isinstance(value,str):
@@ -44,16 +44,30 @@ def analyze(raw, name, scope):
 
     def walk(obj, pointer="", row_context=False):
         if isinstance(obj,list):
-            seen=set()
+            seen={}
             previous={}
             for i,item in enumerate(obj):
                 p=f"{pointer}/{i}"
                 if isinstance(item,dict):
                     ident=identifier(item)
-                    if ident is not None and ident in seen:
-                        flag(p,item,None,"repeated-id-in-array",severity="review")
                     if ident is not None:
-                        seen.add(ident)
+                        peers=seen.setdefault(ident,[])
+                        if peers:
+                            work=item.get("work") or item.get("workPath")
+                            same=[q for q in peers if not work or not (q.get("work") or q.get("workPath")) or (q.get("work") or q.get("workPath"))==work]
+                            classification=None
+                            if not same:
+                                classification="different-work-same-local-id"
+                            elif pointer.endswith("/edits") and all(isinstance(q.get("before"),str) and q["before"] and isinstance(item.get("before"),str) and item["before"] and isinstance(q.get("after"),str) and isinstance(item.get("after"),str) and q["before"] not in item["before"] and item["before"] not in q["before"] for q in same):
+                                classification="distinct-edit-anchors-same-block"
+                            elif isinstance(item.get("before"),str) and item["before"] and any(q.get("after")==item["before"] for q in same):
+                                classification="chained-editorial-revision"
+                            if classification:
+                                counts=result["classifiedRepeated"]
+                                counts[classification]=counts.get(classification,0)+1
+                            else:
+                                flag(p,item,None,"repeated-id-in-array",severity="review")
+                        peers.append(item)
                     for key in LANG | {"source","original","sourceText","originalText"}:
                         value=item.get(key)
                         if isinstance(value,str) and not URL.match(value):
@@ -90,7 +104,7 @@ def analyze(raw, name, scope):
                     flag(p,obj,key,"empty-source-field",value)
             elif isinstance(value,(list,dict)):
                 walk(value,p,key in {"rows","blocks","changes","sections","edits","corrections","entries","paragraphs"})
-        if obj.get("witnessId") and not isinstance(obj.get("el"),str):
+        if obj.get("witnessId") and obj.get("sourceLine") is not None and not isinstance(obj.get("el"),str):
             flag(pointer,obj,"el","missing-translation-candidate",severity="error")
     walk(root)
     return result
@@ -123,7 +137,10 @@ def scan(repo, corpus=None):
     for scope in ("repository-current","repository-history","supplied-corpus"):
         rr=[r for r in results if r["scope"]==scope]
         kinds=collections.Counter(f["kind"] for r in rr for f in r["flags"])
-        counts[scope]={"files":len(rr),"filesWithText":sum(r["fields"]>0 for r in rr),"fields":sum(r["fields"] for r in rr),"rowObjects":sum(r["rowObjects"] for r in rr),"flaggedFiles":sum(bool(r["flags"]) for r in rr),"flags":sum(kinds.values()),"byKind":dict(sorted(kinds.items()))}
+        classified=collections.Counter()
+        for item in rr:
+            classified.update(item.get("classifiedRepeated",{}))
+        counts[scope]={"files":len(rr),"filesWithText":sum(r["fields"]>0 for r in rr),"fields":sum(r["fields"] for r in rr),"rowObjects":sum(r["rowObjects"] for r in rr),"flaggedFiles":sum(bool(r["flags"]) for r in rr),"flags":sum(kinds.values()),"byKind":dict(sorted(kinds.items())),"classifiedRepeated":dict(sorted(classified.items()))}
     return {"schemaVersion":1,"scope":"mechanical-triage-only","counts":counts,"corpusSupplied":corpus is not None,"canonicalCoverageVerified":False,"sourceCollationComplete":False,"editorialCertification":False,"productionIntegrated":False,"files":results}
 
 def main():
