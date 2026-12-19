@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S166",
+        "id": "HUGO-S167",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Part V book VIII chapter II; Book VII narrative covered with one complete and one partial witness draft. Prior partial chapters, printed facsimiles, canonical alignment and production replay pending.",
+        "next": "Part V book IX chapter I; Book VIII four complete witness drafts. Prior partial chapters, printed facsimiles, canonical alignment and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 409,
+        "newSourceBasedTranslationCandidates": 99,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 13331,
+        "cumulativeSourceBasedTranslationCandidates": 13430,
         "candidateChapters": [
           1,
           2,
@@ -9630,6 +9630,93 @@
                 "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_5/Livre_8/01&oldid=11016649"
               }
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/jean-valjean/S167-book-08-chapter-02.json",
+            "blob": "ae7b49c8db7b8b59705de4add1599c674d946b83",
+            "work": "hugo/miserables-5.json",
+            "book": 8,
+            "chapter": 2,
+            "rows": 20,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                433,
+                436
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_5/Livre_8/02&oldid=7219168",
+              "lines": [
+                122,
+                145
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  250,
+                  252
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_5/Livre_8/02&oldid=11016652"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/jean-valjean/S167-book-08-chapter-03.json",
+            "blob": "d1582dbdcb236152d3c8a449ac3f31a61fff44a7",
+            "work": "hugo/miserables-5.json",
+            "book": 8,
+            "chapter": 3,
+            "rows": 69,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                437,
+                444
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_5/Livre_8/03&oldid=7219169",
+              "lines": [
+                123,
+                237
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  253,
+                  257
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_5/Livre_8/03&oldid=11016660"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/jean-valjean/S167-book-08-chapter-04.json",
+            "blob": "c15067cfad14ad7965143dbbda85d48ad4dbc6fb",
+            "work": "hugo/miserables-5.json",
+            "book": 8,
+            "chapter": 4,
+            "rows": 10,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                445,
+                447
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_5/Livre_8/04&oldid=7219170",
+              "lines": [
+                121,
+                130
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  258,
+                  260
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_5/Livre_8/04&oldid=11016663"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -9984,10 +10071,10 @@
         ],
         "mariusBookEightCandidateChaptersComplete": 22,
         "mariusBookEightCanonicalAlignmentComplete": false,
-        "newGreekWordCount": 13083,
+        "newGreekWordCount": 3052,
         "greekWordCountMethod": "Unicode letter/number word tokens containing Greek script; marked condensed rows and author footnotes excluded.",
         "greekWordTarget": 12001,
-        "greekWordTargetMet": true,
+        "greekWordTargetMet": false,
         "idylleCandidateRows": 3842,
         "idylleBookOneCandidateRows": 381,
         "idylleBookOneCandidateChapters": [
@@ -10066,7 +10153,7 @@
         ],
         "idylleBookSevenCandidateChaptersComplete": 4,
         "idylleBookSevenCanonicalAlignmentComplete": false,
-        "newAllLanguageWordCount": 13084,
+        "newAllLanguageWordCount": 3053,
         "idylleBookEightCandidateRows": 502,
         "idylleBookEightCandidateChapters": [
           1,
@@ -10150,10 +10237,10 @@
           4
         ],
         "previousProductionPass": {
-          "id": "HUGO-S165",
-          "commit": "eaf20f3540b1b723df881aab3cf6cb4be61bde7b",
-          "greekWords": 13685,
-          "rows": 397,
+          "id": "HUGO-S166",
+          "commit": "69af9a8feec52624b5a57d36e07c65693f94b383",
+          "greekWords": 13083,
+          "rows": 409,
           "target": 12001,
           "targetMet": true
         },
@@ -10166,7 +10253,7 @@
         ],
         "idylleBookFifteenCandidateChaptersComplete": 4,
         "idylleBookFifteenCanonicalAlignmentComplete": false,
-        "valjeanCandidateRows": 2500,
+        "valjeanCandidateRows": 2599,
         "valjeanBookOneCandidateRows": 915,
         "valjeanBookOneCandidateChapters": [
           2,
@@ -10283,13 +10370,18 @@
         "valjeanBookSevenCanonicalAlignmentComplete": false,
         "valjeanBookSevenWitnessChapterTotal": 2,
         "valjeanBookSevenNarrativeChaptersRepresented": 2,
-        "valjeanBookEightCandidateRows": 81,
+        "valjeanBookEightCandidateRows": 180,
         "valjeanBookEightCandidateChapters": [
-          1
+          1,
+          2,
+          3,
+          4
         ],
-        "valjeanBookEightCandidateChaptersComplete": 1,
+        "valjeanBookEightCandidateChaptersComplete": 4,
         "valjeanBookEightPartialChapters": [],
-        "valjeanBookEightCanonicalAlignmentComplete": false
+        "valjeanBookEightCanonicalAlignmentComplete": false,
+        "valjeanBookEightWitnessChapterTotal": 4,
+        "valjeanBookEightNarrativeChaptersRepresented": 4
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
