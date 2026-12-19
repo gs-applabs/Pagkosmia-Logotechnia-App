@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "pass": "S182",
+  "baselineCommit": "2007727413fb34a772868ef405ddc49873215e91",
+  "baseArchiveSha256": "8509810e294309bc4eac07d5f34b7186a0c94de0b5e575531b87ea7e252bafcf",
+  "candidateArchiveSha256": "6c832cbeccb2fc352e11598ed8cea423f0220170423c3db92f1e2ce257aacd2f",
+  "candidateBytes": 25696966,
+  "localPatchSha256": "5c90f55bf9374d02abd1b45ad3d01e26b580001ec740b7531fc3fe299deb301b",
+  "localFullAuditSha256": "2e99e1ebdea98e5d7f2db51236c0f91c57ff2d37a8b11c68358e304e833c42ad",
+  "semanticRepairs": {
+    "path": "data/editorial-staging/hugo/S182-local-source-repairs.tsv",
+    "blob": "59848ecbf8344d44ad73d844e5739acd1145c6f2",
+    "count": 43,
+    "qualification": "Manually produced from French actually stored in the verified R376 ZIP. Exact archive SHA is the precondition; for later bases use the separate row-level hash-bound local patch. Do not apply without reviewing overlaps with historical staging."
+  },
+  "typography": {
+    "count": 311,
+    "algorithm": "In Hugo Greek strings with exactly two ASCII double quotes, remove only ASCII spaces inside the pair when interior contains Greek characters and no newline. Preserve all characters outside the pair. Skip the 43 explicit replacement IDs."
+  },
+  "actualCounts": {
+    "books": 117,
+    "source": 128919,
+    "aligned": 128919,
+    "greek": 139169,
+    "greekWordsScreened": 4017471,
+    "changedBooks": 12,
+    "flaggedUniqueRows": 92,
+    "flaggedRepaired": 43,
+    "remainingFlags": 49
+  },
+  "flagCounts": {
+    "unexpected_music_symbol": 31,
+    "possible_generated_garble": 7,
+    "short_translation_ratio": 19,
+    "long_translation_ratio": 1,
+    "long_non_greek": 41,
+    "long_identical": 41
+  },
+  "sourceFieldsUnchanged": true,
+  "readbackVerified": true,
+  "canonicalCredit": 0,
+  "newTranslationCoverageRows": 0,
+  "externalWitnessCollation": false,
+  "productionIntegrated": false,
+  "qualification": "Full corpus offline technical and anomaly screening; 43 source-based targeted repairs and 311 typographical whitespace corrections in a separate locally verified candidate ZIP. No claim of full semantic review; prior witness assertions remain provisional until independent source evidence is available. The previously staged 1606 Fantine proposals and 47 Barre conflicts are not applied by this pass."
+}

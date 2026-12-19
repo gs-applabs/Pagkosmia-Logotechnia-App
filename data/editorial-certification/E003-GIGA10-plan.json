@@ -301,9 +301,9 @@
     "requirements": "Confirm source editions and scope; independently verify Greek-only material and excerpt/record status. No certification on counts alone. Final global check includes prior reviewed 813 and all prior pins."
   },
   "blockers": [
-    "Text-only R376 output is not yet a full-data or installed application corpus.",
-    "The 687 Barre changes are verified in the uploaded candidate, not yet integrated into the installer build path. Preserve 47 conflicts for manual review.",
-    "Hugo staging remains pending application and independent textual review; previous external witness claims are not independently certified."
+    "Text-only R376 and S182 review candidate are not installed application corpora.",
+    "Historical Fantine and other Hugo staging must be aligned with the actual base and independently collated before promoting prior witness claims.",
+    "47 Barre conflicts, rights review, artwork and real installer acceptance remain open."
   ],
   "throughput": {
     "meanTargetRowsPerPass": 12181.7,
@@ -718,7 +718,7 @@
       "recordedSteps": null,
       "logs": "404 BlobNotFound"
     },
-    "blocker": "R376 text corpus verified. Full-data replay/build integration, 47 Barre conflicts, remaining editorial staging, artwork, rights review and installer acceptance pending.",
+    "blocker": "Verified local text candidate exists with new S182 targeted repairs; historical overlay reconciliation, 47 Barre conflicts, full-data rights/artwork/build/installation gates remain outstanding.",
     "publicMainReconciliation": {
       "asOf": "2026-12-15",
       "sourceCommit": "c52f99a9d4bba4966a64e124aab96869c2e588ce",
@@ -1164,7 +1164,7 @@
     "asOf": "2026-12-17",
     "status": "direct-historical-read-path-active",
     "priority": "Continue work-level bilingual review from persistent readable source and Greek packets. Never restart full R260 transfer as a prerequisite to historical editorial work.",
-    "batchTarget": 1500,
+    "batchTarget": 3000,
     "execution": "Group adjacent passages by work and chapter; prefetch paired source and Greek rows in batches; retain stable IDs and original hashes; record actual reviewed counts only; reconcile once per batch; defer independent certification and production replay to separate gates. User target >12000 new Greek words per pass; retain row target independently. Count actual new words only; do not pad, duplicate or use existing drafts as new production. Record shortfalls explicitly.",
     "nextSource": "Select next unreviewed paired rows from verified historical workbooks or Hugo source staging after checking latest repository state. Do not treat 1500 rows as entire Fantine without checking work coverage.",
     "canonicalRemainingRows": 118564,
@@ -11094,7 +11094,25 @@
         "No blanket assertion that every conversation or archive has been retrieved; unknown ranges remain unverified."
       ]
     },
-    "wordTargetPerPass": 12001
+    "wordTargetPerPass": 20000,
+    "offlineScreeningTarget": 10000,
+    "offlineMode": {
+      "status": "verified-local-R376-preferred",
+      "rule": "Read original/Greek text from verified local corpus in large sequential batches. Network only for genuinely damaged, missing or uncertain source passages, and separate repository synchronization. Never count automated screening as editorial certification. Targets are aspirations, not guaranteed throughput.",
+      "targetRows": 3000,
+      "targetReviewedGreekWords": 20000,
+      "targetScreenedRows": 10000
+    },
+    "latestOfflinePass": {
+      "path": "data/editorial-certification/S182-offline-corpus-audit.json",
+      "blob": "7dbf3c474710b00f1d88447c5c92d0bd5810d399",
+      "pass": "S182",
+      "actualScreenedRows": 128919,
+      "semanticRepairs": 43,
+      "typographicRepairs": 311,
+      "canonicalCredit": 0,
+      "productionIntegrated": false
+    }
   },
   "sourceIntegrity": {
     "policy": "docs/SOURCE-INTEGRITY-EL.md",
