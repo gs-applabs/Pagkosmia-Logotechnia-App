@@ -20,7 +20,19 @@
     "allPinnedTextHashesVerified": true,
     "allBookCountsAndIdsVerified": true,
     "recoverySourceRows": 10355,
-    "canonicalReplayExecuted": false
+    "canonicalReplayExecuted": false,
+    "actualAdmission": {
+      "path": "data/editorial-certification/HUGO-S180-R260-admission.json",
+      "blob": "a57f1c7655db787f6041fa662c06b2d20bbcbe07",
+      "pass": "HUGO-S180-R260-ADMISSION",
+      "actualArchiveVerified": true,
+      "actualTextMembers": 129,
+      "actualBooks": 117,
+      "actualAlignedGreekBlocks": 118564,
+      "actualMissingAlignedBlocks": 10355,
+      "historicalFantineRowsMatched": 1606,
+      "canonicalReplayExecuted": false
+    }
   },
   "passes": [
     {
@@ -288,8 +300,8 @@
     "requirements": "Confirm source editions and scope; independently verify Greek-only material and excerpt/record status. No certification on counts alone. Final global check includes prior reviewed 813 and all prior pins."
   },
   "blockers": [
-    "Latest GitHub Actions failures unresolved; independent offline text verification is not application certification.",
-    "All missing bilingual rows recovered in private Git snapshot. Full canonical replay against the actual R260 ZIP remains unexecuted; preserve all existing Greek and metadata, and do not mark application or philological certification complete."
+    "Actual R260 text ZIP and 129 members verified; repository checkout unavailable in current analysis runtime, so exact R376 replay remains unexecuted.",
+    "Full literary and real installed corpus certification remain pending; S179 CI jobs succeeded, but fixture/build success does not prove production corpus."
   ],
   "throughput": {
     "meanTargetRowsPerPass": 12181.7,
@@ -514,6 +526,18 @@
       "annotationRead": "endpoint unavailable",
       "canonicalCreditedRows": 0,
       "qualification": "Text-only route implemented, input hash selection tested in isolation. No actual archive bytes or CI diagnostics received; no translation work credited."
+    },
+    "actualAdmission": {
+      "path": "data/editorial-certification/HUGO-S180-R260-admission.json",
+      "blob": "a57f1c7655db787f6041fa662c06b2d20bbcbe07",
+      "pass": "HUGO-S180-R260-ADMISSION",
+      "actualArchiveVerified": true,
+      "actualTextMembers": 129,
+      "actualBooks": 117,
+      "actualAlignedGreekBlocks": 118564,
+      "actualMissingAlignedBlocks": 10355,
+      "historicalFantineRowsMatched": 1606,
+      "canonicalReplayExecuted": false
     }
   },
   "basePhasePreflight": {
@@ -629,7 +653,7 @@
     "scope": "PGK only; not HELLENIKA. Draft text coverage, editorial review, runtime integration and certification are separate and must not be averaged into a single global completion figure.",
     "sourceBlocks": 128919,
     "baseAlignedGreekBlocks": 118564,
-    "baseEvidence": "R260 historical verifiedBase; raw archive not available in this session",
+    "baseEvidence": "Actual R260 uploaded ZIP verified byte-for-byte; see HUGO-S180-R260-admission.json",
     "recoveredAlignedGreekBlocks": 10355,
     "recoveredReadback": {
       "commit": "10ec1daa0b06fc3b08f506763b4a720937b7fa04",
@@ -676,7 +700,7 @@
       "recordedSteps": null,
       "logs": "404 BlobNotFound"
     },
-    "blocker": "Pinned release assets exist, but no raw archive available in runtime; direct download DNS failed, project/library search returned no matching file. No replay or new certification. Do not retranslate existing material.",
+    "blocker": "R260 text admission resolved in current session. Full repository checkout not accessible in local analysis runtime (GitHub DNS failure); execute official R376 replay with verified archive and matching checkout. Publication, full artwork and installer verification remain separate.",
     "publicMainReconciliation": {
       "asOf": "2026-12-15",
       "sourceCommit": "c52f99a9d4bba4966a64e124aab96869c2e588ce",
@@ -1152,7 +1176,21 @@
       "execution": "failure-before-steps",
       "cacheBranchVerified": false,
       "fullArchiveTransferred": false,
-      "qualification": "The durable private cache workflow is committed, not a successful transfer. Do not retry the same unavailable raw transfer every session. Continue from directly readable archived sources and only recheck cache when evidence changes."
+      "qualification": "Exact R260 text ZIP and manifest verified in local runtime; public Git checkout not available in runtime. Next run official replay from local checkout; prior private-cache failures are historical.",
+      "currentStatus": "user-supplied-original-archive-verified-in-session",
+      "actualAdmission": {
+        "path": "data/editorial-certification/HUGO-S180-R260-admission.json",
+        "blob": "a57f1c7655db787f6041fa662c06b2d20bbcbe07",
+        "pass": "HUGO-S180-R260-ADMISSION",
+        "actualArchiveVerified": true,
+        "actualTextMembers": 129,
+        "actualBooks": 117,
+        "actualAlignedGreekBlocks": 118564,
+        "actualMissingAlignedBlocks": 10355,
+        "historicalFantineRowsMatched": 1606,
+        "canonicalReplayExecuted": false
+      },
+      "fullTextArchiveTransferred": true
     },
     "femme": {
       "work": "lupin/femme.json",
@@ -1576,7 +1614,7 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Fantine III.1, III.7–9 and IV: compare actual historical bilingual rows to digital witnesses, then resolve candidate chapters and missing passages. Prepare production replay only with exact R260 inputs.",
+        "next": "Execute official R260-to-R376 replay on exact archive; reconcile the 1606 hash-verified Fantine historical rows, preserve newer corrections as candidates, then align remaining Hugo drafts. No duplicate translation of already present canonical text.",
         "previousRegistryPass": "HUGO-S121",
         "newSourceBasedTranslationCandidates": 0,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
@@ -10970,7 +11008,19 @@
             },
             "changedRows": 5
           }
-        ]
+        ],
+        "r260Admission": {
+          "path": "data/editorial-certification/HUGO-S180-R260-admission.json",
+          "blob": "a57f1c7655db787f6041fa662c06b2d20bbcbe07",
+          "pass": "HUGO-S180-R260-ADMISSION",
+          "actualArchiveVerified": true,
+          "actualTextMembers": 129,
+          "actualBooks": 117,
+          "actualAlignedGreekBlocks": 118564,
+          "actualMissingAlignedBlocks": 10355,
+          "historicalFantineRowsMatched": 1606,
+          "canonicalReplayExecuted": false
+        }
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
