@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Part V book IV (Javert déraillé); book III all 12 chapters represented, ten full drafts and two partial. Printed facsimiles, prior partial chapters, canonical alignment and production replay pending.",
+        "next": "Part V book V chapter I; Book IV single section represented as partial draft. Prior partial chapters, printed facsimiles, canonical alignment and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 220,
+        "newSourceBasedTranslationCandidates": 332,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 12291,
+        "cumulativeSourceBasedTranslationCandidates": 12403,
         "candidateChapters": [
           1,
           2,
@@ -9166,6 +9166,35 @@
                 "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_5/Livre_3/12&oldid=11008112"
               }
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/jean-valjean/S164-book-04-chapter-01-partial.json",
+            "blob": "21b25f075eb6dc4445f6e98fa1a18667f66187c1",
+            "work": "hugo/miserables-5.json",
+            "book": 4,
+            "chapter": 1,
+            "rows": 112,
+            "chapterCoverage": "partial-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                267,
+                286
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_5/Livre_4&oldid=7218391",
+              "lines": [
+                127,
+                277
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  155,
+                  166
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_5/Livre_4&oldid=11008537"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -9520,7 +9549,7 @@
         ],
         "mariusBookEightCandidateChaptersComplete": 22,
         "mariusBookEightCanonicalAlignmentComplete": false,
-        "newGreekWordCount": 5869,
+        "newGreekWordCount": 9890,
         "greekWordCountMethod": "Unicode letter/number word tokens containing Greek script; marked condensed rows and author footnotes excluded.",
         "greekWordTarget": 12001,
         "greekWordTargetMet": false,
@@ -9602,7 +9631,7 @@
         ],
         "idylleBookSevenCandidateChaptersComplete": 4,
         "idylleBookSevenCanonicalAlignmentComplete": false,
-        "newAllLanguageWordCount": 5869,
+        "newAllLanguageWordCount": 9892,
         "idylleBookEightCandidateRows": 502,
         "idylleBookEightCandidateChapters": [
           1,
@@ -9702,7 +9731,7 @@
         ],
         "idylleBookFifteenCandidateChaptersComplete": 4,
         "idylleBookFifteenCanonicalAlignmentComplete": false,
-        "valjeanCandidateRows": 1460,
+        "valjeanCandidateRows": 1572,
         "valjeanBookOneCandidateRows": 915,
         "valjeanBookOneCandidateChapters": [
           2,
@@ -9770,7 +9799,15 @@
         ],
         "valjeanBookThreeCanonicalAlignmentComplete": false,
         "valjeanBookThreeWitnessChapterTotal": 12,
-        "valjeanBookThreeNarrativeChaptersRepresented": 12
+        "valjeanBookThreeNarrativeChaptersRepresented": 12,
+        "valjeanBookFourCandidateRows": 112,
+        "valjeanBookFourCandidateChapters": [],
+        "valjeanBookFourPartialChapters": [
+          1
+        ],
+        "valjeanBookFourCandidateChaptersComplete": 0,
+        "valjeanBookFourWitnessChapterTotal": 1,
+        "valjeanBookFourCanonicalAlignmentComplete": false
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
