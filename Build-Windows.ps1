@@ -123,9 +123,32 @@ try {
     & $InnoSetup "/DPayloadDir=$publish" "/O$qaFolder" /DFixture "$root\installer\PGK.iss" | Out-Null
     CheckExit 'QA setup compilation failed'
     $target = Join-Path $stage 'installed'
+    $repairKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\PGK.WPF.InstallQA_is1'
+    if (Test-Path -LiteralPath $repairKey) { throw 'Existing QA registration: refuse to modify unrelated installation' }
     Run-Gate "$qaFolder\PGK-CI-Setup.exe" 'silent install' @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', ('/DIR="' + $target + '"'))
     try {
         if ((Get-FileHash "$target\PGK.Desktop.Wpf.exe").Hash -ne (Get-FileHash $app).Hash) { throw 'Installed file mismatch' }
+        # Damage only the isolated temporary QA installation, never a production library.
+        $repairExe=Join-Path $target 'PGK.Desktop.Wpf.exe'
+        $repairDll=Join-Path $target 'Opsis.UI.Wpf.dll'
+        $marker=Join-Path $target 'unmanaged-repair-fixture.txt'
+        [IO.File]::WriteAllText($marker,'synthetic unmanaged fixture')
+        $markerHash=(Get-FileHash -LiteralPath $marker -Algorithm SHA256).Hash
+        [IO.File]::AppendAllText($repairExe,'R41 disposable corruption')
+        Remove-Item -LiteralPath $repairDll
+        if ((Get-FileHash -LiteralPath $repairExe).Hash -eq (Get-FileHash -LiteralPath $app).Hash -or (Test-Path $repairDll)) { throw 'Repair damage fixture failed' }
+        foreach ($phase in @('repair','repair-repeat')) {
+            Run-Gate "$qaFolder\PGK-CI-Setup.exe" $phase @('/REPAIR','/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART')
+            foreach ($owned in (Get-ChildItem -LiteralPath $publish -Recurse -File)) {
+                $relative=$owned.FullName.Substring($publish.Length).TrimStart('\')
+                $installed=Join-Path $target $relative
+                if (!(Test-Path -LiteralPath $installed -PathType Leaf) -or (Get-FileHash -LiteralPath $installed -Algorithm SHA256).Hash -ne (Get-FileHash -LiteralPath $owned.FullName -Algorithm SHA256).Hash) { throw "$phase payload mismatch: $relative" }
+            }
+            if ((Get-FileHash -LiteralPath $marker).Hash -ne $markerHash) { throw "$phase changed unmanaged fixture" }
+            $registered=Get-ItemProperty -LiteralPath $repairKey
+            if ($registered.InstallLocation.TrimEnd('\') -ne $target.TrimEnd('\')) { throw "$phase changed registered location" }
+        }
+        Write-Host 'PASS same-version repair and repeat: exact published payload and unmanaged fixture'
         if (!$Fixture) {
             Invoke-Py 'tools\verify_application_corpus.py' (Join-Path $target 'Corpus')
             if ($TriangleEditorial) { Invoke-Py 'tools\integrate_triangle_editorial.py' (Join-Path $target 'Corpus') --verify-only }
