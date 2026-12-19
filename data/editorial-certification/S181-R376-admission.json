@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "pass": "S181-R376-ADMISSION",
+  "baselineCommit": "e11b7d52da305dbebc16988291cd6f9b066a7ffc",
+  "archive": {
+    "name": "PGK-R376-translations.zip",
+    "bytes": 25561164,
+    "sha256": "8509810e294309bc4eac07d5f34b7186a0c94de0b5e575531b87ea7e252bafcf",
+    "revision": "R376",
+    "zipMembers": 131,
+    "textMembersVerified": 129,
+    "crcVerified": true
+  },
+  "base": {
+    "archiveSha256": "95f8c9ba1c6e2c15f86b70544c8aba87c29ce949454ee4f07974f50ef10f12f7",
+    "pinnedTextMembersVerified": 129
+  },
+  "report": {
+    "name": "editorial-replay-report.json",
+    "sha256": "c4eea8b6810e3e1f8b81e6059e221b605bc018a0fd4f898ff408bbf8d52535f8",
+    "reportedRecoveryRowsVerified": 10355,
+    "historicalDecisions": {
+      "already-current": 1166,
+      "historical-review-conflict": 47,
+      "safe-staged-change": 687
+    },
+    "historicalScope": {
+      "ledgerUniqueIds": 229,
+      "candidateUniqueIds": 1731,
+      "overlappingIds": 60,
+      "uniqueIds": 1900
+    },
+    "archiveKind": "text"
+  },
+  "independentReadback": {
+    "originalBlocks": 128919,
+    "alignedGreekBlocks": 128919,
+    "greekBlocks": 139169,
+    "books": 117,
+    "catalogueEntries": 120,
+    "bookHashesVerified": true,
+    "perBookCountsVerified": true,
+    "noDuplicateBookIds": true,
+    "allNonGreekBlockFieldsUnchanged": true,
+    "filledPreviouslyBlankGreekRows": 10355,
+    "changedBooks": {
+      "lupin/813.json": {
+        "filled": 5758,
+        "edited": 0
+      },
+      "lupin/triangle.json": {
+        "filled": 582,
+        "edited": 0
+      },
+      "lupin/dents.json": {
+        "filled": 4015,
+        "edited": 0
+      },
+      "lupin/barre.json": {
+        "filled": 0,
+        "edited": 687
+      }
+    },
+    "exactBarreSafeDecisionIdSetMatches": true,
+    "decisionIdsUnique": 1900,
+    "changedMembers": {
+      "lupin/813.json": {
+        "R260": "4489036c80d592f3c60e5adf3bd93c298629618d19d0763808f9840bce85c476",
+        "R376": "ed89d9dfea388faef74957b9cacaf8da6dc80e9bbfc3f912ecc4c09036db9716"
+      },
+      "lupin/barre.json": {
+        "R260": "8045344e8d01cd4911017015610406f6b4af0f299752f835e3e86d0cd62f14ea",
+        "R376": "5f5a6019fe15e255583eb5b4ab8fd8c8703d40f5ac92a97691b4bd7c6cb4c803"
+      },
+      "lupin/catalogue.json": {
+        "R260": "3d2b7614d26dff65a53269ae56de6e4de249f4c54eb688dac119f55e951398ef",
+        "R376": "48f1073776fcca73a6d5c9e91e4dc33a636af35b3b30b240af5bf696d5487b2f"
+      },
+      "lupin/dents.json": {
+        "R260": "d3d5bb0deed9c2711ac6ba62957b530c803653f12871cee7476419935f05ebab",
+        "R376": "13e83351e6717103f8d814156ebb12f9c3cf6f706ccb04cca01f3bfca5ceec86"
+      },
+      "lupin/triangle.json": {
+        "R260": "620163db8f01d1e8f50a2c63ef6a51866a746de3e41fc604ec70510e1379d01a",
+        "R376": "3992cc0130a5cef9415c40efdfc243e19fb00ec7e034001d6a637c7445e35cf1"
+      },
+      "wpf-index.json": {
+        "R260": "fe2e9db153ae4f07267fd3542167983d2579d5bcd397ec97aeb2ee47e4c163dc",
+        "R376": "850373b4e9fff7840ca2ebca260e97370afff6a9aef969d736b5af72d965d1bf"
+      },
+      "wpf-inventory.json": {
+        "R260": "35409c37d242ac6369182b64342260622ed9a1ae302c4166b297a622325ffb72",
+        "R376": "d8ac14f1951082844999c78d85bca8bc588b3e4d3a65c26dbd330bebe66eb5f0"
+      }
+    }
+  },
+  "qualification": "Actual uploaded text-only archive verified independently against original R260 and its pinned member hashes. User local replay report records exact recovery verification; this session independently checked coverage, source identity, changed rows, and hashes, not the contents of all 116 Git patches. 687 Barre changes are applied in this candidate ZIP, 47 conflicts unchanged; not a new independent philological certification. Hugo unchanged in this replay. No production installer or publication.",
+  "productionPublished": false,
+  "applicationCorpusVerifiedLocally": false,
+  "editorialCertification": false
+}

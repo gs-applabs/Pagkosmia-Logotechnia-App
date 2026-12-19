@@ -20,7 +20,7 @@
     "allPinnedTextHashesVerified": true,
     "allBookCountsAndIdsVerified": true,
     "recoverySourceRows": 10355,
-    "canonicalReplayExecuted": false,
+    "canonicalReplayExecuted": true,
     "actualAdmission": {
       "path": "data/editorial-certification/HUGO-S180-R260-admission.json",
       "blob": "a57f1c7655db787f6041fa662c06b2d20bbcbe07",
@@ -32,7 +32,8 @@
       "actualMissingAlignedBlocks": 10355,
       "historicalFantineRowsMatched": 1606,
       "canonicalReplayExecuted": false
-    }
+    },
+    "canonicalReplayScope": "Text archive only; user executed official local replay, output independently read back. Full application corpus is not verified."
   },
   "passes": [
     {
@@ -300,8 +301,9 @@
     "requirements": "Confirm source editions and scope; independently verify Greek-only material and excerpt/record status. No certification on counts alone. Final global check includes prior reviewed 813 and all prior pins."
   },
   "blockers": [
-    "Actual R260 text ZIP and 129 members verified; repository checkout unavailable in current analysis runtime, so exact R376 replay remains unexecuted.",
-    "Full literary and real installed corpus certification remain pending; S179 CI jobs succeeded, but fixture/build success does not prove production corpus."
+    "Text-only R376 output is not yet a full-data or installed application corpus.",
+    "The 687 Barre changes are verified in the uploaded candidate, not yet integrated into the installer build path. Preserve 47 conflicts for manual review.",
+    "Hugo staging remains pending application and independent textual review; previous external witness claims are not independently certified."
   ],
   "throughput": {
     "meanTargetRowsPerPass": 12181.7,
@@ -327,7 +329,7 @@
     "applicationCorpusReplayed": false,
     "editorialCertification": false,
     "snapshotStaleForGreekPatches": [],
-    "qualification": "Current R376 recovered missing-row snapshot synchronized with all newer Greek changes. Source range hashes, packet hashes and readback checked; untouched packets preserved. Full application corpus replay still requires pinned R260 base; no independent editorial or installer certification.",
+    "qualification": "R376 text replay output independently verified: 128919 aligned source blocks in 117 books. Full artwork, installed corpus and literary certification remain outstanding.",
     "session19ReplayAttempt": {
       "status": "blocked-no-raw-archive",
       "archive": "PGK-R260-translations.zip",
@@ -538,7 +540,21 @@
       "actualMissingAlignedBlocks": 10355,
       "historicalFantineRowsMatched": 1606,
       "canonicalReplayExecuted": false
-    }
+    },
+    "textReplayAdmission": {
+      "path": "data/editorial-certification/S181-R376-admission.json",
+      "blob": "a37a5708badb50dd4eadc2a1d9782e8e22a14353",
+      "pass": "S181-R376-ADMISSION",
+      "archiveSha256": "8509810e294309bc4eac07d5f34b7186a0c94de0b5e575531b87ea7e252bafcf",
+      "actualTextCorpusVerified": true,
+      "alignedGreekBlocks": 128919,
+      "filledRows": 10355,
+      "appliedBarreChanges": 687,
+      "preservedConflicts": 47,
+      "applicationCorpusVerified": false,
+      "productionPublished": false
+    },
+    "textCorpusReplayed": true
   },
   "basePhasePreflight": {
     "session": 27,
@@ -649,7 +665,7 @@
     "qualification": "Public integration branch only; PR #4 remains draft. Exact path/hash match is not a completion percentage; divergent public code may be newer. No installer bytes or legacy release assets transferred. Roadmap update itself changes one exact matched file."
   },
   "progressDimensions": {
-    "asOf": "2026-12-15",
+    "asOf": "2026-12-19",
     "scope": "PGK only; not HELLENIKA. Draft text coverage, editorial review, runtime integration and certification are separate and must not be averaged into a single global completion figure.",
     "sourceBlocks": 128919,
     "baseAlignedGreekBlocks": 118564,
@@ -673,7 +689,7 @@
     "draftTranslationCoverage": {
       "rows": 128919,
       "percent": 100,
-      "qualification": "Recorded R260 aligned blocks plus independently counted recovered packet rows; not a new verification of the full assembled corpus."
+      "qualification": "Independently recounted actual uploaded R376 archive, 117 books, all indexed source text blocks have Greek text; not semantic completeness or literary certification."
     },
     "editorialReview": {
       "recordedRows": 10355,
@@ -683,9 +699,11 @@
     },
     "productionIntegration": {
       "replayed": false,
+      "textReplayVerified": true,
       "published": false,
-      "pendingRecoveryRows": 10355,
-      "verifiedRuntimeCoveragePercent": null
+      "pendingRecoveryRows": 0,
+      "verifiedRuntimeCoveragePercent": null,
+      "qualification": "Text candidate only. Full application build and installer integration pending."
     },
     "certification": {
       "fullEditorial": false,
@@ -700,7 +718,7 @@
       "recordedSteps": null,
       "logs": "404 BlobNotFound"
     },
-    "blocker": "R260 text admission resolved in current session. Full repository checkout not accessible in local analysis runtime (GitHub DNS failure); execute official R376 replay with verified archive and matching checkout. Publication, full artwork and installer verification remain separate.",
+    "blocker": "R376 text corpus verified. Full-data replay/build integration, 47 Barre conflicts, remaining editorial staging, artwork, rights review and installer acceptance pending.",
     "publicMainReconciliation": {
       "asOf": "2026-12-15",
       "sourceCommit": "c52f99a9d4bba4966a64e124aab96869c2e588ce",
@@ -1177,7 +1195,7 @@
       "cacheBranchVerified": false,
       "fullArchiveTransferred": false,
       "qualification": "Exact R260 text ZIP and manifest verified in local runtime; public Git checkout not available in runtime. Next run official replay from local checkout; prior private-cache failures are historical.",
-      "currentStatus": "user-supplied-original-archive-verified-in-session",
+      "currentStatus": "R260-and-R376-text-archives-verified",
       "actualAdmission": {
         "path": "data/editorial-certification/HUGO-S180-R260-admission.json",
         "blob": "a57f1c7655db787f6041fa662c06b2d20bbcbe07",
@@ -1190,7 +1208,20 @@
         "historicalFantineRowsMatched": 1606,
         "canonicalReplayExecuted": false
       },
-      "fullTextArchiveTransferred": true
+      "fullTextArchiveTransferred": true,
+      "r376Admission": {
+        "path": "data/editorial-certification/S181-R376-admission.json",
+        "blob": "a37a5708badb50dd4eadc2a1d9782e8e22a14353",
+        "pass": "S181-R376-ADMISSION",
+        "archiveSha256": "8509810e294309bc4eac07d5f34b7186a0c94de0b5e575531b87ea7e252bafcf",
+        "actualTextCorpusVerified": true,
+        "alignedGreekBlocks": 128919,
+        "filledRows": 10355,
+        "appliedBarreChanges": 687,
+        "preservedConflicts": 47,
+        "applicationCorpusVerified": false,
+        "productionPublished": false
+      }
     },
     "femme": {
       "work": "lupin/femme.json",
@@ -1614,7 +1645,7 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Execute official R260-to-R376 replay on exact archive; reconcile the 1606 hash-verified Fantine historical rows, preserve newer corrections as candidates, then align remaining Hugo drafts. No duplicate translation of already present canonical text.",
+        "next": "Use verified R376 text candidate for canonical alignment of Hugo staging, resolve Barre conflicts, and integrate verified edits into full-data build with exact preconditions. Do not equate text presence with literary certification.",
         "previousRegistryPass": "HUGO-S121",
         "newSourceBasedTranslationCandidates": 0,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
@@ -11020,6 +11051,19 @@
           "actualMissingAlignedBlocks": 10355,
           "historicalFantineRowsMatched": 1606,
           "canonicalReplayExecuted": false
+        },
+        "r376Admission": {
+          "path": "data/editorial-certification/S181-R376-admission.json",
+          "blob": "a37a5708badb50dd4eadc2a1d9782e8e22a14353",
+          "pass": "S181-R376-ADMISSION",
+          "archiveSha256": "8509810e294309bc4eac07d5f34b7186a0c94de0b5e575531b87ea7e252bafcf",
+          "actualTextCorpusVerified": true,
+          "alignedGreekBlocks": 128919,
+          "filledRows": 10355,
+          "appliedBarreChanges": 687,
+          "preservedConflicts": 47,
+          "applicationCorpusVerified": false,
+          "productionPublished": false
         }
       },
       "correctedPriorPass": {
