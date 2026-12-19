@@ -1,0 +1,318 @@
+{
+  "schemaVersion": 1,
+  "pass": "HUGO-S177",
+  "baselineCommit": "e83e8fbea5312abcf6f160ad3b91fea758da10f0",
+  "previousAudit": {
+    "path": "data/editorial-certification/HUGO-S176-closure-audit.json",
+    "blob": "ba7b9e54b7045a649ddd4623e3af757229119c7b"
+  },
+  "packets": [
+    {
+      "path": "data/editorial-staging/hugo/marius-grandfather/S142-book-03-chapter-02.json",
+      "previousBlob": "57f8c325735a59d63b73d4f15daf0a5f4a6d262c",
+      "blob": "cd7eb0ce3596beb991ed45efd19e12c5dfe2175b",
+      "book": 3,
+      "chapter": 2,
+      "title": "Ένα από τα κόκκινα φαντάσματα εκείνης της εποχής",
+      "rows": 38,
+      "changedRows": 16,
+      "unique": 38,
+      "blank": 0,
+      "expectedSourceLines": [
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        156,
+        157,
+        158,
+        159,
+        160
+      ],
+      "oldWords": 2416,
+      "newWords": 2426,
+      "source": {
+        "edition": "Émile Testard, 1890",
+        "pages": [
+          77,
+          86
+        ],
+        "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_3/02&oldid=7217468",
+        "lines": [
+          121,
+          160
+        ],
+        "alternative": {
+          "edition": "Gustave Simon, 1909",
+          "pages": [
+            327,
+            332
+          ],
+          "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_3/02"
+        }
+      },
+      "observations": [
+        "Both digital witnesses match the family/retirement passage; minor punctuation and capitalization differences. Structural line set preserved. Selected passages revised; independent full-text recheck pending.",
+        "Testard 1890 pp.77–86, pinned revision 7217468, lines 121–160: 38 narrative lines excluding blank 145 and 155; all represented. Simon 1909 pp.327–332 has vitre rather than porte and adds entier and tricolores. Base Testard retained. Houchard retained in original spelling as glossary anchor."
+      ],
+      "classification": "complete-digital-witness-draft"
+    },
+    {
+      "path": "data/editorial-staging/hugo/marius-grandfather/S142-book-03-chapter-03.json",
+      "previousBlob": "f550368e1b0ca73c32ccbf5af89a7a9ffb5bff2c",
+      "blob": "37bf3bc945aa16b78c921810b2b33a89b153853f",
+      "book": 3,
+      "chapter": 3,
+      "title": "Requiescant — Ας αναπαυθούν",
+      "rows": 47,
+      "changedRows": 14,
+      "unique": 47,
+      "blank": 0,
+      "expectedSourceLines": [
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        147,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        168,
+        169,
+        170,
+        171,
+        172
+      ],
+      "oldWords": 2763,
+      "newWords": 2792,
+      "source": {
+        "edition": "Émile Testard, 1890",
+        "pages": [
+          87,
+          97
+        ],
+        "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_3/03&oldid=7217469",
+        "lines": [
+          122,
+          172
+        ],
+        "alternative": {
+          "edition": "Gustave Simon, 1909",
+          "pages": [
+            333,
+            338
+          ],
+          "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_3/03"
+        }
+      },
+      "observations": [
+        "Testard reads brillant, Simon bruyant in the contrast with morne. Retain the former base reading. Testard joins Mathusalem/Épiménide and sourd/aveugle into one paragraph; Simon divides them.",
+        "Testard 1890 pp.87–97, revision 7217469, lines 122–172: 47 narrative lines excluding 146,148,158,167; all represented. Simon 1909 pp.333–338 has bruyant where Testard has brillant; both readings retained in apparatus. Political Doctrinaires and royalist white symbolism annotated."
+      ],
+      "classification": "complete-digital-witness-draft"
+    },
+    {
+      "path": "data/editorial-staging/hugo/marius-grandfather/S142-book-03-chapter-06.json",
+      "previousBlob": "20e9ebf077ca95766ad59836b315861b27f3e41b",
+      "blob": "0b5dce64f9553259649a7cf5a667f2ff69024050",
+      "book": 3,
+      "chapter": 6,
+      "title": "Τι σημαίνει να έχει συναντήσει κανείς έναν εκκλησιαστικό επίτροπο",
+      "rows": 49,
+      "changedRows": 16,
+      "unique": 49,
+      "blank": 0,
+      "expectedSourceLines": [
+        123,
+        125,
+        126,
+        127,
+        128,
+        130,
+        131,
+        133,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        173,
+        174,
+        176,
+        178,
+        179,
+        181
+      ],
+      "oldWords": 2300,
+      "newWords": 2319,
+      "source": {
+        "edition": "Émile Testard, 1890",
+        "pages": [
+          108,
+          117
+        ],
+        "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_3/06&oldid=7217472",
+        "lines": [
+          123,
+          181
+        ],
+        "alternative": {
+          "edition": "Gustave Simon, 1909",
+          "pages": [
+            344,
+            348
+          ],
+          "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_3/06"
+        }
+      },
+      "observations": [
+        "Simon has Marins in a sentence where Testard has Marius. Retain base spelling. Homériques explicitly refers to Homer, restored in Greek. Preserve the author's historical perspective, not an endorsement.",
+        "Testard 1890 pp.108–117 revision 7217472, lines 123–181: 49 narrative lines; all represented. At base line 155 Testard reads héroïques, Simon reads homériques. Restore base Greek ηρωικές, document alternate ομηρικές. The title marguillier is a lay churchwarden. Jacobite is not Jacobin. Preserve author's Jupiter comparison as historical narrative, not scientific endorsement."
+      ],
+      "classification": "complete-digital-witness-draft"
+    }
+  ],
+  "reviewedRows": 134,
+  "changedRows": 46,
+  "reviewedGreekWords": 7537,
+  "netRevisionWords": 58,
+  "newRows": 0,
+  "newGreekWords": 0,
+  "canonicalCredit": 0,
+  "volumes": {
+    "1": {
+      "expected": 70,
+      "full": 0,
+      "partial": 0,
+      "unspecified": 70
+    },
+    "2": {
+      "expected": 76,
+      "full": 0,
+      "partial": 0,
+      "unspecified": 76
+    },
+    "3": {
+      "expected": 76,
+      "full": 76,
+      "partial": 0,
+      "unspecified": 0
+    },
+    "4": {
+      "expected": 76,
+      "full": 61,
+      "partial": 15,
+      "unspecified": 0
+    },
+    "5": {
+      "expected": 67,
+      "full": 53,
+      "partial": 14,
+      "unspecified": 0
+    }
+  },
+  "counts": {
+    "expected": 365,
+    "full": 190,
+    "partial": 29,
+    "unspecified": 146
+  },
+  "limitations": [
+    "All three final Marius chapters have all narrative line anchors represented in Greek. Selected readings and translations revised, not final independent sentence-level or printed facsimile certification.",
+    "Marius 76/76 refers to draft coverage, not canonical or production integration.",
+    "29 partial chapters across IV–V and 146 unclassified in I–II remain."
+  ]
+}
