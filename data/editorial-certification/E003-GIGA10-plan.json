@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Part V book VII chapter II; prior partial chapters, printed facsimiles, canonical alignment and production replay pending.",
+        "next": "Part V book VIII chapter II; Book VII narrative covered with one complete and one partial witness draft. Prior partial chapters, printed facsimiles, canonical alignment and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 276,
+        "newSourceBasedTranslationCandidates": 409,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 13198,
+        "cumulativeSourceBasedTranslationCandidates": 13331,
         "candidateChapters": [
           1,
           2,
@@ -9572,6 +9572,64 @@
                 "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_5/Livre_7/01&oldid=11016286"
               }
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/jean-valjean/S166-book-07-chapter-02.json",
+            "blob": "14c5897188b564ccf8fd1886e4538d41d9604beb",
+            "work": "hugo/miserables-5.json",
+            "book": 7,
+            "chapter": 2,
+            "rows": 52,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                410,
+                421
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_5/Livre_7/02&oldid=7219165",
+              "lines": [
+                124,
+                183
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  238,
+                  244
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_5/Livre_7/02&oldid=11016289"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/jean-valjean/S166-book-08-chapter-01.json",
+            "blob": "5332afd619239c96faf6a665aab792bbacd1df76",
+            "work": "hugo/miserables-5.json",
+            "book": 8,
+            "chapter": 1,
+            "rows": 81,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                425,
+                432
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_5/Livre_8/01&oldid=7219167",
+              "lines": [
+                123,
+                261
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  245,
+                  249
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_5/Livre_8/01&oldid=11016649"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -9926,10 +9984,10 @@
         ],
         "mariusBookEightCandidateChaptersComplete": 22,
         "mariusBookEightCanonicalAlignmentComplete": false,
-        "newGreekWordCount": 8529,
+        "newGreekWordCount": 13083,
         "greekWordCountMethod": "Unicode letter/number word tokens containing Greek script; marked condensed rows and author footnotes excluded.",
         "greekWordTarget": 12001,
-        "greekWordTargetMet": false,
+        "greekWordTargetMet": true,
         "idylleCandidateRows": 3842,
         "idylleBookOneCandidateRows": 381,
         "idylleBookOneCandidateChapters": [
@@ -10008,7 +10066,7 @@
         ],
         "idylleBookSevenCandidateChaptersComplete": 4,
         "idylleBookSevenCanonicalAlignmentComplete": false,
-        "newAllLanguageWordCount": 8530,
+        "newAllLanguageWordCount": 13084,
         "idylleBookEightCandidateRows": 502,
         "idylleBookEightCandidateChapters": [
           1,
@@ -10108,7 +10166,7 @@
         ],
         "idylleBookFifteenCandidateChaptersComplete": 4,
         "idylleBookFifteenCanonicalAlignmentComplete": false,
-        "valjeanCandidateRows": 2367,
+        "valjeanCandidateRows": 2500,
         "valjeanBookOneCandidateRows": 915,
         "valjeanBookOneCandidateChapters": [
           2,
@@ -10214,13 +10272,24 @@
         "valjeanBookSixCanonicalAlignmentComplete": false,
         "valjeanBookSixWitnessChapterTotal": 4,
         "valjeanBookSixNarrativeChaptersRepresented": 4,
-        "valjeanBookSevenCandidateRows": 210,
-        "valjeanBookSevenCandidateChapters": [],
+        "valjeanBookSevenCandidateRows": 262,
+        "valjeanBookSevenCandidateChapters": [
+          2
+        ],
         "valjeanBookSevenPartialChapters": [
           1
         ],
-        "valjeanBookSevenCandidateChaptersComplete": 0,
-        "valjeanBookSevenCanonicalAlignmentComplete": false
+        "valjeanBookSevenCandidateChaptersComplete": 1,
+        "valjeanBookSevenCanonicalAlignmentComplete": false,
+        "valjeanBookSevenWitnessChapterTotal": 2,
+        "valjeanBookSevenNarrativeChaptersRepresented": 2,
+        "valjeanBookEightCandidateRows": 81,
+        "valjeanBookEightCandidateChapters": [
+          1
+        ],
+        "valjeanBookEightCandidateChaptersComplete": 1,
+        "valjeanBookEightPartialChapters": [],
+        "valjeanBookEightCanonicalAlignmentComplete": false
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
