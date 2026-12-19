@@ -147,5 +147,17 @@ try {
     (Get-FileHash $setup -Algorithm SHA256).Hash.ToLowerInvariant() | Set-Content "$setup.sha256" -Encoding ascii
     Write-Host "All gates passed: $setup"
 } finally {
-    Remove-Item $stage -Recurse -Force -ErrorAction SilentlyContinue
+    # Uninstaller and compiler subprocesses may still release/delete files while
+    # PowerShell enumerates the temporary tree. Retry, but never hide a residual tree.
+    for ($cleanupAttempt = 0; $cleanupAttempt -lt 6; $cleanupAttempt++) {
+        if (!(Test-Path -LiteralPath $stage)) { break }
+        try {
+            Remove-Item -LiteralPath $stage -Recurse -Force -ErrorAction Stop
+        } catch {
+            if (!(Test-Path -LiteralPath $stage)) { break }
+            Write-Warning "Temporary build cleanup attempt $($cleanupAttempt + 1): $($_.Exception.Message)"
+            Start-Sleep -Seconds 2
+        }
+    }
+    if (Test-Path -LiteralPath $stage) { throw "Temporary build directory could not be removed: $stage" }
 }
