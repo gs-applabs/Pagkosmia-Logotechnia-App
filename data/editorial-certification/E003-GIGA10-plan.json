@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Part V book V chapter VI; prior partial chapters, printed facsimiles, canonical alignment and production replay pending.",
+        "next": "Part V book VI chapter I (La nuit blanche); book V all eight chapters represented, six full drafts and two partial. Printed facsimiles, prior partial chapters, canonical alignment and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 78,
+        "newSourceBasedTranslationCandidates": 190,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 12603,
+        "cumulativeSourceBasedTranslationCandidates": 12715,
         "candidateChapters": [
           1,
           2,
@@ -9340,6 +9340,93 @@
                 "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_5/Livre_5/05&oldid=15040258"
               }
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/jean-valjean/S165-book-05-chapter-06.json",
+            "blob": "8fe348f3654fbdf7a331816559fe61557ca3bd1a",
+            "work": "hugo/miserables-5.json",
+            "book": 5,
+            "chapter": 6,
+            "rows": 59,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                319,
+                330
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_5/Livre_5/06&oldid=7218403",
+              "lines": [
+                124,
+                194
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  185,
+                  191
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_5/Livre_5/06&oldid=15040264"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/jean-valjean/S165-book-05-chapter-07.json",
+            "blob": "79ec6546fed2f194cd50f5719bd33a4d7191bb28",
+            "work": "hugo/miserables-5.json",
+            "book": 5,
+            "chapter": 7,
+            "rows": 19,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                331,
+                334
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_5/Livre_5/07&oldid=7218405",
+              "lines": [
+                121,
+                145
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  192,
+                  193
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_5/Livre_5/07&oldid=15040266"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/jean-valjean/S165-book-05-chapter-08.json",
+            "blob": "12ab766284d00e100ccb5614cf00c1db40a010ec",
+            "work": "hugo/miserables-5.json",
+            "book": 5,
+            "chapter": 8,
+            "rows": 34,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                335,
+                340
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_5/Livre_5/08&oldid=7218406",
+              "lines": [
+                122,
+                165
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  194,
+                  198
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_5/Livre_5/08&oldid=11009044"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -9694,7 +9781,7 @@
         ],
         "mariusBookEightCandidateChaptersComplete": 22,
         "mariusBookEightCanonicalAlignmentComplete": false,
-        "newGreekWordCount": 2025,
+        "newGreekWordCount": 7250,
         "greekWordCountMethod": "Unicode letter/number word tokens containing Greek script; marked condensed rows and author footnotes excluded.",
         "greekWordTarget": 12001,
         "greekWordTargetMet": false,
@@ -9776,7 +9863,7 @@
         ],
         "idylleBookSevenCandidateChaptersComplete": 4,
         "idylleBookSevenCanonicalAlignmentComplete": false,
-        "newAllLanguageWordCount": 2029,
+        "newAllLanguageWordCount": 7257,
         "idylleBookEightCandidateRows": 502,
         "idylleBookEightCandidateChapters": [
           1,
@@ -9876,7 +9963,7 @@
         ],
         "idylleBookFifteenCandidateChaptersComplete": 4,
         "idylleBookFifteenCanonicalAlignmentComplete": false,
-        "valjeanCandidateRows": 1772,
+        "valjeanCandidateRows": 1884,
         "valjeanBookOneCandidateRows": 915,
         "valjeanBookOneCandidateChapters": [
           2,
@@ -9953,18 +10040,23 @@
         "valjeanBookFourCandidateChaptersComplete": 0,
         "valjeanBookFourWitnessChapterTotal": 1,
         "valjeanBookFourCanonicalAlignmentComplete": false,
-        "valjeanBookFiveCandidateRows": 200,
+        "valjeanBookFiveCandidateRows": 312,
         "valjeanBookFiveCandidateChapters": [
           1,
           3,
-          4
+          4,
+          6,
+          7,
+          8
         ],
         "valjeanBookFivePartialChapters": [
           2,
           5
         ],
-        "valjeanBookFiveCandidateChaptersComplete": 3,
-        "valjeanBookFiveCanonicalAlignmentComplete": false
+        "valjeanBookFiveCandidateChaptersComplete": 6,
+        "valjeanBookFiveCanonicalAlignmentComplete": false,
+        "valjeanBookFiveWitnessChapterTotal": 8,
+        "valjeanBookFiveNarrativeChaptersRepresented": 8
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
