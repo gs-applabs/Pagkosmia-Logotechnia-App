@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S168",
+        "id": "HUGO-S169",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,7 +1576,7 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "S169: review remaining condensed and unclassified witness chapters; reconcile canonical R260 sources and existing Greek without double counting; resolve source pagination, final editing, production replay and Windows CI.",
+        "next": "Continue remaining condensed chapters and verify unclassified chapters against primary/secondary witnesses; canonical R260 alignment, facsimile collation and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
         "newSourceBasedTranslationCandidates": 0,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
@@ -9865,12 +9865,12 @@
           },
           {
             "path": "data/editorial-staging/hugo/jean-valjean/S167-book-09-chapter-04-partial.json",
-            "blob": "9b1b6d170124e57f287430e2b3f053df4a8f5711",
+            "blob": "298d09a599e80812f8592d912a49c8b7bd4f5fb5",
             "work": "hugo/miserables-5.json",
             "book": 9,
             "chapter": 4,
             "rows": 230,
-            "chapterCoverage": "partial-witness-text",
+            "chapterCoverage": "full-witness-text",
             "source": {
               "edition": "Émile Testard, 1890",
               "pages": [
@@ -10245,7 +10245,7 @@
         ],
         "mariusBookEightCandidateChaptersComplete": 22,
         "mariusBookEightCanonicalAlignmentComplete": false,
-        "newGreekWordCount": 1182,
+        "newGreekWordCount": 0,
         "greekWordCountMethod": "Unicode letter/number word tokens containing Greek script; marked condensed rows and author footnotes excluded.",
         "greekWordTarget": 12001,
         "greekWordTargetMet": false,
@@ -10327,7 +10327,7 @@
         ],
         "idylleBookSevenCandidateChaptersComplete": 4,
         "idylleBookSevenCanonicalAlignmentComplete": false,
-        "newAllLanguageWordCount": 1186,
+        "newAllLanguageWordCount": 0,
         "idylleBookEightCandidateRows": 502,
         "idylleBookEightCandidateChapters": [
           1,
@@ -10563,7 +10563,7 @@
           5,
           6
         ],
-        "valjeanBookNineCandidateChaptersComplete": 5,
+        "valjeanBookNineCandidateChaptersComplete": 6,
         "valjeanBookNinePartialChapters": [
           4
         ],
@@ -10571,6 +10571,24 @@
         "valjeanBookNineWitnessChapterTotal": 6,
         "valjeanBookNineNarrativeChaptersRepresented": 6,
         "latestClosure": {
+          "path": "data/editorial-certification/HUGO-S169-closure-audit.json",
+          "blob": "cae67ac4096c34167858a83f1fb2d7ab75509e6f",
+          "revisedRows": 14,
+          "restoredRows": 1,
+          "restoredGreekWords": 138,
+          "reopenedPacketRows": 230,
+          "reviewedRows": 24,
+          "canonicalCredit": 0,
+          "historicalReconciliation": {
+            "path": "data/editorial-certification/HUGO-S168-fantine-historical-reconciliation.json",
+            "blob": "2d9e09dc773dcf3054fbdbbb45cc0153ce354447",
+            "existingBilingualRows": 1606,
+            "matchedMissingLocators": 34,
+            "unresolvedRegistryLocators": 0,
+            "chapterCoverageQualification": "All narrative chapter locators represented across current registry and historical staging; not full textual or canonical certification."
+          }
+        },
+        "previousClosure": {
           "path": "data/editorial-certification/HUGO-S168-five-volume-closure-audit.json",
           "blob": "66b0fd529b46fbc10d70a8a74f3d79077219cb17",
           "revisedRows": 5,
