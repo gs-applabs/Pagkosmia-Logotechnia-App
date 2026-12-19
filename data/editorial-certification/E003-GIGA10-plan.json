@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Part V book IX chapter IV is the remaining narrative chapter; prior partial chapters, printed facsimiles, canonical alignment and production replay pending.",
+        "next": "Narrative end of Les Misérables Part V reached. Audit all five volumes for missing/partial witnesses, printed facsimiles, canonical alignment, final editing and production replay; do not mark complete.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 307,
+        "newSourceBasedTranslationCandidates": 537,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 13638,
+        "cumulativeSourceBasedTranslationCandidates": 13868,
         "candidateChapters": [
           1,
           2,
@@ -9862,6 +9862,35 @@
                 "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_5/Livre_9/06&oldid=11017669"
               }
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/jean-valjean/S167-book-09-chapter-04-partial.json",
+            "blob": "46f8b00218d0146948a5e056ef0b4c13782b2d66",
+            "work": "hugo/miserables-5.json",
+            "book": 9,
+            "chapter": 4,
+            "rows": 230,
+            "chapterCoverage": "partial-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                465,
+                491
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_5/Livre_9/04&oldid=7219175",
+              "lines": [
+                123,
+                476
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  268,
+                  283
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_5/Livre_9/04&oldid=11017666"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -10216,10 +10245,10 @@
         ],
         "mariusBookEightCandidateChaptersComplete": 22,
         "mariusBookEightCanonicalAlignmentComplete": false,
-        "newGreekWordCount": 9039,
+        "newGreekWordCount": 15217,
         "greekWordCountMethod": "Unicode letter/number word tokens containing Greek script; marked condensed rows and author footnotes excluded.",
         "greekWordTarget": 12001,
-        "greekWordTargetMet": false,
+        "greekWordTargetMet": true,
         "idylleCandidateRows": 3842,
         "idylleBookOneCandidateRows": 381,
         "idylleBookOneCandidateChapters": [
@@ -10298,7 +10327,7 @@
         ],
         "idylleBookSevenCandidateChaptersComplete": 4,
         "idylleBookSevenCanonicalAlignmentComplete": false,
-        "newAllLanguageWordCount": 9040,
+        "newAllLanguageWordCount": 15225,
         "idylleBookEightCandidateRows": 502,
         "idylleBookEightCandidateChapters": [
           1,
@@ -10398,7 +10427,7 @@
         ],
         "idylleBookFifteenCandidateChaptersComplete": 4,
         "idylleBookFifteenCanonicalAlignmentComplete": false,
-        "valjeanCandidateRows": 2807,
+        "valjeanCandidateRows": 3037,
         "valjeanBookOneCandidateRows": 915,
         "valjeanBookOneCandidateChapters": [
           2,
@@ -10527,7 +10556,7 @@
         "valjeanBookEightCanonicalAlignmentComplete": false,
         "valjeanBookEightWitnessChapterTotal": 4,
         "valjeanBookEightNarrativeChaptersRepresented": 4,
-        "valjeanBookNineCandidateRows": 208,
+        "valjeanBookNineCandidateRows": 438,
         "valjeanBookNineCandidateChapters": [
           1,
           2,
@@ -10536,10 +10565,12 @@
           6
         ],
         "valjeanBookNineCandidateChaptersComplete": 5,
-        "valjeanBookNinePartialChapters": [],
+        "valjeanBookNinePartialChapters": [
+          4
+        ],
         "valjeanBookNineCanonicalAlignmentComplete": false,
         "valjeanBookNineWitnessChapterTotal": 6,
-        "valjeanBookNineNarrativeChaptersRepresented": 5
+        "valjeanBookNineNarrativeChaptersRepresented": 6
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
