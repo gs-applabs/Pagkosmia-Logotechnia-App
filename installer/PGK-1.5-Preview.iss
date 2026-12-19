@@ -23,13 +23,15 @@
   #error Real library payload required; CI fixture cannot be packaged as preview
 #endif
 #define ProductID "GSAppLabs.PGK.Preview15"
+#define PreviewVersion "1.5.0-alpha.16"
 [Setup]
 AppId={#ProductID}
 AppName=PGK 1.5 Preview
-AppVersion=1.5.0-alpha.16
+AppVersion={#PreviewVersion}
 AppPublisher=GS App Labs
 DefaultDirName={localappdata}\Programs\{#ProductID}
 DisableDirPage=yes
+DisableWelcomePage=no
 UsePreviousAppDir=no
 DefaultGroupName={#ProductID}
 DisableProgramGroupPage=yes
@@ -56,6 +58,10 @@ Name: "greek"; MessagesFile: "languages\Greek.isl"
   #error Required approved intro assets missing from preview payload
 #endif
 [CustomMessages]
+english.RepairWelcome=The same preview version is installed. Setup will reinstall the preview program files. Your personal library profile is retained.
+greek.RepairWelcome=Η ίδια έκδοση Preview είναι εγκατεστημένη. Το Setup θα επανεγκαταστήσει τα αρχεία της εφαρμογής. Το προσωπικό προφίλ βιβλιοθήκης διατηρείται.
+english.RepairVersionRequired=Repair requires the same installed preview version and its isolated installation directory.
+greek.RepairVersionRequired=Η επιδιόρθωση απαιτεί την ίδια εγκατεστημένη έκδοση Preview και τον απομονωμένο φάκελό της.
 english.PlayIntro=Play the introduction video
 greek.PlayIntro=Αναπαραγωγή εισαγωγικού βίντεο
 english.LaunchPreview=Launch World Literature Preview
@@ -73,9 +79,40 @@ Name: "{autodesktop}\PGK 1.5 Preview"; Filename: "{app}\{#PreviewExe}"; Tasks: d
 Filename: "{app}\{#PreviewExe}"; Parameters: "--installer-intro {language}"; Description: "{cm:PlayIntro}"; Flags: waituntilterminated postinstall skipifsilent runasoriginaluser unchecked
 Filename: "{app}\{#PreviewExe}"; Description: "{cm:LaunchPreview}"; Flags: nowait postinstall skipifsilent runasoriginaluser unchecked
 [Code]
+// Explicit /REPAIR=1 never silently becomes a fresh install or downgrade.
+// Same-version normal setup also presents the existing reinstall path.
+function PreviewRepairRequested: Boolean;
+begin
+  Result := ExpandConstant('{param:REPAIR|0}') = '1';
+end;
+
+function ExactPreviewInstalled: Boolean;
+var
+  Version, Location, Key: String;
+begin
+  Key := 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{#ProductID}_is1';
+  Result := False;
+  if not RegQueryStringValue(HKCU, Key, 'DisplayVersion', Version) then Exit;
+  if Version <> '{#PreviewVersion}' then Exit;
+  if not RegQueryStringValue(HKCU, Key, 'InstallLocation', Location) then Exit;
+  Result := CompareText(RemoveBackslashUnlessRoot(Location),
+    RemoveBackslashUnlessRoot(ExpandConstant('{localappdata}\Programs\{#ProductID}'))) = 0;
+end;
+
+procedure InitializeWizard;
+begin
+  if ExactPreviewInstalled then
+    WizardForm.WelcomeLabel2.Caption := CustomMessage('RepairWelcome');
+end;
+
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 begin
   Result := '';
+  if PreviewRepairRequested and not ExactPreviewInstalled then
+  begin
+    Result := CustomMessage('RepairVersionRequired');
+    Exit;
+  end;
   if CheckForMutexes('Local\GSAppLabs.PGK.Preview15.Running') then
   begin
     Result := CustomMessage('ClosePreview');
