@@ -26,22 +26,25 @@
     }
   },
   "kind": "new-source-based-translation-candidate",
-  "status": "partial-awaiting-editorial-review-and-existing-Greek-comparison",
-  "chapterCoverage": "partial-witness-text",
+  "status": "unmapped-awaiting-existing-Greek-comparison",
+  "chapterCoverage": "complete-witness-text",
   "canonicalCredit": 0,
   "newEditorialRows": 0,
   "productionIntegrated": false,
   "notes": [
     "Original Greek draft of public-domain 1862 text; digital witnesses checked for selected variants; printed facsimiles and canonical alignment pending.",
-    "Condensed location details of death; paragraph excluded from word count."
+    "S168 closure: previously condensed rows re-examined against the two digital witnesses; all previously flagged lines restored. This is not a full chapter re-certification."
   ],
-  "condensedSourceLines": [
-    129
-  ],
+  "condensedSourceLines": [],
   "sourceIntegrityObservations": [
     {
       "line": 124,
       "decision": "584500 less 500 = 584000; reconcile with preceding chapter."
+    },
+    {
+      "line": 129,
+      "classification": "restoration",
+      "decision": "Restore fictional newspaper account from Testard l129 and Simon l128; no substantive variant."
     }
   ],
   "rows": [
@@ -84,7 +87,7 @@
     {
       "witnessId": "valjean-V-V-V-p007",
       "sourceLine": 129,
-      "el": "Κατά τα άλλα, ο Γιάννης Αγιάννης ήξερε πως είχε απαλλαγεί από τον Ιαβέρη. Είχαν διηγηθεί μπροστά του, και είχε επαληθεύσει το γεγονός στον Μονιτέρ, που το είχε δημοσιεύσει, πως ένας επιθεωρητής της αστυνομίας ονόματι Ιαβέρης είχε βρεθεί πνιγμένος και πως ένα γραπτό που είχε αφήσει αυτός ο άνθρωπος, κατά τα άλλα άμεμπτος και πολύ εκτιμημένος από τους προϊσταμένους του, έκανε να πιστεύουν πως είχε υποστεί κρίση ψυχικής διαταραχής και είχε αυτοκτονήσει.",
+      "el": "Κατά τα άλλα, ο Γιάννης Αγιάννης ήξερε πως είχε απαλλαγεί από τον Ιαβέρη. Είχαν διηγηθεί μπροστά του, και είχε επαληθεύσει το γεγονός στον Μονιτέρ, που το είχε δημοσιεύσει, πως ένας επιθεωρητής της αστυνομίας, ονόματι Ιαβέρης, είχε βρεθεί πνιγμένος κάτω από μια βάρκα πλυστρών ανάμεσα στη γέφυρα Πον-τω-Σανζ και τη Νέα Γέφυρα, και πως ένα γραπτό που είχε αφήσει αυτός ο άνθρωπος, κατά τα άλλα άμεμπτος και πολύ εκτιμημένος από τους προϊσταμένους του, έκανε να πιστεύουν ότι επρόκειτο για κρίση ψυχικής διαταραχής και αυτοκτονία.",
       "canonicalId": null
     },
     {
@@ -92,6 +95,16 @@
       "sourceLine": 130,
       "el": "— Πράγματι, σκέφτηκε ο Γιάννης Αγιάννης, αφού με κρατούσε και με άφησε ελεύθερο, θα πρέπει να είχε κιόλας χάσει τα λογικά του.",
       "canonicalId": null
+    }
+  ],
+  "revisionHistory": [
+    {
+      "pass": "HUGO-S168",
+      "previousBlob": "9e1299b281af095bed4db2153d9159594759b4c4",
+      "restoredLines": [
+        129
+      ],
+      "remainingCondensedLines": []
     }
   ]
 }

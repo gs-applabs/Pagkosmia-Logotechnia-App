@@ -26,18 +26,17 @@
     }
   },
   "kind": "new-source-based-translation-candidate",
-  "status": "partial-awaiting-editorial-review-and-existing-Greek-comparison",
-  "chapterCoverage": "partial-witness-text",
+  "status": "unmapped-awaiting-existing-Greek-comparison",
+  "chapterCoverage": "complete-witness-text",
   "canonicalCredit": 0,
   "newEditorialRows": 0,
   "productionIntegrated": false,
   "notes": [
     "Original Greek draft of public-domain 1862 text; digital witnesses checked for selected variants; printed facsimiles and canonical alignment pending. Base pagination header is abbreviated (385-8); endpoint 409 inferred from start of next chapter, not verified.",
-    "One condensed passage excluded from Greek word count."
+    "S168: TOC links pp.385 and 410 verified; abbreviated header retained as source discrepancy, 409 is inferred inclusive end, not a visual scan certification.",
+    "S168 closure: previously condensed rows re-examined against the two digital witnesses; all previously flagged lines restored. This is not a full chapter re-certification."
   ],
-  "condensedSourceLines": [
-    255
-  ],
+  "condensedSourceLines": [],
   "sourceIntegrityObservations": [
     {
       "line": 121,
@@ -62,6 +61,11 @@
       "base": "Marius",
       "comparison": "Marins",
       "decision": "Likely transcription error; retain base."
+    },
+    {
+      "line": 255,
+      "classification": "restoration",
+      "decision": "Restore figurative lament from Testard l255 and Simon l253; same wording."
     }
   ],
   "rows": [
@@ -644,7 +648,7 @@
     {
       "witnessId": "valjean-V-VII-I-p097",
       "sourceLine": 255,
-      "el": "Να είμαι μια ψεύτικη υπογραφή με σάρκα και οστά, ένα ζωντανό αντικλείδι, να μπαίνω στα σπίτια έντιμων ανθρώπων εξαπατώντας τους, να μην κοιτάζω πια ποτέ κατάματα, να λοξοκοιτάζω πάντοτε, να είμαι άτιμος μέσα μου, όχι! όχι! όχι! όχι! Καλύτερα να υποφέρω, να κλαίω και να περνώ τις νύχτες μέσα στην αγωνία. Γι' αυτό έρχομαι να σας διηγηθώ όλα αυτά. Με προθυμία, όπως λέτε.",
+      "el": "Να είμαι μια ψεύτικη υπογραφή με σάρκα και οστά, ένα ζωντανό αντικλείδι, να μπαίνω στα σπίτια έντιμων ανθρώπων ξεγελώντας την κλειδαριά τους, να μην κοιτάζω πια ποτέ κατάματα, να λοξοκοιτάζω πάντοτε, να είμαι άτιμος μέσα μου, όχι! όχι! όχι! όχι! Καλύτερα να υποφέρω, να ματώνω, να κλαίω, να ξεσκίζω με τα νύχια το δέρμα από τη σάρκα μου, να περνώ τις νύχτες στριφογυρίζοντας μέσα στην αγωνία, να κατατρώγω τα σωθικά και την ψυχή μου. Γι’ αυτό έρχομαι να σας διηγηθώ όλα αυτά. Με προθυμία, όπως λέτε.",
       "canonicalId": null
     },
     {
@@ -704,7 +708,7 @@
     {
       "witnessId": "valjean-V-VII-I-p107",
       "sourceLine": 271,
-      "el": "— Και τώρα, κύριε, φανταστείτε τούτο: Δεν είπα τίποτε, έμεινα ο κύριος Φοσλεβάν, πήρα τη θέση μου στο σπίτι σας, είμαι ένας από τους δικούς σας, βρίσκομαι στο δωμάτιό μου, έρχομαι να φάω το πρωί με παντόφλες, τα βράδια πηγαίνουμε και οι τρεις στο θέατρο, συνοδεύω την κυρία Πονμερσύ στον Κεραμεικό και στη Βασιλική Πλατεία, είμαστε μαζί, με πιστεύετε όμοιό σας· μια ωραία μέρα, είμαι εκεί, είστε εκεί, συζητούμε, γελούμε, ξαφνικά ακούτε μια φωνή να φωνάζει αυτό το όνομα: Γιάννης Αγιάννης! Και να που αυτό το τρομακτικό χέρι, η αστυνομία, βγαίνει από τη σκιά και μου ξεσκίζει απότομα το προσωπείο!",
+      "el": "— Και τώρα, κύριε, φανταστείτε τούτο: Δεν είπα τίποτε, έμεινα ο κύριος Φοσλεβάν, πήρα τη θέση μου στο σπίτι σας, είμαι ένας από τους δικούς σας, βρίσκομαι στο δωμάτιό μου, έρχομαι να φάω το πρωί με παντόφλες, τα βράδια πηγαίνουμε και οι τρεις στο θέατρο, συνοδεύω την κυρία Πονμερσύ στους κήπους του Τουιλερί και στη Βασιλική Πλατεία, είμαστε μαζί, με πιστεύετε όμοιό σας· μια ωραία μέρα, είμαι εκεί, είστε εκεί, συζητούμε, γελούμε, ξαφνικά ακούτε μια φωνή να φωνάζει αυτό το όνομα: Γιάννης Αγιάννης! Και να που αυτό το τρομακτικό χέρι, η αστυνομία, βγαίνει από τη σκιά και μου ξεσκίζει απότομα το προσωπείο!",
       "canonicalId": null
     },
     {
@@ -1324,6 +1328,16 @@
       "sourceLine": 444,
       "el": "Ο Μάριος χαιρέτησε τον Γιάννη Αγιάννη, η ευτυχία συνόδεψε ως την πόρτα την απελπισία, και αυτοί οι δύο άνθρωποι χωρίστηκαν.",
       "canonicalId": null
+    }
+  ],
+  "revisionHistory": [
+    {
+      "pass": "HUGO-S168",
+      "previousBlob": "cf3815a669868f933179f61603e04d76ff475e6f",
+      "restoredLines": [
+        255
+      ],
+      "remainingCondensedLines": []
     }
   ]
 }

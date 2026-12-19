@@ -34,11 +34,11 @@
   "notes": [
     "Original Greek draft of public-domain 1862 text; selected digital witness variants checked; printed facsimiles and canonical alignment pending. Two condensed passages are excluded from word count. Historical stereotypes are preserved as fictional author/character discourse, not editorial judgments.",
     "Greek orthographic errors intentionally reproduce the function of Thénardier's original misspellings rather than mechanically mapping French spelling errors. Compare letter against both editions during final edit.",
-    "Alternative edition footnote explains original edition volume numbering; preserve references to edition-specific pagination."
+    "Alternative edition footnote explains original edition volume numbering; preserve references to edition-specific pagination.",
+    "S168 closure: previously condensed rows re-examined against the two digital witnesses; remaining condensed lines 191 remain excluded."
   ],
   "condensedSourceLines": [
-    191,
-    376
+    191
   ],
   "sourceIntegrityObservations": [
     {
@@ -70,6 +70,11 @@
       "base": "éblouissement",
       "comparison": "éblouissemeht",
       "decision": "Probable transcription defect."
+    },
+    {
+      "line": 376,
+      "classification": "restoration",
+      "decision": "Restore fictional report and deliberate scansion, Testard l376 and Simon l371. Line 191 remains abridged, with architectural description expanded."
     }
   ],
   "rows": [
@@ -358,7 +363,7 @@
     {
       "witnessId": "valjean-V-IX-IV-p048",
       "sourceLine": 191,
-      "el": "Ένα μεγάλο τετράγωνο τριώροφο σπίτι από τούβλα ψημένα στον ήλιο, με διαδοχικά υποχωρούντες ορόφους και περιμετρικές βεράντες, με εσωτερική αυλή όπου φυλάσσονται προμήθειες, με ανοίγματα και σκάλες που κλείνονται τη νύχτα. Τη μέρα σπίτι, τη νύχτα φρούριο, οκτακόσιοι κάτοικοι, να τι είναι αυτό το χωριό.",
+      "el": "Ένα μεγάλο τετράγωνο τριώροφο σπίτι από τούβλα ψημένα στον ήλιο, με κάθε πλευρά του τετραγώνου μήκους πεντακοσίων ποδιών, με κάθε όροφο να υποχωρεί δώδεκα πόδια σε σχέση με τον κατώτερό του ώστε να αφήνει μπροστά του μια βεράντα που περιβάλλει ολόκληρο το οικοδόμημα, στο κέντρο μια εσωτερική αυλή όπου βρίσκονται οι προμήθειες και τα πυρομαχικά· αντί για παράθυρα πολεμίστρες, αντί για πόρτες κινητές σκάλες, για την επικοινωνία των ορόφων και της αυλής, καταπακτές στα δωμάτια αντί για πόρτες και σκάλες αντί για κλιμακοστάσια· τη νύχτα το κτίριο μετατρέπεται σε απόρθητο οχυρό. Σπίτι τη μέρα, ακρόπολη τη νύχτα, οκτακόσιοι κάτοικοι, να τι είναι αυτό το χωριό.",
       "canonicalId": null
     },
     {
@@ -1024,7 +1029,7 @@
     {
       "witnessId": "valjean-V-IX-IV-p159",
       "sourceLine": 376,
-      "el": "— Ο αστυνομικός Ιαβέρης βρέθηκε νεκρός.",
+      "el": "— Ο-αστυνομικός-Ια-βέ-ρης-βρέθηκε-πνιγμένος-κάτω-από-μια-βάρκα-της-γέφυρας-Πον-τω-Σανζ.",
       "canonicalId": null
     },
     {
@@ -1452,6 +1457,18 @@
       "sourceLine": 476,
       "el": "Στο μεταξύ η άμαξα κυλούσε.",
       "canonicalId": null
+    }
+  ],
+  "revisionHistory": [
+    {
+      "pass": "HUGO-S168",
+      "previousBlob": "46f8b00218d0146948a5e056ef0b4c13782b2d66",
+      "restoredLines": [
+        376
+      ],
+      "remainingCondensedLines": [
+        191
+      ]
     }
   ]
 }

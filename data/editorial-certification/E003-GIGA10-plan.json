@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S167",
+        "id": "HUGO-S168",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Narrative end of Les Misérables Part V reached. Audit all five volumes for missing/partial witnesses, printed facsimiles, canonical alignment, final editing and production replay; do not mark complete.",
+        "next": "S169: reconcile Fantine registry gaps against recovered historical bilingual files; review remaining partial chapters and unclassified legacy coverage. Printed facsimiles, canonical alignment, final editing, production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 537,
+        "newSourceBasedTranslationCandidates": 0,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -9314,12 +9314,12 @@
           },
           {
             "path": "data/editorial-staging/hugo/jean-valjean/S165-book-05-chapter-05-partial.json",
-            "blob": "9e1299b281af095bed4db2153d9159594759b4c4",
+            "blob": "54cd5939ba0be8c14f5757407571889b8389148f",
             "work": "hugo/miserables-5.json",
             "book": 5,
             "chapter": 5,
             "rows": 8,
-            "chapterCoverage": "partial-witness-text",
+            "chapterCoverage": "complete-witness-text",
             "source": {
               "edition": "Émile Testard, 1890",
               "pages": [
@@ -9546,12 +9546,12 @@
           },
           {
             "path": "data/editorial-staging/hugo/jean-valjean/S166-book-07-chapter-01-partial.json",
-            "blob": "cf3815a669868f933179f61603e04d76ff475e6f",
+            "blob": "76f4e3c58a596083a2e36fca344f75d5d49e07b2",
             "work": "hugo/miserables-5.json",
             "book": 7,
             "chapter": 1,
             "rows": 210,
-            "chapterCoverage": "partial-witness-text",
+            "chapterCoverage": "complete-witness-text",
             "source": {
               "edition": "Émile Testard, 1890",
               "pages": [
@@ -9865,7 +9865,7 @@
           },
           {
             "path": "data/editorial-staging/hugo/jean-valjean/S167-book-09-chapter-04-partial.json",
-            "blob": "46f8b00218d0146948a5e056ef0b4c13782b2d66",
+            "blob": "9b1b6d170124e57f287430e2b3f053df4a8f5711",
             "work": "hugo/miserables-5.json",
             "book": 9,
             "chapter": 4,
@@ -10245,10 +10245,10 @@
         ],
         "mariusBookEightCandidateChaptersComplete": 22,
         "mariusBookEightCanonicalAlignmentComplete": false,
-        "newGreekWordCount": 15217,
+        "newGreekWordCount": 1182,
         "greekWordCountMethod": "Unicode letter/number word tokens containing Greek script; marked condensed rows and author footnotes excluded.",
         "greekWordTarget": 12001,
-        "greekWordTargetMet": true,
+        "greekWordTargetMet": false,
         "idylleCandidateRows": 3842,
         "idylleBookOneCandidateRows": 381,
         "idylleBookOneCandidateChapters": [
@@ -10327,7 +10327,7 @@
         ],
         "idylleBookSevenCandidateChaptersComplete": 4,
         "idylleBookSevenCanonicalAlignmentComplete": false,
-        "newAllLanguageWordCount": 15225,
+        "newAllLanguageWordCount": 1186,
         "idylleBookEightCandidateRows": 502,
         "idylleBookEightCandidateChapters": [
           1,
@@ -10411,10 +10411,10 @@
           4
         ],
         "previousProductionPass": {
-          "id": "HUGO-S166",
-          "commit": "69af9a8feec52624b5a57d36e07c65693f94b383",
-          "greekWords": 13083,
-          "rows": 409,
+          "id": "HUGO-S167",
+          "commit": "e3b6ec3424a50964222c457565efcbc582e14c82",
+          "greekWords": 15217,
+          "rows": 537,
           "target": 12001,
           "targetMet": true
         },
@@ -10509,15 +10509,15 @@
           1,
           3,
           4,
+          5,
           6,
           7,
           8
         ],
         "valjeanBookFivePartialChapters": [
-          2,
-          5
+          2
         ],
-        "valjeanBookFiveCandidateChaptersComplete": 6,
+        "valjeanBookFiveCandidateChaptersComplete": 7,
         "valjeanBookFiveCanonicalAlignmentComplete": false,
         "valjeanBookFiveWitnessChapterTotal": 8,
         "valjeanBookFiveNarrativeChaptersRepresented": 8,
@@ -10535,12 +10535,11 @@
         "valjeanBookSixNarrativeChaptersRepresented": 4,
         "valjeanBookSevenCandidateRows": 262,
         "valjeanBookSevenCandidateChapters": [
+          1,
           2
         ],
-        "valjeanBookSevenPartialChapters": [
-          1
-        ],
-        "valjeanBookSevenCandidateChaptersComplete": 1,
+        "valjeanBookSevenPartialChapters": [],
+        "valjeanBookSevenCandidateChaptersComplete": 2,
         "valjeanBookSevenCanonicalAlignmentComplete": false,
         "valjeanBookSevenWitnessChapterTotal": 2,
         "valjeanBookSevenNarrativeChaptersRepresented": 2,
@@ -10570,7 +10569,22 @@
         ],
         "valjeanBookNineCanonicalAlignmentComplete": false,
         "valjeanBookNineWitnessChapterTotal": 6,
-        "valjeanBookNineNarrativeChaptersRepresented": 6
+        "valjeanBookNineNarrativeChaptersRepresented": 6,
+        "latestClosure": {
+          "path": "data/editorial-certification/HUGO-S168-five-volume-closure-audit.json",
+          "blob": "22174f31319ac7d84be1e5a0cac49f8e9b2df0ec",
+          "reviewedRows": 448,
+          "revisedRows": 5,
+          "restoredRows": 3,
+          "restoredGreekWords": 187,
+          "appendix": {
+            "path": "data/editorial-staging/hugo/jean-valjean/S168-appendix-daelli.json",
+            "blob": "656d34abf66c9640bf02e440e0ed355e215c7bec",
+            "rows": 24,
+            "greekWords": 1182
+          },
+          "canonicalCredit": 0
+        }
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
