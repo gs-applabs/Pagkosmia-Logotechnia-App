@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S169",
+        "id": "HUGO-S170",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,7 +1576,7 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Continue remaining condensed chapters and verify unclassified chapters against primary/secondary witnesses; canonical R260 alignment, facsimile collation and production replay pending.",
+        "next": "Review Marius I.V–XIII and remaining incomplete passages; keep canonical alignment separate.",
         "previousRegistryPass": "HUGO-S121",
         "newSourceBasedTranslationCandidates": 0,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
@@ -3819,7 +3819,7 @@
           },
           {
             "path": "data/editorial-staging/hugo/marius-paris/S139-book-01-chapter-01.json",
-            "blob": "8f7ac9f414f1d8a6973799954c3c2086a9393c36",
+            "blob": "98bfe53cc300c51d0d3653f73cdab7dc0e27f3d8",
             "work": "hugo/miserables-3.json",
             "book": 1,
             "chapter": 1,
@@ -3834,12 +3834,21 @@
               "lines": [
                 123,
                 129
-              ]
-            }
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  287,
+                  287
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_1/01&oldid=10771704"
+              }
+            },
+            "chapterCoverage": "full-witness-text"
           },
           {
             "path": "data/editorial-staging/hugo/marius-paris/S139-book-01-chapter-02.json",
-            "blob": "2a8fc3628c195645336e0354a3eeda3000eb1b82",
+            "blob": "f31a3b67e053f913193d61c793fc75a9794fc3af",
             "work": "hugo/miserables-3.json",
             "book": 1,
             "chapter": 2,
@@ -3854,12 +3863,21 @@
               "lines": [
                 122,
                 130
-              ]
-            }
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  288,
+                  289
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_1/02&oldid=10772870"
+              }
+            },
+            "chapterCoverage": "full-witness-text"
           },
           {
             "path": "data/editorial-staging/hugo/marius-paris/S139-book-01-chapter-03.json",
-            "blob": "a4ce8d51c7e3385a44af54bd7d9f6b455ee11567",
+            "blob": "fb04b8a969551343de307a3a078055254e9b7140",
             "work": "hugo/miserables-3.json",
             "book": 1,
             "chapter": 3,
@@ -3874,12 +3892,21 @@
               "lines": [
                 122,
                 131
-              ]
-            }
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  290,
+                  290
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_1/03&oldid=10772871"
+              }
+            },
+            "chapterCoverage": "full-witness-text"
           },
           {
             "path": "data/editorial-staging/hugo/marius-paris/S139-book-01-chapter-04.json",
-            "blob": "dd77c3c7f7fb873120943cc34944ceac2d48c6c1",
+            "blob": "44dc9c531e7864facc1fea37ff41f8dd90410c27",
             "work": "hugo/miserables-3.json",
             "book": 1,
             "chapter": 4,
@@ -3894,8 +3921,17 @@
               "lines": [
                 123,
                 128
-              ]
-            }
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  291,
+                  291
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_1/04&oldid=10772872"
+              }
+            },
+            "chapterCoverage": "full-witness-text"
           },
           {
             "path": "data/editorial-staging/hugo/marius-paris/S139-book-01-chapter-05.json",
@@ -10571,13 +10607,13 @@
         "valjeanBookNineWitnessChapterTotal": 6,
         "valjeanBookNineNarrativeChaptersRepresented": 6,
         "latestClosure": {
-          "path": "data/editorial-certification/HUGO-S169-closure-audit.json",
-          "blob": "cae67ac4096c34167858a83f1fb2d7ab75509e6f",
+          "path": "data/editorial-certification/HUGO-S170-closure-audit.json",
+          "blob": "c150b63a620cf086503ab82eaaa6a78991c26990",
+          "reviewedRows": 28,
           "revisedRows": 14,
-          "restoredRows": 1,
-          "restoredGreekWords": 138,
-          "reopenedPacketRows": 230,
-          "reviewedRows": 24,
+          "restoredRows": 0,
+          "restoredGreekWords": 0,
+          "confirmedFullChapters": 4,
           "canonicalCredit": 0,
           "historicalReconciliation": {
             "path": "data/editorial-certification/HUGO-S168-fantine-historical-reconciliation.json",
@@ -10589,19 +10625,14 @@
           }
         },
         "previousClosure": {
-          "path": "data/editorial-certification/HUGO-S168-five-volume-closure-audit.json",
-          "blob": "66b0fd529b46fbc10d70a8a74f3d79077219cb17",
-          "revisedRows": 5,
-          "restoredRows": 3,
-          "restoredGreekWords": 187,
-          "appendix": {
-            "path": "data/editorial-staging/hugo/jean-valjean/S168-appendix-daelli.json",
-            "blob": "656d34abf66c9640bf02e440e0ed355e215c7bec",
-            "rows": 24,
-            "greekWords": 1182
-          },
+          "path": "data/editorial-certification/HUGO-S169-closure-audit.json",
+          "blob": "cae67ac4096c34167858a83f1fb2d7ab75509e6f",
+          "revisedRows": 14,
+          "restoredRows": 1,
+          "restoredGreekWords": 138,
+          "reopenedPacketRows": 230,
+          "reviewedRows": 24,
           "canonicalCredit": 0,
-          "reopenedPacketRows": 448,
           "historicalReconciliation": {
             "path": "data/editorial-certification/HUGO-S168-fantine-historical-reconciliation.json",
             "blob": "2d9e09dc773dcf3054fbdbbb45cc0153ce354447",
