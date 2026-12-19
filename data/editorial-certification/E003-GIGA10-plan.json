@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Part V book III chapter VII; printed facsimiles, prior partial chapters, canonical alignment and production replay pending.",
+        "next": "Part V book III chapter VIII (Le pan de l’habit déchiré); printed facsimiles, prior partial chapters, canonical alignment and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 232,
+        "newSourceBasedTranslationCandidates": 253,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 12050,
+        "cumulativeSourceBasedTranslationCandidates": 12071,
         "candidateChapters": [
           1,
           2,
@@ -8992,6 +8992,35 @@
                 "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_5/Livre_3/06&oldid=11008104"
               }
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/jean-valjean/S163-book-03-chapter-07.json",
+            "blob": "3e28cb8d51d6e41d61e88537d510833ebec1a6a5",
+            "work": "hugo/miserables-5.json",
+            "book": 3,
+            "chapter": 7,
+            "rows": 21,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                229,
+                232
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_5/Livre_3/07&oldid=7218374",
+              "lines": [
+                115,
+                140
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  134,
+                  135
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_5/Livre_3/07&oldid=11008105"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -9346,10 +9375,10 @@
         ],
         "mariusBookEightCandidateChaptersComplete": 22,
         "mariusBookEightCanonicalAlignmentComplete": false,
-        "newGreekWordCount": 11684,
+        "newGreekWordCount": 12519,
         "greekWordCountMethod": "Unicode letter/number word tokens containing Greek script; marked condensed rows and author footnotes excluded.",
         "greekWordTarget": 12001,
-        "greekWordTargetMet": false,
+        "greekWordTargetMet": true,
         "idylleCandidateRows": 3842,
         "idylleBookOneCandidateRows": 381,
         "idylleBookOneCandidateChapters": [
@@ -9428,7 +9457,7 @@
         ],
         "idylleBookSevenCandidateChaptersComplete": 4,
         "idylleBookSevenCanonicalAlignmentComplete": false,
-        "newAllLanguageWordCount": 11722,
+        "newAllLanguageWordCount": 12557,
         "idylleBookEightCandidateRows": 502,
         "idylleBookEightCandidateChapters": [
           1,
@@ -9528,7 +9557,7 @@
         ],
         "idylleBookFifteenCandidateChaptersComplete": 4,
         "idylleBookFifteenCanonicalAlignmentComplete": false,
-        "valjeanCandidateRows": 1219,
+        "valjeanCandidateRows": 1240,
         "valjeanBookOneCandidateRows": 915,
         "valjeanBookOneCandidateChapters": [
           2,
@@ -9576,16 +9605,17 @@
         "valjeanBookTwoPartialChapters": [],
         "valjeanBookTwoCanonicalAlignmentComplete": false,
         "valjeanBookTwoWitnessChapterTotal": 6,
-        "valjeanBookThreeCandidateRows": 171,
+        "valjeanBookThreeCandidateRows": 192,
         "valjeanBookThreeCandidateChapters": [
           1,
           2,
           3,
           4,
           5,
-          6
+          6,
+          7
         ],
-        "valjeanBookThreeCandidateChaptersComplete": 6,
+        "valjeanBookThreeCandidateChaptersComplete": 7,
         "valjeanBookThreePartialChapters": [],
         "valjeanBookThreeCanonicalAlignmentComplete": false
       },
