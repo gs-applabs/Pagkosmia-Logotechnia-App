@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S174",
+        "id": "HUGO-S175",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,7 +1576,7 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Review Marius Book III II, III, VI, VII, VIII and Book IV I (two packets); resolve name consistency and retain independent certification gates.",
+        "next": "Complete full sentence-level collation of Marius III.2,3,6,7,8, retrieve alternate Testard scan for III.8, then proceed to Fantine and Cosette; distinguish structural audit from editorial credit.",
         "previousRegistryPass": "HUGO-S121",
         "newSourceBasedTranslationCandidates": 0,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
@@ -4414,7 +4414,7 @@
           },
           {
             "path": "data/editorial-staging/hugo/marius-grandfather/S142-book-03-chapter-02.json",
-            "blob": "4e95bf3971ad03afe697580380a09881ab782d36",
+            "blob": "27acfc233a62b1794624840b749309c5a4df89ee",
             "work": "hugo/miserables-3.json",
             "book": 3,
             "chapter": 2,
@@ -4429,12 +4429,20 @@
               "lines": [
                 121,
                 160
-              ]
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  327,
+                  332
+                ],
+                "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_3/02"
+              }
             }
           },
           {
             "path": "data/editorial-staging/hugo/marius-grandfather/S142-book-03-chapter-03.json",
-            "blob": "4e706ce56725109b212f9b9eae637fec6a8043a1",
+            "blob": "20568b34ec719b8e9babce644990a075c1f7dd9d",
             "work": "hugo/miserables-3.json",
             "book": 3,
             "chapter": 3,
@@ -4449,7 +4457,15 @@
               "lines": [
                 122,
                 172
-              ]
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  333,
+                  338
+                ],
+                "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_3/03"
+              }
             }
           },
           {
@@ -4514,7 +4530,7 @@
           },
           {
             "path": "data/editorial-staging/hugo/marius-grandfather/S142-book-03-chapter-06.json",
-            "blob": "9c76b3b1410477a370cc6e679b0e61874c077efb",
+            "blob": "3a270d92fd5f5796857ccfb5f40c11742cb5cb98",
             "work": "hugo/miserables-3.json",
             "book": 3,
             "chapter": 6,
@@ -4529,12 +4545,20 @@
               "lines": [
                 123,
                 181
-              ]
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  344,
+                  348
+                ],
+                "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_3/06"
+              }
             }
           },
           {
             "path": "data/editorial-staging/hugo/marius-grandfather/S142-book-03-chapter-07.json",
-            "blob": "66d83aed00f681c8806858d1f4158233a7eff88f",
+            "blob": "e3b35bc6a9dac56bb24b4c9febf410addabf6b03",
             "work": "hugo/miserables-3.json",
             "book": 3,
             "chapter": 7,
@@ -4549,12 +4573,17 @@
               "lines": [
                 122,
                 284
-              ]
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_3/07",
+                "oldid": 15039351
+              }
             }
           },
           {
             "path": "data/editorial-staging/hugo/marius-grandfather/S142-book-03-chapter-08.json",
-            "blob": "d220d4f5bc52bc2a5c36315cc132f61411e7f6c8",
+            "blob": "07334f756b266ce9275a556ab0f085f9cf5c1fe4",
             "work": "hugo/miserables-3.json",
             "book": 3,
             "chapter": 8,
@@ -4569,12 +4598,21 @@
               "lines": [
                 123,
                 208
-              ]
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  355,
+                  360
+                ],
+                "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_3/08",
+                "oldid": 15039352
+              }
             }
           },
           {
             "path": "data/editorial-staging/hugo/marius-friends-abc/S143-book-04-chapter-01-part-01.json",
-            "blob": "663e4c6b9daea58492ba1b072d5cb01fe2ab31dd",
+            "blob": "766de17814bbb1323da55bc467a1dd7da9f355df",
             "work": "hugo/miserables-3.json",
             "book": 4,
             "chapter": 1,
@@ -4604,7 +4642,7 @@
           },
           {
             "path": "data/editorial-staging/hugo/marius-friends-abc/S143-book-04-chapter-01-part-02.json",
-            "blob": "4873e2483dc1a7ff7050569bd29878dd58df0308",
+            "blob": "e1a5c5828b7ec61083089eda41f855b3f1ed8712",
             "work": "hugo/miserables-3.json",
             "book": 4,
             "chapter": 1,
@@ -10746,13 +10784,13 @@
         "valjeanBookNineWitnessChapterTotal": 6,
         "valjeanBookNineNarrativeChaptersRepresented": 6,
         "latestClosure": {
-          "path": "data/editorial-certification/HUGO-S174-closure-audit.json",
-          "blob": "a353dc70f393c2c39b823938246322e256705691",
-          "reviewedRows": 96,
-          "revisedRows": 28,
+          "path": "data/editorial-certification/HUGO-S175-closure-audit.json",
+          "blob": "a31d3deb4a8e9b87c1705aae0a3bd73475c4e21e",
+          "reviewedRows": 372,
+          "revisedRows": 33,
           "restoredRows": 0,
           "restoredGreekWords": 0,
-          "confirmedFullChapters": 3,
+          "confirmedFullChapters": 1,
           "canonicalCredit": 0,
           "historicalReconciliation": {
             "path": "data/editorial-certification/HUGO-S168-fantine-historical-reconciliation.json",
@@ -10764,13 +10802,13 @@
           }
         },
         "previousClosure": {
-          "path": "data/editorial-certification/HUGO-S173-closure-audit.json",
-          "blob": "ee4f8be0bd369053f44265bd7e64461f5dec597d",
-          "reviewedRows": 61,
-          "revisedRows": 38,
+          "path": "data/editorial-certification/HUGO-S174-closure-audit.json",
+          "blob": "a353dc70f393c2c39b823938246322e256705691",
+          "reviewedRows": 96,
+          "revisedRows": 28,
           "restoredRows": 0,
           "restoredGreekWords": 0,
-          "confirmedFullChapters": 8,
+          "confirmedFullChapters": 3,
           "canonicalCredit": 0,
           "historicalReconciliation": {
             "path": "data/editorial-certification/HUGO-S168-fantine-historical-reconciliation.json",
