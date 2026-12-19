@@ -1,0 +1,332 @@
+{
+  "schemaVersion": 1,
+  "pass": "HUGO-S173",
+  "baselineCommit": "1259d83342594d650bf5d4a11339992ed4ae3cc4",
+  "previousAudit": {
+    "path": "data/editorial-certification/HUGO-S172-closure-audit.json",
+    "blob": "3df7125a132163f5d7b8253e1885df20ee70233f"
+  },
+  "packets": [
+    {
+      "path": "data/editorial-staging/hugo/marius-gillenormand/S140-book-02-chapter-01.json",
+      "previousBlob": "9bd028b4de49b4165efacae609f05103aef7fb6f",
+      "blob": "819e187c697ac78befd0f139d0d6eb683422045f",
+      "chapter": 1,
+      "rows": 10,
+      "changedRows": 4,
+      "unique": 10,
+      "blank": 0,
+      "oldWords": 592,
+      "newWords": 591,
+      "source": {
+        "edition": "Émile Testard, 1890",
+        "pages": [
+          47,
+          49
+        ],
+        "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_2/01&oldid=7217444",
+        "lines": [
+          121,
+          130
+        ],
+        "alternative": {
+          "edition": "Gustave Simon, 1909",
+          "pages": [
+            311,
+            312
+          ],
+          "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_2/01&oldid=10779956"
+        }
+      },
+      "observations": [
+        "Simon has variable paragraph divisions and II for Il; stable Testard anchors retained. Character's prejudiced and violent behavior is literary characterization."
+      ]
+    },
+    {
+      "path": "data/editorial-staging/hugo/marius-gillenormand/S140-book-02-chapter-02.json",
+      "previousBlob": "5b51a95e1289b5ee189727ea57f35a58e58cd0d5",
+      "blob": "bd9c633534702209b3e844647c80f3f1fb95d452",
+      "chapter": 2,
+      "rows": 6,
+      "changedRows": 5,
+      "unique": 6,
+      "blank": 0,
+      "oldWords": 379,
+      "newWords": 383,
+      "source": {
+        "edition": "Émile Testard, 1890",
+        "pages": [
+          50,
+          51
+        ],
+        "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_2/02&oldid=7217447",
+        "lines": [
+          122,
+          127
+        ],
+        "alternative": {
+          "edition": "Gustave Simon, 1909",
+          "pages": [
+            313,
+            313
+          ],
+          "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_2/02&oldid=10780020"
+        }
+      },
+      "observations": [
+        "Testard reads culotte course; Simon reads culotte courte, supporting existing short-breeches translation. Simon has stray 3 and costumé. Incroyables is period fashion label."
+      ]
+    },
+    {
+      "path": "data/editorial-staging/hugo/marius-gillenormand/S140-book-02-chapter-03.json",
+      "previousBlob": "010524c664f7afe3712ed5e9e0415aa60f3d4eaa",
+      "blob": "62240bcfd699f56a1bc4d887c70b8733de486cfe",
+      "chapter": 3,
+      "rows": 5,
+      "changedRows": 3,
+      "unique": 5,
+      "blank": 0,
+      "oldWords": 292,
+      "newWords": 294,
+      "source": {
+        "edition": "Émile Testard, 1890",
+        "pages": [
+          52,
+          53
+        ],
+        "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_2/03&oldid=7217448",
+        "lines": [
+          122,
+          126
+        ],
+        "alternative": {
+          "edition": "Gustave Simon, 1909",
+          "pages": [
+            314,
+            314
+          ],
+          "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_2/03&oldid=10780021"
+        }
+      },
+      "observations": [
+        "Simon Salle versus Testard Sallé; Casimir Périer versus Casimir-Perier. Costume vocabulary requires specialist glossary."
+      ]
+    },
+    {
+      "path": "data/editorial-staging/hugo/marius-gillenormand/S140-book-02-chapter-04.json",
+      "previousBlob": "ef2f0330ac5e79ed7cbef3a9b7c95055c1c069b6",
+      "blob": "540a46bb69c07ac1fe7519f38c04627617535d4d",
+      "chapter": 4,
+      "rows": 4,
+      "changedRows": 3,
+      "unique": 4,
+      "blank": 0,
+      "oldWords": 266,
+      "newWords": 271,
+      "source": {
+        "edition": "Émile Testard, 1890",
+        "pages": [
+          54,
+          55
+        ],
+        "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_2/04&oldid=7217449",
+        "lines": [
+          122,
+          125
+        ],
+        "alternative": {
+          "edition": "Gustave Simon, 1909",
+          "pages": [
+            315,
+            315
+          ],
+          "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_2/04&oldid=10780022"
+        }
+      },
+      "observations": [
+        "Simon displays 17895 and poi where Testard has 1789 followed by punctuation and pas. Retain Testard. Ninety-three is a pun on 1793 and the character's age. Historical remedy is not medical advice."
+      ]
+    },
+    {
+      "path": "data/editorial-staging/hugo/marius-gillenormand/S140-book-02-chapter-05.json",
+      "previousBlob": "2e83befface6c195115627000a3b8254febb33f0",
+      "blob": "f65ed4dd4fd2bcd8f4943b18fa583b6d7ebd9e29",
+      "chapter": 5,
+      "rows": 6,
+      "changedRows": 4,
+      "unique": 6,
+      "blank": 0,
+      "oldWords": 403,
+      "newWords": 414,
+      "source": {
+        "edition": "Émile Testard, 1890",
+        "pages": [
+          56,
+          57
+        ],
+        "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_2/05&oldid=7217450",
+        "lines": [
+          121,
+          126
+        ],
+        "alternative": {
+          "edition": "Gustave Simon, 1909",
+          "pages": [
+            316,
+            316
+          ],
+          "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_2/05&oldid=10780024"
+        }
+      },
+      "observations": [
+        "Both digital witnesses read jordonne; retain sense of ordering without conjectural textual correction. Grand livre is the public debt ledger; viager is life annuity. Simon un femelle vs Testard une femelle."
+      ]
+    },
+    {
+      "path": "data/editorial-staging/hugo/marius-gillenormand/S140-book-02-chapter-06.json",
+      "previousBlob": "65720bf8753f6a2cab15799c4238982b227e320c",
+      "blob": "92544ee2c088e3064302bb7807a0ada1b013f632",
+      "chapter": 6,
+      "rows": 10,
+      "changedRows": 6,
+      "unique": 10,
+      "blank": 0,
+      "oldWords": 662,
+      "newWords": 668,
+      "source": {
+        "edition": "Émile Testard, 1890",
+        "pages": [
+          58,
+          62
+        ],
+        "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_2/06&oldid=7217452",
+        "lines": [
+          122,
+          131
+        ],
+        "alternative": {
+          "edition": "Gustave Simon, 1909",
+          "pages": [
+            317,
+            318
+          ],
+          "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_2/06&oldid=10780025"
+        }
+      },
+      "observations": [
+        "Simon and Testard have same sequence, small punctuation/hyphen differences (vert-galant, nouveau-né). Historical anecdotes are character's claims, not independently verified facts. Monnerons retained as historic coin name."
+      ]
+    },
+    {
+      "path": "data/editorial-staging/hugo/marius-gillenormand/S140-book-02-chapter-07.json",
+      "previousBlob": "10dc6035d5d121674af299b84aa206b9f5429048",
+      "blob": "121a7ba6c4acaf7294ff082923ce1870188f5d33",
+      "chapter": 7,
+      "rows": 5,
+      "changedRows": 3,
+      "unique": 5,
+      "blank": 0,
+      "oldWords": 195,
+      "newWords": 194,
+      "source": {
+        "edition": "Émile Testard, 1890",
+        "pages": [
+          63,
+          64
+        ],
+        "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_2/07&oldid=7217453",
+        "lines": [
+          122,
+          127
+        ],
+        "alternative": {
+          "edition": "Gustave Simon, 1909",
+          "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_2/07&oldid=10780026"
+        }
+      },
+      "observations": [
+        "Testard and Simon differ in capitalization of Restauration; preserve historical period in Greek. All five narrative rows represented."
+      ]
+    },
+    {
+      "path": "data/editorial-staging/hugo/marius-gillenormand/S140-book-02-chapter-08.json",
+      "previousBlob": "cb11ea3c8c26b1734d8a03c2703020cc4d9f7ac8",
+      "blob": "23af6360a190eac8d451c24e040f3dc1b53e1fda",
+      "chapter": 8,
+      "rows": 15,
+      "changedRows": 10,
+      "unique": 15,
+      "blank": 0,
+      "oldWords": 737,
+      "newWords": 751,
+      "source": {
+        "edition": "Émile Testard, 1890",
+        "pages": [
+          65,
+          68
+        ],
+        "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_2/08&oldid=7217455",
+        "lines": [
+          121,
+          137
+        ],
+        "alternative": {
+          "edition": "Gustave Simon, 1909",
+          "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_2/08&oldid=10780027"
+        }
+      },
+      "observations": [
+        "Both witnesses support idiom rendre des points à as surpassing in this context, not giving precedence. Guimpe is garment covering neck/bosom; toute sa personne not only face. Stable source anchors retained."
+      ]
+    }
+  ],
+  "reviewedRows": 61,
+  "changedRows": 38,
+  "reviewedGreekWords": 3566,
+  "netRevisionWords": 40,
+  "newRows": 0,
+  "newGreekWords": 0,
+  "canonicalCredit": 0,
+  "volumes": {
+    "1": {
+      "expected": 70,
+      "full": 0,
+      "partial": 0,
+      "unspecified": 70
+    },
+    "2": {
+      "expected": 76,
+      "full": 0,
+      "partial": 0,
+      "unspecified": 76
+    },
+    "3": {
+      "expected": 76,
+      "full": 67,
+      "partial": 0,
+      "unspecified": 9
+    },
+    "4": {
+      "expected": 76,
+      "full": 61,
+      "partial": 15,
+      "unspecified": 0
+    },
+    "5": {
+      "expected": 67,
+      "full": 53,
+      "partial": 14,
+      "unspecified": 0
+    }
+  },
+  "counts": {
+    "expected": 365,
+    "full": 181,
+    "partial": 29,
+    "unspecified": 155
+  },
+  "limitations": [
+    "Existing text reviewed, not new translation. Full digital witness draft coverage only; printed facsimiles, historical annotations, canonical R260 comparison and independent final review pending.",
+    "29 partial chapters still outstanding."
+  ]
+}

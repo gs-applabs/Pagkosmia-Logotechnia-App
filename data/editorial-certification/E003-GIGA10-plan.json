@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S172",
+        "id": "HUGO-S173",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,7 +1576,7 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Review Marius Book II Gillenormand I–VIII, then Book III; retain incomplete chapters and independent certification gates.",
+        "next": "Review Marius Book III I–VIII and locate ninth unclassified chapter independently from registry; retain unresolved source gaps.",
         "previousRegistryPass": "HUGO-S121",
         "newSourceBasedTranslationCandidates": 0,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
@@ -4160,7 +4160,7 @@
           },
           {
             "path": "data/editorial-staging/hugo/marius-gillenormand/S140-book-02-chapter-01.json",
-            "blob": "9bd028b4de49b4165efacae609f05103aef7fb6f",
+            "blob": "819e187c697ac78befd0f139d0d6eb683422045f",
             "work": "hugo/miserables-3.json",
             "book": 2,
             "chapter": 1,
@@ -4175,12 +4175,21 @@
               "lines": [
                 121,
                 130
-              ]
-            }
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  311,
+                  312
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_2/01&oldid=10779956"
+              }
+            },
+            "chapterCoverage": "full-witness-text"
           },
           {
             "path": "data/editorial-staging/hugo/marius-gillenormand/S140-book-02-chapter-02.json",
-            "blob": "5b51a95e1289b5ee189727ea57f35a58e58cd0d5",
+            "blob": "bd9c633534702209b3e844647c80f3f1fb95d452",
             "work": "hugo/miserables-3.json",
             "book": 2,
             "chapter": 2,
@@ -4195,12 +4204,21 @@
               "lines": [
                 122,
                 127
-              ]
-            }
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  313,
+                  313
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_2/02&oldid=10780020"
+              }
+            },
+            "chapterCoverage": "full-witness-text"
           },
           {
             "path": "data/editorial-staging/hugo/marius-gillenormand/S140-book-02-chapter-03.json",
-            "blob": "010524c664f7afe3712ed5e9e0415aa60f3d4eaa",
+            "blob": "62240bcfd699f56a1bc4d887c70b8733de486cfe",
             "work": "hugo/miserables-3.json",
             "book": 2,
             "chapter": 3,
@@ -4215,12 +4233,21 @@
               "lines": [
                 122,
                 126
-              ]
-            }
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  314,
+                  314
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_2/03&oldid=10780021"
+              }
+            },
+            "chapterCoverage": "full-witness-text"
           },
           {
             "path": "data/editorial-staging/hugo/marius-gillenormand/S140-book-02-chapter-04.json",
-            "blob": "ef2f0330ac5e79ed7cbef3a9b7c95055c1c069b6",
+            "blob": "540a46bb69c07ac1fe7519f38c04627617535d4d",
             "work": "hugo/miserables-3.json",
             "book": 2,
             "chapter": 4,
@@ -4235,12 +4262,21 @@
               "lines": [
                 122,
                 125
-              ]
-            }
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  315,
+                  315
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_2/04&oldid=10780022"
+              }
+            },
+            "chapterCoverage": "full-witness-text"
           },
           {
             "path": "data/editorial-staging/hugo/marius-gillenormand/S140-book-02-chapter-05.json",
-            "blob": "2e83befface6c195115627000a3b8254febb33f0",
+            "blob": "f65ed4dd4fd2bcd8f4943b18fa583b6d7ebd9e29",
             "work": "hugo/miserables-3.json",
             "book": 2,
             "chapter": 5,
@@ -4255,12 +4291,21 @@
               "lines": [
                 121,
                 126
-              ]
-            }
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  316,
+                  316
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_2/05&oldid=10780024"
+              }
+            },
+            "chapterCoverage": "full-witness-text"
           },
           {
             "path": "data/editorial-staging/hugo/marius-gillenormand/S140-book-02-chapter-06.json",
-            "blob": "65720bf8753f6a2cab15799c4238982b227e320c",
+            "blob": "92544ee2c088e3064302bb7807a0ada1b013f632",
             "work": "hugo/miserables-3.json",
             "book": 2,
             "chapter": 6,
@@ -4275,12 +4320,21 @@
               "lines": [
                 122,
                 131
-              ]
-            }
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  317,
+                  318
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_2/06&oldid=10780025"
+              }
+            },
+            "chapterCoverage": "full-witness-text"
           },
           {
             "path": "data/editorial-staging/hugo/marius-gillenormand/S140-book-02-chapter-07.json",
-            "blob": "10dc6035d5d121674af299b84aa206b9f5429048",
+            "blob": "121a7ba6c4acaf7294ff082923ce1870188f5d33",
             "work": "hugo/miserables-3.json",
             "book": 2,
             "chapter": 7,
@@ -4295,12 +4349,17 @@
               "lines": [
                 122,
                 127
-              ]
-            }
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_2/07&oldid=10780026"
+              }
+            },
+            "chapterCoverage": "full-witness-text"
           },
           {
             "path": "data/editorial-staging/hugo/marius-gillenormand/S140-book-02-chapter-08.json",
-            "blob": "cb11ea3c8c26b1734d8a03c2703020cc4d9f7ac8",
+            "blob": "23af6360a190eac8d451c24e040f3dc1b53e1fda",
             "work": "hugo/miserables-3.json",
             "book": 2,
             "chapter": 8,
@@ -4315,8 +4374,13 @@
               "lines": [
                 121,
                 137
-              ]
-            }
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_2/08&oldid=10780027"
+              }
+            },
+            "chapterCoverage": "full-witness-text"
           },
           {
             "path": "data/editorial-staging/hugo/marius-grandfather/S141-book-03-chapter-01.json",
@@ -10652,13 +10716,13 @@
         "valjeanBookNineWitnessChapterTotal": 6,
         "valjeanBookNineNarrativeChaptersRepresented": 6,
         "latestClosure": {
-          "path": "data/editorial-certification/HUGO-S172-closure-audit.json",
-          "blob": "3df7125a132163f5d7b8253e1885df20ee70233f",
-          "reviewedRows": 58,
-          "revisedRows": 33,
+          "path": "data/editorial-certification/HUGO-S173-closure-audit.json",
+          "blob": "ee4f8be0bd369053f44265bd7e64461f5dec597d",
+          "reviewedRows": 61,
+          "revisedRows": 38,
           "restoredRows": 0,
           "restoredGreekWords": 0,
-          "confirmedFullChapters": 4,
+          "confirmedFullChapters": 8,
           "canonicalCredit": 0,
           "historicalReconciliation": {
             "path": "data/editorial-certification/HUGO-S168-fantine-historical-reconciliation.json",
@@ -10670,13 +10734,13 @@
           }
         },
         "previousClosure": {
-          "path": "data/editorial-certification/HUGO-S171-closure-audit.json",
-          "blob": "fdb6f5833a5d9a29683873d9d4e280cf1756f990",
-          "reviewedRows": 56,
-          "revisedRows": 25,
+          "path": "data/editorial-certification/HUGO-S172-closure-audit.json",
+          "blob": "3df7125a132163f5d7b8253e1885df20ee70233f",
+          "reviewedRows": 58,
+          "revisedRows": 33,
           "restoredRows": 0,
           "restoredGreekWords": 0,
-          "confirmedFullChapters": 5,
+          "confirmedFullChapters": 4,
           "canonicalCredit": 0,
           "historicalReconciliation": {
             "path": "data/editorial-certification/HUGO-S168-fantine-historical-reconciliation.json",

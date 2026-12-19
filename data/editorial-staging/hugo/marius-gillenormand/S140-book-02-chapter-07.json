@@ -15,27 +15,32 @@
     "lines": [
       122,
       127
-    ]
+    ],
+    "alternative": {
+      "edition": "Gustave Simon, 1909",
+      "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_2/07&oldid=10780026"
+    }
   },
   "kind": "new-source-based-translation-candidate",
-  "status": "unmapped-awaiting-existing-Greek-comparison",
+  "status": "complete-witness-draft-awaiting-editorial-review-and-existing-Greek-comparison",
   "canonicalCredit": 0,
   "newEditorialRows": 0,
   "productionIntegrated": false,
   "notes": [
-    "Public-domain Hugo text; source line anchors are not canonical IDs. Review historical clothing, finance, wordplay and proper names; Gillenormand provisionally Γκιλνορμάν. Line breaks may divide continuous paragraphs."
+    "Public-domain Hugo text; source line anchors are not canonical IDs. Review historical clothing, finance, wordplay and proper names; Gillenormand provisionally Γκιλνορμάν. Line breaks may divide continuous paragraphs.",
+    "S173: primary digital witness narrative lines compared to existing Greek; selected alternative witness readings checked. Printed facsimile and canonical R260 alignment not certified."
   ],
   "rows": [
     {
       "witnessId": "marius-II-VII-p001",
       "sourceLine": 122,
-      "el": "Τέτοιος ήταν ο κύριος Λυκ-Εσπρί Γκιλνορμάν, που δεν είχε χάσει τα μαλλιά του, περισσότερο γκρίζα παρά άσπρα, και ήταν πάντοτε χτενισμένος με το χτένισμα που ονόμαζαν αυτιά σκύλου. Συνολικά και παρ' όλα αυτά, σεβάσμιος.",
+      "el": "Τέτοιος ήταν ο κύριος Λυκ-Εσπρί Γκιλνορμάν, που δεν είχε χάσει τα μαλλιά του, περισσότερο γκρίζα παρά άσπρα, και χτενιζόταν πάντοτε με το χτένισμα που λεγόταν «αυτιά σκύλου». Συνολικά και παρ' όλα αυτά, σεβάσμιος.",
       "canonicalId": null
     },
     {
       "witnessId": "marius-II-VII-p002",
       "sourceLine": 124,
-      "el": "Είχε κάτι από τον δέκατο όγδοο αιώνα: επιπόλαιος και μεγάλος.",
+      "el": "Είχε κάτι από τον δέκατο όγδοο αιώνα: ανάλαφρος και μεγαλοπρεπής.",
       "canonicalId": null
     },
     {
@@ -47,7 +52,7 @@
     {
       "witnessId": "marius-II-VII-p004",
       "sourceLine": 126,
-      "el": "Και εγκαταλείποντας την κοσμική ζωή, είχε περιτειχιστεί μέσα στις συνήθειές του. Η κυριότερη, και στην οποία ήταν αμετάβλητος, ήταν να κρατά την πόρτα του απολύτως κλειστή την ημέρα και να μη δέχεται ποτέ κανέναν, για οποιαδήποτε υπόθεση, παρά μόνο το βράδυ. Δειπνούσε στις πέντε, ύστερα η πόρτα του ήταν ανοιχτή. Αυτή ήταν η μόδα του αιώνα του και δεν ήθελε να την εγκαταλείψει. — Η μέρα είναι πλέμπα, έλεγε, και δεν αξίζει παρά κλειστό παντζούρι. Οι καθώς πρέπει άνθρωποι ανάβουν το πνεύμα τους όταν το ζενίθ ανάβει τα άστρα του.",
+      "el": "Και εγκαταλείποντας την κοσμική ζωή, είχε περιτειχιστεί μέσα στις συνήθειές του. Η κυριότερη, και στην οποία ήταν αμετάβλητος, ήταν να κρατά την πόρτα του απολύτως κλειστή την ημέρα και να μη δέχεται ποτέ κανέναν, για οποιαδήποτε υπόθεση, παρά μόνο το βράδυ. Δειπνούσε στις πέντε, ύστερα η πόρτα του ήταν ανοιχτή. Αυτή ήταν η μόδα του αιώνα του και δεν ήθελε να την εγκαταλείψει. — Η μέρα είναι λαϊκάντζα, έλεγε, και δεν αξίζει παρά κλειστό παντζούρι. Οι καθώς πρέπει άνθρωποι ανάβουν το πνεύμα τους όταν το ζενίθ ανάβει τα άστρα του.",
       "canonicalId": null
     },
     {
@@ -55,6 +60,18 @@
       "sourceLine": 127,
       "el": "— Και οχυρωνόταν απέναντι σε όλους, ακόμη κι αν ήταν ο βασιλιάς. Παλιά κομψότητα του καιρού του.",
       "canonicalId": null
+    }
+  ],
+  "chapterCoverage": "full-witness-text",
+  "sourceIntegrityObservations": [
+    "Testard and Simon differ in capitalization of Restauration; preserve historical period in Greek. All five narrative rows represented."
+  ],
+  "revisionHistory": [
+    {
+      "pass": "HUGO-S173",
+      "previousBlob": "10dc6035d5d121674af299b84aa206b9f5429048",
+      "reviewedRows": 5,
+      "changedRows": 3
     }
   ]
 }
