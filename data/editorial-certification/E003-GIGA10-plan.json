@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S175",
+        "id": "HUGO-S176",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,7 +1576,7 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Complete full sentence-level collation of Marius III.2,3,6,7,8, retrieve alternate Testard scan for III.8, then proceed to Fantine and Cosette; distinguish structural audit from editorial credit.",
+        "next": "Complete full narrative collation of Marius III.2,3,6; then Fantine and Cosette; preserve provisional name glossary and distinguish digital witnesses from canonical alignment.",
         "previousRegistryPass": "HUGO-S121",
         "newSourceBasedTranslationCandidates": 0,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
@@ -4384,7 +4384,7 @@
           },
           {
             "path": "data/editorial-staging/hugo/marius-grandfather/S141-book-03-chapter-01.json",
-            "blob": "1d1fa66e7adc3fd0f5db705b3ad50e13d6e8f432",
+            "blob": "68a76ee496cdba420df4bc5f1020d45280399ac0",
             "work": "hugo/miserables-3.json",
             "book": 3,
             "chapter": 1,
@@ -4414,7 +4414,7 @@
           },
           {
             "path": "data/editorial-staging/hugo/marius-grandfather/S142-book-03-chapter-02.json",
-            "blob": "27acfc233a62b1794624840b749309c5a4df89ee",
+            "blob": "57f8c325735a59d63b73d4f15daf0a5f4a6d262c",
             "work": "hugo/miserables-3.json",
             "book": 3,
             "chapter": 2,
@@ -4442,7 +4442,7 @@
           },
           {
             "path": "data/editorial-staging/hugo/marius-grandfather/S142-book-03-chapter-03.json",
-            "blob": "20568b34ec719b8e9babce644990a075c1f7dd9d",
+            "blob": "f550368e1b0ca73c32ccbf5af89a7a9ffb5bff2c",
             "work": "hugo/miserables-3.json",
             "book": 3,
             "chapter": 3,
@@ -4470,7 +4470,7 @@
           },
           {
             "path": "data/editorial-staging/hugo/marius-grandfather/S142-book-03-chapter-04.json",
-            "blob": "b90f7594940e2443647501e445c301e2456eabe9",
+            "blob": "8b0e923aac30289a063ce93b390b3b58d6df5dd4",
             "work": "hugo/miserables-3.json",
             "book": 3,
             "chapter": 4,
@@ -4500,7 +4500,7 @@
           },
           {
             "path": "data/editorial-staging/hugo/marius-grandfather/S142-book-03-chapter-05.json",
-            "blob": "4200dc913a1ac4fb9333559e4610f878517f1606",
+            "blob": "50af52b1e5acb65383e3ca90003047fda7caa54c",
             "work": "hugo/miserables-3.json",
             "book": 3,
             "chapter": 5,
@@ -4530,7 +4530,7 @@
           },
           {
             "path": "data/editorial-staging/hugo/marius-grandfather/S142-book-03-chapter-06.json",
-            "blob": "3a270d92fd5f5796857ccfb5f40c11742cb5cb98",
+            "blob": "20e9ebf077ca95766ad59836b315861b27f3e41b",
             "work": "hugo/miserables-3.json",
             "book": 3,
             "chapter": 6,
@@ -4558,7 +4558,7 @@
           },
           {
             "path": "data/editorial-staging/hugo/marius-grandfather/S142-book-03-chapter-07.json",
-            "blob": "e3b35bc6a9dac56bb24b4c9febf410addabf6b03",
+            "blob": "26de9cc2918126f01d77302cd7af3b33d0064da5",
             "work": "hugo/miserables-3.json",
             "book": 3,
             "chapter": 7,
@@ -4577,13 +4577,18 @@
               "alternative": {
                 "edition": "Gustave Simon, 1909",
                 "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_3/07",
-                "oldid": 15039351
+                "oldid": 15039351,
+                "pages": [
+                  350,
+                  354
+                ]
               }
-            }
+            },
+            "chapterCoverage": "full-witness-text"
           },
           {
             "path": "data/editorial-staging/hugo/marius-grandfather/S142-book-03-chapter-08.json",
-            "blob": "07334f756b266ce9275a556ab0f085f9cf5c1fe4",
+            "blob": "37e88b3ef27ec05d9e4f78ca0510e4800e595172",
             "work": "hugo/miserables-3.json",
             "book": 3,
             "chapter": 8,
@@ -4607,8 +4612,14 @@
                 ],
                 "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_3/08",
                 "oldid": 15039352
+              },
+              "additionalWitness": {
+                "edition": "Project Gutenberg eBook 17494, French public-domain transcription, updated 2010-09-27; underlying print edition not independently established",
+                "url": "https://www.gutenberg.org/cache/epub/17494/pg17494-images.html",
+                "chapter": "III.VIII Marbre contre granit"
               }
-            }
+            },
+            "chapterCoverage": "full-witness-text"
           },
           {
             "path": "data/editorial-staging/hugo/marius-friends-abc/S143-book-04-chapter-01-part-01.json",
@@ -10784,13 +10795,13 @@
         "valjeanBookNineWitnessChapterTotal": 6,
         "valjeanBookNineNarrativeChaptersRepresented": 6,
         "latestClosure": {
-          "path": "data/editorial-certification/HUGO-S175-closure-audit.json",
-          "blob": "a31d3deb4a8e9b87c1705aae0a3bd73475c4e21e",
-          "reviewedRows": 372,
-          "revisedRows": 33,
+          "path": "data/editorial-certification/HUGO-S176-closure-audit.json",
+          "blob": "ba7b9e54b7045a649ddd4623e3af757229119c7b",
+          "reviewedRows": 382,
+          "revisedRows": 80,
           "restoredRows": 0,
           "restoredGreekWords": 0,
-          "confirmedFullChapters": 1,
+          "confirmedFullChapters": 2,
           "canonicalCredit": 0,
           "historicalReconciliation": {
             "path": "data/editorial-certification/HUGO-S168-fantine-historical-reconciliation.json",
@@ -10802,13 +10813,13 @@
           }
         },
         "previousClosure": {
-          "path": "data/editorial-certification/HUGO-S174-closure-audit.json",
-          "blob": "a353dc70f393c2c39b823938246322e256705691",
-          "reviewedRows": 96,
-          "revisedRows": 28,
+          "path": "data/editorial-certification/HUGO-S175-closure-audit.json",
+          "blob": "a31d3deb4a8e9b87c1705aae0a3bd73475c4e21e",
+          "reviewedRows": 372,
+          "revisedRows": 33,
           "restoredRows": 0,
           "restoredGreekWords": 0,
-          "confirmedFullChapters": 3,
+          "confirmedFullChapters": 1,
           "canonicalCredit": 0,
           "historicalReconciliation": {
             "path": "data/editorial-certification/HUGO-S168-fantine-historical-reconciliation.json",
