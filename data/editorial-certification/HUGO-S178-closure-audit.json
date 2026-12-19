@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "pass": "HUGO-S178",
+  "baselineCommit": "0668246b09c18c610c3bfd2630d2643a7178b581",
+  "readbackBaseline": "6ff135deaa11c53c383973a4b5c20fc805e8849b",
+  "parallelReconciliation": {
+    "commit": "0668246b09c18c610c3bfd2630d2643a7178b581",
+    "changedFiles": [
+      "Build-Windows.ps1",
+      "docs/R41-INSTALLATION-REPAIR.md",
+      "installer/PGK.iss"
+    ],
+    "scope": "Installer changes only; preserved by using latest tree and non-forced ref update."
+  },
+  "previousAudit": {
+    "path": "data/editorial-certification/HUGO-S177-closure-audit.json",
+    "blob": "dcfe77039d30c8530e14b9024c29a838a3e7d277"
+  },
+  "historicalReconciliation": {
+    "path": "data/editorial-certification/HUGO-S168-fantine-historical-reconciliation.json",
+    "blob": "2d9e09dc773dcf3054fbdbbb45cc0153ce354447"
+  },
+  "artifacts": [
+    {
+      "path": "data/editorial-certification/HUGO-S178-fantine-structural-audit-A.json",
+      "blob": "ac48ce74a7bacd07a4d5cb685ad96f168ff8d466"
+    },
+    {
+      "path": "data/editorial-certification/HUGO-S178-fantine-structural-audit-B.json",
+      "blob": "8a190f6313c70798127fdabd81e14cc4fbc06675"
+    },
+    {
+      "path": "data/editorial-staging/hugo/fantine-historical/S178-book-03-chapters-02-03-overlay.json",
+      "blob": "20c8fc5d58264841043567249364e1e764ea8e4d"
+    }
+  ],
+  "structural": {
+    "files": 17,
+    "rows": 1606,
+    "uniqueIds": 1606,
+    "firstId": "miserables-1-00946",
+    "lastId": "miserables-1-02551",
+    "frenchWords": 55912,
+    "greekWords": 55213,
+    "blankPairs": 0,
+    "invalidHashFormats": 0,
+    "lengthRatioFlags": 0,
+    "excludedOtherWorks": 11,
+    "hashContentsRecomputed": false
+  },
+  "historicalChapterReviews": [
+    {
+      "book": 3,
+      "chapter": 2,
+      "firstId": "miserables-1-01059",
+      "lastId": "miserables-1-01082",
+      "rows": 24,
+      "coverage": "full-digital-witness-draft",
+      "overlayPath": "data/editorial-staging/hugo/fantine-historical/S178-book-03-chapters-02-03-overlay.json",
+      "overlayBlob": "20c8fc5d58264841043567249364e1e764ea8e4d",
+      "source": {
+        "edition": "Émile Testard, 1890",
+        "pages": [
+          227,
+          234
+        ],
+        "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_1/Livre_3/02&oldid=7060341"
+      },
+      "alternative": {
+        "edition": "Gustave Simon, 1908",
+        "pages": [
+          126,
+          129
+        ],
+        "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_1/Livre_3/02&oldid=10726971"
+      },
+      "changedRows": 10
+    },
+    {
+      "book": 3,
+      "chapter": 3,
+      "firstId": "miserables-1-01083",
+      "lastId": "miserables-1-01097",
+      "rows": 15,
+      "coverage": "full-digital-witness-draft",
+      "overlayPath": "data/editorial-staging/hugo/fantine-historical/S178-book-03-chapters-02-03-overlay.json",
+      "overlayBlob": "20c8fc5d58264841043567249364e1e764ea8e4d",
+      "source": {
+        "edition": "Émile Testard, 1890",
+        "pages": [
+          235,
+          240
+        ],
+        "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_1/Livre_3/03&oldid=7060343"
+      },
+      "alternative": {
+        "edition": "Gustave Simon, 1908",
+        "pages": [
+          130,
+          133
+        ],
+        "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_1/Livre_3/03&oldid=10727070"
+      },
+      "changedRows": 7
+    }
+  ],
+  "reviewedRows": 39,
+  "changedRows": 17,
+  "reviewedGreekWords": 2929,
+  "netRevisionWords": 37,
+  "newRows": 0,
+  "newGreekWords": 0,
+  "canonicalCredit": 0,
+  "volumes": {
+    "1": {
+      "expected": 70,
+      "full": 2,
+      "partial": 0,
+      "unspecified": 68
+    },
+    "2": {
+      "expected": 76,
+      "full": 0,
+      "partial": 0,
+      "unspecified": 76
+    },
+    "3": {
+      "expected": 76,
+      "full": 76,
+      "partial": 0,
+      "unspecified": 0
+    },
+    "4": {
+      "expected": 76,
+      "full": 61,
+      "partial": 15,
+      "unspecified": 0
+    },
+    "5": {
+      "expected": 67,
+      "full": 53,
+      "partial": 14,
+      "unspecified": 0
+    }
+  },
+  "counts": {
+    "expected": 365,
+    "full": 192,
+    "partial": 29,
+    "unspecified": 144
+  },
+  "limitations": [
+    "Structural readback over 1606 rows is not bilingual editing or new translation. Hash formats verified, not digest contents.",
+    "Only Fantine III.2–3 inspected against external Testard/Simon chapter narratives and targeted Greek revisions stored as an overlay; underlying historical files remain unchanged.",
+    "Digital draft completeness only; independent sentence-level review, printed facsimiles and production R260/R376 reconciliation pending."
+  ]
+}

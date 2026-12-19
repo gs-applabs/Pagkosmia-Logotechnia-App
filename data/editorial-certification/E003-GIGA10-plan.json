@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S177",
+        "id": "HUGO-S178",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,7 +1576,7 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Fantine and Cosette: compare registered drafts and recovered historical bilingual rows to public-domain witnesses; prioritize newly restored omissions, not repeated structural audits. Preserve distinct canonical and production gates.",
+        "next": "Fantine III.1, III.4–9 and IV: compare stored French and Greek to public-domain witnesses; register overlays without mutating hash-bound historical drafts; recover actual missing passages. Continue first-book candidate review and Cosette after Fantine.",
         "previousRegistryPass": "HUGO-S121",
         "newSourceBasedTranslationCandidates": 0,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
@@ -10798,6 +10798,25 @@
         "valjeanBookNineWitnessChapterTotal": 6,
         "valjeanBookNineNarrativeChaptersRepresented": 6,
         "latestClosure": {
+          "path": "data/editorial-certification/HUGO-S178-closure-audit.json",
+          "blob": "d1e37c541a2ae0b7f0574b55fe2b80d17f08ccb5",
+          "reviewedRows": 39,
+          "structurallyReviewedRows": 1606,
+          "revisedRows": 17,
+          "restoredRows": 0,
+          "restoredGreekWords": 0,
+          "confirmedFullChapters": 2,
+          "canonicalCredit": 0,
+          "historicalReconciliation": {
+            "path": "data/editorial-certification/HUGO-S168-fantine-historical-reconciliation.json",
+            "blob": "2d9e09dc773dcf3054fbdbbb45cc0153ce354447",
+            "existingBilingualRows": 1606,
+            "matchedMissingLocators": 34,
+            "unresolvedRegistryLocators": 0,
+            "chapterCoverageQualification": "All narrative chapter locators represented across current registry and historical staging; not full textual or canonical certification."
+          }
+        },
+        "previousClosure": {
           "path": "data/editorial-certification/HUGO-S177-closure-audit.json",
           "blob": "dcfe77039d30c8530e14b9024c29a838a3e7d277",
           "reviewedRows": 134,
@@ -10815,24 +10834,62 @@
             "chapterCoverageQualification": "All narrative chapter locators represented across current registry and historical staging; not full textual or canonical certification."
           }
         },
-        "previousClosure": {
-          "path": "data/editorial-certification/HUGO-S176-closure-audit.json",
-          "blob": "ba7b9e54b7045a649ddd4623e3af757229119c7b",
-          "reviewedRows": 382,
-          "revisedRows": 80,
-          "restoredRows": 0,
-          "restoredGreekWords": 0,
-          "confirmedFullChapters": 2,
-          "canonicalCredit": 0,
-          "historicalReconciliation": {
-            "path": "data/editorial-certification/HUGO-S168-fantine-historical-reconciliation.json",
-            "blob": "2d9e09dc773dcf3054fbdbbb45cc0153ce354447",
-            "existingBilingualRows": 1606,
-            "matchedMissingLocators": 34,
-            "unresolvedRegistryLocators": 0,
-            "chapterCoverageQualification": "All narrative chapter locators represented across current registry and historical staging; not full textual or canonical certification."
+        "historicalChapterReviews": [
+          {
+            "book": 3,
+            "chapter": 2,
+            "firstId": "miserables-1-01059",
+            "lastId": "miserables-1-01082",
+            "rows": 24,
+            "coverage": "full-digital-witness-draft",
+            "overlayPath": "data/editorial-staging/hugo/fantine-historical/S178-book-03-chapters-02-03-overlay.json",
+            "overlayBlob": "20c8fc5d58264841043567249364e1e764ea8e4d",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                227,
+                234
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_1/Livre_3/02&oldid=7060341"
+            },
+            "alternative": {
+              "edition": "Gustave Simon, 1908",
+              "pages": [
+                126,
+                129
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_1/Livre_3/02&oldid=10726971"
+            },
+            "changedRows": 10
+          },
+          {
+            "book": 3,
+            "chapter": 3,
+            "firstId": "miserables-1-01083",
+            "lastId": "miserables-1-01097",
+            "rows": 15,
+            "coverage": "full-digital-witness-draft",
+            "overlayPath": "data/editorial-staging/hugo/fantine-historical/S178-book-03-chapters-02-03-overlay.json",
+            "overlayBlob": "20c8fc5d58264841043567249364e1e764ea8e4d",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                235,
+                240
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_1/Livre_3/03&oldid=7060343"
+            },
+            "alternative": {
+              "edition": "Gustave Simon, 1908",
+              "pages": [
+                130,
+                133
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_1/Livre_3/03&oldid=10727070"
+            },
+            "changedRows": 7
           }
-        }
+        ]
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
