@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "pass": "S182B",
+  "baselineCommit": "0d3ee5b120150cea7187bb7996b94e5dc69f0729",
+  "priorAudit": {
+    "path": "data/editorial-certification/S182-offline-corpus-audit.json",
+    "blob": "7dbf3c474710b00f1d88447c5c92d0bd5810d399"
+  },
+  "additionalSemanticRepairs": {
+    "path": "data/editorial-staging/hugo/S182B-local-source-repairs.tsv",
+    "blob": "f780f196d0f396e09a05756d132f4da69f1bd9c5",
+    "count": 7
+  },
+  "baseArchiveSha256": "8509810e294309bc4eac07d5f34b7186a0c94de0b5e575531b87ea7e252bafcf",
+  "previousCandidateSha256": "6c832cbeccb2fc352e11598ed8cea423f0220170423c3db92f1e2ce257aacd2f",
+  "candidateArchiveSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "candidateBytes": 25697365,
+  "localCombinedPatchSha256": "27f0af8d6ffbed4aae7a340f1e4210f81c1d4f765d68bb1cb8a7a38a40b9c4c0",
+  "localAuditSha256": "1df5429d93b8b3cf18c5fd98a36e38e153db204c989e0f2affaf193ffb45031b",
+  "sourceRowsScreened": 128919,
+  "greekWordsScreened": 4017471,
+  "semanticRepairs": 50,
+  "typographicRepairs": 311,
+  "totalDistinctChangedRows": 361,
+  "flaggedRows": 92,
+  "flagsDisposition": {
+    "repaired": 50,
+    "preservedSeparator": 39,
+    "preservedCiphertext": 1,
+    "preservedLatinInscription": 1,
+    "preservedBilingualQuotation": 1
+  },
+  "coverageUnchanged": true,
+  "sourceFieldsUnchanged": true,
+  "outputReadbackVerified": true,
+  "productionPublished": false,
+  "canonicalCredit": 0,
+  "externalWitnessCollation": false,
+  "qualification": "The 92 distinct flags produced by this narrow heuristic sweep were addressed or reviewed for retention. This does not exclude other defects. The seven further Greek replacements use the stored French text, not an external witness. This supersedes the earlier candidate; both historical staging and production rights/installer gates remain unresolved."
+}
