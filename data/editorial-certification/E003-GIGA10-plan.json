@@ -1576,7 +1576,7 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "S169: reconcile Fantine registry gaps against recovered historical bilingual files; review remaining partial chapters and unclassified legacy coverage. Printed facsimiles, canonical alignment, final editing, production replay pending.",
+        "next": "S169: review remaining condensed and unclassified witness chapters; reconcile canonical R260 sources and existing Greek without double counting; resolve source pagination, final editing, production replay and Windows CI.",
         "previousRegistryPass": "HUGO-S121",
         "newSourceBasedTranslationCandidates": 0,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
@@ -10261,8 +10261,8 @@
         "idylleBookOneCandidateChaptersComplete": 5,
         "idylleBookOneCanonicalAlignmentComplete": false,
         "idylleCanonicalAlignmentComplete": false,
-        "idylleWitnessChaptersRepresented": 48,
-        "idylleWitnessBooksRepresented": 6,
+        "idylleWitnessChaptersRepresented": 76,
+        "idylleWitnessBooksRepresented": 15,
         "idylleBookOnePartialChapters": [
           5
         ],
@@ -10572,8 +10572,7 @@
         "valjeanBookNineNarrativeChaptersRepresented": 6,
         "latestClosure": {
           "path": "data/editorial-certification/HUGO-S168-five-volume-closure-audit.json",
-          "blob": "22174f31319ac7d84be1e5a0cac49f8e9b2df0ec",
-          "reviewedRows": 448,
+          "blob": "66b0fd529b46fbc10d70a8a74f3d79077219cb17",
           "revisedRows": 5,
           "restoredRows": 3,
           "restoredGreekWords": 187,
@@ -10583,7 +10582,16 @@
             "rows": 24,
             "greekWords": 1182
           },
-          "canonicalCredit": 0
+          "canonicalCredit": 0,
+          "reopenedPacketRows": 448,
+          "historicalReconciliation": {
+            "path": "data/editorial-certification/HUGO-S168-fantine-historical-reconciliation.json",
+            "blob": "2d9e09dc773dcf3054fbdbbb45cc0153ce354447",
+            "existingBilingualRows": 1606,
+            "matchedMissingLocators": 34,
+            "unresolvedRegistryLocators": 0,
+            "chapterCoverageQualification": "All narrative chapter locators represented across current registry and historical staging; not full textual or canonical certification."
+          }
         }
       },
       "correctedPriorPass": {

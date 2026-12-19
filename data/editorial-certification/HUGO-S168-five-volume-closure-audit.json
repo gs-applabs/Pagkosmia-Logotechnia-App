@@ -290,8 +290,8 @@
       ]
     },
     "4": {
-      "expected": 75,
-      "represented": 75,
+      "expected": 76,
+      "represented": 76,
       "packets": 76,
       "rows": 3842,
       "full": [
@@ -354,7 +354,8 @@
         "15.1",
         "15.2",
         "15.3",
-        "15.4"
+        "15.4",
+        "7.4"
       ],
       "partial": [
         "1.5",
@@ -375,7 +376,8 @@
       ],
       "unspecified": [],
       "missing": [],
-      "splitOrOverlappingPackets": []
+      "splitOrOverlappingPackets": [],
+      "tocCorrection": "Testard TOC Livre VII has four chapters; VII.IV already registered."
     },
     "5": {
       "expected": 67,
@@ -459,14 +461,15 @@
     }
   },
   "restoration": {
-    "reviewedPacketRows": 448,
     "revisedRows": 5,
     "fullyRestoredPreviouslyCondensedRows": 3,
     "restoredRowGreekWords": 187,
     "chaptersRevised": 3,
     "remainingCondensedIXIV": [
       191
-    ]
+    ],
+    "reopenedPacketRows": 448,
+    "qualification": "Packet row count is scope of reopened files, not a row-by-row philological review."
   },
   "appendix": {
     "path": "data/editorial-staging/hugo/jean-valjean/S168-appendix-daelli.json",
@@ -481,5 +484,13 @@
     "Canonical R260 work files not present in the inspected repository tree; canonical alignment and runtime replay remain unresolved.",
     "Chapter structure counts are inventory denominators; printed facsimiles and row-by-row comparison not completed.",
     "Windows CI failed on baseline; not fixed by literary pass."
-  ]
+  ],
+  "historicalReconciliation": {
+    "path": "data/editorial-certification/HUGO-S168-fantine-historical-reconciliation.json",
+    "blob": "2d9e09dc773dcf3054fbdbbb45cc0153ce354447",
+    "existingBilingualRows": 1606,
+    "matchedMissingLocators": 34,
+    "unresolvedRegistryLocators": 0,
+    "chapterCoverageQualification": "All narrative chapter locators represented across current registry and historical staging; not full textual or canonical certification."
+  }
 }
