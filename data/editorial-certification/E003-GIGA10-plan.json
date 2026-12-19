@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Part V book I chapter XXII onward; previous partial witness chapters, printed facsimiles, canonical alignment and production replay pending.",
+        "next": "Part V book II chapter I (L’intestin de Léviathan); book I has 24 chapters, all represented, full drafts and partial drafts kept separate. Printed facsimiles, prior partial chapters, canonical alignment and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 245,
+        "newSourceBasedTranslationCandidates": 331,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 11660,
+        "cumulativeSourceBasedTranslationCandidates": 11746,
         "candidateChapters": [
           1,
           2,
@@ -8557,6 +8557,93 @@
                 "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_5/Livre_1/21&oldid=11005127"
               }
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/jean-valjean/S162-book-01-chapter-22-partial.json",
+            "blob": "20794efdbe86a28629fc360b965335ba7a01ed12",
+            "work": "hugo/miserables-5.json",
+            "book": 1,
+            "chapter": 22,
+            "rows": 25,
+            "chapterCoverage": "partial-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                133,
+                138
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_5/Livre_1/22&oldid=7218344",
+              "lines": [
+                122,
+                150
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  83,
+                  85
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_5/Livre_1/22&oldid=11005128"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/jean-valjean/S162-book-01-chapter-23-partial.json",
+            "blob": "c092bba0d772b9f8d4735bbf33c0c91a2bccc4ec",
+            "work": "hugo/miserables-5.json",
+            "book": 1,
+            "chapter": 23,
+            "rows": 38,
+            "chapterCoverage": "partial-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                139,
+                144
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_5/Livre_1/23&oldid=7218345",
+              "lines": [
+                122,
+                181
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  86,
+                  88
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_5/Livre_1/23&oldid=11005134"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/jean-valjean/S162-book-01-chapter-24.json",
+            "blob": "18eef05e7869c58ed2cdbcb9e44b4bf6bbd8b016",
+            "work": "hugo/miserables-5.json",
+            "book": 1,
+            "chapter": 24,
+            "rows": 23,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                145,
+                149
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_5/Livre_1/24&oldid=7218347",
+              "lines": [
+                123,
+                152
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  89,
+                  92
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_5/Livre_1/24&oldid=11005133"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -8911,7 +8998,7 @@
         ],
         "mariusBookEightCandidateChaptersComplete": 22,
         "mariusBookEightCanonicalAlignmentComplete": false,
-        "newGreekWordCount": 6284,
+        "newGreekWordCount": 8600,
         "greekWordCountMethod": "Unicode letter/number word tokens containing Greek script; marked condensed rows and author footnotes excluded.",
         "greekWordTarget": 12001,
         "greekWordTargetMet": false,
@@ -8993,7 +9080,7 @@
         ],
         "idylleBookSevenCandidateChaptersComplete": 4,
         "idylleBookSevenCanonicalAlignmentComplete": false,
-        "newAllLanguageWordCount": 6291,
+        "newAllLanguageWordCount": 8607,
         "idylleBookEightCandidateRows": 502,
         "idylleBookEightCandidateChapters": [
           1,
@@ -9093,8 +9180,8 @@
         ],
         "idylleBookFifteenCandidateChaptersComplete": 4,
         "idylleBookFifteenCanonicalAlignmentComplete": false,
-        "valjeanCandidateRows": 829,
-        "valjeanBookOneCandidateRows": 829,
+        "valjeanCandidateRows": 915,
+        "valjeanBookOneCandidateRows": 915,
         "valjeanBookOneCandidateChapters": [
           2,
           3,
@@ -9108,9 +9195,10 @@
           16,
           17,
           19,
-          20
+          20,
+          24
         ],
-        "valjeanBookOneCandidateChaptersComplete": 13,
+        "valjeanBookOneCandidateChaptersComplete": 14,
         "valjeanBookOnePartialChapters": [
           1,
           6,
@@ -9119,10 +9207,14 @@
           13,
           14,
           18,
-          21
+          21,
+          22,
+          23
         ],
         "valjeanBookOneCanonicalAlignmentComplete": false,
-        "valjeanCanonicalAlignmentComplete": false
+        "valjeanCanonicalAlignmentComplete": false,
+        "valjeanBookOneWitnessChapterTotal": 24,
+        "valjeanBookOneNarrativeChaptersRepresented": 24
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
