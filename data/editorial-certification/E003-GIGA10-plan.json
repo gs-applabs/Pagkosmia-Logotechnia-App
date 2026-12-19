@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Part V book III chapter I; book II has six full witness drafts. Printed facsimiles, prior partial chapters, canonical alignment and production replay pending.",
+        "next": "Part V book III chapter IV (Lui aussi porte sa croix); printed facsimiles, prior partial chapters, canonical alignment and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 61,
+        "newSourceBasedTranslationCandidates": 166,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 11879,
+        "cumulativeSourceBasedTranslationCandidates": 11984,
         "candidateChapters": [
           1,
           2,
@@ -8818,6 +8818,93 @@
                 "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_5/Livre_2/06&oldid=11005989"
               }
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/jean-valjean/S163-book-03-chapter-01.json",
+            "blob": "53244019f647c3275bd6b8ceda05d9f9cb9c4516",
+            "work": "hugo/miserables-5.json",
+            "book": 3,
+            "chapter": 1,
+            "rows": 41,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                189,
+                197
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_5/Livre_3/01&oldid=7218360",
+              "lines": [
+                123,
+                168
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  113,
+                  118
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_5/Livre_3/01&oldid=11006569"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/jean-valjean/S163-book-03-chapter-02.json",
+            "blob": "1a257706bd67d90c2d57c9399b1ed008339abe19",
+            "work": "hugo/miserables-5.json",
+            "book": 3,
+            "chapter": 2,
+            "rows": 19,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                199,
+                202
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_5/Livre_3/02&oldid=7218362",
+              "lines": [
+                122,
+                145
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  119,
+                  120
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_5/Livre_3/02&oldid=11006570"
+              }
+            }
+          },
+          {
+            "path": "data/editorial-staging/hugo/jean-valjean/S163-book-03-chapter-03.json",
+            "blob": "4c7ed57982fec6bf34f0918537f989f1d2ecc830",
+            "work": "hugo/miserables-5.json",
+            "book": 3,
+            "chapter": 3,
+            "rows": 45,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                203,
+                209
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_5/Livre_3/03&oldid=7218364",
+              "lines": [
+                122,
+                187
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  121,
+                  124
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_5/Livre_3/03&oldid=11006571"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -9172,7 +9259,7 @@
         ],
         "mariusBookEightCandidateChaptersComplete": 22,
         "mariusBookEightCanonicalAlignmentComplete": false,
-        "newGreekWordCount": 3404,
+        "newGreekWordCount": 7911,
         "greekWordCountMethod": "Unicode letter/number word tokens containing Greek script; marked condensed rows and author footnotes excluded.",
         "greekWordTarget": 12001,
         "greekWordTargetMet": false,
@@ -9254,7 +9341,7 @@
         ],
         "idylleBookSevenCandidateChaptersComplete": 4,
         "idylleBookSevenCanonicalAlignmentComplete": false,
-        "newAllLanguageWordCount": 3434,
+        "newAllLanguageWordCount": 7943,
         "idylleBookEightCandidateRows": 502,
         "idylleBookEightCandidateChapters": [
           1,
@@ -9354,7 +9441,7 @@
         ],
         "idylleBookFifteenCandidateChaptersComplete": 4,
         "idylleBookFifteenCanonicalAlignmentComplete": false,
-        "valjeanCandidateRows": 1048,
+        "valjeanCandidateRows": 1153,
         "valjeanBookOneCandidateRows": 915,
         "valjeanBookOneCandidateChapters": [
           2,
@@ -9401,7 +9488,16 @@
         "valjeanBookTwoCandidateChaptersComplete": 6,
         "valjeanBookTwoPartialChapters": [],
         "valjeanBookTwoCanonicalAlignmentComplete": false,
-        "valjeanBookTwoWitnessChapterTotal": 6
+        "valjeanBookTwoWitnessChapterTotal": 6,
+        "valjeanBookThreeCandidateRows": 105,
+        "valjeanBookThreeCandidateChapters": [
+          1,
+          2,
+          3
+        ],
+        "valjeanBookThreeCandidateChaptersComplete": 3,
+        "valjeanBookThreePartialChapters": [],
+        "valjeanBookThreeCanonicalAlignmentComplete": false
       },
       "correctedPriorPass": {
         "id": "HUGO-S120",
