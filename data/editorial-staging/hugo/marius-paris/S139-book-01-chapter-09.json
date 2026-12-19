@@ -15,21 +15,26 @@
     "lines": [
       121,
       127
-    ]
+    ],
+    "alternative": {
+      "edition": "Gustave Simon, 1909",
+      "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_1/09&oldid=10779482"
+    }
   },
   "kind": "new-source-based-translation-candidate",
-  "status": "unmapped-awaiting-existing-Greek-comparison",
+  "status": "complete-witness-draft-awaiting-editorial-review-and-existing-Greek-comparison",
   "canonicalCredit": 0,
   "newEditorialRows": 0,
   "productionIntegrated": false,
   "notes": [
-    "Public-domain Hugo text; source line anchors are not canonical IDs. Review Parisian slang, wordplay, Latin phrases and proper names before production."
+    "Public-domain Hugo text; source line anchors are not canonical IDs. Review Parisian slang, wordplay, Latin phrases and proper names before production.",
+    "S171: primary digital witness paragraph coverage and Greek reviewed; selected passages checked against Simon. No printed facsimile or canonical R260 certification."
   ],
   "rows": [
     {
       "witnessId": "marius-I-IX-p001",
       "sourceLine": 121,
-      "el": "Υπήρχε κάτι από αυτό το παιδί στον Ποκλέν, γιο της κεντρικής αγοράς· υπήρχε κάτι στον Μπωμαρσαί. Η χαμινιά είναι μια απόχρωση του γαλατικού πνεύματος. Αναμεμειγμένη με την κοινή λογική, της προσθέτει κάποτε δύναμη, όπως το οινόπνευμα στο κρασί. Κάποτε είναι ελάττωμα. Ο Όμηρος επαναλαμβάνεται, έστω· θα μπορούσε κανείς να πει πως ο Βολταίρος κάνει το χαμίνι. Ο Καμίγ Ντεμουλέν ήταν παιδί των προαστίων.",
+      "el": "Υπήρχε κάτι από αυτό το παιδί στον Ποκλέν, γιο της κεντρικής αγοράς· υπήρχε κάτι στον Μπωμαρσαί. Η σκανταλιά του χαμινιού είναι μια απόχρωση του γαλατικού πνεύματος. Αναμεμειγμένη με την κοινή λογική, της προσθέτει κάποτε δύναμη, όπως το οινόπνευμα στο κρασί. Κάποτε είναι ελάττωμα. Ο Όμηρος επαναλαμβάνεται, έστω· θα μπορούσε κανείς να πει πως ο Βολταίρος κάνει το χαμίνι. Ο Καμίγ Ντεμουλέν ήταν παιδί των προαστίων.",
       "canonicalId": null
     },
     {
@@ -41,7 +46,7 @@
     {
       "witnessId": "marius-I-IX-p003",
       "sourceLine": 123,
-      "el": "Το χαμίνι του Παρισιού είναι ευλαβικό, ειρωνικό και αυθάδες. Έχει άσχημα δόντια γιατί τρέφεται άσχημα και υποφέρει το στομάχι του, και ωραία μάτια γιατί έχει πνεύμα. Αν ήταν παρών ο Ιεχωβά, θα ανέβαινε κουτσό τα σκαλοπάτια του παραδείσου. Είναι δυνατό στην πάλη με λακτίσματα. Όλες οι εξελίξεις είναι δυνατές γι' αυτό.",
+      "el": "Το χαμίνι του Παρισιού είναι ευλαβικό, ειρωνικό και αυθάδες. Έχει άσχημα δόντια γιατί τρέφεται άσχημα και υποφέρει το στομάχι του, και ωραία μάτια γιατί έχει πνεύμα. Αν ήταν παρών ο Ιεχωβά, θα ανέβαινε κουτσό τα σκαλοπάτια του παραδείσου. Είναι επιδέξιο στη σαβάτ. Κάθε εξέλιξη είναι δυνατή γι' αυτό.",
       "canonicalId": null
     },
     {
@@ -59,8 +64,20 @@
     {
       "witnessId": "marius-I-IX-p006",
       "sourceLine": 127,
-      "el": "Συνολικά, και για να συνοψίσουμε τα πάντα με μια λέξη, το χαμίνι είναι ένα πλάσμα που διασκεδάζει, επειδή είναι δυστυχισμένο.",
+      "el": "Εντέλει, για να τα συνοψίσουμε όλα με μια λέξη, το χαμίνι είναι ένα πλάσμα που διασκεδάζει, επειδή είναι δυστυχισμένο.",
       "canonicalId": null
+    }
+  ],
+  "chapterCoverage": "full-witness-text",
+  "sourceIntegrityObservations": [
+    "Simon has boa sens where Testard has bon sens; likely transcription defect. Savate retained as named French discipline; a glossary note is appropriate."
+  ],
+  "revisionHistory": [
+    {
+      "pass": "HUGO-S171",
+      "previousBlob": "70cfa9bd92c26aecbe2c5c902529145460dbe137",
+      "reviewedRows": 6,
+      "changedRows": 3
     }
   ]
 }
