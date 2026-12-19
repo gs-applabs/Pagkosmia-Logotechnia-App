@@ -1576,9 +1576,9 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Part V book VI chapter II; prior partial chapters, printed facsimiles, canonical alignment and production replay pending.",
+        "next": "Part V book VI chapter III (L’inséparable); prior partial chapters, printed facsimiles, canonical alignment and production replay pending.",
         "previousRegistryPass": "HUGO-S121",
-        "newSourceBasedTranslationCandidates": 322,
+        "newSourceBasedTranslationCandidates": 397,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
         "candidateBlob": "6f18e026c95ecb7a75c182044795c2c0c785a0f8",
         "candidateCommit": "a2ccd41f8361a84ef2a8daaa27c5fa092ca0e0ab",
@@ -1597,7 +1597,7 @@
           "author": "Victor Hugo",
           "originalPublication": 1862
         },
-        "cumulativeSourceBasedTranslationCandidates": 12847,
+        "cumulativeSourceBasedTranslationCandidates": 12922,
         "candidateChapters": [
           1,
           2,
@@ -9456,6 +9456,35 @@
                 "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_5/Livre_6/01&oldid=11015799"
               }
             }
+          },
+          {
+            "path": "data/editorial-staging/hugo/jean-valjean/S165-book-06-chapter-02.json",
+            "blob": "d0efb798f88cb5fb5555d44a78457014f18311fa",
+            "work": "hugo/miserables-5.json",
+            "book": 6,
+            "chapter": 2,
+            "rows": 75,
+            "chapterCoverage": "complete-witness-text",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                357,
+                370
+              ],
+              "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_5/Livre_6/02&oldid=7219159",
+              "lines": [
+                122,
+                221
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "pages": [
+                  208,
+                  215
+                ],
+                "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_5/Livre_6/02&oldid=11015800"
+              }
+            }
           }
         ],
         "bookOneCandidateChaptersComplete": 14,
@@ -9810,10 +9839,10 @@
         ],
         "mariusBookEightCandidateChaptersComplete": 22,
         "mariusBookEightCanonicalAlignmentComplete": false,
-        "newGreekWordCount": 10243,
+        "newGreekWordCount": 13685,
         "greekWordCountMethod": "Unicode letter/number word tokens containing Greek script; marked condensed rows and author footnotes excluded.",
         "greekWordTarget": 12001,
-        "greekWordTargetMet": false,
+        "greekWordTargetMet": true,
         "idylleCandidateRows": 3842,
         "idylleBookOneCandidateRows": 381,
         "idylleBookOneCandidateChapters": [
@@ -9892,7 +9921,7 @@
         ],
         "idylleBookSevenCandidateChaptersComplete": 4,
         "idylleBookSevenCanonicalAlignmentComplete": false,
-        "newAllLanguageWordCount": 10255,
+        "newAllLanguageWordCount": 13698,
         "idylleBookEightCandidateRows": 502,
         "idylleBookEightCandidateChapters": [
           1,
@@ -9992,7 +10021,7 @@
         ],
         "idylleBookFifteenCandidateChaptersComplete": 4,
         "idylleBookFifteenCanonicalAlignmentComplete": false,
-        "valjeanCandidateRows": 2016,
+        "valjeanCandidateRows": 2091,
         "valjeanBookOneCandidateRows": 915,
         "valjeanBookOneCandidateChapters": [
           2,
@@ -10086,12 +10115,13 @@
         "valjeanBookFiveCanonicalAlignmentComplete": false,
         "valjeanBookFiveWitnessChapterTotal": 8,
         "valjeanBookFiveNarrativeChaptersRepresented": 8,
-        "valjeanBookSixCandidateRows": 132,
+        "valjeanBookSixCandidateRows": 207,
         "valjeanBookSixCandidateChapters": [
-          1
+          1,
+          2
         ],
         "valjeanBookSixPartialChapters": [],
-        "valjeanBookSixCandidateChaptersComplete": 1,
+        "valjeanBookSixCandidateChaptersComplete": 2,
         "valjeanBookSixCanonicalAlignmentComplete": false
       },
       "correctedPriorPass": {
