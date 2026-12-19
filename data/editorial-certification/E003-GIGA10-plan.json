@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S171",
+        "id": "HUGO-S172",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,7 +1576,7 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Review Marius I.X–XIII; remaining unclassified and partial chapters, facsimile and canonical alignment pending.",
+        "next": "Review Marius Book II Gillenormand I–VIII, then Book III; retain incomplete chapters and independent certification gates.",
         "previousRegistryPass": "HUGO-S121",
         "newSourceBasedTranslationCandidates": 0,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
@@ -4060,7 +4060,7 @@
           },
           {
             "path": "data/editorial-staging/hugo/marius-paris/S139-book-01-chapter-10.json",
-            "blob": "08988dc649b9ff377c6a22465ec4dac2a91e4958",
+            "blob": "d5e29413973235d721b61889e8d5d47b3c731aa6",
             "work": "hugo/miserables-3.json",
             "book": 1,
             "chapter": 10,
@@ -4075,12 +4075,17 @@
               "lines": [
                 123,
                 146
-              ]
-            }
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_1/10"
+              }
+            },
+            "chapterCoverage": "full-witness-text"
           },
           {
             "path": "data/editorial-staging/hugo/marius-paris/S139-book-01-chapter-11.json",
-            "blob": "973b54eca1f3712615fa1e14a3276602b13f6422",
+            "blob": "fde98db0709587473eaa67fff72ffb2b2ee5f3a6",
             "work": "hugo/miserables-3.json",
             "book": 1,
             "chapter": 11,
@@ -4095,12 +4100,17 @@
               "lines": [
                 122,
                 133
-              ]
-            }
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_1/11"
+              }
+            },
+            "chapterCoverage": "full-witness-text"
           },
           {
             "path": "data/editorial-staging/hugo/marius-paris/S139-book-01-chapter-12.json",
-            "blob": "16c4b1d0f3512a27e28ac27b456b4a3ab7379ff8",
+            "blob": "d1b95682f41de50e71f2e51bd0f2b3de0fbf7d02",
             "work": "hugo/miserables-3.json",
             "book": 1,
             "chapter": 12,
@@ -4115,12 +4125,17 @@
               "lines": [
                 123,
                 128
-              ]
-            }
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_1/12"
+              }
+            },
+            "chapterCoverage": "full-witness-text"
           },
           {
             "path": "data/editorial-staging/hugo/marius-paris/S139-book-01-chapter-13.json",
-            "blob": "831bb92654e5281666d77c4acb7cbac26c636eb3",
+            "blob": "b25d1b8e02d7f8e169a4ddb65822eac43468eb09",
             "work": "hugo/miserables-3.json",
             "book": 1,
             "chapter": 13,
@@ -4135,8 +4150,13 @@
               "lines": [
                 122,
                 150
-              ]
-            }
+              ],
+              "alternative": {
+                "edition": "Gustave Simon, 1909",
+                "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_1/13"
+              }
+            },
+            "chapterCoverage": "full-witness-text"
           },
           {
             "path": "data/editorial-staging/hugo/marius-gillenormand/S140-book-02-chapter-01.json",
@@ -10632,13 +10652,13 @@
         "valjeanBookNineWitnessChapterTotal": 6,
         "valjeanBookNineNarrativeChaptersRepresented": 6,
         "latestClosure": {
-          "path": "data/editorial-certification/HUGO-S171-closure-audit.json",
-          "blob": "fdb6f5833a5d9a29683873d9d4e280cf1756f990",
-          "reviewedRows": 56,
-          "revisedRows": 25,
+          "path": "data/editorial-certification/HUGO-S172-closure-audit.json",
+          "blob": "3df7125a132163f5d7b8253e1885df20ee70233f",
+          "reviewedRows": 58,
+          "revisedRows": 33,
           "restoredRows": 0,
           "restoredGreekWords": 0,
-          "confirmedFullChapters": 5,
+          "confirmedFullChapters": 4,
           "canonicalCredit": 0,
           "historicalReconciliation": {
             "path": "data/editorial-certification/HUGO-S168-fantine-historical-reconciliation.json",
@@ -10650,13 +10670,13 @@
           }
         },
         "previousClosure": {
-          "path": "data/editorial-certification/HUGO-S170-closure-audit.json",
-          "blob": "c150b63a620cf086503ab82eaaa6a78991c26990",
-          "reviewedRows": 28,
-          "revisedRows": 14,
+          "path": "data/editorial-certification/HUGO-S171-closure-audit.json",
+          "blob": "fdb6f5833a5d9a29683873d9d4e280cf1756f990",
+          "reviewedRows": 56,
+          "revisedRows": 25,
           "restoredRows": 0,
           "restoredGreekWords": 0,
-          "confirmedFullChapters": 4,
+          "confirmedFullChapters": 5,
           "canonicalCredit": 0,
           "historicalReconciliation": {
             "path": "data/editorial-certification/HUGO-S168-fantine-historical-reconciliation.json",
