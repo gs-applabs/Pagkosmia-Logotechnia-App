@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "pass": "HUGO-S179",
+  "baselineCommit": "c25fc43c53265a7fd953c26d76b95fd5c363ed6b",
+  "previousAudit": {
+    "path": "data/editorial-certification/HUGO-S178-closure-audit.json",
+    "blob": "d1e37c541a2ae0b7f0574b55fe2b80d17f08ccb5"
+  },
+  "historicalReconciliation": {
+    "path": "data/editorial-certification/HUGO-S168-fantine-historical-reconciliation.json",
+    "blob": "2d9e09dc773dcf3054fbdbbb45cc0153ce354447"
+  },
+  "artifacts": [
+    {
+      "path": "data/editorial-staging/hugo/fantine-historical/S179-book-03-chapters-04-06-overlay.json",
+      "blob": "c91ed03d33a66b4f6d5c556f0827475ede98b5f2"
+    },
+    {
+      "path": "data/editorial-staging/hugo/marius-paris/S139-book-01-chapter-11.json",
+      "blob": "228947bc41314d784b0ed2739b31f00499135293"
+    }
+  ],
+  "historicalChapterReviews": [
+    {
+      "book": 3,
+      "chapter": 4,
+      "firstId": "miserables-1-01098",
+      "lastId": "miserables-1-01117",
+      "rows": 20,
+      "coverage": "full-digital-witness-draft",
+      "overlayPath": "data/editorial-staging/hugo/fantine-historical/S179-book-03-chapters-04-06-overlay.json",
+      "overlayBlob": "c91ed03d33a66b4f6d5c556f0827475ede98b5f2",
+      "source": {
+        "edition": "Émile Testard, 1890",
+        "pages": [
+          241,
+          244
+        ],
+        "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_1/Livre_3/04"
+      },
+      "alternative": {
+        "edition": "Gustave Simon, 1908",
+        "pages": [
+          134,
+          136
+        ],
+        "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_1/Livre_3/04"
+      },
+      "changedRows": 8
+    },
+    {
+      "book": 3,
+      "chapter": 5,
+      "firstId": "miserables-1-01118",
+      "lastId": "miserables-1-01130",
+      "rows": 13,
+      "coverage": "full-digital-witness-draft",
+      "overlayPath": "data/editorial-staging/hugo/fantine-historical/S179-book-03-chapters-04-06-overlay.json",
+      "overlayBlob": "c91ed03d33a66b4f6d5c556f0827475ede98b5f2",
+      "source": {
+        "edition": "Émile Testard, 1890",
+        "pages": [
+          245,
+          248
+        ],
+        "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_1/Livre_3/05"
+      },
+      "alternative": {
+        "edition": "Gustave Simon, 1908",
+        "pages": [
+          137,
+          138
+        ],
+        "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_1/Livre_3/05"
+      },
+      "changedRows": 6
+    },
+    {
+      "book": 3,
+      "chapter": 6,
+      "firstId": "miserables-1-01131",
+      "lastId": "miserables-1-01145",
+      "rows": 15,
+      "coverage": "full-digital-witness-draft",
+      "overlayPath": "data/editorial-staging/hugo/fantine-historical/S179-book-03-chapters-04-06-overlay.json",
+      "overlayBlob": "c91ed03d33a66b4f6d5c556f0827475ede98b5f2",
+      "source": {
+        "edition": "Émile Testard, 1890",
+        "pages": [
+          249,
+          251
+        ],
+        "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_1/Livre_3/06"
+      },
+      "alternative": {
+        "edition": "Gustave Simon, 1908",
+        "pages": [
+          139,
+          140
+        ],
+        "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_1/Livre_3/06"
+      },
+      "changedRows": 5
+    }
+  ],
+  "reviewedRows": 48,
+  "changedRows": 19,
+  "reviewedGreekWords": 2158,
+  "netRevisionWords": 26,
+  "additionalMariusCorrection": {
+    "path": "data/editorial-staging/hugo/marius-paris/S139-book-01-chapter-11.json",
+    "previousBlob": "fde98db0709587473eaa67fff72ffb2b2ee5f3a6",
+    "blob": "228947bc41314d784b0ed2739b31f00499135293",
+    "sourceLine": 125,
+    "changedRows": 1
+  },
+  "newRows": 0,
+  "newGreekWords": 0,
+  "canonicalCredit": 0,
+  "volumes": {
+    "1": {
+      "expected": 70,
+      "full": 5,
+      "partial": 0,
+      "unspecified": 65
+    },
+    "2": {
+      "expected": 76,
+      "full": 0,
+      "partial": 0,
+      "unspecified": 76
+    },
+    "3": {
+      "expected": 76,
+      "full": 76,
+      "partial": 0,
+      "unspecified": 0
+    },
+    "4": {
+      "expected": 76,
+      "full": 61,
+      "partial": 15,
+      "unspecified": 0
+    },
+    "5": {
+      "expected": 67,
+      "full": 53,
+      "partial": 14,
+      "unspecified": 0
+    }
+  },
+  "counts": {
+    "expected": 365,
+    "full": 195,
+    "partial": 29,
+    "unspecified": 141
+  },
+  "release15Planning": {
+    "scope": "Les Misérables draft closure, then production integration and acceptance. Whole catalogue editorial completion is separate.",
+    "remainingChapters": 170,
+    "scenarioChaptersPerSession": [
+      3,
+      4
+    ],
+    "draftClosureSessions": [
+      43,
+      57
+    ],
+    "conditionalIntegrationAndAcceptanceSessions": [
+      5,
+      10
+    ],
+    "combinedScenario": [
+      48,
+      67
+    ],
+    "wholeCatalogueRemainingRecordedRows": 118564,
+    "conditionalEditorialPassesAt1500": 80,
+    "priorRecordedMedian708": 168,
+    "blocker": "Raw pinned R260 archive or exact verified installed-member equivalent remains unavailable; no bounded completion commitment. Public data-r260 tag lookup returns 404; private release access not retested."
+  },
+  "limitations": [
+    "Full Testard narrative represented in existing French and Greek; selected Simon comparisons, not full independent sentence-level review or printed facsimile certification.",
+    "Existing historical French and Greek remain unmodified; overlay not applied to production. No new translated rows.",
+    "Planning scenarios only; actual pace depends on chapter size, verified sources, and R260 access."
+  ]
+}

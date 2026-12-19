@@ -1547,7 +1547,7 @@
       "policy": "Inventory exact work-level coverage and stable IDs, reuse verified reviewed ranges, recover only missing paired rows, finish each work before switching when feasible. Do not equate staging with production replay or certify unreviewed content.",
       "status": "hugo-active-cross-session-reconciled",
       "latestHugoPass": {
-        "id": "HUGO-S178",
+        "id": "HUGO-S179",
         "registryPath": "data/editorial-certification/HUGO-S121-cross-session-reconciliation.json",
         "registryBlob": "1197b26e50affdf9aa93fa59a83ce763d78eae3d",
         "commit": "fbf4b58838d97d1c436ad9bb8097521fb18900f6",
@@ -1576,7 +1576,7 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Fantine III.1, III.4–9 and IV: compare stored French and Greek to public-domain witnesses; register overlays without mutating hash-bound historical drafts; recover actual missing passages. Continue first-book candidate review and Cosette after Fantine.",
+        "next": "Fantine III.1, III.7–9 and IV: compare actual historical bilingual rows to digital witnesses, then resolve candidate chapters and missing passages. Prepare production replay only with exact R260 inputs.",
         "previousRegistryPass": "HUGO-S121",
         "newSourceBasedTranslationCandidates": 0,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
@@ -4085,7 +4085,7 @@
           },
           {
             "path": "data/editorial-staging/hugo/marius-paris/S139-book-01-chapter-11.json",
-            "blob": "fde98db0709587473eaa67fff72ffb2b2ee5f3a6",
+            "blob": "228947bc41314d784b0ed2739b31f00499135293",
             "work": "hugo/miserables-3.json",
             "book": 1,
             "chapter": 11,
@@ -10798,14 +10798,13 @@
         "valjeanBookNineWitnessChapterTotal": 6,
         "valjeanBookNineNarrativeChaptersRepresented": 6,
         "latestClosure": {
-          "path": "data/editorial-certification/HUGO-S178-closure-audit.json",
-          "blob": "d1e37c541a2ae0b7f0574b55fe2b80d17f08ccb5",
-          "reviewedRows": 39,
-          "structurallyReviewedRows": 1606,
-          "revisedRows": 17,
+          "path": "data/editorial-certification/HUGO-S179-closure-audit.json",
+          "blob": "33b72672a171020b9dd4ddcc2f57a66ff40a9958",
+          "reviewedRows": 48,
+          "revisedRows": 19,
           "restoredRows": 0,
           "restoredGreekWords": 0,
-          "confirmedFullChapters": 2,
+          "confirmedFullChapters": 3,
           "canonicalCredit": 0,
           "historicalReconciliation": {
             "path": "data/editorial-certification/HUGO-S168-fantine-historical-reconciliation.json",
@@ -10817,13 +10816,14 @@
           }
         },
         "previousClosure": {
-          "path": "data/editorial-certification/HUGO-S177-closure-audit.json",
-          "blob": "dcfe77039d30c8530e14b9024c29a838a3e7d277",
-          "reviewedRows": 134,
-          "revisedRows": 46,
+          "path": "data/editorial-certification/HUGO-S178-closure-audit.json",
+          "blob": "d1e37c541a2ae0b7f0574b55fe2b80d17f08ccb5",
+          "reviewedRows": 39,
+          "structurallyReviewedRows": 1606,
+          "revisedRows": 17,
           "restoredRows": 0,
           "restoredGreekWords": 0,
-          "confirmedFullChapters": 3,
+          "confirmedFullChapters": 2,
           "canonicalCredit": 0,
           "historicalReconciliation": {
             "path": "data/editorial-certification/HUGO-S168-fantine-historical-reconciliation.json",
@@ -10888,6 +10888,87 @@
               "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_1/Livre_3/03&oldid=10727070"
             },
             "changedRows": 7
+          },
+          {
+            "book": 3,
+            "chapter": 4,
+            "firstId": "miserables-1-01098",
+            "lastId": "miserables-1-01117",
+            "rows": 20,
+            "coverage": "full-digital-witness-draft",
+            "overlayPath": "data/editorial-staging/hugo/fantine-historical/S179-book-03-chapters-04-06-overlay.json",
+            "overlayBlob": "c91ed03d33a66b4f6d5c556f0827475ede98b5f2",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                241,
+                244
+              ],
+              "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_1/Livre_3/04"
+            },
+            "alternative": {
+              "edition": "Gustave Simon, 1908",
+              "pages": [
+                134,
+                136
+              ],
+              "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_1/Livre_3/04"
+            },
+            "changedRows": 8
+          },
+          {
+            "book": 3,
+            "chapter": 5,
+            "firstId": "miserables-1-01118",
+            "lastId": "miserables-1-01130",
+            "rows": 13,
+            "coverage": "full-digital-witness-draft",
+            "overlayPath": "data/editorial-staging/hugo/fantine-historical/S179-book-03-chapters-04-06-overlay.json",
+            "overlayBlob": "c91ed03d33a66b4f6d5c556f0827475ede98b5f2",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                245,
+                248
+              ],
+              "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_1/Livre_3/05"
+            },
+            "alternative": {
+              "edition": "Gustave Simon, 1908",
+              "pages": [
+                137,
+                138
+              ],
+              "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_1/Livre_3/05"
+            },
+            "changedRows": 6
+          },
+          {
+            "book": 3,
+            "chapter": 6,
+            "firstId": "miserables-1-01131",
+            "lastId": "miserables-1-01145",
+            "rows": 15,
+            "coverage": "full-digital-witness-draft",
+            "overlayPath": "data/editorial-staging/hugo/fantine-historical/S179-book-03-chapters-04-06-overlay.json",
+            "overlayBlob": "c91ed03d33a66b4f6d5c556f0827475ede98b5f2",
+            "source": {
+              "edition": "Émile Testard, 1890",
+              "pages": [
+                249,
+                251
+              ],
+              "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_1/Livre_3/06"
+            },
+            "alternative": {
+              "edition": "Gustave Simon, 1908",
+              "pages": [
+                139,
+                140
+              ],
+              "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_1/Livre_3/06"
+            },
+            "changedRows": 5
           }
         ]
       },
