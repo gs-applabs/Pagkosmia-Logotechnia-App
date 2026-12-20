@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "pass": "S197",
+  "baselineCommit": "eebfda3c4def1ab5298934fe8eaac7ca84798bbd",
+  "work": "hugo/miserables-2.json",
+  "book": 1,
+  "chapters": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "scope": "Stored prose 00003–00016, 00018–00049, 00051–00061, 00063–00072, 00074–00085; direct bilingual retranslation from SHA-verified immutable S182B seed. Chapter headings excluded. Historical S129/S130 staged files inspected for scope and mapping status; 108 witness segments all unmapped, not automatically promoted or counted. No new external witness collation.",
+  "package": {
+    "id": "S197-cosette-waterloo-chapters-01-05",
+    "path": "data/corpus-sync/patches/S197-cosette-waterloo-chapters-01-05.json",
+    "blob": "3af95a056dba0999404d074d2bda6c5f9f808308",
+    "rows": 76
+  },
+  "packageSha256": "0808017b3db7aedb8e283314d0622c2957240bc29fce524adec437bf2e6fac59",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "rowsReviewed": 79,
+  "rowsChanged": 76,
+  "unchangedRows": 3,
+  "sourceWords": 5678,
+  "greekWordsInReviewedRows": 5578,
+  "chapterStats": [
+    {
+      "chapter": 1,
+      "rows": 14,
+      "changed": 11,
+      "sourceWords": 600,
+      "greekWords": 559
+    },
+    {
+      "chapter": 2,
+      "rows": 32,
+      "changed": 32,
+      "sourceWords": 2503,
+      "greekWords": 2358
+    },
+    {
+      "chapter": 3,
+      "rows": 11,
+      "changed": 11,
+      "sourceWords": 861,
+      "greekWords": 884
+    },
+    {
+      "chapter": 4,
+      "rows": 10,
+      "changed": 10,
+      "sourceWords": 686,
+      "greekWords": 704
+    },
+    {
+      "chapter": 5,
+      "rows": 12,
+      "changed": 12,
+      "sourceWords": 1028,
+      "greekWords": 1073
+    }
+  ],
+  "localExactHashChecks": 228,
+  "localPackageReplay": "76 edits applied to fresh copy of actual seed; all 79 resulting strings match reviewed text; all source/metadata unchanged; all out-of-scope blocks unchanged.",
+  "previousRegistryPackagesChecked": 14,
+  "priorUniqueIds": 2169,
+  "priorDuplicateIds": 0,
+  "overlap": 0,
+  "priorHeadingIdsExcluded": [
+    2,
+    17,
+    50,
+    62,
+    73
+  ],
+  "storedBookProseRows": 292,
+  "remainingStoredBookProseRows": 213,
+  "libraryPackageId": "libfile_55bec5469e3c819186b89aa34151edb7",
+  "externalWitnessCollation": false,
+  "fullArchiveReplayInCurrentSession": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "next": "Cosette Book I Waterloo chapters VI–XIX, starting 00087; Fantine Books I–II still require separate canonical prose review."
+}
