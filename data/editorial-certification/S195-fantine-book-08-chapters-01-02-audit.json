@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "pass": "S195",
+  "baselineCommit": "feaa6ae4d1e3357830201e10e154b4ec64695b62",
+  "work": "hugo/miserables-1.json",
+  "book": 8,
+  "chapters": [
+    1,
+    2
+  ],
+  "scope": "Canonical prose 02706–02738 and 02740–02780, direct bilingual retranslation from verified immutable local S182B seed; headings untouched.",
+  "package": {
+    "id": "S195-fantine-book-08-chapters-01-02",
+    "path": "data/corpus-sync/patches/S195-fantine-book-08-chapters-01-02.json",
+    "blob": "d7630814019a1595a1c3efc0e50420059dfc91fc",
+    "rows": 73
+  },
+  "packageSha256": "f5f6ccfd1539e728c6d405f0413ffe8582e7d7ddcd1c4096e4ab4ef4d5523249",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "rowsReviewed": 74,
+  "rowsChanged": 73,
+  "unchangedRows": 1,
+  "sourceWords": 2353,
+  "greekWordsInReviewedRows": 2197,
+  "chapterStats": [
+    {
+      "chapter": 1,
+      "rows": 33,
+      "changed": 32,
+      "sourceWords": 900,
+      "greekWords": 869
+    },
+    {
+      "chapter": 2,
+      "rows": 41,
+      "changed": 41,
+      "sourceWords": 1453,
+      "greekWords": 1328
+    }
+  ],
+  "localExactHashChecks": 219,
+  "localPackageReplay": "73 edited rows applied in memory to actual local seed",
+  "libraryPackageId": "libfile_25a175dd1aa08191a3dab5da76c328d5",
+  "externalWitnessCollation": false,
+  "fullArchiveReplayInCurrentSession": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "next": "Fantine Book VIII chapters III–V, 02782–end, excluding headings."
+}
