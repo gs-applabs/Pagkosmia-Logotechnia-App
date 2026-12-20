@@ -718,7 +718,7 @@
       "recordedSteps": null,
       "logs": "404 BlobNotFound"
     },
-    "blocker": "S185–S193 candidates committed to AutoSync. Book VII through chapter IX reviewed; X–XI remain. Full registry replay and installed corpus remain unverified; 47 Barre conflicts, remaining prose, external collation, artwork and rights gates open.",
+    "blocker": "S185–S194 candidates committed to AutoSync. Book VII stored prose reviewed through XI, S193 hash preconditions repaired. Full registry replay and installed corpus remain unverified; 47 Barre conflicts, remaining prose, external collation, artwork and rights gates open.",
     "publicMainReconciliation": {
       "asOf": "2026-12-15",
       "sourceCommit": "c52f99a9d4bba4966a64e124aab96869c2e588ce",
@@ -11142,15 +11142,24 @@
               "book": 7,
               "chapters": 1,
               "rows": 32,
-              "qualification": "Chapter IX only; canonical seed and historical witness candidate rereview."
+              "qualification": "Chapter IX; S193 hash offset repaired by S193R in S194 audit. Original audit superseded for precondition validity.",
+              "repairAudit": "data/editorial-certification/S194-fantine-book-07-chapters-10-11-audit.json"
+            },
+            {
+              "path": "data/editorial-certification/S194-fantine-book-07-chapters-10-11-audit.json",
+              "blob": "e50aa88f3ff819c25ad0eb13987cd31130e11cd1",
+              "book": 7,
+              "chapters": 2,
+              "rows": 84,
+              "qualification": "Chapters X–XI reviewed against stored seed; Book VII stored prose complete, no external certification."
             }
           ],
-          "chapters": 36,
-          "rows": 1525,
-          "changed": 1459,
-          "greekWordsInReviewedRows": 55951,
+          "chapters": 38,
+          "rows": 1609,
+          "changed": 1542,
+          "greekWordsInReviewedRows": 59791,
           "qualification": "Stored chapter scope only; historical external witness claims provisional, no final certification.",
-          "next": "Chapter X, 02619–02666; chapter XI, 02668–02703."
+          "next": "Fantine Book VIII, canonical heading 02704 and chapter I prose from 02706."
         }
       },
       "correctedPriorPass": {
@@ -11192,28 +11201,33 @@
       "autoSync": {
         "status": "user-reports-installed-data-channel-published",
         "manifest": "data/corpus-sync/manifest.json",
-        "manifestBlob": "3476c704a20574c8ca7c5ac32831a2b38a550f41",
+        "manifestBlob": "439e8e85d9263fd0bab8ccca4247058f246fe103",
         "protocol": "docs/PGK-CORPUS-AUTOSYNC.md",
         "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
         "seedLibraryId": "libfile_ec84150b6e088191b7f1fe030b0efa9c",
         "libraryFolder": "/GS-App-Labs/PGK/Corpus",
-        "packageRows": 1870,
+        "packageRows": 1953,
         "localTestsPassed": 6,
         "windowsTaskVerified": false,
         "productionIntegrated": false,
         "mandatoryRule": "Every subsequent pass append exact hash-bound data package to registry in same commit; no user manual transfer per session.",
-        "packageCount": 11,
-        "lastPackage": "S193-fantine-book-07-chapter-09"
+        "packageCount": 12,
+        "lastPackage": "S194-fantine-book-07-chapters-10-11",
+        "lastRegistryRepair": {
+          "superseded": "S193-fantine-book-07-chapter-09",
+          "replacement": "S193R-fantine-book-07-chapter-09",
+          "audit": "data/editorial-certification/S194-fantine-book-07-chapters-10-11-audit.json"
+        }
       }
     },
     "latestOfflinePass": {
-      "path": "data/editorial-certification/S193-fantine-book-07-chapter-09-audit.json",
-      "blob": "82ae50b5e26b2c97ad71b01eef324f790ee5bf2d",
-      "pass": "S193",
-      "reviewedRows": 32,
-      "changedRows": 32,
-      "greekWordsInReviewedRows": 2384,
-      "chapterRangesReviewed": 1,
+      "path": "data/editorial-certification/S194-fantine-book-07-chapters-10-11-audit.json",
+      "blob": "e50aa88f3ff819c25ad0eb13987cd31130e11cd1",
+      "pass": "S194",
+      "reviewedRows": 84,
+      "changedRows": 83,
+      "greekWordsInReviewedRows": 3839,
+      "chapterRangesReviewed": 2,
       "canonicalCredit": 0,
       "productionIntegrated": false
     }
