@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "pass": "S217",
+  "baselineCommit": "e1cfd0feb900d81bf858a96562f33b85367b5d71",
+  "work": "hugo/miserables-2.json",
+  "book": 6,
+  "chapters": [
+    1,
+    2,
+    3
+  ],
+  "scope": "Stored prose IDs 01471–01533 excluding chapter headings; 61 paragraphs reviewed against SHA-verified S182B seed, 60 changed.",
+  "package": {
+    "id": "S217-cosette-petit-picpus-chapters-01-03",
+    "path": "data/corpus-sync/patches/S217-cosette-petit-picpus-chapters-01-03.json",
+    "blob": "494e539e672334618e197cb2f34424d0e51db7bc",
+    "rows": 60
+  },
+  "rowsReviewed": 61,
+  "rowsChanged": 60,
+  "packageSha256": "d775e962c72cd4983740912927684fbf2df504e8489c5cbeaf625950ce138f8b",
+  "chapterStats": [
+    {
+      "chapter": 1,
+      "rows": 22,
+      "changed": 21,
+      "sourceWords": 1339,
+      "greekWords": 1222
+    },
+    {
+      "chapter": 2,
+      "rows": 34,
+      "changed": 34,
+      "sourceWords": 2422,
+      "greekWords": 2403
+    },
+    {
+      "chapter": 3,
+      "rows": 5,
+      "changed": 5,
+      "sourceWords": 529,
+      "greekWords": 534
+    }
+  ],
+  "greekWordsInReviewedRows": 4159,
+  "sourceWords": 4290,
+  "localExactHashChecks": 180,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "metadataBlocksChecked": 2515,
+  "externalWitnessCollation": false,
+  "fullArchiveReplayInCurrentSession": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "next": "Cosette Book VI chapter IV, prose beginning 01535",
+  "unchangedRows": 1,
+  "previousRegistryPackagesCheckedViaBlobBoundIndex": 34,
+  "overlap": 0,
+  "libraryPackageId": "libfile_a2ac5a0e6dfc81919e7dc668f249fd6b",
+  "editorialCertification": false,
+  "qualification": "Stored prose review only; religious orders, Catholic liturgical terminology and Latin quotations require independent specialist collation."
+}
