@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "pass": "S187",
+  "baselineCommit": "6657c4c76ffe6f14d6cac2707462b1f0b307be72",
+  "work": "hugo/miserables-1.json",
+  "book": 5,
+  "scope": "All 95 non-heading numbered rows of stored Book V, chapters I–V. Earlier Greek proposals reviewed against stored French; selected expressions refined and naming harmonized. Headings remain S184.",
+  "package": {
+    "id": "S187-fantine-book-05-chapters-01-05",
+    "path": "data/corpus-sync/patches/S187-fantine-book-05-chapters-01-05.json",
+    "blob": "7b552b0f4cffd1a44c65d16a68c308af40e8467b",
+    "rows": 91
+  },
+  "packageSha256": "8681741cd282c592da242d685134da9126daef10a0b85949e367f55599255ff8",
+  "chapterStats": [
+    {
+      "chapter": 1,
+      "rows": 14,
+      "sourceWords": 494,
+      "baseGreekWords": 428,
+      "afterGreekWords": 484,
+      "changed": 14,
+      "refinedHistorical": 3,
+      "verifiedBaseRangeSha256": "e4ae0c66c2ec3d3f9a80808406f7013bb7fa46e1d33df6301b381d411eb73572"
+    },
+    {
+      "chapter": 2,
+      "rows": 15,
+      "sourceWords": 1302,
+      "baseGreekWords": 1103,
+      "afterGreekWords": 1217,
+      "changed": 15,
+      "refinedHistorical": 2,
+      "verifiedBaseRangeSha256": "cbff81614435f405f54226a32c71c4cc2f5e6206de285afcd8fe865db3e147b4"
+    },
+    {
+      "chapter": 3,
+      "rows": 18,
+      "sourceWords": 1116,
+      "baseGreekWords": 940,
+      "afterGreekWords": 1017,
+      "changed": 16,
+      "refinedHistorical": 3,
+      "verifiedBaseRangeSha256": "15a0984eab1e5496d4f1e9d7d2597ff24655c9091e36c4e62c8fd5ada79f2968"
+    },
+    {
+      "chapter": 4,
+      "rows": 13,
+      "sourceWords": 771,
+      "baseGreekWords": 711,
+      "afterGreekWords": 820,
+      "changed": 11,
+      "refinedHistorical": 4,
+      "verifiedBaseRangeSha256": "510ff79ecb6fef32976434062259f31320c059476af3fb63fb3c46b2f0e5b319"
+    },
+    {
+      "chapter": 5,
+      "rows": 35,
+      "sourceWords": 1958,
+      "baseGreekWords": 1715,
+      "afterGreekWords": 1893,
+      "changed": 35,
+      "refinedHistorical": 10,
+      "verifiedBaseRangeSha256": "a63727529108bcdceeff81f858100aa5c8cff809464600ca9010543168eea2e1"
+    }
+  ],
+  "rowsReviewed": 95,
+  "rowsChanged": 91,
+  "unchangedRows": 4,
+  "sourceWords": 5641,
+  "greekWordsInReviewedRows": 5431,
+  "historicProposalsRefined": 22,
+  "netGreekWordsComparedToHistoricalBase": 534,
+  "newMissingTranslationRows": 0,
+  "sourceHashesRecomputed": true,
+  "previousGreekHashesMatchedLocal": true,
+  "localPreconditionMethod": "Independent Python range hashes from local S184 ZIP matched connector recomputation; exact current Greek hashes used for S182 typography differences at rows 01411 and 01434. All five range hashes match. Disjoint from S185–S186.",
+  "sourcePackets": [
+    {
+      "path": "data/editorial-staging/hugo/multi1500-01/part-04.json",
+      "blob": "6f0a6dd7f226688aeccdae30d6e3c945a0d61ea2"
+    },
+    {
+      "path": "data/editorial-staging/hugo/multi1500-01/part-05.json",
+      "blob": "5df933ee9d2e16096bd098fa5b4aa9692480aa47"
+    }
+  ],
+  "externalWitnessCollation": false,
+  "fullArchiveReplayInCurrentSession": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false
+}
