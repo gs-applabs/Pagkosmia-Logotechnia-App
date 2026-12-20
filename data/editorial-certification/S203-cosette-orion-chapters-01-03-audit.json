@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "pass": "S203",
+  "baselineCommit": "1fe8f6a2b1866ec618b87931a43dc1ef90ce4df7",
+  "work": "hugo/miserables-2.json",
+  "book": 2,
+  "chapters": [
+    1,
+    2,
+    3
+  ],
+  "scope": "Stored prose 00315–00329, 00331–00351, 00353–00386; direct bilingual retranslation from SHA-verified immutable S182B seed. Existing headings and all metadata untouched.",
+  "package": {
+    "id": "S203-cosette-orion-chapters-01-03",
+    "path": "data/corpus-sync/patches/S203-cosette-orion-chapters-01-03.json",
+    "blob": "f8190147c64518facd3bb6c4c6d8c374b7dd1afc",
+    "rows": 70
+  },
+  "packageSha256": "612f22ff781e2d00ca43018a3429ee1ee5ad74e92c31928ee098db0dbac5a3c3",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "rowsReviewed": 70,
+  "rowsChanged": 70,
+  "sourceWords": 5685,
+  "greekWordsInReviewedRows": 5394,
+  "chapterStats": [
+    {
+      "chapter": 1,
+      "rows": 15,
+      "changed": 15,
+      "sourceWords": 974,
+      "greekWords": 919
+    },
+    {
+      "chapter": 2,
+      "rows": 21,
+      "changed": 21,
+      "sourceWords": 1724,
+      "greekWords": 1579
+    },
+    {
+      "chapter": 3,
+      "rows": 34,
+      "changed": 34,
+      "sourceWords": 2987,
+      "greekWords": 2896
+    }
+  ],
+  "localExactHashChecks": 210,
+  "localPackageReplay": "70 edits applied to a fresh in-memory copy; all 2515 block metadata/source fields and all out-of-scope Greek fields preserved; all reviewed strings match.",
+  "previousRegistryPackagesChecked": 20,
+  "priorHeadingIdsExcluded": [
+    330,
+    352
+  ],
+  "overlap": 0,
+  "storedBookProseRows": 70,
+  "remainingStoredBookProseRows": 0,
+  "libraryPackageId": "libfile_23eadf4370988191bb2a0ed1d23d4fb5",
+  "externalWitnessCollation": false,
+  "fullArchiveReplayInCurrentSession": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "next": "Cosette Book III Accomplissement de la promesse faite à la morte, chapter I, prose beginning 00389; Fantine Books I–II still require separate review.",
+  "qualification": "All stored prose of Book II reviewed. Historical quotations, Latin and nautical terminology rendered directly; independent witness collation and final terminology review pending."
+}

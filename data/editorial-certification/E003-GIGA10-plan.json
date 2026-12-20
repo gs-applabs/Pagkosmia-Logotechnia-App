@@ -718,7 +718,7 @@
       "recordedSteps": null,
       "logs": "404 BlobNotFound"
     },
-    "blocker": "S185–S202 candidates committed to AutoSync. Fantine Books III–VIII and Cosette Waterloo I–XIX stored prose reviewed; Fantine I–II remain. Full registry replay and installed corpus remain unverified; 47 Barre conflicts, remaining prose, external collation, artwork and rights gates open.",
+    "blocker": "S185–S203 candidates committed to AutoSync. Fantine Books III–VIII and Cosette Books I–II stored prose reviewed; Fantine I–II remain. Full registry replay and installed corpus remain unverified; 47 Barre conflicts, remaining prose, external collation, artwork and rights gates open.",
     "publicMainReconciliation": {
       "asOf": "2026-12-15",
       "sourceCommit": "c52f99a9d4bba4966a64e124aab96869c2e588ce",
@@ -11222,14 +11222,23 @@
               "chapters": 1,
               "rows": 61,
               "qualification": "Cosette Waterloo XIX; all stored Book I prose reviewed, no external certification."
+            },
+            {
+              "path": "data/editorial-certification/S203-cosette-orion-chapters-01-03-audit.json",
+              "blob": "a31439c5d5071ff8328cfa8cccf104ad4c0f4f9b",
+              "work": "hugo/miserables-2.json",
+              "book": 2,
+              "chapters": 3,
+              "rows": 70,
+              "qualification": "Cosette Book II Orion: all stored prose reviewed; no external certification."
             }
           ],
-          "chapters": 62,
-          "rows": 2129,
-          "changed": 2045,
-          "greekWordsInReviewedRows": 87642,
+          "chapters": 65,
+          "rows": 2199,
+          "changed": 2115,
+          "greekWordsInReviewedRows": 93036,
           "qualification": "Stored chapter scope only; historical external witness claims provisional, no final certification.",
-          "next": "Cosette Book II Le vaisseau L’Orion, chapter I, prose beginning 00315; Fantine Books I–II still require separate review."
+          "next": "Cosette Book III Accomplissement de la promesse faite à la morte, chapter I, prose beginning 00389; Fantine Books I–II still require separate review."
         }
       },
       "correctedPriorPass": {
@@ -11271,18 +11280,18 @@
       "autoSync": {
         "status": "user-reports-installed-data-channel-published",
         "manifest": "data/corpus-sync/manifest.json",
-        "manifestBlob": "2ff42718acc8079ee6b971d2f4917a18742de203",
+        "manifestBlob": "318105c5a90821d8983da48c476309c38c5a23d0",
         "protocol": "docs/PGK-CORPUS-AUTOSYNC.md",
         "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
         "seedLibraryId": "libfile_ec84150b6e088191b7f1fe030b0efa9c",
         "libraryFolder": "/GS-App-Labs/PGK/Corpus",
-        "packageRows": 2456,
+        "packageRows": 2526,
         "localTestsPassed": 6,
         "windowsTaskVerified": false,
         "productionIntegrated": false,
         "mandatoryRule": "Every subsequent pass append exact hash-bound data package to registry in same commit; no user manual transfer per session.",
-        "packageCount": 20,
-        "lastPackage": "S202-cosette-waterloo-chapter-19",
+        "packageCount": 21,
+        "lastPackage": "S203-cosette-orion-chapters-01-03",
         "lastRegistryRepair": {
           "superseded": "S193-fantine-book-07-chapter-09",
           "replacement": "S193R-fantine-book-07-chapter-09",
@@ -11291,13 +11300,13 @@
       }
     },
     "latestOfflinePass": {
-      "path": "data/editorial-certification/S202-cosette-waterloo-chapter-19-audit.json",
-      "blob": "f894c7d5a759be9bbfe15073c10dc1c53d402898",
-      "pass": "S202",
-      "reviewedRows": 61,
-      "changedRows": 59,
-      "greekWordsInReviewedRows": 2205,
-      "chapterRangesReviewed": 1,
+      "path": "data/editorial-certification/S203-cosette-orion-chapters-01-03-audit.json",
+      "blob": "a31439c5d5071ff8328cfa8cccf104ad4c0f4f9b",
+      "pass": "S203",
+      "reviewedRows": 70,
+      "changedRows": 70,
+      "greekWordsInReviewedRows": 5394,
+      "chapterRangesReviewed": 3,
       "canonicalCredit": 0,
       "productionIntegrated": false
     }
