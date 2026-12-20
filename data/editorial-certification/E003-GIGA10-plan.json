@@ -718,7 +718,7 @@
       "recordedSteps": null,
       "logs": "404 BlobNotFound"
     },
-    "blocker": "R376 text coverage verified; S184 all Hugo Les Miserables headings compared locally; full prose review, historical overlaps, 47 Barre conflicts, full-data rights/artwork/build/installation gates remain outstanding.",
+    "blocker": "S185 Book III prose candidate committed to AutoSync. Full local replay and real installed corpus remain unverified; 47 Barre conflicts, remaining prose, external collation, artwork and rights gates open.",
     "publicMainReconciliation": {
       "asOf": "2026-12-15",
       "sourceCommit": "c52f99a9d4bba4966a64e124aab96869c2e588ce",
@@ -1645,7 +1645,7 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Use verified R376 text candidate for canonical alignment of Hugo staging, resolve Barre conflicts, and integrate verified edits into full-data build with exact preconditions. Do not equate text presence with literary certification.",
+        "next": "Continue Fantine Book IV (1274–1389 non-heading rows), then Book V; reconcile remaining historical rows and preserve verified hashes.",
         "previousRegistryPass": "HUGO-S121",
         "newSourceBasedTranslationCandidates": 0,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
@@ -11071,6 +11071,14 @@
           "reviewed": 413,
           "changed": 406,
           "scope": "All stored headings only; no full chapter or external witness certification"
+        },
+        "localProseReview": {
+          "path": "data/editorial-certification/S185-fantine-book-03-audit.json",
+          "blob": "29026cf719192cffa65fa01bcaf052f7d1217b24",
+          "book": 3,
+          "chapters": 9,
+          "rows": 210,
+          "qualification": "Stored chapter scope only; historical external witness claims provisional, no final certification."
         }
       },
       "correctedPriorPass": {
@@ -11112,32 +11120,30 @@
       "autoSync": {
         "status": "user-reports-installed-data-channel-published",
         "manifest": "data/corpus-sync/manifest.json",
-        "manifestBlob": "40d4c14c9a87e1a3fd4d8c4ad328faebed7e7248",
+        "manifestBlob": "afe0b004604e99fcbc971cbb186136f51664d39c",
         "protocol": "docs/PGK-CORPUS-AUTOSYNC.md",
         "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
         "seedLibraryId": "libfile_ec84150b6e088191b7f1fe030b0efa9c",
         "libraryFolder": "/GS-App-Labs/PGK/Corpus",
-        "packageRows": 411,
+        "packageRows": 621,
         "localTestsPassed": 6,
         "windowsTaskVerified": false,
         "productionIntegrated": false,
         "mandatoryRule": "Every subsequent pass append exact hash-bound data package to registry in same commit; no user manual transfer per session.",
-        "packageCount": 2,
-        "lastPackage": "S184-hugo-complete-headings",
-        "lastCandidateSha256": "0c610805167e1f5901be26c9d084302769270af87b2da867b2a612482a205b0a"
+        "packageCount": 3,
+        "lastPackage": "S185-fantine-book-03-prose"
       }
     },
     "latestOfflinePass": {
-      "path": "data/editorial-certification/S184-hugo-headings-audit.json",
-      "blob": "1a5e8e0a24122b4763da77dfbf2ce0f65e92025d",
-      "pass": "S184",
-      "headingsReviewed": 413,
-      "chapterHeadingsReviewed": 365,
-      "bookHeadingsReviewed": 48,
-      "changedHeadings": 406,
+      "path": "data/editorial-certification/S185-fantine-book-03-audit.json",
+      "blob": "29026cf719192cffa65fa01bcaf052f7d1217b24",
+      "pass": "S185",
+      "reviewedRows": 210,
+      "changedRows": 210,
+      "greekWordsInRevisedRows": 10765,
+      "chaptersReviewed": 9,
       "canonicalCredit": 0,
-      "productionIntegrated": false,
-      "candidateArchiveSha256": "0c610805167e1f5901be26c9d084302769270af87b2da867b2a612482a205b0a"
+      "productionIntegrated": false
     }
   },
   "sourceIntegrity": {
