@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "pass": "S186",
+  "baselineCommit": "96642a58d44aa5c8dbc6f136c6f602531b144fd3",
+  "work": "hugo/miserables-1.json",
+  "book": 4,
+  "scope": "All 114 non-heading numbered rows of stored Book IV, chapters I–III. Reuse earlier historical translation proposals after bilingual review against actual stored French; harmonize names and refine selected renderings. Headings remain S184.",
+  "package": {
+    "id": "S186-fantine-book-04-prose",
+    "path": "data/corpus-sync/patches/S186-fantine-book-04-prose.json",
+    "blob": "f9f41082ead0898d4bcf4ac80d12ce14a5563bf0",
+    "rows": 111
+  },
+  "packageSha256": "668854da312624937441ff82ae1bf47b5d7823001ad76bb9708b41af507c9c9b",
+  "chapterStats": [
+    {
+      "chapter": 1,
+      "rows": 83,
+      "sourceWords": 3118,
+      "baseGreekWords": 2804,
+      "afterGreekWords": 3055,
+      "changed": 81,
+      "refinedHistorical": 21,
+      "verifiedBaseRangeSha256": "b297c947c5053158c688bd3ef17c2de07cef065cdb58d26164547e57a52f94bd"
+    },
+    {
+      "chapter": 2,
+      "rows": 9,
+      "sourceWords": 718,
+      "baseGreekWords": 596,
+      "afterGreekWords": 697,
+      "changed": 9,
+      "refinedHistorical": 2,
+      "verifiedBaseRangeSha256": "b8138e91b59affb8e94c725866be7f9d7e0a68e806d50796ce634f7681d76e8b"
+    },
+    {
+      "chapter": 3,
+      "rows": 22,
+      "sourceWords": 959,
+      "baseGreekWords": 842,
+      "afterGreekWords": 965,
+      "changed": 21,
+      "refinedHistorical": 5,
+      "verifiedBaseRangeSha256": "f0a6dfc1c20c0a0f892c9f494145001c520f788374fd0ed0ecb89a2b26b74708"
+    }
+  ],
+  "rowsReviewed": 114,
+  "rowsChanged": 111,
+  "unchangedRows": 3,
+  "sourceWords": 4795,
+  "greekWordsInReviewedRows": 4717,
+  "historicProposalsRefined": 28,
+  "netGreekWordsComparedToHistoricalBase": 475,
+  "newMissingTranslationRows": 0,
+  "sourceHashesRecomputed": true,
+  "previousGreekHashesMatchedLocal": true,
+  "localPreconditionMethod": "Each chapter's ordered concatenation of id|SHA256(source UTF8)|SHA256(current Greek UTF8)\\n independently computed in Python from local S184 ZIP and compared to GitHub packet rows in JavaScript. Two S182 typography changes were reconciled using exact current Greek hashes. All three range digests matched. No overlap with S185 package, which changes only Book III prose.",
+  "sourcePackets": [
+    {
+      "path": "data/editorial-staging/hugo/multi1500-01/part-03.json",
+      "blob": "256730f62c9fdefb2e20908e2f56e229afba5077"
+    },
+    {
+      "path": "data/editorial-staging/hugo/multi1500-01/part-04.json",
+      "blob": "6f0a6dd7f226688aeccdae30d6e3c945a0d61ea2"
+    }
+  ],
+  "externalWitnessCollation": false,
+  "fullArchiveReplayInCurrentSession": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false
+}

@@ -718,7 +718,7 @@
       "recordedSteps": null,
       "logs": "404 BlobNotFound"
     },
-    "blocker": "S185 Book III prose candidate committed to AutoSync. Full local replay and real installed corpus remain unverified; 47 Barre conflicts, remaining prose, external collation, artwork and rights gates open.",
+    "blocker": "S185–S186 Book III–IV prose candidates committed to AutoSync. Full local replay and real installed corpus remain unverified; 47 Barre conflicts, remaining prose, external collation, artwork and rights gates open.",
     "publicMainReconciliation": {
       "asOf": "2026-12-15",
       "sourceCommit": "c52f99a9d4bba4966a64e124aab96869c2e588ce",
@@ -1645,7 +1645,7 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Continue Fantine Book IV (1274–1389 non-heading rows), then Book V; reconcile remaining historical rows and preserve verified hashes.",
+        "next": "Continue Fantine Book V (1391 onward), then Book VI; reconcile remaining historical rows and preserve verified hashes.",
         "previousRegistryPass": "HUGO-S121",
         "newSourceBasedTranslationCandidates": 0,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
@@ -11073,11 +11073,27 @@
           "scope": "All stored headings only; no full chapter or external witness certification"
         },
         "localProseReview": {
-          "path": "data/editorial-certification/S185-fantine-book-03-audit.json",
-          "blob": "29026cf719192cffa65fa01bcaf052f7d1217b24",
-          "book": 3,
-          "chapters": 9,
-          "rows": 210,
+          "books": [
+            {
+              "path": "data/editorial-certification/S185-fantine-book-03-audit.json",
+              "blob": "29026cf719192cffa65fa01bcaf052f7d1217b24",
+              "book": 3,
+              "chapters": 9,
+              "rows": 210,
+              "qualification": "Stored chapter scope only; historical external witness claims provisional, no final certification."
+            },
+            {
+              "path": "data/editorial-certification/S186-fantine-book-04-audit.json",
+              "blob": "e987d32a286b46cd6c0b000a3f23f97a92aa2d50",
+              "book": 4,
+              "chapters": 3,
+              "rows": 114
+            }
+          ],
+          "chapters": 12,
+          "rows": 324,
+          "changed": 321,
+          "greekWordsInReviewedRows": 15482,
           "qualification": "Stored chapter scope only; historical external witness claims provisional, no final certification."
         }
       },
@@ -11120,28 +11136,28 @@
       "autoSync": {
         "status": "user-reports-installed-data-channel-published",
         "manifest": "data/corpus-sync/manifest.json",
-        "manifestBlob": "afe0b004604e99fcbc971cbb186136f51664d39c",
+        "manifestBlob": "b40d872dcda20b9608536a57dd4cf861870a6be0",
         "protocol": "docs/PGK-CORPUS-AUTOSYNC.md",
         "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
         "seedLibraryId": "libfile_ec84150b6e088191b7f1fe030b0efa9c",
         "libraryFolder": "/GS-App-Labs/PGK/Corpus",
-        "packageRows": 621,
+        "packageRows": 732,
         "localTestsPassed": 6,
         "windowsTaskVerified": false,
         "productionIntegrated": false,
         "mandatoryRule": "Every subsequent pass append exact hash-bound data package to registry in same commit; no user manual transfer per session.",
-        "packageCount": 3,
-        "lastPackage": "S185-fantine-book-03-prose"
+        "packageCount": 4,
+        "lastPackage": "S186-fantine-book-04-prose"
       }
     },
     "latestOfflinePass": {
-      "path": "data/editorial-certification/S185-fantine-book-03-audit.json",
-      "blob": "29026cf719192cffa65fa01bcaf052f7d1217b24",
-      "pass": "S185",
-      "reviewedRows": 210,
-      "changedRows": 210,
-      "greekWordsInRevisedRows": 10765,
-      "chaptersReviewed": 9,
+      "path": "data/editorial-certification/S186-fantine-book-04-audit.json",
+      "blob": "e987d32a286b46cd6c0b000a3f23f97a92aa2d50",
+      "pass": "S186",
+      "reviewedRows": 114,
+      "changedRows": 111,
+      "greekWordsInReviewedRows": 4717,
+      "chaptersReviewed": 3,
       "canonicalCredit": 0,
       "productionIntegrated": false
     }
