@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "pass": "S191",
+  "baselineCommit": "5f87a61f0155e32b7a787bc341786e5511a81340",
+  "work": "hugo/miserables-1.json",
+  "book": 7,
+  "scope": "All 527 remaining prose rows within the historical staging range of Book VII, chapters III–VII, ending at miserables-1-02551. Not a claim that chapter VII ends there or that the full original work is complete.",
+  "package": {
+    "id": "S191-fantine-book-07-chapters-03-07",
+    "path": "data/corpus-sync/patches/S191-fantine-book-07-chapters-03-07.json",
+    "blob": "0395d854aa7cdcd91bdee5acfe173598ba955df4",
+    "rows": 496
+  },
+  "packageSha256": "5dd3dcbc0a38cf8abe4f375d627cdc55309aec7d8312ef0307661bab9deaf4e4",
+  "chapterStats": [
+    {
+      "chapter": 3,
+      "rows": 120,
+      "sourceWords": 7257,
+      "historicalBaseGreekWords": 5936,
+      "afterGreekWords": 7005,
+      "changed": 116,
+      "refinedHistorical": 32,
+      "verifiedBaseRangeSha256": "829efc9755d6eda98e14e6d65d8251097582ef427f16c514ded282c80727dd8b"
+    },
+    {
+      "chapter": 4,
+      "rows": 53,
+      "sourceWords": 1218,
+      "historicalBaseGreekWords": 984,
+      "afterGreekWords": 1037,
+      "changed": 50,
+      "refinedHistorical": 10,
+      "verifiedBaseRangeSha256": "ba7d1dc7c913588885e24a4bb8df8b59475f30ca87c88df5333c37b88afb02e7"
+    },
+    {
+      "chapter": 5,
+      "rows": 194,
+      "sourceWords": 4012,
+      "historicalBaseGreekWords": 3375,
+      "afterGreekWords": 3744,
+      "changed": 176,
+      "refinedHistorical": 28,
+      "verifiedBaseRangeSha256": "2cdd23e0b2acfd299d6d63db5ba60c84aa135697a42642968344db70c5e888d5"
+    },
+    {
+      "chapter": 6,
+      "rows": 101,
+      "sourceWords": 2432,
+      "historicalBaseGreekWords": 1973,
+      "afterGreekWords": 2259,
+      "changed": 100,
+      "refinedHistorical": 16,
+      "verifiedBaseRangeSha256": "7ab2adda27b1fcf1510093e2bdd3bc9d1adedaea1272f05b764e048dbc039bd8"
+    },
+    {
+      "chapter": 7,
+      "rows": 59,
+      "sourceWords": 1363,
+      "historicalBaseGreekWords": 1101,
+      "afterGreekWords": 1167,
+      "changed": 54,
+      "refinedHistorical": 6,
+      "verifiedBaseRangeSha256": "dc97cfbf907e37f34703c96dc550dd68b3d0d68d3bb7258c5a9dc4a0c8670460"
+    }
+  ],
+  "rowsReviewed": 527,
+  "rowsChanged": 496,
+  "unchangedRows": 31,
+  "sourceWords": 16282,
+  "greekWordsInReviewedRows": 15212,
+  "historicProposalsRefined": 92,
+  "netGreekWordsComparedToHistoricalBase": 1843,
+  "newMissingTranslationRows": 0,
+  "sourceHashesRecomputed": true,
+  "previousGreekHashesMatchedLocal": true,
+  "localPreconditionMethod": "Recomputed five ordered range SHA-256 digests against previously verified S190 local S184 baseline digests, including exact overrides at rows 02028 and 02061. No independent new archive replay. Disjoint from S185–S190.",
+  "sourcePackets": [
+    {
+      "path": "data/editorial-staging/hugo/multi1500-01/part-10.json",
+      "blob": "604320a90d30d8c9be365b75d879e29c43464e71"
+    },
+    {
+      "path": "data/editorial-staging/hugo/multi1500-01/part-11.json",
+      "blob": "80498d9831abc68c2251d00bd291ccde218803d2"
+    },
+    {
+      "path": "data/editorial-staging/hugo/multi1500-01/part-12.json",
+      "blob": "016167df740568f98cf7a62be27cad5f47e952aa"
+    },
+    {
+      "path": "data/editorial-staging/hugo/multi1500-01/part-13.json",
+      "blob": "48c342a6f274f934a41e537f05ef584ad9316568"
+    },
+    {
+      "path": "data/editorial-staging/hugo/multi1500-01/part-14.json",
+      "blob": "a1b7fdb597dafdbdae61001c8459d96586527b81"
+    },
+    {
+      "path": "data/editorial-staging/hugo/multi1500-01/part-15.json",
+      "blob": "6d5e0a7e474486d12f92e73f3c630897b3e26116"
+    }
+  ],
+  "externalWitnessCollation": false,
+  "fullArchiveReplayInCurrentSession": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "qualification": "Read stored French and historical Greek proposals, with prior turn reading of chapter III rows 02021–02115. Standardized established Greek names, transport terminology and selected expressions. No new missing translation blocks; semantic review is provisional. Last staged row is mid-dialogue; inspect remaining canonical rows and chapter boundaries before declaring Book VII closed."
+}

@@ -718,7 +718,7 @@
       "recordedSteps": null,
       "logs": "404 BlobNotFound"
     },
-    "blocker": "S185–S190 candidates committed to AutoSync. Full local replay and installed corpus remain unverified; 47 Barre conflicts, remaining prose, external collation, artwork and rights gates open.",
+    "blocker": "S185–S191 candidates committed to AutoSync. Book VII historical staging aligned and reviewed, but chapter boundary beyond row 02551 requires verification. Full local replay and installed corpus remain unverified; 47 Barre conflicts, remaining prose, external collation, artwork and rights gates open.",
     "publicMainReconciliation": {
       "asOf": "2026-12-15",
       "sourceCommit": "c52f99a9d4bba4966a64e124aab96869c2e588ce",
@@ -1645,7 +1645,7 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Fantine Book VII, chapters III–VII (527 remaining prose rows; S190 base alignment ready)",
+        "next": "Inspect canonical Fantine rows after 02551 and remaining historical staging; continue Book VII tail and Book VIII, without duplicating AutoSync packages.",
         "previousRegistryPass": "HUGO-S121",
         "newSourceBasedTranslationCandidates": 0,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
@@ -11119,14 +11119,22 @@
               "chapters": 2,
               "rows": 96,
               "qualification": "Chapters I–II only; III–VII hash-aligned but not linguistically reviewed."
+            },
+            {
+              "path": "data/editorial-certification/S191-fantine-book-07-chapters-03-07-audit.json",
+              "blob": "b59be88ab55c9c270db948afe445f0710007c11b",
+              "book": 7,
+              "chapters": 5,
+              "rows": 527,
+              "qualification": "Historical staged ranges III–VII only; chapter VII may extend past 02551."
             }
           ],
-          "chapters": 29,
-          "rows": 934,
-          "changed": 902,
-          "greekWordsInReviewedRows": 37054,
+          "chapters": 34,
+          "rows": 1461,
+          "changed": 1398,
+          "greekWordsInReviewedRows": 52266,
           "qualification": "Stored chapter scope only; historical external witness claims provisional, no final certification.",
-          "next": "Fantine Book VII, chapters III–VII (527 remaining prose rows; S190 base alignment ready)"
+          "next": "Inspect canonical Fantine rows after 02551 and remaining historical staging; continue Book VII tail and Book VIII, without duplicating AutoSync packages."
         }
       },
       "correctedPriorPass": {
@@ -11168,29 +11176,28 @@
       "autoSync": {
         "status": "user-reports-installed-data-channel-published",
         "manifest": "data/corpus-sync/manifest.json",
-        "manifestBlob": "c8c6ecaedc2232ef0123bb915801c42a7affe9f3",
+        "manifestBlob": "52f739915ea9d08af0711cfffc69eb598b4114fe",
         "protocol": "docs/PGK-CORPUS-AUTOSYNC.md",
         "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
         "seedLibraryId": "libfile_ec84150b6e088191b7f1fe030b0efa9c",
         "libraryFolder": "/GS-App-Labs/PGK/Corpus",
-        "packageRows": 1313,
+        "packageRows": 1809,
         "localTestsPassed": 6,
         "windowsTaskVerified": false,
         "productionIntegrated": false,
         "mandatoryRule": "Every subsequent pass append exact hash-bound data package to registry in same commit; no user manual transfer per session.",
-        "packageCount": 8,
-        "lastPackage": "S190-fantine-book-07-chapters-01-02"
+        "packageCount": 9,
+        "lastPackage": "S191-fantine-book-07-chapters-03-07"
       }
     },
     "latestOfflinePass": {
-      "path": "data/editorial-certification/S190-fantine-book-07-audit.json",
-      "blob": "378ab09bdd00653b5307402a3e29e97a63cce510",
-      "pass": "S190",
-      "structurallyAlignedRows": 623,
-      "reviewedRows": 96,
-      "changedRows": 87,
-      "greekWordsInReviewedRows": 2504,
-      "chaptersReviewed": 2,
+      "path": "data/editorial-certification/S191-fantine-book-07-chapters-03-07-audit.json",
+      "blob": "b59be88ab55c9c270db948afe445f0710007c11b",
+      "pass": "S191",
+      "reviewedRows": 527,
+      "changedRows": 496,
+      "greekWordsInReviewedRows": 15212,
+      "chapterRangesReviewed": 5,
       "canonicalCredit": 0,
       "productionIntegrated": false
     }
