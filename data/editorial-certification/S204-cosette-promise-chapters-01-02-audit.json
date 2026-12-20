@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "pass": "S204",
+  "baselineCommit": "ba2a0793b1fd78c720e63f5f63a97c1c24ef731c",
+  "work": "hugo/miserables-2.json",
+  "book": 3,
+  "chapters": [
+    1,
+    2
+  ],
+  "scope": "Stored prose 00389–00405, 00407–00428; direct bilingual retranslation from SHA-verified immutable S182B seed. Existing headings and all metadata untouched.",
+  "package": {
+    "id": "S204-cosette-promise-chapters-01-02",
+    "path": "data/corpus-sync/patches/S204-cosette-promise-chapters-01-02.json",
+    "blob": "2c261a9cbfc71e7385fb9bae5e62afe911803299",
+    "rows": 39
+  },
+  "packageSha256": "c5defafaa34f37299c8b086e29c5c1eba31b885706d251f6be3f8a0e12291bfe",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "rowsReviewed": 39,
+  "rowsChanged": 39,
+  "sourceWords": 3170,
+  "greekWordsInReviewedRows": 3070,
+  "chapterStats": [
+    {
+      "chapter": 1,
+      "rows": 17,
+      "changed": 17,
+      "sourceWords": 1301,
+      "greekWords": 1243
+    },
+    {
+      "chapter": 2,
+      "rows": 22,
+      "changed": 22,
+      "sourceWords": 1869,
+      "greekWords": 1827
+    }
+  ],
+  "localExactHashChecks": 117,
+  "localPackageReplay": "39 edits applied to a fresh in-memory copy; all 2515 block metadata/source fields and all out-of-scope Greek fields preserved; all reviewed strings match.",
+  "previousRegistryPackagesChecked": 21,
+  "priorHeadingIdsExcluded": [
+    406
+  ],
+  "overlap": 0,
+  "libraryPackageId": "libfile_8f57a244d99c81919371b254535dda55",
+  "externalWitnessCollation": false,
+  "fullArchiveReplayInCurrentSession": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "next": "Cosette Book III chapter III, prose beginning 00430; Fantine Books I–II still require separate review.",
+  "qualification": "Two chapters retranslated. Historical botanical names, taxonomy, idioms and monetary terms require final specialist collation; name consistency not yet certified."
+}
