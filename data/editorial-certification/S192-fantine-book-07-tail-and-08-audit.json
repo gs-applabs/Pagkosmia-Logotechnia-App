@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "pass": "S192",
+  "baselineCommit": "bee6909d09cfd6cbd75df4931780baf9268903e5",
+  "work": "hugo/miserables-1.json",
+  "book": 7,
+  "scope": "Canonical stored tail of chapter VII (02552–02561) and chapter VIII prose (02563–02584), directly read and retranslated from actual local S184 ZIP. Chapter headings unchanged.",
+  "package": {
+    "id": "S192-fantine-book-07-tail-and-08",
+    "path": "data/corpus-sync/patches/S192-fantine-book-07-tail-and-08.json",
+    "blob": "d8345c54e0ff0bc72c670485cc513b3fa918268b",
+    "rows": 29
+  },
+  "packageSha256": "48806ac4644f3fbbb797ba64061faf70be79e795e3b623d3a120ad65b29c5287",
+  "localReferenceArchiveSha256": "0c610805167e1f5901be26c9d084302769270af87b2da867b2a612482a205b0a",
+  "chapterStats": [
+    {
+      "chapter": 7,
+      "scope": "tail",
+      "rows": 10,
+      "changed": 9,
+      "sourceWords": 214,
+      "beforeGreekWords": 197,
+      "afterGreekWords": 201,
+      "verifiedBaseRangeSha256": "84e1cea1b51889e303408dd1cc7efce56589c2bc6028e7fd535266d889418b3b"
+    },
+    {
+      "chapter": 8,
+      "rows": 22,
+      "changed": 20,
+      "sourceWords": 1191,
+      "beforeGreekWords": 1017,
+      "afterGreekWords": 1100,
+      "verifiedBaseRangeSha256": "4d9e29c0437312890109f1a56a3c129e4eb655e633b6cee97924a8870ecd6b24"
+    }
+  ],
+  "rowsReviewed": 32,
+  "rowsChanged": 29,
+  "unchangedRows": 3,
+  "sourceWords": 1405,
+  "greekWordsInReviewedRows": 1301,
+  "netGreekWordsComparedToLocalBase": 87,
+  "newMissingTranslationRows": 0,
+  "sourceHashesRecomputed": true,
+  "previousGreekHashesMatchedLocal": true,
+  "localPreconditionMethod": "Python built every edit from actual canonical S184 French/Greek pair; the exact file transferred through Library and Git blob SHA matched the independently computed local Git object SHA. No overlap with S185–S191 prose IDs. No full registry replay in this session.",
+  "libraryPatchId": "libfile_c75c560fb50c8191b31ad8b2f0095376",
+  "externalWitnessCollation": false,
+  "fullArchiveReplayInCurrentSession": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "remainingBookVII": {
+    "nextChapter": 9,
+    "startHeading": "miserables-1-02585",
+    "followingHeadings": [
+      "miserables-1-02618",
+      "miserables-1-02667"
+    ],
+    "nextBookHeading": "miserables-1-02704",
+    "remainingProseRows": 116
+  },
+  "qualification": "The historical staging ended in the middle of chapter VII; canonical archive reveals four more chapter ranges, including the end of VII. Chapter VII tail and VIII now reviewed; IX–XI still pending. Corrected serious mistranslations and omissions; no external printed-witness or release certification."
+}
