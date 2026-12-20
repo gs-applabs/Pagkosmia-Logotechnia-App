@@ -122,9 +122,23 @@ public sealed class ReaderState
   void Set(HashSet<string> target,IEnumerable<string> input){foreach(var x in input)if(!string.IsNullOrWhiteSpace(x)&&target.Add(x))added++;}
   Map(Positions,from.Positions);Map(Modes,from.Modes);Set(Favorites,from.Favorites);Set(Bookmarks,from.Bookmarks);
   foreach(var pair in from.Collections){if(string.IsNullOrWhiteSpace(pair.Key)||pair.Value==null)continue;if(!Collections.TryGetValue(pair.Key,out var set)||set==null){Collections[pair.Key]=set=new(StringComparer.Ordinal);added++;}Set(set,pair.Value);}
-  foreach(var n in from.Notes){if(n==null||string.IsNullOrWhiteSpace(n.Work)||string.IsNullOrWhiteSpace(n.Block))continue;var old=Notes.FirstOrDefault(x=>x!=null&&x.Work==n.Work&&x.Block==n.Block);if(old==null){Notes.Add(n);added++;}else if(old!=n)conflicts++;}
-  foreach(var n in from.Highlights){if(n==null||string.IsNullOrWhiteSpace(n.Work)||string.IsNullOrWhiteSpace(n.Block))continue;var old=Highlights.FirstOrDefault(x=>x!=null&&x.Work==n.Work&&x.Block==n.Block);if(old==null){Highlights.Add(n);added++;}else if(old!=n)conflicts++;}
-  foreach(var n in from.Journal){var old=Journal.FirstOrDefault(x=>x.Id==n.Id);if(old==null){Journal.Add(n);added++;}else if(old!=n)conflicts++;}
+  // Match exact identities in linear time rather than rescan the entire
+  // annotation list for each imported item. Existing ambiguous identities
+  // are preserved and reported as conflicts, never silently consolidated.
+  void MergeRows<T,TKey>(List<T> target,IEnumerable<T> input,Func<T,TKey> key,Func<T,bool> valid) where T:class where TKey:notnull
+  {
+   var index=target.Where(valid).GroupBy(key).ToDictionary(g=>g.Key,g=>g.Take(2).ToArray());
+   foreach(var row in input)
+   {
+    if(!valid(row))continue;
+    var id=key(row);
+    if(!index.TryGetValue(id,out var prior)){target.Add(row);index.Add(id,new[]{row});added++;}
+    else if(prior.Length!=1||!EqualityComparer<T>.Default.Equals(prior[0],row))conflicts++;
+   }
+  }
+  MergeRows(Notes,from.Notes,n=>(n.Work,n.Block),n=>n!=null&&!string.IsNullOrWhiteSpace(n.Work)&&!string.IsNullOrWhiteSpace(n.Block));
+  MergeRows(Highlights,from.Highlights,n=>(n.Work,n.Block),n=>n!=null&&!string.IsNullOrWhiteSpace(n.Work)&&!string.IsNullOrWhiteSpace(n.Block));
+  MergeRows(Journal,from.Journal,n=>n.Id,n=>n!=null&&!string.IsNullOrWhiteSpace(n.Id));
   return (added,conflicts);
  }
  public void Save()=>SaveAt(PathName);

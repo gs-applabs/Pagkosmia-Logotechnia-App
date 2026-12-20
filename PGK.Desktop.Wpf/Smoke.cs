@@ -184,6 +184,12 @@ internal static class Smoke
   File.WriteAllText(noBackup,"{}");
   bool unrelatedRefused=false;try{ReaderState.LoadAt(noBackup).SaveAt(noBackup);}catch(IOException){unrelatedRefused=true;}
   Check(unrelatedRefused&&File.ReadAllText(noBackup)=="{}","Unknown profile without backup cannot be overwritten");
+  var mergeTarget=new ReaderState{Notes=new(){new("w","1","h","old"),new("w","1","h","other")},Highlights=new(){new("w","1","h","Gold")}};
+  var mergeSource=new ReaderState{Notes=new(){new("w","1","h","old"),new("w","2","h","new"),new("w","2","h","new")},Highlights=new(){new("w","1","h","Blue")}};
+  var mergePath=Path.Combine(dir,"indexed-merge.json");
+  File.WriteAllText(mergePath,System.Text.Json.JsonSerializer.Serialize(mergeSource));
+  var merged=mergeTarget.MergeSnapshot(mergePath);
+  Check(merged.Added==1&&merged.Conflicts==2&&mergeTarget.Notes.Count==3&&mergeTarget.Notes[0].Text=="old"&&mergeTarget.Highlights[0].Color=="Gold","Indexed annotation merge preserves ambiguous and current values");
   var path=Path.Combine(dir,"reader.json");var window=new MainWindow(repo,path);window.Show();
   try{return window.VerifyReaderFeatures(Paired(repo).Work)+";boundedReaderProfile=True";}finally{window.Close();}
  });
