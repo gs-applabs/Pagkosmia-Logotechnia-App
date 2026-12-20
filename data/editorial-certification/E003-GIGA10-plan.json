@@ -718,7 +718,7 @@
       "recordedSteps": null,
       "logs": "404 BlobNotFound"
     },
-    "blocker": "S185–S210 candidates committed to AutoSync. Fantine Books III–VIII and Cosette Books I–III stored prose reviewed. Fantine I–II remain. Full registry replay and installed corpus remain unverified; 47 Barre conflicts, remaining prose, external collation, artwork and rights gates open. AutoSync v2 Windows deployment unverified.",
+    "blocker": "S185–S211 candidates committed to AutoSync. Fantine Books III–VIII and Cosette Books I–III stored prose reviewed; Cosette IV chapter I reviewed. Fantine I–II remain. Full registry replay and installed corpus remain unverified; 47 Barre conflicts, remaining prose, external collation, artwork and rights gates open. AutoSync v2 Windows deployment unverified.",
     "publicMainReconciliation": {
       "asOf": "2026-12-15",
       "sourceCommit": "c52f99a9d4bba4966a64e124aab96869c2e588ce",
@@ -11294,14 +11294,23 @@
               "chapters": 2,
               "rows": 74,
               "qualification": "Cosette Book III chapters X–XI: stored prose review complete; no external certification."
+            },
+            {
+              "path": "data/editorial-certification/S211-cosette-gorbeau-chapter-01-audit.json",
+              "blob": "622591cf1be7cbd7c6c41314ed1bda92c9ae50e0",
+              "work": "hugo/miserables-2.json",
+              "book": 4,
+              "chapters": 1,
+              "rows": 31,
+              "qualification": "Cosette Book IV chapter I: stored prose review complete; no external certification."
             }
           ],
-          "chapters": 77,
-          "rows": 2844,
-          "changed": 2733,
-          "greekWordsInReviewedRows": 112266,
+          "chapters": 78,
+          "rows": 2875,
+          "changed": 2764,
+          "greekWordsInReviewedRows": 114393,
           "qualification": "Stored chapter scope only; historical external witness claims provisional, no final certification.",
-          "next": "Cosette Book IV chapter I, prose beginning 01046; Fantine Books I–II still require separate review."
+          "next": "Cosette Book IV chapter II, prose beginning 01078; Fantine Books I–II still require separate review."
         }
       },
       "correctedPriorPass": {
@@ -11343,18 +11352,18 @@
       "autoSync": {
         "status": "user-reports-installed-data-channel-published",
         "manifest": "data/corpus-sync/manifest.json",
-        "manifestBlob": "63b1a2384e41aad254705a0273aba701902f830b",
+        "manifestBlob": "17090bbc525fa4ce55db400b029d301f773329fc",
         "protocol": "docs/PGK-CORPUS-AUTOSYNC.md",
         "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
         "seedLibraryId": "libfile_ec84150b6e088191b7f1fe030b0efa9c",
         "libraryFolder": "/GS-App-Labs/PGK/Corpus",
-        "packageRows": 3144,
+        "packageRows": 3175,
         "localTestsPassed": 6,
         "windowsTaskVerified": false,
         "productionIntegrated": false,
         "mandatoryRule": "Every subsequent pass append exact hash-bound data package to registry in same commit; no user manual transfer per session.",
-        "packageCount": 28,
-        "lastPackage": "S210-cosette-promise-chapters-10-11",
+        "packageCount": 29,
+        "lastPackage": "S211-cosette-gorbeau-chapter-01",
         "lastRegistryRepair": {
           "superseded": "S193-fantine-book-07-chapter-09",
           "replacement": "S193R-fantine-book-07-chapter-09",
@@ -11371,13 +11380,13 @@
       }
     },
     "latestOfflinePass": {
-      "path": "data/editorial-certification/S210-cosette-promise-chapters-10-11-audit.json",
-      "blob": "ec7dd3a8ed1107e968093e4bc7a896ae69442c7a",
-      "pass": "S210",
-      "reviewedRows": 74,
-      "changedRows": 72,
-      "greekWordsInReviewedRows": 2025,
-      "chapterRangesReviewed": 2,
+      "path": "data/editorial-certification/S211-cosette-gorbeau-chapter-01-audit.json",
+      "blob": "622591cf1be7cbd7c6c41314ed1bda92c9ae50e0",
+      "pass": "S211",
+      "reviewedRows": 31,
+      "changedRows": 31,
+      "greekWordsInReviewedRows": 2127,
+      "chapterRangesReviewed": 1,
       "canonicalCredit": 0,
       "productionIntegrated": false
     }
