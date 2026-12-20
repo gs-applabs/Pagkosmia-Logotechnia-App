@@ -718,7 +718,7 @@
       "recordedSteps": null,
       "logs": "404 BlobNotFound"
     },
-    "blocker": "S185–S215 candidates registered in AutoSync. Fantine Books III–VIII and Cosette Books I–IV stored prose reviewed; Cosette V chapters I–VIII reviewed. Fantine I–II remain. Full registry replay and installed corpus remain unverified; 47 Barre conflicts, remaining prose, external collation, artwork and rights gates open. AutoSync v2 Windows deployment unverified.",
+    "blocker": "S185–S216 candidates registered in AutoSync. Fantine Books III–VIII and Cosette Books I–V stored prose reviewed. Fantine I–II remain. Full registry replay and installed corpus remain unverified; 47 Barre conflicts, remaining prose, external collation, artwork and rights gates open. AutoSync v2 Windows deployment unverified.",
     "publicMainReconciliation": {
       "asOf": "2026-12-15",
       "sourceCommit": "c52f99a9d4bba4966a64e124aab96869c2e588ce",
@@ -11339,14 +11339,23 @@
               "chapters": 3,
               "rows": 65,
               "qualification": "Cosette Book V chapters VI–VIII: stored prose review complete; no external certification."
+            },
+            {
+              "path": "data/editorial-certification/S216-cosette-chase-chapters-09-10-audit.json",
+              "blob": "79a66d788dc989e67ed24f383fed41820aa8efde",
+              "work": "hugo/miserables-2.json",
+              "book": 5,
+              "chapters": 2,
+              "rows": 107,
+              "qualification": "Cosette Book V chapters IX–X: stored prose review complete; no external certification."
             }
           ],
-          "chapters": 90,
-          "rows": 3145,
-          "changed": 3031,
-          "greekWordsInReviewedRows": 125115,
+          "chapters": 92,
+          "rows": 3252,
+          "changed": 3137,
+          "greekWordsInReviewedRows": 129433,
           "qualification": "Stored chapter scope only; historical external witness claims provisional, no final certification.",
-          "next": "Cosette Book V chapter IX, prose beginning 01361; Fantine Books I–II still require separate review."
+          "next": "Cosette Book VI chapter I (Petit-Picpus); Fantine Books I–II still require separate review."
         }
       },
       "correctedPriorPass": {
@@ -11388,18 +11397,18 @@
       "autoSync": {
         "status": "user-reports-installed-data-channel-published",
         "manifest": "data/corpus-sync/manifest.json",
-        "manifestBlob": "7aad6eec078b020f8c7e876dfe2921e1080033eb",
+        "manifestBlob": "21b0a62ed89161c1e18b4d8d35b7a026b2d7c348",
         "protocol": "docs/PGK-CORPUS-AUTOSYNC.md",
         "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
         "seedLibraryId": "libfile_ec84150b6e088191b7f1fe030b0efa9c",
         "libraryFolder": "/GS-App-Labs/PGK/Corpus",
-        "packageRows": 3442,
+        "packageRows": 3548,
         "localTestsPassed": 6,
         "windowsTaskVerified": false,
         "productionIntegrated": false,
         "mandatoryRule": "Every subsequent pass append exact hash-bound data package to registry in same commit; no user manual transfer per session.",
-        "packageCount": 33,
-        "lastPackage": "S215-cosette-chase-chapters-06-08",
+        "packageCount": 34,
+        "lastPackage": "S216-cosette-chase-chapters-09-10",
         "lastRegistryRepair": {
           "superseded": "S193-fantine-book-07-chapter-09",
           "replacement": "S193R-fantine-book-07-chapter-09",
@@ -11412,17 +11421,21 @@
           "localUnitTests": "6/6 PASS (Linux; Windows subprocess flags mocked)",
           "windowsVerified": false,
           "requiresOneTimeLocalUpdate": true
-        }
+        },
+        "overlapIndex": "data/corpus-sync/overlap-index.json",
+        "overlapIndexBlob": "baf7551a29375037a8e2bf32ca6e216c89edd09c",
+        "reviewBuilder": "tools/pgk-autosync/pgk_build_review.py",
+        "reviewBuilderBlob": "f737f38d394a2915ae6745edbdc982d364801c75"
       }
     },
     "latestOfflinePass": {
-      "path": "data/editorial-certification/S215-cosette-chase-chapters-06-08-audit.json",
-      "blob": "24922cf42b7ccfdcfc7023c8666d2f75fc85d215",
-      "pass": "S215",
-      "reviewedRows": 65,
-      "changedRows": 64,
-      "greekWordsInReviewedRows": 2030,
-      "chapterRangesReviewed": 3,
+      "path": "data/editorial-certification/S216-cosette-chase-chapters-09-10-audit.json",
+      "blob": "79a66d788dc989e67ed24f383fed41820aa8efde",
+      "pass": "S216",
+      "reviewedRows": 107,
+      "changedRows": 106,
+      "greekWordsInReviewedRows": 4318,
+      "chapterRangesReviewed": 2,
       "canonicalCredit": 0,
       "productionIntegrated": false
     }

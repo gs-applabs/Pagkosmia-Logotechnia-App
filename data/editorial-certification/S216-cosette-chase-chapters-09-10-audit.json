@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "pass": "S216",
+  "baselineCommit": "2c1e4043387e8043f81c2cb9b456092d817f4c60",
+  "work": "hugo/miserables-2.json",
+  "book": 5,
+  "chapters": [
+    9,
+    10
+  ],
+  "scope": "Stored prose IDs 01361–01468 excluding heading 01425; 107 paragraphs reviewed against SHA-verified S182B seed, 106 changed.",
+  "package": {
+    "id": "S216-cosette-chase-chapters-09-10",
+    "path": "data/corpus-sync/patches/S216-cosette-chase-chapters-09-10.json",
+    "blob": "318e8a04ced89df1ca98030652a9a993d5065b1e",
+    "rows": 106
+  },
+  "rowsReviewed": 107,
+  "rowsChanged": 106,
+  "packageSha256": "40bed7d4e788bc2c2d8e6c8b2155262119423a1f664d7901275fd0b80aef34b8",
+  "chapterStats": [
+    {
+      "chapter": 9,
+      "rows": 64,
+      "changed": 63,
+      "sourceWords": 1305,
+      "greekWords": 1175
+    },
+    {
+      "chapter": 10,
+      "rows": 43,
+      "changed": 43,
+      "sourceWords": 3124,
+      "greekWords": 3143
+    }
+  ],
+  "greekWordsInReviewedRows": 4318,
+  "sourceWords": 4429,
+  "localExactHashChecks": 318,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "metadataBlocksChecked": 2515,
+  "externalWitnessCollation": false,
+  "fullArchiveReplayInCurrentSession": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "next": "Cosette Book VI chapter I (Petit-Picpus)",
+  "unchangedRows": 1,
+  "previousRegistryPackagesChecked": 33,
+  "overlap": 0,
+  "libraryPackageId": "libfile_e6e2f146a9d881918a91b83d896943ee",
+  "editorialCertification": false,
+  "qualification": "Stored prose review only; historical toponyms, legal and hunting terminology require specialist collation."
+}
