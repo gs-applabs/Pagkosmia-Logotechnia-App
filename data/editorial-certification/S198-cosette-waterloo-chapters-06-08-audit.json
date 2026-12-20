@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "pass": "S198",
+  "baselineCommit": "8324c7cf7132f1bef018e3b727084147cbfe9991",
+  "work": "hugo/miserables-2.json",
+  "book": 1,
+  "chapters": [
+    6,
+    7,
+    8
+  ],
+  "scope": "Stored prose 00087–00095, 00097–00110, 00112–00125; direct bilingual retranslation from SHA-verified immutable S182B seed. Chapter headings excluded. Historical S130 staged files inspected for scope and mapping status; 66 witness segments in these three chapters unmapped, not automatically promoted.",
+  "package": {
+    "id": "S198-cosette-waterloo-chapters-06-08",
+    "path": "data/corpus-sync/patches/S198-cosette-waterloo-chapters-06-08.json",
+    "blob": "fc1419e2b3dd70d1309a08a6689d92804e43614c",
+    "rows": 37
+  },
+  "packageSha256": "8ab341697757372416013dc9205f17a307bdcfc92a95014e7a96b3899d6e24ad",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "rowsReviewed": 37,
+  "rowsChanged": 37,
+  "unchangedRows": 0,
+  "sourceWords": 3857,
+  "greekWordsInReviewedRows": 3926,
+  "chapterStats": [
+    {
+      "chapter": 6,
+      "rows": 9,
+      "changed": 9,
+      "sourceWords": 994,
+      "greekWords": 1026
+    },
+    {
+      "chapter": 7,
+      "rows": 14,
+      "changed": 14,
+      "sourceWords": 2013,
+      "greekWords": 1959
+    },
+    {
+      "chapter": 8,
+      "rows": 14,
+      "changed": 14,
+      "sourceWords": 850,
+      "greekWords": 941
+    }
+  ],
+  "localExactHashChecks": 111,
+  "localPackageReplay": "37 edits applied to fresh copy of actual seed; all 2515 block metadata/source fields and all out-of-scope Greek fields unchanged, with all changed strings matching reviewed text.",
+  "previousRegistryPackagesChecked": 15,
+  "priorUniqueIds": 2245,
+  "priorDuplicateIds": 0,
+  "overlap": 0,
+  "priorHeadingIdsExcluded": [
+    96,
+    111
+  ],
+  "storedBookProseRows": 292,
+  "remainingStoredBookProseRows": 176,
+  "libraryPackageId": "libfile_40099dfc67188191babcc46f5060dc0c",
+  "externalWitnessCollation": false,
+  "fullArchiveReplayInCurrentSession": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "next": "Cosette Book I Waterloo chapters IX–XIX, starting 00127; Fantine Books I–II still require separate canonical prose review."
+}
