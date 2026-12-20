@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "pass": "S212",
+  "baselineCommit": "3e634d14db4e29d87fe46ad1ff5021e1acc03c44",
+  "work": "hugo/miserables-2.json",
+  "book": 4,
+  "chapters": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "scope": "Stored prose IDs 01078–01168 excluding headings; 88 paragraphs translated against SHA-verified immutable S182B seed. Headings, art and metadata unchanged.",
+  "package": {
+    "id": "S212-cosette-gorbeau-chapters-02-05",
+    "path": "data/corpus-sync/patches/S212-cosette-gorbeau-chapters-02-05.json",
+    "blob": "a527e967b3856a562120e7718218504c024913fc",
+    "rows": 88
+  },
+  "packageSha256": "e35dbd52428a40f79a2a7367b9b24490b83aa959f20685d2478140e737c7aef7",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "rowsReviewed": 88,
+  "rowsChanged": 88,
+  "unchangedRows": 0,
+  "sourceWords": 3911,
+  "greekWordsInReviewedRows": 3782,
+  "chapterStats": [
+    {
+      "chapter": 2,
+      "rows": 20,
+      "changed": 20,
+      "sourceWords": 530,
+      "greekWords": 508
+    },
+    {
+      "chapter": 3,
+      "rows": 28,
+      "changed": 28,
+      "sourceWords": 1468,
+      "greekWords": 1444
+    },
+    {
+      "chapter": 4,
+      "rows": 10,
+      "changed": 10,
+      "sourceWords": 727,
+      "greekWords": 698
+    },
+    {
+      "chapter": 5,
+      "rows": 30,
+      "changed": 30,
+      "sourceWords": 1186,
+      "greekWords": 1132
+    }
+  ],
+  "localExactHashChecks": 264,
+  "localPackageReplay": "88 edits applied in memory; all 2515 block metadata/source fields and all out-of-scope Greek fields preserved.",
+  "previousRegistryPackagesChecked": 29,
+  "overlap": 0,
+  "libraryPackageId": "libfile_32009c302bb08191a0802c11ecd32e93",
+  "externalWitnessCollation": false,
+  "fullArchiveReplayInCurrentSession": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "next": "Cosette Book V chapter I, prose beginning 01171; Fantine Books I–II still require separate review.",
+  "qualification": "All stored prose of Cosette Book IV reviewed across S211–S212; no independent external certification."
+}
