@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "pass": "S210",
+  "baselineCommit": "9eeec9549d0e5d7aeb8be4f2d8b6409e3d6a4182",
+  "work": "hugo/miserables-2.json",
+  "book": 3,
+  "chapters": [
+    10,
+    11
+  ],
+  "scope": "Stored prose IDs 00969–01035 and 01037–01043; all 74 paragraphs directly reviewed against SHA-verified immutable S182B seed. ID 00967 is the last paragraph of IX and was already reviewed in S209, not repeated. Headings, art and metadata unchanged.",
+  "package": {
+    "id": "S210-cosette-promise-chapters-10-11",
+    "path": "data/corpus-sync/patches/S210-cosette-promise-chapters-10-11.json",
+    "blob": "272d8ae2efc4fc86036028b32010c1643782ceae",
+    "rows": 72
+  },
+  "packageSha256": "425a07a18fca75fb3c68c2dc6a33b8b46f8e23b26f936640723df7d69a5871b5",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "rowsReviewed": 74,
+  "rowsChanged": 72,
+  "unchangedRows": 2,
+  "sourceWords": 2138,
+  "greekWordsInReviewedRows": 2025,
+  "chapterStats": [
+    {
+      "chapter": 10,
+      "rows": 67,
+      "changed": 65,
+      "sourceWords": 1647,
+      "greekWords": 1562
+    },
+    {
+      "chapter": 11,
+      "rows": 7,
+      "changed": 7,
+      "sourceWords": 491,
+      "greekWords": 463
+    }
+  ],
+  "localExactHashChecks": 216,
+  "localPackageReplay": "72 edits applied in memory; all 2515 block metadata/source fields and all out-of-scope Greek fields preserved; all 74 reviewed strings match",
+  "previousRegistryPackagesChecked": 27,
+  "overlap": 0,
+  "libraryPackageId": "libfile_8f34d397eb648191a2e56da3ba3aa26f",
+  "externalWitnessCollation": false,
+  "fullArchiveReplayInCurrentSession": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "next": "Cosette Book IV chapter I, prose beginning 01046; Fantine Books I–II still require separate review.",
+  "qualification": "All stored prose of Cosette Book III now reviewed. Preserve established Greek names; specialist toponym and monetary terminology collation pending."
+}
