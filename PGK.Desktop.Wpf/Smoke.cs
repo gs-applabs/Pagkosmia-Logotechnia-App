@@ -184,6 +184,7 @@ internal static class Smoke
   File.WriteAllText(noBackup,"{}");
   bool unrelatedRefused=false;try{ReaderState.LoadAt(noBackup).SaveAt(noBackup);}catch(IOException){unrelatedRefused=true;}
   Check(unrelatedRefused&&File.ReadAllText(noBackup)=="{}","Unknown profile without backup cannot be overwritten");
+  Check(ReaderState.NormalizeLineHeight(double.NaN,36)==36&&ReaderState.NormalizeLineHeight(12,30)==30&&ReaderState.NormalizeLineHeight(100,19)==70,"Reader line height normalization preserves valid typography");
   var mergeTarget=new ReaderState{Notes=new(){new("w","1","h","old"),new("w","1","h","other")},Highlights=new(){new("w","1","h","Gold")}};
   var mergeSource=new ReaderState{Notes=new(){new("w","1","h","old"),new("w","2","h","new"),new("w","2","h","new")},Highlights=new(){new("w","1","h","Blue")}};
   var mergePath=Path.Combine(dir,"indexed-merge.json");

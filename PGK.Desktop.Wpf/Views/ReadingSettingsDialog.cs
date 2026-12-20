@@ -18,13 +18,17 @@ internal sealed class ReadingSettingsDialog : Window
  static Slider Range(double min,double max,double step)=>new(){Minimum=min,Maximum=max,TickFrequency=step,IsSnapToTickEnabled=true,VerticalAlignment=VerticalAlignment.Center};
  internal ReadingSettingsDialog(Window owner,ReaderState state)
  {
-  Owner=owner;Title="Ρυθμίσεις ανάγνωσης";Width=480;MaxHeight=SystemParameters.WorkArea.Height;SizeToContent=SizeToContent.Height;ResizeMode=ResizeMode.NoResize;WindowStartupLocation=WindowStartupLocation.CenterOwner;
+  Owner=owner;Title="Ρυθμίσεις ανάγνωσης";MaxWidth=SystemParameters.WorkArea.Width;Width=Math.Min(480,MaxWidth);MinWidth=Math.Min(360,MaxWidth);MaxHeight=SystemParameters.WorkArea.Height;SizeToContent=SizeToContent.Height;ResizeMode=ResizeMode.CanResizeWithGrip;WindowStartupLocation=WindowStartupLocation.CenterOwner;
   SetResourceReference(BackgroundProperty,"Shell");SetResourceReference(ForegroundProperty,"Ink");
   font.ItemsSource=Fonts.Contains(state.Font)?Fonts:Fonts.Append(state.Font).ToArray();font.SelectedItem=state.Font;
   theme.ItemsSource=ThemePalette.All.Select(p=>p.Name).ToArray();theme.SelectedItem=ThemePalette.Named(state.Theme).Name;
   paper.ItemsSource=new[]{"Όπως το θέμα","Ιβουάρ","Περγαμηνή","Νυχτερινό"};paper.SelectedIndex=Math.Clamp(state.ReaderPaperMode,0,3);
   alignment.ItemsSource=new[]{"Αριστερά","Δεξιά","Πλήρης"};alignment.SelectedIndex=Math.Clamp(state.Alignment,0,2);hyphenation.IsChecked=state.Hyphenation;
-  size.Value=state.FontSize;line.Value=state.LineHeight;margin.Value=state.Margin;
+  size.Value=double.IsFinite(state.FontSize)?Math.Clamp(state.FontSize,12,36):19;
+  line.Minimum=size.Value;line.Value=ReaderState.NormalizeLineHeight(state.LineHeight,size.Value);
+  margin.Value=double.IsFinite(state.Margin)?Math.Clamp(state.Margin,8,80):32;
+  size.ValueChanged+=(_,_)=>line.Minimum=size.Value;
+  System.Windows.Automation.AutomationProperties.SetName(sample,"Προεπισκόπηση ρυθμίσεων ανάγνωσης");
   var panel=new StackPanel{Margin=new Thickness(18)};
   void Row(string label,FrameworkElement control,Slider? value=null)
   {
@@ -43,6 +47,6 @@ internal sealed class ReadingSettingsDialog : Window
  }
  void Preview(){var palette=ThemePalette.Named(theme.SelectedItem as string??"Ιβουάρ");
   Brush BrushOf(string value)=>new SolidColorBrush((Color)ColorConverter.ConvertFromString(value));
-  var reader=palette.ReaderColors(paper.SelectedIndex);previewFrame.Background=BrushOf(reader.Paper);previewFrame.BorderBrush=BrushOf(palette.Stroke);sample.Foreground=BrushOf(reader.Ink);sample.FontFamily=new FontFamily(font.SelectedItem as string??"Georgia");sample.FontSize=size.Value;sample.TextAlignment=ReaderTypography.Align(alignment.SelectedIndex);sample.IsHyphenationEnabled=hyphenation.IsChecked==true;sample.Language=System.Windows.Markup.XmlLanguage.GetLanguage("el-GR");sample.LineHeight=Math.Max(size.Value,line.Value);sample.Margin=new Thickness(margin.Value/2,0,margin.Value/2,0);}
- internal void Apply(ReaderState state){state.Theme=(string)theme.SelectedItem;state.ReaderPaperMode=Math.Clamp(paper.SelectedIndex,0,3);state.Font=(string)font.SelectedItem;state.FontSize=size.Value;state.LineHeight=Math.Max(size.Value,line.Value);state.Margin=margin.Value;state.Alignment=Math.Clamp(alignment.SelectedIndex,0,2);state.Hyphenation=hyphenation.IsChecked==true;}
+  var reader=palette.ReaderColors(paper.SelectedIndex);previewFrame.Background=BrushOf(reader.Paper);previewFrame.BorderBrush=BrushOf(palette.Stroke);sample.Foreground=BrushOf(reader.Ink);sample.FontFamily=new FontFamily(font.SelectedItem as string??"Georgia");sample.FontSize=size.Value;sample.TextAlignment=ReaderTypography.Align(alignment.SelectedIndex);sample.IsHyphenationEnabled=hyphenation.IsChecked==true;sample.Language=System.Windows.Markup.XmlLanguage.GetLanguage("el-GR");sample.LineHeight=ReaderState.NormalizeLineHeight(line.Value,size.Value);sample.Margin=new Thickness(margin.Value,0,margin.Value,0);}
+ internal void Apply(ReaderState state){state.Theme=(string)theme.SelectedItem;state.ReaderPaperMode=Math.Clamp(paper.SelectedIndex,0,3);state.Font=(string)font.SelectedItem;state.FontSize=size.Value;state.LineHeight=ReaderState.NormalizeLineHeight(line.Value,size.Value);state.Margin=margin.Value;state.Alignment=Math.Clamp(alignment.SelectedIndex,0,2);state.Hyphenation=hyphenation.IsChecked==true;}
 }
