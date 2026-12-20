@@ -718,7 +718,7 @@
       "recordedSteps": null,
       "logs": "404 BlobNotFound"
     },
-    "blocker": "S185–S200 candidates committed to AutoSync. Fantine Books III–VIII stored prose reviewed; I–II require canonical prose review. Cosette Waterloo I–XV stored prose reviewed. Full registry replay and installed corpus remain unverified; 47 Barre conflicts, remaining prose, external collation, artwork and rights gates open.",
+    "blocker": "S185–S201 candidates committed to AutoSync. Fantine Books III–VIII stored prose reviewed; I–II require canonical prose review. Cosette Waterloo I–XVIII stored prose reviewed. Full registry replay and installed corpus remain unverified; 47 Barre conflicts, remaining prose, external collation, artwork and rights gates open.",
     "publicMainReconciliation": {
       "asOf": "2026-12-15",
       "sourceCommit": "c52f99a9d4bba4966a64e124aab96869c2e588ce",
@@ -11204,14 +11204,23 @@
               "chapters": 4,
               "rows": 25,
               "qualification": "Cosette Waterloo XII–XV; direct bilingual review of stored prose; no external certification."
+            },
+            {
+              "path": "data/editorial-certification/S201-cosette-waterloo-chapters-16-18-audit.json",
+              "blob": "9dba6cbce63ab6075c81e0de0b7fd1e6673bdabf",
+              "work": "hugo/miserables-2.json",
+              "book": 1,
+              "chapters": 3,
+              "rows": 34,
+              "qualification": "Cosette Waterloo XVI–XVIII; direct translation of stored prose; no external certification."
             }
           ],
-          "chapters": 58,
-          "rows": 2034,
-          "changed": 1952,
-          "greekWordsInReviewedRows": 82077,
+          "chapters": 61,
+          "rows": 2068,
+          "changed": 1986,
+          "greekWordsInReviewedRows": 85437,
           "qualification": "Stored chapter scope only; historical external witness claims provisional, no final certification.",
-          "next": "Cosette Waterloo XVI–XIX, starting 00215."
+          "next": "Cosette Waterloo XIX, starting 00252; then Book II Orion."
         }
       },
       "correctedPriorPass": {
@@ -11253,18 +11262,18 @@
       "autoSync": {
         "status": "user-reports-installed-data-channel-published",
         "manifest": "data/corpus-sync/manifest.json",
-        "manifestBlob": "d7a8e3755d7fe441c37ed75b98245d3e0c17d0b5",
+        "manifestBlob": "b5142281ca06c2ec5bb0ffac30f23a60290ca368",
         "protocol": "docs/PGK-CORPUS-AUTOSYNC.md",
         "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
         "seedLibraryId": "libfile_ec84150b6e088191b7f1fe030b0efa9c",
         "libraryFolder": "/GS-App-Labs/PGK/Corpus",
-        "packageRows": 2363,
+        "packageRows": 2397,
         "localTestsPassed": 6,
         "windowsTaskVerified": false,
         "productionIntegrated": false,
         "mandatoryRule": "Every subsequent pass append exact hash-bound data package to registry in same commit; no user manual transfer per session.",
-        "packageCount": 18,
-        "lastPackage": "S200-cosette-waterloo-chapters-12-15",
+        "packageCount": 19,
+        "lastPackage": "S201-cosette-waterloo-chapters-16-18",
         "lastRegistryRepair": {
           "superseded": "S193-fantine-book-07-chapter-09",
           "replacement": "S193R-fantine-book-07-chapter-09",
@@ -11273,13 +11282,13 @@
       }
     },
     "latestOfflinePass": {
-      "path": "data/editorial-certification/S200-cosette-waterloo-chapters-12-15-audit.json",
-      "blob": "56ed9bd8eb42bd1a71ec61e68f7f6ad1fadb8364",
-      "pass": "S200",
-      "reviewedRows": 25,
-      "changedRows": 25,
-      "greekWordsInReviewedRows": 2646,
-      "chapterRangesReviewed": 4,
+      "path": "data/editorial-certification/S201-cosette-waterloo-chapters-16-18-audit.json",
+      "blob": "9dba6cbce63ab6075c81e0de0b7fd1e6673bdabf",
+      "pass": "S201",
+      "reviewedRows": 34,
+      "changedRows": 34,
+      "greekWordsInReviewedRows": 3360,
+      "chapterRangesReviewed": 3,
       "canonicalCredit": 0,
       "productionIntegrated": false
     }
