@@ -718,7 +718,7 @@
       "recordedSteps": null,
       "logs": "404 BlobNotFound"
     },
-    "blocker": "S185–S192 candidates committed to AutoSync. Historical Book VII staging plus canonical tail and VIII covered; IX–XI remain. Full registry replay and installed corpus remain unverified; 47 Barre conflicts, remaining prose, external collation, artwork and rights gates open.",
+    "blocker": "S185–S193 candidates committed to AutoSync. Book VII through chapter IX reviewed; X–XI remain. Full registry replay and installed corpus remain unverified; 47 Barre conflicts, remaining prose, external collation, artwork and rights gates open.",
     "publicMainReconciliation": {
       "asOf": "2026-12-15",
       "sourceCommit": "c52f99a9d4bba4966a64e124aab96869c2e588ce",
@@ -11135,14 +11135,22 @@
               "chapters": 1,
               "rows": 32,
               "qualification": "Chapter VII tail closes the previously partial range, plus chapter VIII; count VIII only as additional chapter locator."
+            },
+            {
+              "path": "data/editorial-certification/S193-fantine-book-07-chapter-09-audit.json",
+              "blob": "82ae50b5e26b2c97ad71b01eef324f790ee5bf2d",
+              "book": 7,
+              "chapters": 1,
+              "rows": 32,
+              "qualification": "Chapter IX only; canonical seed and historical witness candidate rereview."
             }
           ],
-          "chapters": 35,
-          "rows": 1493,
-          "changed": 1427,
-          "greekWordsInReviewedRows": 53567,
+          "chapters": 36,
+          "rows": 1525,
+          "changed": 1459,
+          "greekWordsInReviewedRows": 55951,
           "qualification": "Stored chapter scope only; historical external witness claims provisional, no final certification.",
-          "next": "Fantine Book VII chapters IX–XI, canonical prose 02586–02703 excluding headings; then Book VIII"
+          "next": "Chapter X, 02619–02666; chapter XI, 02668–02703."
         }
       },
       "correctedPriorPass": {
@@ -11184,28 +11192,28 @@
       "autoSync": {
         "status": "user-reports-installed-data-channel-published",
         "manifest": "data/corpus-sync/manifest.json",
-        "manifestBlob": "54c8396d43e41d4ac4808961b3cc8b861dd909ba",
+        "manifestBlob": "3476c704a20574c8ca7c5ac32831a2b38a550f41",
         "protocol": "docs/PGK-CORPUS-AUTOSYNC.md",
         "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
         "seedLibraryId": "libfile_ec84150b6e088191b7f1fe030b0efa9c",
         "libraryFolder": "/GS-App-Labs/PGK/Corpus",
-        "packageRows": 1838,
+        "packageRows": 1870,
         "localTestsPassed": 6,
         "windowsTaskVerified": false,
         "productionIntegrated": false,
         "mandatoryRule": "Every subsequent pass append exact hash-bound data package to registry in same commit; no user manual transfer per session.",
-        "packageCount": 10,
-        "lastPackage": "S192-fantine-book-07-tail-and-08"
+        "packageCount": 11,
+        "lastPackage": "S193-fantine-book-07-chapter-09"
       }
     },
     "latestOfflinePass": {
-      "path": "data/editorial-certification/S192-fantine-book-07-tail-and-08-audit.json",
-      "blob": "fd04a497c9615100247daf38af14a5473a4076a0",
-      "pass": "S192",
+      "path": "data/editorial-certification/S193-fantine-book-07-chapter-09-audit.json",
+      "blob": "82ae50b5e26b2c97ad71b01eef324f790ee5bf2d",
+      "pass": "S193",
       "reviewedRows": 32,
-      "changedRows": 29,
-      "greekWordsInReviewedRows": 1301,
-      "chapterRangesReviewed": 2,
+      "changedRows": 32,
+      "greekWordsInReviewedRows": 2384,
+      "chapterRangesReviewed": 1,
       "canonicalCredit": 0,
       "productionIntegrated": false
     }
