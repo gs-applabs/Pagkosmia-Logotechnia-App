@@ -718,7 +718,7 @@
       "recordedSteps": null,
       "logs": "404 BlobNotFound"
     },
-    "blocker": "Verified local text candidate exists with new S182 targeted repairs; historical overlay reconciliation, 47 Barre conflicts, full-data rights/artwork/build/installation gates remain outstanding.",
+    "blocker": "R376 text coverage verified; S184 all Hugo Les Miserables headings compared locally; full prose review, historical overlaps, 47 Barre conflicts, full-data rights/artwork/build/installation gates remain outstanding.",
     "publicMainReconciliation": {
       "asOf": "2026-12-15",
       "sourceCommit": "c52f99a9d4bba4966a64e124aab96869c2e588ce",
@@ -11064,6 +11064,13 @@
           "preservedConflicts": 47,
           "applicationCorpusVerified": false,
           "productionPublished": false
+        },
+        "localHeadingReview": {
+          "path": "data/editorial-certification/S184-hugo-headings-audit.json",
+          "blob": "1a5e8e0a24122b4763da77dfbf2ce0f65e92025d",
+          "reviewed": 413,
+          "changed": 406,
+          "scope": "All stored headings only; no full chapter or external witness certification"
         }
       },
       "correctedPriorPass": {
@@ -11103,30 +11110,34 @@
       "targetReviewedGreekWords": 20000,
       "targetScreenedRows": 10000,
       "autoSync": {
-        "status": "data-channel-committed-local-task-awaiting-one-time-install",
+        "status": "user-reports-installed-data-channel-published",
         "manifest": "data/corpus-sync/manifest.json",
-        "manifestBlob": "801c0115e51a1149342373b32b7ad98d95e3cfba",
+        "manifestBlob": "40d4c14c9a87e1a3fd4d8c4ad328faebed7e7248",
         "protocol": "docs/PGK-CORPUS-AUTOSYNC.md",
         "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
         "seedLibraryId": "libfile_ec84150b6e088191b7f1fe030b0efa9c",
         "libraryFolder": "/GS-App-Labs/PGK/Corpus",
-        "packageRows": 5,
+        "packageRows": 411,
         "localTestsPassed": 6,
         "windowsTaskVerified": false,
         "productionIntegrated": false,
-        "mandatoryRule": "Every subsequent pass append exact hash-bound data package to registry in same commit; no user manual transfer per session."
+        "mandatoryRule": "Every subsequent pass append exact hash-bound data package to registry in same commit; no user manual transfer per session.",
+        "packageCount": 2,
+        "lastPackage": "S184-hugo-complete-headings",
+        "lastCandidateSha256": "0c610805167e1f5901be26c9d084302769270af87b2da867b2a612482a205b0a"
       }
     },
     "latestOfflinePass": {
-      "path": "data/editorial-certification/S182B-offline-corpus-audit.json",
-      "blob": "0ee370b922a18c1150bbdeb3d025f17ad439634e",
-      "pass": "S182B",
-      "actualScreenedRows": 128919,
-      "semanticRepairs": 50,
-      "typographicRepairs": 311,
+      "path": "data/editorial-certification/S184-hugo-headings-audit.json",
+      "blob": "1a5e8e0a24122b4763da77dfbf2ce0f65e92025d",
+      "pass": "S184",
+      "headingsReviewed": 413,
+      "chapterHeadingsReviewed": 365,
+      "bookHeadingsReviewed": 48,
+      "changedHeadings": 406,
       "canonicalCredit": 0,
       "productionIntegrated": false,
-      "candidateArchiveSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef"
+      "candidateArchiveSha256": "0c610805167e1f5901be26c9d084302769270af87b2da867b2a612482a205b0a"
     }
   },
   "sourceIntegrity": {
