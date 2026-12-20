@@ -718,7 +718,7 @@
       "recordedSteps": null,
       "logs": "404 BlobNotFound"
     },
-    "blocker": "S185–S187 candidates committed to AutoSync. Full local replay and installed corpus remain unverified; 47 Barre conflicts, remaining prose, external collation, artwork and rights gates open.",
+    "blocker": "S185–S188 candidates committed to AutoSync. Full local replay and installed corpus remain unverified; 47 Barre conflicts, remaining prose, external collation, artwork and rights gates open.",
     "publicMainReconciliation": {
       "asOf": "2026-12-15",
       "sourceCommit": "c52f99a9d4bba4966a64e124aab96869c2e588ce",
@@ -1645,7 +1645,7 @@
         ],
         "canonicalCredit": 0,
         "productionIntegrated": false,
-        "next": "Continue Fantine Book V (1391 onward), then Book VI; reconcile remaining historical rows and preserve verified hashes.",
+        "next": "Fantine Book VI, chapters I–II",
         "previousRegistryPass": "HUGO-S121",
         "newSourceBasedTranslationCandidates": 0,
         "candidatePath": "data/editorial-staging/hugo/fantine-opening/S122-book-01-chapter-01.json",
@@ -11096,14 +11096,22 @@
               "chapters": 5,
               "rows": 95,
               "qualification": "Chapters I–V only."
+            },
+            {
+              "path": "data/editorial-certification/S188-fantine-book-05-chapters-06-13-audit.json",
+              "blob": "1a184433347d7602b6bc9132d4e51b5afb6037f8",
+              "book": 5,
+              "chapters": 8,
+              "rows": 271,
+              "qualification": "Chapters VI–XIII; combined with S187 covers stored Book V."
             }
           ],
-          "chapters": 17,
-          "rows": 419,
-          "changed": 412,
-          "greekWordsInReviewedRows": 20913,
+          "chapters": 25,
+          "rows": 690,
+          "changed": 679,
+          "greekWordsInReviewedRows": 30444,
           "qualification": "Stored chapter scope only; historical external witness claims provisional, no final certification.",
-          "next": "Fantine Book V chapters VI–XIII"
+          "next": "Fantine Book VI, chapters I–II"
         }
       },
       "correctedPriorPass": {
@@ -11145,28 +11153,28 @@
       "autoSync": {
         "status": "user-reports-installed-data-channel-published",
         "manifest": "data/corpus-sync/manifest.json",
-        "manifestBlob": "d6109927122299b6fc4129664dd55d0de6079da1",
+        "manifestBlob": "6a5dc1a440e62c3143c02c2e9bbbd7f5a123f83f",
         "protocol": "docs/PGK-CORPUS-AUTOSYNC.md",
         "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
         "seedLibraryId": "libfile_ec84150b6e088191b7f1fe030b0efa9c",
         "libraryFolder": "/GS-App-Labs/PGK/Corpus",
-        "packageRows": 823,
+        "packageRows": 1090,
         "localTestsPassed": 6,
         "windowsTaskVerified": false,
         "productionIntegrated": false,
         "mandatoryRule": "Every subsequent pass append exact hash-bound data package to registry in same commit; no user manual transfer per session.",
-        "packageCount": 5,
-        "lastPackage": "S187-fantine-book-05-chapters-01-05"
+        "packageCount": 6,
+        "lastPackage": "S188-fantine-book-05-chapters-06-13"
       }
     },
     "latestOfflinePass": {
-      "path": "data/editorial-certification/S187-fantine-book-05-chapters-01-05-audit.json",
-      "blob": "c1205f4c244b3963c2a73bf649a50c0d2c3654ee",
-      "pass": "S187",
-      "reviewedRows": 95,
-      "changedRows": 91,
-      "greekWordsInReviewedRows": 5431,
-      "chaptersReviewed": 5,
+      "path": "data/editorial-certification/S188-fantine-book-05-chapters-06-13-audit.json",
+      "blob": "1a184433347d7602b6bc9132d4e51b5afb6037f8",
+      "pass": "S188",
+      "reviewedRows": 271,
+      "changedRows": 267,
+      "greekWordsInReviewedRows": 9531,
+      "chaptersReviewed": 8,
       "canonicalCredit": 0,
       "productionIntegrated": false
     }

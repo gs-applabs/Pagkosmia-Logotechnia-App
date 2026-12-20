@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "pass": "S188",
+  "baselineCommit": "058a572487f840175d9aa3336cf5f7c79363abab",
+  "work": "hugo/miserables-1.json",
+  "book": 5,
+  "scope": "All 271 non-heading numbered rows of stored Book V, chapters VI–XIII. Historical Greek proposals read against stored French; selected refinements; chapter headings remain S184.",
+  "package": {
+    "id": "S188-fantine-book-05-chapters-06-13",
+    "path": "data/corpus-sync/patches/S188-fantine-book-05-chapters-06-13.json",
+    "blob": "bfdaba23f7a8fd21aca999defefd218b6365d1a5",
+    "rows": 267
+  },
+  "packageSha256": "1b6e20b2178189ec633d7991182f8b78f4eb3838100ad9fe7bbc679037bd84f0",
+  "chapterStats": [
+    {
+      "chapter": 6,
+      "rows": 55,
+      "sourceWords": 993,
+      "historicalBaseGreekWords": 868,
+      "afterGreekWords": 954,
+      "changed": 54,
+      "refinedHistorical": 6,
+      "verifiedBaseRangeSha256": "075fb50121172a21627f4b54aa7c5b2c91db58db178196f32d258dd0fc1014d6"
+    },
+    {
+      "chapter": 7,
+      "rows": 4,
+      "sourceWords": 425,
+      "historicalBaseGreekWords": 410,
+      "afterGreekWords": 445,
+      "changed": 4,
+      "refinedHistorical": 2,
+      "verifiedBaseRangeSha256": "26a6c7ab0461ed3784c5830c23f728d8ab9ad99749aabf7e13258160f4e47e87"
+    },
+    {
+      "chapter": 8,
+      "rows": 16,
+      "sourceWords": 1002,
+      "historicalBaseGreekWords": 863,
+      "afterGreekWords": 989,
+      "changed": 16,
+      "refinedHistorical": 4,
+      "verifiedBaseRangeSha256": "570208e19ff8a73222a6d4eccb91ee2d3632e461833377208e3df49103402baf"
+    },
+    {
+      "chapter": 9,
+      "rows": 21,
+      "sourceWords": 922,
+      "historicalBaseGreekWords": 774,
+      "afterGreekWords": 887,
+      "changed": 21,
+      "refinedHistorical": 3,
+      "verifiedBaseRangeSha256": "fd256ef49e18afe8afcbe8a411077ddcf0a950ae06694878c93cda6e3e8451f9"
+    },
+    {
+      "chapter": 10,
+      "rows": 70,
+      "sourceWords": 1849,
+      "historicalBaseGreekWords": 1590,
+      "afterGreekWords": 1737,
+      "changed": 68,
+      "refinedHistorical": 10,
+      "verifiedBaseRangeSha256": "41d158517fa18a5695459c4a1b444890279c077d1ad5ac42bc0a0c35fa592d19"
+    },
+    {
+      "chapter": 11,
+      "rows": 10,
+      "sourceWords": 306,
+      "historicalBaseGreekWords": 243,
+      "afterGreekWords": 293,
+      "changed": 10,
+      "refinedHistorical": 3,
+      "verifiedBaseRangeSha256": "fc622fcb8aa73aef3dea18add794db41c0be7462cea9180902930804ff9505a8"
+    },
+    {
+      "chapter": 12,
+      "rows": 12,
+      "sourceWords": 930,
+      "historicalBaseGreekWords": 776,
+      "afterGreekWords": 866,
+      "changed": 12,
+      "refinedHistorical": 3,
+      "verifiedBaseRangeSha256": "60d09c0543dd09b71a5c3f95d8274f08ea4c2406d20c086c0c026f6f16b0193e"
+    },
+    {
+      "chapter": 13,
+      "rows": 83,
+      "sourceWords": 3695,
+      "historicalBaseGreekWords": 2978,
+      "afterGreekWords": 3360,
+      "changed": 82,
+      "refinedHistorical": 18,
+      "verifiedBaseRangeSha256": "e62064e1c5b90035e388848c247f44fc250188dfebe8ee1489856948798581ca"
+    }
+  ],
+  "rowsReviewed": 271,
+  "rowsChanged": 267,
+  "unchangedRows": 4,
+  "sourceWords": 10122,
+  "greekWordsInReviewedRows": 9531,
+  "historicProposalsRefined": 49,
+  "netGreekWordsComparedToHistoricalBase": 1029,
+  "newMissingTranslationRows": 0,
+  "sourceHashesRecomputed": true,
+  "previousGreekHashesMatchedLocal": true,
+  "localPreconditionMethod": "Python range hashes from actual local S184 ZIP matched connector recomputation; exact S182 typography override at row 01600. Eight independent range digests matched. No edits to prior S185–S187 ranges.",
+  "sourcePackets": [
+    {
+      "path": "data/editorial-staging/hugo/multi1500-01/part-05.json",
+      "blob": "5df933ee9d2e16096bd098fa5b4aa9692480aa47"
+    },
+    {
+      "path": "data/editorial-staging/hugo/multi1500-01/part-06.json",
+      "blob": "9318d935df76e0b65687a9cc56d1bf11332d966d"
+    },
+    {
+      "path": "data/editorial-staging/hugo/multi1500-01/part-07.json",
+      "blob": "6110d4720c714f362fe491cbe64e0428e7aca2ad"
+    },
+    {
+      "path": "data/editorial-staging/hugo/multi1500-01/part-08.json",
+      "blob": "5fbfe4370a6b10e352e0aef376e44a8e520e64d2"
+    }
+  ],
+  "finalRefinements": [
+    1541,
+    1617,
+    1645,
+    1668,
+    1691,
+    1698
+  ],
+  "externalWitnessCollation": false,
+  "fullArchiveReplayInCurrentSession": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false
+}
