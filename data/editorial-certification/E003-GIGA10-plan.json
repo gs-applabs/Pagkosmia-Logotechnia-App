@@ -718,7 +718,7 @@
       "recordedSteps": null,
       "logs": "404 BlobNotFound"
     },
-    "blocker": "S185–S195 candidates committed to AutoSync. Book VII stored prose reviewed through XI, S193 hash preconditions repaired, Book VIII I–II reviewed. Full registry replay and installed corpus remain unverified; 47 Barre conflicts, remaining prose, external collation, artwork and rights gates open.",
+    "blocker": "S185–S196 candidates committed to AutoSync. Fantine Books III–VIII stored prose reviewed; Books I–II require canonical prose review. Full registry replay and installed corpus remain unverified; 47 Barre conflicts, remaining prose, external collation, artwork and rights gates open.",
     "publicMainReconciliation": {
       "asOf": "2026-12-15",
       "sourceCommit": "c52f99a9d4bba4966a64e124aab96869c2e588ce",
@@ -11160,14 +11160,22 @@
               "chapters": 2,
               "rows": 74,
               "qualification": "Chapters I–II, direct bilingual review of stored prose; no external certification."
+            },
+            {
+              "path": "data/editorial-certification/S196-fantine-book-08-chapters-03-05-audit.json",
+              "blob": "739a1a2453c0d3229f422235978a586b0c5a5965",
+              "book": 8,
+              "chapters": 3,
+              "rows": 154,
+              "qualification": "Chapters III–V, direct bilingual review of stored prose; Book VIII stored prose complete with S195, no external certification."
             }
           ],
-          "chapters": 40,
-          "rows": 1683,
-          "changed": 1615,
-          "greekWordsInReviewedRows": 61988,
+          "chapters": 43,
+          "rows": 1837,
+          "changed": 1758,
+          "greekWordsInReviewedRows": 66425,
           "qualification": "Stored chapter scope only; historical external witness claims provisional, no final certification.",
-          "next": "Fantine Book VIII chapters III–V, 02782–end, excluding headings."
+          "next": "Cosette (hugo/miserables-2.json), Book I Waterloo; reconcile prior staging and review actual stored prose. Fantine Books I–II still require separate canonical prose review."
         }
       },
       "correctedPriorPass": {
@@ -11209,18 +11217,18 @@
       "autoSync": {
         "status": "user-reports-installed-data-channel-published",
         "manifest": "data/corpus-sync/manifest.json",
-        "manifestBlob": "718a024d13eb19421257862e41866ba89943fe32",
+        "manifestBlob": "82f4f2b4e8a48b13f4bc904b5e5c503af25443ea",
         "protocol": "docs/PGK-CORPUS-AUTOSYNC.md",
         "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
         "seedLibraryId": "libfile_ec84150b6e088191b7f1fe030b0efa9c",
         "libraryFolder": "/GS-App-Labs/PGK/Corpus",
-        "packageRows": 2026,
+        "packageRows": 2169,
         "localTestsPassed": 6,
         "windowsTaskVerified": false,
         "productionIntegrated": false,
         "mandatoryRule": "Every subsequent pass append exact hash-bound data package to registry in same commit; no user manual transfer per session.",
-        "packageCount": 13,
-        "lastPackage": "S195-fantine-book-08-chapters-01-02",
+        "packageCount": 14,
+        "lastPackage": "S196-fantine-book-08-chapters-03-05",
         "lastRegistryRepair": {
           "superseded": "S193-fantine-book-07-chapter-09",
           "replacement": "S193R-fantine-book-07-chapter-09",
@@ -11229,13 +11237,13 @@
       }
     },
     "latestOfflinePass": {
-      "path": "data/editorial-certification/S195-fantine-book-08-chapters-01-02-audit.json",
-      "blob": "5341238b7f2f085bb8ed53e5d4eec4feca4daf26",
-      "pass": "S195",
-      "reviewedRows": 74,
-      "changedRows": 73,
-      "greekWordsInReviewedRows": 2197,
-      "chapterRangesReviewed": 2,
+      "path": "data/editorial-certification/S196-fantine-book-08-chapters-03-05-audit.json",
+      "blob": "739a1a2453c0d3229f422235978a586b0c5a5965",
+      "pass": "S196",
+      "reviewedRows": 154,
+      "changedRows": 143,
+      "greekWordsInReviewedRows": 4437,
+      "chapterRangesReviewed": 3,
       "canonicalCredit": 0,
       "productionIntegrated": false
     }
