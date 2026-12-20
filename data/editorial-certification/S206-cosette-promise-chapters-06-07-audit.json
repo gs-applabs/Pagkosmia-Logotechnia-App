@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "pass": "S206",
+  "baselineCommit": "286fc1507cb2ee944e89f810ae96952b57b48355",
+  "work": "hugo/miserables-2.json",
+  "book": 3,
+  "chapters": [
+    6,
+    7
+  ],
+  "scope": "Stored prose 00512–00549 and 00551–00631; direct bilingual retranslation from SHA-verified immutable S182B seed. Existing headings, art plates and metadata untouched.",
+  "package": {
+    "id": "S206-cosette-promise-chapters-06-07",
+    "path": "data/corpus-sync/patches/S206-cosette-promise-chapters-06-07.json",
+    "blob": "9209ec330ceef8efaacabe01504d708c9ffd6a75",
+    "rows": 109
+  },
+  "packageSha256": "86316093a0ad67ee1a9eb453e0214679c3112ea15a455e670b8d7ee5eff46bc2",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "rowsReviewed": 119,
+  "rowsChanged": 109,
+  "unchangedRows": 10,
+  "sourceWords": 2665,
+  "greekWordsInReviewedRows": 2458,
+  "chapterStats": [
+    {
+      "chapter": 6,
+      "rows": 38,
+      "changed": 35,
+      "sourceWords": 1793,
+      "greekWords": 1676
+    },
+    {
+      "chapter": 7,
+      "rows": 81,
+      "changed": 74,
+      "sourceWords": 872,
+      "greekWords": 782
+    }
+  ],
+  "localExactHashChecks": 327,
+  "localPackageReplay": "109 edits applied to a fresh in-memory copy; all 2515 block metadata/source fields and all out-of-scope Greek fields preserved; all 119 resulting strings match reviewed text.",
+  "previousRegistryPackagesChecked": 23,
+  "priorHeadingIdsExcluded": [
+    550
+  ],
+  "overlap": 0,
+  "libraryPackageId": "libfile_eb543d6a095c81918891d53ab466644c",
+  "externalWitnessCollation": false,
+  "fullArchiveReplayInCurrentSession": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "next": "Cosette Book III chapter VIII, prose beginning 00633; Fantine Books I–II still require separate review.",
+  "qualification": "Chapters VI–VII reviewed; French historical dress and place names and cross-chapter name consistency require final specialist collation."
+}
