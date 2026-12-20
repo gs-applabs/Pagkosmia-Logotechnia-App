@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "pass": "S190",
+  "baselineCommit": "a56b0ccc267df990f838bdb03694e3fb312410a2",
+  "work": "hugo/miserables-1.json",
+  "book": 7,
+  "scope": "All seven stored chapter ranges hash-checked against the actual S184 ZIP. Only chapters I–II received bilingual reading and candidate edits; chapters III–VII remain pending semantic review.",
+  "package": {
+    "id": "S190-fantine-book-07-chapters-01-02",
+    "path": "data/corpus-sync/patches/S190-fantine-book-07-chapters-01-02.json",
+    "blob": "2db109fcd4e102a1e1b9a6751baf523e15274734",
+    "rows": 87
+  },
+  "packageSha256": "02f5696832cb96a9d8060859c104602e006edad0bf60c9cd689a757101bfa94a",
+  "chapterStats": [
+    {
+      "chapter": 1,
+      "rows": 19,
+      "sourceWords": 1048,
+      "historicalBaseGreekWords": 919,
+      "proposalWords": 1021,
+      "afterGreekWords": 1021,
+      "changed": 18,
+      "refinedHistorical": 2,
+      "verifiedBaseRangeSha256": "cb0e5aeea85945b290e29d9084a691474e73e8d0a41837a1284641ac63f0a741",
+      "review": "stored-bilingual-reviewed"
+    },
+    {
+      "chapter": 2,
+      "rows": 77,
+      "sourceWords": 1593,
+      "historicalBaseGreekWords": 1376,
+      "proposalWords": 1483,
+      "afterGreekWords": 1483,
+      "changed": 69,
+      "refinedHistorical": 16,
+      "verifiedBaseRangeSha256": "2d167f04ded7a1bdb2b06e0c8afe34d3fe4f41bb358cb275b09d15e1862a401f",
+      "review": "stored-bilingual-reviewed"
+    },
+    {
+      "chapter": 3,
+      "rows": 120,
+      "sourceWords": 7257,
+      "historicalBaseGreekWords": 5936,
+      "proposalWords": 6991,
+      "afterGreekWords": null,
+      "changed": 0,
+      "refinedHistorical": 0,
+      "verifiedBaseRangeSha256": "829efc9755d6eda98e14e6d65d8251097582ef427f16c514ded282c80727dd8b",
+      "review": "structural-hash-alignment-only"
+    },
+    {
+      "chapter": 4,
+      "rows": 53,
+      "sourceWords": 1218,
+      "historicalBaseGreekWords": 984,
+      "proposalWords": 1037,
+      "afterGreekWords": null,
+      "changed": 0,
+      "refinedHistorical": 0,
+      "verifiedBaseRangeSha256": "ba7d1dc7c913588885e24a4bb8df8b59475f30ca87c88df5333c37b88afb02e7",
+      "review": "structural-hash-alignment-only"
+    },
+    {
+      "chapter": 5,
+      "rows": 194,
+      "sourceWords": 4012,
+      "historicalBaseGreekWords": 3375,
+      "proposalWords": 3745,
+      "afterGreekWords": null,
+      "changed": 0,
+      "refinedHistorical": 0,
+      "verifiedBaseRangeSha256": "2cdd23e0b2acfd299d6d63db5ba60c84aa135697a42642968344db70c5e888d5",
+      "review": "structural-hash-alignment-only"
+    },
+    {
+      "chapter": 6,
+      "rows": 101,
+      "sourceWords": 2432,
+      "historicalBaseGreekWords": 1973,
+      "proposalWords": 2255,
+      "afterGreekWords": null,
+      "changed": 0,
+      "refinedHistorical": 0,
+      "verifiedBaseRangeSha256": "7ab2adda27b1fcf1510093e2bdd3bc9d1adedaea1272f05b764e048dbc039bd8",
+      "review": "structural-hash-alignment-only"
+    },
+    {
+      "chapter": 7,
+      "rows": 59,
+      "sourceWords": 1363,
+      "historicalBaseGreekWords": 1101,
+      "proposalWords": 1165,
+      "afterGreekWords": null,
+      "changed": 0,
+      "refinedHistorical": 0,
+      "verifiedBaseRangeSha256": "dc97cfbf907e37f34703c96dc550dd68b3d0d68d3bb7258c5a9dc4a0c8670460",
+      "review": "structural-hash-alignment-only"
+    }
+  ],
+  "structurallyAlignedRows": 623,
+  "rowsReviewed": 96,
+  "rowsChanged": 87,
+  "unchangedRows": 9,
+  "sourceWordsReviewed": 2641,
+  "greekWordsInReviewedRows": 2504,
+  "historicProposalsRefined": 18,
+  "netGreekWordsComparedToHistoricalBase": 209,
+  "newMissingTranslationRows": 0,
+  "sourceHashesRecomputed": true,
+  "previousGreekHashesMatchedLocal": true,
+  "localPreconditionMethod": "Independent Python SHA-256 range digests of actual S184 ZIP, compared in JavaScript with stored French/base Greek and three exact current Greek overrides 01928,02028,02061. Seven range digests and 623 sets of three row hashes matched. No edits to chapters III–VII.",
+  "sourcePackets": [
+    {
+      "path": "data/editorial-staging/hugo/multi1500-01/part-09.json",
+      "blob": "c69fcd8df75a2c20e545361fc4ba14ff1287cfb6"
+    },
+    {
+      "path": "data/editorial-staging/hugo/multi1500-01/part-10.json",
+      "blob": "604320a90d30d8c9be365b75d879e29c43464e71"
+    },
+    {
+      "path": "data/editorial-staging/hugo/multi1500-01/part-11.json",
+      "blob": "80498d9831abc68c2251d00bd291ccde218803d2"
+    },
+    {
+      "path": "data/editorial-staging/hugo/multi1500-01/part-12.json",
+      "blob": "016167df740568f98cf7a62be27cad5f47e952aa"
+    },
+    {
+      "path": "data/editorial-staging/hugo/multi1500-01/part-13.json",
+      "blob": "48c342a6f274f934a41e537f05ef584ad9316568"
+    },
+    {
+      "path": "data/editorial-staging/hugo/multi1500-01/part-14.json",
+      "blob": "a1b7fdb597dafdbdae61001c8459d96586527b81"
+    },
+    {
+      "path": "data/editorial-staging/hugo/multi1500-01/part-15.json",
+      "blob": "6d5e0a7e474486d12f92e73f3c630897b3e26116"
+    }
+  ],
+  "externalWitnessCollation": false,
+  "fullArchiveReplayInCurrentSession": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false
+}
