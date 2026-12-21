@@ -936,6 +936,7 @@ public partial class MainWindow : Window
   Add("Χρονολόγιο εκδόσεων…",PublicationTimeline15);
   Add("Εποχές, είδη και σειρές…",CatalogueAtlas15);
   Add("Λογοτεχνικά ρεύματα και παραδόσεις…",LiteraryContextBrowser15);
+  Add("Εργαστήριο συγκριτικής ανάγνωσης…",LiteraryComparison15);
   Add("Εξαγωγή προσωπικού αντιγράφου JSON…",()=>{var dlg=new SaveFileDialog{Filter="JSON (*.json)|*.json",FileName="pgk-reader-preview-backup.json",AddExtension=true};if(dlg.ShowDialog()!=true)return;try{state.ExportSnapshot(dlg.FileName,statePath??ReaderState.PathName);Status.Text="Το προσωπικό αντίγραφο αποθηκεύτηκε τοπικά.";}catch(Exception ex){Status.Text=ex.Message;}});
   Add("Ανάκτηση από προσωπικό αντίγραφο JSON…",()=>{var dlg=new OpenFileDialog{Filter="JSON (*.json)|*.json",CheckFileExists=true};if(dlg.ShowDialog()!=true)return;if(MessageBox.Show(this,"Προστίθενται μόνο μη υπάρχουσες καταχωρίσεις. Οι τρέχουσες τιμές υπερισχύουν. Συνέχεια;","Ανάκτηση",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;try{var r=state.MergeSnapshot(dlg.FileName);Saved($"{r.Added} προσθήκες · {r.Conflicts} συγκρούσεις διατηρήθηκαν");RefreshLibrary();UpdateResume();if(current!=null){current.Start=current.Visible;Render();}}catch(Exception ex){Status.Text=ex.Message;}});
   Add("Έλεγχος προσωπικών αναφορών…",ShowAnnotationAudit15);
@@ -1070,6 +1071,7 @@ public partial class MainWindow : Window
  internal string VerifyReaderFeatures(Work w)
  {
   VerifyApp15Chrome();
+  VerifyComparison15(w);
   var multilingual=w with {OriginalLanguage="fr",OriginalBlocks=999,GreekAligned=999,GreekBlocks=999,Languages=["fr","el","en"]};
   var actual=new[]{new Block("a","paragraph","original","απόδοση"," ","","",[]),new Block("b","paragraph","","","English only","","",[]),new Block("c","art","ignored","ignored","ignored","","",[])};
   var measured=ReaderLanguages.Measure(multilingual,actual);
@@ -1195,6 +1197,10 @@ public partial class MainWindow : Window
    state.Theme="Σκοτεινό";ApplyTheme();Save("reader-triple-dark");
    focus=true;LibraryPanel.Visibility=Visibility.Collapsed;Width=1000;Height=650;UpdateLayout15(Width);Save("reader-triple-compact");
    focus=false;LibraryPanel.Visibility=Visibility.Visible;Width=1450;Height=900;UpdateLayout15(Width);CloseTab(this,new RoutedEventArgs());
+  }
+  if(repo.Works.Any(w=>w.Id=="ci/triple"))
+  {
+   foreach(var name in new[]{"Ιβουάρ","Σκοτεινό"}){state.Theme=name;ApplyTheme();var comparison=ComparisonDialog15(true);comparison.Show();try{Save("comparison-"+name,(FrameworkElement)comparison.Content);}finally{comparison.Close();}}
   }
   saveTimer.Stop();debounce.Stop();
  }

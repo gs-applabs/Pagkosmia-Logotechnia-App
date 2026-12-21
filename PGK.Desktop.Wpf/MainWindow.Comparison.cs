@@ -1,0 +1,174 @@
+using System.IO;
+using System.Windows;
+using System.Windows.Automation;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
+using Microsoft.Win32;
+
+namespace PGK.Desktop.Wpf;
+
+public partial class MainWindow
+{
+ private sealed record ComparisonChoice15(Work Work){public string Caption=>Work.Title+" — "+Work.Author;}
+ private sealed class ComparisonPane15
+ {
+  internal readonly ComboBox Work=new(){DisplayMemberPath="Caption",MinWidth=160,HorizontalAlignment=HorizontalAlignment.Stretch};
+  internal readonly ComboBox Language=new(){ItemsSource=LiteraryComparison.Languages,SelectedIndex=1};
+  internal readonly ListBox Hits=new(){DisplayMemberPath="Caption",HorizontalContentAlignment=HorizontalAlignment.Stretch,MinHeight=80};
+  internal readonly TextBox Quote=new(){IsReadOnly=true,TextWrapping=TextWrapping.Wrap,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,MinHeight=80,MaxHeight=145};
+  internal readonly TextBlock Info=new(){TextWrapping=TextWrapping.Wrap};
+  internal readonly TextBlock Source=new(){TextWrapping=TextWrapping.Wrap,FontSize=11};
+  internal Work? SelectedWork=>(Work.SelectedItem as ComparisonChoice15)?.Work;
+  internal string SelectedLanguage=>Language.SelectedItem as string??"Νέα ελληνικά";
+  internal LiteraryComparison.Passage? Selected=>Hits.SelectedItem as LiteraryComparison.Passage;
+  internal void Clear(){Hits.ItemsSource=null;Quote.Clear();Info.Text="Επιλέξτε έργο και αναζητήστε χωρία.";Source.Text="";}
+  internal void Apply(LiteraryComparison.Result result)
+  {
+   Hits.ItemsSource=result.Passages;
+   Info.Text=$"{result.Matches:N0} αντιστοιχίες · εμφανίζονται {result.Passages.Length:N0} · {result.ExcludedIdentities:N0} αμφίσημες ενότητες εξαιρέθηκαν";
+   Hits.SelectedIndex=result.Passages.Length>0?0:-1;
+  }
+ }
+ private void LiteraryComparison15()=>ComparisonDialog15().ShowDialog();
+ private Window ComparisonDialog15(bool fixturePreview=false)
+ {
+  var choices=repo.Works.Where(w=>ReaderLanguages.Has(w.Id)).GroupBy(w=>w.Id,StringComparer.Ordinal)
+   .Where(g=>g.Count()==1).Select(g=>g.Single()).Where(w=>ReaderLanguages.Has(w.Path))
+   .OrderBy(w=>w.SortKey,StringComparer.CurrentCultureIgnoreCase).ThenBy(w=>w.Id,StringComparer.Ordinal).Select(w=>new ComparisonChoice15(w)).ToArray();
+  var a=new ComparisonPane15();var b=new ComparisonPane15();
+  var root=Themed(new DockPanel{Margin=new Thickness(0)},Panel.BackgroundProperty,"Shell");
+  var header=new StackPanel{Margin=new Thickness(16,12,16,6)};DockPanel.SetDock(header,Dock.Top);root.Children.Add(header);
+  TextBlock Label(string s,double size=12)=>Themed(new TextBlock{Text=s,FontSize=size,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,2,0,4)},TextBlock.ForegroundProperty,"Ink");
+  var title=Label("Εργαστήριο συγκριτικής ανάγνωσης",23);title.FontFamily=new FontFamily("Georgia");title.FontWeight=FontWeights.SemiBold;header.Children.Add(title);
+  header.Children.Add(Label("Δύο διαφορετικά έργα · αυτούσια τοπικά χωρία · τεκμηρίωση με αναγνωριστικά. Οι σημειώσεις παραμένουν τοπικές και δεν αποτελούν φιλολογική πιστοποίηση."));
+  var searchRow=new DockPanel{Margin=new Thickness(0,5,0,0)};header.Children.Add(searchRow);
+  var find=new Button{Content="Αναζήτηση",MinWidth=100,IsDefault=true};DockPanel.SetDock(find,Dock.Right);searchRow.Children.Add(find);
+  var query=new TextBox{MaxLength=LiteraryComparison.MaximumQuery,ToolTip="Λέξη ή ακριβής φράση· κενό για τα πρώτα διαθέσιμα χωρία"};
+  AutomationProperties.SetName(query,"Κοινή αναζήτηση στα δύο έργα");searchRow.Children.Add(query);
+  var status=Label("");AutomationProperties.SetLiveSetting(status,AutomationLiveSetting.Polite);header.Children.Add(status);
+  var bottom=new StackPanel{Margin=new Thickness(16,6,16,12)};DockPanel.SetDock(bottom,Dock.Bottom);root.Children.Add(bottom);
+  bottom.Children.Add(Label("Προσωπικό σχόλιο σύγκρισης (μόνο στην προαιρετική τοπική εξαγωγή)"));
+  var note=new TextBox{AcceptsReturn=true,TextWrapping=TextWrapping.Wrap,MaxLength=LiteraryComparison.MaximumAnnotation,Height=55,VerticalScrollBarVisibility=ScrollBarVisibility.Auto};
+  AutomationProperties.SetName(note,"Προσωπικό σχόλιο σύγκρισης");bottom.Children.Add(note);
+  var buttons=new WrapPanel{HorizontalAlignment=HorizontalAlignment.Right};bottom.Children.Add(buttons);
+  var openA=new Button{Content="Άνοιγμα Α",IsEnabled=false};var openB=new Button{Content="Άνοιγμα Β",IsEnabled=false};
+  var export=new Button{Content="Αποθήκευση σύγκρισης JSON…",IsEnabled=false};var cancel=new Button{Content="Διακοπή",IsEnabled=false};var close=new Button{Content="Κλείσιμο",IsCancel=true};
+  foreach(var control in new[]{openA,openB,export,cancel,close})buttons.Children.Add(control);
+  var grid=new Grid{Margin=new Thickness(12,0,12,0)};grid.ColumnDefinitions.Add(new ColumnDefinition());grid.ColumnDefinitions.Add(new ColumnDefinition());
+  root.Children.Add(grid);
+  void Card(ComparisonPane15 pane,string name,int col)
+  {
+   var panel=new DockPanel{Margin=new Thickness(7)};
+   var top=new StackPanel();DockPanel.SetDock(top,Dock.Top);panel.Children.Add(top);
+   var heading=Label("Έργο "+name,17);heading.FontWeight=FontWeights.SemiBold;top.Children.Add(heading);
+   pane.Work.ItemsSource=choices;top.Children.Add(pane.Work);top.Children.Add(pane.Language);top.Children.Add(pane.Info);
+   var details=new StackPanel();DockPanel.SetDock(details,Dock.Bottom);panel.Children.Add(details);
+   details.Children.Add(Label("Αυτούσιο απόσπασμα"));details.Children.Add(pane.Quote);
+   var sourceView=new ScrollViewer{Content=pane.Source,MaxHeight=58,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled};details.Children.Add(sourceView);
+   var template=new DataTemplate();var text=new FrameworkElementFactory(typeof(TextBlock));
+   text.SetBinding(TextBlock.TextProperty,new System.Windows.Data.Binding("Caption"));text.SetValue(TextBlock.TextWrappingProperty,TextWrapping.Wrap);text.SetValue(TextBlock.MarginProperty,new Thickness(3));template.VisualTree=text;pane.Hits.ItemTemplate=template;
+   pane.Hits.ClearValue(ItemsControl.DisplayMemberPathProperty);pane.Hits.SetValue(ScrollViewer.HorizontalScrollBarVisibilityProperty,ScrollBarVisibility.Disabled);
+   panel.Children.Add(pane.Hits);
+   AutomationProperties.SetName(pane.Work,"Επιλογή έργου "+name);AutomationProperties.SetName(pane.Language,"Γλώσσα έργου "+name);
+   AutomationProperties.SetName(pane.Hits,"Χωρία έργου "+name);AutomationProperties.SetName(pane.Quote,"Ακριβές απόσπασμα έργου "+name);
+   AutomationProperties.SetLiveSetting(pane.Info,AutomationLiveSetting.Polite);
+   var card=Themed(Themed(new Border{Child=panel,Padding=new Thickness(4),Margin=new Thickness(4),BorderThickness=new Thickness(1),CornerRadius=new CornerRadius(8)},Border.BackgroundProperty,"Paper"),Border.BorderBrushProperty,"Stroke");
+   Grid.SetColumn(card,col);grid.Children.Add(card);
+  }
+  Card(a,"Α",0);Card(b,"Β",1);
+  var dlg=new Window{Owner=this,Title="Συγκριτική λογοτεχνία",Width=1080,Height=780,MinWidth=720,MinHeight=620,
+   MaxWidth=SystemParameters.WorkArea.Width,MaxHeight=SystemParameters.WorkArea.Height,WindowStartupLocation=WindowStartupLocation.CenterOwner,Content=root};
+  dlg.SetResourceReference(BackgroundProperty,"Shell");dlg.SetResourceReference(ForegroundProperty,"Ink");
+  CancellationTokenSource? active=null;bool closed=false;
+  bool Distinct()=>a.SelectedWork!=null&&b.SelectedWork!=null&&a.SelectedWork.Id!=b.SelectedWork.Id;
+  void Enable(){bool idle=active==null;find.IsEnabled=idle&&Distinct();openA.IsEnabled=idle&&a.Selected!=null;openB.IsEnabled=idle&&b.Selected!=null;export.IsEnabled=idle&&Distinct()&&a.Selected!=null&&b.Selected!=null;cancel.IsEnabled=!idle;query.IsEnabled=idle;foreach(var pane in new[]{a,b}){pane.Work.IsEnabled=idle;pane.Language.IsEnabled=idle;pane.Hits.IsEnabled=idle;}}
+  void Show(ComparisonPane15 pane)
+  {
+   var p=pane.Selected;var w=pane.SelectedWork;
+   pane.Quote.Text=p==null?"":(p.Offset>0?"…":"")+p.Quote+(p.Offset+p.Length<p.TextLength?"…":"");
+   pane.Source.Text=p==null||w==null?"":$"{w.Author} · {w.Id} / {p.BlockId} · {p.Language}\nSHA-256: {p.TextSha256}\nΔηλωμένη πηγή: {w.SourceLabel} {w.Source}";
+   Enable();
+  }
+  void Reset(){a.Clear();b.Clear();status.Text=Distinct()?"Αναζητήστε κοινή λέξη ή αφήστε κενό για περιήγηση.":"Επιλέξτε δύο διαφορετικά έργα.";Enable();}
+  foreach(var pane in new[]{a,b})
+  {
+   pane.Work.SelectionChanged+=(_,_)=>Reset();pane.Language.SelectionChanged+=(_,_)=>Reset();
+   pane.Hits.SelectionChanged+=(_,_)=>Show(pane);
+   pane.Hits.KeyDown+=(_,e)=>{if(e.Key==Key.Enter){Go(pane);e.Handled=true;}};
+  }
+  query.TextChanged+=(_,_)=>Reset();
+  a.Work.SelectedItem=choices.FirstOrDefault(c=>c.Work.Id==(fixturePreview?"cases/blue":current?.Work.Id))??choices.FirstOrDefault();
+  b.Work.SelectedItem=choices.FirstOrDefault(c=>c.Work.Id=="ci/triple"&&fixturePreview)??choices.FirstOrDefault(c=>c.Work.Id!=a.SelectedWork?.Id);
+  void Go(ComparisonPane15 pane)
+  {
+   if(active!=null||pane.Selected is not LiteraryComparison.Passage p||pane.SelectedWork is not Work w)return;
+   try{if(!LiteraryComparison.Current(w,repo.Read(w),p)){status.Text="Το χωρίο άλλαξε. Επαναλάβετε την αναζήτηση.";return;}dlg.Close();Open(w,blockId:p.BlockId);}
+   catch(Exception ex){status.Text="Δεν ήταν δυνατή η ανάγνωση: "+ex.Message;}
+  }
+  openA.Click+=(_,_)=>Go(a);openB.Click+=(_,_)=>Go(b);
+  find.Click+=async(_,_)=>
+  {
+   if(active!=null||!Distinct()||a.SelectedWork is not Work left||b.SelectedWork is not Work right)return;
+   var cts=new CancellationTokenSource();active=cts;string la=a.SelectedLanguage,lb=b.SelectedLanguage,q=query.Text;
+   a.Clear();b.Clear();Enable();status.Text="Ανάγνωση τοπικών έργων…";
+   try
+   {
+    var pair=await Task.Run(()=>{var local=repo.Fork();cts.Token.ThrowIfCancellationRequested();
+     var x=LiteraryComparison.Find(left,local.Read(left),la,q,cts.Token);cts.Token.ThrowIfCancellationRequested();
+     var y=LiteraryComparison.Find(right,local.Read(right),lb,q,cts.Token);return (x,y);},cts.Token);
+    if(!closed&&!cts.IsCancellationRequested){a.Apply(pair.x);b.Apply(pair.y);status.Text="Ολοκληρώθηκε η αναζήτηση. Επιλέξτε ένα χωρίο από κάθε έργο.";}
+   }
+   catch(OperationCanceledException){if(!closed)status.Text="Η αναζήτηση διακόπηκε.";}
+   catch(Exception ex){if(!closed)status.Text="Η αναζήτηση δεν ολοκληρώθηκε: "+ex.Message;}
+   finally{active=null;cts.Dispose();if(!closed)Enable();}
+  };
+  export.Click+=(_,_)=>
+  {
+   if(active!=null||!Distinct()||a.SelectedWork is not Work left||b.SelectedWork is not Work right||a.Selected is not LiteraryComparison.Passage x||b.Selected is not LiteraryComparison.Passage y)return;
+   var save=new SaveFileDialog{Filter="PGK σύγκριση (*.pgk-comparison.json)|*.pgk-comparison.json",FileName="pgk-study.pgk-comparison.json",DefaultExt=".pgk-comparison.json",AddExtension=true,OverwritePrompt=true};
+   if(save.ShowDialog(dlg)!=true)return;
+   try
+   {
+    if(!LiteraryComparison.Current(left,repo.Read(left),x)||!LiteraryComparison.Current(right,repo.Read(right),y)){status.Text="Τα κείμενα άλλαξαν. Επαναλάβετε την αναζήτηση.";return;}
+    LiteraryComparison.SaveNew(save.FileName,left,x,right,y,note.Text);status.Text="Αποθηκεύτηκε νέο τοπικό αρχείο. Δεν τροποποιήθηκε το προφίλ.";
+   }
+   catch(Exception ex){status.Text="Δεν αποθηκεύτηκε: "+ex.Message;}
+  };
+  cancel.Click+=(_,_)=>active?.Cancel();close.Click+=(_,_)=>dlg.Close();dlg.Closed+=(_,_)=>{closed=true;active?.Cancel();};
+  if(fixturePreview&&a.SelectedWork is Work wa&&b.SelectedWork is Work wb)
+  {
+   a.Apply(LiteraryComparison.Find(wa,repo.Read(wa),a.SelectedLanguage,"",CancellationToken.None));
+   b.Apply(LiteraryComparison.Find(wb,repo.Read(wb),b.SelectedLanguage,"",CancellationToken.None));
+   status.Text="Συνθετικό CI — όχι πραγματική λογοτεχνική σύγκριση.";
+  }
+  else Reset();
+  Enable();return dlg;
+ }
+ internal void VerifyComparison15(Work work)
+ {
+  var w=work with {OriginalLanguage="fr"};
+  var a=new Block("a","paragraph","Été","Ἀρετή και φιλία","Virtue","","",[]);
+  var dupe=a with {Id="duplicate"};
+  var rows=new[]{a,dupe,dupe,new Block("empty","art","x","Ἀρετή","","","",[])};
+  var result=LiteraryComparison.Find(w,rows,"Νέα ελληνικά","αρετη",CancellationToken.None);
+  if(result.Matches!=1||result.ExcludedIdentities!=2||result.Passages.Length!=1)throw new InvalidOperationException("Comparison identity and normalized search contract");
+  var p=result.Passages.Single();if(p.Quote!=a.Greek||!LiteraryComparison.Current(w,rows,p)||LiteraryComparison.Current(w,[a with {Greek="changed"}],p)||LiteraryComparison.Current(w,[a,a],p))throw new InvalidOperationException("Comparison stale passage contract");
+  var longRow=a with {Id="long",Greek=new string('x',800)+" Ἀρετή "+new string('y',800)};
+  var exact=LiteraryComparison.Find(w,[longRow],"Νέα ελληνικά","αρετη",CancellationToken.None).Passages.Single();
+  if(exact.Offset==0||exact.Quote.Length>LiteraryComparison.MaximumExcerpt||!exact.Quote.Contains("Ἀρετή")||!LiteraryComparison.Current(w,[longRow],exact))throw new InvalidOperationException("Comparison exact excerpt contract");
+  var many=Enumerable.Range(0,140).Select(i=>a with {Id="row-"+i}).ToArray();
+  var bounded=LiteraryComparison.Find(w,many,"Νέα ελληνικά","",CancellationToken.None);
+  if(bounded.Matches!=140||bounded.Passages.Length!=LiteraryComparison.Limit)throw new InvalidOperationException("Comparison result bound");
+  var other=w with {Id=w.Id+"-comparison-test"};var q=LiteraryComparison.Find(other,[a],"Πρωτότυπο","",CancellationToken.None).Passages.Single();
+  string file=Path.Combine(Path.GetTempPath(),Guid.NewGuid().ToString("N")+".pgk-comparison.json");
+  try
+  {
+   LiteraryComparison.SaveNew(file,w,p,other,q,"CI note");
+   using var doc=System.Text.Json.JsonDocument.Parse(File.ReadAllText(file));
+   if(doc.RootElement.GetProperty("personalAnnotation").GetString()!="CI note"||doc.RootElement.GetProperty("left").GetProperty("passage").GetProperty("Quote").GetString()!=a.Greek)throw new InvalidOperationException("Comparison local evidence export");
+   try{LiteraryComparison.SaveNew(file,w,p,other,q,"overwrite");throw new InvalidOperationException("Comparison overwrote existing file");}catch(IOException){}
+  }
+  finally{File.Delete(file);}
+ }
+}
