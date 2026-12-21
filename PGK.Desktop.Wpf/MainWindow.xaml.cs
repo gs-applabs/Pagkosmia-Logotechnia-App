@@ -319,13 +319,55 @@ public partial class MainWindow : Window
    details.Click+=(_,_)=>WorkDetails15(w);tile.Children.Add(details);HomeShelf.Children.Add(tile);
   }
  }
- void WorkDetails15(Work w)
+ Border ArtworkPreview15(string path,string label)
+ {
+  var content=new StackPanel{Width=154};
+  var caption=Themed(new TextBlock{Text=label,FontWeight=FontWeights.SemiBold,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,0,0,6)},TextBlock.ForegroundProperty,"Ink");
+  content.Children.Add(caption);
+  string status="Δεν έχει καταχωριστεί εικόνα.";
+  if(!string.IsNullOrWhiteSpace(path))
+  {
+   try
+   {
+    var bitmap=repo.Art(path,480);
+    if(bitmap!=null)
+    {
+     var image=new Image{Source=bitmap,Stretch=Stretch.Uniform,Width=154,Height=216};
+     System.Windows.Automation.AutomationProperties.SetName(image,label);content.Children.Add(image);
+     status="Διαθέσιμο τοπικό αρχείο";
+    }
+    else status="Η εικόνα δεν είναι διαθέσιμη.";
+   }
+   catch(Exception ex) when(ex is IOException or InvalidDataException or UnauthorizedAccessException or ArgumentException or NotSupportedException or FormatException or InvalidOperationException)
+   {status="Μη αναγνώσιμο ή μη ασφαλές αρχείο εικόνας.";}
+  }
+  if(content.Children.OfType<Image>().Any()==false)
+   content.Children.Add(Themed(new Border{Height=216,BorderThickness=new Thickness(1),CornerRadius=new CornerRadius(6),Child=new TextBlock{Text="—",HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Center,FontSize=26}},Border.BorderBrushProperty,"Stroke"));
+  content.Children.Add(Themed(new TextBlock{Text=status,TextWrapping=TextWrapping.Wrap,FontSize=11,Margin=new Thickness(0,6,0,0)},TextBlock.ForegroundProperty,"Muted"));
+  var card=Themed(Themed(new Border{Child=content,Padding=new Thickness(10),Margin=new Thickness(0,0,8,8),CornerRadius=new CornerRadius(8),BorderThickness=new Thickness(1)},Border.BackgroundProperty,"Paper"),Border.BorderBrushProperty,"Stroke");
+  System.Windows.Automation.AutomationProperties.SetName(card,label+" · "+status);
+  return card;
+ }
+ void WorkDetails15(Work w)=>WorkDetailsDialog15(w).ShowDialog();
+ Window WorkDetailsDialog15(Work w)
  {
   var panel=new StackPanel{Margin=new Thickness(20)};
-  var hero=new DockPanel{LastChildFill=true,Margin=new Thickness(0,0,0,16)};
-  var cover=Cover(w,100,142);cover.Margin=new Thickness(0,0,14,0);hero.Children.Add(cover);
-  var title=new StackPanel();var heading=Line(w.Title,24);heading.FontFamily=new FontFamily("Georgia");heading.FontWeight=FontWeights.SemiBold;title.Children.Add(heading);
-  title.Children.Add(Line(w.Author,17));title.Children.Add(Line(w.Coverage,12,"Muted"));hero.Children.Add(title);panel.Children.Add(hero);
+  var heading=Themed(new TextBlock{Text=w.Title,FontSize=24,FontFamily=new FontFamily("Georgia"),FontWeight=FontWeights.SemiBold,TextWrapping=TextWrapping.Wrap},TextBlock.ForegroundProperty,"Ink");
+  panel.Children.Add(heading);panel.Children.Add(Line(w.Author,17));panel.Children.Add(Line(w.Coverage,12,"Muted"));
+  var artTitle=Line("Εικαστική παρουσίαση της έκδοσης",16);artTitle.FontWeight=FontWeights.SemiBold;artTitle.Margin=new Thickness(0,14,0,8);panel.Children.Add(artTitle);
+  var readerFront=BookImage(w,false);var readerBack=BookImage(w,true);
+  var artwork=new WrapPanel();
+  artwork.Children.Add(ArtworkPreview15(readerFront,"Εξώφυλλο"));artwork.Children.Add(ArtworkPreview15(readerBack,"Οπισθόφυλλο"));
+  panel.Children.Add(artwork);
+  if(!string.Equals(readerFront,w.Cover,StringComparison.Ordinal)||!string.Equals(readerBack,w.BackCover,StringComparison.Ordinal))
+  {
+   var difference=Themed(new TextBlock{Text="Η εικόνα του αναγνωστηρίου διαφέρει από τη δηλωμένη εικόνα εξαγωγής. Η ταύτιση έκδοσης δεν έχει επαληθευτεί.",TextWrapping=TextWrapping.Wrap,FontSize=12,Margin=new Thickness(0,0,0,8)},TextBlock.ForegroundProperty,"Ink");panel.Children.Add(difference);
+   var declared=new WrapPanel();
+   if(!string.Equals(readerFront,w.Cover,StringComparison.Ordinal))declared.Children.Add(ArtworkPreview15(w.Cover,"Δηλωμένο εξώφυλλο εξαγωγής"));
+   if(!string.Equals(readerBack,w.BackCover,StringComparison.Ordinal))declared.Children.Add(ArtworkPreview15(w.BackCover,"Δηλωμένο οπισθόφυλλο εξαγωγής"));
+   panel.Children.Add(declared);
+  }
+  panel.Children.Add(Themed(new TextBlock{Text="Η διαθεσιμότητα εικόνας δεν αποτελεί έγκριση εκτύπωσης ή δικαιωμάτων. Δεν δημιουργούνται υποκατάστατες εικόνες.",FontSize=12,TextWrapping=TextWrapping.Wrap},TextBlock.ForegroundProperty,"Muted"));
   panel.Children.Add(Views.InstalledCoverage.SectionsPanel(repo,w,"Τοπικές ενότητες του έργου · καταμέτρηση από το αρχείο"));
   void Add(string label,string value){if(string.IsNullOrWhiteSpace(value))return;var h=Line(label,15);h.FontWeight=FontWeights.SemiBold;panel.Children.Add(h);var t=Themed(new TextBlock{Text=value,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,4,0,14),FontSize=14},TextBlock.ForegroundProperty,"Ink");panel.Children.Add(t);}
   Add("Είδος",w.Genre);Add("Σειρά",w.Series);if(!string.IsNullOrWhiteSpace(w.Series)){var related=repo.Works.Where(x=>string.Equals(x.Series,w.Series,StringComparison.OrdinalIgnoreCase)).OrderBy(x=>x.Year==0?int.MaxValue:x.Year).ThenBy(x=>x.SortKey).ToArray();Add("Έργα της σειράς",$"{related.Length} εγγραφές · {related.Count(x=>x.Year!=0)} με καταγεγραμμένο έτος");}Add("Πρωτότυπος τίτλος",w.OriginalTitle);Add("Εκδοτική κατάσταση",w.Status);
@@ -343,12 +385,14 @@ public partial class MainWindow : Window
   }
   Add("Σύνοψη",w.HasSynopsis?string.Join("\n\n",w.Synopsis!):"Δεν έχει καταχωριστεί επιβεβαιωμένη σύνοψη.");
   Add("Πηγές",string.Join("\n",new[]{w.SourceLabel,w.Source}.Where(a=>!string.IsNullOrWhiteSpace(a))));
-  var dialog=new Window{Owner=this,Title="Στοιχεία έργου",Width=640,Height=580,MinWidth=420,MinHeight=300,WindowStartupLocation=WindowStartupLocation.CenterOwner,Content=new ScrollViewer{Content=panel,VerticalScrollBarVisibility=ScrollBarVisibility.Auto}};
+  var dialog=new Window{Owner=this,Title="Στοιχεία έργου",Width=760,Height=720,MinWidth=420,MinHeight=300,MaxWidth=SystemParameters.WorkArea.Width,MaxHeight=SystemParameters.WorkArea.Height,WindowStartupLocation=WindowStartupLocation.CenterOwner};
   dialog.SetResourceReference(BackgroundProperty,"Shell");dialog.SetResourceReference(ForegroundProperty,"Ink");
   var actions=new WrapPanel();var read=new Button{IsEnabled=!string.IsNullOrWhiteSpace(w.Path),ToolTip=string.IsNullOrWhiteSpace(w.Path)?"Δεν έχει ενσωματωθεί κείμενο":null};Views.App15IconMotion.SetButtonCaption(read,"Άνοιγμα βιβλίου","Book","M12,6 Q8,3 3,5 V19 Q8,17 12,20 Q16,17 21,19 V5 Q16,3 12,6 V20","Accent");read.Click+=(_,_)=>{dialog.Close();Open(w);};actions.Children.Add(read);
   var author=new Button();Views.App15IconMotion.SetButtonCaption(author,"Όλα τα έργα του συγγραφέα","Authors","M12,12 A4,4 0 1 0 12,4 A4,4 0 1 0 12,12 M4,21 V19 Q4,14 12,14 Q20,14 20,19 V21","Accent");author.Click+=(_,_)=>{dialog.Close();AuthorProfile15(w.Author);};actions.Children.Add(author);
   if(!string.IsNullOrWhiteSpace(w.Series)){var series=new Button();Views.App15IconMotion.SetButtonCaption(series,"Έργα της σειράς","Collection","M4,5 H8 V20 H4 Z M10,5 H14 V20 H10 Z M16,5 L20,4 L23,19 L19,20 Z","Accent");series.Click+=(_,_)=>{dialog.Close();FilterSeries15(w.Series);};actions.Children.Add(series);}
-  panel.Children.Add(actions);dialog.ShowDialog();
+  var close=new Button{Content="Κλείσιμο",IsCancel=true,MinWidth=90};close.Click+=(_,_)=>dialog.Close();actions.Children.Add(close);actions.Margin=new Thickness(12,6,12,10);
+  var layout=new DockPanel();DockPanel.SetDock(actions,Dock.Bottom);layout.Children.Add(actions);layout.Children.Add(new ScrollViewer{Content=panel,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled});dialog.Content=layout;
+  return dialog;
  }
  void FilterSeries15(string name)
  {
@@ -998,6 +1042,10 @@ public partial class MainWindow : Window
  internal string VerifyReaderFeatures(Work w)
  {
   VerifyApp15Chrome();
+  var emptyArt=ArtworkPreview15("","Απουσία εικόνας");
+  var unsafeArt=ArtworkPreview15("../outside.png","Μη ασφαλής εικόνα");
+  if(((StackPanel)emptyArt.Child).Children.OfType<Image>().Any()||((StackPanel)unsafeArt.Child).Children.OfType<Image>().Any())throw new InvalidOperationException("Artwork fallback contract");
+  if(System.Windows.Automation.AutomationProperties.GetName(emptyArt).Length==0||System.Windows.Automation.AutomationProperties.GetName(unsafeArt).Length==0)throw new InvalidOperationException("Artwork accessibility contract");
   var coverageBlock=new Block("coverage-1","paragraph","source","απόδοση","","","",[]);
   var greekOnlyBlock=new Block("coverage-2","paragraph","","ελληνικό","","","",[]);
   var coverageWork=w with {OriginalBlocks=1,GreekAligned=1};
@@ -1089,6 +1137,7 @@ public partial class MainWindow : Window
   Save("00-welcome");Open(sample,0);Mode.SelectedItem="Πρωτότυπο + ΝΕ";
   for(int i=0;i<ThemePalette.All.Length;i++){state.Theme=ThemePalette.All[i].Name;ApplyTheme();Save($"{i+1:00}-{ThemePalette.All[i].Name}");}
   foreach(var name in new[]{"Ιβουάρ","Σκοτεινό"}){state.Theme=name;ApplyTheme();var dialog=CoverageDialog15(sample);dialog.Show();try{Save("coverage-"+name,(FrameworkElement)dialog.Content);dialog.Width=440;dialog.Height=430;Save("coverage-compact-"+name,(FrameworkElement)dialog.Content);}finally{dialog.Close();}}
+  foreach(var name in new[]{"Ιβουάρ","Σκοτεινό"}){state.Theme=name;ApplyTheme();var dialog=WorkDetailsDialog15(sample);dialog.Show();try{Save("edition-"+name,(FrameworkElement)dialog.Content);dialog.Width=440;dialog.Height=540;Save("edition-compact-"+name,(FrameworkElement)dialog.Content);}finally{dialog.Close();}}
   state.Theme="Ιβουάρ";ApplyTheme();Filters.IsExpanded=true;ListMode.IsChecked=true;RefreshLibrary();Save("filters-list");
   ListMode.IsChecked=false;Filters.IsExpanded=false;RefreshLibrary();Width=1000;Height=650;Save("08-narrow");Width=1450;Height=900;
   CloseTab(this,new RoutedEventArgs());Save("09-resume");saveTimer.Stop();debounce.Stop();
