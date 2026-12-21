@@ -106,13 +106,17 @@
     <PropertyGroup>
       <PlateDir>$(IntermediateOutputPath)ReaderImages</PlateDir>
     </PropertyGroup>
-    <Exec Command="python &quot;$(MSBuildProjectDirectory)\..\tools\reader_images.py&quot; &quot;$(PlateDir)&quot;" />
+    <!-- The stage is generated output, never the source corpus. Clear stale generated assets. -->
+    <RemoveDir Directories="$(PlateDir)" Condition="Exists('$(PlateDir)')" />
+    <Exec Condition="!Exists('Data\Corpus\CI-FIXTURE.txt')" Command="python &quot;$(MSBuildProjectDirectory)\..\tools\reader_images.py&quot; &quot;$(PlateDir)&quot;" />
+    <Exec Condition="Exists('Data\Corpus\CI-FIXTURE.txt')" Command="python &quot;$(MSBuildProjectDirectory)\..\tools\reader_images.py&quot; &quot;$(PlateDir)&quot; --fixture-corpus &quot;$(MSBuildProjectDirectory)\Data\Corpus&quot;" />
     <ItemGroup>
       <_ReaderPlate Include="$(PlateDir)\*.png;$(PlateDir)\index.json" />
     </ItemGroup>
     <Error Condition="!Exists('$(PlateDir)\index.json')" Text="Missing generated reader image index." />
   </Target>
   <Target Name="CopyReaderImagesToOutput" AfterTargets="Build" DependsOnTargets="PrepareReaderImages" Condition="'$(DesignTimeBuild)' != 'true'">
+    <RemoveDir Directories="$(TargetDir)Corpus\ReaderImages" Condition="Exists('Data\Corpus\CI-FIXTURE.txt') And Exists('$(TargetDir)Corpus\ReaderImages')" />
     <Copy SourceFiles="@(_ReaderPlate)" DestinationFolder="$(TargetDir)Corpus\ReaderImages" SkipUnchangedFiles="true" />
   </Target>
   <Target Name="IncludeReaderImagesInPublish" AfterTargets="ComputeFilesToPublish" DependsOnTargets="PrepareReaderImages" Condition="'$(DesignTimeBuild)' != 'true'">

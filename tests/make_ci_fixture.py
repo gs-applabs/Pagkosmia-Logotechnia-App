@@ -28,6 +28,8 @@ def png(path, width, height, rgb):
 
 png(out / 'covers/front.png', 148, 210, (57, 44, 64))
 png(out / 'covers/back.png', 148, 210, (184, 154, 101))
+# Deliberately different fixture-only optional reader art exercises edition mismatch UI.
+png(out / 'covers/reader-back.png', 148, 210, (107, 126, 158))
 png(out / 'figures/plate.png', 120, 90, (120, 120, 120))
 
 def work(ident, title, language, blocks, series='ΔΟΚΙΜΗ'):
