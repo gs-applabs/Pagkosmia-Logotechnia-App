@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "pass": "S225",
+  "baselineCommit": "85bc8f6ed5671106770e72063d4ef940b3fbe871",
+  "work": "hugo/miserables-1.json",
+  "book": 1,
+  "chapters": [
+    1,
+    2
+  ],
+  "includesPreface": true,
+  "scope": "Stored prose IDs 00001–00093 excluding headings 00003, 00004, 00021. Preface and chapters I–II reviewed, all 90 rows changed.",
+  "package": {
+    "id": "S225-fantine-preface-book-01-chapters-01-02",
+    "path": "data/corpus-sync/patches/S225-fantine-preface-book-01-chapters-01-02.json",
+    "blob": "9bbf94ad0f7c5ab9a608baeaadc1a97531a8db74",
+    "rows": 90
+  },
+  "rowsReviewed": 90,
+  "rowsChanged": 90,
+  "packageSha256": "16122ffff799d09ef241f54bcecc66e4e157789c4a5850f02458c8a206f4ae51",
+  "chapterStats": [
+    {
+      "chapter": 0,
+      "rows": 2,
+      "changed": 2,
+      "sourceWords": 112,
+      "greekWords": 105
+    },
+    {
+      "chapter": 1,
+      "rows": 16,
+      "changed": 16,
+      "sourceWords": 989,
+      "greekWords": 964
+    },
+    {
+      "chapter": 2,
+      "rows": 72,
+      "changed": 72,
+      "sourceWords": 1695,
+      "greekWords": 1654
+    }
+  ],
+  "greekWordsInReviewedRows": 2723,
+  "sourceWords": 2796,
+  "localExactHashChecks": 270,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "metadataBlocksChecked": 2938,
+  "externalWitnessCollation": false,
+  "fullArchiveReplayInCurrentSession": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "next": "Fantine Book I chapter III, prose beginning 00095; Book I remaining and Book II pending before Marius.",
+  "unchangedRows": 0,
+  "previousRegistryPackagesCheckedViaBlobBoundIndex": 42,
+  "overlap": 0,
+  "libraryPackageId": "libfile_11d3a6eff9e881919a97e8d1153fb236",
+  "editorialCertification": false,
+  "focusedSourceTriage": {
+    "uniqueIds": 90,
+    "emptyFrench": 0,
+    "adjacentIdentical": 0,
+    "invalidControlOrReplacement": 0
+  },
+  "unresolvedLoci": [
+    {
+      "id": "miserables-1-00001",
+      "reading": "point de vie",
+      "note": "Suspected source typo for point de vue. French preserved; provisional contextual rendering; independent witnesses pending."
+    },
+    {
+      "id": "miserables-1-00023",
+      "note": "Specialist review of historic religious and noble titles pending."
+    },
+    {
+      "id": "miserables-1-00035",
+      "note": "Historic medical term suette miliaire requires specialist review."
+    },
+    {
+      "id": "miserables-1-00088",
+      "note": "Historical ecclesiastical fees and rites require specialist review."
+    }
+  ],
+  "qualification": "Stored prose candidate only; source anomaly in preface not repaired. Full source scan, independent collation and installed-corpus validation pending."
+}
