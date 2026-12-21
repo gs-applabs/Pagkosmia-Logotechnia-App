@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "pass": "S221",
+  "baselineCommit": "218c5355817c8802a89043466679109397f90869",
+  "work": "hugo/miserables-2.json",
+  "book": 8,
+  "chapters": [
+    1,
+    2
+  ],
+  "scope": "Stored prose IDs 01770–01860 excluding chapter heading 01839; 90 paragraphs reviewed against SHA-verified S182B seed, 87 changed.",
+  "package": {
+    "id": "S221-cosette-cemeteries-chapters-01-02",
+    "path": "data/corpus-sync/patches/S221-cosette-cemeteries-chapters-01-02.json",
+    "blob": "716a4df6c90d59ba0ec8ba2667a38c063f48e237",
+    "rows": 87
+  },
+  "rowsReviewed": 90,
+  "rowsChanged": 87,
+  "packageSha256": "384052b9768cec1f1c66e9ff66972610c9ac9bfd3329e61e27accaf2a22c53f5",
+  "chapterStats": [
+    {
+      "chapter": 1,
+      "rows": 69,
+      "changed": 66,
+      "sourceWords": 2792,
+      "greekWords": 2701
+    },
+    {
+      "chapter": 2,
+      "rows": 21,
+      "changed": 21,
+      "sourceWords": 768,
+      "greekWords": 773
+    }
+  ],
+  "greekWordsInReviewedRows": 3474,
+  "sourceWords": 3560,
+  "localExactHashChecks": 261,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "metadataBlocksChecked": 2515,
+  "externalWitnessCollation": false,
+  "fullArchiveReplayInCurrentSession": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "next": "Cosette Book VIII chapter III, prose beginning 01862",
+  "unchangedRows": 3,
+  "previousRegistryPackagesCheckedViaBlobBoundIndex": 38,
+  "overlap": 0,
+  "libraryPackageId": "libfile_87e46f326abc8191b5da2612213cd3e2",
+  "editorialCertification": false,
+  "qualification": "Stored prose review only; Catholic terminology and historical legal vocabulary require independent specialist collation. Full repository/history integrity scan and independent source collation pending."
+}
