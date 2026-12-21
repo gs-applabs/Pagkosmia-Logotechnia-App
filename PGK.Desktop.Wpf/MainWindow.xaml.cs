@@ -326,7 +326,7 @@ public partial class MainWindow : Window
   var cover=Cover(w,100,142);cover.Margin=new Thickness(0,0,14,0);hero.Children.Add(cover);
   var title=new StackPanel();var heading=Line(w.Title,24);heading.FontFamily=new FontFamily("Georgia");heading.FontWeight=FontWeights.SemiBold;title.Children.Add(heading);
   title.Children.Add(Line(w.Author,17));title.Children.Add(Line(w.Coverage,12,"Muted"));hero.Children.Add(title);panel.Children.Add(hero);
-  panel.Children.Add(Views.InstalledCoverage.Panel(Views.InstalledCoverage.Sections(repo,w),"Τοπικές ενότητες του έργου · άγνωστος παρονομαστής εμφανίζεται ως —."));
+  panel.Children.Add(Views.InstalledCoverage.SectionsPanel(repo,w,"Τοπικές ενότητες του έργου · καταμέτρηση από το αρχείο"));
   void Add(string label,string value){if(string.IsNullOrWhiteSpace(value))return;var h=Line(label,15);h.FontWeight=FontWeights.SemiBold;panel.Children.Add(h);var t=Themed(new TextBlock{Text=value,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,4,0,14),FontSize=14},TextBlock.ForegroundProperty,"Ink");panel.Children.Add(t);}
   Add("Είδος",w.Genre);Add("Σειρά",w.Series);if(!string.IsNullOrWhiteSpace(w.Series)){var related=repo.Works.Where(x=>string.Equals(x.Series,w.Series,StringComparison.OrdinalIgnoreCase)).OrderBy(x=>x.Year==0?int.MaxValue:x.Year).ThenBy(x=>x.SortKey).ToArray();Add("Έργα της σειράς",$"{related.Length} εγγραφές · {related.Count(x=>x.Year!=0)} με καταγεγραμμένο έτος");}Add("Πρωτότυπος τίτλος",w.OriginalTitle);Add("Εκδοτική κατάσταση",w.Status);
   Add("Έτος έκδοσης",w.Year<=0?"Δεν καταγράφεται":w.Year.ToString());Add("Γλώσσες",string.Join(", ",w.Languages));
@@ -388,16 +388,31 @@ public partial class MainWindow : Window
  void WindowResized(object s,SizeChangedEventArgs e)=>UpdateLayout15(e.NewSize.Width);
  void InstalledCoverageClick(object s,RoutedEventArgs e)
  {
-  var content=new StackPanel{Margin=new Thickness(16)};
-  content.Children.Add(Views.InstalledCoverage.Panel(installedCoverage.Works(repo.Works),"Τοπική βιβλιοθήκη · ποσοστά κάλυψης καταλόγου και αρχείων, όχι επιμέλεια"));
   var work=(Library.SelectedItem as ListBoxItem)?.Tag as Work??current?.Work;
+  CoverageDialog15(work).ShowDialog();
+ }
+ Window CoverageDialog15(Work? work)
+ {
+  // The dialog distinguishes the catalogue snapshot from actual selected-file counts.
+  var content=new StackPanel{Margin=new Thickness(18,8,18,18)};
+  var heading=Line("Κάλυψη της βιβλιοθήκης",24);heading.FontFamily=new FontFamily("Georgia");heading.FontWeight=FontWeights.SemiBold;
+  content.Children.Add(heading);
+  content.Children.Add(Line("Τοπικά στοιχεία · όχι πιστοποίηση επιμέλειας, πληρότητας έκδοσης ή δικαιωμάτων",12,"Muted"));
+  content.Children.Add(Views.InstalledCoverage.Panel(installedCoverage.Works(repo.Works),"01 · Κατάλογος και διαθέσιμα αρχεία"));
+  content.Children.Add(Line("Οι συνολικές ενδείξεις ΝΕ και συνόψεων βασίζονται στα μεταδεδομένα του καταλόγου. Δεν γίνεται καθολική ανάγνωση των βιβλίων κατά το άνοιγμα.",12,"Muted"));
   if(work!=null)
   {
-   content.Children.Add(Views.InstalledCoverage.Panel(Views.InstalledCoverage.Sections(repo,work),work.Title+" · τοπικές ενότητες"));
-   content.Children.Add(Views.InstalledCoverage.Panel(installedCoverage.Works(repo.Works.Where(w=>AuthorGroup15(w.Author)==AuthorGroup15(work.Author))),work.Author+" · τοπικά έργα"));
+   content.Children.Add(Views.InstalledCoverage.SectionsPanel(repo,work,"02 · "+work.Title+" · πραγματική καταμέτρηση"));
+   content.Children.Add(Views.InstalledCoverage.Panel(installedCoverage.Works(repo.Works.Where(w=>AuthorGroup15(w.Author)==AuthorGroup15(work.Author))),"03 · "+work.Author+" · τοπικός κατάλογος"));
+   if(!string.IsNullOrWhiteSpace(work.Series))
+    content.Children.Add(Views.InstalledCoverage.Panel(installedCoverage.Works(repo.Works.Where(w=>string.Equals(w.Series,work.Series,StringComparison.OrdinalIgnoreCase))),"04 · "+work.Series+" · καταγεγραμμένα έργα (όχι πλήρης βιβλιογραφική απογραφή)"));
   }
-  var dialog=new Window{Owner=this,Title="Κάλυψη εγκατεστημένων έργων",Width=720,Height=560,MinWidth=420,MinHeight=300,WindowStartupLocation=WindowStartupLocation.CenterOwner,Content=new ScrollViewer{Content=content,VerticalScrollBarVisibility=ScrollBarVisibility.Auto}};
-  dialog.SetResourceReference(BackgroundProperty,"Shell");dialog.SetResourceReference(ForegroundProperty,"Ink");dialog.ShowDialog();
+  else content.Children.Add(Line("Επιλέξτε ένα έργο στη βιβλιοθήκη για αναλυτική καταμέτρηση του αρχείου και του συγγραφέα.",13,"Muted"));
+  var close=new Button{Content="Κλείσιμο",IsCancel=true,IsDefault=true,HorizontalAlignment=HorizontalAlignment.Right,Margin=new Thickness(12,6,12,10),MinWidth=100};
+  var layout=new DockPanel();DockPanel.SetDock(close,Dock.Bottom);layout.Children.Add(close);
+  layout.Children.Add(new ScrollViewer{Content=content,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled});
+  var dialog=new Window{Owner=this,Title="Κάλυψη εγκατεστημένων έργων",Width=720,Height=560,MinWidth=420,MinHeight=300,MaxWidth=SystemParameters.WorkArea.Width,MaxHeight=SystemParameters.WorkArea.Height,WindowStartupLocation=WindowStartupLocation.CenterOwner,Content=layout};
+  dialog.SetResourceReference(BackgroundProperty,"Shell");dialog.SetResourceReference(ForegroundProperty,"Ink");close.Click+=(_,_)=>dialog.Close();return dialog;
  }
  void AuthorsClick(object s,RoutedEventArgs e)
  {
@@ -983,6 +998,19 @@ public partial class MainWindow : Window
  internal string VerifyReaderFeatures(Work w)
  {
   VerifyApp15Chrome();
+  var coverageBlock=new Block("coverage-1","paragraph","source","απόδοση","","","",[]);
+  var greekOnlyBlock=new Block("coverage-2","paragraph","","ελληνικό","","","",[]);
+  var coverageWork=w with {OriginalBlocks=1,GreekAligned=1};
+  var validCoverage=Views.InstalledCoverage.Assess(coverageWork,[coverageBlock,greekOnlyBlock]);
+  if(!validCoverage.Readable||validCoverage.Metrics.Any(m=>!m.Known||m.Done!=1)||!validCoverage.Notice.Contains("ΝΕ χωρίς αντίστοιχο πρωτότυπο"))throw new InvalidOperationException("Coverage alignment contract");
+  var duplicateCoverage=Views.InstalledCoverage.Assess(coverageWork,[coverageBlock,coverageBlock]);
+  if(duplicateCoverage.Metrics.Any(m=>m.Known)||!duplicateCoverage.Notice.Contains("Αμφίσημα"))throw new InvalidOperationException("Coverage duplicate identity contract");
+  var mismatchCoverage=Views.InstalledCoverage.Assess(coverageWork with {OriginalBlocks=2,GreekAligned=2},[coverageBlock]);
+  if(mismatchCoverage.Metrics.Any(m=>!m.Known||m.Ratio!=0.5)||!mismatchCoverage.Notice.Contains("Διαφορά καταλόγου"))throw new InvalidOperationException("Coverage catalogue mismatch contract");
+  var absentCoverage=Views.InstalledCoverage.Inspect(repo,w with {Path=""});
+  if(absentCoverage.Readable||absentCoverage.Metrics.Any(m=>m.Known))throw new InvalidOperationException("Coverage absent-file contract");
+  var unknownCoverage=Views.InstalledCoverage.Assess(coverageWork with {OriginalBlocks=0},[coverageBlock]);
+  if(unknownCoverage.Metrics.Any(m=>m.Known||m.Percent!="—")||!unknownCoverage.Metrics[0].Counts.Contains("1"))throw new InvalidOperationException("Coverage unknown denominator contract");
   Open(w);UpdateLayout();if(current is not Session s||Reading.Children.Count==0)throw new InvalidOperationException("Reader selection failed");
   Search.Text=w.Title;RefreshLibrary();if(!filtered.Any(x=>x.Id==w.Id))throw new InvalidOperationException("Search returned no matches");Search.Clear();RefreshLibrary();debounce.Stop();
   var invalid=Path.Combine(Path.GetDirectoryName(statePath!)!,"invalid-snapshot.json");
@@ -1057,9 +1085,10 @@ public partial class MainWindow : Window
  internal void CaptureThemes(string directory,Work sample)
  {
   void Settle(){var frame=new DispatcherFrame();Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle,new Action(()=>frame.Continue=false));Dispatcher.PushFrame(frame);UpdateLayout();}
-  void Save(string name){Settle();var view=(FrameworkElement)Content;var bitmap=new RenderTargetBitmap((int)Math.Ceiling(view.ActualWidth),(int)Math.Ceiling(view.ActualHeight),96,96,PixelFormats.Pbgra32);bitmap.Render(view);var png=new PngBitmapEncoder();png.Frames.Add(BitmapFrame.Create(bitmap));using var file=File.Create(Path.Combine(directory,name+".png"));png.Save(file);}
+  void Save(string name,FrameworkElement? target=null){Settle();var view=target??(FrameworkElement)Content;view.UpdateLayout();var bitmap=new RenderTargetBitmap((int)Math.Ceiling(view.ActualWidth),(int)Math.Ceiling(view.ActualHeight),96,96,PixelFormats.Pbgra32);bitmap.Render(view);var png=new PngBitmapEncoder();png.Frames.Add(BitmapFrame.Create(bitmap));using var file=File.Create(Path.Combine(directory,name+".png"));png.Save(file);}
   Save("00-welcome");Open(sample,0);Mode.SelectedItem="Πρωτότυπο + ΝΕ";
   for(int i=0;i<ThemePalette.All.Length;i++){state.Theme=ThemePalette.All[i].Name;ApplyTheme();Save($"{i+1:00}-{ThemePalette.All[i].Name}");}
+  foreach(var name in new[]{"Ιβουάρ","Σκοτεινό"}){state.Theme=name;ApplyTheme();var dialog=CoverageDialog15(sample);dialog.Show();try{Save("coverage-"+name,(FrameworkElement)dialog.Content);dialog.Width=440;dialog.Height=430;Save("coverage-compact-"+name,(FrameworkElement)dialog.Content);}finally{dialog.Close();}}
   state.Theme="Ιβουάρ";ApplyTheme();Filters.IsExpanded=true;ListMode.IsChecked=true;RefreshLibrary();Save("filters-list");
   ListMode.IsChecked=false;Filters.IsExpanded=false;RefreshLibrary();Width=1000;Height=650;Save("08-narrow");Width=1450;Height=900;
   CloseTab(this,new RoutedEventArgs());Save("09-resume");saveTimer.Stop();debounce.Stop();
