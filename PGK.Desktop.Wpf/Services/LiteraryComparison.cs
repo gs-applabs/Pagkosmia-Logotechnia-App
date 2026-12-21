@@ -13,7 +13,7 @@ internal static class LiteraryComparison
  internal sealed record Passage(string WorkId,string BlockId,string Language,string BlockSha256,string TextSha256,
                                 int Offset,int Length,int TextLength,string Quote)
  {
-  internal string Caption=>BlockId+" · "+(Offset>0?"…":"")+Quote.Replace("\r"," ").Replace("\n"," ")+(Offset+Length<TextLength?"…":"");
+  public string Caption=>BlockId+" · "+(Offset>0?"…":"")+Quote.Replace("\r"," ").Replace("\n"," ")+(Offset+Length<TextLength?"…":"");
  }
  internal sealed record Result(Passage[] Passages,int Matches,int ExcludedIdentities);
  internal static readonly string[] Languages=["Πρωτότυπο","Νέα ελληνικά","English"];
@@ -61,7 +61,7 @@ internal static class LiteraryComparison
    int offset=needle.Length==0?0:LibraryRepository.Fold(text).IndexOf(needle,StringComparison.Ordinal);
    if(offset<0)continue;
    matches++;
-   if(hits.Count<Limit)hits.Add(Make(work,b,language,text,offset));
+   if(hits.Count<Limit){var excerpt=Make(work,b,language,text,offset);if(excerpt.Length>0)hits.Add(excerpt);}
   }
   return new(hits.ToArray(),matches,excluded);
  }
@@ -72,7 +72,7 @@ internal static class LiteraryComparison
   if(found.Length!=1||!ReaderLanguages.Textual(found[0])||ReaderState.Hash(found[0])!=passage.BlockSha256)return false;
   string text=Text(work,found[0],passage.Language);
   return ReaderLanguages.Has(text)&&Hash(text)==passage.TextSha256&&text.Length==passage.TextLength
-   &&passage.Offset>=0&&passage.Length>=0&&passage.Length<=MaximumExcerpt&&passage.Offset<=text.Length-passage.Length
+   &&passage.Offset>=0&&passage.Length>0&&passage.Length<=MaximumExcerpt&&passage.Offset<=text.Length-passage.Length
    &&text.Substring(passage.Offset,passage.Length)==passage.Quote;
  }
  internal static void SaveNew(string destination,Work left,Passage a,Work right,Passage b,string annotation)

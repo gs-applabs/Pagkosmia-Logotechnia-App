@@ -8,8 +8,9 @@ files = sorted(root.glob("*.png"))
 for prefix in ("coverage-", "edition-", "reader-"):
     if len([p for p in files if p.name.startswith(prefix)]) != 4:
         raise SystemExit(f"Wrong count: {prefix}")
-if len([p for p in files if p.name.startswith("comparison-")]) != 2:
-    raise SystemExit("Wrong comparison screenshot count")
+for prefix in ("comparison-", "timeline-"):
+    if len([p for p in files if p.name.startswith(prefix)]) != 2:
+        raise SystemExit(f"Wrong research screenshot count: {prefix}")
 for p in files:
     with Image.open(p) as image:
         if image.format != "PNG" or min(image.size) < 280:
