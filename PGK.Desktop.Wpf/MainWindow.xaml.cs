@@ -1173,7 +1173,14 @@ public partial class MainWindow : Window
  internal void CaptureThemes(string directory,Work sample)
  {
   void Settle(){var frame=new DispatcherFrame();Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle,new Action(()=>frame.Continue=false));Dispatcher.PushFrame(frame);UpdateLayout();}
-  void Save(string name,FrameworkElement? target=null){Settle();var view=target??(FrameworkElement)Content;view.UpdateLayout();var bitmap=new RenderTargetBitmap((int)Math.Ceiling(view.ActualWidth),(int)Math.Ceiling(view.ActualHeight),96,96,PixelFormats.Pbgra32);bitmap.Render(view);var png=new PngBitmapEncoder();png.Frames.Add(BitmapFrame.Create(bitmap));using var file=File.Create(Path.Combine(directory,name+".png"));png.Save(file);}
+  void Save(string name,FrameworkElement? target=null){Settle();var view=target??(FrameworkElement)Content;view.UpdateLayout();var bitmap=new RenderTargetBitmap((int)Math.Ceiling(view.ActualWidth),(int)Math.Ceiling(view.ActualHeight),96,96,PixelFormats.Pbgra32);bitmap.Render(view);
+   // WPF's premultiplied-alpha compositing can leave a one-unit quantization
+   // remainder on opaque text and antialiased pixels. Reject any larger gap
+   // before encoding the actual opaque visual as standard RGB PNG.
+   int stride=checked(bitmap.PixelWidth*4);var pixels=new byte[checked(stride*bitmap.PixelHeight)];bitmap.CopyPixels(pixels,stride,0);
+   for(int i=3;i<pixels.Length;i+=4)if(pixels[i]<254)throw new InvalidOperationException("Transparent WPF visual capture: "+name);
+   var rgb=new FormatConvertedBitmap(bitmap,PixelFormats.Bgr24,null,0);
+   var png=new PngBitmapEncoder();png.Frames.Add(BitmapFrame.Create(rgb));using var file=File.Create(Path.Combine(directory,name+".png"));png.Save(file);}
   Save("00-welcome");Open(sample,0);Mode.SelectedItem="Πρωτότυπο + ΝΕ";
   for(int i=0;i<ThemePalette.All.Length;i++){state.Theme=ThemePalette.All[i].Name;ApplyTheme();Save($"{i+1:00}-{ThemePalette.All[i].Name}");}
   foreach(var name in new[]{"Ιβουάρ","Σκοτεινό"}){state.Theme=name;ApplyTheme();var dialog=CoverageDialog15(sample);dialog.Show();try{Save("coverage-"+name,(FrameworkElement)dialog.Content);dialog.Width=440;dialog.Height=430;Save("coverage-compact-"+name,(FrameworkElement)dialog.Content);}finally{dialog.Close();}}
