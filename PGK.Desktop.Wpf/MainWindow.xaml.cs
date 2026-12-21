@@ -670,7 +670,7 @@ public partial class MainWindow : Window
  {
   var dlg=new Window{Owner=this,Title="Χρονολόγιο εκδόσεων",Width=940,Height=720,MinWidth=520,MinHeight=480,WindowStartupLocation=WindowStartupLocation.CenterOwner};
   dlg.SetResourceReference(BackgroundProperty,"Shell");dlg.SetResourceReference(ForegroundProperty,"Ink");
-  var root=Themed(new DockPanel{Margin=new Thickness(12)},Panel.BackgroundProperty,"Shell");var top=new StackPanel();DockPanel.SetDock(top,Dock.Top);root.Children.Add(top);
+  var root=new DockPanel();var top=new StackPanel();DockPanel.SetDock(top,Dock.Top);root.Children.Add(top);
   top.Children.Add(new TextBlock{Text="Έτη έκδοσης όπως δηλώνονται στον κατάλογο, όχι χρονολογία πλοκής. Η πηγή έργου δεν πιστοποιεί αυτομάτως το έτος έκδοσης.",TextWrapping=TextWrapping.Wrap});
   var filter=new TextBox{MaxLength=120,Margin=new Thickness(0,8,0,8)};System.Windows.Automation.AutomationProperties.SetName(filter,"Αναζήτηση τίτλου, συγγραφέα, σειράς ή έτους");top.Children.Add(filter);
   var facets=new WrapPanel{Margin=new Thickness(0,0,0,6)};top.Children.Add(facets);
@@ -699,7 +699,7 @@ public partial class MainWindow : Window
   var open=new Button{Content="Στοιχεία έργου",IsEnabled=false,Margin=new Thickness(0,0,8,4)};buttons.Children.Add(open);
   var read=new Button{Content="Ανάγνωση",IsEnabled=false,Margin=new Thickness(0,0,8,4)};buttons.Children.Add(read);
   var close=new Button{Content="Κλείσιμο",IsCancel=true};close.Click+=(_,_)=>dlg.Close();buttons.Children.Add(close);
-  var list=new ListBox{DisplayMemberPath="Caption"};root.Children.Add(list);dlg.Content=root;
+  var list=new ListBox{DisplayMemberPath="Caption"};root.Children.Add(list);dlg.Content=Themed(new Border{Padding=new Thickness(12),Child=root},Border.BackgroundProperty,"Shell");
   System.Windows.Automation.AutomationProperties.SetName(list,"Έργα κατά έτος έκδοσης");
   var rows=repo.Works.OrderBy(w=>!ValidPublicationYear15(w.Year)?int.MaxValue:w.Year).ThenBy(w=>w.SortKey).ThenBy(w=>w.Id,StringComparer.Ordinal).Select(w=>new TimelineRow15(w)).ToArray();
   var authors=rows.GroupBy(r=>AuthorGroup15(r.Work.Author??""),StringComparer.Ordinal)

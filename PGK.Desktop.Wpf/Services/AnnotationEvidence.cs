@@ -11,7 +11,7 @@ internal static class AnnotationEvidence
  internal sealed record Reference(string Work,string Block,string? Hash,string Kind);
  internal sealed record Finding(Reference Reference,State Status)
  {
-  internal bool IsIssue=>Status is not (State.Current or State.IdentityOnly);
+  internal bool IsIssue=>Status is not (State.Current or State.IdentityOnly)||Status==State.IdentityOnly&&(Reference.Kind is "Σημείωση" or "Επισήμανση");
   internal bool CanNavigate=>Status is State.Current or State.IdentityOnly or State.Changed;
   internal string Label=>Status switch
   {

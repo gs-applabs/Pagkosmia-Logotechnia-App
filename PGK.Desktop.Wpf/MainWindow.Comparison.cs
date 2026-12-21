@@ -42,7 +42,8 @@ public partial class MainWindow
   TextBlock Label(string s,double size=12)=>Themed(new TextBlock{Text=s,FontSize=size,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,2,0,4)},TextBlock.ForegroundProperty,"Ink");
   var title=Label("Εργαστήριο συγκριτικής ανάγνωσης",23);title.FontFamily=new FontFamily("Georgia");title.FontWeight=FontWeights.SemiBold;header.Children.Add(title);
   header.Children.Add(Label("Δύο διαφορετικά έργα · αυτούσια τοπικά χωρία · τεκμηρίωση με αναγνωριστικά. Οι σημειώσεις παραμένουν τοπικές και δεν αποτελούν φιλολογική πιστοποίηση."));
-  var searchRow=new DockPanel{Margin=new Thickness(0,5,0,0)};header.Children.Add(searchRow);
+  header.Children.Add(Label("Κοινή λέξη ή ακριβής φράση · κενό πεδίο: περιήγηση στα διαθέσιμα χωρία"));
+  var searchRow=new DockPanel{Margin=new Thickness(0,3,0,0)};header.Children.Add(searchRow);
   var find=new Button{Content="Αναζήτηση",MinWidth=100,IsDefault=true};DockPanel.SetDock(find,Dock.Right);searchRow.Children.Add(find);
   var query=new TextBox{MaxLength=LiteraryComparison.MaximumQuery,ToolTip="Λέξη ή ακριβής φράση· κενό για τα πρώτα διαθέσιμα χωρία"};
   AutomationProperties.SetName(query,"Κοινή αναζήτηση στα δύο έργα");searchRow.Children.Add(query);
@@ -167,6 +168,7 @@ public partial class MainWindow
   {
    a.Apply(LiteraryComparison.Find(wa,repo.Read(wa),a.SelectedLanguage,"",CancellationToken.None));
    b.Apply(LiteraryComparison.Find(wb,repo.Read(wb),b.SelectedLanguage,"",CancellationToken.None));
+   a.Hits.SelectedItem=a.Hits.Items.OfType<LiteraryComparison.Passage>().FirstOrDefault(p=>p.BlockId=="p1");b.Hits.SelectedItem=b.Hits.Items.OfType<LiteraryComparison.Passage>().FirstOrDefault(p=>p.BlockId=="p1");
    status.Text="Συνθετικό CI — όχι πραγματική λογοτεχνική σύγκριση.";
   }
   else Reset();
