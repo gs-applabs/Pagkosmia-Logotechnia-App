@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "pass": "S227",
+  "baselineCommit": "306cdec99e5dc8f20f9ec65097190167a41d18ba",
+  "work": "hugo/miserables-1.json",
+  "book": 1,
+  "chapters": [
+    6,
+    7
+  ],
+  "scope": "Stored prose IDs 00186–00268 excluding heading 00226. 82 rows reviewed against pinned French, 79 changed.",
+  "package": {
+    "id": "S227-fantine-book-01-chapters-06-07",
+    "path": "data/corpus-sync/patches/S227-fantine-book-01-chapters-06-07.json",
+    "blob": "97dc14e93e4291ac0a0af18d59125b8283222115",
+    "rows": 79
+  },
+  "rowsReviewed": 82,
+  "rowsChanged": 79,
+  "packageSha256": "95531d7b0e62997af1d7d08193f2a49246804c7c2f706761ed030d22507b6028",
+  "chapterStats": [
+    {
+      "chapter": 6,
+      "rows": 40,
+      "changed": 40,
+      "sourceWords": 2064,
+      "greekWords": 1963
+    },
+    {
+      "chapter": 7,
+      "rows": 42,
+      "changed": 39,
+      "sourceWords": 1207,
+      "greekWords": 1161
+    }
+  ],
+  "greekWordsInReviewedRows": 3124,
+  "sourceWords": 3271,
+  "localExactHashChecks": 237,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "metadataBlocksChecked": 2938,
+  "externalWitnessCollation": false,
+  "fullArchiveReplayInCurrentSession": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "next": "Fantine Book I chapter VIII, ID 00270",
+  "unchangedRows": 3,
+  "previousRegistryPackagesCheckedViaBlobBoundIndex": 44,
+  "overlap": 0,
+  "libraryPackageId": "libfile_fdcab8437a108191a8daf0f12dd15aa1",
+  "editorialCertification": false,
+  "unresolvedLoci": [
+    {
+      "id": "miserables-1-00186",
+      "note": "Historic land measure arpent retained as αρπάν, local measure conversion not asserted."
+    },
+    {
+      "id": "miserables-1-00198",
+      "note": "Historical upholstery and silvering terms need specialist review."
+    },
+    {
+      "id": "miserables-1-00215",
+      "note": "Historical botanical vocabulary, solidisme and utricules need independent collation."
+    },
+    {
+      "id": "miserables-1-00222",
+      "note": "Latin retained with provisional Greek gloss."
+    },
+    {
+      "id": "miserables-1-00254",
+      "note": "Historical Catholic vestment terminology and toponyms require specialist review."
+    }
+  ],
+  "qualification": "Stored prose review candidate only; counts are whitespace tokens including Latin quotation. Full source scan, independent collation and installed-corpus validation pending."
+}
