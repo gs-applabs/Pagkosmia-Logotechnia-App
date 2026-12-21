@@ -240,7 +240,16 @@ public partial class MainWindow : Window
   {wrapper.SetResourceReference(Border.BorderBrushProperty,"Accent");wrapper.BorderThickness=added?new Thickness(3,0,0,0):new Thickness(0);}
   Status.Text=added?"Καταχωρίστηκε σελιδοδείκτης.":"Αφαιρέθηκε σελιδοδείκτης.";UpdateAnnotationState15(c);ScheduleSave();
  }
- void AddNote(Session s,Block b){if(!s.CanAnnotate(b)){Status.Text="Αμφίσημη ενότητα: δεν άλλαξε η σημείωση.";return;}var text=Prompt("Προσωπική σημείωση (κενό κείμενο: αφαίρεση)",state.Notes.LastOrDefault(n=>n.Work==s.Work.Id&&n.Block==b.Id)?.Text??"");if(text==null)return;state.Notes.RemoveAll(n=>n.Work==s.Work.Id&&n.Block==b.Id);if(!string.IsNullOrWhiteSpace(text))state.Notes.Add(new(s.Work.Id,b.Id,ReaderState.Hash(b),text));Status.Text=string.IsNullOrWhiteSpace(text)?"Η σημείωση αφαιρέθηκε.":"Καταχωρίστηκε προσωπική σημείωση.";UpdateAnnotationState15(s);ScheduleSave();}
+ void AddNote(Session s,Block b)
+ {
+  if(!s.CanAnnotate(b)){Status.Text="Αμφίσημη ενότητα: δεν άλλαξε η σημείωση.";return;}
+  var matching=state.Notes.Where(n=>n.Work==s.Work.Id&&n.Block==b.Id).Take(2).ToArray();
+  if(matching.Length>1){Status.Text="Πολλαπλές σημειώσεις στην ίδια αναφορά. Δεν αντικαταστάθηκαν.";return;}
+  var old=matching.SingleOrDefault();var entry=old??new PersonalNote(s.Work.Id,b.Id,ReaderState.Hash(b),"");
+  if(old!=null&&old.Hash!=ReaderState.Hash(b)&&MessageBox.Show(this,"Το αποθηκευμένο αποτύπωμα της σημείωσης διαφέρει από το τρέχον κείμενο. Η επεξεργασία του σχολίου θα διατηρήσει την αρχική αναφορά. Συνέχεια;","Προσωπική σημείωση",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
+  var edited=EditNoteText15(this,entry);if(edited==null)return;
+  TryCommitNote15(old,entry with {Text=edited},out var message);Status.Text=message;
+ }
  string? Prompt(string title,string initial){var box=new TextBox{Text=initial,AcceptsReturn=true,TextWrapping=TextWrapping.Wrap,MinHeight=80};var ok=new Button{Content="Εντάξει",IsDefault=true};var panel=new DockPanel{Margin=new Thickness(12)};DockPanel.SetDock(ok,Dock.Bottom);panel.Children.Add(ok);panel.Children.Add(box);var dlg=new Window{Owner=this,Title=title,Content=panel,Width=460,Height=220,WindowStartupLocation=WindowStartupLocation.CenterOwner};ok.Click+=(_,_)=>dlg.DialogResult=true;return dlg.ShowDialog()==true?box.Text:null;}
  void FindClick(object s,RoutedEventArgs e){if(current==null||string.IsNullOrWhiteSpace(Find.Text))return;var c=current;string q=LibraryRepository.Fold(Find.Text.Trim());ShowHits(c.Blocks.Select((b,i)=>(b,i)).Where(x=>Matches(x.b,q)).Take(300).Select(x=>new Hit(c.Work,x.i,MatchExcerpt(x.b,q),x.b.Id)));}
  static string Excerpt(string s)=>s.Length>150?s[..150]+"…":s;

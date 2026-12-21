@@ -11,7 +11,7 @@ public partial class MainWindow
  {
   public string Caption=>Title+" — "+Author+" · "+Note.Block+(Ambiguous?" · πολλαπλές σημειώσεις":"");
  }
- private static AnnotationEvidence.Reference NoteRef15(PersonalNote n)=>new(n.Work,n.Block,n.Hash,"Σημείωση");
+ private static AnnotationEvidence.Reference NoteRef15(PersonalNote n)=>new(n.Work??"",n.Block??"",n.Hash,"Σημείωση");
  private void NotesManager15()=>NotesDialog15().ShowDialog();
  private Window NotesDialog15()
  {
@@ -52,15 +52,15 @@ public partial class MainWindow
    identity.Text=row.Title+" · "+row.Note.Block;
    evidence.Text=(findings.TryGetValue(NoteRef15(row.Note),out var result)?result.Label:"Η αναφορά δεν έχει ακόμη ελεγχθεί.")+(row.Ambiguous?" · Η επεξεργασία διπλών εγγραφών δεν επιτρέπεται.":"");
    hash.Text="Έργο: "+row.Note.Work+"\nΑποτύπωμα: "+(ReaderLanguages.Has(row.Note.Hash)?row.Note.Hash:"δεν καταγράφηκε");
-   text.Text=row.Note.Text;
+   text.Text=row.Note.Text??"";
   }
   void Refresh(PersonalNote? selected=null)
   {
    selected??=(list.SelectedItem as NoteRow15)?.Note;
-   var duplicates=state.Notes.GroupBy(n=>(n.Work,n.Block)).Where(g=>g.Count()>1).Select(g=>g.Key).ToHashSet();
+   var duplicates=state.Notes.GroupBy(n=>(Work:n.Work??"",Block:n.Block??"")).Where(g=>g.Count()>1).Select(g=>g.Key).ToHashSet();
    var words=LibraryRepository.Fold(query.Text).Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries);
    var works=repo.Works.Where(w=>ReaderLanguages.Has(w.Id)).GroupBy(w=>w.Id,StringComparer.Ordinal).Where(g=>g.Count()==1).ToDictionary(g=>g.Key,g=>g.Single(),StringComparer.Ordinal);
-   var rows=state.Notes.Select(n=>{works.TryGetValue(n.Work??"",out var w);return new NoteRow15(n,w?.Title??n.Work??"Άγνωστο έργο",w?.Author??"",duplicates.Contains((n.Work,n.Block)));})
+   var rows=state.Notes.Select(n=>{works.TryGetValue(n.Work??"",out var w);return new NoteRow15(n,w?.Title??n.Work??"Άγνωστο έργο",w?.Author??"",duplicates.Contains((n.Work??"",n.Block??"")));})
     .Where(r=>(onlyCurrent.IsChecked!=true||r.Note.Work==current?.Work.Id)&&words.All(q=>LibraryRepository.Fold(r.Caption+" "+r.Note.Text).Contains(q,StringComparison.Ordinal)))
     .Where(r=>{bool known=findings.TryGetValue(NoteRef15(r.Note),out var f);return statusFilter.SelectedIndex switch{1=>!known,2=>known&&f!.Status==AnnotationEvidence.State.Current,3=>r.Ambiguous||known&&f!.IsIssue,_=>true};})
     .OrderBy(r=>r.Title,StringComparer.CurrentCultureIgnoreCase).ThenBy(r=>r.Note.Block,StringComparer.Ordinal).ToArray();
@@ -70,11 +70,8 @@ public partial class MainWindow
   }
   bool Commit(PersonalNote old,PersonalNote? replacement)
   {
-   if(!Unique(old)){status.Text="Η σημείωση άλλαξε ή είναι αμφίσημη. Δεν αποθηκεύτηκε.";return false;}
-   var previous=state.Notes.ToList();int index=state.Notes.FindIndex(n=>ReferenceEquals(n,old));
-   if(replacement==null)state.Notes.RemoveAt(index);else state.Notes[index]=replacement;
-   try{Persist();if(current!=null)UpdateAnnotationState15(current);return true;}
-   catch(Exception ex){state.Notes=previous;status.Text="Η σημείωση δεν τροποποιήθηκε: "+ex.Message;return false;}
+   if(!TryCommitNote15(old,replacement,out var message)){status.Text=message;return false;}
+   return true;
   }
   void Go()
   {
@@ -98,7 +95,7 @@ public partial class MainWindow
   list.KeyDown+=(_,e)=>{if(e.Key==System.Windows.Input.Key.Enter){Go();e.Handled=true;}};
   query.TextChanged+=(_,_)=>Refresh();onlyCurrent.Checked+=(_,_)=>Refresh();onlyCurrent.Unchecked+=(_,_)=>Refresh();statusFilter.SelectionChanged+=(_,_)=>Refresh();
   open.Click+=(_,_)=>Go();
-  copy.Click+=(_,_)=>{if(list.SelectedItem is NoteRow15 r)try{Clipboard.SetText(r.Note.Text);status.Text="Η προσωπική σημείωση αντιγράφηκε.";}catch(System.Runtime.InteropServices.ExternalException){status.Text="Το πρόχειρο δεν είναι διαθέσιμο.";}};
+  copy.Click+=(_,_)=>{if(list.SelectedItem is NoteRow15 r)try{Clipboard.SetText(r.Note.Text??"");status.Text="Η προσωπική σημείωση αντιγράφηκε.";}catch(System.Runtime.InteropServices.ExternalException){status.Text="Το πρόχειρο δεν είναι διαθέσιμο.";}};
   edit.Click+=(_,_)=>{if(list.SelectedItem is not NoteRow15 row||!Unique(row.Note))return;var updated=EditNoteText15(dlg,row.Note);if(updated==null)return;var revised=row.Note with {Text=updated};if(Commit(row.Note,revised)){Refresh(revised);status.Text="Το σχόλιο αποθηκεύτηκε χωρίς αλλαγή της αναφοράς."; }};
   remove.Click+=(_,_)=>{if(list.SelectedItem is not NoteRow15 row||!Unique(row.Note))return;if(MessageBox.Show(dlg,"Να διαγραφεί μόνο η επιλεγμένη προσωπική σημείωση; Το έργο και οι επισημάνσεις παραμένουν.","Διαγραφή σημείωσης",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;if(Commit(row.Note,null)){findings.Remove(NoteRef15(row.Note));Refresh();}};
   audit.Click+=async(_,_)=>
@@ -113,13 +110,25 @@ public partial class MainWindow
   cancel.Click+=(_,_)=>active?.Cancel();close.Click+=(_,_)=>dlg.Close();dlg.Closed+=(_,_)=>{closed=true;active?.Cancel();};
   Refresh();if(list.Items.Count>0)list.SelectedIndex=0;return dlg;
  }
+ private bool TryCommitNote15(PersonalNote? expected,PersonalNote? replacement,out string message)
+ {
+  var previous=state.Notes;
+  try
+  {
+   state.Notes=AnnotationEvidence.StageNote(previous,expected,replacement);
+   Persist();
+  }
+  catch(Exception ex){state.Notes=previous;message="Η σημείωση δεν τροποποιήθηκε: "+ex.Message;return false;}
+  if(current!=null)UpdateAnnotationState15(current);
+  message="Η σημείωση αποθηκεύτηκε τοπικά.";return true;
+ }
  private string? EditNoteText15(Window owner,PersonalNote note)
  {
   var panel=Themed(new DockPanel{Margin=new Thickness(14)},Panel.BackgroundProperty,"Shell");
   var label=Themed(new TextBlock{Text="Επεξεργασία προσωπικού σχολίου · το αρχικό αναγνωριστικό και αποτύπωμα διατηρούνται.",TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,0,0,8)},TextBlock.ForegroundProperty,"Ink");DockPanel.SetDock(label,Dock.Top);panel.Children.Add(label);
   var buttons=new WrapPanel{HorizontalAlignment=HorizontalAlignment.Right};DockPanel.SetDock(buttons,Dock.Bottom);panel.Children.Add(buttons);
   var ok=new Button{Content="Αποθήκευση",IsDefault=true};var cancel=new Button{Content="Ακύρωση",IsCancel=true};buttons.Children.Add(ok);buttons.Children.Add(cancel);
-  var input=new TextBox{Text=note.Text,MaxLength=Math.Max(32768,note.Text.Length),AcceptsReturn=true,TextWrapping=TextWrapping.Wrap,VerticalScrollBarVisibility=ScrollBarVisibility.Auto};AutomationProperties.SetName(input,"Επεξεργασία προσωπικής σημείωσης");panel.Children.Add(input);
+  var input=new TextBox{Text=note.Text??"",MaxLength=Math.Max(32768,note.Text?.Length??0),AcceptsReturn=true,TextWrapping=TextWrapping.Wrap,VerticalScrollBarVisibility=ScrollBarVisibility.Auto};AutomationProperties.SetName(input,"Επεξεργασία προσωπικής σημείωσης");panel.Children.Add(input);
   var dlg=new Window{Owner=owner,Title="Επεξεργασία σημείωσης",Width=640,Height=430,MinWidth=420,MinHeight=300,WindowStartupLocation=WindowStartupLocation.CenterOwner,Content=panel};
   dlg.SetResourceReference(BackgroundProperty,"Shell");dlg.SetResourceReference(ForegroundProperty,"Ink");
   ok.IsEnabled=!string.IsNullOrWhiteSpace(input.Text);input.TextChanged+=(_,_)=>ok.IsEnabled=!string.IsNullOrWhiteSpace(input.Text);ok.Click+=(_,_)=>dlg.DialogResult=true;
@@ -135,6 +144,13 @@ public partial class MainWindow
      AnnotationEvidence.Evaluate([block],"missing",digest)!=AnnotationEvidence.State.BlockMissing||
      AnnotationEvidence.Evaluate([block],"note",null)!=AnnotationEvidence.State.IdentityOnly)
    throw new InvalidOperationException("Note reference evidence contract");
+  var original=new PersonalNote(work.Id,"note",digest,"old");
+  var revised=original with {Text="new"};
+  if(AnnotationEvidence.StageNote([original],original,revised).Single()!=revised||AnnotationEvidence.StageNote([original],original,null).Count!=0||AnnotationEvidence.StageNote([],null,original).Single()!=original)throw new InvalidOperationException("Note staging contract");
+  void Reject(Action action){try{action();}catch(InvalidOperationException){return;}throw new InvalidOperationException("Unsafe note mutation accepted");}
+  Reject(()=>AnnotationEvidence.StageNote([original,original],original,revised));
+  Reject(()=>AnnotationEvidence.StageNote([original],original,revised with {Hash="changed"}));
+  Reject(()=>AnnotationEvidence.StageNote([original],null,revised));
   var actual=repo.Read(work).First(b=>ReaderLanguages.Has(b.Id));
   var check=AnnotationEvidence.Check(repo,[new(work.Id,actual.Id,ReaderState.Hash(actual),"Σημείωση"),new("missing-work",actual.Id,digest,"Σημείωση")],CancellationToken.None);
   if(check.Length!=2||check[0].Status!=AnnotationEvidence.State.Current||check[1].Status!=AnnotationEvidence.State.WorkMissing)throw new InvalidOperationException("Shared annotation audit contract");

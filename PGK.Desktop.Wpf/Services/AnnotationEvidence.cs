@@ -25,7 +25,28 @@ internal static class AnnotationEvidence
    _=>"Το έργο δεν διαβάστηκε"
   };
  }
- internal static State Evaluate(IReadOnlyList<Block> blocks,string id,string? hash)
+ internal static List<PersonalNote> StageNote(IReadOnlyList<PersonalNote> current,PersonalNote? expected,PersonalNote? replacement)
+ {
+  if(expected==null&&replacement==null)throw new InvalidOperationException("Δεν επιλέχθηκε σημείωση.");
+  var identity=expected??replacement!;
+  if(!ReaderLanguages.Has(identity.Work)||!ReaderLanguages.Has(identity.Block))throw new InvalidOperationException("Μη έγκυρη ταυτότητα σημείωσης.");
+  var matching=current.Select((n,index)=>(n,index)).Where(x=>x.n.Work==identity.Work&&x.n.Block==identity.Block).ToArray();
+  if(expected==null?matching.Length!=0:matching.Length!=1||!ReferenceEquals(matching[0].n,expected))
+   throw new InvalidOperationException("Η σημείωση έχει αλλάξει ή είναι αμφίσημη.");
+  if(replacement!=null)
+  {
+   if(replacement.Work!=identity.Work||replacement.Block!=identity.Block||!ReaderLanguages.Has(replacement.Text)||
+      (expected!=null&&replacement.Hash!=expected.Hash)||
+      (expected==null&&(replacement.Hash is not {Length:64}||!replacement.Hash.All(Uri.IsHexDigit))))
+    throw new InvalidOperationException("Η αλλαγή δεν διατηρεί έγκυρη αναφορά.");
+  }
+  var staged=current.ToList();
+  if(expected==null)staged.Add(replacement!);
+  else if(replacement==null)staged.RemoveAt(matching[0].index);
+  else staged[matching[0].index]=replacement;
+  return staged;
+ }
+ internal static State Evaluate(IReadOnlyList<Block> blocks,string? id,string? hash)
  {
   if(!ReaderLanguages.Has(id))return State.BlockMissing;
   var found=blocks.Where(b=>b.Id==id).Take(2).ToArray();
