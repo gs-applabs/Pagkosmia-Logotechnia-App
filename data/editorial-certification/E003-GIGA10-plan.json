@@ -718,7 +718,7 @@
       "recordedSteps": null,
       "logs": "404 BlobNotFound"
     },
-    "blocker": "S185–S217 candidates registered in AutoSync. Fantine Books III–VIII and Cosette Books I–V stored prose reviewed; Cosette VI chapters I–III reviewed. Fantine I–II remain. Full registry replay and installed corpus remain unverified; 47 Barre conflicts, remaining prose, external collation, artwork and rights gates open. AutoSync v2 Windows deployment unverified.",
+    "blocker": "S185–S218 candidates registered in AutoSync. Fantine Books III–VIII and Cosette Books I–V stored prose reviewed; Cosette VI chapters I–V reviewed. Fantine I–II remain. Full registry replay and installed corpus remain unverified; 47 Barre conflicts, remaining prose, external collation, artwork and rights gates open. AutoSync v2 Windows deployment unverified.",
     "publicMainReconciliation": {
       "asOf": "2026-12-15",
       "sourceCommit": "c52f99a9d4bba4966a64e124aab96869c2e588ce",
@@ -11357,14 +11357,23 @@
               "chapters": 3,
               "rows": 61,
               "qualification": "Cosette Book VI chapters I–III: stored prose review complete; no external certification."
+            },
+            {
+              "path": "data/editorial-certification/S218-cosette-petit-picpus-chapters-04-05-audit.json",
+              "blob": "9fff08e97ab472effba7c5cac2da5828c0a7078c",
+              "work": "hugo/miserables-2.json",
+              "book": 6,
+              "chapters": 2,
+              "rows": 63,
+              "qualification": "Cosette Book VI chapters IV–V: stored prose review complete; no external certification."
             }
           ],
-          "chapters": 95,
-          "rows": 3313,
-          "changed": 3197,
-          "greekWordsInReviewedRows": 133592,
+          "chapters": 97,
+          "rows": 3376,
+          "changed": 3257,
+          "greekWordsInReviewedRows": 136554,
           "qualification": "Stored chapter scope only; historical external witness claims provisional, no final certification.",
-          "next": "Cosette Book VI chapter IV, prose beginning 01535; Fantine Books I–II still require separate review."
+          "next": "Cosette Book VI chapter VI, prose beginning 01600; Fantine Books I–II still require separate review."
         }
       },
       "correctedPriorPass": {
@@ -11406,18 +11415,18 @@
       "autoSync": {
         "status": "user-reports-installed-data-channel-published",
         "manifest": "data/corpus-sync/manifest.json",
-        "manifestBlob": "3ed4ddec58d8a57e92e1b2c29b1a35fce28a43bf",
+        "manifestBlob": "79c5e872df5aea2e445a4aa8c5197c6f4db40005",
         "protocol": "docs/PGK-CORPUS-AUTOSYNC.md",
         "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
         "seedLibraryId": "libfile_ec84150b6e088191b7f1fe030b0efa9c",
         "libraryFolder": "/GS-App-Labs/PGK/Corpus",
-        "packageRows": 3608,
+        "packageRows": 3668,
         "localTestsPassed": 6,
         "windowsTaskVerified": false,
         "productionIntegrated": false,
         "mandatoryRule": "Every subsequent pass append exact hash-bound data package to registry in same commit; no user manual transfer per session.",
-        "packageCount": 35,
-        "lastPackage": "S217-cosette-petit-picpus-chapters-01-03",
+        "packageCount": 36,
+        "lastPackage": "S218-cosette-petit-picpus-chapters-04-05",
         "lastRegistryRepair": {
           "superseded": "S193-fantine-book-07-chapter-09",
           "replacement": "S193R-fantine-book-07-chapter-09",
@@ -11432,19 +11441,19 @@
           "requiresOneTimeLocalUpdate": true
         },
         "overlapIndex": "data/corpus-sync/overlap-index.json",
-        "overlapIndexBlob": "fd94c25c28ccf71766dcdb3f39137ed32a01f727",
+        "overlapIndexBlob": "875bce87ee55c86dcf7d407c99ef130b24e7220a",
         "reviewBuilder": "tools/pgk-autosync/pgk_build_review.py",
         "reviewBuilderBlob": "f737f38d394a2915ae6745edbdc982d364801c75"
       }
     },
     "latestOfflinePass": {
-      "path": "data/editorial-certification/S217-cosette-petit-picpus-chapters-01-03-audit.json",
-      "blob": "4b80fa7b6da18c1562cf8ae6ecd74cf5c90c71ef",
-      "pass": "S217",
-      "reviewedRows": 61,
+      "path": "data/editorial-certification/S218-cosette-petit-picpus-chapters-04-05-audit.json",
+      "blob": "9fff08e97ab472effba7c5cac2da5828c0a7078c",
+      "pass": "S218",
+      "reviewedRows": 63,
       "changedRows": 60,
-      "greekWordsInReviewedRows": 4159,
-      "chapterRangesReviewed": 3,
+      "greekWordsInReviewedRows": 2962,
+      "chapterRangesReviewed": 2,
       "canonicalCredit": 0,
       "productionIntegrated": false
     }
