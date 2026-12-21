@@ -28,3 +28,7 @@ Run from the public clone. Requires Python 3.12+, Git, current GitHub CLI and a 
 ## Mandatory literary source integrity (2026-12-18)
 
 Follow `docs/SOURCE-INTEGRITY-EL.md` for all prior and future texts, translations and philological reviews. Run `tools/scan_text_integrity.py` across available text, then collate suspicious loci against at least two genuinely independent editions or scans. Preserve authorial wording, IDs, variants and rights. Never infer missing text, silently replace a source, or claim complete certification from a mechanical screen. Recheck all affected languages and existing corrections before continuing ordinary production. Record unresolved loci and do not promote them.
+
+## Corpus/editorial production on main
+
+When the task is content production rather than reader code, main remains the current corpus owner. Before each batch check main, the current stable IDs, latest applied source/translation/editorial evidence and other production sessions. Do not copy stale reader-branch corpus over newer main, or repeat already integrated blocks. Continue from the exact latest unfinished locus and preserve all verified text. Existing source-integrity and translation-production gates remain authoritative; the common R5 continuity gate covers substantive source, artwork and build changes, not independent philological certification. No release or reader code promotion is authorized by this instructions-only update.
