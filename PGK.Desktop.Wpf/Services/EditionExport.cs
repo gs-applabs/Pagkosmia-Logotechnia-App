@@ -11,7 +11,7 @@ internal sealed class Edition
 {
  public static readonly string[] Modes=["Πρωτότυπο","Νέα ελληνικά","English","Πρωτότυπο + ΝΕ","Πρωτότυπο + EN"];
  // An English original is never repeated as a separate "English translation".
- public static bool Available(Work work,Block[] blocks,string mode)=>mode switch{"Πρωτότυπο"=>blocks.Any(b=>b.Original.Length>0),"Νέα ελληνικά"=>blocks.Any(b=>b.Greek.Length>0),"English"=>blocks.Any(b=>b.English.Length>0),"Πρωτότυπο + ΝΕ"=>blocks.Any(b=>b.Original.Length>0&&b.Greek.Length>0),"Πρωτότυπο + EN"=>work.OriginalLanguage!="en"&&blocks.Any(b=>b.Original.Length>0&&b.English.Length>0),_=>false};
+ public static bool Available(Work work,Block[] blocks,string mode)=>Modes.Contains(mode)&&ReaderLanguages.Measure(work,blocks).Available(mode);
  public Work Work {get;}
  public string Mode {get;}
  public string Language => Mode=="Πρωτότυπο"?Work.OriginalLanguage:Mode is "English" or "Πρωτότυπο + EN"?"en":"el";
@@ -22,9 +22,9 @@ internal sealed class Edition
  public Edition(Work work,Block[] blocks,string mode,ReaderTypography? typography=null)
  {
   Work=work;Mode=mode;Typography=typography??ReaderTypography.Default;
-  if(!new[]{"Πρωτότυπο","Νέα ελληνικά","English","Πρωτότυπο + ΝΕ","Πρωτότυπο + EN"}.Contains(mode))throw new ArgumentException("Μη διαθέσιμη γλώσσα.");
-  if(mode=="Πρωτότυπο"&&!blocks.Any(b=>b.Original.Length>0)||mode=="English"&&!blocks.Any(b=>b.English.Length>0)||mode=="Νέα ελληνικά"&&!blocks.Any(b=>b.Greek.Length>0)||Pair&&!blocks.Any(b=>b.Original.Length>0&&Target(b).Length>0))throw new InvalidOperationException("Δεν υπάρχει το επιλεγμένο κείμενο.");
-  Missing=blocks.Count(b=>(b.Kind is "paragraph" or "heading") && ((Pair&&b.Original.Length==0)||Target(b).Length==0));
+  if(!Modes.Contains(mode))throw new ArgumentException("Μη διαθέσιμη γλώσσα.");
+  if(!Available(work,blocks,mode))throw new InvalidOperationException("Δεν υπάρχει το επιλεγμένο κείμενο.");
+  Missing=blocks.Count(b=>(b.Kind is "paragraph" or "heading") && ((Pair&&!ReaderLanguages.Has(b.Original))||!ReaderLanguages.Has(Target(b))));
   var chapters=new List<EditionChapter>();var group=new List<Block>();string title="Αρχή κειμένου";
   void Flush(){if(group.Count>0){chapters.Add(new($"chapter-{chapters.Count+1:D4}",title,group.ToArray()));group.Clear();}}
   foreach(var b in blocks){if(b.Kind=="heading"){Flush();title=Heading(Target(b).Length>0?Target(b):b.Original);if(title.Length==0)title="[Χωρίς τίτλο]";}group.Add(b);}Flush();Chapters=chapters.ToArray();

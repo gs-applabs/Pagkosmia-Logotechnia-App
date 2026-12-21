@@ -32,7 +32,7 @@ public partial class MainWindow : Window
  void Persist(){if(statePath is null)state.Save();else state.SaveAt(statePath);}
  void ScheduleSave(){if(!ready)return;saveTimer.Stop();saveTimer.Start();}
  void SaveState(){Remember();state.OpenTabs=Tabs.Items.OfType<Work>().Select(w=>w.Id).ToList();state.ActiveWork=current?.Work.Id;try{Persist();}catch(Exception ex){Status.Text="Αποτυχία αποθήκευσης: "+ex.Message;}}
- sealed class Session(Work work,Block[] blocks){public Work Work=work;public Block[] Blocks=blocks;public readonly HashSet<string> UniqueIds=blocks.Where(b=>!string.IsNullOrWhiteSpace(b.Id)).GroupBy(b=>b.Id,StringComparer.Ordinal).Where(g=>g.Count()==1).Select(g=>g.Key).ToHashSet(StringComparer.Ordinal);public int Start;public int Visible;public string Mode="Νέα ελληνικά";public bool CanAnnotate(Block b)=>UniqueIds.Contains(b.Id);}
+ sealed class Session(Work work,Block[] blocks){public Work Work=work;public Block[] Blocks=blocks;public readonly ReaderLanguages.Coverage Languages=ReaderLanguages.Measure(work,blocks);public readonly HashSet<string> UniqueIds=blocks.Where(b=>!string.IsNullOrWhiteSpace(b.Id)).GroupBy(b=>b.Id,StringComparer.Ordinal).Where(g=>g.Count()==1).Select(g=>g.Key).ToHashSet(StringComparer.Ordinal);public int Start;public int Visible;public string Mode="Νέα ελληνικά";public bool CanAnnotate(Block b)=>UniqueIds.Contains(b.Id);}
  sealed record Anchor(int Index,string Label){public override string ToString()=>Label;}
  sealed record Hit(Work Work,int Index,string Preview,string? BlockId=null){public override string ToString()=>Work.Title+" · "+Preview;}
  public MainWindow(LibraryRepository repo):this(repo,null){}
@@ -90,13 +90,19 @@ public partial class MainWindow : Window
  void Open(Work w,int? index=null,string? blockId=null){try{if(string.IsNullOrWhiteSpace(w.Path)){Status.Text="Το έργο υπάρχει στον κατάλογο, αλλά δεν διαθέτει ενσωματωμένο κείμενο.";return;}if(repo.Works.Count(candidate=>candidate.Id==w.Id)!=1){Status.Text="Αμφίσημη ταυτότητα έργου. Δεν άλλαξε η θέση ανάγνωσης.";return;}if(current!=null)Remember();if(!sessions.TryGetValue(w.Id,out var sess)){if(sessions.Count>=MaxTabs){Status.Text="Όριο 12 ανοιχτών βιβλίων. Κλείστε μια καρτέλα.";return;}var blocks=repo.Read(w);if(blockId!=null&&blocks.Count(b=>b.Id==blockId)!=1){Status.Text="Η ενότητα λείπει ή έχει αμφίσημη ταυτότητα στην τρέχουσα έκδοση.";return;}sess=new Session(w,blocks);if(state.Modes.TryGetValue(w.Id,out var savedMode))sess.Mode=savedMode;if(state.Positions.TryGetValue(w.Id,out var id)){int i=Array.FindIndex(blocks,b=>b.Id==id);if(i>=0&&blocks.Count(b=>b.Id==id)==1)sess.Start=sess.Visible=i;}sessions[w.Id]=sess;updating=true;Tabs.Items.Add(w);}
  if(blockId!=null){int resolved=Array.FindIndex(sess.Blocks,b=>b.Id==blockId);if(resolved<0||sess.Blocks.Count(b=>b.Id==blockId)!=1){Status.Text="Η ενότητα λείπει ή έχει αμφίσημη ταυτότητα στην τρέχουσα έκδοση.";return;}index=resolved;}
  current=sess;sess.Start=index??sess.Visible;state.History.Remove(w.Id);state.History.Insert(0,w.Id);if(state.History.Count>200)state.History.RemoveAt(200);Welcome.Visibility=Visibility.Collapsed;ReaderArea.Visibility=Visibility.Visible;updating=true;Tabs.SelectedItem=w;TitleText.Text=w.Title;Details.Text=$"{w.Author} · {w.Coverage} · {w.Status}";
- var modes=new List<string>();if(w.GreekBlocks>0)modes.Add("Νέα ελληνικά");if(w.OriginalBlocks>0)modes.Add("Πρωτότυπο");if(w.OriginalLanguage!="en"&&w.Languages.Contains("en"))modes.Add("English");if(w.GreekAligned>0)modes.Add("Πρωτότυπο + ΝΕ");if(w.OriginalLanguage!="en"&&sess.Blocks.Any(b=>b.Original.Length>0&&b.English.Length>0))modes.Add("Πρωτότυπο + EN");if(w.OriginalLanguage is not ("en" or "el")&&sess.Blocks.Any(b=>b.Original.Length>0&&b.Greek.Length>0&&b.English.Length>0))modes.Add("Τρίγλωσσο");Mode.ItemsSource=modes;Mode.SelectedItem=modes.Contains(sess.Mode)?sess.Mode:modes.FirstOrDefault();sess.Mode=Mode.SelectedItem as string??"";
- var toc=sess.Blocks.Select((b,i)=>(b,i)).Where(x=>x.b.Kind=="heading").Select(x=>new Anchor(x.i,Preferred(x.b))).ToList();if(toc.Count==0&&sess.Blocks.Length>0)toc.Add(new Anchor(0,"Αρχή κειμένου"));Toc.ItemsSource=toc;updating=false;Render();}catch(Exception ex){updating=false;Status.Text=ex.Message;}}
+ var modes=sess.Languages.Modes();Mode.ItemsSource=modes;Mode.SelectedItem=modes.Contains(sess.Mode)?sess.Mode:modes.FirstOrDefault();sess.Mode=Mode.SelectedItem as string??"";
+ RefreshToc15(sess);updating=false;Render();}catch(Exception ex){updating=false;Status.Text=ex.Message;}}
+ void RefreshToc15(Session s)
+ {
+  var toc=s.Blocks.Select((b,i)=>(b,i)).Where(x=>x.b.Kind=="heading").Select(x=>new Anchor(x.i,ReaderLanguages.Heading(x.b,s.Mode))).ToList();
+  if(toc.Count==0&&s.Blocks.Length>0)toc.Add(new Anchor(0,"Αρχή κειμένου"));
+  bool prior=updating;updating=true;try{Toc.ItemsSource=toc;Toc.SelectedIndex=-1;}finally{updating=prior;}
+ }
  static string Preferred(Block b)=>b.Greek.Length>0?b.Greek:b.Original;
  void TabChanged(object s,SelectionChangedEventArgs e){if(ready&&!updating&&Tabs.SelectedItem is Work w)Open(w);}
  void CloseTab(object s,RoutedEventArgs e){if(current==null)return;speech.Stop();Remember();updating=true;var w=current.Work;sessions.Remove(w.Id);Tabs.Items.Remove(w);current=null;updating=false;if(Tabs.Items.Count>0)Open((Work)Tabs.Items[0]);else {Reading.Children.Clear();Toc.ItemsSource=null;TitleText.Text="";Details.Text="";Position.Text="";Mode.ItemsSource=null;ReaderArea.Visibility=Visibility.Collapsed;Welcome.Visibility=Visibility.Visible;UpdateResume();}ScheduleSave();}
  void Remember(){if(current is {Blocks.Length:>0} s){var b=s.Blocks[Math.Clamp(s.Visible,0,s.Blocks.Length-1)];if(s.CanAnnotate(b))state.Positions[s.Work.Id]=b.Id;state.Modes[s.Work.Id]=s.Mode;}}
- void ModeChanged(object s,SelectionChangedEventArgs e){if(!updating&&current!=null&&Mode.SelectedItem is string m){current.Mode=m;current.Start=current.Visible;Render();}}
+ void ModeChanged(object s,SelectionChangedEventArgs e){if(!updating&&current!=null&&Mode.SelectedItem is string m){current.Mode=m;current.Start=current.Visible;RefreshToc15(current);Render();}}
  void TocChanged(object s,SelectionChangedEventArgs e){if(!updating&&current!=null&&Toc.SelectedItem is Anchor a){current.Start=a.Index;Render();}}
  void PrevSection(object s,RoutedEventArgs e){if(current!=null){current.Start=Math.Max(0,current.Start-ReaderPage);Render();}}
  void NextSection(object s,RoutedEventArgs e){if(current!=null&&current.Start+ReaderPage<current.Blocks.Length){current.Start+=ReaderPage;Render();}}
@@ -121,7 +127,13 @@ public partial class MainWindow : Window
  }
  string TextFor(Block b,string mode)=>mode switch{"Πρωτότυπο"=>b.Original,"English"=>b.English,_=>b.Greek};
  TextBlock TextView(string text,bool heading=false,string language="el"){var t=new TextBlock{Text=text,TextWrapping=TextWrapping.Wrap,FontFamily=new FontFamily(state.Font),FontSize=heading?state.FontSize+3:state.FontSize,LineHeight=state.LineHeight,TextAlignment=heading?TextAlignment.Left:ReaderTypography.Align(state.Alignment),IsHyphenationEnabled=!heading&&state.Hyphenation,Language=ReaderTypography.Language(language),Margin=new Thickness(0,5,0,heading?16:10)};if(heading)t.FontWeight=FontWeights.Bold;t.SetResourceReference(TextBlock.ForegroundProperty,"ReaderInk");return t;}
- void Render(){if(current is not Session s)return;speech.Stop();rendering=true;try{s.Start=Math.Clamp(s.Start,0,Math.Max(0,s.Blocks.Length-1));s.Visible=s.Start;Reading.Children.Clear();Reading.Margin=new Thickness(state.Margin,15,state.Margin,15);var tri=s.Mode=="Τρίγλωσσο";var pair=tri||s.Mode.StartsWith("Πρωτότυπο +",StringComparison.Ordinal);if(s.Blocks.Length==0){Reading.Children.Add(TextView("Δεν υπάρχει διαθέσιμο ενσωματωμένο κείμενο."));UpdatePosition(s);return;}
+ TextBlock ReaderCell15(string value,bool heading,string language,string label)
+ {
+  bool has=ReaderLanguages.Has(value);var text=TextView(has?value:"["+label+": δεν υπάρχει κείμενο]",heading,has?language:"el");
+  if(!has)text.FontStyle=FontStyles.Italic;
+  System.Windows.Automation.AutomationProperties.SetName(text,label+" · "+(has?value:"δεν υπάρχει κείμενο"));return text;
+ }
+ void Render(){if(current is not Session s)return;speech.Stop();rendering=true;try{s.Start=Math.Clamp(s.Start,0,Math.Max(0,s.Blocks.Length-1));s.Visible=s.Start;Reading.Children.Clear();Reading.Margin=new Thickness(state.Margin,15,state.Margin,15);var tri=s.Mode=="Τρίγλωσσο";var pair=tri||s.Mode.StartsWith("Πρωτότυπο +",StringComparison.Ordinal);if(s.Blocks.Length==0||!s.Languages.Available(s.Mode)){Reading.Children.Add(TextView("Δεν υπάρχει διαθέσιμο κείμενο για ανάγνωση."));UpdatePosition(s);return;}
  if(s.Start==0){try{if(repo.Art(BookImage(s.Work,false),700) is BitmapSource c)Reading.Children.Add(new Image{Source=c,MaxHeight=420,Stretch=Stretch.Uniform,Margin=new Thickness(0,0,0,20)});}catch(Exception ex){Reading.Children.Add(TextView("Εξώφυλλο: "+ex.Message));}}
  var illustrations=Plates(s.Work).Where(p=>p.Role=="interior").ToArray();
  if(pair)
@@ -140,7 +152,23 @@ public partial class MainWindow : Window
   if(b.Kind=="art"){var illustration=new StackPanel{Tag=b.Id};try{if(repo.Art("figures/"+b.Asset,900) is BitmapSource art)illustration.Children.Add(new Image{Source=art,Stretch=Stretch.Uniform,MaxHeight=520,Margin=new Thickness(0,10,0,6)});else illustration.Children.Add(TextView("Εκκρεμεί εικόνα"));}catch(Exception){illustration.Children.Add(TextView("Η εικόνα δεν είναι διαθέσιμη."));}if(b.Caption.Length>0)illustration.Children.Add(TextView(b.Caption));System.Windows.Automation.AutomationProperties.SetName(illustration,string.IsNullOrWhiteSpace(b.Caption)?"Εικόνα βιβλίου":b.Caption);Reading.Children.Add(illustration);continue;}
   if(b.Kind=="separator"){Reading.Children.Add(new Separator{Tag=b.Id});continue;}
   bool heading=b.Kind=="heading";FrameworkElement visual;
-  if(pair){var g=new Grid();g.ColumnDefinitions.Add(new ColumnDefinition());g.ColumnDefinitions.Add(new ColumnDefinition());var a=TextView(b.Original.Length>0?b.Original:"[Δεν υπάρχει πρωτότυπο]",heading,s.Work.OriginalLanguage);var tr=s.Mode.EndsWith("EN")?b.English:b.Greek;var t=TextView(tr.Length>0?tr:"[Αμετάφραστο]",heading,s.Mode.EndsWith("EN")?"en":"el");a.Margin=new Thickness(0,5,14,10);t.Margin=new Thickness(14,5,0,10);Grid.SetColumn(t,1);g.Children.Add(a);g.Children.Add(t);if(tri){g.ColumnDefinitions.Add(new ColumnDefinition());var third=TextView(Edition.Visible(b.English),heading,"en");third.Margin=new Thickness(12,5,0,10);Grid.SetColumn(third,2);g.Children.Add(third);}visual=g;}else{var text=TextFor(b,s.Mode);visual=TextView(text.Length>0?text:"[Δεν υπάρχει κείμενο στη γλώσσα αυτή]",heading,s.Mode=="Πρωτότυπο"?s.Work.OriginalLanguage:s.Mode=="English"?"en":"el");}
+  if(pair)
+  {
+   var g=new Grid();
+   void Cell(string value,string language,string label,int column)
+   {
+    g.ColumnDefinitions.Add(new ColumnDefinition());
+    var cell=ReaderCell15(value,heading,language,label);
+    cell.Margin=new Thickness(column==0?0:10,5,column==(tri?2:1)?0:10,10);
+    Grid.SetColumn(cell,column);g.Children.Add(cell);
+   }
+   Cell(b.Original,s.Work.OriginalLanguage,"Πρωτότυπο",0);
+   bool english=s.Mode.EndsWith("EN",StringComparison.Ordinal);
+   Cell(english?b.English:b.Greek,english?"en":"el",english?"Αγγλική μετάφραση":"Νέα ελληνικά",1);
+   if(tri)Cell(b.English,"en","Αγγλική μετάφραση",2);
+   visual=g;
+  }
+  else{var text=TextFor(b,s.Mode);visual=ReaderCell15(text,heading,s.Mode=="Πρωτότυπο"?s.Work.OriginalLanguage:s.Mode=="English"?"en":"el",s.Mode);}
   bool unique=s.CanAnnotate(b);var highlight=unique?state.Highlights.LastOrDefault(n=>n.Work==s.Work.Id&&n.Block==b.Id&&n.Hash==ReaderState.Hash(b)):null;
   var wrapper=new Border{Tag=b.Id,Child=visual,Padding=new Thickness(4),CornerRadius=new CornerRadius(3)};
   System.Windows.Automation.AutomationProperties.SetName(wrapper,"Ενότητα "+b.Id+(pair?" · αντιστοίχιση ανά ενότητα":""));
@@ -583,7 +611,7 @@ public partial class MainWindow : Window
   else Speak(b.Greek,"el");
  }
  void StopSpeechClick(object s,RoutedEventArgs e){speech.Stop();Status.Text="Η εκφώνηση σταμάτησε.";}
- void SourcesClick(object s,RoutedEventArgs e){if(current is Session c)MessageBox.Show(string.Join("\n\n",new[]{c.Work.Source,c.Work.SourceLabel,c.Work.Status}.Concat(c.Work.Intro)),"Πηγές και εκδοτική κατάσταση");}
+ void SourcesClick(object s,RoutedEventArgs e){if(current is Session c){speech.Stop();ReaderEvidenceDialog15(c).ShowDialog();}}
  internal static ReadingJournalEntry[] FilterJournal15(IEnumerable<ReadingJournalEntry> entries,string query,string? workId=null)
  {
   var words=LibraryRepository.Fold(query).Split((char[]?)null,StringSplitOptions.RemoveEmptyEntries);
@@ -1042,6 +1070,15 @@ public partial class MainWindow : Window
  internal string VerifyReaderFeatures(Work w)
  {
   VerifyApp15Chrome();
+  var multilingual=w with {OriginalLanguage="fr",OriginalBlocks=999,GreekAligned=999,GreekBlocks=999,Languages=["fr","el","en"]};
+  var actual=new[]{new Block("a","paragraph","original","απόδοση"," ","","",[]),new Block("b","paragraph","","","English only","","",[]),new Block("c","art","ignored","ignored","ignored","","",[])};
+  var measured=ReaderLanguages.Measure(multilingual,actual);
+  if(measured.Rows!=2||measured.Original!=1||measured.GreekAligned!=1||measured.English!=1||measured.EnglishAligned!=0||measured.Triple!=0||measured.Available("Τρίγλωσσο")||Edition.Available(multilingual,actual,"Πρωτότυπο + EN"))throw new InvalidOperationException("Actual language alignment contract");
+  var englishOriginal=multilingual with {OriginalLanguage="en"};
+  if(ReaderLanguages.Measure(englishOriginal,actual).English!=0||Edition.Available(englishOriginal,actual,"English"))throw new InvalidOperationException("Duplicate English original contract");
+  if(Citation15(multilingual,actual[0],false)!=null||Citation15(multilingual,actual[2],true)!=null||!(Citation15(multilingual,actual[0],true)?.Contains("Αναγνωριστικό ενότητας: a")??false))throw new InvalidOperationException("Passage citation identity contract");
+  var missingCell=ReaderCell15(" ",false,"fr","Πρωτότυπο");
+  if(missingCell.FontStyle!=FontStyles.Italic||!missingCell.Text.Contains("δεν υπάρχει κείμενο"))throw new InvalidOperationException("Missing language cell contract");
   var emptyArt=ArtworkPreview15("","Απουσία εικόνας");
   var unsafeArt=ArtworkPreview15("../outside.png","Μη ασφαλής εικόνα");
   if(((StackPanel)emptyArt.Child).Children.OfType<Image>().Any()||((StackPanel)unsafeArt.Child).Children.OfType<Image>().Any())throw new InvalidOperationException("Artwork fallback contract");
@@ -1140,7 +1177,16 @@ public partial class MainWindow : Window
   foreach(var name in new[]{"Ιβουάρ","Σκοτεινό"}){state.Theme=name;ApplyTheme();var dialog=WorkDetailsDialog15(sample);dialog.Show();try{Save("edition-"+name,(FrameworkElement)dialog.Content);dialog.Width=440;dialog.Height=540;Save("edition-compact-"+name,(FrameworkElement)dialog.Content);}finally{dialog.Close();}}
   state.Theme="Ιβουάρ";ApplyTheme();Filters.IsExpanded=true;ListMode.IsChecked=true;RefreshLibrary();Save("filters-list");
   ListMode.IsChecked=false;Filters.IsExpanded=false;RefreshLibrary();Width=1000;Height=650;Save("08-narrow");Width=1450;Height=900;
-  CloseTab(this,new RoutedEventArgs());Save("09-resume");saveTimer.Stop();debounce.Stop();
+  if(current is Session active){var dialog=ReaderEvidenceDialog15(active);dialog.Show();try{Save("reader-evidence",(FrameworkElement)dialog.Content);}finally{dialog.Close();}}
+  CloseTab(this,new RoutedEventArgs());Save("09-resume");
+  if(repo.Works.FirstOrDefault(w=>w.Id=="ci/triple") is Work tripleWork)
+  {
+   Open(tripleWork,1);Mode.SelectedItem="Τρίγλωσσο";state.Theme="Ιβουάρ";ApplyTheme();Save("reader-triple-light");
+   state.Theme="Σκοτεινό";ApplyTheme();Save("reader-triple-dark");
+   focus=true;LibraryPanel.Visibility=Visibility.Collapsed;Width=1000;Height=650;UpdateLayout15(Width);Save("reader-triple-compact");
+   focus=false;LibraryPanel.Visibility=Visibility.Visible;Width=1450;Height=900;UpdateLayout15(Width);CloseTab(this,new RoutedEventArgs());
+  }
+  saveTimer.Stop();debounce.Stop();
  }
  internal void VerifyClosedSession(){if(current!=null||Tabs.Items.Count!=0)throw new InvalidOperationException("Closed session unexpectedly reopened");}
  internal void VerifyPerformance(string directory,double firstLayoutMs)

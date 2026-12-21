@@ -192,7 +192,7 @@ internal static class Smoke
   var merged=mergeTarget.MergeSnapshot(mergePath);
   Check(merged.Added==1&&merged.Conflicts==2&&mergeTarget.Notes.Count==3&&mergeTarget.Notes[0].Text=="old"&&mergeTarget.Highlights[0].Color=="Gold","Indexed annotation merge preserves ambiguous and current values");
   var path=Path.Combine(dir,"reader.json");var window=new MainWindow(repo,path);window.Show();
-  try{return window.VerifyReaderFeatures(Paired(repo).Work)+";boundedReaderProfile=True";}finally{window.Close();}
+  try{var receipt=window.VerifyReaderFeatures(Paired(repo).Work);if(IsFixture(repo)){var triple=repo.Works.Single(w=>w.Id=="ci/triple");window.VerifyMultilingualReader15(triple);receipt+=";TripleFixture=True";}return receipt+";boundedReaderProfile=True";}finally{window.Close();}
  });
 
  // Visual review helper, not an acceptance test: renders the library and the reader in every theme.

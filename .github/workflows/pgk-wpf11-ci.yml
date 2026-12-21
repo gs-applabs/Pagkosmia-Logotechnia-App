@@ -138,6 +138,8 @@ jobs:
           if ($coverage.Count -ne 4 -or @($coverage | Where-Object Length -lt 1000).Count -ne 0) { throw 'Missing coverage screenshots' }
           $edition = @(Get-ChildItem $output -Filter 'edition-*.png')
           if ($edition.Count -ne 4 -or @($edition | Where-Object Length -lt 1000).Count -ne 0) { throw 'Missing edition screenshots' }
+          $reader = @(Get-ChildItem $output -Filter 'reader-*.png')
+          if ($reader.Count -ne 4 -or @($reader | Where-Object Length -lt 1000).Count -ne 0) { throw 'Missing multilingual reader screenshots' }
           'Synthetic CI fixture only; not production visual acceptance.' | Set-Content (Join-Path $output 'SCOPE.txt')
       - uses: actions/upload-artifact@v4
         if: always()
