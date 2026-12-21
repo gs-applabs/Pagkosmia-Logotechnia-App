@@ -133,7 +133,11 @@ jobs:
           $p = Start-Process $exe.FullName -ArgumentList @('--screenshots', ('"' + $output + '"')) -PassThru
           $null = $p.Handle
           if (!$p.WaitForExit(300000)) { Stop-Process -Id $p.Id -Force; throw 'PGK screenshot timeout' }
-          if ($p.ExitCode -ne 0) { throw 'PGK screenshot capture failed' }
+          if ($p.ExitCode -ne 0) {
+            $diagnostic = Join-Path $output 'capture-error.txt'
+            if (Test-Path $diagnostic) { Get-Content $diagnostic | Write-Host }
+            throw 'PGK screenshot capture failed'
+          }
           $coverage = @(Get-ChildItem $output -Filter 'coverage-*.png')
           if ($coverage.Count -ne 4 -or @($coverage | Where-Object Length -lt 1000).Count -ne 0) { throw 'Missing coverage screenshots' }
           $edition = @(Get-ChildItem $output -Filter 'edition-*.png')

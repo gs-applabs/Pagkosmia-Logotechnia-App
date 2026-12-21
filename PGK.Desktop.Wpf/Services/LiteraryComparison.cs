@@ -75,6 +75,47 @@ internal static class LiteraryComparison
    &&passage.Offset>=0&&passage.Length>0&&passage.Length<=MaximumExcerpt&&passage.Offset<=text.Length-passage.Length
    &&text.Substring(passage.Offset,passage.Length)==passage.Quote;
  }
+ internal sealed record Saved(Passage Left,Passage Right,string Annotation);
+ internal static Saved ReadSaved(string path)
+ {
+  const int maximum=256*1024;
+  using var input=new FileStream(path,FileMode.Open,FileAccess.Read,FileShare.Read);
+  if(input.Length>maximum)throw new InvalidDataException("Το αρχείο σύγκρισης υπερβαίνει τα 256 KiB.");
+  using var output=new MemoryStream();
+  var buffer=new byte[4096];int read;
+  while((read=input.Read(buffer,0,buffer.Length))>0)
+  {if(output.Length+read>maximum)throw new InvalidDataException("Υπερβολικά μεγάλο αρχείο σύγκρισης.");output.Write(buffer,0,read);}
+  var bytes=output.ToArray();int bom=bytes.AsSpan().StartsWith(new byte[]{0xEF,0xBB,0xBF})?3:0;
+  using var doc=JsonDocument.Parse(new UTF8Encoding(false,true).GetString(bytes,bom,bytes.Length-bom),new JsonDocumentOptions{MaxDepth=12});
+  void Unique(JsonElement element)
+  {
+   if(element.ValueKind==JsonValueKind.Object)
+   {
+    var names=new HashSet<string>(StringComparer.Ordinal);
+    foreach(var property in element.EnumerateObject()){if(!names.Add(property.Name))throw new InvalidDataException("Διπλό πεδίο στο αρχείο σύγκρισης.");Unique(property.Value);}
+   }
+   else if(element.ValueKind==JsonValueKind.Array)foreach(var value in element.EnumerateArray())Unique(value);
+  }
+  Unique(doc.RootElement);
+  if(doc.RootElement.ValueKind!=JsonValueKind.Object||doc.RootElement.GetProperty("schema").GetString()!="pgk-local-comparison-v1")
+   throw new InvalidDataException("Μη αναγνωρισμένο αρχείο σύγκρισης.");
+  Passage Item(string key)
+  {
+   var item=doc.RootElement.GetProperty(key);
+   var p=item.GetProperty("passage").Deserialize<Passage>()??throw new InvalidDataException("Λείπει αναφορά χωρίου.");
+   bool Digest(string? value)=>value is {Length:64}&&value.All(Uri.IsHexDigit);
+   if(!ReaderLanguages.Has(p.WorkId)||p.WorkId.Length>1024||!ReaderLanguages.Has(p.BlockId)||p.BlockId.Length>1024||
+      item.GetProperty("workId").GetString()!=p.WorkId||!Languages.Contains(p.Language)||
+      !Digest(p.BlockSha256)||!Digest(p.TextSha256)||p.Quote==null||p.Length!=p.Quote.Length||
+      p.Length<=0||p.Length>MaximumExcerpt||p.Offset<0||p.TextLength<p.Length||p.Offset>p.TextLength-p.Length)
+    throw new InvalidDataException("Μη έγκυρη αναφορά χωρίου.");
+   return p;
+  }
+  var left=Item("left");var right=Item("right");
+  string annotation=doc.RootElement.GetProperty("personalAnnotation").GetString()??throw new InvalidDataException("Λείπει το σχόλιο.");
+  if(left.WorkId==right.WorkId||annotation.Length>MaximumAnnotation)throw new InvalidDataException("Μη έγκυρη σύγκριση.");
+  return new(left,right,annotation);
+ }
  internal static void SaveNew(string destination,Work left,Passage a,Work right,Passage b,string annotation)
  {
   if(left.Id==right.Id||left.Id!=a.WorkId||right.Id!=b.WorkId||annotation.Length>MaximumAnnotation)

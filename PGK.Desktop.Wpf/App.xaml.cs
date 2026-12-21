@@ -101,6 +101,6 @@ public partial class App : Application
     MainWindow = new MainWindow(library); MainWindow.Show();
    }finally{splash?.Close();}
    ShutdownMode=ShutdownMode.OnMainWindowClose;
-  } catch(Exception ex) { if(e.Args.Contains("--screenshots")||e.Args.Contains("--verify-corpus")||e.Args.Contains("--verify-exports")||e.Args.Contains("--verify-state")||e.Args.Contains("--verify-reader")||e.Args.Contains("--verify-performance")) { Console.Error.WriteLine(ex); Shutdown(1); } else { MessageBox.Show(ex.Message,"Παγκόσμια Λογοτεχνία"); Shutdown(1); } }
+  } catch(Exception ex) { if(e.Args.Contains("--screenshots")||e.Args.Contains("--verify-corpus")||e.Args.Contains("--verify-exports")||e.Args.Contains("--verify-state")||e.Args.Contains("--verify-reader")||e.Args.Contains("--verify-performance")) { Console.Error.WriteLine(ex); if(e.Args.Length==2&&e.Args[0]=="--screenshots"){try{Directory.CreateDirectory(e.Args[1]);File.WriteAllText(Path.Combine(e.Args[1],"capture-error.txt"),ex.ToString());}catch(IOException){}catch(UnauthorizedAccessException){}} Shutdown(1); } else { MessageBox.Show(ex.Message,"Παγκόσμια Λογοτεχνία"); Shutdown(1); } }
  }
 }
