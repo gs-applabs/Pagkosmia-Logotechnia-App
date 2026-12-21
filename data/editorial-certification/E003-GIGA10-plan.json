@@ -718,7 +718,7 @@
       "recordedSteps": null,
       "logs": "404 BlobNotFound"
     },
-    "blocker": "S185–S223 candidates registered in AutoSync. Fantine Books III–VIII and Cosette Books I–VII stored prose reviewed; Cosette VIII chapters I–V reviewed. Fantine I–II remain. Full registry replay and installed corpus remain unverified; 47 Barre conflicts, remaining prose, external collation, artwork and rights gates open. AutoSync v2 Windows deployment unverified.",
+    "blocker": "S185–S224 candidates registered in AutoSync. Fantine Books III–VIII and Cosette Books I–VIII stored prose reviewed. Fantine I–II outstanding before Marius. Full registry replay and installed corpus remain unverified; 47 Barre conflicts, remaining prose, external collation, artwork and rights gates open. AutoSync v2 Windows deployment unverified.",
     "publicMainReconciliation": {
       "asOf": "2026-12-15",
       "sourceCommit": "c52f99a9d4bba4966a64e124aab96869c2e588ce",
@@ -11411,14 +11411,23 @@
               "chapters": 2,
               "rows": 177,
               "qualification": "Cosette Book VIII chapters IV–V stored prose review; no external certification."
+            },
+            {
+              "path": "data/editorial-certification/S224-cosette-cemeteries-chapters-06-09-audit.json",
+              "blob": "5b51871f54cff953b0445759e5811ae9d45af739",
+              "work": "hugo/miserables-2.json",
+              "book": 8,
+              "chapters": 4,
+              "rows": 276,
+              "qualification": "Cosette Book VIII chapters VI–IX stored prose review; completes stored prose review of Cosette Books I–VIII, not external certification."
             }
           ],
-          "chapters": 116,
-          "rows": 3991,
-          "changed": 3820,
-          "greekWordsInReviewedRows": 155565,
+          "chapters": 120,
+          "rows": 4267,
+          "changed": 4088,
+          "greekWordsInReviewedRows": 161888,
           "qualification": "Stored chapter scope only; historical external witness claims provisional, no final certification.",
-          "next": "Cosette Book VIII chapter VI, prose beginning 02236; Fantine Books I–II still require separate review."
+          "next": "Fantine Books I–II outstanding review; then Marius Book I"
         }
       },
       "correctedPriorPass": {
@@ -11460,18 +11469,18 @@
       "autoSync": {
         "status": "user-reports-installed-data-channel-published",
         "manifest": "data/corpus-sync/manifest.json",
-        "manifestBlob": "cf9eb2bb7e7b507ea81076cba449a6b471c3a66d",
+        "manifestBlob": "579cb071fa25bc90f8bc2c73215b79eceaa9e898",
         "protocol": "docs/PGK-CORPUS-AUTOSYNC.md",
         "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
         "seedLibraryId": "libfile_ec84150b6e088191b7f1fe030b0efa9c",
         "libraryFolder": "/GS-App-Labs/PGK/Corpus",
-        "packageRows": 4231,
+        "packageRows": 4499,
         "localTestsPassed": 6,
         "windowsTaskVerified": false,
         "productionIntegrated": false,
         "mandatoryRule": "Every subsequent pass append exact hash-bound data package to registry in same commit; no user manual transfer per session.",
-        "packageCount": 41,
-        "lastPackage": "S223-cosette-cemeteries-chapters-04-05",
+        "packageCount": 42,
+        "lastPackage": "S224-cosette-cemeteries-chapters-06-09",
         "lastRegistryRepair": {
           "superseded": "S193-fantine-book-07-chapter-09",
           "replacement": "S193R-fantine-book-07-chapter-09",
@@ -11486,19 +11495,19 @@
           "requiresOneTimeLocalUpdate": true
         },
         "overlapIndex": "data/corpus-sync/overlap-index.json",
-        "overlapIndexBlob": "39caf0e32645fa8194c9421969cffd38d144a959",
+        "overlapIndexBlob": "61d7a4aee27e3abb7d7d79ffa3120d9de55c7162",
         "reviewBuilder": "tools/pgk-autosync/pgk_build_review.py",
         "reviewBuilderBlob": "f737f38d394a2915ae6745edbdc982d364801c75"
       }
     },
     "latestOfflinePass": {
-      "path": "data/editorial-certification/S223-cosette-cemeteries-chapters-04-05-audit.json",
-      "blob": "7dda1aaec00a1eb7c037af2f17f8287344b8cee7",
-      "pass": "S223",
-      "reviewedRows": 177,
-      "changedRows": 156,
-      "greekWordsInReviewedRows": 3871,
-      "chapterRangesReviewed": 2,
+      "path": "data/editorial-certification/S224-cosette-cemeteries-chapters-06-09-audit.json",
+      "blob": "5b51871f54cff953b0445759e5811ae9d45af739",
+      "pass": "S224",
+      "reviewedRows": 276,
+      "changedRows": 268,
+      "greekWordsInReviewedRows": 6323,
+      "chapterRangesReviewed": 4,
       "canonicalCredit": 0,
       "productionIntegrated": false
     }
