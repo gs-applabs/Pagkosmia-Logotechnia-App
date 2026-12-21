@@ -39,7 +39,7 @@ public partial class MainWindow
   var identity=Label("Επιλέξτε σημείωση",16);identity.FontWeight=FontWeights.SemiBold;heading.Children.Add(identity);
   var evidence=Label("");heading.Children.Add(evidence);
   var hash=Label("",11);heading.Children.Add(hash);
-  var text=new TextBox{IsReadOnly=true,TextWrapping=TextWrapping.Wrap,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled};AutomationProperties.SetName(text,"Κείμενο επιλεγμένης προσωπικής σημείωσης");detail.Children.Add(text);
+  var text=new TextBox{IsReadOnly=true,TextWrapping=TextWrapping.Wrap,VerticalContentAlignment=VerticalAlignment.Top,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled};AutomationProperties.SetName(text,"Κείμενο επιλεγμένης προσωπικής σημείωσης");detail.Children.Add(text);
   var dlg=new Window{Owner=this,Title="Διαχείριση προσωπικών σημειώσεων",Width=920,Height=640,MinWidth=560,MinHeight=420,WindowStartupLocation=WindowStartupLocation.CenterOwner,Content=root};
   dlg.SetResourceReference(BackgroundProperty,"Shell");dlg.SetResourceReference(ForegroundProperty,"Ink");
   var findings=new Dictionary<AnnotationEvidence.Reference,AnnotationEvidence.Finding>();CancellationTokenSource? active=null;bool closed=false;

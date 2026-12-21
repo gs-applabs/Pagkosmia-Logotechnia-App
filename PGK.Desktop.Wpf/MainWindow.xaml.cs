@@ -680,6 +680,7 @@ public partial class MainWindow : Window
   var dlg=new Window{Owner=this,Title="Χρονολόγιο εκδόσεων",Width=940,Height=720,MinWidth=520,MinHeight=480,WindowStartupLocation=WindowStartupLocation.CenterOwner};
   dlg.SetResourceReference(BackgroundProperty,"Shell");dlg.SetResourceReference(ForegroundProperty,"Ink");
   var root=new DockPanel();var top=new StackPanel();DockPanel.SetDock(top,Dock.Top);root.Children.Add(top);
+  var timelineTitle=Themed(new TextBlock{Text="Χρονολόγιο εκδόσεων",FontFamily=new FontFamily("Georgia"),FontSize=23,FontWeight=FontWeights.SemiBold,Margin=new Thickness(0,0,0,6)},TextBlock.ForegroundProperty,"Ink");top.Children.Add(timelineTitle);
   top.Children.Add(new TextBlock{Text="Έτη έκδοσης όπως δηλώνονται στον κατάλογο, όχι χρονολογία πλοκής. Η πηγή έργου δεν πιστοποιεί αυτομάτως το έτος έκδοσης.",TextWrapping=TextWrapping.Wrap});
   var filter=new TextBox{MaxLength=120,Margin=new Thickness(0,8,0,8)};System.Windows.Automation.AutomationProperties.SetName(filter,"Αναζήτηση τίτλου, συγγραφέα, σειράς ή έτους");top.Children.Add(filter);
   var facets=new WrapPanel{Margin=new Thickness(0,0,0,6)};top.Children.Add(facets);
@@ -697,7 +698,7 @@ public partial class MainWindow : Window
   var count=new TextBlock{Margin=new Thickness(0,0,0,8),TextWrapping=TextWrapping.Wrap};top.Children.Add(count);
   System.Windows.Automation.AutomationProperties.SetLiveSetting(count,System.Windows.Automation.AutomationLiveSetting.Polite);
   var histogram=new WrapPanel{Margin=new Thickness(0,4,0,4)};
-  var distribution=new Expander{Header="Κατανομή κατά δεκαετία — επιλογή για φιλτράρισμα",IsExpanded=true,Content=new ScrollViewer{Content=histogram,MaxHeight=125,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled}};
+  var distribution=new Expander{Header="Κατανομή γνωστών ετών — επιλογή δεκαετίας για φιλτράρισμα",IsExpanded=true,Content=new ScrollViewer{Content=histogram,MaxHeight=125,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled}};
   System.Windows.Automation.AutomationProperties.SetName(distribution,"Κατανομή δηλωμένων ετών έκδοσης");top.Children.Add(distribution);
   var resetYears=new Button{Content="Όλα τα έτη",HorizontalAlignment=HorizontalAlignment.Right};resetYears.Click+=(_,_)=>yearMode.SelectedIndex=0;top.Children.Add(resetYears);
   var bottom=new StackPanel{Margin=new Thickness(0,8,0,0)};DockPanel.SetDock(bottom,Dock.Bottom);root.Children.Add(bottom);
@@ -728,12 +729,12 @@ public partial class MainWindow : Window
    var eligible=rows.Where(r=>(key==null||AuthorGroup15(r.Work.Author??"")==key)&&
     words.All(q=>LibraryRepository.Fold(r.Caption+" "+AuthorSearch15(r.Work.Author??"")+" "+r.Work.Series+" "+r.Work.OriginalTitle).Contains(q,StringComparison.Ordinal))).ToArray();
    var shown=eligible.Where(r=>yearMode.SelectedIndex switch{1=>ValidPublicationYear15(r.Work.Year),2=>!ValidPublicationYear15(r.Work.Year),3=>ValidPublicationYear15(r.Work.Year)&&r.Work.Year>=lo&&r.Work.Year<=hi,_=>true}).ToArray();
-   histogram.Children.Clear();var groups=PublicationBuckets15(eligible.Select(r=>r.Work));int maximum=Math.Max(1,groups.Select(g=>g.Count).DefaultIfEmpty(0).Max());
+   histogram.Children.Clear();var groups=PublicationBuckets15(eligible.Select(r=>r.Work));int maximum=Math.Max(1,groups.Where(g=>g.From.HasValue).Select(g=>g.Count).DefaultIfEmpty(0).Max());
    foreach(var bucket in groups)
    {
     var content=new StackPanel{Width=102};content.Children.Add(Themed(new TextBlock{Text=bucket.Label,TextAlignment=TextAlignment.Center,TextWrapping=TextWrapping.Wrap,FontSize=11},TextBlock.ForegroundProperty,"Ink"));
     var track=Themed(new Border{Height=7,CornerRadius=new CornerRadius(3),Margin=new Thickness(0,4,0,4)},Border.BackgroundProperty,"Stroke");
-    track.Child=Themed(new Border{Width=102.0*bucket.Count/maximum,HorizontalAlignment=HorizontalAlignment.Left,CornerRadius=new CornerRadius(3)},Border.BackgroundProperty,"Accent");content.Children.Add(track);
+    if(bucket.From.HasValue)track.Child=Themed(new Border{Width=102.0*bucket.Count/maximum,HorizontalAlignment=HorizontalAlignment.Left,CornerRadius=new CornerRadius(3)},Border.BackgroundProperty,"Accent");else track.ToolTip="Δεν συγκρίνεται με τις χρονολογημένες εγγραφές.";content.Children.Add(track);
     content.Children.Add(Themed(new TextBlock{Text=bucket.Count.ToString("N0"),TextAlignment=TextAlignment.Center,FontWeight=FontWeights.SemiBold},TextBlock.ForegroundProperty,"Ink"));
     var button=new Button{Content=content,Margin=new Thickness(2),ToolTip=bucket.Label+" · "+bucket.Count+" εγγραφές καταλόγου"};
     System.Windows.Automation.AutomationProperties.SetName(button,bucket.Label+" · "+bucket.Count+" εγγραφές");
@@ -1232,6 +1233,11 @@ public partial class MainWindow : Window
   {
    foreach(var name in new[]{"Ιβουάρ","Σκοτεινό"}){state.Theme=name;ApplyTheme();var comparison=ComparisonDialog15(true);comparison.Show();try{Save("comparison-"+name,(FrameworkElement)comparison.Content);}finally{comparison.Close();}var timeline=PublicationTimelineDialog15();timeline.Show();try{Save("timeline-"+name,(FrameworkElement)timeline.Content);}finally{timeline.Close();}
     var previous=state.Notes;try{var book=repo.Works.Single(w=>w.Id=="cases/blue");var paragraph=repo.Read(book).First(b=>b.Kind=="paragraph");state.Notes=[new(book.Id,paragraph.Id,ReaderState.Hash(paragraph),"Συνθετικό σχόλιο CI — δοκιμή προσωπικών σημειώσεων."),new(book.Id,"missing-fixture","old","Συνθετική αναφορά που χρειάζεται έλεγχο.")];var notes=NotesDialog15();notes.Show();try{Save("notes-"+name,(FrameworkElement)notes.Content);}finally{notes.Close();}}finally{state.Notes=previous;}}
+  }
+  if(repo.Works.FirstOrDefault(w=>w.Id=="cases/blue") is Work fixtureBook&&repo.Works.Any(w=>w.Id=="ci/triple"))
+  {
+   state.Theme="Ιβουάρ";ApplyTheme();var paired=new Edition(fixtureBook,repo.Read(fixtureBook),"Πρωτότυπο + ΝΕ",ReaderTypography.From(state));
+   var physical=new A5Preview(this,repo,paired);physical.Show();try{physical.CaptureSpread15(0);Save("a5-cover",(FrameworkElement)physical.Content);physical.CaptureSpread15(3);Save("a5-spread",(FrameworkElement)physical.Content);}finally{physical.Close();}
   }
   saveTimer.Stop();debounce.Stop();
  }
