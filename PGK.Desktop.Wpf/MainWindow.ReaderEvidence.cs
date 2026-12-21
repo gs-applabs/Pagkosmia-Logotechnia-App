@@ -23,7 +23,7 @@ public partial class MainWindow
  }
  private Window ReaderEvidenceDialog15(Session session)
  {
-  var root=new DockPanel();
+  var root=Themed(new DockPanel(),Panel.BackgroundProperty,"Shell");
   var actions=new WrapPanel{Margin=new Thickness(12,6,12,10),HorizontalAlignment=HorizontalAlignment.Right};
   DockPanel.SetDock(actions,Dock.Bottom);root.Children.Add(actions);
   var panel=new StackPanel{Margin=new Thickness(18)};

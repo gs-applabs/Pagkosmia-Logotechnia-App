@@ -101,13 +101,14 @@ internal sealed class InstalledCoverage
     {
         var root=new StackPanel{Margin=new Thickness(0,10,0,8)};
         root.Children.Add(Theme(new TextBlock{Text=caption,FontSize=14,FontWeight=FontWeights.SemiBold,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,0,0,8)},TextBlock.ForegroundProperty,"Ink"));
-        var wrap=new WrapPanel();root.Children.Add(wrap);
+        var wrap=new System.Windows.Controls.Primitives.UniformGrid{Columns=1};root.Children.Add(wrap);
+        root.SizeChanged+=(_,e)=>{int columns=ColumnsForWidth(e.NewSize.Width);if(wrap.Columns!=columns)wrap.Columns=columns;};
         AutomationProperties.SetName(wrap,caption);
         foreach(var metric in metrics)
         {
             var card=Theme(Theme(new Border{CornerRadius=new CornerRadius(8),BorderThickness=new Thickness(1),Padding=new Thickness(7,5,7,5),Margin=new Thickness(0,0,7,5)},Border.BackgroundProperty,"Paper"),Border.BorderBrushProperty,"Stroke");
             AutomationProperties.SetName(card,metric.Accessible);AutomationProperties.SetHelpText(card,metric.Known?"Ποσοστό δομικής κάλυψης":"Άγνωστο ή ασυνεπές σύνολο· δεν υπολογίζεται ποσοστό");card.ToolTip=metric.Accessible;
-            var row=new StackPanel{Orientation=Orientation.Horizontal};card.Child=row;
+            var row=new Grid();row.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(62)});row.ColumnDefinitions.Add(new ColumnDefinition());card.Child=row;
             var canvas=new Grid{Width=48,Height=48};
             var track=new System.Windows.Shapes.Ellipse{Margin=new Thickness(1.5),StrokeThickness=3};
             if(!metric.Known)track.StrokeDashArray=new DoubleCollection{2,2};
@@ -117,14 +118,15 @@ internal sealed class InstalledCoverage
             Canvas.SetLeft(ring,0);Canvas.SetTop(ring,0);
             layer.Children.Add(Theme(ring,System.Windows.Shapes.Shape.StrokeProperty,"Accent"));canvas.Children.Add(layer);
             canvas.Children.Add(Theme(new TextBlock{Text=metric.Percent,FontSize=9.5,FontWeight=FontWeights.SemiBold,HorizontalAlignment=HorizontalAlignment.Center,VerticalAlignment=VerticalAlignment.Center},TextBlock.ForegroundProperty,"Ink"));
-            row.Children.Add(new Viewbox{Width=58,Height=58,Child=canvas,Margin=new Thickness(0,0,10,0),IsHitTestVisible=false});
-            var labels=new StackPanel{VerticalAlignment=VerticalAlignment.Center,MaxWidth=152};row.Children.Add(labels);
+            row.Children.Add(new Viewbox{Width=54,Height=54,Child=canvas,Margin=new Thickness(0,0,8,0),IsHitTestVisible=false});
+            var labels=new StackPanel{VerticalAlignment=VerticalAlignment.Center};Grid.SetColumn(labels,1);row.Children.Add(labels);
             labels.Children.Add(Theme(new TextBlock{Text=metric.Label,TextWrapping=TextWrapping.Wrap,FontSize=12,FontWeight=FontWeights.SemiBold},TextBlock.ForegroundProperty,"Ink"));
             labels.Children.Add(Theme(new TextBlock{Text=metric.Counts,FontSize=11,TextWrapping=TextWrapping.Wrap},TextBlock.ForegroundProperty,"Ink"));
             wrap.Children.Add(card);
         }
         return root;
     }
+    internal static int ColumnsForWidth(double width)=>!double.IsFinite(width)||width<174?1:Math.Clamp((int)(width/174),1,4);
     private static Geometry Ring(double ratio)
     {
         if(ratio<=0)return Geometry.Empty;

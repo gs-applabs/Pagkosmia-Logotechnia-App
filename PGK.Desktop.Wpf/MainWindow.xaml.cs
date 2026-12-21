@@ -419,7 +419,7 @@ public partial class MainWindow : Window
   var author=new Button();Views.App15IconMotion.SetButtonCaption(author,"Όλα τα έργα του συγγραφέα","Authors","M12,12 A4,4 0 1 0 12,4 A4,4 0 1 0 12,12 M4,21 V19 Q4,14 12,14 Q20,14 20,19 V21","Accent");author.Click+=(_,_)=>{dialog.Close();AuthorProfile15(w.Author);};actions.Children.Add(author);
   if(!string.IsNullOrWhiteSpace(w.Series)){var series=new Button();Views.App15IconMotion.SetButtonCaption(series,"Έργα της σειράς","Collection","M4,5 H8 V20 H4 Z M10,5 H14 V20 H10 Z M16,5 L20,4 L23,19 L19,20 Z","Accent");series.Click+=(_,_)=>{dialog.Close();FilterSeries15(w.Series);};actions.Children.Add(series);}
   var close=new Button{Content="Κλείσιμο",IsCancel=true,MinWidth=90};close.Click+=(_,_)=>dialog.Close();actions.Children.Add(close);actions.Margin=new Thickness(12,6,12,10);
-  var layout=new DockPanel();DockPanel.SetDock(actions,Dock.Bottom);layout.Children.Add(actions);layout.Children.Add(new ScrollViewer{Content=panel,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled});dialog.Content=layout;
+  var layout=Themed(new DockPanel(),Panel.BackgroundProperty,"Shell");DockPanel.SetDock(actions,Dock.Bottom);layout.Children.Add(actions);layout.Children.Add(new ScrollViewer{Content=panel,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled});dialog.Content=layout;
   return dialog;
  }
  void FilterSeries15(string name)
@@ -481,7 +481,7 @@ public partial class MainWindow : Window
   }
   else content.Children.Add(Line("Επιλέξτε ένα έργο στη βιβλιοθήκη για αναλυτική καταμέτρηση του αρχείου και του συγγραφέα.",13,"Muted"));
   var close=new Button{Content="Κλείσιμο",IsCancel=true,IsDefault=true,HorizontalAlignment=HorizontalAlignment.Right,Margin=new Thickness(12,6,12,10),MinWidth=100};
-  var layout=new DockPanel();DockPanel.SetDock(close,Dock.Bottom);layout.Children.Add(close);
+  var layout=Themed(new DockPanel(),Panel.BackgroundProperty,"Shell");DockPanel.SetDock(close,Dock.Bottom);layout.Children.Add(close);
   layout.Children.Add(new ScrollViewer{Content=content,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled});
   var dialog=new Window{Owner=this,Title="Κάλυψη εγκατεστημένων έργων",Width=720,Height=560,MinWidth=420,MinHeight=300,MaxWidth=SystemParameters.WorkArea.Width,MaxHeight=SystemParameters.WorkArea.Height,WindowStartupLocation=WindowStartupLocation.CenterOwner,Content=layout};
   dialog.SetResourceReference(BackgroundProperty,"Shell");dialog.SetResourceReference(ForegroundProperty,"Ink");close.Click+=(_,_)=>dialog.Close();return dialog;
@@ -1085,6 +1085,7 @@ public partial class MainWindow : Window
   var unsafeArt=ArtworkPreview15("../outside.png","Μη ασφαλής εικόνα");
   if(((StackPanel)emptyArt.Child).Children.OfType<Image>().Any()||((StackPanel)unsafeArt.Child).Children.OfType<Image>().Any())throw new InvalidOperationException("Artwork fallback contract");
   if(System.Windows.Automation.AutomationProperties.GetName(emptyArt).Length==0||System.Windows.Automation.AutomationProperties.GetName(unsafeArt).Length==0)throw new InvalidOperationException("Artwork accessibility contract");
+  if(Views.InstalledCoverage.ColumnsForWidth(320)!=1||Views.InstalledCoverage.ColumnsForWidth(360)!=2||Views.InstalledCoverage.ColumnsForWidth(700)!=4)throw new InvalidOperationException("Responsive coverage column contract");
   var coverageBlock=new Block("coverage-1","paragraph","source","απόδοση","","","",[]);
   var greekOnlyBlock=new Block("coverage-2","paragraph","","ελληνικό","","","",[]);
   var coverageWork=w with {OriginalBlocks=1,GreekAligned=1};
