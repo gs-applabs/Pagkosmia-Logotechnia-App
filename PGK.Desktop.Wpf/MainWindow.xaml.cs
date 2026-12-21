@@ -973,7 +973,7 @@ public partial class MainWindow : Window
   Add("Έλεγχος προσωπικών αναφορών…",ShowAnnotationAudit15);
   Add("Ιστορικό ανάγνωσης",()=>ShowHits(state.History.Select(UniqueWork15).OfType<Work>().Select(w=>new Hit(w,PositionFor(w),w.Author))));
   Add("Σελιδοδείκτες",()=>ShowHits(state.Bookmarks.Select(x=>{int i=x.IndexOf('|');return i<0?null:ResolveHit(x[..i],x[(i+1)..]);}).OfType<Hit>()));
-  Add("Σημειώσεις",()=>ShowHits(state.Notes.Select(n=>ResolveHit(n.Work,n.Block,n.Text,n.Hash)).OfType<Hit>()));
+  Add("Σημειώσεις",NotesManager15);
   Add("Επισημάνσεις",()=>ShowHits(state.Highlights.Select(n=>ResolveHit(n.Work,n.Block,n.Color,n.Hash)).OfType<Hit>()));
   Add("Νέα συλλογή",()=>{var name=Prompt("Όνομα νέας συλλογής","");if(name==null)return;if(state.CreateCollection(name))Saved("Δημιουργήθηκε συλλογή.");else Status.Text="Χρειάζεται μοναδικό όνομα 1–80 χαρακτήρων.";});
   Add("Προσθήκη σε συλλογή",()=>{
@@ -1017,23 +1017,9 @@ public partial class MainWindow : Window
   try
   {
    var result=await Task.Run(()=>{
-    var local=repo.Fork();var works=local.Works.GroupBy(w=>w.Id).Where(g=>g.Count()==1).ToDictionary(g=>g.Key,g=>g.Single(),StringComparer.Ordinal);
-    var rows=new List<string>();int checkedCount=0,issues=0;
-    foreach(var group in refs.GroupBy(r=>r.Work))
-    {
-     cts.Token.ThrowIfCancellationRequested();
-     Dictionary<string,Block>? blocks=null;string? reason=null;
-     if(!works.TryGetValue(group.Key,out var work))reason="Λείπει ή είναι διπλό το έργο";
-     else try{blocks=local.Read(work).GroupBy(b=>b.Id).Where(g=>g.Count()==1).ToDictionary(g=>g.Key,g=>g.Single(),StringComparer.Ordinal);}
-     catch(Exception ex) when(ex is IOException or System.Text.Json.JsonException or UnauthorizedAccessException or InvalidOperationException){reason="Το έργο δεν διαβάστηκε";}
-     foreach(var r in group)
-     {
-      cts.Token.ThrowIfCancellationRequested();checkedCount++;string? issue=reason;
-      if(issue==null){if(!blocks!.TryGetValue(r.Block??"",out var b))issue="Λείπει ή είναι διπλό το αναγνωριστικό";else if(r.Hash!=null&&r.Hash!=ReaderState.Hash(b))issue="Το κείμενο έχει αλλάξει";}
-      if(issue!=null){issues++;if(rows.Count<500)rows.Add($"{r.Kind} · {r.Work} / {r.Block} — {issue}");}
-     }
-    }
-    return (Rows:rows,Checked:checkedCount,Issues:issues);
+    var findings=AnnotationEvidence.Check(repo.Fork(),refs.Select(r=>new AnnotationEvidence.Reference(r.Work,r.Block,r.Hash,r.Kind)),cts.Token);
+    var issues=findings.Where(f=>f.IsIssue).ToArray();
+    return (Rows:issues.Take(500).Select(f=>$"{f.Reference.Kind} · {f.Reference.Work} / {f.Reference.Block} — {f.Label}").ToArray(),Checked:findings.Length,Issues:issues.Length);
    },cts.Token);
    if(!closed){list.ItemsSource=result.Rows;label.Text=$"{result.Checked} αναφορές · {result.Issues} εκκρεμότητες (εμφάνιση έως 500). Καμία καταχώριση δεν διαγράφηκε ή μετακινήθηκε.";}
   }
@@ -1041,7 +1027,7 @@ public partial class MainWindow : Window
   catch(Exception ex){if(!closed)label.Text="Αποτυχία ελέγχου: "+ex.Message;}
   finally{dialog.Closed-=onClosed;cancel.IsEnabled=false;}
  }
- void HelpClick(object s,RoutedEventArgs e)=>MessageBox.Show("1.5.0 ALPHA · UI/UX preview\nF11: εστίαση (Esc: έξοδος) · Ctrl+F: αναζήτηση · Enter: σε όλα τα κείμενα\nCtrl+Shift+F / F3: εύρεση στο έργο · Ctrl+Page Up/Down: προηγούμενο/επόμενο\nCtrl+T: περιεχόμενα · Ctrl+D: αγαπημένο · Ctrl+B: σελιδοδείκτης · Ctrl+W: κλείσιμο\nCtrl + / −: μέγεθος γραμμάτων\nΔιπλό κλικ: άνοιγμα έργου\nΔεξί κλικ σε παράγραφο: σημείωση/σελιδοδείκτης\nΟι παλαιές εξαγωγές δεν έχουν ανανεωθεί.\nΔεν έχει πιστοποιηθεί η τελική εκδοτική διάταξη.","Βοήθεια");
+ void HelpClick(object s,RoutedEventArgs e)=>MessageBox.Show("1.5.0 ALPHA · UI/UX preview\nF11: εστίαση (Esc: έξοδος) · Ctrl+F: αναζήτηση · Enter: σε όλα τα κείμενα\nCtrl+Shift+F / F3: εύρεση στο έργο · Ctrl+Page Up/Down: προηγούμενο/επόμενο\nCtrl+T: περιεχόμενα · Ctrl+D: αγαπημένο · Ctrl+B: σελιδοδείκτης · Ctrl+W: κλείσιμο\nCtrl + / −: μέγεθος γραμμάτων\nΔιπλό κλικ: άνοιγμα έργου\nΔεξί κλικ σε παράγραφο: σημείωση/σελιδοδείκτης\nΠροσωπική βιβλιοθήκη: σημειώσεις, ημερολόγιο, χρονολόγιο και εργαστήριο συγκριτικής ανάγνωσης.\nΟι εξαγωγές Α5, EPUB, Word, HTML και TXT παραμένουν εκδοτικά προσχέδια μέχρι την τελική πιστοποίηση.","Βοήθεια");
  void PreviewClick(object s,RoutedEventArgs e)
  {
   if(current is not Session c||c.Blocks.Length==0)return;
@@ -1103,6 +1089,7 @@ public partial class MainWindow : Window
  {
   VerifyApp15Chrome();
   VerifyComparison15(w);
+  VerifyNoteEvidence15(w);
   var timelineCases=new[]{w with {Year=1,Timeline=1900},w with {Year=9,Timeline=2000},w with {Year=1856,Timeline=0},w with {Year=1859,Timeline=0},w with {Year=9999},w with {Year=10000},w with {Year=0}};
   var timelineBuckets=PublicationBuckets15(timelineCases);
   if(timelineBuckets.Length!=4||timelineBuckets[0].From!=1||timelineBuckets[0].To!=9||timelineBuckets[0].Count!=2||timelineBuckets[1].From!=1850||timelineBuckets[1].Count!=2||timelineBuckets[2].To!=9999||timelineBuckets[3].From!=null||timelineBuckets[3].Count!=2||timelineBuckets.Sum(b=>b.Count)!=timelineCases.Length)throw new InvalidOperationException("Publication decade and unknown-year contract");
@@ -1234,7 +1221,8 @@ public partial class MainWindow : Window
   }
   if(repo.Works.Any(w=>w.Id=="ci/triple"))
   {
-   foreach(var name in new[]{"Ιβουάρ","Σκοτεινό"}){state.Theme=name;ApplyTheme();var comparison=ComparisonDialog15(true);comparison.Show();try{Save("comparison-"+name,(FrameworkElement)comparison.Content);}finally{comparison.Close();}var timeline=PublicationTimelineDialog15();timeline.Show();try{Save("timeline-"+name,(FrameworkElement)timeline.Content);}finally{timeline.Close();}}
+   foreach(var name in new[]{"Ιβουάρ","Σκοτεινό"}){state.Theme=name;ApplyTheme();var comparison=ComparisonDialog15(true);comparison.Show();try{Save("comparison-"+name,(FrameworkElement)comparison.Content);}finally{comparison.Close();}var timeline=PublicationTimelineDialog15();timeline.Show();try{Save("timeline-"+name,(FrameworkElement)timeline.Content);}finally{timeline.Close();}
+    var previous=state.Notes;try{var book=repo.Works.Single(w=>w.Id=="cases/blue");var paragraph=repo.Read(book).First(b=>b.Kind=="paragraph");state.Notes=[new(book.Id,paragraph.Id,ReaderState.Hash(paragraph),"Συνθετικό σχόλιο CI — δοκιμή προσωπικών σημειώσεων."),new(book.Id,"missing-fixture","old","Συνθετική αναφορά που χρειάζεται έλεγχο.")];var notes=NotesDialog15();notes.Show();try{Save("notes-"+name,(FrameworkElement)notes.Content);}finally{notes.Close();}}finally{state.Notes=previous;}}
   }
   saveTimer.Stop();debounce.Stop();
  }
