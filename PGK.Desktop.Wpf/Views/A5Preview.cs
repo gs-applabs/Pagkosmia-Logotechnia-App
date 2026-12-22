@@ -39,7 +39,7 @@ internal sealed class A5Preview : Window
   System.Windows.Automation.AutomationProperties.SetName(jump,"Μετάβαση σε αριθμό σελίδας");bar.Children.Add(jump);
   void Go(){if(int.TryParse(jump.Text,out int n)&&n>=1&&n<=PageCount)ShowPage(n-1);else MessageBox.Show(this,$"Επιλέξτε σελίδα 1–{PageCount}.","Προεπισκόπηση Α5");}
   Add("Μετάβαση",Go);jump.KeyDown+=(_,e)=>{if(e.Key==Key.Enter){Go();e.Handled=true;}};
-  chapters=new ComboBox{Width=250,Margin=new Thickness(5),ItemsSource=layout.Destinations};System.Windows.Automation.AutomationProperties.SetName(chapters,"Περιεχόμενα και σελίδες κεφαλαίων");System.Windows.Automation.AutomationProperties.SetHelpText(chapters,"Επιλέξτε κεφάλαιο για μετάβαση στην πραγματική φυσική σελίδα.");chapters.SelectionChanged+=(_,_)=>{if(chapters.SelectedItem is A5BookLayout.Destination d)ShowPage(d.Page);};bar.Children.Add(chapters);
+  chapters=new ComboBox{Width=250,Margin=new Thickness(5),ItemsSource=new object[]{"Περιεχόμενα — επιλέξτε κεφάλαιο"}.Concat(layout.Destinations.Cast<object>()).ToArray(),SelectedIndex=0};System.Windows.Automation.AutomationProperties.SetName(chapters,"Περιεχόμενα και σελίδες κεφαλαίων");System.Windows.Automation.AutomationProperties.SetHelpText(chapters,"Επιλέξτε κεφάλαιο για μετάβαση στην πραγματική φυσική σελίδα.");chapters.SelectionChanged+=(_,_)=>{if(chapters.SelectedItem is A5BookLayout.Destination d)ShowPage(d.Page);};bar.Children.Add(chapters);
   Add("Εκτύπωση A5",Print);
   viewMode=new ComboBox{ItemsSource=new[]{"Μία φυσική σελίδα","Αντικριστές σελίδες"},SelectedIndex=facing?1:0,Width=178,Margin=new Thickness(4)};System.Windows.Automation.AutomationProperties.SetName(viewMode,"Διάταξη φυσικών σελίδων");bar.Children.Add(viewMode);
   zoom=new ComboBox{ItemsSource=new[]{"Προσαρμογή σελίδας","Προσαρμογή πλάτους","50%","75%","100%","125%","150%","200%","300%"},SelectedIndex=facing?0:4,Width=160,Margin=new Thickness(4)};System.Windows.Automation.AutomationProperties.SetName(zoom,"Μεγέθυνση προεπισκόπησης Α5");bar.Children.Add(zoom);
@@ -94,7 +94,7 @@ internal sealed class A5Preview : Window
  void ShowPage(int index)
  {
   page=Math.Clamp(index,0,PageCount-1);var spread=SpreadFor(page,PageCount,facing);
-  if(chapters.SelectedItem is A5BookLayout.Destination selected&&selected.Page!=page)chapters.SelectedIndex=-1;
+  if(chapters.SelectedItem is A5BookLayout.Destination selected&&selected.Page!=page)chapters.SelectedIndex=0;
   Paint(leftSheet,spread.Left,facing);Paint(rightSheet,spread.Right,facing);
   counter.Text=spread.First==spread.Last?$"{page+1} / {PageCount}":$"{spread.First+1}–{spread.Last+1} / {PageCount}";
   jump.Text=(page+1).ToString(System.Globalization.CultureInfo.InvariantCulture);
@@ -119,7 +119,7 @@ internal sealed class A5Preview : Window
   var destination=layout.Destinations.First();
   chapters.SelectedItem=destination;if(page!=destination.Page)throw new InvalidOperationException("A5 chapter selection contract");
   int away=destination.Page==0?PageCount-1:0;
-  if(away!=destination.Page){ShowPage(away);if(chapters.SelectedIndex!=-1)throw new InvalidOperationException("A5 stale chapter selection");chapters.SelectedItem=destination;if(page!=destination.Page)throw new InvalidOperationException("A5 repeated chapter navigation");}
+  if(away!=destination.Page){ShowPage(away);if(chapters.SelectedIndex!=0)throw new InvalidOperationException("A5 stale chapter selection");chapters.SelectedItem=destination;if(page!=destination.Page)throw new InvalidOperationException("A5 repeated chapter navigation");}
   viewMode.SelectedIndex=1;ShowPage(PageCount-1);int end=page;Move(true);if(page!=end)throw new InvalidOperationException("A5 keyboard end boundary");
   ShowPage(0);Move(false);if(page!=0)throw new InvalidOperationException("A5 keyboard start boundary");
   viewMode.SelectedIndex=original?1:0;ShowPage(0);

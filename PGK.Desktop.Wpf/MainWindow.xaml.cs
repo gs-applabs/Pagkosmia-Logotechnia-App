@@ -1231,7 +1231,7 @@ public partial class MainWindow : Window
   }
   if(repo.Works.Any(w=>w.Id=="ci/triple"))
   {
-   foreach(var name in new[]{"Ιβουάρ","Σκοτεινό"}){state.Theme=name;ApplyTheme();var comparison=ComparisonDialog15(true);comparison.Show();try{Save("comparison-"+name,(FrameworkElement)comparison.Content);}finally{comparison.Close();}var timeline=PublicationTimelineDialog15();timeline.Show();try{Save("timeline-"+name,(FrameworkElement)timeline.Content);}finally{timeline.Close();}
+   foreach(var name in new[]{"Ιβουάρ","Σκοτεινό"}){state.Theme=name;ApplyTheme();var comparison=ComparisonDialog15(true);comparison.Show();try{Save("comparison-"+name,(FrameworkElement)comparison.Content);VerifyComparisonViewport15(comparison);}finally{comparison.Close();}var timeline=PublicationTimelineDialog15();timeline.Show();try{Save("timeline-"+name,(FrameworkElement)timeline.Content);}finally{timeline.Close();}
     var previous=state.Notes;try{var book=repo.Works.Single(w=>w.Id=="cases/blue");var paragraph=repo.Read(book).First(b=>b.Kind=="paragraph");state.Notes=[new(book.Id,paragraph.Id,ReaderState.Hash(paragraph),"Συνθετικό σχόλιο CI — δοκιμή προσωπικών σημειώσεων."),new(book.Id,"missing-fixture","old","Συνθετική αναφορά που χρειάζεται έλεγχο.")];var notes=NotesDialog15();notes.Show();try{Save("notes-"+name,(FrameworkElement)notes.Content);}finally{notes.Close();}}finally{state.Notes=previous;}}
   }
   if(repo.Works.FirstOrDefault(w=>w.Id=="cases/blue") is Work fixtureBook&&repo.Works.Any(w=>w.Id=="ci/triple"))

@@ -15,8 +15,8 @@ public partial class MainWindow
  {
   internal readonly ComboBox Work=new(){DisplayMemberPath="Caption",MinWidth=160,HorizontalAlignment=HorizontalAlignment.Stretch};
   internal readonly ComboBox Language=new(){ItemsSource=LiteraryComparison.Languages,SelectedIndex=1};
-  internal readonly ListBox Hits=new(){HorizontalContentAlignment=HorizontalAlignment.Stretch,MinHeight=80};
-  internal readonly TextBox Quote=new(){IsReadOnly=true,TextWrapping=TextWrapping.Wrap,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,MinHeight=80,MaxHeight=145};
+  internal readonly ListBox Hits=new(){HorizontalContentAlignment=HorizontalAlignment.Stretch};
+  internal readonly TextBox Quote=new(){IsReadOnly=true,TextWrapping=TextWrapping.Wrap,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,VerticalContentAlignment=VerticalAlignment.Top,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled};
   internal readonly TextBlock Info=new(){TextWrapping=TextWrapping.Wrap};
   internal readonly TextBlock Source=new(){TextWrapping=TextWrapping.Wrap,FontSize=11};
   internal Work? SelectedWork=>(Work.SelectedItem as ComparisonChoice15)?.Work;
@@ -57,20 +57,38 @@ public partial class MainWindow
   var export=new Button{Content="Αποθήκευση σύγκρισης JSON…",IsEnabled=false};var load=new Button{Content="Άνοιγμα σύγκρισης JSON…"};var cancel=new Button{Content="Διακοπή",IsEnabled=false};var close=new Button{Content="Κλείσιμο",IsCancel=true};
   foreach(var control in new[]{openA,openB,load,export,cancel,close})buttons.Children.Add(control);
   var grid=new Grid{Margin=new Thickness(12,0,12,0)};grid.ColumnDefinitions.Add(new ColumnDefinition());grid.ColumnDefinitions.Add(new ColumnDefinition());
-  root.Children.Add(grid);
+  // Keep the result list and exact quote independently usable even when a long
+  // passage or a narrow screen would otherwise consume all remaining height.
+  var center=new ScrollViewer{Content=grid,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled};
+  AutomationProperties.SetName(center,"Περιοχή δύο συγκρινόμενων έργων");
+  grid.Height=360;
+  center.SizeChanged+=(_,_)=>grid.Height=Math.Max(center.ActualHeight,center.ActualWidth<850?420:352);
+  root.Children.Add(center);
   void Card(ComparisonPane15 pane,string name,int col)
   {
-   var panel=new DockPanel{Margin=new Thickness(7)};
-   var top=new StackPanel();DockPanel.SetDock(top,Dock.Top);panel.Children.Add(top);
+   var panel=new Grid{Margin=new Thickness(7)};
+   panel.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});
+   panel.RowDefinitions.Add(new RowDefinition{Height=new GridLength(1,GridUnitType.Star),MinHeight=66});
+   panel.RowDefinitions.Add(new RowDefinition{Height=new GridLength(8)});
+   panel.RowDefinitions.Add(new RowDefinition{Height=new GridLength(1.35,GridUnitType.Star),MinHeight=106});
+   var top=new StackPanel();Grid.SetRow(top,0);panel.Children.Add(top);
    var heading=Label("Έργο "+name,17);heading.FontWeight=FontWeights.SemiBold;top.Children.Add(heading);
    pane.Work.ItemsSource=choices;top.Children.Add(pane.Work);top.Children.Add(pane.Language);top.Children.Add(pane.Info);
-   var details=new StackPanel();DockPanel.SetDock(details,Dock.Bottom);panel.Children.Add(details);
-   details.Children.Add(Label("Αυτούσιο απόσπασμα"));details.Children.Add(pane.Quote);
-   var sourceView=new ScrollViewer{Content=pane.Source,MaxHeight=58,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled};details.Children.Add(sourceView);
+   var details=new Grid();Grid.SetRow(details,3);panel.Children.Add(details);
+   details.RowDefinitions.Add(new RowDefinition{Height=GridLength.Auto});
+   details.RowDefinitions.Add(new RowDefinition{Height=new GridLength(1,GridUnitType.Star)});
+   details.RowDefinitions.Add(new RowDefinition{Height=new GridLength(42)});
+   details.Children.Add(Label("Αυτούσιο απόσπασμα"));
+   Grid.SetRow(pane.Quote,1);details.Children.Add(pane.Quote);
+   var sourceView=new ScrollViewer{Content=pane.Source,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled};
+   Grid.SetRow(sourceView,2);details.Children.Add(sourceView);AutomationProperties.SetName(sourceView,"Πλήρης αναφορά πηγής έργου "+name);
    var template=new DataTemplate();var text=new FrameworkElementFactory(typeof(TextBlock));
-   text.SetBinding(TextBlock.TextProperty,new System.Windows.Data.Binding("Caption"));text.SetValue(TextBlock.TextWrappingProperty,TextWrapping.Wrap);text.SetValue(TextBlock.MarginProperty,new Thickness(3));template.VisualTree=text;pane.Hits.ItemTemplate=template;
+   text.SetBinding(TextBlock.TextProperty,new System.Windows.Data.Binding("Caption"));text.SetValue(TextBlock.TextWrappingProperty,TextWrapping.NoWrap);text.SetValue(TextBlock.TextTrimmingProperty,TextTrimming.CharacterEllipsis);text.SetValue(TextBlock.MarginProperty,new Thickness(3));template.VisualTree=text;pane.Hits.ItemTemplate=template;
    pane.Hits.SetValue(ScrollViewer.HorizontalScrollBarVisibilityProperty,ScrollBarVisibility.Disabled);
-   panel.Children.Add(pane.Hits);
+   Grid.SetRow(pane.Hits,1);panel.Children.Add(pane.Hits);
+   var splitter=Themed(new GridSplitter{HorizontalAlignment=HorizontalAlignment.Stretch,VerticalAlignment=VerticalAlignment.Stretch,ResizeDirection=GridResizeDirection.Rows,ResizeBehavior=GridResizeBehavior.PreviousAndNext,ShowsPreview=true,Margin=new Thickness(0,2,0,2)},Control.BackgroundProperty,"Stroke");
+   AutomationProperties.SetName(splitter,"Ρύθμιση ύψους χωρίων και αποσπάσματος έργου "+name);
+   Grid.SetRow(splitter,2);panel.Children.Add(splitter);
    AutomationProperties.SetName(pane.Work,"Επιλογή έργου "+name);AutomationProperties.SetName(pane.Language,"Γλώσσα έργου "+name);
    AutomationProperties.SetName(pane.Hits,"Χωρία έργου "+name);AutomationProperties.SetName(pane.Quote,"Ακριβές απόσπασμα έργου "+name);
    AutomationProperties.SetLiveSetting(pane.Info,AutomationLiveSetting.Polite);
@@ -177,6 +195,21 @@ public partial class MainWindow
   }
   else Reset();
   Enable();return dlg;
+ }
+ internal static void VerifyComparisonViewport15(Window dialog)
+ {
+  static T? FindVisual<T>(DependencyObject node,string name) where T:FrameworkElement
+  {
+   if(node is T match&&AutomationProperties.GetName(match)==name)return match;
+   for(int i=0;i<VisualTreeHelper.GetChildrenCount(node);i++)if(FindVisual<T>(VisualTreeHelper.GetChild(node,i),name) is T child)return child;
+   return null;
+  }
+  dialog.UpdateLayout();var root=(FrameworkElement)dialog.Content;
+  foreach(string name in new[]{"Α","Β"})
+  {
+   var hits=FindVisual<ListBox>(root,"Χωρία έργου "+name);var quote=FindVisual<TextBox>(root,"Ακριβές απόσπασμα έργου "+name);
+   if(hits==null||quote==null||!hits.IsVisible||!quote.IsVisible||hits.ActualHeight<55||quote.ActualHeight<38||hits.SelectedItem==null||quote.Text.Length==0)throw new InvalidOperationException("Comparison result and exact quote viewport: "+name);
+  }
  }
  internal void VerifyComparison15(Work work)
  {

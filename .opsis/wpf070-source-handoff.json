@@ -10,11 +10,11 @@
   "assemblyName": "Opsis.UI.Wpf",
   "assemblyVersion": "0.6.1.0",
   "targetFramework": "net11.0-windows",
-  "status": "provider-artifact-bytes-verified-current-consumer-ci-pending",
+  "status": "current-fixture-consumer-verified-production-pin-unchanged",
   "candidateDllSha256": "308dc500b729cbdac19b126d841d52ddedc7925af32b3da2e138eecbd3e91590",
   "providerRun": 50595698856,
   "providerArtifact": 17353442069,
-  "consumerRun": null,
+  "consumerRun": 50955796885,
   "productionPinChanged": false,
   "releaseApproved": false,
   "consumerAdmission": {
@@ -28,8 +28,7 @@
     "publishAllowed": false
   },
   "pending": [
-    "Verify current PGK candidate build, runtime loaded DLL, A5 and native fixture visuals",
-    "Retain durable provider delivery before artifact expiration; if unavailable fail closed",
+    "Preserve durable provider delivery before artifact expiration; if unavailable fail closed",
     "Verify real corpus and physical acceptance, approve exact binary before promotion",
     "Update lock, manifest, production pin, installer and publish checks together only after approval"
   ],
@@ -40,5 +39,19 @@
     "job": 156120082029,
     "artifact": 17353812993,
     "scope": "Historical exact PGK fixture smoke; not current reader HEAD"
+  },
+  "consumerEvidence": {
+    "source": "1cc6ac588529118777b4c37860fe89ea70195447",
+    "job": 157306054400,
+    "artifact": 17504029433,
+    "artifactSha256": "653e1b210aff5f048e2a0646bbb1d579692fecf6b48999008faeeb6851f66a3f",
+    "loadedDllSha256": "308dc500b729cbdac19b126d841d52ddedc7925af32b3da2e138eecbd3e91590",
+    "nativeGates": 6,
+    "opaquePngs": 33,
+    "baselineArtifact": 17504560677,
+    "baselineArtifactSha256": "4a01fb5b256f88053f0baa2fc2316d2e7bf17a287687c4f41f751e82f95a3f0b",
+    "matchedPixelScreens": 29,
+    "screensWithTwoDifferingPixels": 4,
+    "scope": "Exact fixture only, compared actual native captures, no real corpus or final visual acceptance"
   }
 }

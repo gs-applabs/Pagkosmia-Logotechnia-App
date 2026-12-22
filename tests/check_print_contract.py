@@ -25,7 +25,7 @@ assert 'File.Move(tmp,dest,true)' in export and 'File.Move(temp,dest,true)' in h
 for fragment in ('size:148mm 210mm', '@top-center', '@bottom-center'):
     assert fragment in html, fragment
 preview = (base / 'PGK.Desktop.Wpf/Views/A5Preview.cs').read_text(encoding='utf-8-sig')
-for fragment in ('SpreadFor', 'index%2==1?index:index-1', 'Visibility.Hidden', 'layout.Links(index)', 'PrintPages(layout,from,to-from+1)', 'chapters.IsKeyboardFocusWithin', 'chapters.SelectedIndex=-1', 'A5 repeated chapter navigation'):
+for fragment in ('SpreadFor', 'index%2==1?index:index-1', 'Visibility.Hidden', 'layout.Links(index)', 'PrintPages(layout,from,to-from+1)', 'chapters.IsKeyboardFocusWithin', 'chapters.SelectedIndex=0', 'A5 repeated chapter navigation'):
     assert fragment in preview, 'Physical spread preview: '+fragment
 assert (base / 'docs/PGK-BOOK-EDITORIAL-CONTRACT-EL.md').exists(), 'Editorial contract document'
 print('PASS: A5 typography, clickable contents, centred page furniture, back cover and atomic exports (static)')
