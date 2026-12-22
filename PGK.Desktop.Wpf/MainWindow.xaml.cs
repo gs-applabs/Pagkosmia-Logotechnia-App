@@ -1127,7 +1127,32 @@ public partial class MainWindow : Window
   ("pdf","PDF Α5 (δοκιμαστικό)","PDF A5 (*.pdf)|*.pdf"),("epub","EPUB","EPUB (*.epub)|*.epub"),("docx","Word Α5","Word A5 (*.docx)|*.docx"),("html","HTML","HTML (*.html)|*.html"),("txt","Κείμενο UTF-8","Κείμενο UTF-8 (*.txt)|*.txt")];
  internal ContextMenu BuildExportMenu(Work work,Block[] blocks){var menu=new ContextMenu();foreach(var format in ExportFormats){var group=new MenuItem{Header=format.Label};foreach(var mode in Edition.Modes){var ext=format.Extension;var chosen=mode;var item=new MenuItem{Header=mode,Tag=ext+"|"+chosen,IsEnabled=Edition.Available(work,blocks,mode)};item.Click+=(_,_)=>ExportAs(ext,chosen);group.Items.Add(item);}menu.Items.Add(group);}return menu;}
  void ExportClick(object s,RoutedEventArgs e){if(current is not Session c||c.Blocks.Length==0)return;var menu=BuildExportMenu(c.Work,c.Blocks);menu.PlacementTarget=ExportMenuButton;menu.IsOpen=true;}
- void ExportAs(string format,string mode){if(current is not Session c||c.Blocks.Length==0)return;var dlg=new SaveFileDialog{Filter=ExportFormats.First(f=>f.Extension==format).Filter,FileName=string.Join("_",c.Work.Title.Split(Path.GetInvalidFileNameChars())),DefaultExt="."+format.TrimStart('.'),AddExtension=true,OverwritePrompt=true};if(dlg.ShowDialog()!=true)return;try{var ext=Path.GetExtension(dlg.FileName).ToLowerInvariant();if(ext!="."+format.TrimStart('.').ToLowerInvariant())throw new InvalidOperationException("Η επέκταση αρχείου πρέπει να αντιστοιχεί στην επιλεγμένη μορφή εξαγωγής.");if(ext is not (".epub" or ".docx" or ".pdf" or ".html" or ".txt"))throw new InvalidOperationException("Μη υποστηριζόμενη μορφή.");var edition=new Edition(c.Work,c.Blocks,mode,ReaderTypography.From(state));if(edition.Missing>0&&MessageBox.Show($"Η έκδοση περιέχει {edition.Missing} ελλείπουσες ενότητες. Να εξαχθεί ως προσχέδιο;","Εκδοτική κατάσταση",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;if(ext is ".epub" or ".docx" or ".pdf"){if(ext==".epub")EpubEdition.Write(repo,edition,dlg.FileName);else if(ext==".pdf"){if(MessageBox.Show("Δοκιμαστικό PDF με εικόνες 300 dpi, ενεργά περιεχόμενα και στρώμα Unicode από τις σελίδες. Η αναζήτηση και η επιλογή κειμένου χρειάζονται ακόμη επαλήθευση στα Windows. Συνέχεια;","PDF Α5",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;if(!new PdfExportDialog(this,repo,edition,dlg.FileName).Run()){Status.Text="Η εξαγωγή ακυρώθηκε.";return;}}else {bool facing=false;if(edition.Pair){var choice=MessageBox.Show("Ναι: επεξεργάσιμο Word με ζυγές/μονές ενότητες ανά ομάδα. Η ακριβής αντιστοίχιση φυσικών σελίδων απαιτεί έλεγχο στο Word. Όχι: παράλληλες στήλες. Ακύρωση: καμία εξαγωγή.","Διάταξη δίγλωσσου Word",MessageBoxButton.YesNoCancel);if(choice==MessageBoxResult.Cancel)return;facing=choice==MessageBoxResult.Yes;}WordEdition.Write(repo,edition,dlg.FileName,facing);}}else ExportDraft.Write(repo,edition,dlg.FileName);Status.Text="Αποθηκεύτηκε εξαγωγή ανάγνωσης. Εκκρεμεί πιστοποίηση έκδοσης.";}catch(Exception ex){Status.Text=ex.Message;}}
+ void ExportAs(string format,string mode)
+ {
+  if(current is not Session c||c.Blocks.Length==0)return;
+  try
+  {
+   var choice=ExportFormats.First(f=>f.Extension==format);
+   var edition=new Edition(c.Work,c.Blocks,mode,ReaderTypography.From(state));
+   var review=new EditionReviewDialog15(this,repo,edition,format,choice.Label);
+   if(review.ShowDialog()!=true)return;
+   if(!ReferenceEquals(current,c))return;
+   var dlg=new SaveFileDialog{Filter=choice.Filter,FileName=string.Join("_",c.Work.Title.Split(Path.GetInvalidFileNameChars())),DefaultExt="."+format,AddExtension=true,OverwritePrompt=true};
+   if(dlg.ShowDialog(this)!=true)return;
+   var ext=Path.GetExtension(dlg.FileName).ToLowerInvariant();
+   if(ext!="."+format)throw new InvalidOperationException("Η επέκταση αρχείου πρέπει να αντιστοιχεί στην επιλεγμένη μορφή εξαγωγής.");
+   if(ext==".epub")EpubEdition.Write(repo,edition,dlg.FileName);
+   else if(ext==".docx")WordEdition.Write(repo,edition,dlg.FileName,review.Facing);
+   else if(ext==".pdf")
+   {
+    if(!new PdfExportDialog(this,repo,edition,dlg.FileName).Run()){Status.Text="Η εξαγωγή ακυρώθηκε.";return;}
+   }
+   else if(ext is ".html" or ".txt")ExportDraft.Write(repo,edition,dlg.FileName);
+   else throw new InvalidOperationException("Μη υποστηριζόμενη μορφή.");
+   Status.Text="Αποθηκεύτηκε εξαγωγή ανάγνωσης. Εκκρεμεί πιστοποίηση έκδοσης.";
+  }
+  catch(Exception ex){Status.Text=ex.Message;}
+ }
  internal void VerifyReader()
  {
   var w=repo.Works.First(x=>x.Id=="cases/blue");Search.Text=w.Title;RefreshLibrary();if(!filtered.Any(x=>x.Id==w.Id))throw new InvalidOperationException("Catalogue search failed");Search.Clear();RefreshLibrary();
@@ -1315,6 +1340,13 @@ public partial class MainWindow : Window
   if(repo.Works.FirstOrDefault(w=>w.Id=="cases/blue") is Work fixtureBook&&repo.Works.Any(w=>w.Id=="ci/triple"))
   {
    state.Theme="Ιβουάρ";ApplyTheme();var paired=new Edition(fixtureBook,repo.Read(fixtureBook),"Πρωτότυπο + ΝΕ",ReaderTypography.From(state));
+   foreach(var name in new[]{"Ιβουάρ","Σκοτεινό"})
+   {
+    state.Theme=name;ApplyTheme();
+    var pdfReview=new EditionReviewDialog15(this,repo,paired,"pdf","PDF Α5 (δοκιμαστικό)");pdfReview.Show();try{Save("studio-pdf-"+name,(FrameworkElement)pdfReview.Content);pdfReview.VerifyViewport(false);}finally{pdfReview.Close();}
+    var wordReview=new EditionReviewDialog15(this,repo,paired,"docx","Word Α5"){Width=480,Height=600};wordReview.Show();try{Save("studio-word-compact-"+name,(FrameworkElement)wordReview.Content);wordReview.VerifyViewport(true);}finally{wordReview.Close();}
+   }
+   state.Theme="Ιβουάρ";ApplyTheme();
    var physical=new A5Preview(this,repo,paired);physical.Show();try{physical.CaptureSpread15(0);Save("a5-cover",(FrameworkElement)physical.Content);physical.CaptureSpread15(3);Save("a5-spread",(FrameworkElement)physical.Content);}finally{physical.Close();}
   }
   saveTimer.Stop();debounce.Stop();
