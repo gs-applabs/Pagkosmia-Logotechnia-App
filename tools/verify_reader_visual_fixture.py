@@ -5,8 +5,8 @@ from PIL import Image
 
 root = Path(sys.argv[1])
 files = sorted(root.glob("*.png"))
-for prefix in ("coverage-", "edition-", "reader-"):
-    if len([p for p in files if p.name.startswith(prefix)]) != 4:
+for prefix, expected in (("coverage-", 4), ("edition-", 8), ("reader-", 4)):
+    if len([p for p in files if p.name.startswith(prefix)]) != expected:
         raise SystemExit(f"Wrong count: {prefix}")
 for prefix, expected in (("comparison-", 2), ("timeline-", 4), ("notes-", 4), ("a5-", 2)):
     if len([p for p in files if p.name.startswith(prefix)]) != expected:
