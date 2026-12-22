@@ -49,16 +49,28 @@ function Verify-InstalledPayload([string]$published,[string]$installed,[string]$
     $files = @($entries | Where-Object { !$_.PSIsContainer })
     if ($files.Count -eq 0) { throw 'Empty published payload.' }
     [long]$bytes = 0
+    $manifest = New-Object System.Collections.Generic.List[object]
+    $expectedPaths = New-Object "System.Collections.Generic.HashSet[string]" ([StringComparer]::OrdinalIgnoreCase)
     foreach ($file in $files) {
         $relative = $file.FullName.Substring($from.Length + 1)
         $copy = Join-Path $to $relative
         if (!(Test-Path -LiteralPath $copy -PathType Leaf)) { throw "Missing installed payload file: $relative" }
         $installedFile = Get-Item -LiteralPath $copy
-        if ($installedFile.Length -ne $file.Length -or (Get-FileHash -LiteralPath $copy -Algorithm SHA256).Hash -ne (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash) { throw "Installed payload differs: $relative" }
+        $sourceHash = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash
+        if ($installedFile.Length -ne $file.Length -or (Get-FileHash -LiteralPath $copy -Algorithm SHA256).Hash -ne $sourceHash) { throw "Installed payload differs: $relative" }
+        if (!$expectedPaths.Add($relative)) { throw "Ambiguous published payload path: $relative" }
+        $manifest.Add([ordered]@{path=$relative.Replace('\','/');bytes=$file.Length;sha256=$sourceHash.ToLowerInvariant()})
         $bytes += $file.Length
     }
-    # Extra uninstaller metadata is expected; every actual published byte must match.
-    [ordered]@{scope=if($Fixture){'synthetic isolated install QA'}else{'local installed payload QA'};source=$env:GITHUB_SHA;files=$files.Count;bytes=$bytes;algorithm='SHA256';matched=$files.Count;applicationVersion=[string]$projectVersion[0]} | ConvertTo-Json | Set-Content -LiteralPath $receipt -Encoding UTF8
+    # Accept only Inno's root-level uninstaller files beyond the published payload.
+    $uninstaller = @()
+    foreach ($entry in ($targetEntries | Where-Object { !$_.PSIsContainer })) {
+        $relative = $entry.FullName.Substring($to.Length + 1)
+        if ($expectedPaths.Contains($relative)) { continue }
+        if ($relative -notmatch '^unins[0-9]{3}\.(exe|dat|msg)$') { throw "Unexpected installed file: $relative" }
+        $uninstaller += $relative
+    }
+    [ordered]@{scope=if($Fixture){'synthetic isolated install QA'}else{'local installed payload QA'};source=$env:GITHUB_SHA;files=$files.Count;bytes=$bytes;algorithm='SHA256';matched=$files.Count;applicationVersion=[string]$projectVersion[0];entries=@($manifest | Sort-Object -Property { $_.path });uninstallerFiles=@($uninstaller | Sort-Object)} | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $receipt -Encoding UTF8
     Write-Host "PASS exact installed payload: $($files.Count) files / $bytes bytes"
 }
 
@@ -123,7 +135,7 @@ try {
 
     $exports = Join-Path $stage 'export-smoke'; $logs = Join-Path $dist 'qa-logs'
     New-Item -ItemType Directory -Path $exports, $logs -Force | Out-Null
-    Remove-Item -LiteralPath (Join-Path $logs 'installed-payload.json') -Force -ErrorAction SilentlyContinue
+    foreach ($receipt in 'installed-payload.json','uninstall-payload.json') { Remove-Item -LiteralPath (Join-Path $logs $receipt) -Force -ErrorAction SilentlyContinue }
     foreach ($gate in '--verify-corpus', '--verify-state', '--smoke-ui', '--smoke-reader', '--smoke-print', '--smoke-toc', '--smoke-a5', '--smoke-book-layout', '--smoke-intro', '--verify-reader') {
         Run-Gate $app $gate @($gate)
     }
@@ -172,8 +184,14 @@ try {
         Run-Gate "$target\unins000.exe" 'silent uninstall' @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART')
     }
     # The uninstaller continues in a copy of itself; allow it to finish.
-    for ($i = 0; $i -lt 60 -and (Test-Path "$target\PGK.Desktop.Wpf.exe"); $i++) { Start-Sleep -Milliseconds 500 }
-    if (Test-Path "$target\PGK.Desktop.Wpf.exe") { throw 'Uninstall left the executable' }
+    for ($i = 0; $i -lt 60 -and (Test-Path -LiteralPath $target); $i++) { Start-Sleep -Milliseconds 500 }
+    $leftovers = @()
+    if (Test-Path -LiteralPath $target) {
+        $leftovers = @(Get-ChildItem -LiteralPath $target -Force -Recurse | Where-Object { !$_.PSIsContainer })
+    }
+    if ($leftovers.Count -ne 0) { throw "Uninstall left $($leftovers.Count) files in the isolated QA directory." }
+    [ordered]@{scope=if($Fixture){'synthetic isolated install QA'}else{'local installed payload QA'};remainingFiles=0;verified=$true} | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $logs 'uninstall-payload.json') -Encoding UTF8
+    Write-Host 'PASS isolated QA uninstaller left no files'
 
     (Get-FileHash $setup -Algorithm SHA256).Hash.ToLowerInvariant() | Set-Content "$setup.sha256" -Encoding ascii
     if ($PreviewPackage) {

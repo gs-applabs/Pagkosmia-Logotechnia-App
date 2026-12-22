@@ -5,6 +5,15 @@
   #define CorpusRevision "R76"
 #endif
 #define AppVersion "0.8.0-beta (" + CorpusRevision + ")"
+#ifndef Fixture
+  ; Prevent direct ISCC invocation from bypassing the 0.8 / 1.5 channel separation.
+  #if !FileExists(PayloadDir + "\PGK.Desktop.Wpf.dll") || !FileExists(PayloadDir + "\Corpus\wpf-index.json")
+    #error Legacy production payload missing application or corpus
+  #endif
+  #if Copy(GetFileVersion(PayloadDir + "\PGK.Desktop.Wpf.dll"), 1, 6) != "0.8.0." || FileExists(PayloadDir + "\Corpus\CI-FIXTURE.txt")
+    #error Legacy production installer requires 0.8.0 application and real corpus
+  #endif
+#endif
 #ifdef Fixture
   #define ProductName "PGK CI TEST - DO NOT DISTRIBUTE"
   #define ProductID "PGK.WPF.InstallQA"

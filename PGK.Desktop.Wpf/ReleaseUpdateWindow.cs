@@ -23,7 +23,7 @@ internal sealed class ReleaseUpdateWindow : Window
     private const string Repo = "Pagkosmia-Logotechnia-App";
     private const string Prefix = "PGK-";
     private const long Maximum = 4L * 1024 * 1024 * 1024;
-    private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(20), MaxResponseContentBufferSize = 2 * 1024 * 1024 };
+    private static readonly HttpClient Http = new(new HttpClientHandler { AllowAutoRedirect = false }) { Timeout = TimeSpan.FromSeconds(20), MaxResponseContentBufferSize = 2 * 1024 * 1024 };
     private static readonly SemaphoreSlim Operation = new(1, 1);
     private static readonly Version Current = typeof(ReleaseUpdateWindow).Assembly.GetName().Version ?? new Version(0,0,0,0);
     private static readonly string CurrentLabel = typeof(ReleaseUpdateWindow).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.Split('+')[0] ?? Current.ToString();
@@ -129,6 +129,7 @@ internal sealed class ReleaseUpdateWindow : Window
         using var response = await Http.GetAsync($"https://api.github.com/repos/gs-applabs/{Repo}/releases/latest", ct);
         if (response.StatusCode == HttpStatusCode.NotFound) { if (!closed) status.Text = "Δεν υπάρχει προσβάσιμη δημοσιευμένη έκδοση. Τα δοκιμαστικά ή ιδιωτικά πακέτα δεν διανέμονται."; return; }
         response.EnsureSuccessStatusCode();
+        if (response.StatusCode != HttpStatusCode.OK) throw new InvalidDataException("Μη αναμενόμενη απόκριση μεταδεδομένων.");
         var json = await response.Content.ReadAsStringAsync(ct);
         var candidate = ParseRelease(json, Current, CurrentLabel.Contains('-'));
         ct.ThrowIfCancellationRequested(); if (closed) return;
@@ -155,7 +156,8 @@ internal sealed class ReleaseUpdateWindow : Window
             if (seen) invalid = true;
             seen = true;
             var url = $"https://github.com/gs-applabs/{Repo}/releases/download/{Uri.EscapeDataString(tag)}/{Uri.EscapeDataString(name)}";
-            if (a.GetProperty("browser_download_url").GetString() != url ||
+            if (!a.TryGetProperty("state",out var state) || state.ValueKind != JsonValueKind.String || state.GetString() != "uploaded" ||
+                a.GetProperty("browser_download_url").GetString() != url ||
                 !a.GetProperty("size").TryGetInt64(out long size) || size <= 0 || size > Maximum) { invalid = true; continue; }
             var digest = a.TryGetProperty("digest",out var d) && d.ValueKind == JsonValueKind.String ? d.GetString() : null;
             var hash = digest != null && Regex.IsMatch(digest,@"\Asha256:[0-9a-fA-F]{64}\z") ? digest[7..] : null;
@@ -172,9 +174,9 @@ internal sealed class ReleaseUpdateWindow : Window
         string name = Prefix == "PGK-" ? "PGK-99.1.2-R123-Setup-x64.exe" : "HELLENIKA-99.1.2-Setup.exe";
         string url = $"https://github.com/gs-applabs/{Repo}/releases/download/{tag}/{name}";
         string hash = "sha256:" + new string('a',64);
-        string Fixture(string asset, string address, string digest, bool duplicate = false, bool prerelease = false, string version = tag) =>
+        string Fixture(string asset, string address, string digest, bool duplicate = false, bool prerelease = false, string version = tag, string state = "uploaded", long size = 1234L) =>
             JsonSerializer.Serialize(new { draft = false, prerelease, tag_name = version, assets = Enumerable.Repeat(
-                new { name = asset, browser_download_url = address, size = 1234L, digest }, duplicate ? 2 : 1).ToArray() });
+                new { name = asset, browser_download_url = address, size, digest, state }, duplicate ? 2 : 1).ToArray() });
         var current = new Version(99,1,1);
         var valid = ParseRelease(Fixture(name,url,hash),current,false);
         if (valid?.Sha256 != hash[7..] || valid.Url != url) throw new InvalidDataException("Update contract: valid release rejected.");
@@ -183,11 +185,35 @@ internal sealed class ReleaseUpdateWindow : Window
             ParseRelease(Fixture(name,url,hash),new Version(99,1,2),true)?.Sha256 == null)
             throw new InvalidDataException("Update contract: incorrect version comparison.");
         foreach (var bad in new[] { Fixture(name,url,""), Fixture(name,url+"?x=1",hash), Fixture(name,url,hash,true),
-            Fixture("CI-FIXTURE-"+name,url,hash), Fixture(name,url.Replace(tag,"v98.0.0"),hash) })
+            Fixture("CI-FIXTURE-"+name,url,hash), Fixture(name,url.Replace(tag,"v98.0.0"),hash),
+            Fixture(name,url,hash,state:"new"), Fixture(name,url,hash,size:0), Fixture(name,url,hash,size:Maximum+1) })
         {
             var offer = ParseRelease(bad,current,false);
             if (offer == null || offer.Sha256 != null || offer.Page != Page(tag))
                 throw new InvalidDataException("Update contract: unsafe installer admitted or official release fallback lost.");
+        }
+        foreach (var badUri in new[] {"http://github.com/x","https://github.com:444/x","https://github.com.evil.example/x","https://user@github.com/x","https://github.com/x#fragment","https://evil.example/x"})
+            if (TrustedDownloadUri(new Uri(badUri))) throw new InvalidDataException("Update contract: untrusted redirect accepted.");
+        foreach (var goodUri in new[] {"https://github.com/x","https://release-assets.githubusercontent.com/x?token=fixture","https://objects.githubusercontent.com/x"})
+            if (!TrustedDownloadUri(new Uri(goodUri))) throw new InvalidDataException("Update contract: trusted redirect rejected.");
+        byte[] bytes = {1,2,3,4};
+        string exactHash = Convert.ToHexString(SHA256.HashData(bytes));
+        using var sample = new MemoryStream(bytes);
+        sample.Position = 2;
+        VerifyDownloadedPayload(sample,bytes.Length,exactHash,CancellationToken.None).GetAwaiter().GetResult();
+        foreach (var badPayload in new[] {(Length:3L,Hash:exactHash),(Length:4L,Hash:new string('0',64)),(Length:4L,Hash:"invalid")})
+        {
+            bool refused = false;
+            try { VerifyDownloadedPayload(sample,badPayload.Length,badPayload.Hash,CancellationToken.None).GetAwaiter().GetResult(); }
+            catch (InvalidDataException) { refused = true; }
+            if (!refused) throw new InvalidDataException("Update contract: invalid payload accepted.");
+        }
+        using (var stopped = new CancellationTokenSource())
+        {
+            stopped.Cancel(); bool refused = false;
+            try { VerifyDownloadedPayload(sample,bytes.Length,exactHash,stopped.Token).GetAwaiter().GetResult(); }
+            catch (OperationCanceledException) { refused = true; }
+            if (!refused) throw new InvalidDataException("Update contract: cancelled payload accepted.");
         }
         foreach (var bad in new[] { Fixture(name,url,hash,prerelease:true), Fixture(name,url,hash,version:"v99999999999.0.1") })
         {
@@ -195,6 +221,24 @@ internal sealed class ReleaseUpdateWindow : Window
             try { ParseRelease(bad,current,false); } catch (InvalidDataException) { refused = true; }
             if (!refused) throw new InvalidDataException("Update contract: malformed release accepted.");
         }
+    }
+
+    private static bool TrustedDownloadUri(Uri url) =>
+        url.IsAbsoluteUri && url.Scheme == "https" && url.Port == 443 &&
+        url.UserInfo.Length == 0 && url.Fragment.Length == 0 &&
+        (url.Host == "github.com" || url.Host == "release-assets.githubusercontent.com" || url.Host == "objects.githubusercontent.com");
+
+    private static async Task VerifyDownloadedPayload(Stream input, long expectedSize, string expectedHash, CancellationToken ct)
+    {
+        ct.ThrowIfCancellationRequested();
+        if (!input.CanRead || !input.CanSeek || expectedSize <= 0 || expectedSize > Maximum ||
+            input.Length != expectedSize || !Regex.IsMatch(expectedHash,@"\A[0-9a-fA-F]{64}\z"))
+            throw new InvalidDataException("Μη έγκυρο μέγεθος ή αποτύπωμα installer.");
+        input.Position = 0;
+        string actual = Convert.ToHexString(await SHA256.HashDataAsync(input,ct).ConfigureAwait(false));
+        ct.ThrowIfCancellationRequested();
+        if (input.Length != expectedSize || !actual.Equals(expectedHash,StringComparison.OrdinalIgnoreCase))
+            throw new InvalidDataException("Αποτυχία SHA-256. Δεν εκτελέστηκε installer.");
     }
 
     private static void RejectLinks(string path)
@@ -226,8 +270,7 @@ internal sealed class ReleaseUpdateWindow : Window
             {
                 for (int n=0;n<6;n++)
                 {
-                    if (url.Scheme != "https" || url.Port != 443 || url.UserInfo.Length != 0 ||
-                        !(url.Host == "github.com" || url.Host == "release-assets.githubusercontent.com" || url.Host == "objects.githubusercontent.com"))
+                    if (!TrustedDownloadUri(url))
                         throw new InvalidDataException("Μη έμπιστη ανακατεύθυνση.");
                     response = await http.GetAsync(url,HttpCompletionOption.ResponseHeadersRead,deadline.Token);
                     if ((int)response.StatusCode is >= 300 and < 400)
@@ -236,16 +279,19 @@ internal sealed class ReleaseUpdateWindow : Window
                 }
                 if (response == null) throw new InvalidDataException("Πολλές ανακατευθύνσεις.");
                 response.EnsureSuccessStatusCode();
+                if (response.StatusCode != HttpStatusCode.OK) throw new InvalidDataException("Μη αναμενόμενη απόκριση λήψης.");
                 if (response.Content.Headers.ContentLength is long length && length != chosen.Size) throw new InvalidDataException("Ασυμφωνία μεγέθους.");
                 await using var input = await response.Content.ReadAsStreamAsync(deadline.Token);
                 await using (var output = new FileStream(file,FileMode.CreateNew,FileAccess.Write,FileShare.None))
                 {
                     byte[] buffer = new byte[65536]; long done=0; int n;
+                    var progressClock = Stopwatch.StartNew();
                     while ((n=await input.ReadAsync(buffer,deadline.Token))>0)
                     {
                         done+=n; if (done>chosen.Size) throw new InvalidDataException("Υπέρβαση μεγέθους.");
                         await output.WriteAsync(buffer.AsMemory(0,n),deadline.Token);
-                        if (!closed) { bar.Visibility=Visibility.Visible; bar.Value=100.0*done/chosen.Size; status.Text=$"Λήψη… {bar.Value:0}%"; }
+                        if (!closed && (done == chosen.Size || progressClock.ElapsedMilliseconds >= 100))
+                        { bar.Visibility=Visibility.Visible; bar.Value=100.0*done/chosen.Size; status.Text=$"Λήψη… {bar.Value:0}%"; progressClock.Restart(); }
                     }
                     if (done!=chosen.Size) throw new InvalidDataException("Ελλιπής λήψη.");
                     output.Flush(true);
@@ -254,9 +300,8 @@ internal sealed class ReleaseUpdateWindow : Window
             finally { response?.Dispose(); }
             RejectLinks(file);
             using var locked = new FileStream(file,FileMode.Open,FileAccess.Read,FileShare.Read);
-            string actual = Convert.ToHexString(await SHA256.HashDataAsync(locked,deadline.Token));
-            if (locked.Length!=chosen.Size || !actual.Equals(chosen.Sha256,StringComparison.OrdinalIgnoreCase))
-                throw new InvalidDataException("Αποτυχία SHA-256. Δεν εκτελέστηκε installer.");
+            if (!closed) status.Text = "Επαλήθευση ακεραιότητας installer…";
+            await VerifyDownloadedPayload(locked,chosen.Size,chosen.Sha256,deadline.Token);
             deadline.Token.ThrowIfCancellationRequested();
             // The updater never discards unsaved annotations or reading position.
             if (closed || !saveReader())
