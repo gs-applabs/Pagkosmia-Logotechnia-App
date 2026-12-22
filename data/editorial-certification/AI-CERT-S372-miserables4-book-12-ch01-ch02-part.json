@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S372-miserables4-book-12-ch01-ch02-part",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-22",
+  "method": "After translation, a separate second pass in which each listed row was re-read in Greek against the pinned French of the S182B seed text (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Defects found were corrected in a replayed package before hashing.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is the same model that produced the translation, so it can share its blind spots",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/miserables-4.json",
+  "baseCommit": "af4466fc61f1b6e035424052c6cae7f583d30832",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 177,
+  "collatedRows": 46,
+  "certifiedRows": 46,
+  "certifiedRanges": [
+    [
+      "miserables-4-02467",
+      "miserables-4-02512"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "miserables-4-02467": "aa7266acbd01ded160206381afcc83ae0b8492490c69b52e16bc7998a48bf710",
+    "miserables-4-02468": "c8c0d8d18394327d36392d204e62a530c822f28c40772620c402cf6164cdbc02",
+    "miserables-4-02469": "a244ec96c08a0e3a546240ac8382193b33a688034d51e17f2a5ec4a0278b8f3e",
+    "miserables-4-02470": "cee60d527cd0c57e2d9549fed889eb4225b92d5aabc8082b3d53b19508452e23",
+    "miserables-4-02471": "44a9a88f9db09dddb71d2e57ef645b30c20eac61989ced9e5e9b3ec303f72595",
+    "miserables-4-02472": "937b4c32f69861455367c4dbf663df9c089e72bce170ee207bc84093d5a1f5b0",
+    "miserables-4-02473": "7e45e9fa238ad7aef47ea5595e2f80dfe8e2fc6ce516a7898031ffcd1a89a078",
+    "miserables-4-02474": "2d4ed5a22873d59c8b3c334e5d040ade3091f1691f25fe4010765d40a2a111f2",
+    "miserables-4-02475": "47e25b5b63e1057d3136cdd770d1d0db92da2067e5555a18fe3f6b517191635d",
+    "miserables-4-02476": "4d966800d24dcd8ee376b6316fb1d2e1096a7121d71c1d254ad791b78aeee1c0",
+    "miserables-4-02477": "a9749658553ac20fca4be656f24a7f0b7349d7f49383eff36cd1ce0581fee23f",
+    "miserables-4-02478": "0ca058892f49fd89106a641fb645163f6c6ae55dbfc6857089c67cdd5014d278",
+    "miserables-4-02479": "233de2516f37e4d6438366d05e5002ad8140919e60d20de6649343d3e7c52d13",
+    "miserables-4-02480": "3f0d55bfe70730724ad89ca5b0fb19a8cc6cd65691691bf93403ed15162d0f22",
+    "miserables-4-02481": "047c96f8d4406ad6642b509e65addc60dd6c7a09bc0b13bf4b16300533043d50",
+    "miserables-4-02482": "36b82467eeb68ad01b84ed4cfd1604f31d7974ac721191bd0cde8e607cee9ca9",
+    "miserables-4-02483": "03b57322dad4557827183e9a5949c62d73c703282694dbcc6128d88c3919aac7",
+    "miserables-4-02484": "0b5b0b69c29652c17c402182974e39f8505eff8d9144d81fd8adc263885266ec",
+    "miserables-4-02485": "41aabe5bea3b5ff11c5d7f4b95aa5e3eaeccc78be5672c31033426c9667088db",
+    "miserables-4-02486": "98e48219fee4791b87bf6fc15584016f1b565cd589741e8d0c60867800234cbc",
+    "miserables-4-02487": "9aff921b8373027b9e22bfc2bc9b442215822f23fbdd81a555abcba38cbe75fa",
+    "miserables-4-02488": "963013556da1f2d04c445616f4d6d1d389a4297f2e2c51b090b6b9506fc0e757",
+    "miserables-4-02489": "5f5d49c59a5e85483a5942ce16fd5204529491b8fdff46e522d23182e465ab28",
+    "miserables-4-02490": "5650104ed4ad084f8e89989348a1216a6a52dedb24dddb27ad68e2bffcc13799",
+    "miserables-4-02491": "d18d79335f133b0e260934b35ba316e8db35905036dec26d48285b0f81d9a13a",
+    "miserables-4-02492": "3f6f06ec51c0636d9b077a2a5a3c29f5ecb1e283f714e41421a0fc7f9f73e526",
+    "miserables-4-02493": "a6987a8917146dea9ed1932b02cb0b692a61a5bdbdb6cbc912963946d2c60479",
+    "miserables-4-02494": "078beb5d13f9c0c5a506b16be38ada656ac1064e45c822e7c5c48a021d97a480",
+    "miserables-4-02495": "22dc0a60109440a65b111d8009a728a6439c74a82f407769fe242afe972bfcfb",
+    "miserables-4-02496": "1a92367f087bc162b710d6540379ec241c58b5973ac3a3f82e8bcbb1fde3c890",
+    "miserables-4-02497": "1ac6e58b4475c1aeebca9e9d2341a94e6e979017ef41b537d04a6e811828e48e",
+    "miserables-4-02498": "f895f8c4cf8a41c19b46eb0eb3e56719cf94bb601a283a09fcb121797acf9bc1",
+    "miserables-4-02499": "3b5c752d35d33c50b3dabed00361542e3a13e0bf1401bd5fe427f0c59328ac0c",
+    "miserables-4-02500": "f4c60e780ee2284988af0b9d25ebf83b65401246de777cd8e90b19c33d77f096",
+    "miserables-4-02501": "c449c6250b1ebaf66c81f93ff034fc7e44fc964d9b720ff926000ffd2c319bd3",
+    "miserables-4-02502": "1000ac396f62d05a5104feac8c4c0bb1637a281af8ba29e89d1a373b0e6cc0d8",
+    "miserables-4-02503": "0f8b3aa4fc14dd181b9ce23f3faa2ecb1a742f5454e5602afc20df7edf4e93ce",
+    "miserables-4-02504": "e6b4772eee01ac21ef9a5c03893b8525053cfba352f66a7f673ab25fac137f06",
+    "miserables-4-02505": "41ecda22d62aadab8239421c9c8a86932b54bc03412ce6303b88cfa251118a87",
+    "miserables-4-02506": "9a21cfef0fd7a691d55ee4b25c8773b626379dfbdf8efd679fb5eee1068290cb",
+    "miserables-4-02507": "1567dd4d8fb9c9b2accb7c7ace63aa9c7a596e030446efff07041aa8ee20f8b8",
+    "miserables-4-02508": "179ee2ce2baa7ed2f44d05dc0f404c6047646e73d0d1be1dfc5d537a44e71491",
+    "miserables-4-02509": "777bf2c690bcc7e8cad524a8f6d43e200d0a7ba0dbb8d16699648c30653e0dc3",
+    "miserables-4-02510": "48bf1984f5395a4d4f50d38bc217df8ba9cb6114f47022b3d0ec0a3224e199a6",
+    "miserables-4-02511": "32ce2177a47df2717c52c0ed7fd8a7612f49600c38132c75f1de8e35f33b2dae",
+    "miserables-4-02512": "a8d0deca9019b5e47cc68c9e2dd5765902052654dc72b4d1c53009c67c2af7ff"
+  },
+  "aggregateSha256": "7d9bbee03ec15bba33ce42eaecdd81db14c6e4a5fec5c86c6cd2019a438b5f13",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [
+    {
+      "id": "miserables-4-02474",
+      "note": "«Όπως έχουμε πει, η «Κόρινθος» ήταν ένας από τους τόπους συνάντησης, αν όχι συγκέντρωσης, του Κουρφεράκ και των φίλων του. Ήταν ο Γκρανταίρ που είχε ανακαλύψει την «Κόρινθο». Είχε μπει εκεί εξαιτίας του Carpe Horas και είχε ξαναγυρίσει εξαιτίας των κυπρίνων με λίπος. Εκεί έπινε κανείς, εκεί έτρωγε, εκεί φώναζε· πλήρωνε λίγα, πλήρωνε άσχημα, δεν πλήρωνε, ήταν πάντοτε ευπρόσδεκτος. Ο γερο-Υσλού ήταν καλός άνθρωπος.» -> «Όπως έχουμε πει, η «Κόρινθος» ήταν ένας από τους τόπους συνάντησης, αν όχι συγκέντρωσης, του Κουρφεράκ και των φίλων του. Ήταν ο Γκραντέρ που είχε ανακαλύψει την «Κόρινθο». Είχε μπει εκεί εξαιτίας του Carpe Horas και είχε ξαναγυρίσει εξαιτίας των κυπρίνων με λίπος. Εκεί έπινε κανείς, εκεί έτρωγε, εκεί φώναζε· πλήρωνε λίγα, πλήρωνε άσχημα, δεν πλήρωνε, ήταν πάντοτε ευπρόσδεκτος. Ο γερο-Υσλού ήταν καλός άνθρωπος.»",
+      "package": "S373-miserables4-book-12-collation-corrections-2"
+    },
+    {
+      "id": "miserables-4-02491",
+      "note": "«Ο Λαιγκλ από το Μω, το ξέρουμε, έμενε μάλλον στου Ζολύ παρά αλλού. Είχε κατοικία όπως το πουλί έχει ένα κλαδί. Οι δύο φίλοι ζούσαν μαζί, έτρωγαν μαζί, κοιμόνταν μαζί. Όλα ήταν κοινά μεταξύ τους, ακόμη και, λιγάκι, η Μουζικέτα. Ήταν αυτό που στους μοναχούς λένε bini, ζευγάρι. Το πρωί της 5ης Ιουνίου πήγαν να προγευματίσουν στην «Κόρινθο». Ο Ζολύ, βουλωμένος, είχε ένα γερό συνάχι που ο Λαιγκλ άρχιζε να το μοιράζεται. Το ρούχο του Λαιγκλ ήταν τριμμένο, ενώ ο Ζολύ ήταν καλοντυμένος.» -> «Ο Λαίγκλ από το Μω, το ξέρουμε, έμενε μάλλον στου Ζολύ παρά αλλού. Είχε κατοικία όπως το πουλί έχει ένα κλαδί. Οι δύο φίλοι ζούσαν μαζί, έτρωγαν μαζί, κοιμόνταν μαζί. Όλα ήταν κοινά μεταξύ τους, ακόμη και, λιγάκι, η Μουζικέτα. Ήταν αυτό που στους μοναχούς λένε bini, ζευγάρι. Το πρωί της 5ης Ιουνίου πήγαν να προγευματίσουν στην «Κόρινθο». Ο Ζολύ, βουλωμένος, είχε ένα γερό συνάχι που ο Λαίγκλ άρχιζε να το μοιράζεται. Το ρούχο του Λαίγκλ ήταν τριμμένο, ενώ ο Ζολύ ήταν καλοντυμένος.»",
+      "package": "S373-miserables4-book-12-collation-corrections-2"
+    },
+    {
+      "id": "miserables-4-02495",
+      "note": "«– Στρείδια, τυρί και ζαμπόν, είπε ο Λαιγκλ.» -> «– Στρείδια, τυρί και ζαμπόν, είπε ο Λαίγκλ.»",
+      "package": "S373-miserables4-book-12-collation-corrections-2"
+    },
+    {
+      "id": "miserables-4-02498",
+      "note": "«Η Ζιμπλότ, αναγνωρίζοντας τον Ζολύ και τον Λαιγκλ, έβαλε ένα μπουκάλι κρασί στο τραπέζι.» -> «Η Ζιμπλότ, αναγνωρίζοντας τον Ζολύ και τον Λαίγκλ, έβαλε ένα μπουκάλι κρασί στο τραπέζι.»",
+      "package": "S373-miserables4-book-12-collation-corrections-2"
+    },
+    {
+      "id": "miserables-4-02501",
+      "note": "«Ήταν ο Γκρανταίρ.» -> «Ήταν ο Γκραντέρ.»",
+      "package": "S373-miserables4-book-12-collation-corrections-2"
+    },
+    {
+      "id": "miserables-4-02502",
+      "note": "«Ο Γκρανταίρ πήρε ένα σκαμνί και κάθισε στο τραπέζι.» -> «Ο Γκραντέρ πήρε ένα σκαμνί και κάθισε στο τραπέζι.»",
+      "package": "S373-miserables4-book-12-collation-corrections-2"
+    },
+    {
+      "id": "miserables-4-02503",
+      "note": "«Η Ζιμπλότ, βλέποντας τον Γκρανταίρ, έβαλε δύο μπουκάλια κρασί στο τραπέζι.» -> «Η Ζιμπλότ, βλέποντας τον Γκραντέρ, έβαλε δύο μπουκάλια κρασί στο τραπέζι.»",
+      "package": "S373-miserables4-book-12-collation-corrections-2"
+    },
+    {
+      "id": "miserables-4-02505",
+      "note": "«– Θα τα πιεις αυτά τα δύο μπουκάλια; ρώτησε ο Λαιγκλ τον Γκρανταίρ.» -> «– Θα τα πιεις αυτά τα δύο μπουκάλια; ρώτησε ο Λαίγκλ τον Γκραντέρ.»",
+      "package": "S373-miserables4-book-12-collation-corrections-2"
+    },
+    {
+      "id": "miserables-4-02506",
+      "note": "«Ο Γκρανταίρ απάντησε:» -> «Ο Γκραντέρ απάντησε:»",
+      "package": "S373-miserables4-book-12-collation-corrections-2"
+    },
+    {
+      "id": "miserables-4-02508",
+      "note": "«Οι άλλοι είχαν αρχίσει τρώγοντας, ο Γκρανταίρ άρχισε πίνοντας. Μισό μπουκάλι καταβροχθίστηκε στη στιγμή.» -> «Οι άλλοι είχαν αρχίσει τρώγοντας, ο Γκραντέρ άρχισε πίνοντας. Μισό μπουκάλι καταβροχθίστηκε στη στιγμή.»",
+      "package": "S373-miserables4-book-12-collation-corrections-2"
+    },
+    {
+      "id": "miserables-4-02509",
+      "note": "«– Έχεις λοιπόν τρύπα στο στομάχι; ξαναείπε ο Λαιγκλ.» -> «– Έχεις λοιπόν τρύπα στο στομάχι; ξαναείπε ο Λαίγκλ.»",
+      "package": "S373-miserables4-book-12-collation-corrections-2"
+    },
+    {
+      "id": "miserables-4-02510",
+      "note": "«– Εσύ έχεις μια στον αγκώνα, είπε ο Γκρανταίρ.» -> «– Εσύ έχεις μια στον αγκώνα, είπε ο Γκραντέρ.»",
+      "package": "S373-miserables4-book-12-collation-corrections-2"
+    }
+  ],
+  "openLociNotCertified": []
+}
