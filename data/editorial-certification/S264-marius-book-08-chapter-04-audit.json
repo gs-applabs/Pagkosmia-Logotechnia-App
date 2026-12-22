@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "pass": "S264",
+  "baselineCommit": "72ac4fab1566b65c4134c81517dd71684f62446d",
+  "work": "hugo/miserables-3",
+  "book": 8,
+  "chapters": [
+    4
+  ],
+  "scope": "Marius Book VIII chapter IV, IDs 01106–01193. 88 rows read against pinned French, 84 changed.",
+  "package": {
+    "id": "S264-marius-book-08-chapter-04",
+    "path": "data/corpus-sync/patches/S264-marius-book-08-chapter-04.json",
+    "blob": "a0909b3ba3b86d7ade469fa728553ef0dbee5e1c",
+    "rows": 84
+  },
+  "rowsReviewed": 88,
+  "rowsChanged": 84,
+  "unchangedRows": 4,
+  "packageSha256": "d6cabd61f0e0f94baa3545b34831c5b01bb3be3bddf8a68b19f0233b2a62fbf6",
+  "greekWordsInReviewedRows": 2285,
+  "sourceWords": 2477,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 82,
+  "replayedRows": 7453,
+  "replayedBooks": 9,
+  "overlap": 0,
+  "overlapDetail": {},
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Marius Book VIII chapter V, ID 01194",
+  "unresolvedLoci": [
+    {
+      "id": "miserables-3-01117",
+      "note": "«pain à cacheter» rendered «όστιος»."
+    },
+    {
+      "id": "miserables-3-01119",
+      "note": "Jondrette letter errors imitated."
+    },
+    {
+      "id": "miserables-3-01157",
+      "note": "Song rendered freely; names Lolotte/Jacquot transliterated."
+    },
+    {
+      "id": "miserables-3-01188",
+      "note": "Argot burst rendered with Greek slang, not word-for-word."
+    }
+  ],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}
