@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "pass": "S314",
+  "baselineCommit": "f3b8d7f55bcb117840f0f3e01c7ab805bdca29e0",
+  "work": "hugo/miserables-4",
+  "book": 6,
+  "chapters": [
+    6,
+    1
+  ],
+  "scope": "Les Misérables IV Book V ch. VI – Book VI ch. I (part), IDs 00978–01009. 32 rows read against pinned French, 30 changed.",
+  "package": {
+    "id": "S314-miserables4-book-05-ch06-to-book-06-ch01",
+    "path": "data/corpus-sync/patches/S314-miserables4-book-05-ch06-to-book-06-ch01.json",
+    "blob": "e876891c523fa7411cb2a03cc74fbada1dd0554a",
+    "rows": 30
+  },
+  "rowsReviewed": 32,
+  "rowsChanged": 30,
+  "unchangedRows": 2,
+  "packageSha256": "f897d2a7e4fe348106eeac616f6c91dd42de698f38fc5b37297a6d986262f833",
+  "greekWordsInReviewedRows": 1415,
+  "sourceWords": 1478,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 130,
+  "replayedRows": 9486,
+  "replayedBooks": 9,
+  "overlap": 1,
+  "overlapDetail": {
+    "S230-hugo-latin-homoglyphs": 1
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "hugo/miserables-4, ID 01010",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}
