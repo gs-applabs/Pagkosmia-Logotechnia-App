@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "pass": "S258",
+  "baselineCommit": "53cfe37cb8d51c7c55d07216c8a4ae4a03c95cb9",
+  "work": "hugo/miserables-3",
+  "book": 6,
+  "chapters": [
+    7,
+    8,
+    9
+  ],
+  "scope": "Marius Book VI chapters VII–IX, IDs 00892–00949. 58 rows read against pinned French, 49 changed.",
+  "package": {
+    "id": "S258-marius-book-06-chapters-07-09",
+    "path": "data/corpus-sync/patches/S258-marius-book-06-chapters-07-09.json",
+    "blob": "884e6e30f65b434fd438ce8fb14f6643fb3a14d2",
+    "rows": 49
+  },
+  "rowsReviewed": 58,
+  "rowsChanged": 49,
+  "unchangedRows": 9,
+  "packageSha256": "dc44ff676d599551dfd0426cc703a0a48e98cf6ef748ab032de9cdc21140bd45",
+  "greekWordsInReviewedRows": 1974,
+  "sourceWords": 2063,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 76,
+  "replayedRows": 7209,
+  "replayedBooks": 9,
+  "overlap": 0,
+  "overlapDetail": {},
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Marius Book VII, ID 00950",
+  "unresolvedLoci": [
+    {
+      "id": "miserables-3-00897",
+      "note": "Initials «U. F.» and the name Ursule kept with Latin letters where the initial matters."
+    },
+    {
+      "id": "miserables-3-00903",
+      "note": "«prairial» (Republican month) rendered «Ιουνίου»."
+    },
+    {
+      "id": "miserables-3-00908",
+      "note": "Invalide uniform terminology not checked."
+    },
+    {
+      "id": "miserables-3-00949",
+      "note": "«quart-d’œil» (slang for police commissary/spy) rendered «χαφιές»."
+    }
+  ],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}
