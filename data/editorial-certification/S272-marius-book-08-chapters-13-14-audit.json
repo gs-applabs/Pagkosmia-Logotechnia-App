@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "pass": "S272",
+  "baselineCommit": "0b0c81177d52c798a60852ea80162483c4928264",
+  "work": "hugo/miserables-3",
+  "book": 8,
+  "chapters": [
+    13,
+    14
+  ],
+  "scope": "Marius Book VIII chapters XIII–XIV, IDs 01576–01678. 103 rows read against pinned French, 96 changed.",
+  "package": {
+    "id": "S272-marius-book-08-chapters-13-14",
+    "path": "data/corpus-sync/patches/S272-marius-book-08-chapters-13-14.json",
+    "blob": "5e348a62bd8a51b2965e5fb9d37e29b245ebacde",
+    "rows": 96
+  },
+  "rowsReviewed": 103,
+  "rowsChanged": 96,
+  "unchangedRows": 7,
+  "packageSha256": "492ad3c58db2e10e444eabf556fbd2480b6e64367a99d853136967f7a6e6186f",
+  "greekWordsInReviewedRows": 1988,
+  "sourceWords": 2094,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 90,
+  "replayedRows": 7906,
+  "replayedBooks": 9,
+  "overlap": 0,
+  "overlapDetail": {},
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Marius Book VIII chapter XV, ID 01679",
+  "unresolvedLoci": [
+    {
+      "id": "miserables-3-01596",
+      "note": "Argot «fafiot de cinq cents balles» rendered loosely."
+    },
+    {
+      "id": "miserables-3-01599",
+      "note": "«maringotte» rendered σούστα."
+    },
+    {
+      "id": "miserables-3-01643",
+      "note": "«queue-rouge» (stage clown) rendered descriptively."
+    },
+    {
+      "id": "miserables-3-01668",
+      "note": "«coups de poing» pistol name rendered literally as γροθιές."
+    }
+  ],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}
