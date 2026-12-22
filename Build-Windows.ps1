@@ -249,6 +249,9 @@ try {
         $qaSetup = Join-Path $qaFolder 'PGK-CI-Setup.exe'
     }
     $qaSetupHash = (Get-FileHash -LiteralPath $qaSetup -Algorithm SHA256).Hash
+    if ($Fixture -and $env:GITHUB_ACTIONS -eq 'true') {
+        & (Join-Path $root 'tools\capture_installer_wizard.ps1') -Setup $qaSetup -Stage $stage -Output (Join-Path $logs 'wizard-native')
+    }
     $target = Join-Path $stage 'installed'
     Run-Gate $qaSetup 'silent install' @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', ('/DIR="' + $target + '"'))
     try {

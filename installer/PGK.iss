@@ -35,6 +35,9 @@ AppPublisher=GS App Labs
 AppPublisherURL=https://github.com/gs-applabs/Pagkosmia-Logotechnia-App
 #ifdef Fixture
 DefaultDirName={localappdata}\Programs\PGK-InstallQA
+DisableWelcomePage=no
+DisableDirPage=no
+UsePreviousAppDir=no
 #else
 DefaultDirName={localappdata}\Programs\PagkosmiaLogotechniaWpfPreview
 #endif
@@ -72,3 +75,62 @@ Name: "{autodesktop}\{#ProductName}"; Filename: "{app}\PGK.Desktop.Wpf.exe"; Tas
 [Run]
 Filename: "{app}\PGK.Desktop.Wpf.exe"; Parameters: "--installer-intro {language}"; Description: "{cm:PlayIntro}"; Flags: waituntilterminated postinstall skipifsilent runasoriginaluser
 Filename: "{app}\PGK.Desktop.Wpf.exe"; Description: "{cm:LaunchProgram,{#ProductName}}"; Flags: nowait postinstall skipifsilent
+
+
+#ifdef Fixture
+[Code]
+// Diagnostic handshake for the existing disposable installer only.
+// The real preview/legacy release never compiles this code.
+var VisualEvidenceDir: String;
+
+procedure InitializeWizard;
+var Requested: String;
+begin
+  VisualEvidenceDir := '';
+  Requested := ExpandConstant('{param:PGKVisualEvidence|}');
+  if (Requested <> '') and (GetEnv('GITHUB_ACTIONS') = 'true') and
+     DirExists(Requested) and FileExists(AddBackslash(Requested) + 'fixture-only.marker') then
+    VisualEvidenceDir := Requested;
+end;
+
+procedure CurPageChanged(CurPageID: Integer);
+var PageName, Evidence: String;
+begin
+  if VisualEvidenceDir = '' then Exit;
+  case CurPageID of
+    wpWelcome: PageName := 'welcome';
+    wpSelectDir: PageName := 'directory';
+    wpSelectTasks: PageName := 'tasks';
+    wpReady: PageName := 'ready';
+  else
+    Exit;
+  end;
+  Evidence := IntToStr(WizardForm.Handle) + #13#10 +
+    IntToStr(WizardForm.NextButton.Handle) + #13#10 +
+    IntToStr(WizardForm.CancelButton.Handle) + #13#10;
+  if not SaveStringToFile(AddBackslash(VisualEvidenceDir) + PageName + '.ready', Evidence, False) then
+    RaiseException('Cannot write isolated wizard evidence marker.');
+end;
+
+function NextButtonClick(CurPageID: Integer): Boolean;
+begin
+  // The visual pass must stop at Ready, not submit an install.
+  Result := (VisualEvidenceDir = '') or (CurPageID <> wpReady);
+end;
+
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+begin
+  Result := '';
+  if VisualEvidenceDir <> '' then
+    Result := 'Visual evidence only: installation is not permitted.';
+end;
+
+procedure CancelButtonClick(CurPageID: Integer; var Cancel, Confirm: Boolean);
+begin
+  if VisualEvidenceDir <> '' then
+  begin
+    Cancel := True;
+    Confirm := False;
+  end;
+end;
+#endif
