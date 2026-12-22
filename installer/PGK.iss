@@ -134,3 +134,4 @@ begin
   end;
 end;
 #endif
+#include "webview2.iss"
