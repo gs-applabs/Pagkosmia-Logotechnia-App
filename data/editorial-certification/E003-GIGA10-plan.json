@@ -718,7 +718,7 @@
       "recordedSteps": null,
       "logs": "404 BlobNotFound"
     },
-    "blocker": "S185–S228 candidates registered in AutoSync. Fantine Books III–VIII, preface and Book I chapters I–XIV, and Cosette Books I–VIII stored prose reviewed. Fantine Book II chapter XII onward outstanding before Marius. Full registry replay and installed corpus remain unverified; 47 Barre conflicts, remaining prose, external collation, artwork and rights gates open. AutoSync v2 Windows deployment unverified.",
+    "blocker": "S185–S228 candidates registered in AutoSync. Fantine Books III–VIII, preface and Book I chapters I–XIV, and Cosette Books I–VIII stored prose reviewed. Fantine Book III onward outstanding before Marius. Full registry replay and installed corpus remain unverified; 47 Barre conflicts, remaining prose, external collation, artwork and rights gates open. AutoSync v2 Windows deployment unverified.",
     "publicMainReconciliation": {
       "asOf": "2026-12-15",
       "sourceCommit": "c52f99a9d4bba4966a64e124aab96869c2e588ce",
@@ -11483,14 +11483,23 @@
               "chapters": 6,
               "rows": 125,
               "qualification": "Fantine Book II chapters VI–XI, IDs 00779–00908 excluding chapter headings. Self-reviewed translation; no external certification."
+            },
+            {
+              "path": "data/editorial-certification/S234-fantine-book-02-chapters-12-13-audit.json",
+              "blob": "416229c84953e7ab26b52f7d18a511f4f7c23a95",
+              "work": "hugo/miserables-1.json",
+              "book": 2,
+              "chapters": 2,
+              "rows": 141,
+              "qualification": "Fantine Book II chapters XII–XIII, IDs 00910–01051 excluding chapter headings. Self-reviewed translation; no external certification."
             }
           ],
-          "chapters": 145,
-          "rows": 5148,
-          "changed": 4949,
-          "greekWordsInReviewedRows": 199631,
+          "chapters": 147,
+          "rows": 5289,
+          "changed": 5086,
+          "greekWordsInReviewedRows": 203495,
           "qualification": "Stored chapter scope only; historical external witness claims provisional, no final certification.",
-          "next": "Fantine Book II chapter XII, ID 00910"
+          "next": "Fantine Book III chapter I, ID 01054"
         }
       },
       "correctedPriorPass": {
@@ -11532,18 +11541,18 @@
       "autoSync": {
         "status": "user-reports-installed-data-channel-published",
         "manifest": "data/corpus-sync/manifest.json",
-        "manifestBlob": "ddf7c7bf15e5bdd8768601d53f4f8fe02dd97455",
+        "manifestBlob": "de6bbffbfbdc66f3325170dc6b9f4dad1c2f1678",
         "protocol": "docs/PGK-CORPUS-AUTOSYNC.md",
         "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
         "seedLibraryId": "libfile_ec84150b6e088191b7f1fe030b0efa9c",
         "libraryFolder": "/GS-App-Labs/PGK/Corpus",
-        "packageRows": 5481,
+        "packageRows": 5618,
         "localTestsPassed": 6,
         "windowsTaskVerified": false,
         "productionIntegrated": false,
         "mandatoryRule": "Every subsequent pass append exact hash-bound data package to registry in same commit; no user manual transfer per session.",
-        "packageCount": 51,
-        "lastPackage": "S233-fantine-book-02-chapters-06-11",
+        "packageCount": 52,
+        "lastPackage": "S234-fantine-book-02-chapters-12-13",
         "lastRegistryRepair": {
           "superseded": "S193-fantine-book-07-chapter-09",
           "replacement": "S193R-fantine-book-07-chapter-09",
@@ -11558,19 +11567,19 @@
           "requiresOneTimeLocalUpdate": true
         },
         "overlapIndex": "data/corpus-sync/overlap-index.json",
-        "overlapIndexBlob": "dd82a43b4701aa8db5844b5d337e094ed017a0f0",
+        "overlapIndexBlob": "9dc32647b2cee9458d21c3e8825853421dcd21ee",
         "reviewBuilder": "tools/pgk-autosync/pgk_build_review.py",
         "reviewBuilderBlob": "f737f38d394a2915ae6745edbdc982d364801c75"
       }
     },
     "latestOfflinePass": {
-      "path": "data/editorial-certification/S233-fantine-book-02-chapters-06-11-audit.json",
-      "blob": "f3e4385de42722353066199b98c5653ee97a801b",
-      "pass": "S233",
-      "reviewedRows": 125,
-      "changedRows": 123,
-      "greekWordsInReviewedRows": 7821,
-      "chapterRangesReviewed": 6,
+      "path": "data/editorial-certification/S234-fantine-book-02-chapters-12-13-audit.json",
+      "blob": "416229c84953e7ab26b52f7d18a511f4f7c23a95",
+      "pass": "S234",
+      "reviewedRows": 141,
+      "changedRows": 137,
+      "greekWordsInReviewedRows": 3864,
+      "chapterRangesReviewed": 2,
       "canonicalCredit": 0,
       "productionIntegrated": false
     }
