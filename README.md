@@ -52,7 +52,7 @@ python3 tools/linux/package.py publish --out packages --version 1.5.0-alpha.16  
 pagkosmia-logotechnia --corpus /διαδρομή/Corpus
 ```
 
-Τα πακέτα δεν περιέχουν τη βιβλιοθήκη· διαβάζεται από `/usr/share/pagkosmia-logotechnia/Corpus`, `--corpus` ή `PGK_CORPUS`. Το προφίλ μένει στο `~/.local/share/GS App Labs/PagkosmiaLogotechnia/`. Η υποστήριξη διανομών τεκμηριώνεται μόνο από το workflow «PGK Linux CI».
+Τα πακέτα δεν περιέχουν τη βιβλιοθήκη· διαβάζεται από `/usr/share/pagkosmia-logotechnia/Corpus`, `--corpus` ή `PGK_CORPUS`. Το προφίλ μένει στο `~/.local/share/PagkosmiaLogotechnia-1.5-preview/`. Η υποστήριξη διανομών τεκμηριώνεται μόνο από το workflow «PGK Linux CI».
 
 ## Τεκμηρίωση
 - [Build](docs/BUILD-EL.md)
