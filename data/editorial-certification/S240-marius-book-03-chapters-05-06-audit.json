@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "pass": "S240",
+  "baselineCommit": "22f1bd06509ec6d55bd4c2c13a936e9fdbed5f1d",
+  "work": "hugo/miserables-3",
+  "book": 3,
+  "chapters": [
+    5,
+    6
+  ],
+  "scope": "Marius Book III chapters V–VI, IDs 00250–00302. 53 rows read against pinned French, 49 changed.",
+  "package": {
+    "id": "S240-marius-book-03-chapters-05-06",
+    "path": "data/corpus-sync/patches/S240-marius-book-03-chapters-05-06.json",
+    "blob": "4a9113fc39440a3bb84465cc4f2240e52492da36",
+    "rows": 49
+  },
+  "rowsReviewed": 53,
+  "rowsChanged": 49,
+  "unchangedRows": 4,
+  "packageSha256": "d10ea59c360bbb5de6adf70254fd56ed8215875bca3c3afe2cea4c8efd275007",
+  "greekWordsInReviewedRows": 2903,
+  "sourceWords": 3002,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 58,
+  "replayedRows": 6574,
+  "replayedBooks": 9,
+  "overlap": 0,
+  "overlapDetail": {},
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Marius Book III chapter VII, ID 00303",
+  "unresolvedLoci": [
+    {
+      "id": "miserables-3-00271",
+      "note": "«Mémorial de Sainte-Hélène» title rendered «Απομνημόνευμα της Αγίας Ελένης»; established Greek title not collated."
+    },
+    {
+      "id": "miserables-3-00285",
+      "note": "«pourvu que la haine fît la basse» rendered with the musical image «να κρατούσε το μπάσο»."
+    },
+    {
+      "id": "miserables-3-00293",
+      "note": "«jacobite» kept as ιακωβίτης (not Jacobin), following the French text."
+    },
+    {
+      "id": "miserables-3-00295",
+      "note": "«Géronte» rendered Γερόντιος."
+    }
+  ],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}
