@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "pass": "S247",
+  "baselineCommit": "6bc7b7dbf0cedc686dde29b3e74211ee6705542f",
+  "work": "hugo/miserables-3",
+  "book": 4,
+  "chapters": [
+    2,
+    3
+  ],
+  "scope": "Marius Book IV chapters II–III, IDs 00493–00565. 73 rows read against pinned French, 71 changed.",
+  "package": {
+    "id": "S247-marius-book-04-chapters-02-03",
+    "path": "data/corpus-sync/patches/S247-marius-book-04-chapters-02-03.json",
+    "blob": "e4a3c3c6478e1e7e2273a4d03b82f8f4ae63cc42",
+    "rows": 71
+  },
+  "rowsReviewed": 73,
+  "rowsChanged": 71,
+  "unchangedRows": 2,
+  "packageSha256": "6f644bd10e7b64a598a42b477a09250a3e9c196c41f4fc8c88ce3c853b1d9da5",
+  "greekWordsInReviewedRows": 1828,
+  "sourceWords": 1881,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 65,
+  "replayedRows": 6839,
+  "replayedBooks": 9,
+  "overlap": 0,
+  "overlapDetail": {},
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Marius Book IV chapter IV, ID 00566",
+  "unresolvedLoci": [
+    {
+      "id": "miserables-3-00494",
+      "note": "Seed French reads «mensuellement adossé»; the context indicates a transcription error for «sensuellement», rendered «ηδονικά». Needs collation against a printed edition."
+    },
+    {
+      "id": "miserables-3-00513",
+      "note": "Student slang (cul-de-plomb, blanc-bec, «tirés à quatre épingles») rendered approximately."
+    },
+    {
+      "id": "miserables-3-00518",
+      "note": "Boileau allusion (né/nez malin) not glossed."
+    },
+    {
+      "id": "miserables-3-00561",
+      "note": "Pun «enfantait / enfantrouvait» rendered «γεννούσε / έκανε έκθετα»."
+    }
+  ],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}
