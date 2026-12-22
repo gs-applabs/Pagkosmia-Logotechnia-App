@@ -21,11 +21,15 @@
   "baseCommit": "8590cbb501b29559cc119677d5aaf2a028b36d9b",
   "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
   "replayedPackages": 139,
-  "collatedRows": 73,
-  "certifiedRows": 73,
+  "collatedRows": 70,
+  "certifiedRows": 70,
   "certifiedRanges": [
     [
       "miserables-4-01314",
+      "miserables-4-01356"
+    ],
+    [
+      "miserables-4-01360",
       "miserables-4-01386"
     ]
   ],
@@ -73,9 +77,6 @@
     "miserables-4-01354": "b904b757c96058e0061e2caec9d7641b4ba613d80ce61cfc25051b1a58b8ccf9",
     "miserables-4-01355": "d11e4c681c00b3cf61bcdc13dba983abd5a2d744341bd1dfd8255ec75cdc11cf",
     "miserables-4-01356": "b46475ec15ac47826afb29477d5823f3b8ab87c5e4e18033a98dee98d4dc3340",
-    "miserables-4-01357": "69d0797b9a28b425ea162c0a5041b27a9752d91136279061c64dd110b84217ec",
-    "miserables-4-01358": "df3663359a0ee7d3944b5a68682a62308f065c26485250426babb0b86ae96777",
-    "miserables-4-01359": "d39043b5a5914eb8c2f8d1b80f97c4cdc4afbafbae776471f8d030f2a902364c",
     "miserables-4-01360": "b0d9f7629586483d8d9faf563fbc9fee15ddefdbce6ba4571d5ac65f4ad5f918",
     "miserables-4-01361": "adac049c83b17bac6ef2ff4d766671bd90883060d35cafdf21732f1b7a7a0de4",
     "miserables-4-01362": "23853b79619374d77bf253f6e1d362122e22db0a7883d81916426b6f615fbaf8",
@@ -104,7 +105,7 @@
     "miserables-4-01385": "5c31b54d4b15ea3785d9ad77048836c7c1f6aae7fb6118afd31d4547bd49c72a",
     "miserables-4-01386": "2a69f2d62194babff0fc5023219dd60bc569c87421a30f085146e1c12dc35c60"
   },
-  "aggregateSha256": "8277580a3e842b9cac73254998829d6cbc70915bec31962741b179185c38a030",
+  "aggregateSha256": "0b5c7404ea7df60914925f2ef3f96f8607ecb11bd289ff5c487804956abc07fe",
   "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
   "correctionsMade": [
     {
@@ -118,5 +119,18 @@
       "package": "S325-miserables4-collation-corrections-01314-01386"
     }
   ],
-  "openLociNotCertified": []
+  "openLociNotCertified": [
+    {
+      "id": "miserables-4-01357",
+      "note": "Withdrawn: the second pass did not re-read this row in Greek against the French, so the original record was wrong to list it."
+    },
+    {
+      "id": "miserables-4-01358",
+      "note": "Withdrawn: the second pass did not re-read this row in Greek against the French, so the original record was wrong to list it."
+    },
+    {
+      "id": "miserables-4-01359",
+      "note": "Withdrawn: the second pass did not re-read this row in Greek against the French, so the original record was wrong to list it."
+    }
+  ]
 }
