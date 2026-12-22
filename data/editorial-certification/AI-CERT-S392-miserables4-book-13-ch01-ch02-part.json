@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S392-miserables4-book-13-ch01-ch02-part",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-22",
+  "method": "After translation, a separate second pass in which each listed row was re-read in Greek against the pinned French of the S182B seed text (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Defects found were corrected in a replayed package before hashing.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is the same model that produced the translation, so it can share its blind spots",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/miserables-4.json",
+  "baseCommit": "3df9808ac751dc18d82727597f88ad232bfcdd83",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 193,
+  "collatedRows": 17,
+  "certifiedRows": 17,
+  "certifiedRanges": [
+    [
+      "miserables-4-02854",
+      "miserables-4-02870"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "miserables-4-02854": "4835c6a513c05fece37cf65a1a47b5c183fa3a318276d2f88558d88a7859c0be",
+    "miserables-4-02855": "83086fd4e93c1e37ec3085b98dbdb010e2c717cabc44470e9f274fd2a1f12a76",
+    "miserables-4-02856": "d502858f2c4ca951a227419f13af121b4572e255bddc65dc557df51477d496a1",
+    "miserables-4-02857": "f08b24c1486eca1fee2349b03ecf105fa10dc8e70dd2ff9a74b58c071e32a358",
+    "miserables-4-02858": "52a8477184fd58a30fdd9655ba39e657df346e1d57d5d0bb9fde9420369d1ba7",
+    "miserables-4-02859": "385697a6d0a6542fb0e6971e5fe311909fe862124e9887855e4f93ae92324a5e",
+    "miserables-4-02860": "c04fdcf2cef8f90959908e43bf1a7907ade8ebda48edd945e084313b96120d53",
+    "miserables-4-02861": "2ccf9816c8d48210341af0feeb6d435fe914fb64da38d20119d9453065dbb824",
+    "miserables-4-02862": "27a0afd15d1b7f5fda6db06ae2be57c00639257d92a552912d3c97b33aac8963",
+    "miserables-4-02863": "aafa9ad966a21d98bc661e2b6032b46c0cf499389a9e812751383f2f77840211",
+    "miserables-4-02864": "04330f18d4b06f8832404a22321c11cf8ca711b491391a35ca713740d5aaea13",
+    "miserables-4-02865": "bb543042042320fb2b0b6af9d6a0798b85d7c7d7a9280f29b1656869138609c6",
+    "miserables-4-02866": "523b04ccc92b41a16a2f6b5b7e705238b767ae2cc9291141086eb4002475d7d1",
+    "miserables-4-02867": "47846213e59bb55649c5b0e87cf7a8f5a9a717716f0a92e71e7deb1855e3fc9f",
+    "miserables-4-02868": "0c03e6467cfae964c6250d1e8e6b9ac385aae3079b8255b52a128b25a1db1792",
+    "miserables-4-02869": "6be954d469855f8658a9730f789f18d2f4be140f6e0ad355a1a528e36e1c1063",
+    "miserables-4-02870": "e72020d93c9b2a4754d2616eaf666ce773947cbedf09d027be10cdbb88987dc3"
+  },
+  "aggregateSha256": "9731c8b8b5aa20022b594ce6dbf0fe095c3ec28c100b242f3a92baa900bf7347",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [
+    {
+      "id": "miserables-4-02865",
+      "note": "«τον υπόκωφο κύλισμα» -> «το υπόκωφο κύλισμα»",
+      "package": "S393-miserables4-book-13-collation-corrections-2"
+    }
+  ],
+  "openLociNotCertified": []
+}
