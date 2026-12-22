@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "pass": "S323",
+  "baselineCommit": "ece03a468d14d6019afe2816c161398498f3f8fb",
+  "work": "hugo/miserables-4",
+  "book": 6,
+  "chapters": [
+    2
+  ],
+  "scope": "Corrections found by the second-pass AI collation of Les Misérables IV Book VI ch. II. 4 rows read against pinned French, 4 changed.",
+  "package": {
+    "id": "S323-miserables4-collation-corrections-01238-01313",
+    "path": "data/corpus-sync/patches/S323-miserables4-collation-corrections-01238-01313.json",
+    "blob": "f74709d324997d56ced5a4bfcafc876c6194bef3",
+    "rows": 4
+  },
+  "rowsReviewed": 4,
+  "rowsChanged": 4,
+  "unchangedRows": 0,
+  "packageSha256": "17f75b8d911f5cdb57295024ce8809b8fcabd8f3e37a1bce13a520d8df97b9d9",
+  "greekWordsInReviewedRows": 352,
+  "sourceWords": 393,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 137,
+  "replayedRows": 9796,
+  "replayedBooks": 9,
+  "overlap": 4,
+  "overlapDetail": {
+    "S322-miserables4-book-06-ch02-part": 4
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "hugo/miserables-4, ID 01314",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}
