@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "pass": "S228",
+  "baselineCommit": "070b0509d63e42b4d043e16e775fe4ac09824e84",
+  "work": "hugo/miserables-1.json",
+  "book": 1,
+  "chapters": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "scope": "Stored prose IDs 00270–00472 excluding chapter headings. 197 rows reviewed against pinned French, 188 changed.",
+  "package": {
+    "id": "S228-fantine-book-01-chapters-08-14",
+    "path": "data/corpus-sync/patches/S228-fantine-book-01-chapters-08-14.json",
+    "blob": "5d094af8554b43c60407a7d7601e7abe174cb954",
+    "rows": 188
+  },
+  "rowsReviewed": 197,
+  "rowsChanged": 188,
+  "unchangedRows": 9,
+  "packageSha256": "13a210a2562dca57e52f3f45371f64d23d6dd35f491b8ba21856901755ac081c",
+  "chapterStats": [
+    {
+      "chapter": 8,
+      "rows": 13,
+      "changed": 13,
+      "sourceWords": 1351,
+      "greekWords": 1315
+    },
+    {
+      "chapter": 9,
+      "rows": 18,
+      "changed": 18,
+      "sourceWords": 1399,
+      "greekWords": 1302
+    },
+    {
+      "chapter": 10,
+      "rows": 121,
+      "changed": 113,
+      "sourceWords": 4354,
+      "greekWords": 4052
+    },
+    {
+      "chapter": 11,
+      "rows": 17,
+      "changed": 17,
+      "sourceWords": 1545,
+      "greekWords": 1515
+    },
+    {
+      "chapter": 12,
+      "rows": 4,
+      "changed": 4,
+      "sourceWords": 995,
+      "greekWords": 1028
+    },
+    {
+      "chapter": 13,
+      "rows": 13,
+      "changed": 13,
+      "sourceWords": 1485,
+      "greekWords": 1407
+    },
+    {
+      "chapter": 14,
+      "rows": 11,
+      "changed": 10,
+      "sourceWords": 909,
+      "greekWords": 906
+    }
+  ],
+  "greekWordsInReviewedRows": 11525,
+  "sourceWords": 12038,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 46,
+  "replayedRows": 4944,
+  "replayedBooks": 5,
+  "previousRegistryPackagesCheckedViaBlobBoundIndex": 45,
+  "overlap": 0,
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "next": "Fantine Book II chapter I, ID 00473",
+  "unresolvedLoci": [
+    {
+      "id": "miserables-1-00273",
+      "note": "Proverb 'Comme on fait son lit on se couche' adapted for the pun on philosophy."
+    },
+    {
+      "id": "miserables-1-00280",
+      "note": "Senator's philosophical slang, 'maroufles', Needham eels and 'Le bon billet qu'a Adam' need specialist review."
+    },
+    {
+      "id": "miserables-1-00296",
+      "note": "Old titles and regiment ranks of the Faux family need historical check."
+    },
+    {
+      "id": "miserables-1-00373",
+      "note": "Historical allusions (Cartouche, Grève, Temple) not collated with an annotated edition."
+    },
+    {
+      "id": "miserables-1-00400",
+      "note": "Persecutors' names transliterated; standard Greek forms not verified."
+    },
+    {
+      "id": "miserables-1-00439",
+      "note": "'Suisse de la cathédrale' rendered as επόπτης της τάξης."
+    },
+    {
+      "id": "miserables-1-00444",
+      "note": "Roman curia titles (Rote, pallium, monsignor) need specialist review."
+    },
+    {
+      "id": "miserables-1-00471",
+      "note": "Latin Nil and Ens retained without gloss."
+    }
+  ],
+  "qualification": "Stored prose review candidate only; counts are whitespace tokens including Latin quotation. Full source scan, independent collation and installed-corpus validation pending."
+}
