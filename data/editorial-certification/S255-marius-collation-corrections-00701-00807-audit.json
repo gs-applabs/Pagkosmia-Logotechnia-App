@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "pass": "S255",
+  "baselineCommit": "4f8ed6100f77d6e8420bb4b2a230cc52e22f7580",
+  "work": "hugo/miserables-3",
+  "book": 5,
+  "chapters": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "scope": "Corrections found by the second-pass AI collation of Marius Book V (00701–00807). 14 rows read against pinned French, 14 changed.",
+  "package": {
+    "id": "S255-marius-collation-corrections-00701-00807",
+    "path": "data/corpus-sync/patches/S255-marius-collation-corrections-00701-00807.json",
+    "blob": "14b8857261d356143db8f21096152bb54e1559c1",
+    "rows": 14
+  },
+  "rowsReviewed": 14,
+  "rowsChanged": 14,
+  "unchangedRows": 0,
+  "packageSha256": "13bc29e88fbd77d43ab57514f30b5e6540568317758e07524555675af87ef80c",
+  "greekWordsInReviewedRows": 2000,
+  "sourceWords": 2116,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 73,
+  "replayedRows": 7083,
+  "replayedBooks": 9,
+  "overlap": 14,
+  "overlapDetail": {
+    "S252-marius-book-05-chapters-01-03": 8,
+    "S253-marius-book-05-chapters-04-05": 3,
+    "S254-marius-book-05-chapter-06": 3
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Marius Book VI, ID 00808",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}
