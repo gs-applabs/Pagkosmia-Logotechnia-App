@@ -21,8 +21,8 @@
   "baseCommit": "8590cbb501b29559cc119677d5aaf2a028b36d9b",
   "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
   "replayedPackages": 139,
-  "collatedRows": 70,
-  "certifiedRows": 70,
+  "collatedRows": 69,
+  "certifiedRows": 69,
   "certifiedRanges": [
     [
       "miserables-4-01314",
@@ -30,6 +30,10 @@
     ],
     [
       "miserables-4-01360",
+      "miserables-4-01368"
+    ],
+    [
+      "miserables-4-01370",
       "miserables-4-01386"
     ]
   ],
@@ -86,7 +90,6 @@
     "miserables-4-01366": "0dcf66fff20275c42d5321af58ff41423f45b81d97dded2375c67e6c90c675dc",
     "miserables-4-01367": "45506ad10a7dbe92a8e709b134d89589390a65b659b62c07afe8bb11f41c91ab",
     "miserables-4-01368": "762e301a4fb15b59bb9e72d03e06f510f5bdd9b9af944c85703d87613a91e262",
-    "miserables-4-01369": "4cfa413f271394918343b07e18955ff58e65415d160931318e8f6d629f7e123d",
     "miserables-4-01370": "373a0ccb544842231ffa90a27059078dc114df640120b058bcad1db229c2b24c",
     "miserables-4-01371": "86f9e8772f3c4366aab7272c45ea92611b074a795938e8b1932268dfb9aa1da1",
     "miserables-4-01372": "4108841fc3c9e3b75779d31bb61c62dee552819ae6e650123dda4b0b1ed8a95a",
@@ -105,7 +108,7 @@
     "miserables-4-01385": "5c31b54d4b15ea3785d9ad77048836c7c1f6aae7fb6118afd31d4547bd49c72a",
     "miserables-4-01386": "2a69f2d62194babff0fc5023219dd60bc569c87421a30f085146e1c12dc35c60"
   },
-  "aggregateSha256": "0b5c7404ea7df60914925f2ef3f96f8607ecb11bd289ff5c487804956abc07fe",
+  "aggregateSha256": "8b533e900663f7728858f06f9d74bb45285d3a4a2d32a0c609ceb63852f2a07f",
   "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
   "correctionsMade": [
     {
@@ -130,6 +133,10 @@
     },
     {
       "id": "miserables-4-01359",
+      "note": "Withdrawn: the second pass did not re-read this row in Greek against the French, so the original record was wrong to list it."
+    },
+    {
+      "id": "miserables-4-01369",
       "note": "Withdrawn: the second pass did not re-read this row in Greek against the French, so the original record was wrong to list it."
     }
   ]
