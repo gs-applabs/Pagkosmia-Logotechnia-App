@@ -42,6 +42,18 @@ python -m pip install -r tools/requirements-build.txt
 
 [Οδηγός ενοποίησης και δικαιωμάτων](docs/CORPUS-DISTRIBUTION-EL.md).
 
+## Linux (προεπισκόπηση)
+
+Ξεχωριστός native αναγνώστης (`PGK.Desktop.Linux`, Avalonia 12, MIT) πάνω στον ίδιο κώδικα βιβλιοθήκης με τα Windows: κατάλογος, αναζήτηση πλήρους κειμένου, περιεχόμενα, παράλληλες γλώσσες, 9 θέματα, αγαπημένα, σελιδοδείκτες και σημειώσεις. Δεν έχει ακόμη εξαγωγές, εκτύπωση, ανάγνωση με φωνή, συγκρίσεις ούτε AutoSync.
+
+```sh
+dotnet publish PGK.Desktop.Linux/PGK.Desktop.Linux.csproj -c Release -r linux-x64 --self-contained -o publish
+python3 tools/linux/package.py publish --out packages --version 1.5.0-alpha.16   # tar.gz, deb, rpm
+pagkosmia-logotechnia --corpus /διαδρομή/Corpus
+```
+
+Τα πακέτα δεν περιέχουν τη βιβλιοθήκη· διαβάζεται από `/usr/share/pagkosmia-logotechnia/Corpus`, `--corpus` ή `PGK_CORPUS`. Το προφίλ μένει στο `~/.local/share/GS App Labs/PagkosmiaLogotechnia/`. Η υποστήριξη διανομών τεκμηριώνεται μόνο από το workflow «PGK Linux CI».
+
 ## Τεκμηρίωση
 - [Build](docs/BUILD-EL.md)
 - [Οδηγός χρήσης](docs/USER-GUIDE-EL.md)
