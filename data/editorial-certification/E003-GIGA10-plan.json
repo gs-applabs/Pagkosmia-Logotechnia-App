@@ -11721,18 +11721,18 @@
       "autoSync": {
         "status": "user-reports-installed-data-channel-published",
         "manifest": "data/corpus-sync/manifest.json",
-        "manifestBlob": "d75ede4cb3d883605621db5023eca43a0edc65bc",
+        "manifestBlob": "894bf6fac4bc38528efbdf22f1e66d8c097273d9",
         "protocol": "docs/PGK-CORPUS-AUTOSYNC.md",
         "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
         "seedLibraryId": "libfile_ec84150b6e088191b7f1fe030b0efa9c",
         "libraryFolder": "/GS-App-Labs/PGK/Corpus",
-        "packageRows": 7453,
+        "packageRows": 7457,
         "localTestsPassed": 6,
         "windowsTaskVerified": false,
         "productionIntegrated": false,
         "mandatoryRule": "Every subsequent pass append exact hash-bound data package to registry in same commit; no user manual transfer per session.",
-        "packageCount": 82,
-        "lastPackage": "S264-marius-book-08-chapter-04",
+        "packageCount": 83,
+        "lastPackage": "S265-marius-collation-corrections-01106-01193",
         "lastRegistryRepair": {
           "superseded": "S193-fantine-book-07-chapter-09",
           "replacement": "S193R-fantine-book-07-chapter-09",
@@ -11747,19 +11747,19 @@
           "requiresOneTimeLocalUpdate": true
         },
         "overlapIndex": "data/corpus-sync/overlap-index.json",
-        "overlapIndexBlob": "704a639e635d4dd6af4bb38c9f0ef9f4315353d1",
+        "overlapIndexBlob": "90ae0a447bd75818503c520c5594fdd8d86a352a",
         "reviewBuilder": "tools/pgk-autosync/pgk_build_review.py",
         "reviewBuilderBlob": "f737f38d394a2915ae6745edbdc982d364801c75"
       }
     },
     "latestOfflinePass": {
-      "path": "data/editorial-certification/S264-marius-book-08-chapter-04-audit.json",
-      "blob": "255e47548a00473b774ac155b3e0ac9b9b48b039",
-      "pass": "S264",
-      "reviewedRows": 88,
-      "changedRows": 84,
-      "greekWordsInReviewedRows": 2285,
-      "chapterRangesReviewed": 1,
+      "path": "data/editorial-certification/S265-marius-collation-corrections-01106-01193-audit.json",
+      "blob": "96900fd8de908e0241b3ae3f3f7d82ab76743a90",
+      "pass": "S265",
+      "reviewedRows": 4,
+      "changedRows": 4,
+      "greekWordsInReviewedRows": 460,
+      "chapterRangesReviewed": 0,
       "canonicalCredit": 0,
       "productionIntegrated": false
     }
