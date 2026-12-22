@@ -1,0 +1,116 @@
+# Μη εκδομένο
+
+- Εισαγωγικό βίντεο (Spectrum V2 Footer R5) στην τελευταία σελίδα του installer: προαιρετικό, με «Παράλειψη» και σίγαση, ποτέ σε σιωπηλή εγκατάσταση. Το βίντεο καρφώνεται με SHA-256. Νέος έλεγχος `--smoke-intro`.
+
+# R76 — 0.8.0 BETA (2026-11-26)
+
+- Ανεξάρτητο αποθετήριο στη δομή της HELLENIKA: ενιαίο `Build-Windows.ps1`, CI, installer (ελληνικά/αγγλικά), καρφωμένη βιβλιοθήκη ως release asset, τεκμηρίωση.
+- Οι έλεγχοι της HELLENIKA προσαρμοσμένοι: `--smoke-ui`, `--smoke-reader`, `--smoke-print`, `--smoke-toc`, `--smoke-a5`, `--smoke-book-layout`, `--verify-production`, στατικά συμβόλαια, εγκατάσταση/απεγκατάσταση.
+- Νέα εμφάνιση με τα Opsis.UI 6 design tokens: έξι θέματα με ελεγμένη αντίθεση, νέοι έλεγχοι, εικονίδια, κάρτες βιβλίων με μπάρα κάλυψης.
+- Αναδιάταξη: ενιαία αναζήτηση στην κεφαλίδα, μία γραμμή εργαλείων, περισσότερος χώρος ανάγνωσης, «Συνέχεια ανάγνωσης», καθαρισμός φίλτρων, συντομεύσεις, διάλογος ρυθμίσεων με προεπισκόπηση.
+- Ενιαίο μενού εξαγωγής: πέντε μορφές σε πέντε εκδόσεις.
+- HTML με σελίδα 148 × 210 mm, κεφαλίδα και αριθμό σελίδας.
+- Διόρθωση: κεφαλαίοι πολυτονικοί τίτλοι άφηναν πεζά γράμματα (π.χ. «ψυχῆς»).
+- Διόρθωση: δευτερογενές σφάλμα στο κλείσιμο αν το κύριο παράθυρο αποτύγχανε στην εκκίνηση.
+- Η βιβλιοθήκη R74 παραμένει αμετάβλητη.
+
+# R75 — one-pass application packaging
+
+- Full available R74 corpus packaged with the exact R68 Windows-tested runtime (408 runtime files, 579 corpus files, byte comparison against originals).
+- Fresh R75 offline setup compiled; mechanism installed, verified and uninstalled on Windows with two actual works (run 45865025075).
+- Unified BUILD-ALL.cmd and PowerShell pipeline for source verification, complete Windows build, exports, installer compilation and isolated install/uninstall QA. Fresh full-corpus execution of this new pipeline is still outstanding.
+- Dynamic corpus coverage verification, six archive-safety tests, 282 image decodes; no translation or artwork changes.
+- Not a final literary or full-library Windows certification.
+
+# R74 — corpus
+
+- 181 νέες ελληνικές αποδόσεις (4842 λέξεις), ολοκλήρωση τέταρτου διηγήματος του Γραφείου Μπάρνετ.
+- 78.470/128.943 αρχικές ενότητες με ελληνική απόδοση.
+- Αμετάβλητο γαλλικό πρωτότυπο. Σωρευτική ενημέρωση R68/R70/R71/R72/R73 → R74.
+- Δεν αποτελεί τελική φιλολογική πιστοποίηση ή νέα εκτέλεση Windows QA.
+
+# R73 — corpus
+
+- 171 νέες ελληνικές αποδόσεις (5197 λέξεις), ολοκλήρωση τρίτου διηγήματος του Γραφείου Μπάρνετ.
+- 78.289/128.943 αρχικές ενότητες με ελληνική απόδοση.
+- Αμετάβλητο γαλλικό πρωτότυπο. Σωρευτική ενημέρωση R68/R70/R71/R72 → R73.
+- Δεν αποτελεί τελική φιλολογική πιστοποίηση ή νέα εκτέλεση Windows QA.
+
+# R72 — corpus
+
+- 99 νέες ελληνικές αποδόσεις (2677 λέξεις), ολοκλήρωση δεύτερου διηγήματος του Γραφείου Μπάρνετ.
+- 78.118/128.943 αρχικές ενότητες με ελληνική απόδοση.
+- Αμετάβλητο γαλλικό πρωτότυπο. Σωρευτική ενημέρωση R68/R70/R71 → R72.
+- Δεν αποτελεί τελική φιλολογική πιστοποίηση ή νέα εκτέλεση Windows QA.
+
+# R71 — corpus
+
+- 111 νέες ελληνικές αποδόσεις του δεύτερου διηγήματος του Γραφείου Μπάρνετ (2.389 λέξεις).
+- 78.019/128.943 αρχικές ενότητες με ελληνική απόδοση.
+- Αμετάβλητο γαλλικό πρωτότυπο. Ενημέρωση R68/R70 → R71 με έλεγχο SHA-256.
+- Δεν αποτελεί τελική φιλολογική πιστοποίηση ή νέα εκτέλεση Windows QA.
+
+# R68 — Windows CI compiler fixes
+
+- Renamed WPF Language field to LanguageFilter (CS0108).
+- Renamed conflicting Word local variable to groupStart (CS0136).
+- Windows CI build and publish started; no full corpus or Office certification yet.
+
+# 0.8.0 WPF development preview — P0/P1
+- Corpus migration/inventory from R54 + R57/R58; legacy Go source kept for rollback.
+- New WPF .NET 11 x64 source, plum/gold/ivory/parchment palette, keyed local adapter.
+- Offline library/reader, filters/search, tabs/state, personal collections/notes, HTML/TXT reading exports.
+- Verified JPG/PNG sibling fallback or pixel-equivalent PNG for referenced WebP assets; retained originals.
+- Windows build/publish and corpus verification scripts added; not executed here.
+- No certification of final A5 editions, Windows runtime, or literary completion.
+
+## R59 — P2 preview
+- Restore 12 existing diagram/figure references; regenerate artwork and corpus inventories.
+- Add EPUB 3 and single-language Word A5 export writers, source metadata, chapter anchors and footnotes; no claims of certified facing pages or PDF.
+- Add Windows export smoke command and package-reference verifier (not yet run on Windows).
+- Editorial: 11 corrected Greek paragraphs in chapter 6 of Barre-y-va, originals unchanged.
+
+## R60 — application-only
+- A5 single-language native WPF pagination preview with actual page count, chapter jumps, fixed Georgia body, alternating margins and centered running header/page number. Native print requests A5 and refuses mismatched paper. No direct PDF writer or certified full-page covers/facing-page output yet; notes appear inline in preview.
+- Persistent paragraph highlights (hash-guarded), state backup/recovery, delayed writes, reopen tabs/languages, limit 12 tabs; conditional trilingual reading with original left. Export requires one/two languages.
+- Windows runtime smoke tests extended to state recovery and native pagination. No local Windows/.NET runtime available. Corpus, images and editorial ledger are unchanged from R59.
+
+## R61 — application-only
+- Common physical A5 page plan for preview, print and a dependency-free raster PDF prototype. Covers occupy a separate A5 sheet with uniform scaling, not cropped. Chapter TOC shows actual physical page numbers and supports click navigation. Mirrored body margins remain fixed.
+- Paired chapter pagination starts on even physical pages (original left, translation right), balances unequal page counts with empty continuation sheets, preserves all text. This does not guarantee paragraph-by-paragraph alignment across spreads. Notes remain inline in print/PDF preview.
+- PDF prototype renders each page at 300 dpi, uses compressed RGB image streams and internal PDF link annotations. No selectable/searchable text, not archival/accessibility-certified. User sees explicit confirmation before export; not a final edition. Word facing pages remain blocked. Windows runtime verification extended to PDF object/stream checks, actual TOC destinations and even page parity.
+- Verified offline assembly helper protects baseline hash, validates every overlay file, rejects path traversal and existing destination. No corpus/translation/illustration changes from R60. Windows build, actual generated PDF inspection and UI performance remain pending.
+
+## R62 — application-only
+- New Unicode PDF text layer derived from WPF's actual per-page GlyphRun characters and baseline positions; visible 300dpi raster unchanged. Nonmarking Type3 glyphs and ToUnicode maps avoid font redistribution. Selection geometry is approximate; actual extraction and reader compatibility remain pending Windows smoke/visual tests.
+- PDF export uses an isolated STA worker/cache with page progress, cancellation between chapters/pages and atomic replacement. Added cancellation regression test for an existing destination, and Greek/English body extraction and facing-page parity tests against actual corpus phrases.
+- No corpus, translation, artwork or editorial ledger changes. No Windows SDK/runtime in this container; no C# compile or Windows execution. Paired DOCX, exact paragraph alignment, accessible/vector PDF, OpsisUI 0.6.1 and installer remain open.
+
+## R63 — application-only
+- Paired A5 page planning groups the same contiguous block ranges on both sides (bounded 24-block candidate fit); each group starts on an even/odd spread, with multi-spread handling of oversized blocks. Line-level alignment and visual layout remain unverified.
+- Paired Word export is now available as an explicitly labeled editable parallel-column draft, not a physical facing-page edition. Reuses native notes, chapter bookmarks and real source/translation rows; preserves artwork outside tables. Single-language bookmark construction improved.
+- Windows smoke tests now require uninterrupted group coverage, spread parity, paired DOCX rows with the correct source and translation body phrases. Not executed on Windows.
+- No corpus, translation, illustration or editorial ledger changes. Baseline R54 + cumulative R63. Physical facing-page Word and all Windows runtime acceptance gates remain open.
+
+## R64
+- Reader position, author directory, language-specific context search, optional offline speech, keyboard navigation.
+- Editable Word even/odd sections, shared edition model in HTML/TXT, expanded export smoke tests.
+- Preserves R59 content byte-for-byte. Windows build and real rendering not yet tested.
+
+## R65 — application only
+- A5 page-bottom notes: numbered paragraph-end references and measured reserved area, bounded group pagination. The same plan serves print, preview, and PDF; notes remain associated with the final page of an oversized paragraph. Notes on paired pages appear on the translation side. Long note sets shrink groups, not text; a note too long for one page fails explicitly. Existing 762 note records audited, no duplicate note-bearing block IDs.
+- Precomputed catalogue search keys, isolated reader UI smoke (search, open, pair mode, position, bookmark, favorites, close). Real Office COM acceptance script checks physical even/odd adjacent section starts, bookmarks, notes and A5. Inno Setup preview installer recipe, self-contained publish and checksum.
+- No .NET SDK / Windows or Office runtime in current environment. No claims of compilation, true Word spread acceptance, visual QA, DPI benchmarks or installer generation. OpsisUI 0.6.1 not verified, existing local adapter retained. Approved backcovers and series-logo asset still require validation; no fabricated content. Source books and images unchanged.
+
+## R66 — application and distribution safety only
+- Upgrade extraction rejects Windows reserved names, alternate data streams, trailing dot/space aliases, case and Unicode collisions, symlinks, and overlay file/directory conflicts. Six automated Python tests exercise safety and atomic assembly.
+- Windows build deletes stale output, imposes bounded subprocess waits, retains per-test logs and records a full SHA-256 publish inventory only after all smoke tests pass. Installer requires a fresh pass marker. CI retains QA evidence separately.
+- Read-only cover and artwork inventory, full image decoding, duplicate-byte candidate reporting. No changes to book content or artwork. Actual Windows build, Office, visual QA and 0.6.1 verification are outstanding.
+
+## R67 — application only
+- Reader persists an explicit active tab; closed tabs no longer reopen from history. State write skips identical bytes; an exclusive per-user state file lease protects interactive sessions. Cancelling a full-text query prevents stale error display.
+- Windows smoke includes close/restart regression and real 20-cycle reader stress, first-layout and catalogue search latency, reading/idle working set, idle CPU and current-DPI screenshot. Results generated only on actual Windows. No local SDK; network DNS unavailable. No Windows build, Office verification or installer produced.
+- No book, illustration or editorial changes.
+
+## R70 — 2026-11-26
+Unified source. R69/R70 Barnett: 233 aligned blocks, complete first-story draft. 5,515 final unique ledger entries verified; 128,943 original fields preserved. All 42 library WebP assets byte-identical. R68 tested binary unchanged; R70 corpus structurally verified, full Windows regression pending. Regenerate 30 lossless WPF PNG caches during build.
