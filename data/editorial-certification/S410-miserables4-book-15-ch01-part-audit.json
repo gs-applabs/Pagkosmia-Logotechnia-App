@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "pass": "S410",
+  "baselineCommit": "854528781011bd955a035078a99f9f4bd4bab917",
+  "work": "hugo/miserables-4",
+  "book": 15,
+  "chapters": [
+    1
+  ],
+  "scope": "Les Misérables IV Book XV chapter I (part), IDs 03171–03187. 17 rows read against pinned French, 16 changed.",
+  "package": {
+    "id": "S410-miserables4-book-15-ch01-part",
+    "path": "data/corpus-sync/patches/S410-miserables4-book-15-ch01-part.json",
+    "blob": "d182f0fe33480d35912602e6d67478da6e74b791",
+    "rows": 16
+  },
+  "rowsReviewed": 17,
+  "rowsChanged": 16,
+  "unchangedRows": 1,
+  "packageSha256": "fb5c0b8ebeee1724db33c148111f611bf432e9191ef7e36c7e81113fb3f71d6e",
+  "greekWordsInReviewedRows": 1185,
+  "sourceWords": 1201,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 208,
+  "replayedRows": 11655,
+  "replayedBooks": 9,
+  "overlap": 8,
+  "overlapDetail": {
+    "S238-miserables-hero-name": 8
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "hugo/miserables-4, ID 03188",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}
