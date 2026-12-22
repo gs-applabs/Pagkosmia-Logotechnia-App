@@ -718,7 +718,7 @@
       "recordedSteps": null,
       "logs": "404 BlobNotFound"
     },
-    "blocker": "S185–S228 candidates registered in AutoSync. Fantine Books III–VIII, preface and Book I chapters I–XIV, and Cosette Books I–VIII stored prose reviewed. Fantine Book II outstanding before Marius. Full registry replay and installed corpus remain unverified; 47 Barre conflicts, remaining prose, external collation, artwork and rights gates open. AutoSync v2 Windows deployment unverified.",
+    "blocker": "S185–S228 candidates registered in AutoSync. Fantine Books III–VIII, preface and Book I chapters I–XIV, and Cosette Books I–VIII stored prose reviewed. Fantine Book II chapter II onward outstanding before Marius. Full registry replay and installed corpus remain unverified; 47 Barre conflicts, remaining prose, external collation, artwork and rights gates open. AutoSync v2 Windows deployment unverified.",
     "publicMainReconciliation": {
       "asOf": "2026-12-15",
       "sourceCommit": "c52f99a9d4bba4966a64e124aab96869c2e588ce",
@@ -11456,14 +11456,23 @@
               "chapters": 7,
               "rows": 197,
               "qualification": "Fantine Book I chapters VIII–XIV stored prose review; no external certification."
+            },
+            {
+              "path": "data/editorial-certification/S231-fantine-book-02-chapter-01-audit.json",
+              "blob": "87cc311226ef6b3f8e6255bdd7ab3c98bc1bfee8",
+              "work": "hugo/miserables-1.json",
+              "book": 2,
+              "chapters": 1,
+              "rows": 172,
+              "qualification": "Fantine Book II chapter I «Le soir d’un jour de marche», IDs 00475–00646 (headings 00473–00474 unchanged from S184). Self-reviewed translation; no external certification."
             }
           ],
-          "chapters": 134,
-          "rows": 4724,
-          "changed": 4533,
-          "greekWordsInReviewedRows": 183410,
+          "chapters": 135,
+          "rows": 4896,
+          "changed": 4703,
+          "greekWordsInReviewedRows": 187073,
           "qualification": "Stored chapter scope only; historical external witness claims provisional, no final certification.",
-          "next": "Fantine Book II chapter I, ID 00473"
+          "next": "Fantine Book II chapter II, ID 00647"
         }
       },
       "correctedPriorPass": {
@@ -11505,18 +11514,18 @@
       "autoSync": {
         "status": "user-reports-installed-data-channel-published",
         "manifest": "data/corpus-sync/manifest.json",
-        "manifestBlob": "9ba3ef2691ed538562db278edfd457345742f9a9",
+        "manifestBlob": "145906cd04e3e83ff1d7c34849b6559de78bc314",
         "protocol": "docs/PGK-CORPUS-AUTOSYNC.md",
         "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
         "seedLibraryId": "libfile_ec84150b6e088191b7f1fe030b0efa9c",
         "libraryFolder": "/GS-App-Labs/PGK/Corpus",
-        "packageRows": 5065,
+        "packageRows": 5235,
         "localTestsPassed": 6,
         "windowsTaskVerified": false,
         "productionIntegrated": false,
         "mandatoryRule": "Every subsequent pass append exact hash-bound data package to registry in same commit; no user manual transfer per session.",
-        "packageCount": 48,
-        "lastPackage": "S230-hugo-latin-homoglyphs",
+        "packageCount": 49,
+        "lastPackage": "S231-fantine-book-02-chapter-01",
         "lastRegistryRepair": {
           "superseded": "S193-fantine-book-07-chapter-09",
           "replacement": "S193R-fantine-book-07-chapter-09",
@@ -11531,19 +11540,19 @@
           "requiresOneTimeLocalUpdate": true
         },
         "overlapIndex": "data/corpus-sync/overlap-index.json",
-        "overlapIndexBlob": "7641fd63a5e725d15331828ccb04802c376adb7f",
+        "overlapIndexBlob": "fdd1fe6faf495301af28044ca6e3de940ac9cfd0",
         "reviewBuilder": "tools/pgk-autosync/pgk_build_review.py",
         "reviewBuilderBlob": "f737f38d394a2915ae6745edbdc982d364801c75"
       }
     },
     "latestOfflinePass": {
-      "path": "data/editorial-certification/S230-hugo-latin-homoglyphs-audit.json",
-      "blob": "98e233410ef9b87d1dd0258ecd8c6e2c0e00e982",
-      "pass": "S230",
-      "reviewedRows": 25,
-      "changedRows": 25,
-      "greekWordsInReviewedRows": 2823,
-      "chapterRangesReviewed": 0,
+      "path": "data/editorial-certification/S231-fantine-book-02-chapter-01-audit.json",
+      "blob": "87cc311226ef6b3f8e6255bdd7ab3c98bc1bfee8",
+      "pass": "S231",
+      "reviewedRows": 172,
+      "changedRows": 170,
+      "greekWordsInReviewedRows": 3663,
+      "chapterRangesReviewed": 1,
       "canonicalCredit": 0,
       "productionIntegrated": false
     }
