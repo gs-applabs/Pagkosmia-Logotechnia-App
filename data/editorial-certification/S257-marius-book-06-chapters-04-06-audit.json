@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "pass": "S257",
+  "baselineCommit": "b8dfa2614c146d0b762c1af01f1e74f65c803f90",
+  "work": "hugo/miserables-3",
+  "book": 6,
+  "chapters": [
+    4,
+    5,
+    6
+  ],
+  "scope": "Marius Book VI chapters IV–VI, IDs 00848–00891. 44 rows read against pinned French, 41 changed.",
+  "package": {
+    "id": "S257-marius-book-06-chapters-04-06",
+    "path": "data/corpus-sync/patches/S257-marius-book-06-chapters-04-06.json",
+    "blob": "9a03a893d991092f80cb7e8175001642a58d99cd",
+    "rows": 41
+  },
+  "rowsReviewed": 44,
+  "rowsChanged": 41,
+  "unchangedRows": 3,
+  "packageSha256": "a97a4daf0ad5711022ed05d6b8a3fd97df09eaac28d19c32d52b41d5ce880172",
+  "greekWordsInReviewedRows": 2310,
+  "sourceWords": 2429,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 75,
+  "replayedRows": 7160,
+  "replayedBooks": 9,
+  "overlap": 0,
+  "overlapDetail": {},
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Marius Book VI chapter VII, ID 00892",
+  "unresolvedLoci": [
+    {
+      "id": "miserables-3-00852",
+      "note": "«marcha sur» wording (march on) kept."
+    },
+    {
+      "id": "miserables-3-00855",
+      "note": "«sous le canon de la place» (within range of the fortress) rendered literally."
+    },
+    {
+      "id": "miserables-3-00882",
+      "note": "«l’Auberge des Adrets» rendered «Πανδοχείο των Αντρέ»; established Greek title not collated."
+    },
+    {
+      "id": "miserables-3-00884",
+      "note": "«prosodies-Quicherat» rendering."
+    }
+  ],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}
