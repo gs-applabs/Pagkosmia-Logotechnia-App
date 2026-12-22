@@ -384,7 +384,7 @@ public partial class MainWindow : Window
     {
      var image=new Image{Source=bitmap,Stretch=Stretch.Uniform,Width=154,Height=216};
      System.Windows.Automation.AutomationProperties.SetName(image,label);content.Children.Add(image);
-     status="Διαθέσιμο τοπικό αρχείο";
+     status=path.StartsWith("ReaderImages/",StringComparison.Ordinal)?"Εικόνα προεπισκόπησης · εκκρεμεί εκδοτικός έλεγχος":"Διαθέσιμο τοπικό αρχείο";
     }
     else status="Η εικόνα δεν είναι διαθέσιμη.";
    }

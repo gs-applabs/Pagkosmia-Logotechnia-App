@@ -54,6 +54,14 @@ jobs:
       - run: python -m pip install -r tools/requirements-build.txt
       - run: python -m unittest discover -s tests -p 'test_*.py' -v
       - run: node --test tests/editorial-adaptive.test.mjs
+      - name: Audit exact staged reader artwork bytes and dimensions
+        run: python tools/reader_images.py artwork-evidence --audit-only
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: staged-artwork-audit
+          path: artwork-evidence/artwork-audit.json
+          if-no-files-found: warn
   portable-core:
     strategy:
       fail-fast: false

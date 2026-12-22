@@ -72,6 +72,9 @@ public partial class MainWindow
             System.Windows.Automation.AutomationProperties.SetName(image, plate.Caption);
             Reading.Children.Add(image);
             if (plate.Caption.Length > 0) Reading.Children.Add(TextView(plate.Caption));
+            var review=TextView("Εικονογράφηση προεπισκόπησης · εκκρεμεί εκδοτικός έλεγχος");
+            review.SetResourceReference(TextBlock.ForegroundProperty,"Muted");
+            Reading.Children.Add(review);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException or NotSupportedException or FormatException)
         {
