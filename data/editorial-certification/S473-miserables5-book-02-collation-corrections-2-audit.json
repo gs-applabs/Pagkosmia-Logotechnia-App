@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "pass": "S473",
+  "baselineCommit": "aa3f4e95d729d5858328ac762a9da38d6cf31d12",
+  "work": "hugo/miserables-5",
+  "book": 2,
+  "chapters": [
+    1,
+    2
+  ],
+  "scope": "Corrections found by the second-pass AI collation of Les Misérables V Book II (part 2). 1 rows read against pinned French, 1 changed.",
+  "package": {
+    "id": "S473-miserables5-book-02-collation-corrections-2",
+    "path": "data/corpus-sync/patches/S473-miserables5-book-02-collation-corrections-2.json",
+    "blob": "5ec0ff32c6924fc3e0a4b30a896614a7a67fe926",
+    "rows": 1
+  },
+  "rowsReviewed": 1,
+  "rowsChanged": 1,
+  "unchangedRows": 0,
+  "packageSha256": "894b1a9cce0df51f4d01e5535d958e72f2e7456a79417bd76b3fddfc830e1e92",
+  "greekWordsInReviewedRows": 122,
+  "sourceWords": 108,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 262,
+  "replayedRows": 12671,
+  "replayedBooks": 9,
+  "overlap": 1,
+  "overlapDetail": {
+    "S472-miserables5-book-02-ch01-ch02-part": 1
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "hugo/miserables-5, ID 00816",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}
