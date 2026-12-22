@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "pass": "S413",
+  "baselineCommit": "aad9301ae4e124626f13bee3394c0e82255a6896",
+  "work": "hugo/miserables-4",
+  "book": 15,
+  "chapters": [
+    1,
+    2
+  ],
+  "scope": "Corrections found by the second-pass AI collation of Les Misérables IV Book XV (part 3). 1 rows read against pinned French, 1 changed.",
+  "package": {
+    "id": "S413-miserables4-book-15-collation-corrections-3",
+    "path": "data/corpus-sync/patches/S413-miserables4-book-15-collation-corrections-3.json",
+    "blob": "3eedae646bc19f36600857bac1fe446a6b42e794",
+    "rows": 1
+  },
+  "rowsReviewed": 1,
+  "rowsChanged": 1,
+  "unchangedRows": 0,
+  "packageSha256": "216679e1fd32e2161364f4aa9296d602c915e99853dbdfcba822e58a1c0db257",
+  "greekWordsInReviewedRows": 119,
+  "sourceWords": 128,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 211,
+  "replayedRows": 11679,
+  "replayedBooks": 9,
+  "overlap": 2,
+  "overlapDetail": {
+    "S238-miserables-hero-name": 1,
+    "S412-miserables4-book-15-ch01-ch02-part": 1
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "hugo/miserables-4, ID 03209",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}
