@@ -1,6 +1,9 @@
 ﻿#ifndef PayloadDir
   #error Supply /DPayloadDir with the self-contained win-x64 publish directory
 #endif
+#if DirExists(PayloadDir + "\assets\intro-r7-review")
+  #error R7 branding review payload cannot be packaged
+#endif
 #ifndef CorpusRevision
   #define CorpusRevision "R76"
 #endif

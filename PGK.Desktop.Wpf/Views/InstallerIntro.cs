@@ -16,7 +16,9 @@ public sealed class InstallerIntro : Window
  readonly DispatcherTimer deadline=new(){Interval=TimeSpan.FromSeconds(22)};
  // Never start it hidden: WebView2 then keeps a default screen-sized surface and the picture is cut off.
  readonly WebView2 view=new(){DefaultBackgroundColor=System.Drawing.Color.FromArgb(5,8,19)};
- readonly string folder=Path.Combine(AppContext.BaseDirectory,"assets","intro");
+ readonly string folder;
+ readonly string mediaPath;
+ readonly bool isR7Review;
  readonly string language;
  readonly bool alwaysPlay,startMuted,reduceMotion;
  bool closed,started;
@@ -25,12 +27,14 @@ public sealed class InstallerIntro : Window
  public CoreWebView2? Player=>closed?null:view.CoreWebView2;
 
  /// <param name="alwaysPlay">Release gate only: play even where Windows animations are off (hosted runners).</param>
- public InstallerIntro(string language,bool alwaysPlay=false,bool startMuted=false,bool reduceMotion=false)
+ public InstallerIntro(string language,bool alwaysPlay=false,bool startMuted=false,bool reduceMotion=false):this(language,alwaysPlay,startMuted,reduceMotion,null){}
+ internal InstallerIntro(string language,bool alwaysPlay,bool startMuted,bool reduceMotion,R7IntroReview? review)
  {
+  isR7Review=review!=null;folder=review?.Folder??Path.Combine(AppContext.BaseDirectory,"assets","intro");mediaPath=isR7Review?"/intro.mp4":"/intro.webm";
   this.alwaysPlay=alwaysPlay;this.startMuted=startMuted;this.reduceMotion=reduceMotion;
   if(alwaysPlay)deadline.Interval=TimeSpan.FromSeconds(60); // a first WebView2 start on a fresh machine is slow
   this.language=StartupPresentation15.NormalizeLanguage(language);
-  Title="Παγκόσμια Λογοτεχνία · GS App Labs";
+  Title=isR7Review?"R7 — Δοκιμή ταυτότητας · Παγκόσμια Λογοτεχνία":"Παγκόσμια Λογοτεχνία · GS App Labs";
   var area=SystemParameters.WorkArea;
   var width=Math.Max(320,Math.Min(1280,Math.Min(area.Width-48,(area.Height-80)*16/9)));
   var grid=new Grid{Width=width,Height=width*9/16,Background=new SolidColorBrush(Color.FromRgb(5,8,19))};
@@ -51,7 +55,7 @@ public sealed class InstallerIntro : Window
   if(started||closed)return;started=true;deadline.Start();
   try
   {
-   if(!StartupPresentation15.IntroAvailable){Finish("missing video");return;}
+   if(isR7Review?!new[]{"intro.mp4","index.html","intro.css","intro.js","poster-clean.png"}.All(name=>File.Exists(Path.Combine(folder,name))):!StartupPresentation15.IntroAvailable){Finish("missing video");return;}
    // The browser profile goes to %TEMP%, not beside the program; the video may start with sound without a click.
    var environment=await CoreWebView2Environment.CreateAsync(null,Path.Combine(Path.GetTempPath(),"PGK-intro-webview2"),new CoreWebView2EnvironmentOptions("--autoplay-policy=no-user-gesture-required"));
    if(closed)return;
@@ -67,7 +71,7 @@ public sealed class InstallerIntro : Window
    core.PermissionRequested+=(_,e)=>e.State=CoreWebView2PermissionState.Deny;
    core.DownloadStarting+=(_,e)=>{e.Cancel=true;e.Handled=true;};
    core.AddWebResourceRequestedFilter("*",CoreWebView2WebResourceContext.All);
-   core.WebResourceRequested+=(_,e)=>{if(!Uri.TryCreate(e.Request.Uri,UriKind.Absolute,out var u)||u.Scheme!="https"||u.Host!=Host||!u.IsDefaultPort||u.UserInfo.Length!=0||u.AbsolutePath is not ("/index.html" or "/intro.css" or "/intro.js" or "/intro.webm" or "/poster-clean.png"))e.Response=core.Environment.CreateWebResourceResponse(null,403,"Forbidden","");};
+   core.WebResourceRequested+=(_,e)=>{if(!Uri.TryCreate(e.Request.Uri,UriKind.Absolute,out var u)||u.Scheme!="https"||u.Host!=Host||!u.IsDefaultPort||u.UserInfo.Length!=0||(u.AbsolutePath!=mediaPath&&u.AbsolutePath is not ("/index.html" or "/intro.css" or "/intro.js" or "/poster-clean.png")))e.Response=core.Environment.CreateWebResourceResponse(null,403,"Forbidden","");};
    // Closing is posted: disposing the control inside its own callback is not safe.
    core.WebMessageReceived+=(_,e)=>{if(e.Source!=url)return;string message;try{message=e.TryGetWebMessageAsString();}catch(ArgumentException){return;}if(message is "ended" or "skip" or "error")Dispatcher.BeginInvoke(()=>Finish(message));};
    core.ProcessFailed+=(_,_)=>Dispatcher.BeginInvoke(()=>Finish("browser process failed"));

@@ -157,6 +157,27 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Dependencies failed' }
           python tests/make_ci_fixture.py
           if ($LASTEXITCODE -ne 0) { throw 'Fixture failed' }
+      - name: Fetch immutable central R7 media (review only)
+        if: matrix.candidate == '061'
+        uses: actions/checkout@v4
+        with:
+          repository: gs-applabs/gs-applabs
+          ref: df6ce0d2744a4029f0b09a68c515217c1aa2a6f1
+          path: r7-central
+          persist-credentials: false
+          sparse-checkout: |
+            assets/intro-r7/Literature.mp4
+            assets/intro-r7/posters/Literature.png
+          sparse-checkout-cone-mode: false
+      - name: Stage exact R7 review media using existing player
+        if: matrix.candidate == '061'
+        shell: pwsh
+        run: |
+          $out = Join-Path $env:RUNNER_TEMP 'pgk-r7-review'
+          python tools/intro/stage_r7_review.py --central r7-central --out $out
+          if ($LASTEXITCODE -ne 0) { throw 'R7 review staging failed' }
+          "PGK_R7_REVIEW_DIR=$out" | Add-Content $env:GITHUB_ENV -Encoding utf8
+          Copy-Item "$out/review-receipt.json" integration-evidence/r7-source-receipt.json
       - name: Build exact unified application source and verify deployed DLL
         shell: powershell
         run: |
@@ -165,7 +186,9 @@ jobs:
           $canonical = (Resolve-Path PGK.Desktop.Wpf/libs/Opsis.UI.Wpf.dll).Path
           if ((Get-FileHash $canonical -Algorithm SHA256).Hash -ne $env:OPSIS_WPF_EXPECTED) { throw 'Committed WPF candidate differs' }
           if ((Get-FileHash $canonical -Algorithm SHA256).Hash -ne $env:OPSIS_WPF_EXPECTED) { throw 'Staged candidate differs' }
-          dotnet build 'PGK.Desktop.Wpf/PGK.Desktop.Wpf.csproj' -c Release "-p:OpsisWpfDll=$canonical" -p:OpsisWpfCertification=true "-p:OpsisWpfExpectedSha256=$env:OPSIS_WPF_EXPECTED" "-p:OpsisWpfCandidateProductVersion=$env:OPSIS_WPF_PRODUCT" -p:TreatWarningsAsErrors=true -m:1 --nologo
+          $review = @()
+          if ($env:PGK_R7_REVIEW_DIR) { $review += "-p:PgkR7ReviewDir=$env:PGK_R7_REVIEW_DIR" }
+          dotnet build 'PGK.Desktop.Wpf/PGK.Desktop.Wpf.csproj' -c Release @review "-p:OpsisWpfDll=$canonical" -p:OpsisWpfCertification=true "-p:OpsisWpfExpectedSha256=$env:OPSIS_WPF_EXPECTED" "-p:OpsisWpfCandidateProductVersion=$env:OPSIS_WPF_PRODUCT" -p:TreatWarningsAsErrors=true -m:1 --nologo
           if ($LASTEXITCODE -ne 0) { throw 'Consumer build failed' }
           $dir = (Get-Item 'PGK.Desktop.Wpf/PGK.Desktop.Wpf.csproj').Directory.FullName
           $hash = (Get-FileHash $env:OPSIS_WPF_DLL -Algorithm SHA256).Hash
@@ -189,6 +212,38 @@ jobs:
               if ($receipt -notmatch ('OpsisWpfSha256=' + $env:OPSIS_WPF_EXPECTED)) { throw 'Missing runtime shared DLL evidence' }
               $receipt | Add-Content integration-evidence/pgk-smoke.txt
             }
+          }
+      - name: Native exact R7 video and poster playback (review only)
+        if: matrix.candidate == '061'
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem PGK.Desktop.Wpf/bin/Release -Recurse -Filter PGK.Desktop.Wpf.exe | Select-Object -First 1
+          $folder = Join-Path $exe.Directory.FullName 'assets/intro-r7-review'
+          $video = Join-Path $folder 'intro.mp4'
+          $poster = Join-Path $folder 'poster-clean.png'
+          if ((Get-FileHash $video).Hash -ne '30261D3D88076F42DCB64F5696DB35EEAB306AF1E4FB2E64A806A2D2C9B37AB3' -or (Get-FileHash $poster).Hash -ne 'FECD1BCB42B1970651F38086856E59A30FAAF3E68E54337FCD9389AE40E4AE5C') { throw 'Deployed R7 media differs' }
+          function Run-R7 {
+            $p = Start-Process $exe.FullName -ArgumentList '--smoke-intro-r7' -PassThru
+            $null = $p.Handle
+            if (!$p.WaitForExit(120000)) { Stop-Process -Id $p.Id -Force; throw 'R7 timeout' }
+            return $p.ExitCode
+          }
+          if ((Run-R7) -ne 0) { Get-Content "$env:TEMP/PGK-WPF-intro-r7-error.txt"; throw 'R7 playback failed' }
+          $out = Join-Path (Resolve-Path integration-evidence).Path 'r7-review'
+          New-Item -ItemType Directory -Force $out | Out-Null
+          foreach ($name in 'PGK-WPF-intro-r7.png','PGK-WPF-intro-r7-reduced.png','PGK-WPF-intro-r7-success.txt') {
+            Copy-Item "$env:TEMP/$name" $out
+          }
+          # Tamper only the disposable deployed copy; the next run must refuse before playback.
+          try {
+            $stream = [IO.File]::Open($video,[IO.FileMode]::Append)
+            try { $stream.WriteByte(0) } finally { $stream.Dispose() }
+            if ((Run-R7) -eq 0) { throw 'Tampered R7 accepted' }
+            $errorText = Get-Content "$env:TEMP/PGK-WPF-intro-r7-error.txt" -Raw
+            if ($errorText -notmatch 'R7 review media integrity mismatch') { throw 'Wrong R7 refusal' }
+            $errorText | Set-Content "$out/tamper-refusal.txt"
+          } finally {
+            Copy-Item "$env:PGK_R7_REVIEW_DIR/intro.mp4" $video -Force
           }
       - name: Capture actual WPF visual evidence (synthetic fixture only)
         shell: powershell

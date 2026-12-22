@@ -22,6 +22,7 @@ internal static class Smoke
   ("--smoke-book-layout","book-layout",6,BookLayout),
   ("--smoke-reader","reader",7,Reader),
   ("--smoke-intro","intro",8,Intro),
+  ("--smoke-intro-r7","intro-r7",9,IntroR7),
  ];
  internal static bool Handles(string[] args)=>Tests.Any(t=>args.Contains(t.Switch,StringComparer.OrdinalIgnoreCase));
  internal static int Run(string[] args)
@@ -71,11 +72,19 @@ internal static class Smoke
  }
 
  // Plays the installer intro in the real WebView2 player, then leaves it with the skip button.
- static string Intro(LibraryRepository repo)
+ static string Intro(LibraryRepository repo)=>IntroPlayback(null);
+ static string IntroR7(LibraryRepository repo)
  {
+  Check(IsFixture(repo),"R7 review requires an isolated fixture");
+  using var review=R7IntroReview.Open();return IntroPlayback(review);
+ }
+ static string IntroPlayback(R7IntroReview? review)
+ {
+  string prefix=review==null?"PGK-WPF-intro":"PGK-WPF-intro-r7";
+  string expectedSource=review==null?"intro.webm":"intro.mp4";
   static void Pause(int milliseconds){var frame=new DispatcherFrame();var timer=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(milliseconds)};timer.Tick+=(_,_)=>{timer.Stop();frame.Continue=false;};timer.Start();Dispatcher.PushFrame(frame);}
   static T Wait<T>(Task<T> task){var watch=Stopwatch.StartNew();while(!task.IsCompleted&&watch.Elapsed.TotalSeconds<10)Pause(50);Check(task.IsCompleted,"Intro player did not answer");return task.GetAwaiter().GetResult();}
-  var intro=new InstallerIntro("greek",alwaysPlay:true);var closed=false;intro.Closed+=(_,_)=>closed=true;intro.Show();
+  var intro=new InstallerIntro("greek",true,false,false,review);var closed=false;intro.Closed+=(_,_)=>closed=true;intro.Show();
   try
   {
    var state="";var seen="";var watch=Stopwatch.StartNew();var playing=false;
@@ -88,14 +97,15 @@ internal static class Smoke
    }
    Check(playing,$"Intro did not play: outcome {intro.Outcome}, last state {seen}, after {watch.Elapsed.TotalSeconds:0.0} s, Windows animations {SystemParameters.ClientAreaAnimation}");
    Check(state.Contains("Παράλειψη",StringComparison.Ordinal),"Intro skip button is not Greek: "+state);
+   Check(Wait(intro.Player!.ExecuteScriptAsync("document.getElementById('intro').getAttribute('src')"))==JsonSerializer.Serialize(expectedSource),"Wrong actual intro source");
    // The player surface must be exactly the 16:9 window, otherwise the picture is shifted and cut off.
    var fields=state.Trim('"').Split('|');int inner=int.Parse(fields[7]),tall=int.Parse(fields[8]),top=int.Parse(fields[9]);
    Check(Math.Abs(inner*9-tall*16)<=32&&Math.Abs(top)<=1,$"Intro surface does not fit the window: {inner}x{tall}, video top {top}");
-   using(var picture=File.Create(Path.Combine(Path.GetTempPath(),"PGK-WPF-intro.png")))Wait(intro.Player!.CapturePreviewAsync(Microsoft.Web.WebView2.Core.CoreWebView2CapturePreviewImageFormat.Png,picture).ContinueWith(t=>{t.GetAwaiter().GetResult();return true;},TaskScheduler.FromCurrentSynchronizationContext()));
+   using(var picture=File.Create(Path.Combine(Path.GetTempPath(),prefix+".png")))Wait(intro.Player!.CapturePreviewAsync(Microsoft.Web.WebView2.Core.CoreWebView2CapturePreviewImageFormat.Png,picture).ContinueWith(t=>{t.GetAwaiter().GetResult();return true;},TaskScheduler.FromCurrentSynchronizationContext()));
    Wait(intro.Player!.ExecuteScriptAsync("document.getElementById('skip').click()"));
    var leaving=Stopwatch.StartNew();while(!closed&&leaving.Elapsed.TotalSeconds<5)Pause(100);
    Check(closed&&intro.Outcome=="skip","Skip did not close the intro: "+intro.Outcome);
-   var reduced=new InstallerIntro("english",reduceMotion:true);bool reducedClosed=false;reduced.Closed+=(_,_)=>reducedClosed=true;reduced.Show();
+   var reduced=new InstallerIntro("english",false,false,true,review);bool reducedClosed=false;reduced.Closed+=(_,_)=>reducedClosed=true;reduced.Show();
    try
    {
     bool still=false;var reducedWatch=Stopwatch.StartNew();
@@ -106,11 +116,11 @@ internal static class Smoke
      still=result=="true";
     }
     Check(still,"Explicit reduced motion did not display the static muted poster: "+reduced.Outcome);
-    using(var picture=File.Create(Path.Combine(Path.GetTempPath(),"PGK-WPF-intro-reduced.png")))Wait(reduced.Player!.CapturePreviewAsync(Microsoft.Web.WebView2.Core.CoreWebView2CapturePreviewImageFormat.Png,picture).ContinueWith(t=>{t.GetAwaiter().GetResult();return true;},TaskScheduler.FromCurrentSynchronizationContext()));
+    using(var picture=File.Create(Path.Combine(Path.GetTempPath(),prefix+"-reduced.png")))Wait(reduced.Player!.CapturePreviewAsync(Microsoft.Web.WebView2.Core.CoreWebView2CapturePreviewImageFormat.Png,picture).ContinueWith(t=>{t.GetAwaiter().GetResult();return true;},TaskScheduler.FromCurrentSynchronizationContext()));
     var ending=Stopwatch.StartNew();while(!reducedClosed&&ending.Elapsed.TotalSeconds<8)Pause(100);
     Check(reducedClosed&&reduced.Outcome=="ended","Reduced intro did not close normally: "+reduced.Outcome);
    }finally{if(!reducedClosed)reduced.Close();}
-   return $"PASS intro: 1920x1080, 15 s, playing, state {state}, skip closes the window; reduced motion uses static muted poster";
+   return $"PASS intro: 1920x1080, 15 s, playing, source {expectedSource}, state {state}, skip closes the window; reduced motion uses static muted poster"+(review==null?"":"; exact central R7 video/poster locked, review only");
   }
   finally{if(!closed)intro.Close();}
  }

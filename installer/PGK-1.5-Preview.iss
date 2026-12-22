@@ -5,6 +5,9 @@
 #ifndef OutputFolder
   #define OutputFolder "..\dist\preview15"
 #endif
+#if DirExists(PayloadDir + "\assets\intro-r7-review")
+  #error R7 branding review payload cannot be packaged
+#endif
 #define PreviewExe "PGK.Desktop.Wpf.exe"
 #if !FileExists(PayloadDir + "\" + PreviewExe)
   #error Preview executable missing
