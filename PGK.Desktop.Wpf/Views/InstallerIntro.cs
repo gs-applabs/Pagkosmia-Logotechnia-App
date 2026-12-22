@@ -18,16 +18,16 @@ public sealed class InstallerIntro : Window
  readonly WebView2 view=new(){DefaultBackgroundColor=System.Drawing.Color.FromArgb(5,8,19)};
  readonly string folder=Path.Combine(AppContext.BaseDirectory,"assets","intro");
  readonly string language;
- readonly bool alwaysPlay,startMuted;
+ readonly bool alwaysPlay,startMuted,reduceMotion;
  bool closed,started;
  /// <summary>"ended", "skip", "error", "closed" or the reason the player gave up.</summary>
  public string Outcome{get;private set;}="closed";
  public CoreWebView2? Player=>closed?null:view.CoreWebView2;
 
  /// <param name="alwaysPlay">Release gate only: play even where Windows animations are off (hosted runners).</param>
- public InstallerIntro(string language,bool alwaysPlay=false,bool startMuted=false)
+ public InstallerIntro(string language,bool alwaysPlay=false,bool startMuted=false,bool reduceMotion=false)
  {
-  this.alwaysPlay=alwaysPlay;this.startMuted=startMuted;
+  this.alwaysPlay=alwaysPlay;this.startMuted=startMuted;this.reduceMotion=reduceMotion;
   if(alwaysPlay)deadline.Interval=TimeSpan.FromSeconds(60); // a first WebView2 start on a fresh machine is slow
   this.language=StartupPresentation15.NormalizeLanguage(language);
   Title="Παγκόσμια Λογοτεχνία · GS App Labs";
@@ -57,7 +57,8 @@ public sealed class InstallerIntro : Window
    if(closed)return;
    await view.EnsureCoreWebView2Async(environment);
    if(closed)return;
-   var core=view.CoreWebView2;var url=$"https://{Host}/index.html?lang={language}{(alwaysPlay?"&motion=full":"")}{(startMuted?"&muted=1":"")}";
+   var reduced=reduceMotion||Views.App15IconMotion.EffectiveReduced;
+   var core=view.CoreWebView2;var url=$"https://{Host}/index.html?lang={language}{(alwaysPlay?"&motion=full":reduced?"&motion=reduce":"")}{(startMuted?"&muted=1":"")}";
    core.SetVirtualHostNameToFolderMapping(Host,folder,CoreWebView2HostResourceAccessKind.DenyCors);
    core.Settings.AreDevToolsEnabled=false;core.Settings.AreDefaultContextMenusEnabled=false;core.Settings.IsStatusBarEnabled=false;core.Settings.IsZoomControlEnabled=false;core.Settings.AreHostObjectsAllowed=false;
    core.NavigationStarting+=(_,e)=>e.Cancel=!string.Equals(e.Uri,url,StringComparison.Ordinal);

@@ -210,6 +210,12 @@ try {
     foreach ($gate in '--verify-corpus', '--verify-state', '--smoke-ui', '--smoke-reader', '--smoke-print', '--smoke-toc', '--smoke-a5', '--smoke-book-layout', '--smoke-intro', '--verify-reader') {
         Run-Gate $app $gate @($gate)
     }
+    foreach ($capture in 'PGK-WPF-intro.png','PGK-WPF-intro-reduced.png') {
+        $path = Join-Path $env:TEMP $capture
+        if (!(Test-Path -LiteralPath $path) -or (Get-Item -LiteralPath $path).Length -lt 1000) { throw "Missing actual intro capture: $capture" }
+        Copy-Item -LiteralPath $path -Destination $logs -Force
+        Remove-Item -LiteralPath $path -Force
+    }
     Run-Gate $app '--verify-exports' @('--verify-exports', ('"' + $exports + '"'))
     Invoke-Py 'tools\verify_exports.py' $exports
     Invoke-Py 'tools\verify_pdf.py' $exports

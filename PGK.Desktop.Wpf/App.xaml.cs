@@ -91,7 +91,7 @@ public partial class App : Application
    var presentation=StartupPresentation15.Load();
    if(presentation.IntroAtStartup&&StartupPresentation15.IntroAvailable)
    {
-    try{new InstallerIntro(presentation.IntroLanguage,startMuted:presentation.IntroMuted).ShowDialog();}catch(Exception){}
+    try{var preferences=ReaderState.Load();new InstallerIntro(presentation.IntroLanguage,startMuted:presentation.IntroMuted,reduceMotion:preferences.ReduceMotion||preferences.Theme=="Αντίθεση").ShowDialog();}catch(Exception){}
    }
    var splash=StartupPresentation15.ShowSplash(presentation);
    try{

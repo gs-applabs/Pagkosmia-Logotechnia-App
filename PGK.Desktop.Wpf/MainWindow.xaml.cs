@@ -639,7 +639,7 @@ public partial class MainWindow : Window
   if(action!=null&&current!=null){action();e.Handled=true;return;}
  }
  if(e.Key==Key.F&&Keyboard.Modifiers==(ModifierKeys.Control|ModifierKeys.Shift)){Find.Focus();e.Handled=true;return;}if(e.Key==Key.F3){FindClick(s,e);e.Handled=true;return;}if(e.Key==Key.F11){FocusClick(s,e);e.Handled=true;}if(e.Key==Key.F&&Keyboard.Modifiers==ModifierKeys.Control){Search.Focus();e.Handled=true;}}
- void ApplyTheme(){var palette=ThemePalette.Named(state.Theme);state.Theme=palette.Name;palette.Apply(Application.Current.Resources,state.ReaderPaperMode);Views.App15IconMotion.UserReduced=state.ReduceMotion;ThemeName.Text=palette.Name;}
+ void ApplyTheme(){var palette=ThemePalette.Named(state.Theme);state.Theme=palette.Name;palette.Apply(Application.Current.Resources,state.ReaderPaperMode);Views.App15IconMotion.UserReduced=state.ReduceMotion;Views.App15IconMotion.ContrastTheme=palette.Name=="Αντίθεση";ThemeName.Text=palette.Name;}
  void SelectTheme(string name){state.Theme=ThemePalette.Named(name).Name;ApplyTheme();Status.Text="Θέμα: "+state.Theme;ScheduleSave();}
  void ThemeClick(object s,RoutedEventArgs e)
  {
@@ -1190,7 +1190,7 @@ public partial class MainWindow : Window
  }
  internal void VerifyApp15Chrome()
  {
-  var width=ActualWidth;var paper=state.ReaderPaperMode;var reduced=state.ReduceMotion;var toc=tocOverride15;var wasFocused=focus;
+  var width=ActualWidth;var paper=state.ReaderPaperMode;var reduced=state.ReduceMotion;var theme=state.Theme;var toc=tocOverride15;var wasFocused=focus;
   try
   {
    focus=false;UpdateLayout15(1450);if(Grid.GetRow(HeaderActions15)!=0||Grid.GetColumn(HeaderActions15)!=1)throw new InvalidOperationException("Wide header");
@@ -1199,8 +1199,11 @@ public partial class MainWindow : Window
    state.ReaderPaperMode=3;state.ReduceMotion=true;ApplyTheme();
    var expected=ThemePalette.Named(state.Theme).ReaderColors(3);
    if(Application.Current.Resources["ReaderPaper"] is not SolidColorBrush brush||brush.Color!=(Color)ColorConverter.ConvertFromString(expected.Paper)||!Views.App15IconMotion.UserReduced)throw new InvalidOperationException("Reader appearance");
+   Views.App15IconMotion.VerifyReducedSubtree(this);
+   state.ReduceMotion=false;state.Theme="Αντίθεση";ApplyTheme();Views.App15IconMotion.VerifyReducedSubtree(this);
+   if(Views.App15IconMotion.UserReduced)throw new InvalidOperationException("High contrast overwrote the personal motion preference");
   }
-  finally{focus=wasFocused;state.ReaderPaperMode=paper;state.ReduceMotion=reduced;tocOverride15=toc;ApplyTheme();UpdateLayout15(width);}
+  finally{focus=wasFocused;state.ReaderPaperMode=paper;state.ReduceMotion=reduced;state.Theme=theme;tocOverride15=toc;ApplyTheme();UpdateLayout15(width);}
  }
  internal string VerifyReaderFeatures(Work w)
  {
@@ -1379,6 +1382,14 @@ public partial class MainWindow : Window
     Save("illustration-"+name);CloseTab(this,new RoutedEventArgs());
     var gallery=IllustrationGallery15(this,illustrated,id=>Open(illustrated,blockId:id));gallery.Show();try{Save("gallery-"+name,(FrameworkElement)gallery.Content);VerifyIllustrationGallery15(gallery,false);gallery.Width=580;gallery.Height=690;Save("gallery-compact-"+name,(FrameworkElement)gallery.Content);VerifyIllustrationGallery15(gallery,true);}finally{gallery.Close();}
    }
+  }
+  state.Theme="Ιβουάρ";ApplyTheme();
+  var splash=StartupPresentation15.ShowSplash(new StartupPresentation15())??throw new InvalidOperationException("Splash capture unavailable");
+  try{Save("startup-splash",(FrameworkElement)splash.Content);}finally{splash.Close();}
+  foreach(var name in new[]{"Ιβουάρ","Σκοτεινό"})
+  {
+   state.Theme=name;ApplyTheme();var settings=StartupPresentation15.SettingsDialog(this,new StartupPresentation15());settings.Show();
+   try{Save("startup-settings-"+name,(FrameworkElement)settings.Content);}finally{settings.Close();}
   }
   saveTimer.Stop();debounce.Stop();
  }

@@ -95,7 +95,22 @@ internal static class Smoke
    Wait(intro.Player!.ExecuteScriptAsync("document.getElementById('skip').click()"));
    var leaving=Stopwatch.StartNew();while(!closed&&leaving.Elapsed.TotalSeconds<5)Pause(100);
    Check(closed&&intro.Outcome=="skip","Skip did not close the intro: "+intro.Outcome);
-   return $"PASS intro: 1920x1080, 15 s, playing, state {state}, skip closes the window";
+   var reduced=new InstallerIntro("english",reduceMotion:true);bool reducedClosed=false;reduced.Closed+=(_,_)=>reducedClosed=true;reduced.Show();
+   try
+   {
+    bool still=false;var reducedWatch=Stopwatch.StartNew();
+    while(!still&&!reducedClosed&&reducedWatch.Elapsed.TotalSeconds<20)
+    {
+     Pause(100);var core=reduced.Player;if(core is null)continue;
+     var result=Wait(core.ExecuteScriptAsync("(()=>{const v=document.getElementById('intro');return !!v&&document.getElementById('stage').classList.contains('still')&&v.paused&&v.muted&&document.getElementById('sound').hidden&&document.documentElement.lang==='en'})()"));
+     still=result=="true";
+    }
+    Check(still,"Explicit reduced motion did not display the static muted poster: "+reduced.Outcome);
+    using(var picture=File.Create(Path.Combine(Path.GetTempPath(),"PGK-WPF-intro-reduced.png")))Wait(reduced.Player!.CapturePreviewAsync(Microsoft.Web.WebView2.Core.CoreWebView2CapturePreviewImageFormat.Png,picture).ContinueWith(t=>{t.GetAwaiter().GetResult();return true;},TaskScheduler.FromCurrentSynchronizationContext()));
+    var ending=Stopwatch.StartNew();while(!reducedClosed&&ending.Elapsed.TotalSeconds<8)Pause(100);
+    Check(reducedClosed&&reduced.Outcome=="ended","Reduced intro did not close normally: "+reduced.Outcome);
+   }finally{if(!reducedClosed)reduced.Close();}
+   return $"PASS intro: 1920x1080, 15 s, playing, state {state}, skip closes the window; reduced motion uses static muted poster";
   }
   finally{if(!closed)intro.Close();}
  }

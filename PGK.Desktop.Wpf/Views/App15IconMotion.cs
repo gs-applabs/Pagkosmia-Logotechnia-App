@@ -15,7 +15,27 @@ public static class App15IconMotion
 {
     private static bool userReduced;
     public static bool UserReduced {get=>userReduced;set{if(userReduced==value)return;userReduced=value;PreferenceChanged?.Invoke();}}
+    private static bool contrastTheme;
+    internal static bool ContrastTheme {get=>contrastTheme;set{if(contrastTheme==value)return;contrastTheme=value;PreferenceChanged?.Invoke();}}
+    internal static bool EffectiveReduced=>UserReduced||ContrastTheme||!SystemParameters.ClientAreaAnimation||SystemParameters.HighContrast;
     private static event Action? PreferenceChanged;
+
+    internal static void VerifyReducedSubtree(DependencyObject root)
+    {
+        if(!EffectiveReduced)throw new InvalidOperationException("Motion preference not applied");
+        int found=0;
+        void Walk(DependencyObject node)
+        {
+            if(node.GetValue(StateProperty) is MotionState state)
+            {
+                found++;
+                if(state.ActiveCount!=0)throw new InvalidOperationException("Reduced motion has active clocks");
+            }
+            for(int i=0;i<VisualTreeHelper.GetChildrenCount(node);i++)Walk(VisualTreeHelper.GetChild(node,i));
+        }
+        Walk(root);
+        if(found==0)throw new InvalidOperationException("No native motion controls found");
+    }
 
     public static readonly DependencyProperty ModeProperty = DependencyProperty.RegisterAttached(
         "Mode", typeof(string), typeof(App15IconMotion), new PropertyMetadata("", OnModeChanged));
@@ -65,8 +85,9 @@ public static class App15IconMotion
         private bool connected;
         private readonly Dictionary<(Animatable Target, DependencyProperty Property), AnimationClock> activeClocks = new();
         private bool Idle => mode is "PageIdle" or "GlobeIdle";
-        private bool Allowed => connected && element.IsVisible && !UserReduced && SystemParameters.ClientAreaAnimation
-            && !SystemParameters.HighContrast && (window == null || (window.IsActive && window.WindowState != WindowState.Minimized))
+        internal int ActiveCount=>activeClocks.Count;
+        private bool Allowed => connected && element.IsVisible && !EffectiveReduced
+            && (window == null || (window.IsActive && window.WindowState != WindowState.Minimized))
             && (button == null || button.IsEnabled) && (menuItem==null||menuItem.IsEnabled);
 
         public MotionState(FrameworkElement element, string mode)

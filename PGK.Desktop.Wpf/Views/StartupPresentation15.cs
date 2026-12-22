@@ -38,25 +38,32 @@ internal sealed class StartupPresentation15
    var ink=SystemParameters.HighContrast?SystemColors.WindowTextBrush:Brushes.White;panel.Children.Add(new TextBlock{Text="Παγκόσμια Λογοτεχνία",FontSize=26,FontWeight=FontWeights.SemiBold,Foreground=ink,TextAlignment=TextAlignment.Center,TextWrapping=TextWrapping.Wrap});
    panel.Children.Add(new TextBlock{Text="1.5 Preview · GS App Labs",FontSize=13,Foreground=ink,TextAlignment=TextAlignment.Center,Margin=new Thickness(0,8,0,0)});
    panel.Children.Add(new TextBlock{Text="Φόρτωση βιβλιοθήκης…",Foreground=ink,TextAlignment=TextAlignment.Center,Margin=new Thickness(0,18,0,0)});
-   var w=new Window{Width=460,Height=280,WindowStyle=WindowStyle.None,ResizeMode=ResizeMode.NoResize,WindowStartupLocation=WindowStartupLocation.CenterScreen,ShowInTaskbar=false,ShowActivated=false,Background=SystemParameters.HighContrast?SystemColors.WindowBrush:new SolidColorBrush(Color.FromRgb(16,27,48)),Content=panel};
+   var background=SystemParameters.HighContrast?SystemColors.WindowBrush:new SolidColorBrush(Color.FromRgb(16,27,48));
+   var root=new Border{Child=panel,Background=background};
+   var w=new Window{Width=460,Height=280,WindowStyle=WindowStyle.None,ResizeMode=ResizeMode.NoResize,WindowStartupLocation=WindowStartupLocation.CenterScreen,ShowInTaskbar=false,ShowActivated=false,Background=background,Content=root};
    w.Show();w.Dispatcher.Invoke(()=>{},DispatcherPriority.Render);return w;
   }
   catch(Exception){return null;}
  }
- internal static void ShowSettings(Window owner)
+ internal static void ShowSettings(Window owner)=>SettingsDialog(owner,Load()).ShowDialog();
+ internal static Window SettingsDialog(Window owner,StartupPresentation15 settings)
  {
-  var settings=Load();var panel=new StackPanel{Margin=new Thickness(18)};
+  var panel=new StackPanel{Margin=new Thickness(18)};
   var splash=new CheckBox{Content="Εμφάνιση splash screen κατά την εκκίνηση",IsChecked=settings.Splash,Margin=new Thickness(0,4,0,12)};
   var intro=new CheckBox{Content="Προβολή εισαγωγικού βίντεο κατά την εκκίνηση",IsChecked=IntroAvailable&&settings.IntroAtStartup,IsEnabled=IntroAvailable,Margin=new Thickness(0,4,0,12)};
   panel.Children.Add(splash);panel.Children.Add(intro);
   var muted=new CheckBox{Content="Έναρξη εισαγωγικού βίντεο χωρίς ήχο",IsChecked=settings.IntroMuted,IsEnabled=IntroAvailable,Margin=new Thickness(0,4,0,12)};panel.Children.Add(muted);
   panel.Children.Add(new TextBlock{Text=IntroAvailable?"Χρησιμοποιείται το εγκεκριμένο βίντεο της εφαρμογής. Η επιλογή ισχύει στην επόμενη εκκίνηση.":"Δεν υπάρχει εγκεκριμένο βίντεο στον παρόντα κλάδο. Η ρύθμιση παραμένει ανενεργή.",TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,4,0,12)});
-  var language=new ComboBox{ItemsSource=new[]{"greek","english"},SelectedItem=settings.IntroLanguage=="english"?"english":"greek",IsEnabled=IntroAvailable,Margin=new Thickness(0,4,0,12)};
+  var language=new ComboBox{ItemsSource=new[]{"Ελληνικά","English"},SelectedIndex=settings.IntroLanguage=="english"?1:0,IsEnabled=IntroAvailable,Margin=new Thickness(0,4,0,12)};
+  string Language()=>language.SelectedIndex==1?"english":"greek";
+  panel.Children.Add(new TextBlock{Text="Γλώσσα χειριστηρίων εισαγωγής",TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,4,0,4)});
+  panel.Children.Add(new TextBlock{Text="Η προτίμηση μειωμένης κίνησης και η υψηλή αντίθεση εμφανίζουν το στατικό καρέ αντί του βίντεο.",TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,0,0,8)});
   System.Windows.Automation.AutomationProperties.SetName(language,"Γλώσσα χειριστηρίων εισαγωγής");panel.Children.Add(language);
   var actions=new WrapPanel();var save=new Button{Content="Αποθήκευση",IsDefault=true};var cancel=new Button{Content="Ακύρωση",IsCancel=true};actions.Children.Add(save);actions.Children.Add(cancel);panel.Children.Add(actions);
-  var dialog=new Window{Owner=owner,Title="Ρυθμίσεις εισαγωγής και εκκίνησης",Width=520,SizeToContent=SizeToContent.Height,WindowStartupLocation=WindowStartupLocation.CenterOwner,Content=new ScrollViewer{Content=panel,VerticalScrollBarVisibility=ScrollBarVisibility.Auto},MaxHeight=Math.Max(300,SystemParameters.WorkArea.Height-40)};dialog.SetResourceReference(Control.BackgroundProperty,"Shell");dialog.SetResourceReference(Control.ForegroundProperty,"Ink");
-  var replay=new Button{Content="Προβολή τώρα",IsEnabled=IntroAvailable};actions.Children.Add(replay);replay.Click+=(_,_)=>{try{new InstallerIntro(NormalizeLanguage(language.SelectedItem as string),startMuted:muted.IsChecked==true){Owner=dialog}.ShowDialog();}catch(Exception){MessageBox.Show(dialog,"Η εισαγωγή δεν είναι διαθέσιμη.");}};
-  save.Click+=(_,_)=>{try{settings.Splash=splash.IsChecked==true;settings.IntroAtStartup=IntroAvailable&&intro.IsChecked==true;settings.IntroLanguage=NormalizeLanguage(language.SelectedItem as string);settings.IntroMuted=muted.IsChecked==true;settings.Save();dialog.DialogResult=true;}catch(Exception ex){MessageBox.Show(dialog,"Αποτυχία αποθήκευσης: "+ex.Message);}};
-  dialog.ShowDialog();
+  var dialog=new Window{Owner=owner,Title="Ρυθμίσεις εισαγωγής και εκκίνησης",Width=520,SizeToContent=SizeToContent.Height,WindowStartupLocation=WindowStartupLocation.CenterOwner,Content=new ScrollViewer{Content=panel,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled},MaxHeight=Math.Max(300,SystemParameters.WorkArea.Height-40)};dialog.SetResourceReference(Control.BackgroundProperty,"Shell");dialog.SetResourceReference(Control.ForegroundProperty,"Ink");
+  var replay=new Button{Content="Προβολή τώρα",IsEnabled=IntroAvailable};actions.Children.Add(replay);replay.Click+=(_,_)=>{try{new InstallerIntro(Language(),startMuted:muted.IsChecked==true){Owner=dialog}.ShowDialog();}catch(Exception){MessageBox.Show(dialog,"Η εισαγωγή δεν είναι διαθέσιμη.");}};
+  save.Click+=(_,_)=>{try{settings.Splash=splash.IsChecked==true;settings.IntroAtStartup=IntroAvailable&&intro.IsChecked==true;settings.IntroLanguage=Language();settings.IntroMuted=muted.IsChecked==true;settings.Save();dialog.DialogResult=true;}catch(Exception ex){MessageBox.Show(dialog,"Αποτυχία αποθήκευσης: "+ex.Message);}};
+  ((ScrollViewer)dialog.Content).SetResourceReference(Control.BackgroundProperty,"Shell");
+  return dialog;
  }
 }
