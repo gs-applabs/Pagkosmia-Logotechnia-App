@@ -1,9 +1,8 @@
 # E003 session 26 — local canonical replay and historical overlay
 
-In a clean authenticated checkout, obtain the full 322818484-byte R260 data archive (not the text-only ZIP):
+In the canonical public checkout, use the full 322818484-byte R260 data archive from the verified offline backup (not the text-only ZIP). Place verified copies at the paths below; see RECOVER-CORPUS-LOCAL-EL.md:
 
 ```powershell
-gh release download data-r260 --repo gs-applabs/Pagkosmia-Logotechnia --pattern PGK-R260-data.zip --dir ../pgk-input
 python -m tools.replay_editorial_r376 --base ../pgk-input/PGK-R260-data.zip --output ../pgk-r376-editorial-review
 ```
 
@@ -14,7 +13,6 @@ This produces local review archives and a decision ledger. Conflicts are not ove
 The exact 24,843,460-byte text archive is sufficient to replay and verify the literary text, including the guarded historical overlay. Artwork and installer verification still require the full archive. Both modes refuse unexpected archive hashes and existing output directories.
 
 ```powershell
-gh release download data-r260 --repo gs-applabs/Pagkosmia-Logotechnia --pattern PGK-R260-translations.zip --dir ../pgk-input
 python -m tools.replay_editorial_r376 --base ../pgk-input/PGK-R260-translations.zip --output ../pgk-r376-text-review
 ```
 

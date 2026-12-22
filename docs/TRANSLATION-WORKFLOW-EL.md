@@ -1,6 +1,8 @@
 # Διαδικασία μαζικής μετάφρασης
 
-- Επίσημο αποθετήριο: gs-applabs/Pagkosmia-Logotechnia.
+**Ενημέρωση 22/12/2026:** Οι παρακάτω αναφορές σε παλαιά workflows/release publication είναι ιστορικές, όχι ενεργές εντολές. Χρησιμοποιήστε το τρέχον public AutoSync/corpus lane και το επαληθευμένο τοπικό R260 για ιστορική ανάκτηση, σύμφωνα με AGENTS.md και RECOVER-CORPUS-LOCAL-EL.md. Δεν απαιτείται ούτε επιτρέπεται δημοσίευση στο πρώην ιδιωτικό repo.
+
+- Επίσημο αποθετήριο: gs-applabs/Pagkosmia-Logotechnia-App.
 - Η ενεργή διανεμόμενη βάση ορίζεται στο data/consolidated-manifest.json. Η νεότερη εργάσιμη βάση ορίζεται στο data/translation-queue.json. Η επίσημη αποθήκευση γίνεται αποκλειστικά στο GitHub: pinned release και διαδοχικά αρχεία μεταβολών, χωρίς νέα ZIP στη Βιβλιοθήκη του ChatGPT.
 - Κάθε pass προσθέτει μόνο ένα μικρό JSON delta στο data/translation-patches και ενημερώνει την ουρά με σειρά και μετρητές. Δεν αναδημιουργείται installer ούτε πλήρες ZIP κάθε φορά.
 - Το tools/apply_translation_queue.py εφαρμόζει μόνο νέες ελληνικές παραγράφους, ελέγχει SHA-256 του πρωτοτύπου ανά ID, ακεραιότητα των τροποποιημένων αρχείων, μετρητές και αναμενόμενα hashes. Δεν μεταφράζει αυτόματα. Χρήση του γλωσσαρίου data/translation-glossaries/leblanc.md.
