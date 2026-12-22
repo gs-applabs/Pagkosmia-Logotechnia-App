@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "pass": "S251",
+  "baselineCommit": "d56d2e93979ba704f6258da5705f41977bf18284",
+  "work": "hugo/miserables-3",
+  "book": 4,
+  "chapters": [
+    6
+  ],
+  "scope": "Marius Book IV chapter VI, IDs 00646–00700. 55 rows read against pinned French, 41 changed.",
+  "package": {
+    "id": "S251-marius-book-04-chapter-06",
+    "path": "data/corpus-sync/patches/S251-marius-book-04-chapter-06.json",
+    "blob": "0f0fabccffb26c2632089f4ab8399de6ce710aab",
+    "rows": 41
+  },
+  "rowsReviewed": 55,
+  "rowsChanged": 41,
+  "unchangedRows": 14,
+  "packageSha256": "33d8d49abca9ae7c0317c0b1e4be49d4e772844e222cd7e1c2506364eaa8ff8f",
+  "greekWordsInReviewedRows": 809,
+  "sourceWords": 827,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 69,
+  "replayedRows": 6969,
+  "replayedBooks": 9,
+  "overlap": 0,
+  "overlapDetail": {},
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Marius Book V, ID 00701",
+  "unresolvedLoci": [
+    {
+      "id": "miserables-3-00697",
+      "note": "«soixante pistoles» kept as a coin name; equals the thirty louis of 00698."
+    }
+  ],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}
