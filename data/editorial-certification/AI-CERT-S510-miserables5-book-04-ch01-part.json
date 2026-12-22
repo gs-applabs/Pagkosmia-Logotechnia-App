@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S510-miserables5-book-04-ch01-part",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-22",
+  "method": "After translation, a separate second pass in which each listed row was re-read in Greek against the pinned French of the S182B seed text (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Defects found were corrected in a replayed package before hashing.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is the same model that produced the translation, so it can share its blind spots",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/miserables-5.json",
+  "baseCommit": "4351f5e190cacec757cad03a4dfe058f0ca97f5b",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 294,
+  "collatedRows": 20,
+  "certifiedRows": 20,
+  "certifiedRanges": [
+    [
+      "miserables-5-01243",
+      "miserables-5-01262"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "miserables-5-01243": "76ee2e00caa0d5e9c708c523d9684da2d338fd073429a0baf98472e02e664254",
+    "miserables-5-01244": "8fccf9605a63cb5fd27bb94c61f2e6e6d7fdae45205f490bc3516962d975d982",
+    "miserables-5-01245": "495535b9b826d32c1e8291faa7ac3a312273eb446931f8f5efae5d0ceafae6f2",
+    "miserables-5-01246": "ff163b96cc50808be2da211b1d57feeec13b3b22e4950820d5a2223441f7edc7",
+    "miserables-5-01247": "dc9cebbd48db4215e9aee6a48040c08fa5b3dcedf2b3f88911e06233e48da97b",
+    "miserables-5-01248": "96d7074101d9fad9c3c69f461c78dd4668813fdf0a06d289ed466fab13085449",
+    "miserables-5-01249": "7e84680e109b258a7eef38750e369fc12fcee306b575abe072af4ed396661f95",
+    "miserables-5-01250": "92f742c88e4dc43c6c8f4557d72606acea7740af737805cdb4a84c883764665b",
+    "miserables-5-01251": "0cc2374719d59477dfc12a70c5b73a19ab1965f1f2698770fb68fb570aa5b9c1",
+    "miserables-5-01252": "cd795c247c4513327d3997c499ea9e1383616ca143c0f59a36e468a2816df489",
+    "miserables-5-01253": "a38871a991f2dc467388f009d86f7a662adde1e31808670c8271537cf51188fc",
+    "miserables-5-01254": "45c8e5d39a32b47f9e9818123b90f8529eac57e7bc011dfac0445a7f9ab4ab91",
+    "miserables-5-01255": "7509d8a4cdd195832c3d3c827d0426af60c510711d236c6b411dab3ae6666f3a",
+    "miserables-5-01256": "735bfba65b58eb7ab46c54fbdca32ae95a29926f3daf5de75c8928dc2876f2e2",
+    "miserables-5-01257": "60bdc6da9f47f151e5ac77e64ff9357b10d21f3514c672b893c24b6a240ecf8d",
+    "miserables-5-01258": "cd674ff143491ac01440c63c1e67e6ae98a2fd08068c224b17e315a32d2635a0",
+    "miserables-5-01259": "4ac7c40fe37d1272213325a7d1a3d0c91926734a8d7f3aed44be1ad97def6021",
+    "miserables-5-01260": "dfba6272571eb4261c47038d2debba493a3fc7707f12308c3e4667881dd5945f",
+    "miserables-5-01261": "6e5eaa7b867154d1db7fc601778b66b3f6b2752c2c4f4acbd3ba73fc66bedf46",
+    "miserables-5-01262": "01c8fe599abb3e77e8bb4e3edb9531d147c481b661eb72f7c88ae8f452c214ab"
+  },
+  "aggregateSha256": "84ad6e625da30bda60affba3573e80166285c6eb0d417951df7aedcf8281759e",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [
+    {
+      "id": "miserables-5-01247",
+      "note": "«οι βιασμοί που κάνει ο οίκτος στην αυστηρότητα» -> «οι βίες που ασκεί ο οίκτος στην αυστηρότητα»",
+      "package": "S511-miserables5-book-04-collation-corrections-2"
+    },
+    {
+      "id": "miserables-5-01255",
+      "note": "«που τον καταδίωξα ώσπου να τον κατατρέχω» -> «που τον κυνήγησα ώς τον κατατρεγμό»",
+      "package": "S511-miserables5-book-04-collation-corrections-2"
+    }
+  ],
+  "openLociNotCertified": []
+}
