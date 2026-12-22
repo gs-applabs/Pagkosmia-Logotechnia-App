@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "pass": "S333",
+  "baselineCommit": "67461b1b96a6d09d97e9a6ff2398d9034104c866",
+  "work": "hugo/miserables-4",
+  "book": 7,
+  "chapters": [
+    2,
+    3,
+    4
+  ],
+  "scope": "Corrections found by the second-pass AI collation of Les Misérables IV Book VII chapters II–IV. 5 rows read against pinned French, 5 changed.",
+  "package": {
+    "id": "S333-miserables4-book-07-collation-corrections",
+    "path": "data/corpus-sync/patches/S333-miserables4-book-07-collation-corrections.json",
+    "blob": "f7833269d4511bc593020dd2587f7dd07d6f2589",
+    "rows": 5
+  },
+  "rowsReviewed": 5,
+  "rowsChanged": 5,
+  "unchangedRows": 0,
+  "packageSha256": "d7751fad9743af00d924672a31320ca4aa02d198761af7ba1153919532218cf3",
+  "greekWordsInReviewedRows": 449,
+  "sourceWords": 452,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 145,
+  "replayedRows": 10099,
+  "replayedBooks": 9,
+  "overlap": 5,
+  "overlapDetail": {
+    "S184-hugo-complete-headings": 1,
+    "S332-miserables4-book-07-ch02-ch04": 4
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "hugo/miserables-4, ID 01619",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}
