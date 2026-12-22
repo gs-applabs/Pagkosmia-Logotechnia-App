@@ -718,7 +718,7 @@
       "recordedSteps": null,
       "logs": "404 BlobNotFound"
     },
-    "blocker": "S185–S228 candidates registered in AutoSync. Fantine Books III–VIII, preface and Book I chapters I–XIV, and Cosette Books I–VIII stored prose reviewed. Fantine stored prose complete (S185–S196, S225–S228, S231–S234); Marius from 01679 outstanding. Full registry replay and installed corpus remain unverified; 47 Barre conflicts, remaining prose, external collation, artwork and rights gates open. AutoSync v2 Windows deployment unverified.",
+    "blocker": "S185–S228 candidates registered in AutoSync. Fantine Books III–VIII, preface and Book I chapters I–XIV, and Cosette Books I–VIII stored prose reviewed. Fantine stored prose complete (S185–S196, S225–S228, S231–S234); Marius from 01787 outstanding. Full registry replay and installed corpus remain unverified; 47 Barre conflicts, remaining prose, external collation, artwork and rights gates open. AutoSync v2 Windows deployment unverified.",
     "publicMainReconciliation": {
       "asOf": "2026-12-15",
       "sourceCommit": "c52f99a9d4bba4966a64e124aab96869c2e588ce",
@@ -11708,14 +11708,23 @@
               "chapters": 2,
               "rows": 103,
               "qualification": "Marius Book VIII chapters XIII–XIV, IDs 01576–01678. Self-reviewed translation; no external certification."
+            },
+            {
+              "path": "data/editorial-certification/S274-marius-book-08-chapters-15-16-audit.json",
+              "blob": "7bc148420b02d1209960f8f1ffb51dd7ce56afa7",
+              "work": "hugo/miserables-3.json",
+              "book": 8,
+              "chapters": 2,
+              "rows": 108,
+              "qualification": "Marius Book VIII chapters XV–XVI, IDs 01679–01786. Self-reviewed translation; no external certification."
             }
           ],
-          "chapters": 216,
-          "rows": 6940,
-          "changed": 6604,
-          "greekWordsInReviewedRows": 272741,
+          "chapters": 218,
+          "rows": 7048,
+          "changed": 6700,
+          "greekWordsInReviewedRows": 274632,
           "qualification": "Stored chapter scope only; historical external witness claims provisional, no final certification.",
-          "next": "Marius Book VIII chapter XV, ID 01679"
+          "next": "Marius Book VIII chapter XVII, ID 01787"
         }
       },
       "correctedPriorPass": {
@@ -11757,18 +11766,18 @@
       "autoSync": {
         "status": "user-reports-installed-data-channel-published",
         "manifest": "data/corpus-sync/manifest.json",
-        "manifestBlob": "92de175aad78690cf04c4827887e45cde768746e",
+        "manifestBlob": "5ee45b75783c03c95bbbf608920b4eb6fd0066f2",
         "protocol": "docs/PGK-CORPUS-AUTOSYNC.md",
         "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
         "seedLibraryId": "libfile_ec84150b6e088191b7f1fe030b0efa9c",
         "libraryFolder": "/GS-App-Labs/PGK/Corpus",
-        "packageRows": 7907,
+        "packageRows": 8003,
         "localTestsPassed": 6,
         "windowsTaskVerified": false,
         "productionIntegrated": false,
         "mandatoryRule": "Every subsequent pass append exact hash-bound data package to registry in same commit; no user manual transfer per session.",
-        "packageCount": 91,
-        "lastPackage": "S273-marius-collation-corrections-01576-01678",
+        "packageCount": 92,
+        "lastPackage": "S274-marius-book-08-chapters-15-16",
         "lastRegistryRepair": {
           "superseded": "S193-fantine-book-07-chapter-09",
           "replacement": "S193R-fantine-book-07-chapter-09",
@@ -11783,19 +11792,19 @@
           "requiresOneTimeLocalUpdate": true
         },
         "overlapIndex": "data/corpus-sync/overlap-index.json",
-        "overlapIndexBlob": "95d73cfb7a1577b9b71cb794989a242abd1bdc28",
+        "overlapIndexBlob": "a18f947addb1bf4ad5b2a88db40bf4d24f6d2794",
         "reviewBuilder": "tools/pgk-autosync/pgk_build_review.py",
         "reviewBuilderBlob": "f737f38d394a2915ae6745edbdc982d364801c75"
       }
     },
     "latestOfflinePass": {
-      "path": "data/editorial-certification/S273-marius-collation-corrections-01576-01678-audit.json",
-      "blob": "77c8ff6b5ef95df2719970b7de9820fc470de705",
-      "pass": "S273",
-      "reviewedRows": 1,
-      "changedRows": 1,
-      "greekWordsInReviewedRows": 18,
-      "chapterRangesReviewed": 0,
+      "path": "data/editorial-certification/S274-marius-book-08-chapters-15-16-audit.json",
+      "blob": "7bc148420b02d1209960f8f1ffb51dd7ce56afa7",
+      "pass": "S274",
+      "reviewedRows": 108,
+      "changedRows": 96,
+      "greekWordsInReviewedRows": 1891,
+      "chapterRangesReviewed": 2,
       "canonicalCredit": 0,
       "productionIntegrated": false
     }
