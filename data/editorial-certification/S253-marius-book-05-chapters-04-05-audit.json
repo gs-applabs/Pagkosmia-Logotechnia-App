@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "pass": "S253",
+  "baselineCommit": "81f119502135fa493a4492d23dce0772738f0f9d",
+  "work": "hugo/miserables-3",
+  "book": 5,
+  "chapters": [
+    4,
+    5
+  ],
+  "scope": "Marius Book V chapters IV–V, IDs 00738–00770. 33 rows read against pinned French, 31 changed.",
+  "package": {
+    "id": "S253-marius-book-05-chapters-04-05",
+    "path": "data/corpus-sync/patches/S253-marius-book-05-chapters-04-05.json",
+    "blob": "52abad8e775ba627f485b0c7ef4ae399f880adee",
+    "rows": 31
+  },
+  "rowsReviewed": 33,
+  "rowsChanged": 31,
+  "unchangedRows": 2,
+  "packageSha256": "50d15fd1c1610e9d25be05210eb71ab40c384d4c7a35473cada7905b0830e2ca",
+  "greekWordsInReviewedRows": 2369,
+  "sourceWords": 2433,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 71,
+  "replayedRows": 7033,
+  "replayedBooks": 9,
+  "overlap": 0,
+  "overlapDetail": {},
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Marius Book V chapter VI, ID 00771",
+  "unresolvedLoci": [
+    {
+      "id": "miserables-3-00739",
+      "note": "«bouquiniste» pun on -iste rendered interpretively."
+    },
+    {
+      "id": "miserables-3-00740",
+      "note": "Bibliographic and horticultural terms (in-trente-deux, mirabelle, chiragre) not checked against a specialist source."
+    },
+    {
+      "id": "miserables-3-00753",
+      "note": "Pun «bouda / dragon» vs «Bouddha et le Dragon» cannot be reproduced; rendered with «ο Βούδας και ο Δράκος»."
+    }
+  ],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}
