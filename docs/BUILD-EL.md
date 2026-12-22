@@ -34,3 +34,15 @@ python -m pip install -r tools/requirements-build.txt
 
 ## Ενοποιημένη πηγή
 Ο νεότερος τρόπος build με πραγματικό corpus και ρητό φάκελο editorial δεδομένων περιγράφεται στο [CORPUS-DISTRIBUTION-EL.md](CORPUS-DISTRIBUTION-EL.md). Η λειτουργία Fixture συνεχίζει να μην απαιτεί ιδιωτικά δεδομένα.
+
+## ROADMAP 5.0 — απομονωμένο 1.5 Preview
+
+Ο κλάδος αναγνώστη 1.5 δεν επιτρέπεται να παράγει installer δημόσιας έκδοσης 0.8. Η υφιστάμενη `-Fixture` και η τοπική `-EditorialQA` διαδρομή παραμένουν απομονωμένες. Ο έλεγχος εγκατάστασης συγκρίνει πλέον κάθε αρχείο του publish (μέγεθος και SHA-256), όχι μόνο το EXE, και καταγράφει συνοπτικό `dist/qa-logs/installed-payload.json`.
+
+Για ρητή **τοπική** προετοιμασία του χωριστού 1.5 Preview installer μετά τους ελέγχους πραγματικού corpus και δικαιωμάτων:
+
+```powershell
+./Build-Windows.ps1 -EditorialQA -PreviewPackage -EditorialDataDirectory 'D:\PGK\Editorial' -CorpusDirectory 'D:\PGK\Corpus' -RightsManifest 'D:\PGK\rights-reviewed.json'
+```
+
+Οι διαδρομές είναι παραδείγματα· χρησιμοποιήστε τα πραγματικά εγκεκριμένα τοπικά αρχεία. Η επιλογή απαιτεί ρητή επαλήθευση δικαιωμάτων στο staged, published και εγκατεστημένο corpus QA, ακριβή αντιστοίχιση έκδοσης και νέο απομονωμένο φάκελο εξόδου. Δεν εκτελεί τον πραγματικό Preview installer, δεν προωθεί έκδοση και δεν πιστοποιεί την τελική ταυτότητα εγκατάστασης ή αναβάθμιση. Η τρέχουσα CI εξακολουθεί να χρησιμοποιεί μόνο συνθετικά δεδομένα.

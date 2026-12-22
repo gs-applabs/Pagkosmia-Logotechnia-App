@@ -2,11 +2,12 @@
 # install and uninstall it. Needs .NET 11 SDK, Python 3.12+ (tools/requirements-build.txt)
 # and Inno Setup 6. Works with Windows PowerShell 5.1 and PowerShell 7.
 # -Fixture uses the synthetic CI library and never produces a distributable installer.
-param([switch]$Fixture, [switch]$EditorialQA, [switch]$TriangleEditorial, [switch]$BarnettEditorial, [string]$EditorialDataDirectory, [string]$CorpusDirectory, [string]$RightsManifest, [string]$InnoSetup, [int]$TimeoutSeconds = 1800)
+param([switch]$Fixture, [switch]$EditorialQA, [switch]$PreviewPackage, [switch]$TriangleEditorial, [switch]$BarnettEditorial, [string]$EditorialDataDirectory, [string]$CorpusDirectory, [string]$RightsManifest, [string]$InnoSetup, [int]$TimeoutSeconds = 1800)
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $dist = Join-Path $root 'dist'
 $stage = Join-Path ([IO.Path]::GetTempPath()) ('PGK-build-' + [Guid]::NewGuid().ToString('N').Substring(0, 8))
+if ($PreviewPackage -and (!$EditorialQA -or $Fixture -or !$RightsManifest)) { throw 'PreviewPackage requires explicit local EditorialQA, a reviewed rights manifest and real corpus; never Fixture.' }
 if ($Fixture -and ($EditorialQA -or $TriangleEditorial -or $BarnettEditorial -or $EditorialDataDirectory -or $CorpusDirectory -or $RightsManifest)) { throw 'Fixture must not consume real editorial data.' }
 if (!$Fixture) {
     if (!$EditorialDataDirectory -or !$CorpusDirectory) { throw 'Specify explicit local editorial data and corpus directories.' }
@@ -16,6 +17,11 @@ if (!$Fixture) {
     if ($RightsManifest) { $RightsManifest = (Resolve-Path -LiteralPath $RightsManifest).Path }
 }
 $qaOnly = $Fixture -or $EditorialQA
+$requireRights = !$Fixture -and (!$EditorialQA -or $PreviewPackage)
+[xml]$project = Get-Content -LiteralPath "$root\PGK.Desktop.Wpf\PGK.Desktop.Wpf.csproj" -Raw
+$projectVersion = @($project.Project.PropertyGroup | ForEach-Object { $_.Version } | Where-Object { $_ })
+if ($projectVersion.Count -ne 1) { throw 'Missing or ambiguous application version.' }
+if (!$qaOnly -and ([string]$projectVersion[0] -match '^1\.5\.')) { throw '1.5 preview source must not produce a legacy 0.8 production installer. Use local EditorialQA; distribution is not approved.' }
 
 function CheckExit([string]$message) { if ($LASTEXITCODE -ne 0) { throw $message } }
 function Invoke-Py([string]$script) { & python (Join-Path $stage $script) @args; CheckExit "$script failed" }
@@ -30,6 +36,30 @@ function Run-Gate([string]$exe, [string]$label, [string[]]$arguments) {
     Get-ChildItem "$env:TEMP\PGK-WPF-*.txt" -ErrorAction SilentlyContinue | Get-Content -Encoding UTF8
     if ($p.ExitCode -ne 0) { Get-Content $log -ErrorAction SilentlyContinue; throw "$label failed: $($p.ExitCode)" }
     Write-Host ("PASS {0} ({1:n1}s)" -f $label, $watch.Elapsed.TotalSeconds)
+}
+
+function Verify-InstalledPayload([string]$published,[string]$installed,[string]$receipt) {
+    $from = (Resolve-Path -LiteralPath $published).Path.TrimEnd('\')
+    $to = (Resolve-Path -LiteralPath $installed).Path.TrimEnd('\')
+    $entries = @(Get-ChildItem -LiteralPath $from -Force -Recurse)
+    $targetEntries = @(Get-ChildItem -LiteralPath $to -Force -Recurse)
+    foreach ($entry in ($entries + $targetEntries)) {
+        if (($entry.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { throw 'Unexpected reparse point in QA payload.' }
+    }
+    $files = @($entries | Where-Object { !$_.PSIsContainer })
+    if ($files.Count -eq 0) { throw 'Empty published payload.' }
+    [long]$bytes = 0
+    foreach ($file in $files) {
+        $relative = $file.FullName.Substring($from.Length + 1)
+        $copy = Join-Path $to $relative
+        if (!(Test-Path -LiteralPath $copy -PathType Leaf)) { throw "Missing installed payload file: $relative" }
+        $installedFile = Get-Item -LiteralPath $copy
+        if ($installedFile.Length -ne $file.Length -or (Get-FileHash -LiteralPath $copy -Algorithm SHA256).Hash -ne (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash) { throw "Installed payload differs: $relative" }
+        $bytes += $file.Length
+    }
+    # Extra uninstaller metadata is expected; every actual published byte must match.
+    [ordered]@{scope=if($Fixture){'synthetic isolated install QA'}else{'local installed payload QA'};source=$env:GITHUB_SHA;files=$files.Count;bytes=$bytes;algorithm='SHA256';matched=$files.Count;applicationVersion=[string]$projectVersion[0]} | ConvertTo-Json | Set-Content -LiteralPath $receipt -Encoding UTF8
+    Write-Host "PASS exact installed payload: $($files.Count) files / $bytes bytes"
 }
 
 try {
@@ -71,7 +101,7 @@ try {
         if ($BarnettEditorial) { Invoke-Py 'tools\integrate_barnett_editorial.py' $corpus --verify-only }
         Invoke-Py 'tools\integrate_sholmes_editorial.py' $corpus --verify-only
         Invoke-Py 'tools\qa_all.py' $corpus
-        if (!$EditorialQA) { Invoke-Py 'tools\verify_distribution_rights.py' $corpus $RightsManifest }
+        if ($requireRights) { Invoke-Py 'tools\verify_distribution_rights.py' $corpus $RightsManifest }
         Invoke-Py 'tools\test_static.py' $stage
         Invoke-Py 'tools\audit_editions.py' $stage "$dist\edition-audit.json"
     }
@@ -88,11 +118,12 @@ try {
         Invoke-Py 'tools\integrate_sholmes_editorial.py' (Join-Path $publish 'Corpus') --verify-only
         Invoke-Py 'tools\integrate_synopses.py' (Join-Path $publish 'Corpus') --report "$stage\synopsis-integration.json" --verify-only
         Invoke-Py 'tools\integrate_staged_interior.py' (Join-Path $publish 'Corpus') --report "$dist\interior-integration.json" --verify-only
-        if (!$EditorialQA) { Invoke-Py 'tools\verify_distribution_rights.py' (Join-Path $publish 'Corpus') $RightsManifest }
+        if ($requireRights) { Invoke-Py 'tools\verify_distribution_rights.py' (Join-Path $publish 'Corpus') $RightsManifest }
     }
 
     $exports = Join-Path $stage 'export-smoke'; $logs = Join-Path $dist 'qa-logs'
     New-Item -ItemType Directory -Path $exports, $logs -Force | Out-Null
+    Remove-Item -LiteralPath (Join-Path $logs 'installed-payload.json') -Force -ErrorAction SilentlyContinue
     foreach ($gate in '--verify-corpus', '--verify-state', '--smoke-ui', '--smoke-reader', '--smoke-print', '--smoke-toc', '--smoke-a5', '--smoke-book-layout', '--smoke-intro', '--verify-reader') {
         Run-Gate $app $gate @($gate)
     }
@@ -125,7 +156,7 @@ try {
     $target = Join-Path $stage 'installed'
     Run-Gate "$qaFolder\PGK-CI-Setup.exe" 'silent install' @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', ('/DIR="' + $target + '"'))
     try {
-        if ((Get-FileHash "$target\PGK.Desktop.Wpf.exe").Hash -ne (Get-FileHash $app).Hash) { throw 'Installed file mismatch' }
+        Verify-InstalledPayload $publish $target (Join-Path $logs 'installed-payload.json')
         if (!$Fixture) {
             Invoke-Py 'tools\verify_application_corpus.py' (Join-Path $target 'Corpus')
             if ($TriangleEditorial) { Invoke-Py 'tools\integrate_triangle_editorial.py' (Join-Path $target 'Corpus') --verify-only }
@@ -133,7 +164,7 @@ try {
             Invoke-Py 'tools\integrate_sholmes_editorial.py' (Join-Path $target 'Corpus') --verify-only
         Invoke-Py 'tools\integrate_synopses.py' (Join-Path $target 'Corpus') --report "$stage\synopsis-integration.json" --verify-only
             Invoke-Py 'tools\integrate_staged_interior.py' (Join-Path $target 'Corpus') --report "$dist\interior-integration.json" --verify-only
-            if (!$EditorialQA) { Invoke-Py 'tools\verify_distribution_rights.py' (Join-Path $target 'Corpus') $RightsManifest }
+            if ($requireRights) { Invoke-Py 'tools\verify_distribution_rights.py' (Join-Path $target 'Corpus') $RightsManifest }
             Run-Gate "$target\PGK.Desktop.Wpf.exe" 'installed production corpus' @('--verify-production')
         }
         foreach ($gate in '--verify-corpus', '--smoke-ui', '--smoke-reader', '--smoke-intro') { Run-Gate "$target\PGK.Desktop.Wpf.exe" "installed $gate" @($gate) }
@@ -145,7 +176,23 @@ try {
     if (Test-Path "$target\PGK.Desktop.Wpf.exe") { throw 'Uninstall left the executable' }
 
     (Get-FileHash $setup -Algorithm SHA256).Hash.ToLowerInvariant() | Set-Content "$setup.sha256" -Encoding ascii
-    Write-Host "All gates passed: $setup"
+    if ($PreviewPackage) {
+        $previewScript = Join-Path $root 'installer\PGK-1.5-Preview.iss'
+        $versionLine = @(Get-Content -LiteralPath $previewScript | Where-Object { $_ -match '^#define PreviewVersion "([^"]+)"$' })
+        if ($versionLine.Count -ne 1 -or $versionLine[0] -notmatch '^#define PreviewVersion "([^"]+)"$' -or $Matches[1] -ne [string]$projectVersion[0]) { throw 'Preview installer version does not match the application project.' }
+        $actualVersion = [Diagnostics.FileVersionInfo]::GetVersionInfo((Join-Path $publish 'PGK.Desktop.Wpf.dll')).ProductVersion
+        if (($actualVersion -split '\+')[0] -ne [string]$projectVersion[0]) { throw 'Published preview product version differs.' }
+        $previewOut = Join-Path $dist ('preview15-local-qa-' + [Guid]::NewGuid().ToString('N'))
+        New-Item -ItemType Directory -Path $previewOut | Out-Null
+        & $InnoSetup "/DPayloadDir=$publish" "/O$previewOut" $previewScript | Out-Null
+        CheckExit 'Local preview setup compilation failed'
+        $previewSetup = Join-Path $previewOut 'PGK-1.5-Preview-Setup-x64.exe'
+        if (!(Test-Path -LiteralPath $previewSetup -PathType Leaf)) { throw 'Local preview setup missing' }
+        (Get-FileHash -LiteralPath $previewSetup -Algorithm SHA256).Hash.ToLowerInvariant() | Set-Content "$previewSetup.sha256" -Encoding ascii
+        'LOCAL QA ONLY. No public distribution or actual preview-identity install acceptance. Explicit owner acceptance required.' | Set-Content (Join-Path $previewOut 'SCOPE.txt') -Encoding UTF8
+        Write-Host "Local 1.5 preview candidate (not executed): $previewSetup"
+    }
+    Write-Host "All selected gates passed: $setup"
 } finally {
     # Inno's detached uninstaller may still remove files while the QA stage is cleaned.
     # Retry only this uniquely created temporary directory; fail if it really remains.
