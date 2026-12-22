@@ -1321,7 +1321,7 @@ public partial class MainWindow : Window
    // remainder on opaque text and antialiased pixels. Reject any larger gap
    // before encoding the actual opaque visual as standard RGB PNG.
    int stride=checked(bitmap.PixelWidth*4);var pixels=new byte[checked(stride*bitmap.PixelHeight)];bitmap.CopyPixels(pixels,stride,0);
-   for(int i=3;i<pixels.Length;i+=4)if(pixels[i]<254)throw new InvalidOperationException("Transparent WPF visual capture: "+name);
+   for(int i=3;i<pixels.Length;i+=4)if(pixels[i]<254)throw new InvalidOperationException($"Transparent WPF visual capture: {name}; pixel {((i-3)/4)%bitmap.PixelWidth},{((i-3)/4)/bitmap.PixelWidth}; alpha={pixels[i]}; logical={view.ActualWidth:R}x{view.ActualHeight:R}; capture={bitmap.PixelWidth}x{bitmap.PixelHeight}");
    var rgb=new FormatConvertedBitmap(bitmap,PixelFormats.Bgr24,null,0);
    var png=new PngBitmapEncoder();png.Frames.Add(BitmapFrame.Create(rgb));using var file=File.Create(Path.Combine(directory,name+".png"));png.Save(file);}
   Save("00-welcome");Open(sample,0);Mode.SelectedItem="Πρωτότυπο + ΝΕ";
