@@ -1389,7 +1389,7 @@ public partial class MainWindow : Window
   foreach(var name in new[]{"Ιβουάρ","Σκοτεινό"})
   {
    state.Theme=name;ApplyTheme();var settings=StartupPresentation15.SettingsDialog(this,new StartupPresentation15());settings.Show();
-   try{Save("startup-settings-"+name,(FrameworkElement)settings.Content);}finally{settings.Close();}
+   try{if(settings.Content is not Border surface||surface.Background is not SolidColorBrush paint||paint.Color.A!=255)throw new InvalidOperationException("Startup settings opaque surface");Save("startup-settings-"+name,surface);}finally{settings.Close();}
   }
   saveTimer.Stop();debounce.Stop();
  }

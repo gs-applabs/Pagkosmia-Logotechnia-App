@@ -60,10 +60,14 @@ internal sealed class StartupPresentation15
   panel.Children.Add(new TextBlock{Text="Η προτίμηση μειωμένης κίνησης και η υψηλή αντίθεση εμφανίζουν το στατικό καρέ αντί του βίντεο.",TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,0,0,8)});
   System.Windows.Automation.AutomationProperties.SetName(language,"Γλώσσα χειριστηρίων εισαγωγής");panel.Children.Add(language);
   var actions=new WrapPanel();var save=new Button{Content="Αποθήκευση",IsDefault=true};var cancel=new Button{Content="Ακύρωση",IsCancel=true};actions.Children.Add(save);actions.Children.Add(cancel);panel.Children.Add(actions);
-  var dialog=new Window{Owner=owner,Title="Ρυθμίσεις εισαγωγής και εκκίνησης",Width=520,SizeToContent=SizeToContent.Height,WindowStartupLocation=WindowStartupLocation.CenterOwner,Content=new ScrollViewer{Content=panel,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled},MaxHeight=Math.Max(300,SystemParameters.WorkArea.Height-40)};dialog.SetResourceReference(Control.BackgroundProperty,"Shell");dialog.SetResourceReference(Control.ForegroundProperty,"Ink");
+  // Paint the actual capture root, not just the Window or a ScrollViewer
+  // whose control template may omit its Background.
+  var scroll=new ScrollViewer{Content=panel,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled};
+  var surface=new Border{Child=scroll};surface.SetResourceReference(Border.BackgroundProperty,"Shell");
+  var dialog=new Window{Owner=owner,Title="Ρυθμίσεις εισαγωγής και εκκίνησης",Width=520,MinWidth=380,MaxWidth=Math.Max(380,SystemParameters.WorkArea.Width-24),SizeToContent=SizeToContent.Height,WindowStartupLocation=WindowStartupLocation.CenterOwner,Content=surface,MaxHeight=Math.Max(300,SystemParameters.WorkArea.Height-40)};dialog.SetResourceReference(Control.BackgroundProperty,"Shell");dialog.SetResourceReference(Control.ForegroundProperty,"Ink");
   var replay=new Button{Content="Προβολή τώρα",IsEnabled=IntroAvailable};actions.Children.Add(replay);replay.Click+=(_,_)=>{try{new InstallerIntro(Language(),startMuted:muted.IsChecked==true){Owner=dialog}.ShowDialog();}catch(Exception){MessageBox.Show(dialog,"Η εισαγωγή δεν είναι διαθέσιμη.");}};
   save.Click+=(_,_)=>{try{settings.Splash=splash.IsChecked==true;settings.IntroAtStartup=IntroAvailable&&intro.IsChecked==true;settings.IntroLanguage=Language();settings.IntroMuted=muted.IsChecked==true;settings.Save();dialog.DialogResult=true;}catch(Exception ex){MessageBox.Show(dialog,"Αποτυχία αποθήκευσης: "+ex.Message);}};
-  ((ScrollViewer)dialog.Content).SetResourceReference(Control.BackgroundProperty,"Shell");
+  scroll.SetResourceReference(Control.BackgroundProperty,"Shell");
   return dialog;
  }
 }
