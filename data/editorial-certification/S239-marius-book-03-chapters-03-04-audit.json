@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "pass": "S239",
+  "baselineCommit": "f3953c925fa26f1970952b2e661e8a90507dd532",
+  "work": "hugo/miserables-3",
+  "book": 3,
+  "chapters": [
+    3,
+    4
+  ],
+  "scope": "Marius Book III: end of chapter III and chapter IV, IDs 00202–00249. 48 rows read against pinned French, 45 changed.",
+  "package": {
+    "id": "S239-marius-book-03-chapters-03-04",
+    "path": "data/corpus-sync/patches/S239-marius-book-03-chapters-03-04.json",
+    "blob": "b5e6113cbc8dbfedf157c193ee9fd1d7c8055674",
+    "rows": 45
+  },
+  "rowsReviewed": 48,
+  "rowsChanged": 45,
+  "unchangedRows": 3,
+  "packageSha256": "52ab1893c71427b34c426a85f95dab2d76e9f336724eed35fa7959930cc8a14b",
+  "greekWordsInReviewedRows": 1484,
+  "sourceWords": 1453,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 57,
+  "replayedRows": 6525,
+  "replayedBooks": 9,
+  "overlap": 0,
+  "overlapDetail": {},
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Marius Book III chapter V, ID 00250",
+  "unresolvedLoci": [
+    {
+      "id": "miserables-3-00203",
+      "note": "«la congrégation» (Restoration religious-political society) rendered «η Αδελφότητα»; specialist term check."
+    },
+    {
+      "id": "miserables-3-00219",
+      "note": "Coach-office names (cour des Fontaines, rue du Bouloi) transliterated/translated without collation."
+    }
+  ],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}
