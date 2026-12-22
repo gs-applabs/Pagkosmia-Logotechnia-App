@@ -30,17 +30,38 @@ public partial class MainWindow
   var actions=new WrapPanel{Margin=new Thickness(12,6,12,10),HorizontalAlignment=HorizontalAlignment.Right};DockPanel.SetDock(actions,Dock.Bottom);root.Children.Add(actions);
   var open=new Button{Content="Άνοιγμα χωρίου",IsEnabled=false};var edit=new Button{Content="Επεξεργασία",IsEnabled=false};var remove=new Button{Content="Διαγραφή σημείωσης",IsEnabled=false};var copy=new Button{Content="Αντιγραφή",IsEnabled=false};var close=new Button{Content="Κλείσιμο",IsCancel=true};
   foreach(var button in new[]{open,edit,remove,copy,close})actions.Children.Add(button);
-  var grid=new Grid{Margin=new Thickness(12,0,12,0)};grid.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(2,GridUnitType.Star)});grid.ColumnDefinitions.Add(new ColumnDefinition{Width=new GridLength(3,GridUnitType.Star)});root.Children.Add(grid);
+  var grid=new Grid{Margin=new Thickness(12,0,12,0)};
+  grid.ColumnDefinitions.Add(new ColumnDefinition());grid.ColumnDefinitions.Add(new ColumnDefinition());
+  grid.RowDefinitions.Add(new RowDefinition());grid.RowDefinitions.Add(new RowDefinition());
+  var center=new ScrollViewer{Content=grid,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled};
+  AutomationProperties.SetName(center,"Περιοχή σημειώσεων");root.Children.Add(center);
+  Border Card(FrameworkElement child)=>Themed(Themed(new Border{Child=child,Padding=new Thickness(10),Margin=new Thickness(4),CornerRadius=new CornerRadius(8),BorderThickness=new Thickness(1)},Border.BackgroundProperty,"Paper"),Border.BorderBrushProperty,"Stroke");
   var list=new ListBox{HorizontalContentAlignment=HorizontalAlignment.Stretch,Margin=new Thickness(4),MinHeight=80};
   var template=new DataTemplate();var line=new FrameworkElementFactory(typeof(TextBlock));line.SetBinding(TextBlock.TextProperty,new System.Windows.Data.Binding("Caption"));line.SetValue(TextBlock.TextWrappingProperty,TextWrapping.Wrap);line.SetValue(TextBlock.MarginProperty,new Thickness(5));template.VisualTree=line;list.ItemTemplate=template;
-  list.SetValue(ScrollViewer.HorizontalScrollBarVisibilityProperty,ScrollBarVisibility.Disabled);AutomationProperties.SetName(list,"Καταχωρισμένες προσωπικές σημειώσεις");grid.Children.Add(list);
-  var detail=new DockPanel{Margin=new Thickness(7)};Grid.SetColumn(detail,1);grid.Children.Add(detail);
+  list.SetValue(ScrollViewer.HorizontalScrollBarVisibilityProperty,ScrollBarVisibility.Disabled);AutomationProperties.SetName(list,"Καταχωρισμένες προσωπικές σημειώσεις");
+  var listPanel=new DockPanel();
+  var listTitle=Label("01  Καταχωρίσεις",15);listTitle.FontWeight=FontWeights.SemiBold;DockPanel.SetDock(listTitle,Dock.Top);listPanel.Children.Add(listTitle);listPanel.Children.Add(list);
+  var listCard=Card(listPanel);grid.Children.Add(listCard);
+  var detail=new DockPanel();
+  var detailCard=Card(detail);grid.Children.Add(detailCard);
   var heading=new StackPanel();DockPanel.SetDock(heading,Dock.Top);detail.Children.Add(heading);
   var identity=Label("Επιλέξτε σημείωση",16);identity.FontWeight=FontWeights.SemiBold;heading.Children.Add(identity);
   var evidence=Label("");heading.Children.Add(evidence);
-  var hash=Label("",11);heading.Children.Add(hash);
+  var hash=new TextBox{IsReadOnly=true,TextWrapping=TextWrapping.Wrap,FontSize=11,Height=62,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled,Margin=new Thickness(0,2,0,8),ToolTip="Επιλέξτε και αντιγράψτε την αναφορά με Ctrl+C."};AutomationProperties.SetName(hash,"Αναγνωριστικό και αποτύπωμα σημείωσης");heading.Children.Add(hash);
+  var detailTitle=Label("02  Προσωπικό σχόλιο",15);detailTitle.FontWeight=FontWeights.SemiBold;heading.Children.Add(detailTitle);
   var text=new TextBox{IsReadOnly=true,TextWrapping=TextWrapping.Wrap,VerticalContentAlignment=VerticalAlignment.Top,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled};AutomationProperties.SetName(text,"Κείμενο επιλεγμένης προσωπικής σημείωσης");detail.Children.Add(text);
-  var dlg=new Window{Owner=this,Title="Διαχείριση προσωπικών σημειώσεων",Width=920,Height=640,MinWidth=560,MinHeight=420,WindowStartupLocation=WindowStartupLocation.CenterOwner,Content=root};
+  void ArrangeNotes()
+  {
+   bool compact=center.ActualWidth<710;
+   grid.ColumnDefinitions[0].Width=compact?new GridLength(1,GridUnitType.Star):new GridLength(2,GridUnitType.Star);
+   grid.ColumnDefinitions[1].Width=compact?new GridLength(0):new GridLength(3,GridUnitType.Star);
+   grid.RowDefinitions[0].Height=compact?new GridLength(160):new GridLength(1,GridUnitType.Star);
+   grid.RowDefinitions[1].Height=compact?new GridLength(1,GridUnitType.Star):new GridLength(0);
+   Grid.SetColumn(detailCard,compact?0:1);Grid.SetRow(detailCard,compact?1:0);
+   grid.Height=Math.Max(center.ActualHeight,compact?460:290);
+  }
+  center.SizeChanged+=(_,_)=>ArrangeNotes();
+  var dlg=new Window{Owner=this,Title="Διαχείριση προσωπικών σημειώσεων",Width=960,Height=700,MinWidth=540,MinHeight=420,MaxWidth=Math.Max(540,SystemParameters.WorkArea.Width),MaxHeight=Math.Max(420,SystemParameters.WorkArea.Height),WindowStartupLocation=WindowStartupLocation.CenterOwner,Content=root};
   dlg.SetResourceReference(BackgroundProperty,"Shell");dlg.SetResourceReference(ForegroundProperty,"Ink");
   var findings=new Dictionary<AnnotationEvidence.Reference,AnnotationEvidence.Finding>();CancellationTokenSource? active=null;bool closed=false;
   bool Unique(PersonalNote note)=>state.Notes.Count(n=>n.Work==note.Work&&n.Block==note.Block)==1&&state.Notes.Any(n=>ReferenceEquals(n,note));
@@ -48,11 +69,11 @@ public partial class MainWindow
   {
    var row=list.SelectedItem as NoteRow15;bool idle=active==null;
    copy.IsEnabled=idle&&row!=null;edit.IsEnabled=remove.IsEnabled=idle&&row!=null&&Unique(row.Note);open.IsEnabled=idle&&row!=null;
-   if(row==null){identity.Text="Επιλέξτε σημείωση";evidence.Text=hash.Text=text.Text="";return;}
+   if(row==null){identity.Text="Επιλέξτε σημείωση";evidence.Text="Δεν έχει επιλεγεί καταχώριση.";hash.Text=text.Text="";return;}
    identity.Text=row.Title+" · "+row.Note.Block;
    evidence.Text=(findings.TryGetValue(NoteRef15(row.Note),out var result)?result.Label:"Η αναφορά δεν έχει ακόμη ελεγχθεί.")+(row.Ambiguous?" · Η επεξεργασία διπλών εγγραφών δεν επιτρέπεται.":"");
    hash.Text="Έργο: "+row.Note.Work+"\nΑποτύπωμα: "+(ReaderLanguages.Has(row.Note.Hash)?row.Note.Hash:"δεν καταγράφηκε");
-   text.Text=row.Note.Text??"";
+   text.Text=row.Note.Text??"";hash.Select(0,0);hash.ScrollToHome();text.Select(0,0);text.ScrollToHome();
   }
   void Refresh(PersonalNote? selected=null)
   {
@@ -109,7 +130,20 @@ public partial class MainWindow
    finally{active=null;cts.Dispose();if(!closed){audit.IsEnabled=true;cancel.IsEnabled=false;Selected();}}
   };
   cancel.Click+=(_,_)=>active?.Cancel();close.Click+=(_,_)=>dlg.Close();dlg.Closed+=(_,_)=>{closed=true;active?.Cancel();};
-  Refresh();if(list.Items.Count>0)list.SelectedIndex=0;return dlg;
+  Refresh();if(list.Items.Count>0)list.SelectedIndex=0;ArrangeNotes();return dlg;
+ }
+ internal static void VerifyNotesViewport15(Window dialog,bool compact)
+ {
+  dialog.UpdateLayout();var root=(FrameworkElement)dialog.Content;
+  var list=FindResearchVisual15<ListBox>(root,"Καταχωρισμένες προσωπικές σημειώσεις");
+  var text=FindResearchVisual15<TextBox>(root,"Κείμενο επιλεγμένης προσωπικής σημείωσης");
+  var hash=FindResearchVisual15<TextBox>(root,"Αναγνωριστικό και αποτύπωμα σημείωσης");
+  if(list==null||text==null||hash==null||list.ActualHeight<75||text.ActualHeight<55||hash.ActualHeight<45||!text.IsReadOnly||!hash.IsReadOnly||list.SelectedItem==null||text.Text.Length==0)
+   throw new InvalidOperationException("Notes viewport contract");
+  var lp=list.TranslatePoint(new Point(0,0),root);var tp=text.TranslatePoint(new Point(0,0),root);
+  if(compact?tp.Y<lp.Y+list.ActualHeight:tp.X<lp.X+list.ActualWidth)
+   throw new InvalidOperationException("Notes adaptive arrangement");
+  hash.SelectAll();if(hash.SelectedText!=hash.Text||!hash.Text.Contains("Αποτύπωμα:",StringComparison.Ordinal))throw new InvalidOperationException("Notes selectable reference");hash.Select(0,0);
  }
  private bool TryCommitNote15(PersonalNote? expected,PersonalNote? replacement,out string message)
  {

@@ -8,9 +8,16 @@ files = sorted(root.glob("*.png"))
 for prefix in ("coverage-", "edition-", "reader-"):
     if len([p for p in files if p.name.startswith(prefix)]) != 4:
         raise SystemExit(f"Wrong count: {prefix}")
-for prefix in ("comparison-", "timeline-", "notes-", "a5-"):
-    if len([p for p in files if p.name.startswith(prefix)]) != 2:
+for prefix, expected in (("comparison-", 2), ("timeline-", 4), ("notes-", 4), ("a5-", 2)):
+    if len([p for p in files if p.name.startswith(prefix)]) != expected:
         raise SystemExit(f"Wrong research screenshot count: {prefix}")
+for screen in ("notes", "timeline"):
+    for theme in ("Ιβουάρ", "Σκοτεινό"):
+        wide = root / f"{screen}-{theme}.png"
+        compact = root / f"{screen}-compact-{theme}.png"
+        with Image.open(wide) as w, Image.open(compact) as c:
+            if c.width >= w.width or c.width > 710:
+                raise SystemExit(f"Invalid compact viewport: {compact.name}")
 for p in files:
     with Image.open(p) as image:
         if image.format != "PNG" or min(image.size) < 280:

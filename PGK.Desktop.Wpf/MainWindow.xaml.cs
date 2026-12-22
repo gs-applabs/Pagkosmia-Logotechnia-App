@@ -675,14 +675,21 @@ public partial class MainWindow : Window
   Refresh();dlg.ShowDialog();
  }
  void PublicationTimeline15()=>PublicationTimelineDialog15().ShowDialog();
+ static T? FindResearchVisual15<T>(DependencyObject node,string name) where T:FrameworkElement
+ {
+  if(node is T match&&System.Windows.Automation.AutomationProperties.GetName(match)==name)return match;
+  for(int i=0;i<VisualTreeHelper.GetChildrenCount(node);i++)if(FindResearchVisual15<T>(VisualTreeHelper.GetChild(node,i),name) is T child)return child;
+  return null;
+ }
  Window PublicationTimelineDialog15()
  {
-  var dlg=new Window{Owner=this,Title="Χρονολόγιο εκδόσεων",Width=940,Height=720,MinWidth=520,MinHeight=480,WindowStartupLocation=WindowStartupLocation.CenterOwner};
+  var dlg=new Window{Owner=this,Title="Χρονολόγιο εκδόσεων",Width=960,Height=740,MinWidth=520,MinHeight=480,MaxWidth=Math.Max(520,SystemParameters.WorkArea.Width),MaxHeight=Math.Max(480,SystemParameters.WorkArea.Height),WindowStartupLocation=WindowStartupLocation.CenterOwner};
   dlg.SetResourceReference(BackgroundProperty,"Shell");dlg.SetResourceReference(ForegroundProperty,"Ink");
   var root=new DockPanel();var top=new StackPanel();DockPanel.SetDock(top,Dock.Top);root.Children.Add(top);
   var timelineTitle=Themed(new TextBlock{Text="Χρονολόγιο εκδόσεων",FontFamily=new FontFamily("Georgia"),FontSize=23,FontWeight=FontWeights.SemiBold,Margin=new Thickness(0,0,0,6)},TextBlock.ForegroundProperty,"Ink");top.Children.Add(timelineTitle);
   top.Children.Add(new TextBlock{Text="Έτη έκδοσης όπως δηλώνονται στον κατάλογο, όχι χρονολογία πλοκής. Η πηγή έργου δεν πιστοποιεί αυτομάτως το έτος έκδοσης.",TextWrapping=TextWrapping.Wrap});
-  var filter=new TextBox{MaxLength=120,Margin=new Thickness(0,8,0,8)};System.Windows.Automation.AutomationProperties.SetName(filter,"Αναζήτηση τίτλου, συγγραφέα, σειράς ή έτους");top.Children.Add(filter);
+  top.Children.Add(Themed(new TextBlock{Text="Αναζήτηση τίτλου, συγγραφέα, σειράς ή έτους",FontWeight=FontWeights.SemiBold,Margin=new Thickness(0,8,0,2)},TextBlock.ForegroundProperty,"Ink"));
+  var filter=new TextBox{MaxLength=120,Margin=new Thickness(0,0,0,8)};System.Windows.Automation.AutomationProperties.SetName(filter,"Αναζήτηση τίτλου, συγγραφέα, σειράς ή έτους");top.Children.Add(filter);
   var facets=new WrapPanel{Margin=new Thickness(0,0,0,6)};top.Children.Add(facets);
   var author=new ComboBox{MinWidth=165,MaxWidth=260,Margin=new Thickness(0,0,8,4)};
   var yearMode=new ComboBox{ItemsSource=new[]{"Όλα τα έτη","Με έτος","Χωρίς έτος","Διάστημα ετών"},SelectedIndex=0,MinWidth=145,Margin=new Thickness(0,0,8,4)};
@@ -701,15 +708,23 @@ public partial class MainWindow : Window
   var distribution=new Expander{Header="Κατανομή γνωστών ετών — επιλογή δεκαετίας για φιλτράρισμα",IsExpanded=true,Content=new ScrollViewer{Content=histogram,MaxHeight=125,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled}};
   System.Windows.Automation.AutomationProperties.SetName(distribution,"Κατανομή δηλωμένων ετών έκδοσης");top.Children.Add(distribution);
   var resetYears=new Button{Content="Όλα τα έτη",HorizontalAlignment=HorizontalAlignment.Right};resetYears.Click+=(_,_)=>yearMode.SelectedIndex=0;top.Children.Add(resetYears);
-  var bottom=new StackPanel{Margin=new Thickness(0,8,0,0)};DockPanel.SetDock(bottom,Dock.Bottom);root.Children.Add(bottom);
-  var detail=new TextBlock{TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,0,0,4)};bottom.Children.Add(detail);
-  var source=new TextBox{IsReadOnly=true,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,0,0,4),MaxHeight=80,VerticalScrollBarVisibility=ScrollBarVisibility.Auto};bottom.Children.Add(source);
+  var bottom=new StackPanel{Margin=new Thickness(0,8,0,0)};
+  var bottomCard=Themed(Themed(new Border{Child=bottom,Padding=new Thickness(10),Margin=new Thickness(0,6,0,0),CornerRadius=new CornerRadius(8),BorderThickness=new Thickness(1)},Border.BackgroundProperty,"Paper"),Border.BorderBrushProperty,"Stroke");DockPanel.SetDock(bottomCard,Dock.Bottom);root.Children.Add(bottomCard);
+  bottom.Children.Add(Themed(new TextBlock{Text="Επιλεγμένη έκδοση",FontFamily=new FontFamily("Georgia"),FontSize=16,FontWeight=FontWeights.SemiBold,Margin=new Thickness(0,0,0,4)},TextBlock.ForegroundProperty,"Ink"));
+  var detail=new TextBlock{TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,0,0,4),FontWeight=FontWeights.SemiBold};bottom.Children.Add(detail);
+  bottom.Children.Add(Themed(new TextBlock{Text="Δηλωμένη πηγή καταλόγου (όχι ανεξάρτητη πιστοποίηση)",FontSize=11,Margin=new Thickness(0,0,0,3)},TextBlock.ForegroundProperty,"Muted"));
+  var source=new TextBox{IsReadOnly=true,TextWrapping=TextWrapping.Wrap,Margin=new Thickness(0,0,0,4),Height=50,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled};bottom.Children.Add(source);
   System.Windows.Automation.AutomationProperties.SetName(source,"Δηλωμένη πηγή έργου");
   var buttons=new WrapPanel();bottom.Children.Add(buttons);
   var open=new Button{Content="Στοιχεία έργου",IsEnabled=false,Margin=new Thickness(0,0,8,4)};buttons.Children.Add(open);
   var read=new Button{Content="Ανάγνωση",IsEnabled=false,Margin=new Thickness(0,0,8,4)};buttons.Children.Add(read);
   var close=new Button{Content="Κλείσιμο",IsCancel=true};close.Click+=(_,_)=>dlg.Close();buttons.Children.Add(close);
-  var list=new ListBox{DisplayMemberPath="Caption"};root.Children.Add(list);dlg.Content=Themed(new Border{Padding=new Thickness(12),Child=root},Border.BackgroundProperty,"Shell");
+  var list=new ListBox{HorizontalContentAlignment=HorizontalAlignment.Stretch,MinHeight=90};
+  var rowTemplate=new DataTemplate();var rowText=new FrameworkElementFactory(typeof(TextBlock));
+  rowText.SetBinding(TextBlock.TextProperty,new System.Windows.Data.Binding("Caption"));rowText.SetValue(TextBlock.TextWrappingProperty,TextWrapping.Wrap);rowText.SetValue(TextBlock.MarginProperty,new Thickness(4));rowTemplate.VisualTree=rowText;list.ItemTemplate=rowTemplate;
+  list.SetValue(ScrollViewer.HorizontalScrollBarVisibilityProperty,ScrollBarVisibility.Disabled);
+  root.Children.Add(list);dlg.Content=Themed(new Border{Padding=new Thickness(12),Child=root},Border.BackgroundProperty,"Shell");
+  dlg.SizeChanged+=(_,_)=>distribution.IsExpanded=dlg.ActualHeight>=610;
   System.Windows.Automation.AutomationProperties.SetName(list,"Έργα κατά έτος έκδοσης");
   var rows=repo.Works.OrderBy(w=>!ValidPublicationYear15(w.Year)?int.MaxValue:w.Year).ThenBy(w=>w.SortKey).ThenBy(w=>w.Id,StringComparer.Ordinal).Select(w=>new TimelineRow15(w)).ToArray();
   var authors=rows.GroupBy(r=>AuthorGroup15(r.Work.Author??""),StringComparer.Ordinal)
@@ -741,13 +756,22 @@ public partial class MainWindow : Window
     button.Click+=(_,_)=>{if(bucket.From==null)yearMode.SelectedIndex=2;else{first.Text=bucket.From.Value.ToString(System.Globalization.CultureInfo.InvariantCulture);last.Text=bucket.To!.Value.ToString(System.Globalization.CultureInfo.InvariantCulture);yearMode.SelectedIndex=3;}};
     histogram.Children.Add(button);
    }
-   list.ItemsSource=shown;list.SelectedItem=shown.FirstOrDefault(r=>r.Work.Id==selected);
+   list.ItemsSource=shown;list.SelectedItem=shown.FirstOrDefault(r=>r.Work.Id==selected)??shown.FirstOrDefault();
    count.Text=$"{shown.Length:N0}/{rows.Length:N0} έργα · {shown.Count(r=>!ValidPublicationYear15(r.Work.Year)):N0} χωρίς έτος στην επιλογή · {rows.Count(r=>!ValidPublicationYear15(r.Work.Year)):N0} στον κατάλογο";ShowSelection();
   }
-  void Go(bool reading){if(list.SelectedItem is not TimelineRow15 row||UniqueWork15(row.Work.Id)==null)return;if(reading&&string.IsNullOrWhiteSpace(row.Work.Path))return;dlg.Close();if(reading)Open(row.Work);else WorkDetails15(row.Work);}
+  void Go(bool reading){if(list.SelectedItem is not TimelineRow15 row||UniqueWork15(row.Work.Id)==null)return;if(reading&&string.IsNullOrWhiteSpace(row.Work.Path))return;if(reading&&!sessions.ContainsKey(row.Work.Id)&&sessions.Count>=MaxTabs){count.Text="Όριο ανοιχτών βιβλίων. Κλείστε πρώτα μια καρτέλα.";return;}dlg.Close();if(reading)Open(row.Work);else WorkDetails15(row.Work);}
   filter.TextChanged+=(_,_)=>Refresh();author.SelectionChanged+=(_,_)=>Refresh();yearMode.SelectionChanged+=(_,_)=>Refresh();first.TextChanged+=(_,_)=>Refresh();last.TextChanged+=(_,_)=>Refresh();
   list.SelectionChanged+=(_,_)=>ShowSelection();open.Click+=(_,_)=>Go(false);read.Click+=(_,_)=>Go(true);
   list.MouseDoubleClick+=(_,_)=>Go(false);list.KeyDown+=(_,e)=>{if(e.Key==Key.Enter){Go(false);e.Handled=true;}};Refresh();return dlg;
+ }
+ internal static void VerifyTimelineViewport15(Window dialog)
+ {
+  dialog.UpdateLayout();var root=(FrameworkElement)dialog.Content;
+  var list=FindResearchVisual15<ListBox>(root,"Έργα κατά έτος έκδοσης");
+  var source=FindResearchVisual15<TextBox>(root,"Δηλωμένη πηγή έργου");
+  if(list==null||source==null||list.ActualHeight<80||source.ActualHeight<42||!source.IsReadOnly||list.SelectedItem==null||source.Text.Length==0)
+   throw new InvalidOperationException("Timeline selected edition viewport");
+  source.SelectAll();if(source.SelectedText!=source.Text)throw new InvalidOperationException("Timeline source selection");source.Select(0,0);
  }
  sealed record CatalogueGroup15(string Label,Work[] Works){public string Caption=>$"{Label} · {Works.Length:N0} έργα";}
  static CatalogueGroup15[] CatalogueGroups15(IEnumerable<Work> works,int mode,string query)
@@ -1231,8 +1255,8 @@ public partial class MainWindow : Window
   }
   if(repo.Works.Any(w=>w.Id=="ci/triple"))
   {
-   foreach(var name in new[]{"Ιβουάρ","Σκοτεινό"}){state.Theme=name;ApplyTheme();var comparison=ComparisonDialog15(true);comparison.Show();try{Save("comparison-"+name,(FrameworkElement)comparison.Content);VerifyComparisonViewport15(comparison);}finally{comparison.Close();}var timeline=PublicationTimelineDialog15();timeline.Show();try{Save("timeline-"+name,(FrameworkElement)timeline.Content);}finally{timeline.Close();}
-    var previous=state.Notes;try{var book=repo.Works.Single(w=>w.Id=="cases/blue");var paragraph=repo.Read(book).First(b=>b.Kind=="paragraph");state.Notes=[new(book.Id,paragraph.Id,ReaderState.Hash(paragraph),"Συνθετικό σχόλιο CI — δοκιμή προσωπικών σημειώσεων."),new(book.Id,"missing-fixture","old","Συνθετική αναφορά που χρειάζεται έλεγχο.")];var notes=NotesDialog15();notes.Show();try{Save("notes-"+name,(FrameworkElement)notes.Content);}finally{notes.Close();}}finally{state.Notes=previous;}}
+   foreach(var name in new[]{"Ιβουάρ","Σκοτεινό"}){state.Theme=name;ApplyTheme();var comparison=ComparisonDialog15(true);comparison.Show();try{Save("comparison-"+name,(FrameworkElement)comparison.Content);VerifyComparisonViewport15(comparison);}finally{comparison.Close();}var timeline=PublicationTimelineDialog15();timeline.Show();try{Save("timeline-"+name,(FrameworkElement)timeline.Content);VerifyTimelineViewport15(timeline);timeline.Width=580;timeline.Height=600;Save("timeline-compact-"+name,(FrameworkElement)timeline.Content);VerifyTimelineViewport15(timeline);}finally{timeline.Close();}
+    var previous=state.Notes;try{var book=repo.Works.Single(w=>w.Id=="cases/blue");var paragraph=repo.Read(book).First(b=>b.Kind=="paragraph");state.Notes=[new(book.Id,paragraph.Id,ReaderState.Hash(paragraph),"Συνθετικό σχόλιο CI — δοκιμή προσωπικών σημειώσεων."),new(book.Id,"missing-fixture","old","Συνθετική αναφορά που χρειάζεται έλεγχο.")];var notes=NotesDialog15();notes.Show();try{Save("notes-"+name,(FrameworkElement)notes.Content);VerifyNotesViewport15(notes,false);notes.Width=600;notes.Height=670;Save("notes-compact-"+name,(FrameworkElement)notes.Content);VerifyNotesViewport15(notes,true);}finally{notes.Close();}}finally{state.Notes=previous;}}
   }
   if(repo.Works.FirstOrDefault(w=>w.Id=="cases/blue") is Work fixtureBook&&repo.Works.Any(w=>w.Id=="ci/triple"))
   {
