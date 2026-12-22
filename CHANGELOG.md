@@ -371,3 +371,33 @@ Public hash-pinned fetch and optional public recovery, ready for reviewed public
 - Retranslate Marius Book IV 00647–00700 from the French (chapter VI). 55 rows read, 41 changed, 809 tokens in Greek renderings; translated/self-reviewed, not certified. Next: Marius Book V, ID 00701.
 
 <!-- R5-CONTINUITY {"id":"PGK-S251-R5","baseline":"d56d2e93979ba704f6258da5705f41977bf18284","requirements":["PGK-01","R45-LIT-03","Pagkosmia-Logotechnia-App-CORPUS"],"existing":"Registry of 68 packages at d56d2e93979ba704f6258da5705f41977bf18284; S182B seed SHA-256 1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef","delta":"Retranslate Marius Book IV 00647–00700 from the French (chapter VI). 55 rows, 41 edits, 809 whitespace tokens in Greek rendering; next: Marius Book V, ID 00701.","paths":["data/corpus-sync/patches/S251-marius-book-04-chapter-06.json","data/corpus-sync/manifest.json","data/editorial-certification/S251-marius-book-04-chapter-06-audit.json","data/editorial-certification/E003-GIGA10-plan.json","data/corpus-sync/overlap-index.json","CHANGELOG.md"],"preserve":["stable block IDs and French text","all prior AutoSync entries","public main corpus owner","reader/installer/approved artwork unchanged"],"design":"Nonvisual corpus-only candidate; no reader or artwork changes.","tests":"Seed SHA-256 verified; seed plus 69 packages replayed with pgk_sync, 6969 rows; test_autosync_v2 and test_replay_editorial_r376 pass","limitations":"Self-reviewed only; independent edition collation and philological certification pending; canonical credit zero; no production installation; Windows sync and CI for this pass pending."} -->
+
+## AI-CERT-S242-S243-marius-00303-00445 — 2026-12-22 — R5 corpus continuity
+
+- AI certification (Claude; not human or external) of 139 of 143 rows collated against the pinned French; see data/editorial-certification/AI-CERT-S242-S243-marius-00303-00445.json.
+
+<!-- R5-CONTINUITY {"id":"PGK-AI-CERT-S242-S243-marius-00303-00445-R5","baseline":"b5dd113b40d0de40103954b55ce42514eeb5146a","requirements":["PGK-01","R45-LIT-03","Pagkosmia-Logotechnia-App-CORPUS"],"existing":"Rows translated and self-reviewed; no certification record.","delta":"AI certification record: 139 of 143 collated rows.","paths":["data/editorial-certification/AI-CERT-S242-S243-marius-00303-00445.json","CHANGELOG.md"],"preserve":["all Greek rows","canonical credit and editorialCertification flags unchanged"],"design":"Nonvisual record only.","tests":"Registry replayed with pgk_sync before hashing.","limitations":"AI certification by the producing model; not human or external; no printed-edition collation."} -->
+
+## AI-CERT-S245-marius-00448-00492 — 2026-12-22 — R5 corpus continuity
+
+- AI certification (Claude; not human or external) of 43 of 45 rows collated against the pinned French; see data/editorial-certification/AI-CERT-S245-marius-00448-00492.json.
+
+<!-- R5-CONTINUITY {"id":"PGK-AI-CERT-S245-marius-00448-00492-R5","baseline":"03815d7a6582c59b06cad51fdb554824744c43b0","requirements":["PGK-01","R45-LIT-03","Pagkosmia-Logotechnia-App-CORPUS"],"existing":"Rows translated and self-reviewed; no certification record.","delta":"AI certification record: 43 of 45 collated rows.","paths":["data/editorial-certification/AI-CERT-S245-marius-00448-00492.json","CHANGELOG.md"],"preserve":["all Greek rows","canonical credit and editorialCertification flags unchanged"],"design":"Nonvisual record only.","tests":"Registry replayed with pgk_sync before hashing.","limitations":"AI certification by the producing model; not human or external; no printed-edition collation."} -->
+
+## AI-CERT-S247-marius-00494-00565 — 2026-12-22 — R5 corpus continuity
+
+- AI certification (Claude; not human or external) of 69 of 72 rows collated against the pinned French; see data/editorial-certification/AI-CERT-S247-marius-00494-00565.json.
+
+<!-- R5-CONTINUITY {"id":"PGK-AI-CERT-S247-marius-00494-00565-R5","baseline":"53a434c68e032aa5cd2a639ff6dd4fce055c1924","requirements":["PGK-01","R45-LIT-03","Pagkosmia-Logotechnia-App-CORPUS"],"existing":"Rows translated and self-reviewed; no certification record.","delta":"AI certification record: 69 of 72 collated rows.","paths":["data/editorial-certification/AI-CERT-S247-marius-00494-00565.json","CHANGELOG.md"],"preserve":["all Greek rows","canonical credit and editorialCertification flags unchanged"],"design":"Nonvisual record only.","tests":"Registry replayed with pgk_sync before hashing.","limitations":"AI certification by the producing model; not human or external; no printed-edition collation."} -->
+
+## AI-CERT-S249-marius-00566-00645 — 2026-12-22 — R5 corpus continuity
+
+- AI certification (Claude; not human or external) of 75 of 80 rows collated against the pinned French; see data/editorial-certification/AI-CERT-S249-marius-00566-00645.json.
+
+<!-- R5-CONTINUITY {"id":"PGK-AI-CERT-S249-marius-00566-00645-R5","baseline":"514fac3c6c6da8e69c8b563824402573b115bd7f","requirements":["PGK-01","R45-LIT-03","Pagkosmia-Logotechnia-App-CORPUS"],"existing":"Rows translated and self-reviewed; no certification record.","delta":"AI certification record: 75 of 80 collated rows.","paths":["data/editorial-certification/AI-CERT-S249-marius-00566-00645.json","CHANGELOG.md"],"preserve":["all Greek rows","canonical credit and editorialCertification flags unchanged"],"design":"Nonvisual record only.","tests":"Registry replayed with pgk_sync before hashing.","limitations":"AI certification by the producing model; not human or external; no printed-edition collation."} -->
+
+## AI-CERT-S251-marius-00646-00700 — 2026-12-22 — R5 corpus continuity
+
+- AI certification (Claude; not human or external) of 55 of 55 rows collated against the pinned French; see data/editorial-certification/AI-CERT-S251-marius-00646-00700.json.
+
+<!-- R5-CONTINUITY {"id":"PGK-AI-CERT-S251-marius-00646-00700-R5","baseline":"151c5b8e415fbd6ffd3c52ccd7a3af1558e7ac28","requirements":["PGK-01","R45-LIT-03","Pagkosmia-Logotechnia-App-CORPUS"],"existing":"Rows translated and self-reviewed; no certification record.","delta":"AI certification record: 55 of 55 collated rows.","paths":["data/editorial-certification/AI-CERT-S251-marius-00646-00700.json","CHANGELOG.md"],"preserve":["all Greek rows","canonical credit and editorialCertification flags unchanged"],"design":"Nonvisual record only.","tests":"Registry replayed with pgk_sync before hashing.","limitations":"AI certification by the producing model; not human or external; no printed-edition collation."} -->
