@@ -11802,18 +11802,18 @@
       "autoSync": {
         "status": "user-reports-installed-data-channel-published",
         "manifest": "data/corpus-sync/manifest.json",
-        "manifestBlob": "feeb684b5db4e997d72daec4c4c3bd45e9569336",
+        "manifestBlob": "c2c1482c734b2b8da36f17a7b15a1b4980ed7c99",
         "protocol": "docs/PGK-CORPUS-AUTOSYNC.md",
         "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
         "seedLibraryId": "libfile_ec84150b6e088191b7f1fe030b0efa9c",
         "libraryFolder": "/GS-App-Labs/PGK/Corpus",
-        "packageRows": 8485,
+        "packageRows": 8486,
         "localTestsPassed": 6,
         "windowsTaskVerified": false,
         "productionIntegrated": false,
         "mandatoryRule": "Every subsequent pass append exact hash-bound data package to registry in same commit; no user manual transfer per session.",
-        "packageCount": 100,
-        "lastPackage": "S282-marius-book-08-chapters-21-22",
+        "packageCount": 101,
+        "lastPackage": "S283-marius-collation-corrections-02167-02279",
         "lastRegistryRepair": {
           "superseded": "S193-fantine-book-07-chapter-09",
           "replacement": "S193R-fantine-book-07-chapter-09",
@@ -11828,19 +11828,19 @@
           "requiresOneTimeLocalUpdate": true
         },
         "overlapIndex": "data/corpus-sync/overlap-index.json",
-        "overlapIndexBlob": "1269deba999f487652e5e11e325ca1e1e6a50026",
+        "overlapIndexBlob": "f4b7e5eeda5e2dd9d646d894b3de7573514107e4",
         "reviewBuilder": "tools/pgk-autosync/pgk_build_review.py",
         "reviewBuilderBlob": "f737f38d394a2915ae6745edbdc982d364801c75"
       }
     },
     "latestOfflinePass": {
-      "path": "data/editorial-certification/S282-marius-book-08-chapters-21-22-audit.json",
-      "blob": "baea0f3e25139a71d983b42d2fc43ed836f2ee45",
-      "pass": "S282",
-      "reviewedRows": 113,
-      "changedRows": 107,
-      "greekWordsInReviewedRows": 1737,
-      "chapterRangesReviewed": 2,
+      "path": "data/editorial-certification/S283-marius-collation-corrections-02167-02279-audit.json",
+      "blob": "7901535fc87258b4c9ecce6785ba892853330dfb",
+      "pass": "S283",
+      "reviewedRows": 1,
+      "changedRows": 1,
+      "greekWordsInReviewedRows": 6,
+      "chapterRangesReviewed": 0,
       "canonicalCredit": 0,
       "productionIntegrated": false
     }
