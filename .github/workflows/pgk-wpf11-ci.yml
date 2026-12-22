@@ -98,7 +98,7 @@ jobs:
           $canonical = (Resolve-Path PGK.Desktop.Wpf/libs/Opsis.UI.Wpf.dll).Path
           if ((Get-FileHash $canonical -Algorithm SHA256).Hash -ne $env:OPSIS_WPF_EXPECTED) { throw 'Committed WPF candidate differs' }
           if ((Get-FileHash $canonical -Algorithm SHA256).Hash -ne $env:OPSIS_WPF_EXPECTED) { throw 'Staged candidate differs' }
-          dotnet build 'PGK.Desktop.Wpf/PGK.Desktop.Wpf.csproj' -c Release "-p:OpsisWpfDll=$canonical" -p:OpsisWpfCertification=true "-p:OpsisWpfExpectedSha256=$env:OPSIS_WPF_EXPECTED" -m:1 --nologo
+          dotnet build 'PGK.Desktop.Wpf/PGK.Desktop.Wpf.csproj' -c Release "-p:OpsisWpfDll=$canonical" -p:OpsisWpfCertification=true "-p:OpsisWpfExpectedSha256=$env:OPSIS_WPF_EXPECTED" -p:TreatWarningsAsErrors=true -m:1 --nologo
           if ($LASTEXITCODE -ne 0) { throw 'Consumer build failed' }
           $dir = (Get-Item 'PGK.Desktop.Wpf/PGK.Desktop.Wpf.csproj').Directory.FullName
           $hash = (Get-FileHash $env:OPSIS_WPF_DLL -Algorithm SHA256).Hash

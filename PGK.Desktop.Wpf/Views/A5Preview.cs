@@ -39,7 +39,6 @@ internal sealed class A5Preview : Window
   System.Windows.Automation.AutomationProperties.SetName(jump,"Μετάβαση σε αριθμό σελίδας");bar.Children.Add(jump);
   void Go(){if(int.TryParse(jump.Text,out int n)&&n>=1&&n<=PageCount)ShowPage(n-1);else MessageBox.Show(this,$"Επιλέξτε σελίδα 1–{PageCount}.","Προεπισκόπηση Α5");}
   Add("Μετάβαση",Go);jump.KeyDown+=(_,e)=>{if(e.Key==Key.Enter){Go();e.Handled=true;}};
-  PreviewKeyDown+=(_,e)=>{if(jump.IsKeyboardFocusWithin||chapters.IsKeyboardFocusWithin||viewMode.IsKeyboardFocusWithin||zoom.IsKeyboardFocusWithin||chapters.IsDropDownOpen||viewMode.IsDropDownOpen||zoom.IsDropDownOpen)return;if(e.Key==Key.PageDown){Move(true);e.Handled=true;}else if(e.Key==Key.PageUp){Move(false);e.Handled=true;}else if(e.Key==Key.Home&&Keyboard.Modifiers==ModifierKeys.Control){ShowPage(0);e.Handled=true;}else if(e.Key==Key.End&&Keyboard.Modifiers==ModifierKeys.Control){ShowPage(PageCount-1);e.Handled=true;}};
   chapters=new ComboBox{Width=250,Margin=new Thickness(5),ItemsSource=layout.Destinations};System.Windows.Automation.AutomationProperties.SetName(chapters,"Περιεχόμενα και σελίδες κεφαλαίων");System.Windows.Automation.AutomationProperties.SetHelpText(chapters,"Επιλέξτε κεφάλαιο για μετάβαση στην πραγματική φυσική σελίδα.");chapters.SelectionChanged+=(_,_)=>{if(chapters.SelectedItem is A5BookLayout.Destination d)ShowPage(d.Page);};bar.Children.Add(chapters);
   Add("Εκτύπωση A5",Print);
   viewMode=new ComboBox{ItemsSource=new[]{"Μία φυσική σελίδα","Αντικριστές σελίδες"},SelectedIndex=facing?1:0,Width=178,Margin=new Thickness(4)};System.Windows.Automation.AutomationProperties.SetName(viewMode,"Διάταξη φυσικών σελίδων");bar.Children.Add(viewMode);
@@ -61,7 +60,9 @@ internal sealed class A5Preview : Window
   viewport=new ScrollViewer{HorizontalScrollBarVisibility=ScrollBarVisibility.Auto,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,Content=sheets};
   System.Windows.Automation.AutomationProperties.SetName(viewport,"Πραγματικές φυσικές σελίδες Α5");root.Children.Add(viewport);
   viewMode.SelectionChanged+=(_,_)=>{facing=viewMode.SelectedIndex==1;ShowPage(page);};
-  zoom.SelectionChanged+=(_,_)=>ApplyZoom();viewport.SizeChanged+=(_,_)=>{if(zoom.SelectedIndex<2)ApplyZoom();};Content=root;ShowPage(0);
+  zoom.SelectionChanged+=(_,_)=>ApplyZoom();viewport.SizeChanged+=(_,_)=>{if(zoom.SelectedIndex<2)ApplyZoom();};Content=root;
+  PreviewKeyDown+=(_,e)=>{if(jump.IsKeyboardFocusWithin||chapters.IsKeyboardFocusWithin||viewMode.IsKeyboardFocusWithin||zoom.IsKeyboardFocusWithin||chapters.IsDropDownOpen||viewMode.IsDropDownOpen||zoom.IsDropDownOpen)return;if(e.Key==Key.PageDown){Move(true);e.Handled=true;}else if(e.Key==Key.PageUp){Move(false);e.Handled=true;}else if(e.Key==Key.Home&&Keyboard.Modifiers==ModifierKeys.Control){ShowPage(0);e.Handled=true;}else if(e.Key==Key.End&&Keyboard.Modifiers==ModifierKeys.Control){ShowPage(PageCount-1);e.Handled=true;}};
+  ShowPage(0);
  }
  void ApplyZoom()
  {
