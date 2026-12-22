@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "pass": "S470",
+  "baselineCommit": "43953745f33015385dce2a3c6bfc6475214e63a4",
+  "work": "hugo/miserables-5",
+  "book": 2,
+  "chapters": [
+    24,
+    1
+  ],
+  "scope": "Les Misérables V Book I chapter XXIV – Book II chapter I (part), IDs 00769–00792. 24 rows read against pinned French, 22 changed.",
+  "package": {
+    "id": "S470-miserables5-book-01-ch24-book-02-ch01-part",
+    "path": "data/corpus-sync/patches/S470-miserables5-book-01-ch24-book-02-ch01-part.json",
+    "blob": "2e1a719c292ac828850a747dcce67f1a838b585c",
+    "rows": 22
+  },
+  "rowsReviewed": 24,
+  "rowsChanged": 22,
+  "unchangedRows": 2,
+  "packageSha256": "e1df39269d7985a7d47a9e65a0f546855414e817cb78eef184f5f96b6aec3bb7",
+  "greekWordsInReviewedRows": 1270,
+  "sourceWords": 1290,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 259,
+  "replayedRows": 12647,
+  "replayedBooks": 9,
+  "overlap": 3,
+  "overlapDetail": {
+    "S238-miserables-hero-name": 3
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "hugo/miserables-5, ID 00793",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}
