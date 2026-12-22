@@ -1,9 +1,11 @@
-name: Preview 1.5 intro logo render (review only)
+name: Preview 1.5 intro branding review
 on:
   push:
-    branches: [chatgpt/app-1.5-uiux, integration/r41-reader-main-reconciled]
+    branches: [integration/r41-reader-main-reconciled]
     paths:
-      - 'tools/intro/render_preview15.py'
+      - 'tools/intro/render_r7_branding_review.py'
+      - 'tools/intro/stage_r7_review.py'
+      - 'PGK.Desktop.Wpf/Resources/App15-preview.ico'
       - '.github/workflows/preview15-intro-render.yml'
 permissions:
   contents: read
@@ -15,16 +17,27 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: gs-applabs/gs-applabs
+          ref: df6ce0d2744a4029f0b09a68c515217c1aa2a6f1
+          path: r7-central
+          persist-credentials: false
+          sparse-checkout: |
+            assets/intro-r7/Spectrum-R7-Recovered-Source.zip
+            assets/intro-r7/Literature.mp4
+            assets/intro-r7/posters/Literature.png
+          sparse-checkout-cone-mode: false
       - name: Install local rendering tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg libcairo2
-          python -m pip install opencv-python-headless numpy cairosvg
-      - name: Render and validate review candidate
-        run: python tools/intro/render_preview15.py --out preview15-intro-review --output-fps 30
+          sudo apt-get install -y ffmpeg fonts-open-sans fonts-dejavu-core
+          python -m pip install pillow numpy
+      - name: Reproduce actual recovered R7 source with current PGK emblem
+        run: python tools/intro/render_r7_branding_review.py --central r7-central --out preview15-intro-review
       - uses: actions/upload-artifact@v4
         with:
-          name: PGK-1.5-intro-30fps-review
+          name: PGK-R7-current-icon-review
           path: preview15-intro-review/
           if-no-files-found: error
           retention-days: 30
