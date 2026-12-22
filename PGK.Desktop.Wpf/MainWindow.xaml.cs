@@ -508,10 +508,14 @@ public partial class MainWindow : Window
   // Recover vertical reading space while keeping every command reachable.
   HeaderFrame15.Padding=compactReader?new Thickness(18,4,18,4):new Thickness(18,10,18,10);
   PreviewCaption15.Visibility=ExportCaption15.Visibility=compactReader?Visibility.Collapsed:Visibility.Visible;
-  Mode.Width=compactReader?145:170;
-  Find.Width=compactReader?145:190;
+  double library=focus?0:width<1240?344:404;
+  // A reader pane under ~1000 px would push the last toolbar command onto a row of its own.
+  bool tightToolbar=!focus&&width-library<1090;
+  Mode.Width=compactReader?145:tightToolbar?155:170;
+  Find.Width=compactReader?145:tightToolbar?150:190;
   // In focused reading, recover the catalogue header's third row without hiding commands.
-  bool stacked=compact&&!focus;
+  // A short window keeps the actions beside the title, so the text keeps one more header row.
+  bool stacked=compact&&!focus&&(ActualHeight>0?ActualHeight:Height)>=700;
   Grid.SetColumnSpan(HeaderBrand15,stacked?2:1);Grid.SetRow(HeaderActions15,stacked?2:0);Grid.SetColumn(HeaderActions15,stacked?0:1);Grid.SetColumnSpan(HeaderActions15,stacked?2:1);
   HeaderActions15.HorizontalAlignment=stacked?HorizontalAlignment.Left:HorizontalAlignment.Right;
   HeaderActions15.Margin=stacked?new Thickness(0,5,0,0):new Thickness(0);
@@ -519,7 +523,6 @@ public partial class MainWindow : Window
   if(compact&&focus)System.Windows.Automation.AutomationProperties.SetName(HeaderBrand15,"Παγκόσμια Λογοτεχνία");
   else System.Windows.Automation.AutomationProperties.SetName(HeaderBrand15,"Παγκόσμια Λογοτεχνία — ψηφιακή βιβλιοθήκη");
   if(LibraryFilterScroll15!=null)LibraryFilterScroll15.MaxHeight=Math.Clamp((ActualHeight>0?ActualHeight:Height)*.28,120,270);
-  double library=focus?0:width<1240?344:404;
   LibraryColumn.Width=new GridLength(library);
   bool showToc=tocOverride15??(width-library>=840);
   TocColumn.Width=new GridLength(showToc?(width-library<840?145:210):0);

@@ -22,7 +22,7 @@ public partial class MainWindow
   header.Children.Add(Label("Τοπικό ημερολόγιο χωρίων · οι αλλαγές σημειώσεων δεν μετακινούν το αναγνωριστικό ούτε αλλάζουν το αρχικό αποτύπωμα του κειμένου."));
   var filters=new WrapPanel();header.Children.Add(filters);
   var query=new TextBox{Width=215,MaxLength=160,Margin=new Thickness(0,0,6,4),ToolTip="Τίτλος, συγγραφέας, αναγνωριστικό ή προσωπικό σχόλιο"};
-  AutomationProperties.SetName(query,"Αναζήτηση προσωπικών σημειώσεων");filters.Children.Add(query);
+  AutomationProperties.SetName(query,"Αναζήτηση προσωπικών σημειώσεων");query.Tag="Αναζήτηση σημειώσεων";filters.Children.Add(query);
   var onlyCurrent=new CheckBox{Content="Τρέχον έργο",IsEnabled=current!=null,VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(4)};filters.Children.Add(onlyCurrent);
   var statusFilter=new ComboBox{ItemsSource=new[]{"Όλες","Χωρίς έλεγχο","Συμφωνεί","Εκκρεμότητες"},SelectedIndex=0,Width=145,Margin=new Thickness(4)};AutomationProperties.SetName(statusFilter,"Κατάσταση αναφοράς");filters.Children.Add(statusFilter);
   var audit=new Button{Content="Έλεγχος αναφορών"};var cancel=new Button{Content="Διακοπή",IsEnabled=false};filters.Children.Add(audit);filters.Children.Add(cancel);
