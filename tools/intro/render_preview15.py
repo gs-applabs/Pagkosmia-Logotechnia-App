@@ -34,6 +34,7 @@ def read_exact(pipe,n):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--out",type=Path,required=True)
+    parser.add_argument("--output-fps",type=int,choices=(20,30),default=20,help="Review frame cadence; 30 repeats source frames, not motion interpolation.")
     opt=parser.parse_args();out=opt.out.resolve()
     if out==MASTER.parent or MASTER.parent in out.parents:raise RuntimeError("Never write candidates under master")
     out.mkdir(parents=True,exist_ok=True)
@@ -93,9 +94,9 @@ def main():
     box,confidence=locate(poster)
     if box is None or abs(box[0]-X)>8 or abs(box[1]-Y)>8 or abs(box[2]-S)>8:raise RuntimeError("poster template location failed")
     cv2.imwrite(str(out/"poster-candidate.png"),replace(poster.copy(),box))
-    target=out/"intro-1.5-candidate.webm"
+    target=out/("intro-1.5-candidate-30fps.webm" if opt.output_fps==30 else "intro-1.5-candidate.webm")
     dec=subprocess.Popen(["ffmpeg","-v","error","-i",str(MASTER),"-map","0:v:0","-f","rawvideo","-pix_fmt","bgr24","-"],stdout=subprocess.PIPE)
-    enc=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","bgr24","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-i",str(MASTER),"-map","0:v:0","-map","1:a:0","-c:v","libvpx-vp9","-crf","20","-b:v","0","-deadline","good","-cpu-used","4","-pix_fmt","yuv420p","-c:a","copy",str(target)],stdin=subprocess.PIPE)
+    enc=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","bgr24","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-i",str(MASTER),"-map","0:v:0","-map","1:a:0","-vf",f"fps={opt.output_fps}","-c:v","libvpx-vp9","-crf","20","-b:v","0","-deadline","good","-cpu-used","4","-pix_fmt","yuv420p","-c:a","copy",str(target)],stdin=subprocess.PIPE)
     frames=0;matched=[];unmatched=[];samples=[]
     try:
         while True:
@@ -117,13 +118,18 @@ def main():
     before=audio_packets(MASTER);after=audio_packets(target)
     if before!=after:raise RuntimeError("original audio packets were not preserved")
     output=probe(target,"-select_streams","v:0","-count_frames","-show_streams")["streams"][0]
-    if int(output["nb_read_frames"])!=frames or (output["width"],output["height"],output["r_frame_rate"])!=(W,H,"20/1"):raise RuntimeError("output frame/size contract differs")
+    expected_frames=frames*opt.output_fps//FPS
+    if frames*opt.output_fps%FPS or int(output["nb_read_frames"])!=expected_frames or (output["width"],output["height"],output["r_frame_rate"])!=(W,H,f"{opt.output_fps}/1"):raise RuntimeError("output frame/size contract differs")
+    source_duration=probe(MASTER,"-show_entries","format=duration")["format"]["duration"]
+    duration=probe(target,"-show_entries","format=duration")["format"]["duration"]
+    if abs(float(source_duration)-float(duration))>1/opt.output_fps:raise RuntimeError("output duration differs")
+    if len(before)!=751:raise RuntimeError("unexpected approved audio packet count")
     tiles=[]
     for frame,tile in samples:
         cv2.putText(tile,f"{frame/FPS:.1f}s",(8,260),cv2.FONT_HERSHEY_SIMPLEX,.6,(255,255,255),1,cv2.LINE_AA);tiles.append(tile)
     while len(tiles)%4:tiles.append(np.zeros((270,480,3),np.uint8))
     cv2.imwrite(str(out/"contact-sheet.jpg"),np.vstack([np.hstack(tiles[i:i+4]) for i in range(0,len(tiles),4)]))
-    report={"status":"review-only; not approved or integrated","source_sha256":digest(MASTER),"candidate_sha256":digest(target),"logo_sha256":digest(LOGO),"frames":frames,"fps":FPS,"width":W,"height":H,"audio_packets_preserved":len(before),"matched":matched,"unmatched_after_7s":unmatched,"remaining":["Full playback review including transition continuity and rounded corners","Replace HELLENIKA mark in opening lineup only after verified frame tracking","Do not update master or build pins before approval"]}
+    report={"status":"review-only; not approved or integrated","source_sha256":digest(MASTER),"candidate_sha256":digest(target),"logo_sha256":digest(LOGO),"frames":expected_frames,"fps":opt.output_fps,"source_frames":frames,"source_fps":FPS,"duration":duration,"source_duration":source_duration,"cadence":"repeated source frames; not motion interpolation" if opt.output_fps!=FPS else "original source cadence","width":W,"height":H,"audio_packets_preserved":len(before),"matched":matched,"unmatched_after_7s":unmatched,"remaining":["Full playback review including transition continuity and rounded corners","Replace HELLENIKA mark in opening lineup only after verified frame tracking","Do not update master or build pins before approval"]}
     (out/"render-report.json").write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
-    print(f"Review candidate: {frames} frames, {len(matched)} verified logo detections, {len(before)} identical audio packets")
+    print(f"Review candidate: {expected_frames} frames at {opt.output_fps} FPS, {len(matched)} verified source-frame logo detections, {len(before)} identical audio packets")
 if __name__=="__main__":main()

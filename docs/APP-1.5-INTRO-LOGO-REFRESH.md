@@ -1,3 +1,9 @@
 # Intro logo refresh 1.5 — review only
 
 Approved PGK source: tools/intro/master/intro.webm, R5, 1920×1080 at 20 fps, 15.028 s; original SHA-256 pinned. Final poster visually inspected (old green globe/book at x=822 y=222, 276×276). New emblem is Resources/App15-preview.svg (burgundy/gold, blob ecf420ab6b30290ddc30c13660e3d6fd8d444b14). New workflow renders a candidate only using verified template matches, maintains exact audio packet hashes, produces poster/contact sheet/report. No edits to master/intro.json, master/intro.webm, build pins, original poster or Claude's MP4 branch. Opening lineup and full transition review remain open; no successful render claimed until artifact exists. No approved HELLENIKA master located in current branches.
+
+## R5 — 30 FPS review candidate
+
+The existing renderer accepts `--output-fps 30`, preserving source-frame tracking at 20 FPS and converting the rendered output to constant 30 FPS by frame repetition (not motion interpolation). It verifies actual frame count, dimensions, duration and the exact 751 original Opus packet hashes. The active reader development branch now triggers the existing review-only workflow. No master, runtime build pin, poster or approved playback source changes.
+
+The earlier review artifact 16872408028 (ZIP SHA-256 `88867f6c005044bff9f56e30d2b8e03acb89397bcb83f2a9d2b5693c114dc395`) was recovered and verified. A separate local cadence conversion of its 20 FPS candidate (`ce82325eb26671d7f75ae5e7a8448d57b10e2933bea741a3047bdc31784a2d4d`) produced a 450-frame 1920×1080 review file, duration 15.028 s and identical 751 audio packets, SHA-256 `b191bf909861418963a68bb1e9e8fd7835e0054effcbeef3a9c90354b9d4690e`. This is not the direct workflow render or an approved master. Previous candidate had 41 matched source frames; the full logo transition and opening lineup remain to be reviewed. The new direct workflow artifact must be separately verified.
