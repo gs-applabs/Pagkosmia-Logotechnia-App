@@ -24,7 +24,7 @@ internal sealed class App15SearchCache
   if(result==null||result.Length!=blocks.Length||result.Any(row=>row==null||row.Length!=3||row.Any(t=>t==null)))
   {
    result=new string[blocks.Length][];
-   for(int i=0;i<blocks.Length;i++){token.ThrowIfCancellationRequested();var b=blocks[i];result[i]=new[]{LibraryRepository.Fold(b.Greek),LibraryRepository.Fold(b.Original),LibraryRepository.Fold(b.English)};}
+   for(int i=0;i<blocks.Length;i++){token.ThrowIfCancellationRequested();var b=blocks[i];result[i]=new[]{CorpusTextRepository.Fold(b.Greek),CorpusTextRepository.Fold(b.Original),CorpusTextRepository.Fold(b.English)};}
    token.ThrowIfCancellationRequested();disk.Write(key,result);
   }
   long chars=result.Sum(row=>row.Sum(x=>(long)x.Length)+64);

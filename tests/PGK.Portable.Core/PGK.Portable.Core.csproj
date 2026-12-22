@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <!-- Compile the SAME production sources, not copied algorithms or mock WPF. -->
+  <ItemGroup>
+    <Compile Include="../../PGK.Desktop.Wpf/Services/LibraryModels.cs" Link="Core/LibraryModels.cs" />
+    <Compile Include="../../PGK.Desktop.Wpf/Services/CorpusTextRepository.cs" Link="Core/CorpusTextRepository.cs" />
+    <Compile Include="../../PGK.Desktop.Wpf/Services/TranslationOverlay.cs" Link="Core/TranslationOverlay.cs" />
+    <Compile Include="../../PGK.Desktop.Wpf/Services/ReaderLanguages.cs" Link="Core/ReaderLanguages.cs" />
+    <Compile Include="../../PGK.Desktop.Wpf/Services/ReaderState.cs" Link="Core/ReaderState.cs" />
+    <Compile Include="../../PGK.Desktop.Wpf/Services/LiteraryComparison.cs" Link="Core/LiteraryComparison.cs" />
+    <Compile Include="../../PGK.Desktop.Wpf/Services/App15SearchCache.cs" Link="Core/App15SearchCache.cs" />
+    <Compile Include="../../PGK.Desktop.Wpf/Services/App15DiskTextIndex.cs" Link="Core/App15DiskTextIndex.cs" />
+    <Compile Include="../../PGK.Desktop.Wpf/Services/App15TrigramIndex.cs" Link="Core/App15TrigramIndex.cs" />
+    <Compile Include="../../PGK.Desktop.Wpf/Services/App15SearchRanking.cs" Link="Core/App15SearchRanking.cs" />
+  </ItemGroup>
+</Project>

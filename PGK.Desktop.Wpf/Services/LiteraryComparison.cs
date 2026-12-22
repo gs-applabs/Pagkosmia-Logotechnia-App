@@ -33,7 +33,7 @@ internal static class LiteraryComparison
    for(int i=0;i<elements.Length;i++)
    {
     int end=i+1<elements.Length?elements[i+1]:text.Length;
-    raw=elements[i];folded+=LibraryRepository.Fold(text[raw..end]).Length;
+    raw=elements[i];folded+=CorpusTextRepository.Fold(text[raw..end]).Length;
     if(folded>normalizedOffset)break;
    }
   int startIndex=Array.BinarySearch(elements,Math.Max(0,raw-80));
@@ -49,7 +49,7 @@ internal static class LiteraryComparison
  internal static Result Find(Work work,IReadOnlyList<Block> blocks,string language,string query,CancellationToken cancel)
  {
   if(!Languages.Contains(language)||query.Length>MaximumQuery)throw new ArgumentException("Μη έγκυρη γλώσσα ή αναζήτηση.");
-  string trimmed=query.Trim(),needle=LibraryRepository.Fold(trimmed);
+  string trimmed=query.Trim(),needle=CorpusTextRepository.Fold(trimmed);
   if(trimmed.Length>0&&needle.Length==0)throw new ArgumentException("Η αναζήτηση δεν περιέχει αναγνώσιμο κείμενο.");
   // Check cancellation while building identity counts, including before any text scan.
   var unique=new HashSet<string>(StringComparer.Ordinal);var duplicates=new HashSet<string>(StringComparer.Ordinal);
@@ -67,7 +67,7 @@ internal static class LiteraryComparison
    if(!ReaderLanguages.Textual(b))continue;
    if(!unique.Contains(b.Id)){excluded++;continue;}
    string text=Text(work,b,language);if(!ReaderLanguages.Has(text))continue;
-   int offset=needle.Length==0?0:LibraryRepository.Fold(text).IndexOf(needle,StringComparison.Ordinal);
+   int offset=needle.Length==0?0:CorpusTextRepository.Fold(text).IndexOf(needle,StringComparison.Ordinal);
    if(offset<0)continue;
    matches++;
    if(hits.Count<Limit){var excerpt=Make(work,b,language,text,offset);if(excerpt.Length>0)hits.Add(excerpt);}
