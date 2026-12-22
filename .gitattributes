@@ -10,3 +10,6 @@
 *.webm binary
 PGK.Desktop.Wpf/Resources/Opsis/** -text
 *.mp4 binary
+
+# Pinned by Git blob id: the reassembly check needs the exact committed bytes on Windows too.
+history/work-history/consolidated-history-parts/** -text

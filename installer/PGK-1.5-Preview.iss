@@ -124,3 +124,4 @@ begin
   if CompareText(ExpandConstant('{app}'), ExpandConstant('{localappdata}\Programs\{#ProductID}')) <> 0 then
     Result := 'Preview must use its isolated installation directory.';
 end;
+#include "webview2.iss"
