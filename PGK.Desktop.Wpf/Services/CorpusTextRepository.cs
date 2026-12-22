@@ -6,17 +6,23 @@ namespace PGK.Desktop.Wpf;
 
 // The one existing corpus parser and translation overlay, independent of WPF.
 // Preserve Windows path rules on Linux as well; do not broaden corpus access.
-public sealed class CorpusTextRepository
+public sealed class CorpusTextRepository : ICorpusTextSource
 {
  readonly string root; readonly Catalog catalog; readonly TranslationOverlay overlay;
  public IReadOnlyList<Work> Works=>catalog.Works;
  public CorpusTextRepository(string root) { this.root=Path.TrimEndingDirectorySeparator(Path.GetFullPath(root)); var source=JsonSerializer.Deserialize<Catalog>(File.ReadAllText(Resolve("wpf-index.json")))??throw new InvalidDataException("Λείπει ο κατάλογος"); (catalog,overlay)=TranslationOverlay.Load(this.root,source,Resolve); }
  internal CorpusTextRepository Fork()=>new(root,catalog,overlay);
  CorpusTextRepository(string root,Catalog catalog,TranslationOverlay overlay){this.root=root;this.catalog=catalog;this.overlay=overlay;}
+ static bool ReservedDevice(string part)
+ {
+  var stem=part.Split('.')[0].TrimEnd(' ').ToUpperInvariant();
+  return stem is "CON" or "PRN" or "AUX" or "NUL" or "CONIN$" or "CONOUT$" ||
+   stem.Length==4&&(stem.StartsWith("COM",StringComparison.Ordinal)||stem.StartsWith("LPT",StringComparison.Ordinal))&&"123456789¹²³".Contains(stem[3]);
+ }
  public string Resolve(string relative) {
   if(string.IsNullOrWhiteSpace(relative)||Path.IsPathRooted(relative)||relative.Contains(':'))throw new InvalidDataException("Μη έγκυρη διαδρομή");
   var parts=relative.Split(new[]{'/','\\'},StringSplitOptions.None);
-  if(parts.Any(p=>p.Length==0||p=="."||p==".."||p.EndsWith(' ')||p.EndsWith('.')||p.Any(c=>c<32||"<>:\"|?*".Contains(c))||p.IndexOfAny(Path.GetInvalidFileNameChars())>=0))
+  if(parts.Any(p=>p.Length==0||p=="."||p==".."||p.EndsWith(' ')||p.EndsWith('.')||p.Any(c=>c<32||"<>:\"|?*".Contains(c))||p.IndexOfAny(Path.GetInvalidFileNameChars())>=0||ReservedDevice(p)))
    throw new InvalidDataException("Μη έγκυρη διαδρομή corpus");
   string full=Path.GetFullPath(Path.Combine(root,Path.Combine(parts)));
   var comparison=OperatingSystem.IsWindows()?StringComparison.OrdinalIgnoreCase:StringComparison.Ordinal;

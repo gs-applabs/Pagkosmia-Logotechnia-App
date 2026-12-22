@@ -82,6 +82,7 @@ public partial class MainWindow
     if(!result.CanNavigate){status.Text=result.Label;return;}
     if(result.Status!=AnnotationEvidence.State.Current&&MessageBox.Show(dlg,result.Label+". Άνοιγμα του τρέχοντος χωρίου χωρίς αλλαγή της σημείωσης;","Προσωπική αναφορά",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
     var work=UniqueWork15(row.Note.Work);if(work==null)return;
+    if(!sessions.ContainsKey(work.Id)&&sessions.Count>=MaxTabs){status.Text="Όριο ανοιχτών βιβλίων. Κλείστε πρώτα μια καρτέλα.";return;}
     if(sessions.TryGetValue(work.Id,out var session))
     {
      var local=repo.Read(work);var stored=local.Where(b=>b.Id==row.Note.Block).Take(2).ToArray();var cached=session.Blocks.Where(b=>b.Id==row.Note.Block).Take(2).ToArray();

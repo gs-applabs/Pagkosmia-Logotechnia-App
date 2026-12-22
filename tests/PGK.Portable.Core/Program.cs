@@ -24,12 +24,31 @@ try
  var selected=repository.Works.Single();var blocks=repository.Read(selected);
  Check(blocks.Length==3&&blocks[0].Original=="Été"&&blocks[2].Kind=="art","actual corpus parsing");
  Check(repository.Resolve("books\\a.json")==repository.Resolve("books/a.json"),"portable separators");
- foreach(var path in new[]{"../outside","books//a.json","books/./a.json","books/a.json.","books/a.json ","books/b?.json","C:\\other","/outside"})
+ foreach(var path in new[]{"../outside","books//a.json","books/./a.json","books/a.json.","books/a.json ","books/b?.json","C:\\other","/outside","books/NUL.txt","books/COM1.json","books/LPT².json"})
   Reject(()=>repository.Resolve(path),path);
  if(!OperatingSystem.IsWindows())
  {
   File.CreateSymbolicLink(Path.Combine(corpus,"linked.json"),Path.Combine(corpus,"books","a.json"));
   Reject(()=>repository.Resolve("linked.json"),"symlink");
+ }
+ var digest=ReaderState.Hash(blocks[0]);
+ var references=new AnnotationEvidence.Reference[]{
+  new(selected.Id,"p1",digest,"Σημείωση"),new("missing-work","p1",digest,"Σημείωση"),
+  new(selected.Id,"p1","stale","Επισήμανση"),new(selected.Id,"p2",null,"Σελιδοδείκτης"),
+  new(selected.Id,"missing",null,"Σημείωση"),new(selected.Id,"p1",digest,"Σημείωση")
+ };
+ var findings=AnnotationEvidence.Check(repository,references,CancellationToken.None);
+ Check(findings.Select(x=>x.Reference).SequenceEqual(references),"audit original input order");
+ Check(findings.Select(x=>x.Status).SequenceEqual(new[]{
+  AnnotationEvidence.State.Current,AnnotationEvidence.State.WorkMissing,AnnotationEvidence.State.Changed,
+  AnnotationEvidence.State.IdentityOnly,AnnotationEvidence.State.BlockMissing,AnnotationEvidence.State.Current}),"audit exact status");
+ var note=new PersonalNote(selected.Id,"p1",digest,"original");
+ Check(AnnotationEvidence.StageNote([note],note,note with{Text="edited"}).Single().Hash==digest,"immutable note reference");
+ using(var cancelled=new CancellationTokenSource())
+ {
+  cancelled.Cancel();
+  try{_=AnnotationEvidence.Check(repository,[],cancelled.Token);throw new InvalidOperationException("cancelled empty audit accepted");}
+  catch(OperationCanceledException){}
  }
  var coverage=ReaderLanguages.Measure(selected,blocks);
  Check(coverage.Triple==2&&coverage.Rows==2,"three-language coverage");
@@ -59,6 +78,6 @@ try
  var restored=ReaderState.LoadAt(profile);
  Check(restored.Notes.Single().Text=="προσωπική σημείωση"&&restored.Favorites.Contains(selected.Id),"profile persistence");
  Check(File.Exists(profile+".bak"),"profile backup");
- Console.WriteLine("PASS same production core: corpus, paths, languages, exact comparison, search cache, profile lease and backup");
+ Console.WriteLine("PASS same production core: corpus, paths, languages, exact comparison, annotation audit, search cache, profile lease and backup");
 }
 finally{Directory.Delete(root,true);}

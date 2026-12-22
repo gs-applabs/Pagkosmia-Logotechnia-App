@@ -57,26 +57,68 @@ internal static class AnnotationEvidence
    _ when ReaderState.Hash(found[0])==hash=>State.Current,_=>State.Changed
   };
  }
- internal static Finding[] Check(LibraryRepository repo,IEnumerable<Reference> references,CancellationToken cancel)
+ internal static Finding[] Check(ICorpusTextSource repo,IEnumerable<Reference> references,CancellationToken cancel)
  {
-  var works=repo.Works.Where(w=>ReaderLanguages.Has(w.Id)).GroupBy(w=>w.Id,StringComparer.Ordinal).ToDictionary(g=>g.Key,g=>g.ToArray(),StringComparer.Ordinal);
-  var output=new List<Finding>();
-  foreach(var group in references.GroupBy(r=>r.Work??"",StringComparer.Ordinal))
+  cancel.ThrowIfCancellationRequested();
+  // Only requested identities are indexed; read each unique work once,
+  // keep input ordering and check cancellation during all indexing loops.
+  var groups=new Dictionary<string,List<(Reference Reference,int Index)>>(StringComparer.Ordinal);
+  int count=0;
+  foreach(var reference in references)
   {
    cancel.ThrowIfCancellationRequested();
-   State? issue=null;Dictionary<string,Block[]>? blocks=null;
-   if(!works.TryGetValue(group.Key,out var candidates))issue=State.WorkMissing;
-   else if(candidates.Length!=1)issue=State.WorkAmbiguous;
-   else if(!ReaderLanguages.Has(candidates[0].Path))issue=State.Unreadable;
-   else try{blocks=repo.Read(candidates[0]).Where(b=>ReaderLanguages.Has(b.Id)).GroupBy(b=>b.Id,StringComparer.Ordinal).ToDictionary(g=>g.Key,g=>g.Take(2).ToArray(),StringComparer.Ordinal);}
-   catch(Exception ex) when(ex is IOException or InvalidDataException or JsonException or UnauthorizedAccessException or InvalidOperationException or ArgumentException or NotSupportedException or KeyNotFoundException){issue=State.Unreadable;}
-   foreach(var reference in group)
+   string id=reference.Work??"";
+   if(!groups.TryGetValue(id,out var group))groups[id]=group=new();
+   group.Add((reference,count++));
+  }
+  var works=new Dictionary<string,(Work First,bool Ambiguous)>(StringComparer.Ordinal);
+  foreach(var work in repo.Works)
+  {
+   cancel.ThrowIfCancellationRequested();
+   if(!ReaderLanguages.Has(work.Id)||!groups.ContainsKey(work.Id))continue;
+   if(works.TryGetValue(work.Id,out var prior))works[work.Id]=(prior.First,true);
+   else works.Add(work.Id,(work,false));
+  }
+  var output=new Finding[count];
+  foreach(var group in groups)
+  {
+   cancel.ThrowIfCancellationRequested();
+   State? issue=null;
+   var needed=new HashSet<string>(StringComparer.Ordinal);
+   foreach(var row in group.Value){cancel.ThrowIfCancellationRequested();if(ReaderLanguages.Has(row.Reference.Block))needed.Add(row.Reference.Block);}
+   var blocks=new Dictionary<string,(Block First,bool Ambiguous)>(StringComparer.Ordinal);
+   if(!works.TryGetValue(group.Key,out var candidate))issue=State.WorkMissing;
+   else if(candidate.Ambiguous)issue=State.WorkAmbiguous;
+   else if(!ReaderLanguages.Has(candidate.First.Path))issue=State.Unreadable;
+   else try
    {
-    cancel.ThrowIfCancellationRequested();
-    var status=issue??(blocks!.TryGetValue(reference.Block??"",out var found)?Evaluate(found,reference.Block,reference.Hash):State.BlockMissing);
-    output.Add(new(reference,status));
+    foreach(var block in repo.Read(candidate.First))
+    {
+     cancel.ThrowIfCancellationRequested();
+     if(!ReaderLanguages.Has(block.Id)||!needed.Contains(block.Id))continue;
+     if(blocks.TryGetValue(block.Id,out var previous))blocks[block.Id]=(previous.First,true);
+     else blocks.Add(block.Id,(block,false));
+    }
+   }
+   catch(Exception ex) when(ex is IOException or InvalidDataException or JsonException or UnauthorizedAccessException or InvalidOperationException or ArgumentException or NotSupportedException or KeyNotFoundException){issue=State.Unreadable;}
+   var hashes=new Dictionary<string,string>(StringComparer.Ordinal);
+   foreach(var row in group.Value)
+   {
+    cancel.ThrowIfCancellationRequested();var reference=row.Reference;
+    State status;
+    if(issue is State failure)status=failure;
+    else if(!blocks.TryGetValue(reference.Block??"",out var found))status=State.BlockMissing;
+    else if(found.Ambiguous)status=State.BlockAmbiguous;
+    else if(!ReaderLanguages.Has(reference.Hash))status=State.IdentityOnly;
+    else
+    {
+     if(!hashes.TryGetValue(found.First.Id,out var hash))hashes.Add(found.First.Id,hash=ReaderState.Hash(found.First));
+     status=hash==reference.Hash?State.Current:State.Changed;
+    }
+    output[row.Index]=new(reference,status);
    }
   }
-  return output.ToArray();
+  cancel.ThrowIfCancellationRequested();
+  return output;
  }
 }

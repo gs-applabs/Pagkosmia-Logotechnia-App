@@ -9,3 +9,10 @@ public sealed record Work(string Id,string Path,string Title,string Author,strin
 public sealed record Download(string label,string path);
 public sealed record Catalog(Work[] Works,Dictionary<string,string> Artwork);
 public sealed record Block(string Id,string Kind,string Original,string Greek,string English,string Asset,string Caption,string[] Notes);
+
+// Same corpus contract for native adapters and platform-neutral research logic.
+internal interface ICorpusTextSource
+{
+ IReadOnlyList<Work> Works {get;}
+ Block[] Read(Work work);
+}

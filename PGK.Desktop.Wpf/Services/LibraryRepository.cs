@@ -5,7 +5,7 @@ namespace PGK.Desktop.Wpf;
 
 // WPF adapter. All corpus parsing, text normalization and overlays live in
 // CorpusTextRepository; only bitmap decoding/caching is Windows-specific.
-public sealed class LibraryRepository
+public sealed class LibraryRepository : ICorpusTextSource
 {
  readonly CorpusTextRepository text;
  readonly Dictionary<string,BitmapSource> cache=new(); readonly LinkedList<string> lru=new();
