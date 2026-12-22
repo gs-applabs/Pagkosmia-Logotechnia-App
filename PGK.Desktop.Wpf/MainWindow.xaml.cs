@@ -409,13 +409,27 @@ public partial class MainWindow : Window
   header.Children.Add(heading);header.Children.Add(Themed(new TextBlock{Text=w.Author,FontSize=17,TextWrapping=TextWrapping.Wrap},TextBlock.ForegroundProperty,"Ink"));header.Children.Add(Line(w.Coverage,12,"Muted"));
   var artTitle=Line("Εικαστική παρουσίαση της έκδοσης · αναγνωστήριο",16);artTitle.FontWeight=FontWeights.SemiBold;artTitle.Margin=new Thickness(0,14,0,8);panel.Children.Add(artTitle);
   var readerFront=BookImage(w,false);var readerBack=BookImage(w,true);
-  var artwork=new WrapPanel();
+  void AdaptArt(WrapPanel group)
+  {
+   double available=group.ActualWidth;if(available<=0)return;
+   // Two cards fit the normal compact edition viewport, with full uncropped images.
+   double width=Math.Floor(Math.Clamp((available-64)/2,100,205));
+   double height=Math.Round(width*216/154);
+   foreach(var card in group.Children.OfType<Border>())
+   {
+    if(card.Child is not StackPanel content)continue;
+    content.Width=width;
+    foreach(var image in content.Children.OfType<Image>()){image.Width=width;image.Height=height;}
+    foreach(var placeholder in content.Children.OfType<Border>())placeholder.Height=height;
+   }
+  }
+  var artwork=new WrapPanel();artwork.SizeChanged+=(_,_)=>AdaptArt(artwork);
   artwork.Children.Add(ArtworkPreview15(readerFront,"Εξώφυλλο"));artwork.Children.Add(ArtworkPreview15(readerBack,"Οπισθόφυλλο"));
   panel.Children.Add(artwork);
   if(!string.Equals(readerFront,w.Cover,StringComparison.Ordinal)||!string.Equals(readerBack,w.BackCover,StringComparison.Ordinal))
   {
    var difference=Themed(new TextBlock{Text="Η εικόνα του αναγνωστηρίου διαφέρει από τη δηλωμένη εικόνα εξαγωγής. Η ταύτιση έκδοσης δεν έχει επαληθευτεί.",TextWrapping=TextWrapping.Wrap,FontSize=12,Margin=new Thickness(0,0,0,8)},TextBlock.ForegroundProperty,"Ink");panel.Children.Add(difference);
-   var declared=new WrapPanel();
+   var declared=new WrapPanel();declared.SizeChanged+=(_,_)=>AdaptArt(declared);
    if(!string.Equals(readerFront,w.Cover,StringComparison.Ordinal))declared.Children.Add(ArtworkPreview15(w.Cover,"Δηλωμένο εξώφυλλο εξαγωγής"));
    if(!string.Equals(readerBack,w.BackCover,StringComparison.Ordinal))declared.Children.Add(ArtworkPreview15(w.BackCover,"Δηλωμένο οπισθόφυλλο εξαγωγής"));
    panel.Children.Add(declared);
@@ -460,10 +474,11 @@ public partial class MainWindow : Window
   DockPanel.SetDock(actions,Dock.Bottom);layout.Children.Add(actions);
   var tabs=Themed(Themed(new TabControl{Margin=new Thickness(10,0,10,0)},Control.BackgroundProperty,"Panel"),Control.ForegroundProperty,"Ink");
   System.Windows.Automation.AutomationProperties.SetName(tabs,"Ενότητες στοιχείων έργου");
+  var tabStyle=EditionTabStyle15.Create();
   void Tab(string label,StackPanel content)
   {
    var scroll=Themed(new ScrollViewer{Content=content,VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled},Control.BackgroundProperty,"Panel");
-   var item=Themed(Themed(new TabItem{Header=label,Content=scroll,Padding=new Thickness(8,5,8,5)},Control.BackgroundProperty,"Paper"),Control.ForegroundProperty,"Ink");
+   var item=new TabItem{Header=label,Content=scroll,Style=tabStyle};
    tabs.Items.Add(item);
   }
   Tab("Εξώφυλλα",panel);Tab("Βιβλιογραφία",metadata);Tab("Κάλυψη",coveragePanel);
@@ -1313,12 +1328,12 @@ public partial class MainWindow : Window
    {
     Save("edition-"+name,(FrameworkElement)dialog.Content);
     var tabs=FindResearchVisual15<TabControl>((FrameworkElement)dialog.Content,"Ενότητες στοιχείων έργου")??throw new InvalidOperationException("Edition sections missing");
-    if(tabs.Items.Count!=3||tabs.SelectedIndex!=0)throw new InvalidOperationException("Edition section selection");
-    tabs.SelectedIndex=1;Save("edition-bibliography-"+name,(FrameworkElement)dialog.Content);
+    if(tabs.Items.Count!=3||tabs.SelectedIndex!=0)throw new InvalidOperationException("Edition section selection");EditionTabStyle15.Verify(tabs);
+    tabs.SelectedIndex=1;Save("edition-bibliography-"+name,(FrameworkElement)dialog.Content);EditionTabStyle15.Verify(tabs);
     var source=FindResearchVisual15<TextBox>((FrameworkElement)dialog.Content,"Πηγές");
     if(!string.IsNullOrWhiteSpace(sample.Source)&& (source==null||!source.IsReadOnly||!source.Text.Contains(sample.Source,StringComparison.Ordinal)))throw new InvalidOperationException("Edition source evidence");
-    tabs.SelectedIndex=2;Save("edition-coverage-"+name,(FrameworkElement)dialog.Content);
-    tabs.SelectedIndex=0;dialog.Width=440;dialog.Height=540;Save("edition-compact-"+name,(FrameworkElement)dialog.Content);
+    tabs.SelectedIndex=2;Save("edition-coverage-"+name,(FrameworkElement)dialog.Content);EditionTabStyle15.Verify(tabs);
+    tabs.SelectedIndex=0;dialog.Width=440;dialog.Height=540;Save("edition-compact-"+name,(FrameworkElement)dialog.Content);EditionTabStyle15.Verify(tabs);
    }finally{dialog.Close();}
   }
   state.Theme="Ιβουάρ";ApplyTheme();Filters.IsExpanded=true;ListMode.IsChecked=true;RefreshLibrary();Save("filters-list");
