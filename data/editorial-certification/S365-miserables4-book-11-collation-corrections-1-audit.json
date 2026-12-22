@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "pass": "S365",
+  "baselineCommit": "8fbc476fbd2fabe48f1653b10cfbe12b02109b2b",
+  "work": "hugo/miserables-4",
+  "book": 11,
+  "chapters": [
+    1,
+    2
+  ],
+  "scope": "Corrections found by the second-pass AI collation of Les Misérables IV Book XI (part 1). 1 rows read against pinned French, 1 changed.",
+  "package": {
+    "id": "S365-miserables4-book-11-collation-corrections-1",
+    "path": "data/corpus-sync/patches/S365-miserables4-book-11-collation-corrections-1.json",
+    "blob": "36427c2c73f2507025945e2c7afcbd31587822b7",
+    "rows": 1
+  },
+  "rowsReviewed": 1,
+  "rowsChanged": 1,
+  "unchangedRows": 0,
+  "packageSha256": "8d521f122e133d4e778f08b5f853789802c623e5f68b0e0cd7e77b0662be14fc",
+  "greekWordsInReviewedRows": 244,
+  "sourceWords": 247,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 171,
+  "replayedRows": 10760,
+  "replayedBooks": 9,
+  "overlap": 1,
+  "overlapDetail": {
+    "S364-miserables4-book-11-ch01-ch02-part": 1
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "hugo/miserables-4, ID 02287",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}
