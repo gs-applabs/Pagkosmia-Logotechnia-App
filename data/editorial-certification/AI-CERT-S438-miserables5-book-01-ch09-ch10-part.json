@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S438-miserables5-book-01-ch09-ch10-part",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-22",
+  "method": "After translation, a separate second pass in which each listed row was re-read in Greek against the pinned French of the S182B seed text (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Defects found were corrected in a replayed package before hashing.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is the same model that produced the translation, so it can share its blind spots",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/miserables-5.json",
+  "baseCommit": "ebe7e43b9de739600fbebac077ae9ee150dd40f0",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 234,
+  "collatedRows": 41,
+  "certifiedRows": 41,
+  "certifiedRanges": [
+    [
+      "miserables-5-00249",
+      "miserables-5-00257"
+    ],
+    [
+      "miserables-5-00259",
+      "miserables-5-00284"
+    ],
+    [
+      "miserables-5-00286",
+      "miserables-5-00291"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "miserables-5-00249": "cd0083a151b8a15d34487d47e6ed3e714bd60c33571a50a0b194669fb631bfe6",
+    "miserables-5-00250": "35d9013573eef7c7cbf9a85378e334633a3ab173a6a2e21bf42fcd555d9808d6",
+    "miserables-5-00251": "5937432d98f60f28e79244e91e317b18ede4107f2da096d59fa42a702d0db065",
+    "miserables-5-00252": "2d42c3b1b133ef363627c53173fa6b6bad6563dbf0754a5d81b5598353a65914",
+    "miserables-5-00253": "a78b84440573f20c19df6ef0144e858fd699ff8871ef3d963e0d19daf29abe58",
+    "miserables-5-00254": "9e402ab80472a4f5656a0d892a4f91764e2c84d289f70ce69511b1d2b65947e9",
+    "miserables-5-00255": "4dfcabb82a4947f7e5a8d1f5cd769861ef9cd48fe29c1ed49ac60a2f0c0a7180",
+    "miserables-5-00256": "d6389746195d33bec9ad8a6366a053090547ac765dbb71297286bc937bd84c84",
+    "miserables-5-00257": "9a036d7d61f7c8b6f067d8065d47584bf8e3b856e5a3248c4ce75771ffbe17c9",
+    "miserables-5-00259": "913caaf9393eea6dd85dff0e08cc3cb67b03a2d88a2b6896c1d033cb95fe6bfe",
+    "miserables-5-00260": "3734516ed87f2bf3d6f21fbe02767f4859238cfe1cfc90754467d0185f6123c3",
+    "miserables-5-00261": "9508d15adf8e770c35fbc09ae6ccd8411fcffbb5999df26806b1968cb29d5e94",
+    "miserables-5-00262": "dfcba2335e96036cae72c01c42d76e954dd3c8e98591adf0386bb9dca1a9a852",
+    "miserables-5-00263": "104fd4adf7d95b0bfe79ea71835f36d9c48731deb772d14d3eb74f812df8e6aa",
+    "miserables-5-00264": "a14a67e261945d4c5280ab51c8f1d971558fcd6d72925c4084dfd2396891f672",
+    "miserables-5-00265": "898941bd9ac3454de879ab371af94d8efa44e465bc312f654554dfecc73ac935",
+    "miserables-5-00266": "42008ad63adb24bf1c3d009afe23d167469f986ced46499b8a4595839e52df72",
+    "miserables-5-00267": "1ce991a085f51f34480391918e68e15930b1fa293e4da79049ae45eca4762c82",
+    "miserables-5-00268": "bb66a85f6535a88ccdf183f0a8ae97e61d5978b4bad398e108a810817ff00584",
+    "miserables-5-00269": "ce91afd2a5ea982f49aac4d4d382e5f295753aebcfc74b31cf4bc882f8897767",
+    "miserables-5-00270": "523707a07e1f8ae8b8211f326511adf7d5aa3159172535caa7613e2ee16bcb54",
+    "miserables-5-00271": "1f17771254c5738c4ed77fb8f214049571b5aec7343be8f8e9e617f6084af338",
+    "miserables-5-00272": "0cb673cda033829c640a721ad7f32b3ad3b333db3b1dd900619a8ef24e376f7f",
+    "miserables-5-00273": "cc53b1a220b26996be7fbe8a8aebc62b5fc5501908c55409f150f1669f1882db",
+    "miserables-5-00274": "a8eedf6b88853e3338c4aecdfa396f432e28f74d917c8c750bbb0892a6536de6",
+    "miserables-5-00275": "413231de328d7990bdbd8e0f729bd4f8e9dccb0d5ea8e548351d2fa129c00c83",
+    "miserables-5-00276": "53d32e9c3f6e67c815f2137492348be283505284ec430133ad273483784c99ad",
+    "miserables-5-00277": "32cbf80bfb620d22f54cc07d97f2e557042855fc54575c5caeea1a95ac7ba063",
+    "miserables-5-00278": "c3efdb2e2d7aa40b506b7d7683661cfe08bca9e179933fdf570b568d38e5a5e3",
+    "miserables-5-00279": "a8f04f15f4eb4c76fe908837650799e8feace6cb908e785ef4d06c70e0d38dba",
+    "miserables-5-00280": "82ca971f76c7cc47c35da4999d510465d7a48495096e42539a4d28b2d2585122",
+    "miserables-5-00281": "7816e69572405bc66e688896dbd5e6e39b13b43e947090b9bfb4091217fbb429",
+    "miserables-5-00282": "706d135e1ca1c00e83a5ea1c0278433b2a97d069baff0ca1c1ae3007a3a6c87f",
+    "miserables-5-00283": "9a4851173ab20e731b6905e6be4155bfeba0e74ec9777aaa7000ab3048962a2c",
+    "miserables-5-00284": "7b84cfd5ce2c0a504754d8ad66f7c83315fdd4f46d8427f29cb58383101ffd43",
+    "miserables-5-00286": "e35431d505758f8d83b873ead99ae79c5111ce9b984acc6f486db396839d8a3e",
+    "miserables-5-00287": "2ccc032362c918ff4f2815d618e7b6963acd2a4065ee1046d159bbca2b7b809e",
+    "miserables-5-00288": "42fa8f32f63f4adcb85253dda53b2f696aafa1f835684c939323c524df3736dd",
+    "miserables-5-00289": "4933fa8ab46bd700d07c17f79c968c5c22a988e2275e50554bdcbf5e3f04e27b",
+    "miserables-5-00290": "6f841f9f40f0ecec05d0a54f56d2240aac09e2e3495de914e52af42706496acf",
+    "miserables-5-00291": "57a7a9f35a8b4a66da43b746ff4442cd77f592d793d4a722f510a68393ceee51"
+  },
+  "aggregateSha256": "602784ab91581150de8decdffe76f2b33c49c486fbc7a5f9060490f698389c30",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [],
+  "openLociNotCertified": []
+}
