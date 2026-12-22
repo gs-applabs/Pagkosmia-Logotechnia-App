@@ -85,6 +85,10 @@ internal static class LiteraryComparison
    &&text.Substring(passage.Offset,passage.Length)==passage.Quote;
  }
  internal sealed record Saved(Passage Left,Passage Right,string Annotation);
+ // Ordinary browsing without a personal annotation is not an unsaved draft.
+ // Once a comparison is saved or reopened, compare the complete original record.
+ internal static bool HasUnsavedChanges(Saved? baseline,Passage? left,Passage? right,string annotation)=>
+  baseline==null?annotation.Length>0:baseline.Left!=left||baseline.Right!=right||baseline.Annotation!=annotation;
  internal static Saved ReadSaved(string path)
  {
   const int maximum=256*1024;
