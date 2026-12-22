@@ -466,6 +466,8 @@ public partial class MainWindow : Window
   Add("Πηγές",string.Join("\n",new[]{w.SourceLabel,w.Source}.Where(a=>!string.IsNullOrWhiteSpace(a))));
   var dialog=new Window{Owner=this,Title="Στοιχεία έργου",Width=760,Height=720,MinWidth=420,MinHeight=300,MaxWidth=SystemParameters.WorkArea.Width,MaxHeight=SystemParameters.WorkArea.Height,WindowStartupLocation=WindowStartupLocation.CenterOwner};
   dialog.SetResourceReference(BackgroundProperty,"Shell");dialog.SetResourceReference(ForegroundProperty,"Ink");
+  var gallery=new Button{Content="Προβολή εικονογραφήσεων",HorizontalAlignment=HorizontalAlignment.Left,Margin=new Thickness(0,0,0,8),MinHeight=34};
+  gallery.Click+=(_,_)=>IllustrationGallery15(dialog,w,id=>{dialog.Close();Open(w,blockId:id);}).ShowDialog();panel.Children.Insert(1,gallery);
   var actions=new WrapPanel();var read=new Button{IsEnabled=!string.IsNullOrWhiteSpace(w.Path),ToolTip=string.IsNullOrWhiteSpace(w.Path)?"Δεν έχει ενσωματωθεί κείμενο":null};Views.App15IconMotion.SetButtonCaption(read,"Άνοιγμα βιβλίου","Book","M12,6 Q8,3 3,5 V19 Q8,17 12,20 Q16,17 21,19 V5 Q16,3 12,6 V20","Accent");read.Click+=(_,_)=>{if(UniqueWork15(w.Id)==null){read.ToolTip="Αμφίσημη ταυτότητα έργου";return;}if(!sessions.ContainsKey(w.Id)&&sessions.Count>=MaxTabs){read.ToolTip="Όριο ανοιχτών βιβλίων. Κλείστε πρώτα μια καρτέλα.";return;}dialog.Close();Open(w);};actions.Children.Add(read);
   var author=new Button();Views.App15IconMotion.SetButtonCaption(author,"Όλα τα έργα του συγγραφέα","Authors","M12,12 A4,4 0 1 0 12,4 A4,4 0 1 0 12,12 M4,21 V19 Q4,14 12,14 Q20,14 20,19 V21","Accent");author.Click+=(_,_)=>{dialog.Close();AuthorProfile15(w.Author);};actions.Children.Add(author);
   if(!string.IsNullOrWhiteSpace(w.Series)){var series=new Button();Views.App15IconMotion.SetButtonCaption(series,"Έργα της σειράς","Collection","M4,5 H8 V20 H4 Z M10,5 H14 V20 H10 Z M16,5 L20,4 L23,19 L19,20 Z","Accent");series.Click+=(_,_)=>{dialog.Close();FilterSeries15(w.Series);};actions.Children.Add(series);}
@@ -1375,6 +1377,7 @@ public partial class MainWindow : Window
     Settle();block.BringIntoView();Settle();
     if(block.Tag is not string id||id!="p1"||block.Child is not StackPanel stack||stack.Children.OfType<Image>().SingleOrDefault()?.Source==null)throw new InvalidOperationException("Illustration preview evidence");
     Save("illustration-"+name);CloseTab(this,new RoutedEventArgs());
+    var gallery=IllustrationGallery15(this,illustrated,id=>Open(illustrated,blockId:id));gallery.Show();try{Save("gallery-"+name,(FrameworkElement)gallery.Content);VerifyIllustrationGallery15(gallery,false);gallery.Width=580;gallery.Height=690;Save("gallery-compact-"+name,(FrameworkElement)gallery.Content);VerifyIllustrationGallery15(gallery,true);}finally{gallery.Close();}
    }
   }
   saveTimer.Stop();debounce.Stop();

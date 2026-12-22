@@ -8,10 +8,10 @@ files = sorted(root.glob("*.png"))
 for prefix, expected in (("coverage-", 4), ("edition-", 8), ("reader-", 4)):
     if len([p for p in files if p.name.startswith(prefix)]) != expected:
         raise SystemExit(f"Wrong count: {prefix}")
-for prefix, expected in (("comparison-", 2), ("timeline-", 4), ("notes-", 4), ("studio-", 4), ("illustration-", 2), ("a5-", 2)):
+for prefix, expected in (("comparison-", 2), ("timeline-", 4), ("notes-", 4), ("studio-", 4), ("illustration-", 2), ("gallery-", 4), ("a5-", 2)):
     if len([p for p in files if p.name.startswith(prefix)]) != expected:
         raise SystemExit(f"Wrong research screenshot count: {prefix}")
-for screen in ("notes", "timeline"):
+for screen in ("notes", "timeline", "gallery"):
     for theme in ("Ιβουάρ", "Σκοτεινό"):
         wide = root / f"{screen}-{theme}.png"
         compact = root / f"{screen}-compact-{theme}.png"
