@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "pass": "S237",
+  "baselineCommit": "5202ee7e6f4de77e422b46275370b891f9eebad5",
+  "work": "hugo/miserables-3",
+  "book": 3,
+  "chapters": [
+    2,
+    3
+  ],
+  "scope": "Marius Book III: end of chapter II and chapter III to ID 00201. 30 rows read against pinned French, 29 changed.",
+  "package": {
+    "id": "S237-marius-book-03-chapters-02-03",
+    "path": "data/corpus-sync/patches/S237-marius-book-03-chapters-02-03.json",
+    "blob": "127fee0a9e893eb59c26a4080615313e82256e2a",
+    "rows": 29
+  },
+  "rowsReviewed": 30,
+  "rowsChanged": 29,
+  "unchangedRows": 1,
+  "packageSha256": "ee931752e23a079b19a29f6a15b1a759a25541e84bef02a2d1657af7a8037f7e",
+  "greekWordsInReviewedRows": 3616,
+  "sourceWords": 3641,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 55,
+  "replayedRows": 5788,
+  "replayedBooks": 9,
+  "overlap": 0,
+  "overlapDetail": {},
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Marius Book III chapter III continuation, ID 00202",
+  "unresolvedLoci": [
+    {
+      "id": "miserables-3-00184",
+      "note": "Biblical echoes of the noble names (Lévis/Lévi, Cambis/Cambyse) need checking."
+    },
+    {
+      "id": "miserables-3-00185",
+      "note": "Proper names of minor royalists transliterated without external collation; «politesse proportionnée» rendered literally."
+    },
+    {
+      "id": "miserables-3-00186",
+      "note": "Ecclesiastical titles (conclaviste, protonotaire participant, maître des requêtes) need specialist check."
+    },
+    {
+      "id": "miserables-3-00188",
+      "note": "«sent le fagot» glossed as smell of heresy and pyre."
+    },
+    {
+      "id": "miserables-3-00192",
+      "note": "Pun on «être en bonne odeur» rendered approximately."
+    },
+    {
+      "id": "miserables-3-00201",
+      "note": "«doctrinaires» rendered as δογματικοί of the doctrine; Greek historiography may prefer «δοκτρινάριοι»."
+    }
+  ],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}
