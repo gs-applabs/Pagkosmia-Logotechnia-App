@@ -485,3 +485,9 @@ openSUSE's base system has neither, so the window did not open in the first dist
 X11, font and compression libraries and DejaVu fonts ship inside tar.gz, deb and rpm.
 
 <!-- R5-CONTINUITY {"id":"PGK-LINUX-09C-BUNDLE-20261222","baseline":"e4822b6c77b733b341cb5d86c2dbceb01aa6d269","requirements":["CORE-05"],"existing":"Packages declared distribution dependencies; tar.gz relied on whatever the system had.","delta":"collect_native.sh gathers libraries, fonts and licences from ubuntu:22.04; a launcher uses them; only glibc and libstdc++ remain external; CI checks resolution before adding a display.","paths":["tools/linux/collect_native.sh","tools/linux/package.py",".github/workflows/pgk-linux.yml","README.md","CHANGELOG.md"],"preserve":["Application code unchanged","No corpus inside packages"],"design":"Packaging only.","tests":"Verified by the pull request distribution matrix.","limitations":"glibc 2.35 or newer; the corpus is still separate data."} -->
+
+## 2026-12-22 — bundled fonts found on systems without any
+
+The first bundled run failed with no default font: the relative font directory was not honoured.
+
+<!-- R5-CONTINUITY {"id":"PGK-LINUX-09C-FONTPATH-20261222","baseline":"2cde496154cbe7cef633f559329a43d9e0465471","requirements":["CORE-05"],"existing":"Libraries resolved from the package on five distributions; the window failed with an empty default font family.","delta":"The launcher writes the fontconfig file with the absolute bundled font directory into the user cache.","paths":["tools/linux/package.py","CHANGELOG.md"],"preserve":["Bundled libraries and system font configuration when present"],"design":"Launcher only.","tests":"Verified by the pull request distribution matrix.","limitations":"Needs a writable user cache directory."} -->

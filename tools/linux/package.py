@@ -24,16 +24,21 @@ LAUNCHER = """#!/bin/sh
 # Use the libraries and fonts shipped inside the package.
 here=$(dirname "$(readlink -f "$0")")
 export LD_LIBRARY_PATH="$here/native/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-export FONTCONFIG_FILE="$here/native/fonts.conf"
-exec "$here/pagkosmia-logotechnia" "$@"
-"""
-FONTS_CONF = """<?xml version="1.0"?>
+# The font list needs the real installation path, so it is written per user at start.
+cache="${XDG_CACHE_HOME:-$HOME/.cache}/pagkosmia-logotechnia"
+mkdir -p "$cache"
+cat > "$cache/fonts.conf.$$" <<CONF
+<?xml version="1.0"?>
 <!DOCTYPE fontconfig SYSTEM "fonts.dtd">
 <fontconfig>
- <dir prefix="relative">fonts</dir>
+ <dir>$here/native/fonts</dir>
  <include ignore_missing="yes">/etc/fonts/fonts.conf</include>
- <cachedir prefix="xdg">fontconfig</cachedir>
+ <cachedir>$cache/fontconfig</cachedir>
 </fontconfig>
+CONF
+mv -f "$cache/fonts.conf.$$" "$cache/fonts.conf"
+export FONTCONFIG_FILE="$cache/fonts.conf"
+exec "$here/pagkosmia-logotechnia" "$@"
 """
 
 
@@ -44,7 +49,6 @@ def bundle(published: Path, native: Path, target: Path) -> Path:
             raise SystemExit(f'Incomplete native folder, missing {required}')
     shutil.copytree(published, target)
     shutil.copytree(native, target / 'native')
-    (target / 'native' / 'fonts.conf').write_text(FONTS_CONF, encoding='utf-8', newline='\n')
     (target / 'run.sh').write_text(LAUNCHER, encoding='utf-8', newline='\n')
     return target
 
