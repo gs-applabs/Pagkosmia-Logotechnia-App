@@ -12725,14 +12725,23 @@
               "chapters": 1,
               "rows": 53,
               "qualification": "Les Misérables V Book III chapter VIII (part), IDs 01015–01067. Self-reviewed translation; no external certification."
+            },
+            {
+              "path": "data/editorial-certification/S500-miserables5-book-03-ch08-ch09-part-audit.json",
+              "blob": "e77ba6bb395b11068cacee19716b8c2ee6ff569a",
+              "work": "hugo/miserables-5.json",
+              "book": 3,
+              "chapters": 2,
+              "rows": 36,
+              "qualification": "Les Misérables V Book III chapters VIII–IX (part), IDs 01068–01103. Self-reviewed translation; no external certification."
             }
           ],
-          "chapters": 434,
-          "rows": 12004,
-          "changed": 11447,
-          "greekWordsInReviewedRows": 457378,
+          "chapters": 436,
+          "rows": 12040,
+          "changed": 11479,
+          "greekWordsInReviewedRows": 458614,
           "qualification": "Stored chapter scope only; historical external witness claims provisional, no final certification.",
-          "next": "hugo/miserables-5, ID 01068"
+          "next": "hugo/miserables-5, ID 01104"
         }
       },
       "correctedPriorPass": {
@@ -12774,18 +12783,18 @@
       "autoSync": {
         "status": "user-reports-installed-data-channel-published",
         "manifest": "data/corpus-sync/manifest.json",
-        "manifestBlob": "af61d2a92c14c3a7e8719c23fe37748d8512ea4f",
+        "manifestBlob": "d131c65d49ee9614d7b6f505f4aa94bd8f057820",
         "protocol": "docs/PGK-CORPUS-AUTOSYNC.md",
         "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
         "seedLibraryId": "libfile_ec84150b6e088191b7f1fe030b0efa9c",
         "libraryFolder": "/GS-App-Labs/PGK/Corpus",
-        "packageRows": 12915,
+        "packageRows": 12947,
         "localTestsPassed": 6,
         "windowsTaskVerified": false,
         "productionIntegrated": false,
         "mandatoryRule": "Every subsequent pass append exact hash-bound data package to registry in same commit; no user manual transfer per session.",
-        "packageCount": 282,
-        "lastPackage": "S499-miserables5-book-03-collation-corrections-15",
+        "packageCount": 283,
+        "lastPackage": "S500-miserables5-book-03-ch08-ch09-part",
         "lastRegistryRepair": {
           "superseded": "S193-fantine-book-07-chapter-09",
           "replacement": "S193R-fantine-book-07-chapter-09",
@@ -12800,19 +12809,19 @@
           "requiresOneTimeLocalUpdate": true
         },
         "overlapIndex": "data/corpus-sync/overlap-index.json",
-        "overlapIndexBlob": "c4b89759b3eb416ce07f6ca9311ddcb85fa38dbf",
+        "overlapIndexBlob": "cfcff0b3249260005001b1f8faf39de908ad7084",
         "reviewBuilder": "tools/pgk-autosync/pgk_build_review.py",
         "reviewBuilderBlob": "f737f38d394a2915ae6745edbdc982d364801c75"
       }
     },
     "latestOfflinePass": {
-      "path": "data/editorial-certification/S499-miserables5-book-03-collation-corrections-15-audit.json",
-      "blob": "94db40e2ee55a042c98479b9479540f1a2d78ae3",
-      "pass": "S499",
-      "reviewedRows": 2,
-      "changedRows": 2,
-      "greekWordsInReviewedRows": 163,
-      "chapterRangesReviewed": 0,
+      "path": "data/editorial-certification/S500-miserables5-book-03-ch08-ch09-part-audit.json",
+      "blob": "e77ba6bb395b11068cacee19716b8c2ee6ff569a",
+      "pass": "S500",
+      "reviewedRows": 36,
+      "changedRows": 32,
+      "greekWordsInReviewedRows": 1236,
+      "chapterRangesReviewed": 2,
       "canonicalCredit": 0,
       "productionIntegrated": false
     }
