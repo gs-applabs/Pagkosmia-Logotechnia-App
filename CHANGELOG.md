@@ -467,3 +467,9 @@ Upgrade, repair, rollback and uninstall of the QA installer, with profile preser
 Read-only presence inventory of covers, back covers, synopses and illustrations per work.
 
 <!-- R5-CONTINUITY {"id":"PGK-ARTWORK-INVENTORY-20261222","baseline":"66935aebae8e03b165c39971bbd599ef7c266c0a","requirements":["PGK-02"],"existing":"Integrity passes exist; no per-work list of what is missing.","delta":"tools/artwork_inventory.py with test and docs/ARTWORK-INVENTORY.md measured on R376 text plus R260 assets.","paths":["tools/artwork_inventory.py","tests/test_artwork_inventory.py","docs/ARTWORK-INVENTORY.md","CHANGELOG.md"],"preserve":["Corpus and artwork unchanged","No artwork generated or approved"],"design":"Report only; no visual change.","tests":"Unit test for present, missing and undeclared cases; run on the 120-work corpus.","limitations":"Presence only: rights, approval, scene anchors, exports and A5 proof remain open."} -->
+
+## 2026-12-22 — accessible names for header buttons
+
+Five icon-and-text buttons had no screen-reader name.
+
+<!-- R5-CONTINUITY {"id":"PGK-READER-10H-A11Y-20261222","baseline":"2a490e9500c1a919ff4ca3cc8f3f9ff5aaf6cf4e","requirements":["CORE-04"],"existing":"Lists, tabs and dialog fields already carried automation names.","delta":"Name the full-text search, focus, personal, authors and clear-filters buttons after their visible labels; static test keeps composite buttons named.","paths":["PGK.Desktop.Wpf/MainWindow.xaml","tests/test_accessible_buttons.py","CHANGELOG.md"],"preserve":["Visual appearance and commands unchanged"],"design":"Automation metadata only.","tests":"108 Python tests, Release build with warnings as errors, smoke-ui, smoke-reader and verify-reader passed.","limitations":"No screen-reader session, keyboard journey or multi-DPI pass."} -->
