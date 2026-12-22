@@ -718,7 +718,7 @@
       "recordedSteps": null,
       "logs": "404 BlobNotFound"
     },
-    "blocker": "S185–S228 candidates registered in AutoSync. Fantine Books III–VIII, preface and Book I chapters I–XIV, and Cosette Books I–VIII stored prose reviewed. Fantine stored prose complete (S185–S196, S225–S228, S231–S234); Marius from 00701 outstanding. Full registry replay and installed corpus remain unverified; 47 Barre conflicts, remaining prose, external collation, artwork and rights gates open. AutoSync v2 Windows deployment unverified.",
+    "blocker": "S185–S228 candidates registered in AutoSync. Fantine Books III–VIII, preface and Book I chapters I–XIV, and Cosette Books I–VIII stored prose reviewed. Fantine stored prose complete (S185–S196, S225–S228, S231–S234); Marius from 00738 outstanding. Full registry replay and installed corpus remain unverified; 47 Barre conflicts, remaining prose, external collation, artwork and rights gates open. AutoSync v2 Windows deployment unverified.",
     "publicMainReconciliation": {
       "asOf": "2026-12-15",
       "sourceCommit": "c52f99a9d4bba4966a64e124aab96869c2e588ce",
@@ -11591,14 +11591,23 @@
               "chapters": 1,
               "rows": 55,
               "qualification": "Marius Book IV chapter VI, IDs 00646–00700. Self-reviewed translation; no external certification."
+            },
+            {
+              "path": "data/editorial-certification/S252-marius-book-05-chapters-01-03-audit.json",
+              "blob": "f9b765da53b101af720b4460210b34a92bc57256",
+              "work": "hugo/miserables-3.json",
+              "book": 5,
+              "chapters": 3,
+              "rows": 37,
+              "qualification": "Marius Book V chapters I–III, IDs 00701–00737. Self-reviewed translation; no external certification."
             }
           ],
-          "chapters": 183,
-          "rows": 5962,
-          "changed": 5716,
-          "greekWordsInReviewedRows": 239504,
+          "chapters": 186,
+          "rows": 5999,
+          "changed": 5749,
+          "greekWordsInReviewedRows": 243250,
           "qualification": "Stored chapter scope only; historical external witness claims provisional, no final certification.",
-          "next": "Marius Book V, ID 00701"
+          "next": "Marius Book V chapter IV, ID 00738"
         }
       },
       "correctedPriorPass": {
@@ -11640,18 +11649,18 @@
       "autoSync": {
         "status": "user-reports-installed-data-channel-published",
         "manifest": "data/corpus-sync/manifest.json",
-        "manifestBlob": "8decf8c63567638c460d87cebafdf1d9545f9494",
+        "manifestBlob": "ae0d5aa62ab495f42099e545f9acdf7981ee3141",
         "protocol": "docs/PGK-CORPUS-AUTOSYNC.md",
         "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
         "seedLibraryId": "libfile_ec84150b6e088191b7f1fe030b0efa9c",
         "libraryFolder": "/GS-App-Labs/PGK/Corpus",
-        "packageRows": 6969,
+        "packageRows": 7002,
         "localTestsPassed": 6,
         "windowsTaskVerified": false,
         "productionIntegrated": false,
         "mandatoryRule": "Every subsequent pass append exact hash-bound data package to registry in same commit; no user manual transfer per session.",
-        "packageCount": 69,
-        "lastPackage": "S251-marius-book-04-chapter-06",
+        "packageCount": 70,
+        "lastPackage": "S252-marius-book-05-chapters-01-03",
         "lastRegistryRepair": {
           "superseded": "S193-fantine-book-07-chapter-09",
           "replacement": "S193R-fantine-book-07-chapter-09",
@@ -11666,19 +11675,19 @@
           "requiresOneTimeLocalUpdate": true
         },
         "overlapIndex": "data/corpus-sync/overlap-index.json",
-        "overlapIndexBlob": "dacfef20e1af0d71a0f9b46653b6c5da71b478a9",
+        "overlapIndexBlob": "70b1d1915ef0ca92ab0050ba42a5b5713c765f5b",
         "reviewBuilder": "tools/pgk-autosync/pgk_build_review.py",
         "reviewBuilderBlob": "f737f38d394a2915ae6745edbdc982d364801c75"
       }
     },
     "latestOfflinePass": {
-      "path": "data/editorial-certification/S251-marius-book-04-chapter-06-audit.json",
-      "blob": "b5ee01bf1088d3d887335c846d365daf58332d2f",
-      "pass": "S251",
-      "reviewedRows": 55,
-      "changedRows": 41,
-      "greekWordsInReviewedRows": 809,
-      "chapterRangesReviewed": 1,
+      "path": "data/editorial-certification/S252-marius-book-05-chapters-01-03-audit.json",
+      "blob": "f9b765da53b101af720b4460210b34a92bc57256",
+      "pass": "S252",
+      "reviewedRows": 37,
+      "changedRows": 33,
+      "greekWordsInReviewedRows": 3746,
+      "chapterRangesReviewed": 3,
       "canonicalCredit": 0,
       "productionIntegrated": false
     }
