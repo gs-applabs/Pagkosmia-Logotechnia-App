@@ -49,9 +49,18 @@ internal static class LiteraryComparison
  internal static Result Find(Work work,IReadOnlyList<Block> blocks,string language,string query,CancellationToken cancel)
  {
   if(!Languages.Contains(language)||query.Length>MaximumQuery)throw new ArgumentException("Μη έγκυρη γλώσσα ή αναζήτηση.");
-  var unique=blocks.Where(b=>ReaderLanguages.Has(b.Id)).GroupBy(b=>b.Id,StringComparer.Ordinal)
-    .Where(g=>g.Count()==1).Select(g=>g.Key).ToHashSet(StringComparer.Ordinal);
-  string needle=LibraryRepository.Fold(query.Trim());var hits=new List<Passage>();int matches=0,excluded=0;
+  string trimmed=query.Trim(),needle=LibraryRepository.Fold(trimmed);
+  if(trimmed.Length>0&&needle.Length==0)throw new ArgumentException("Η αναζήτηση δεν περιέχει αναγνώσιμο κείμενο.");
+  // Check cancellation while building identity counts, including before any text scan.
+  var unique=new HashSet<string>(StringComparer.Ordinal);var duplicates=new HashSet<string>(StringComparer.Ordinal);
+  foreach(var b in blocks)
+  {
+   cancel.ThrowIfCancellationRequested();
+   if(!ReaderLanguages.Has(b.Id)||duplicates.Contains(b.Id))continue;
+   if(!unique.Add(b.Id)){unique.Remove(b.Id);duplicates.Add(b.Id);}
+  }
+  cancel.ThrowIfCancellationRequested();
+  var hits=new List<Passage>();int matches=0,excluded=0;
   foreach(var b in blocks)
   {
    cancel.ThrowIfCancellationRequested();

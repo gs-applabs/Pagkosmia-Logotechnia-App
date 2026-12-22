@@ -106,7 +106,11 @@ public partial class MainWindow
   void Go(ComparisonPane15 pane)
   {
    if(active!=null||pane.Selected is not LiteraryComparison.Passage p||pane.SelectedWork is not Work w)return;
-   try{if(!LiteraryComparison.Current(w,repo.Read(w),p)){status.Text="Το χωρίο άλλαξε. Επαναλάβετε την αναζήτηση.";return;}if(sessions.TryGetValue(w.Id,out var session)&&!LiteraryComparison.Current(w,session.Blocks,p)){status.Text="Η ανοιχτή καρτέλα έχει παλαιότερο κείμενο. Κλείστε και ανοίξτε ξανά το έργο.";return;}dlg.Close();if(closed)Open(w,blockId:p.BlockId);}
+   try{var fresh=repo.Read(w);if(!LiteraryComparison.Current(w,fresh,p)){status.Text="Το χωρίο άλλαξε. Επαναλάβετε την αναζήτηση.";return;}
+    if(sessions.TryGetValue(w.Id,out var session)&&!LiteraryComparison.Current(w,session.Blocks,p)){status.Text="Η ανοιχτή καρτέλα έχει παλαιότερο κείμενο. Κλείστε και ανοίξτε ξανά το έργο.";return;}
+    if(session==null&&sessions.Count>=MaxTabs){status.Text="Όριο ανοιχτών βιβλίων. Κλείστε πρώτα μια καρτέλα.";return;}
+    if(!ReaderLanguages.Measure(w,session?.Blocks??fresh).Available(p.Language)){status.Text="Η γλώσσα του χωρίου δεν είναι διαθέσιμη στην ανάγνωση.";return;}
+    dlg.Close();if(closed)Open(w,blockId:p.BlockId,preferredMode:p.Language);}
    catch(Exception ex){status.Text="Δεν ήταν δυνατή η ανάγνωση: "+ex.Message;}
   }
   openA.Click+=(_,_)=>Go(a);openB.Click+=(_,_)=>Go(b);
@@ -129,7 +133,7 @@ public partial class MainWindow
   export.Click+=(_,_)=>
   {
    if(active!=null||!Distinct()||a.SelectedWork is not Work left||b.SelectedWork is not Work right||a.Selected is not LiteraryComparison.Passage x||b.Selected is not LiteraryComparison.Passage y)return;
-   var save=new SaveFileDialog{Filter="PGK σύγκριση (*.pgk-comparison.json)|*.pgk-comparison.json",FileName="pgk-study.pgk-comparison.json",DefaultExt=".pgk-comparison.json",AddExtension=true,OverwritePrompt=true};
+   var save=new SaveFileDialog{Filter="PGK σύγκριση (*.pgk-comparison.json)|*.pgk-comparison.json",FileName="pgk-study.pgk-comparison.json",DefaultExt=".pgk-comparison.json",AddExtension=true,OverwritePrompt=false};
    if(save.ShowDialog(dlg)!=true)return;
    try
    {
@@ -149,7 +153,7 @@ public partial class MainWindow
     var left=choices.SingleOrDefault(c=>c.Work.Id==saved.Left.WorkId);var right=choices.SingleOrDefault(c=>c.Work.Id==saved.Right.WorkId);
     if(left==null||right==null||!LiteraryComparison.Current(left.Work,repo.Read(left.Work),saved.Left)||!LiteraryComparison.Current(right.Work,repo.Read(right.Work),saved.Right))
     {status.Text="Το αρχείο αναφέρεται σε μη διαθέσιμα ή αλλαγμένα χωρία. Δεν άλλαξε η τρέχουσα σύγκριση.";return;}
-    if(dirty&&note.Text.Length>0&&MessageBox.Show(dlg,"Να αντικατασταθεί το μη αποθηκευμένο σχόλιο της τρέχουσας σύγκρισης;","Τοπική σύγκριση",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
+    if(dirty&&MessageBox.Show(dlg,"Να αντικατασταθούν οι μη αποθηκευμένες αλλαγές του σχολίου ή των επιλεγμένων χωρίων;","Τοπική σύγκριση",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
     restoring=true;
     try
     {
@@ -162,7 +166,7 @@ public partial class MainWindow
    }
    catch(Exception ex){status.Text="Δεν ανοίχθηκε το αρχείο: "+ex.Message;}
   };
-  dlg.Closing+=(_,e)=>{if(!fixturePreview&&dirty&&note.Text.Length>0&&MessageBox.Show(dlg,"Υπάρχει μη αποθηκευμένο σχόλιο σύγκρισης. Να κλείσει το παράθυρο;","Τοπική σύγκριση",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)e.Cancel=true;};
+  dlg.Closing+=(_,e)=>{if(!fixturePreview&&dirty&&MessageBox.Show(dlg,"Υπάρχουν μη αποθηκευμένες αλλαγές στη σύγκριση. Να κλείσει το παράθυρο;","Τοπική σύγκριση",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)e.Cancel=true;};
   cancel.Click+=(_,_)=>active?.Cancel();close.Click+=(_,_)=>dlg.Close();dlg.Closed+=(_,_)=>{closed=true;active?.Cancel();};
   if(fixturePreview&&a.SelectedWork is Work wa&&b.SelectedWork is Work wb)
   {
@@ -186,6 +190,9 @@ public partial class MainWindow
   var longRow=a with {Id="long",Greek=new string('x',800)+" Ἀρετή "+new string('y',800)};
   var exact=LiteraryComparison.Find(w,[longRow],"Νέα ελληνικά","αρετη",CancellationToken.None).Passages.Single();
   if(exact.Offset==0||exact.Quote.Length>LiteraryComparison.MaximumExcerpt||!exact.Quote.Contains("Ἀρετή")||!LiteraryComparison.Current(w,[longRow],exact))throw new InvalidOperationException("Comparison exact excerpt contract");
+  if(LiteraryComparison.Find(w,[dupe,dupe,dupe,a],"Νέα ελληνικά","αρετη",CancellationToken.None).ExcludedIdentities!=3)throw new InvalidOperationException("Comparison triple duplicate contract");
+  try{_=LiteraryComparison.Find(w,[a],"Νέα ελληνικά","\u0301",CancellationToken.None);throw new InvalidOperationException("Comparison accepted a query consisting only of a combining mark");}catch(ArgumentException){}
+  using(var cancelled=new CancellationTokenSource()){cancelled.Cancel();try{_=LiteraryComparison.Find(w,[],"Νέα ελληνικά","",cancelled.Token);throw new InvalidOperationException("Comparison accepted cancelled empty scan");}catch(OperationCanceledException){}}
   var many=Enumerable.Range(0,140).Select(i=>a with {Id="row-"+i}).ToArray();
   var bounded=LiteraryComparison.Find(w,many,"Νέα ελληνικά","",CancellationToken.None);
   if(bounded.Matches!=140||bounded.Passages.Length!=LiteraryComparison.Limit)throw new InvalidOperationException("Comparison result bound");

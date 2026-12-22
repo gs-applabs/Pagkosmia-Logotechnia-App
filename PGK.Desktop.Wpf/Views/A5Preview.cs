@@ -9,7 +9,7 @@ internal sealed class A5Preview : Window
  readonly A5BookLayout layout;
  readonly Border leftSheet,rightSheet;readonly StackPanel sheets;readonly TextBlock counter;readonly Work work;
  readonly ScrollViewer viewport;readonly TextBox jump;readonly Button first,previous,next,last;
- readonly ComboBox viewMode,zoom;int page;bool facing;
+ readonly ComboBox chapters,viewMode,zoom;int page;bool facing;
  const double Gutter=18;
  internal int PageCount=>layout.PageCount;
  internal sealed record Spread(int? Left,int? Right)
@@ -39,8 +39,8 @@ internal sealed class A5Preview : Window
   System.Windows.Automation.AutomationProperties.SetName(jump,"Μετάβαση σε αριθμό σελίδας");bar.Children.Add(jump);
   void Go(){if(int.TryParse(jump.Text,out int n)&&n>=1&&n<=PageCount)ShowPage(n-1);else MessageBox.Show(this,$"Επιλέξτε σελίδα 1–{PageCount}.","Προεπισκόπηση Α5");}
   Add("Μετάβαση",Go);jump.KeyDown+=(_,e)=>{if(e.Key==Key.Enter){Go();e.Handled=true;}};
-  PreviewKeyDown+=(_,e)=>{if(e.OriginalSource is TextBox or ComboBox)return;if(e.Key==Key.PageDown){Move(true);e.Handled=true;}else if(e.Key==Key.PageUp){Move(false);e.Handled=true;}else if(e.Key==Key.Home&&Keyboard.Modifiers==ModifierKeys.Control){ShowPage(0);e.Handled=true;}else if(e.Key==Key.End&&Keyboard.Modifiers==ModifierKeys.Control){ShowPage(PageCount-1);e.Handled=true;}};
-  var chapters=new ComboBox{Width=250,Margin=new Thickness(5),ItemsSource=layout.Destinations};System.Windows.Automation.AutomationProperties.SetName(chapters,"Περιεχόμενα και σελίδες κεφαλαίων");chapters.SelectionChanged+=(_,_)=>{if(chapters.SelectedItem is A5BookLayout.Destination d)ShowPage(d.Page);};bar.Children.Add(chapters);
+  PreviewKeyDown+=(_,e)=>{if(jump.IsKeyboardFocusWithin||chapters.IsKeyboardFocusWithin||viewMode.IsKeyboardFocusWithin||zoom.IsKeyboardFocusWithin||chapters.IsDropDownOpen||viewMode.IsDropDownOpen||zoom.IsDropDownOpen)return;if(e.Key==Key.PageDown){Move(true);e.Handled=true;}else if(e.Key==Key.PageUp){Move(false);e.Handled=true;}else if(e.Key==Key.Home&&Keyboard.Modifiers==ModifierKeys.Control){ShowPage(0);e.Handled=true;}else if(e.Key==Key.End&&Keyboard.Modifiers==ModifierKeys.Control){ShowPage(PageCount-1);e.Handled=true;}};
+  chapters=new ComboBox{Width=250,Margin=new Thickness(5),ItemsSource=layout.Destinations};System.Windows.Automation.AutomationProperties.SetName(chapters,"Περιεχόμενα και σελίδες κεφαλαίων");System.Windows.Automation.AutomationProperties.SetHelpText(chapters,"Επιλέξτε κεφάλαιο για μετάβαση στην πραγματική φυσική σελίδα.");chapters.SelectionChanged+=(_,_)=>{if(chapters.SelectedItem is A5BookLayout.Destination d)ShowPage(d.Page);};bar.Children.Add(chapters);
   Add("Εκτύπωση A5",Print);
   viewMode=new ComboBox{ItemsSource=new[]{"Μία φυσική σελίδα","Αντικριστές σελίδες"},SelectedIndex=facing?1:0,Width=178,Margin=new Thickness(4)};System.Windows.Automation.AutomationProperties.SetName(viewMode,"Διάταξη φυσικών σελίδων");bar.Children.Add(viewMode);
   zoom=new ComboBox{ItemsSource=new[]{"Προσαρμογή σελίδας","Προσαρμογή πλάτους","50%","75%","100%","125%","150%","200%","300%"},SelectedIndex=facing?0:4,Width=160,Margin=new Thickness(4)};System.Windows.Automation.AutomationProperties.SetName(zoom,"Μεγέθυνση προεπισκόπησης Α5");bar.Children.Add(zoom);
@@ -73,6 +73,7 @@ internal sealed class A5Preview : Window
  void Move(bool forward)
  {
   var spread=SpreadFor(page,PageCount,facing);
+  if(forward?spread.Last>=PageCount-1:spread.First<=0)return;
   ShowPage(forward?spread.Last+1:spread.First-1);
  }
  void Paint(Border sheet,int? index,bool reserve)
@@ -92,6 +93,7 @@ internal sealed class A5Preview : Window
  void ShowPage(int index)
  {
   page=Math.Clamp(index,0,PageCount-1);var spread=SpreadFor(page,PageCount,facing);
+  if(chapters.SelectedItem is A5BookLayout.Destination selected&&selected.Page!=page)chapters.SelectedIndex=-1;
   Paint(leftSheet,spread.Left,facing);Paint(rightSheet,spread.Right,facing);
   counter.Text=spread.First==spread.Last?$"{page+1} / {PageCount}":$"{spread.First+1}–{spread.Last+1} / {PageCount}";
   jump.Text=(page+1).ToString(System.Globalization.CultureInfo.InvariantCulture);
@@ -113,6 +115,12 @@ internal sealed class A5Preview : Window
   if(PageCount>1&&(leftSheet.Tag is not int verso||verso!=1))throw new InvalidOperationException("A5 spread navigation contract");
   ShowPage(PageCount-1);if(next.IsEnabled||last.IsEnabled)throw new InvalidOperationException("A5 spread boundary contract");
   viewMode.SelectedIndex=0;ShowPage(PageCount-1);if(next.IsEnabled||last.IsEnabled||rightSheet.Visibility!=Visibility.Collapsed)throw new InvalidOperationException("A5 single-page boundary contract");
+  var destination=layout.Destinations.First();
+  chapters.SelectedItem=destination;if(page!=destination.Page)throw new InvalidOperationException("A5 chapter selection contract");
+  int away=destination.Page==0?PageCount-1:0;
+  if(away!=destination.Page){ShowPage(away);if(chapters.SelectedIndex!=-1)throw new InvalidOperationException("A5 stale chapter selection");chapters.SelectedItem=destination;if(page!=destination.Page)throw new InvalidOperationException("A5 repeated chapter navigation");}
+  viewMode.SelectedIndex=1;ShowPage(PageCount-1);int end=page;Move(true);if(page!=end)throw new InvalidOperationException("A5 keyboard end boundary");
+  ShowPage(0);Move(false);if(page!=0)throw new InvalidOperationException("A5 keyboard start boundary");
   viewMode.SelectedIndex=original?1:0;ShowPage(0);
  }
  void Print(){try{var dialog=new PrintDialog{UserPageRangeEnabled=true,MinPage=1,MaxPage=(uint)PageCount,PageRange=new PageRange(1,PageCount)};if(dialog.ShowDialog()!=true)return;var ticket=dialog.PrintTicket;ticket.PageMediaSize=new System.Printing.PageMediaSize(System.Printing.PageMediaSizeName.ISOA5);var validated=dialog.PrintQueue.MergeAndValidatePrintTicket(dialog.PrintQueue.DefaultPrintTicket,ticket).ValidatedPrintTicket;var size=validated.PageMediaSize;if(size is null||size.Width is not double w||size.Height is not double h||Math.Abs(w-A5BookLayout.A5.Width)>2||Math.Abs(h-A5BookLayout.A5.Height)>2){MessageBox.Show("Ο επιλεγμένος εκτυπωτής δεν επιβεβαιώνει χαρτί Α5.");return;}dialog.PrintTicket=validated;int from=0,to=PageCount-1;if(dialog.PageRangeSelection==PageRangeSelection.UserPages){from=dialog.PageRange.PageFrom-1;to=dialog.PageRange.PageTo-1;if(from<0||to<from||to>=PageCount){MessageBox.Show(this,"Μη έγκυρο διάστημα σελίδων.","Εκτύπωση");return;}}dialog.PrintDocument(new PrintPages(layout,from,to-from+1),work.Title+" — A5 preview");}catch(Exception ex){MessageBox.Show(ex.Message,"Εκτύπωση");}}
