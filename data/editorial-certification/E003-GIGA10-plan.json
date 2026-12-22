@@ -12108,18 +12108,18 @@
       "autoSync": {
         "status": "user-reports-installed-data-channel-published",
         "manifest": "data/corpus-sync/manifest.json",
-        "manifestBlob": "2a1c883fb3451fe3e3f8085f6a4f36be734bedcd",
+        "manifestBlob": "6a9429562e41f3ea2fe56170cf1aac1f85ddbed4",
         "protocol": "docs/PGK-CORPUS-AUTOSYNC.md",
         "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
         "seedLibraryId": "libfile_ec84150b6e088191b7f1fe030b0efa9c",
         "libraryFolder": "/GS-App-Labs/PGK/Corpus",
-        "packageRows": 10635,
+        "packageRows": 10636,
         "localTestsPassed": 6,
         "windowsTaskVerified": false,
         "productionIntegrated": false,
         "mandatoryRule": "Every subsequent pass append exact hash-bound data package to registry in same commit; no user manual transfer per session.",
-        "packageCount": 160,
-        "lastPackage": "S350-miserables4-book-10-ch01-ch02-part",
+        "packageCount": 161,
+        "lastPackage": "S351-miserables4-book-10-collation-corrections-2",
         "lastRegistryRepair": {
           "superseded": "S193-fantine-book-07-chapter-09",
           "replacement": "S193R-fantine-book-07-chapter-09",
@@ -12134,19 +12134,19 @@
           "requiresOneTimeLocalUpdate": true
         },
         "overlapIndex": "data/corpus-sync/overlap-index.json",
-        "overlapIndexBlob": "c69c092d2937ac153e4feddee96c2346dd9bb08b",
+        "overlapIndexBlob": "caa74fedd809667166342f1afa2d722a7db6683d",
         "reviewBuilder": "tools/pgk-autosync/pgk_build_review.py",
         "reviewBuilderBlob": "f737f38d394a2915ae6745edbdc982d364801c75"
       }
     },
     "latestOfflinePass": {
-      "path": "data/editorial-certification/S350-miserables4-book-10-ch01-ch02-part-audit.json",
-      "blob": "1bf7a5ff5e9649395bdd58083d67ef6edc600789",
-      "pass": "S350",
-      "reviewedRows": 8,
-      "changedRows": 7,
-      "greekWordsInReviewedRows": 998,
-      "chapterRangesReviewed": 2,
+      "path": "data/editorial-certification/S351-miserables4-book-10-collation-corrections-2-audit.json",
+      "blob": "ebea773c958969c4c2c4e9648235518d1ab628d1",
+      "pass": "S351",
+      "reviewedRows": 1,
+      "changedRows": 1,
+      "greekWordsInReviewedRows": 6,
+      "chapterRangesReviewed": 0,
       "canonicalCredit": 0,
       "productionIntegrated": false
     }
