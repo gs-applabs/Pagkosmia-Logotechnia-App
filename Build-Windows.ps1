@@ -206,7 +206,7 @@ try {
 
     $exports = Join-Path $stage 'export-smoke'; $logs = Join-Path $dist 'qa-logs'
     New-Item -ItemType Directory -Path $exports, $logs -Force | Out-Null
-    foreach ($receipt in 'installed-payload.json','uninstall-payload.json') { Remove-Item -LiteralPath (Join-Path $logs $receipt) -Force -ErrorAction SilentlyContinue }
+    foreach ($receipt in 'installed-payload.json','uninstall-payload.json','software-bom.cdx.json','distribution-evidence.json') { Remove-Item -LiteralPath (Join-Path $logs $receipt) -Force -ErrorAction SilentlyContinue }
     foreach ($gate in '--verify-corpus', '--verify-state', '--smoke-ui', '--smoke-reader', '--smoke-print', '--smoke-toc', '--smoke-a5', '--smoke-book-layout', '--smoke-intro', '--verify-reader') {
         Run-Gate $app $gate @($gate)
     }
@@ -233,11 +233,18 @@ try {
     if (!(Test-Path $setup)) { throw 'Installer missing' }
 
     # The install test always uses the isolated QA identity, never an existing installation.
-    $qaFolder = Join-Path $stage 'qa-setup'
-    & $InnoSetup "/DPayloadDir=$publish" "/O$qaFolder" /DFixture "$root\installer\PGK.iss" | Out-Null
-    CheckExit 'QA setup compilation failed'
+    if ($qaOnly) {
+        # Install the exact QA output whose hash is recorded, not a second compilation.
+        $qaSetup = $setup
+    } else {
+        $qaFolder = Join-Path $stage 'qa-setup'
+        & $InnoSetup "/DPayloadDir=$publish" "/O$qaFolder" /DFixture "$root\installer\PGK.iss" | Out-Null
+        CheckExit 'QA setup compilation failed'
+        $qaSetup = Join-Path $qaFolder 'PGK-CI-Setup.exe'
+    }
+    $qaSetupHash = (Get-FileHash -LiteralPath $qaSetup -Algorithm SHA256).Hash
     $target = Join-Path $stage 'installed'
-    Run-Gate "$qaFolder\PGK-CI-Setup.exe" 'silent install' @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', ('/DIR="' + $target + '"'))
+    Run-Gate $qaSetup 'silent install' @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', ('/DIR="' + $target + '"'))
     try {
         Verify-InstalledPayload $publish $target (Join-Path $logs 'installed-payload.json')
         if (!$Fixture) {
@@ -264,6 +271,10 @@ try {
     [ordered]@{scope=if($Fixture){'synthetic isolated install QA'}else{'local installed payload QA'};remainingFiles=0;verified=$true} | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $logs 'uninstall-payload.json') -Encoding UTF8
     Write-Host 'PASS isolated QA uninstaller left no files'
 
+    if ((Get-FileHash -LiteralPath $qaSetup -Algorithm SHA256).Hash -ne $qaSetupHash) { throw 'Tested installer bytes changed.' }
+    $sdk = (& dotnet --version | Select-Object -Last 1).Trim()
+    CheckExit 'Cannot determine SDK version'
+    Invoke-Py 'tools\distribution_evidence.py' --publish $publish --receipt (Join-Path $logs 'installed-payload.json') --uninstall (Join-Path $logs 'uninstall-payload.json') --installer $qaSetup --sdk $sdk --revision $revision --output $logs
     (Get-FileHash $setup -Algorithm SHA256).Hash.ToLowerInvariant() | Set-Content "$setup.sha256" -Encoding ascii
     if ($PreviewPackage) {
         $previewScript = Join-Path $root 'installer\PGK-1.5-Preview.iss'
