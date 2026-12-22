@@ -22,10 +22,14 @@
   "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
   "replayedPackages": 103,
   "collatedRows": 91,
-  "certifiedRows": 91,
+  "certifiedRows": 90,
   "certifiedRanges": [
     [
       "miserables-4-00001",
+      "miserables-4-00072"
+    ],
+    [
+      "miserables-4-00074",
       "miserables-4-00091"
     ]
   ],
@@ -102,7 +106,6 @@
     "miserables-4-00070": "6f83123369da6632f5500901c3e7cf8cbbee8438d42e3e06f65117a062f9308c",
     "miserables-4-00071": "9110e0fa9f61e3dba86ceb224cc878aea77432490ef0be4069e436e06237ae4a",
     "miserables-4-00072": "576618654178d986dbc5f64dab29bce9a03abfeabe9369c9c8a4547ed9b6c757",
-    "miserables-4-00073": "a99c91a6cd99217676fe7417a935df8ae07afce3c9e0b8d04cf173ad658997e7",
     "miserables-4-00074": "24aa37cfa69d2415c844e0c009f611dd5567ee0d4672beff66c10c97714eeda4",
     "miserables-4-00075": "f83aec942a1f177316c3ad9acfd42d6ecf791891c9d8471d140ec39b25022a1a",
     "miserables-4-00076": "24b851ce065bff9f0dd04aa3ae72d21032158d60c0c8c081de8f9fa3385fef66",
@@ -122,7 +125,7 @@
     "miserables-4-00090": "6bbc773fa10688f1bdeefdd647cddc232c793e9ebfb64fe0f7a80e84f645a9be",
     "miserables-4-00091": "c72f6d9187f2f6dad34c2ac2287abb470be25aeb20ea0c484dd67a4750d268ff"
   },
-  "aggregateSha256": "4f131574a7cbfec28d60ee1beb52c378c3c6e340f3a0e9e4092426e08fd05052",
+  "aggregateSha256": "fdf18f043368c3f35d61d8db5f9e2a82180c0f79ae5e82b6c24491f1794ca128",
   "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
   "correctionsMade": [
     {
@@ -161,5 +164,10 @@
       "package": "S285-miserables4-collation-corrections-00001-00091"
     }
   ],
-  "openLociNotCertified": []
+  "openLociNotCertified": [
+    {
+      "id": "miserables-4-00073",
+      "note": "Retracted: a transcript check found no display of this row's translated Greek with the French during the certifying session."
+    }
+  ]
 }

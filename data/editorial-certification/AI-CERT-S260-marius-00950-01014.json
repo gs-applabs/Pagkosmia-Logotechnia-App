@@ -22,14 +22,14 @@
   "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
   "replayedPackages": 79,
   "collatedRows": 65,
-  "certifiedRows": 56,
+  "certifiedRows": 55,
   "certifiedRanges": [
     [
       "miserables-3-00950",
       "miserables-3-00951"
     ],
     [
-      "miserables-3-00953",
+      "miserables-3-00954",
       "miserables-3-00976"
     ],
     [
@@ -64,7 +64,6 @@
   "certifiedGreekSha256": {
     "miserables-3-00950": "f03f1d571fc38f0d3883e94fed8d7042b53de5f6b80ee7a1512ee6efe351facc",
     "miserables-3-00951": "03f4d5455d2802d9d411586eb29eaf9769c4fd02fe8cf693318107651ccf507e",
-    "miserables-3-00953": "aca738c9273847888bc7f3f560aca34114e45cb72df32e2a345dcf95d82fd3ea",
     "miserables-3-00954": "079395ebea56ac9b540d0145410d158996cf6f541910f09fa6a57559e1a60e87",
     "miserables-3-00955": "25cf7c664d8aa05e0e50d845d86c0df4b04b373737a7d2075b93b27a32332744",
     "miserables-3-00956": "6e66b215afa1b304d5085c67a27420ab140b2e2536c9b19a48ab03ee8509f494",
@@ -119,7 +118,7 @@
     "miserables-3-01013": "f90c01f623b4ebd95bb59963720fdaaa7390b288aec366e08cdb5e4b7a1c7b16",
     "miserables-3-01014": "30ceffb7cb068c189f725e38740c5a8677b18cddc46618a21845b60b94e57fe7"
   },
-  "aggregateSha256": "bd361c64c3cf260ede7a54e762749cf89fc49be00f9a19fbbc00ef2998b8107b",
+  "aggregateSha256": "ae86193f6c3da85e64e841c1f1013deecd43e36ec0212213cc0751e5cd032333",
   "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
   "correctionsMade": [
     {
@@ -184,6 +183,10 @@
     {
       "id": "miserables-3-01010",
       "note": "Latin quotation corrected from apparent misprint; not collated with Horace."
+    },
+    {
+      "id": "miserables-3-00953",
+      "note": "Retracted: a transcript check found no display of this row's translated Greek with the French during the certifying session."
     }
   ]
 }
