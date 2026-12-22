@@ -85,5 +85,19 @@ class ReaderImagesFixtureTests(unittest.TestCase):
             self.assertTrue((root / "report/artwork-audit.json").is_file())
 
 
+    def test_merge_compatible_anchors_and_conflicts(self):
+        base = dict(work="a.json", role="interior", sha256="a"*64)
+        rows = [base, dict(base, anchor="p1", caption="first", reader_sha256="b"*64),
+                dict(base, anchor="p1", preview_sha256="c"*64)]
+        record = list(reader_images.merge_registry_rows(rows))[0][2]
+        self.assertEqual(record["Anchor"], "p1")
+        self.assertEqual(record["Hashes"], ["b"*64, "c"*64])
+        self.assertFalse(record["AnchorConflict"])
+        conflict = list(reader_images.merge_registry_rows(rows+[dict(base, anchor="p2", reader_sha256="d"*64)]))[0][2]
+        self.assertTrue(conflict["AnchorConflict"])
+        self.assertEqual(conflict["Anchor"], "")
+        self.assertEqual(conflict["Hashes"], [])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -99,11 +99,31 @@ def audit(out):
     return report
 
 
+def merge_registry_rows(rows):
+    """One image per work/role/digest, with only compatible anchor evidence."""
+    groups = defaultdict(list)
+    for row in rows:
+        groups[(row["work"], row["role"], row["sha256"])].append(row)
+    for key, group in groups.items():
+        anchors = {r.get("anchor") for r in group if r.get("anchor")}
+        conflict = len(anchors) > 1
+        anchor = next(iter(anchors)) if len(anchors) == 1 else ""
+        relevant = [r for r in group if (r.get("anchor") or "") == anchor]
+        hashes = sorted({r[k] for r in relevant for k in
+                         ("anchor_greek_sha256", "reader_sha256", "preview_sha256")
+                         if r.get(k) and re.fullmatch(r"[a-fA-F0-9]{64}", r[k])})
+        caption = next((r["caption"] for r in relevant if r.get("caption")),
+                       next((r["caption"] for r in group if r.get("caption")), ""))
+        yield key, group, dict(Work=key[0], Role=key[1], File=key[2]+".png",
+                               Anchor=anchor, Caption=caption, Hashes=hashes,
+                               AnchorConflict=conflict)
+
+
 def build(out):
     out.mkdir(parents=True, exist_ok=True)
     records, skipped = {}, []
+    valid = []
     for row in entries():
-        key = (row["work"], row["role"], row["sha256"])
         path = (ROOT / row["repositoryPath"]).resolve()
         if not path.is_relative_to(VIS.resolve()) or not path.is_file():
             skipped.append(row["repositoryPath"])
@@ -119,9 +139,9 @@ def build(out):
                 tmp = target.with_suffix(".tmp")
                 image.save(tmp, format="PNG")
                 tmp.replace(target)
-        records[key] = dict(Work=key[0], Role=key[1], File=target.name,
-                            Anchor=row.get("anchor") or "", Caption=row.get("caption") or "",
-                            Hashes=[row[k] for k in ("anchor_greek_sha256", "reader_sha256", "preview_sha256") if row.get(k)])
+        valid.append(row)
+    for key, group, record in merge_registry_rows(valid):
+        records[key] = record
     (out / "index.json").write_text(json.dumps(list(records.values()), ensure_ascii=False), encoding="utf-8")
     print(f"Reader images: {len(records)}; unavailable paths: {len(skipped)}")
     for path in skipped:

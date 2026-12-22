@@ -31,6 +31,15 @@ try
   File.CreateSymbolicLink(Path.Combine(corpus,"linked.json"),Path.Combine(corpus,"books","a.json"));
   Reject(()=>repository.Resolve("linked.json"),"symlink");
  }
+ var artIndex=new IllustrationPlacement.Index(blocks);
+ var greekHash=IllustrationPlacement.GreekHash(blocks[0].Greek);
+ Check(artIndex.Check("p1",[greekHash]).Status==IllustrationPlacement.State.Matched,"art exact placement");
+ Check(artIndex.Check("p1",[greekHash],true).Status==IllustrationPlacement.State.ConflictingRegistry,"art registry conflict");
+ Check(artIndex.Check("",[]).Status==IllustrationPlacement.State.NoAnchor,"art unanchored");
+ Check(artIndex.Check("missing",[]).Status==IllustrationPlacement.State.MissingAnchor,"art missing");
+ Check(artIndex.Check("p1",["changed"]).Status==IllustrationPlacement.State.ChangedText,"art stale");
+ Check(artIndex.Check("art",[IllustrationPlacement.GreekHash(blocks[2].Greek)]).Status==IllustrationPlacement.State.ChangedText,"art cannot anchor to art");
+ Check(new IllustrationPlacement.Index([blocks[0],blocks[0]]).Check("p1",[greekHash]).Status==IllustrationPlacement.State.AmbiguousAnchor,"art ambiguous");
  var digest=ReaderState.Hash(blocks[0]);
  var references=new AnnotationEvidence.Reference[]{
   new(selected.Id,"p1",digest,"Σημείωση"),new("missing-work","p1",digest,"Σημείωση"),

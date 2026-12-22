@@ -148,7 +148,8 @@ public partial class MainWindow : Window
  }
  void Render(){if(current is not Session s)return;speech.Stop();rendering=true;try{s.Start=Math.Clamp(s.Start,0,Math.Max(0,s.Blocks.Length-1));s.Visible=s.Start;Reading.Children.Clear();Reading.Margin=new Thickness(state.Margin,15,state.Margin,15);var tri=s.Mode=="Τρίγλωσσο";var pair=tri||s.Mode.StartsWith("Πρωτότυπο +",StringComparison.Ordinal);if(s.Blocks.Length==0||!s.Languages.Available(s.Mode)){Reading.Children.Add(TextView("Δεν υπάρχει διαθέσιμο κείμενο για ανάγνωση."));UpdatePosition(s);return;}
  if(s.Start==0){try{if(repo.Art(BookImage(s.Work,false),700) is BitmapSource c)Reading.Children.Add(new Image{Source=c,MaxHeight=420,Stretch=Stretch.Uniform,Margin=new Thickness(0,0,0,20)});}catch(Exception ex){Reading.Children.Add(TextView("Εξώφυλλο: "+ex.Message));}}
- var illustrations=Plates(s.Work).Where(p=>p.Role=="interior").ToArray();
+ var illustrations=ResolveIllustrations(s.Work,s.Blocks);
+ var anchored=illustrations.Where(p=>p.Finding.Status==IllustrationPlacement.State.Matched).ToLookup(p=>p.Finding.Anchor,StringComparer.Ordinal);
  if(pair)
  {
   var headers=new Grid{Margin=new Thickness(4,4,4,10)};
@@ -190,12 +191,12 @@ public partial class MainWindow : Window
   var menu=new ContextMenu();var mark=new MenuItem{Header="Σελιδοδείκτης στην παράγραφο"};mark.Click+=(_,_)=>{if(!state.Bookmarks.Add(s.Work.Id+"|"+b.Id))state.Bookmarks.Remove(s.Work.Id+"|"+b.Id);ScheduleSave();wrapper.SetResourceReference(Border.BorderBrushProperty,"Accent");wrapper.BorderThickness=state.Bookmarks.Contains(s.Work.Id+"|"+b.Id)?new Thickness(3,0,0,0):new Thickness(0);Status.Text="Ενημερώθηκε σελιδοδείκτης";UpdateAnnotationState15(s);};var note=new MenuItem{Header="Προσωπική σημείωση"};note.Click+=(_,_)=>AddNote(s,b);menu.Items.Add(mark);menu.Items.Add(note);
   var colors=new MenuItem{Header="Επισήμανση παραγράφου"};foreach(var color in new[]{"Χρυσό","Πράσινο","Μπλε","Αφαίρεση"}){var choice=new MenuItem{Header=color};choice.Click+=(_,_)=>{state.Highlights.RemoveAll(x=>x.Work==s.Work.Id&&x.Block==b.Id);if(color!="Αφαίρεση")state.Highlights.Add(new(s.Work.Id,b.Id,ReaderState.Hash(b),color));ApplyHighlight(wrapper,color);UpdateAnnotationState15(s);ScheduleSave();};colors.Items.Add(choice);}menu.Items.Add(colors);if(unique)wrapper.ContextMenu=menu;else wrapper.ToolTip="Η ενότητα έχει κενό ή διπλό αναγνωριστικό. Οι προσωπικές σημειώσεις δεν συνδέονται αμφίσημα.";Reading.Children.Add(wrapper);
   foreach(var n in b.Notes){var t=TextView("Σημείωση: "+n);t.FontSize=Math.Max(11,state.FontSize-4);t.Tag=b.Id;Reading.Children.Add(t);}
-  foreach(var plate in illustrations.Where(p=>AtParagraph(p,b))) ShowPlate(plate,b.Id);
+  foreach(var item in anchored[b.Id]) ShowPlate(item.Plate,item.Finding);
  }
  if(s.Start+ReaderPage>=s.Blocks.Length){
-  var gallery=illustrations.Where(p=>!s.Blocks.Any(block=>AtParagraph(p,block))).ToArray();
-  if(gallery.Length>0) Reading.Children.Add(TextView("Εικονογραφήσεις",true));
-  foreach(var plate in gallery) ShowPlate(plate,null);
+  var gallery=illustrations.Where(p=>p.Finding.Status!=IllustrationPlacement.State.Matched).ToArray();
+  if(gallery.Length>0){Reading.Children.Add(TextView("Εικονογραφήσεις χωρίς επαληθευμένη θέση",true));Reading.Children.Add(TextView("Οι ακόλουθες εικόνες προβάλλονται χωριστά και δεν αποδίδονται σε συγκεκριμένη παράγραφο."));}
+  foreach(var item in gallery) ShowPlate(item.Plate,item.Finding);
   try{if(repo.Art(BookImage(s.Work,true),700) is BitmapSource back)Reading.Children.Add(new Image{Source=back,MaxHeight=420,Stretch=Stretch.Uniform});else Reading.Children.Add(TextView("Εκκρεμεί εξώφυλλο/οπισθόφυλλο"));}catch(Exception){Reading.Children.Add(TextView("Μη αναγνώσιμο οπισθόφυλλο"));}}
  ReaderScroll.ScrollToTop();Remember();ScheduleSave();UpdatePosition(s);
  }finally{rendering=false;}
@@ -1363,6 +1364,18 @@ public partial class MainWindow : Window
    }
    state.Theme="Ιβουάρ";ApplyTheme();
    var physical=new A5Preview(this,repo,paired);physical.Show();try{physical.CaptureSpread15(0);Save("a5-cover",(FrameworkElement)physical.Content);physical.CaptureSpread15(3);Save("a5-spread",(FrameworkElement)physical.Content);}finally{physical.Close();}
+  }
+  if(repo.Works.FirstOrDefault(w=>w.Id=="cases/gold") is Work illustrated&&repo.Works.Any(w=>w.Id=="ci/triple"))
+  {
+   foreach(var name in new[]{"Ιβουάρ","Σκοτεινό"})
+   {
+    state.Theme=name;ApplyTheme();Open(illustrated,0);
+    var block=Reading.Children.OfType<Border>().SingleOrDefault(b=>System.Windows.Automation.AutomationProperties.GetName(b)=="Ακριβής αντιστοίχιση ελληνικού χωρίου")
+      ??throw new InvalidOperationException("Exact illustration frame not rendered");
+    Settle();block.BringIntoView();Settle();
+    if(block.Tag is not string id||id!="p1"||block.Child is not StackPanel stack||stack.Children.OfType<Image>().SingleOrDefault()?.Source==null)throw new InvalidOperationException("Illustration preview evidence");
+    Save("illustration-"+name);CloseTab(this,new RoutedEventArgs());
+   }
   }
   saveTimer.Stop();debounce.Stop();
  }
