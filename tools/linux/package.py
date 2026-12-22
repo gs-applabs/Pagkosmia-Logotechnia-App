@@ -85,7 +85,7 @@ def deb(published: Path, out: Path, version: str) -> Path:
         (control / 'control').write_text(
             f'Package: {NAME}\nVersion: {version.replace("-", "~")}\nArchitecture: amd64\nSection: education\n'
             'Priority: optional\nMaintainer: GS App Labs <noreply@github.com>\n'
-            'Depends: libc6, libstdc++6, libfontconfig1, libx11-6, fonts-dejavu-core | fonts-noto-core\n'
+            'Depends: libc6, libstdc++6, libfontconfig1, libx11-6, libice6, libsm6, fonts-dejavu-core | fonts-noto-core\n'
             f'Description: {SUMMARY}\n Reads an offline library with original, Greek and English text.\n', encoding='utf-8')
         subprocess.run(['dpkg-deb', '--root-owner-group', '--build', str(tree), str(target)], check=True)
     return target
@@ -101,7 +101,7 @@ def rpm(published: Path, out: Path, version: str) -> Path:
         spec.write_text(
             f'Name: {NAME}\nVersion: {version.replace("-", "~")}\nRelease: 1\nSummary: {SUMMARY}\n'
             'License: MIT\nBuildArch: x86_64\nAutoReqProv: no\n'
-            'Requires: fontconfig\nRequires: libX11.so.6()(64bit)\nRequires: libstdc++.so.6()(64bit)\n\n'
+            'Requires: fontconfig\nRequires: libX11.so.6()(64bit)\nRequires: libICE.so.6()(64bit)\nRequires: libSM.so.6()(64bit)\nRequires: libstdc++.so.6()(64bit)\n\n'
             f'%global __os_install_post %{{nil}}\n%global debug_package %{{nil}}\n%global _build_id_links none\n\n'
             '%description\nReads an offline library with original, Greek and English text.\n\n'
             f'%install\ncp -a {tree}/. %{{buildroot}}/\n\n'

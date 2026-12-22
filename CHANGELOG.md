@@ -473,3 +473,9 @@ Read-only presence inventory of covers, back covers, synopses and illustrations 
 Five icon-and-text buttons had no screen-reader name.
 
 <!-- R5-CONTINUITY {"id":"PGK-READER-10H-A11Y-20261222","baseline":"2a490e9500c1a919ff4ca3cc8f3f9ff5aaf6cf4e","requirements":["CORE-04"],"existing":"Lists, tabs and dialog fields already carried automation names.","delta":"Name the full-text search, focus, personal, authors and clear-filters buttons after their visible labels; static test keeps composite buttons named.","paths":["PGK.Desktop.Wpf/MainWindow.xaml","tests/test_accessible_buttons.py","CHANGELOG.md"],"preserve":["Visual appearance and commands unchanged"],"design":"Automation metadata only.","tests":"108 Python tests, Release build with warnings as errors, smoke-ui, smoke-reader and verify-reader passed.","limitations":"No screen-reader session, keyboard journey or multi-DPI pass."} -->
+
+## 2026-12-22 — Linux packages declare libICE and libSM
+
+openSUSE's base system has neither, so the window did not open in the first distribution run.
+
+<!-- R5-CONTINUITY {"id":"PGK-LINUX-09C-X11DEPS-20261222","baseline":"e6387dc4b23f14aa28d2b5bb224c6e7b6a6a56e1","requirements":["CORE-05"],"existing":"09C preview passed Ubuntu, Debian, Fedora and Arch containers; openSUSE failed to load libICE.so.6.","delta":"Declare libICE and libSM in the deb and rpm and install them in the Arch test step.","paths":["tools/linux/package.py",".github/workflows/pgk-linux.yml","CHANGELOG.md"],"preserve":["Application code unchanged","Other distribution steps unchanged"],"design":"Packaging metadata only.","tests":"Verified by the distribution matrix of the pull request.","limitations":"tar.gz users on minimal systems must install libICE and libSM themselves."} -->
