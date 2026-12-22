@@ -8,3 +8,7 @@ Owner decision PGK-PUBLIC-ONLY-STORAGE-01: no permanent local archive. Existing 
 4. Store sanitized verification metadata in public Git and validate actual public-only reconstruction of R260/R376 and AutoSync seed. Private Git history and issue metadata are separate review/disposition gates. Do not remove the old source before final closure.
 
 No release is claimed published by this source commit. The connector does not expose release upload; use the existing authenticated local gh on the workstation which contains the verified bytes. The local review ledger should not be published verbatim if it contains private information.
+
+## Public-only recovery after verified publication
+
+`python -m tools.recover_corpus_local --public --text-only --output ../PGK-Text-Review` uses the pinned public text archive and removes its temporary downloaded input automatically. Omit --text-only for the full R260. `python -m tools.fetch_public_corpus --kind seed --output <existing-working-directory>` fetches the exact S182B seed for existing AutoSync. These commands fail closed before releases exist or on hash mismatch. No private fallback. Existing --base remains supported for migration staging only. No permanent local backup required after the public assets are verified.
