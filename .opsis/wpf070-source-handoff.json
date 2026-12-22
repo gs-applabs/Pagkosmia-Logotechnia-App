@@ -2,7 +2,7 @@
   "schema": "pgk-opsis-wpf070-source-handoff-v1",
   "provider": "gs-applabs/Opsis.UI-public",
   "candidateBranch": "candidate/ui-0.7.0",
-  "observedSource": "2f97efb8800a459d5b9b1dc0ac6d40a18eeff178",
+  "observedSource": "71b99b5e4cdab0fd5bd8091f9e75e1795e966418",
   "observedProject": "src/Opsis.UI.Wpf/Opsis.UI.Wpf.csproj",
   "observedVersionProps": "Directory.Build.props",
   "productVersion": "0.7.0",
@@ -10,10 +10,10 @@
   "assemblyName": "Opsis.UI.Wpf",
   "assemblyVersion": "0.6.1.0",
   "targetFramework": "net11.0-windows",
-  "status": "source-observed-binary-not-admitted",
-  "candidateDllSha256": null,
-  "providerRun": null,
-  "providerArtifact": null,
+  "status": "provider-artifact-bytes-verified-current-consumer-ci-pending",
+  "candidateDllSha256": "308dc500b729cbdac19b126d841d52ddedc7925af32b3da2e138eecbd3e91590",
+  "providerRun": 50595698856,
+  "providerArtifact": 17353442069,
   "consumerRun": null,
   "productionPinChanged": false,
   "releaseApproved": false,
@@ -28,10 +28,17 @@
     "publishAllowed": false
   },
   "pending": [
-    "Confirm latest approved provider source and artifact identity before execution",
-    "Verify provider build, artifact hash, manifest and actual DLL identity",
-    "Execute consumer build and native fixture/real corpus acceptance",
-    "Review resource compatibility and approve exact binary before promotion",
+    "Verify current PGK candidate build, runtime loaded DLL, A5 and native fixture visuals",
+    "Retain durable provider delivery before artifact expiration; if unavailable fail closed",
+    "Verify real corpus and physical acceptance, approve exact binary before promotion",
     "Update lock, manifest, production pin, installer and publish checks together only after approval"
-  ]
+  ],
+  "artifactSha256": "7ae206f18f85ebd16451a0cb67d70d0b43c275d1d593698ca53ccc7539415c38",
+  "zipSha256": "bf7736bc50aa46799a22285dcc541f5bdcd53453d3a397cb930126a8b6a558d0",
+  "providerConsumerEvidence": {
+    "source": "59f8384c861acc901e3ce6e15711193cd49f7380",
+    "job": 156120082029,
+    "artifact": 17353812993,
+    "scope": "Historical exact PGK fixture smoke; not current reader HEAD"
+  }
 }

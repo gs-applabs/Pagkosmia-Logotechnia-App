@@ -55,6 +55,11 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_*.py' -v
       - run: node --test tests/editorial-adaptive.test.mjs
   exact-wpf-candidate:
+    name: exact-wpf-candidate-${{ matrix.candidate }}
+    strategy:
+      fail-fast: false
+      matrix:
+        candidate: ['061', '070']
     runs-on: windows-2025
     timeout-minutes: 45
     steps:
@@ -64,7 +69,8 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 11.0.x
-      - name: Fetch and verify exact pinned public candidate
+      - name: Fetch and verify exact pinned public 0.6.1 candidate
+        if: matrix.candidate == '061'
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
@@ -78,8 +84,46 @@ jobs:
           $dll = (Resolve-Path candidate-wpf061/Opsis.UI.Wpf.dll).Path
           if ($manifest.source -ne $lock.source -or [string]$manifest.run -ne [string]$lock.run -or $manifest.version -ne '0.6.1' -or $manifest.targetFramework -ne 'net11.0-windows' -or $manifest.sha256 -ne $lock.dllSha256 -or (Get-FileHash $dll -Algorithm SHA256).Hash -ne $lock.dllSha256) { throw 'Wrong DLL provenance' }
           if ([Reflection.AssemblyName]::GetAssemblyName($dll).Name -ne 'Opsis.UI.Wpf' -or [Reflection.AssemblyName]::GetAssemblyName($dll).Version.ToString() -ne '0.6.1.0') { throw 'Wrong WPF assembly identity' }
-          [IO.File]::AppendAllText($env:GITHUB_ENV, "OPSIS_WPF_DLL=$dll`nOPSIS_WPF_EXPECTED=$($lock.dllSha256)`n", (New-Object Text.UTF8Encoding($false)))
+          [IO.File]::AppendAllText($env:GITHUB_ENV, "OPSIS_WPF_DLL=$dll`nOPSIS_WPF_EXPECTED=$($lock.dllSha256)`nOPSIS_WPF_PRODUCT=0.6.1.0`n", (New-Object Text.UTF8Encoding($false)))
           New-Item -ItemType Directory -Force integration-evidence | Out-Null
+      - name: Fetch and verify exact 0.7.0 provider artifact (CI only)
+        if: matrix.candidate == '070'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $lock = Get-Content .opsis/wpf070-source-handoff.json -Raw | ConvertFrom-Json
+          foreach ($digest in @($lock.artifactSha256,$lock.zipSha256,$lock.candidateDllSha256)) { if ($digest -notmatch '^[a-f0-9]{64}$') { throw 'Invalid immutable 0.7.0 digest' } }
+          if ($lock.provider -ne 'gs-applabs/Opsis.UI-public' -or $lock.observedSource -notmatch '^[a-f0-9]{40}$' -or $lock.releaseApproved -or $lock.productionPinChanged) { throw 'Invalid candidate scope' }
+          $headers = @{ Authorization = "Bearer $env:GH_TOKEN"; Accept = 'application/vnd.github+json'; 'X-GitHub-Api-Version' = '2022-11-28' }
+          $provider = 'https://api.github.com/repos/gs-applabs/Opsis.UI-public/actions'
+          $run = Invoke-RestMethod -Uri "$provider/runs/$($lock.providerRun)" -Headers $headers
+          if ($run.head_sha -ne $lock.observedSource -or $run.conclusion -ne 'success') { throw 'Unverified provider run' }
+          $meta = Invoke-RestMethod -Uri "$provider/artifacts/$($lock.providerArtifact)" -Headers $headers
+          if ($meta.expired -or $meta.name -ne 'Opsis.UI.Wpf-0.7.0-net11-verified-candidate' -or $meta.workflow_run.id -ne $lock.providerRun -or $meta.digest -ne ('sha256:' + $lock.artifactSha256)) { throw 'Provider artifact unavailable or changed' }
+          curl.exe --fail --silent --show-error --location --max-time 120 --max-filesize 2097152 --proto '=https' --proto-redir '=https' -H "Authorization: Bearer $env:GH_TOKEN" -H 'Accept: application/vnd.github+json' "$provider/artifacts/$($lock.providerArtifact)/zip" --output wpf070-artifact.zip
+          if ($LASTEXITCODE -ne 0 -or (Get-FileHash wpf070-artifact.zip -Algorithm SHA256).Hash -ne $lock.artifactSha256) { throw 'Wrong provider artifact bytes' }
+          Expand-Archive wpf070-artifact.zip wpf070-artifact
+          $package = 'wpf070-artifact/Opsis.UI.Wpf-0.7.0-net11.zip'
+          if ((Get-FileHash $package -Algorithm SHA256).Hash -ne $lock.zipSha256) { throw 'Wrong provider package bytes' }
+          Expand-Archive $package candidate-wpf070
+          $manifest = Get-Content candidate-wpf070/manifest.json -Raw | ConvertFrom-Json
+          $dll = (Resolve-Path candidate-wpf070/Opsis.UI.Wpf.dll).Path
+          if ($manifest.source -ne $lock.observedSource -or [string]$manifest.run -ne [string]$lock.providerRun -or $manifest.version -ne '0.7.0' -or $manifest.targetFramework -ne 'net11.0-windows' -or $manifest.sha256 -ne $lock.candidateDllSha256 -or $manifest.status -ne 'verified-candidate' -or (Get-FileHash $dll -Algorithm SHA256).Hash -ne $lock.candidateDllSha256) { throw 'Wrong 0.7.0 provenance' }
+          $identity = [Reflection.AssemblyName]::GetAssemblyName($dll)
+          if ($identity.Name -ne 'Opsis.UI.Wpf' -or $identity.Version.ToString() -ne '0.6.1.0' -or [Diagnostics.FileVersionInfo]::GetVersionInfo($dll).FileVersion -ne '0.7.0.0') { throw 'Wrong candidate binary identity' }
+          $stable = Get-Content .opsis/wpf061-candidate-lock.json -Raw | ConvertFrom-Json
+          $canonical = (Resolve-Path PGK.Desktop.Wpf/libs/Opsis.UI.Wpf.dll).Path
+          if ((Get-FileHash $canonical -Algorithm SHA256).Hash -ne $stable.dllSha256) { throw 'Production pin changed' }
+          # Only this disposable CI checkout is changed. The 0.6.1 reference in Git stays pinned.
+          Copy-Item $dll $canonical -Force
+          "OPSIS_WPF_DLL=$dll" | Add-Content $env:GITHUB_ENV -Encoding utf8
+          "OPSIS_WPF_EXPECTED=$($lock.candidateDllSha256)" | Add-Content $env:GITHUB_ENV -Encoding utf8
+          'OPSIS_WPF_PRODUCT=0.7.0.0' | Add-Content $env:GITHUB_ENV -Encoding utf8
+          New-Item -ItemType Directory -Force integration-evidence | Out-Null
+          Copy-Item candidate-wpf070/manifest.json integration-evidence/provider-manifest.json
+          Copy-Item .opsis/wpf070-source-handoff.json integration-evidence/provider-lock.json
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -98,7 +142,7 @@ jobs:
           $canonical = (Resolve-Path PGK.Desktop.Wpf/libs/Opsis.UI.Wpf.dll).Path
           if ((Get-FileHash $canonical -Algorithm SHA256).Hash -ne $env:OPSIS_WPF_EXPECTED) { throw 'Committed WPF candidate differs' }
           if ((Get-FileHash $canonical -Algorithm SHA256).Hash -ne $env:OPSIS_WPF_EXPECTED) { throw 'Staged candidate differs' }
-          dotnet build 'PGK.Desktop.Wpf/PGK.Desktop.Wpf.csproj' -c Release "-p:OpsisWpfDll=$canonical" -p:OpsisWpfCertification=true "-p:OpsisWpfExpectedSha256=$env:OPSIS_WPF_EXPECTED" -p:TreatWarningsAsErrors=true -m:1 --nologo
+          dotnet build 'PGK.Desktop.Wpf/PGK.Desktop.Wpf.csproj' -c Release "-p:OpsisWpfDll=$canonical" -p:OpsisWpfCertification=true "-p:OpsisWpfExpectedSha256=$env:OPSIS_WPF_EXPECTED" "-p:OpsisWpfCandidateProductVersion=$env:OPSIS_WPF_PRODUCT" -p:TreatWarningsAsErrors=true -m:1 --nologo
           if ($LASTEXITCODE -ne 0) { throw 'Consumer build failed' }
           $dir = (Get-Item 'PGK.Desktop.Wpf/PGK.Desktop.Wpf.csproj').Directory.FullName
           $hash = (Get-FileHash $env:OPSIS_WPF_DLL -Algorithm SHA256).Hash
@@ -111,7 +155,7 @@ jobs:
         run: |
           $exe = Get-ChildItem PGK.Desktop.Wpf/bin/Release -Recurse -Filter PGK.Desktop.Wpf.exe | Select-Object -First 1
           if (!$exe) { throw 'PGK executable missing' }
-          foreach ($gate in '--verify-corpus','--smoke-ui','--smoke-reader','--smoke-toc','--smoke-book-layout') {
+          foreach ($gate in '--verify-corpus','--smoke-ui','--smoke-reader','--smoke-toc','--smoke-a5','--smoke-book-layout') {
             $p = Start-Process $exe.FullName -ArgumentList $gate -PassThru
             $null = $p.Handle
             if (!$p.WaitForExit(300000)) { Stop-Process -Id $p.Id -Force; throw "PGK timeout: $gate" }
@@ -150,6 +194,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: wpf061-unified-acceptance
+          name: wpf${{ matrix.candidate }}-unified-acceptance
           path: integration-evidence/
           if-no-files-found: warn
