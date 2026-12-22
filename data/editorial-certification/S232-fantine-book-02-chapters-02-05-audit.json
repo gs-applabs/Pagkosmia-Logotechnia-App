@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "pass": "S232",
+  "baselineCommit": "ba1b8aadaec201a5669371d4e8c8ba27ff7277fc",
+  "work": "hugo/miserables-1",
+  "book": 2,
+  "chapters": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "scope": "Fantine Book II chapters II–V, IDs 00648–00777 excluding chapter headings. 127 rows read against pinned French, 123 changed.",
+  "package": {
+    "id": "S232-fantine-book-02-chapters-02-05",
+    "path": "data/corpus-sync/patches/S232-fantine-book-02-chapters-02-05.json",
+    "blob": "0eb7d35b84cca55c7b5435a73690c150ab3e2fab",
+    "rows": 123
+  },
+  "rowsReviewed": 127,
+  "rowsChanged": 123,
+  "unchangedRows": 4,
+  "packageSha256": "0a112a4d657c46b35b217e5f569af6692686fd36c1eff0683346bae499202a0b",
+  "greekWordsInReviewedRows": 4737,
+  "sourceWords": 5233,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 50,
+  "replayedRows": 5358,
+  "replayedBooks": 9,
+  "overlap": 0,
+  "overlapDetail": {},
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Fantine Book II chapter VI, ID 00779",
+  "unresolvedLoci": [
+    {
+      "id": "miserables-1-00648",
+      "note": "Biblical references kept as printed by Hugo (e.g. Matt. VI, 20, 25 for duties to creatures); not verified or corrected."
+    },
+    {
+      "id": "miserables-1-00654",
+      "note": "Period dress terms («puce», «jeannette», «pattes», «perruque à l’enfant») need costume-history check."
+    },
+    {
+      "id": "miserables-1-00662",
+      "note": "«homme de sac et de corde» rendered «άνθρωπος της κρεμάλας»."
+    },
+    {
+      "id": "miserables-1-00686",
+      "note": "Administrative register of the passport text rendered in light katharevousa."
+    },
+    {
+      "id": "miserables-1-00704",
+      "note": "«évêque de la Majore» (Marseille cathedral) transliterated Ματζόρ."
+    },
+    {
+      "id": "miserables-1-00752",
+      "note": "French/dialect terms «fruitières» and «grurin» kept in Latin with gloss on first use."
+    },
+    {
+      "id": "miserables-1-00755",
+      "note": "Tottlingen kept as in Hugo (modern Tuttlingen)."
+    }
+  ],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}
