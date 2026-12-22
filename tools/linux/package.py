@@ -20,6 +20,33 @@ Icon=pagkosmia-logotechnia
 Terminal=false
 Categories=Education;Literature;
 """
+LAUNCHER = """#!/bin/sh
+# Use the libraries and fonts shipped inside the package.
+here=$(dirname "$(readlink -f "$0")")
+export LD_LIBRARY_PATH="$here/native/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export FONTCONFIG_FILE="$here/native/fonts.conf"
+exec "$here/pagkosmia-logotechnia" "$@"
+"""
+FONTS_CONF = """<?xml version="1.0"?>
+<!DOCTYPE fontconfig SYSTEM "fonts.dtd">
+<fontconfig>
+ <dir prefix="relative">fonts</dir>
+ <include ignore_missing="yes">/etc/fonts/fonts.conf</include>
+ <cachedir prefix="xdg">fontconfig</cachedir>
+</fontconfig>
+"""
+
+
+def bundle(published: Path, native: Path, target: Path) -> Path:
+    """The program plus its launcher, native libraries, fonts and their licences."""
+    for required in ('lib/libX11.so.6', 'lib/libICE.so.6', 'lib/libfontconfig.so.1', 'fonts/DejaVuSerif.ttf', 'licenses'):
+        if not (native / required).exists():
+            raise SystemExit(f'Incomplete native folder, missing {required}')
+    shutil.copytree(published, target)
+    shutil.copytree(native, target / 'native')
+    (target / 'native' / 'fonts.conf').write_text(FONTS_CONF, encoding='utf-8', newline='\n')
+    (target / 'run.sh').write_text(LAUNCHER, encoding='utf-8', newline='\n')
+    return target
 
 
 def check_payload(published: Path) -> None:
@@ -34,10 +61,10 @@ def stage(published: Path, target: Path) -> None:
     app = target / 'opt' / NAME
     shutil.copytree(published, app)
     for path in app.rglob('*'):
-        path.chmod(0o755 if path.is_dir() or path.name == NAME or path.name == 'createdump' else 0o644)
+        path.chmod(0o755 if path.is_dir() or path.name in (NAME, 'createdump', 'run.sh') else 0o644)
     bin_dir = target / 'usr' / 'bin'
     bin_dir.mkdir(parents=True)
-    (bin_dir / NAME).symlink_to(f'/opt/{NAME}/{NAME}')
+    (bin_dir / NAME).symlink_to(f'/opt/{NAME}/run.sh')
     apps = target / 'usr' / 'share' / 'applications'
     apps.mkdir(parents=True)
     (apps / f'{NAME}.desktop').write_text(DESKTOP, encoding='utf-8')
@@ -57,7 +84,7 @@ def tarball(published: Path, out: Path, version: str) -> Path:
 
     install = ('#!/bin/sh\nset -e\nhere=$(cd "$(dirname "$0")" && pwd)\nprefix=${PREFIX:-$HOME/.local}\n'
                f'mkdir -p "$prefix/opt" "$prefix/bin" "$prefix/share/applications"\nrm -rf "$prefix/opt/{NAME}"\n'
-               f'cp -r "$here/app" "$prefix/opt/{NAME}"\nln -sf "$prefix/opt/{NAME}/{NAME}" "$prefix/bin/{NAME}"\n'
+               f'cp -r "$here/app" "$prefix/opt/{NAME}"\nln -sf "$prefix/opt/{NAME}/run.sh" "$prefix/bin/{NAME}"\n'
                f'sed "s|^Exec=.*|Exec=$prefix/bin/{NAME}|" "$here/{NAME}.desktop" > "$prefix/share/applications/{NAME}.desktop"\n'
                f'echo "Installed in $prefix. Remove with uninstall.sh."\n')
     uninstall = ('#!/bin/sh\nset -e\nprefix=${PREFIX:-$HOME/.local}\n'
@@ -85,7 +112,7 @@ def deb(published: Path, out: Path, version: str) -> Path:
         (control / 'control').write_text(
             f'Package: {NAME}\nVersion: {version.replace("-", "~")}\nArchitecture: amd64\nSection: education\n'
             'Priority: optional\nMaintainer: GS App Labs <noreply@github.com>\n'
-            'Depends: libc6, libstdc++6, libfontconfig1, libx11-6, libice6, libsm6, fonts-dejavu-core | fonts-noto-core\n'
+            'Depends: libc6, libstdc++6, libgcc-s1\n'
             f'Description: {SUMMARY}\n Reads an offline library with original, Greek and English text.\n', encoding='utf-8')
         subprocess.run(['dpkg-deb', '--root-owner-group', '--build', str(tree), str(target)], check=True)
     return target
@@ -101,7 +128,7 @@ def rpm(published: Path, out: Path, version: str) -> Path:
         spec.write_text(
             f'Name: {NAME}\nVersion: {version.replace("-", "~")}\nRelease: 1\nSummary: {SUMMARY}\n'
             'License: MIT\nBuildArch: x86_64\nAutoReqProv: no\n'
-            'Requires: fontconfig\nRequires: libX11.so.6()(64bit)\nRequires: libICE.so.6()(64bit)\nRequires: libSM.so.6()(64bit)\nRequires: libstdc++.so.6()(64bit)\n\n'
+            'Requires: libstdc++.so.6()(64bit)\nRequires: libgcc_s.so.1()(64bit)\n\n'
             f'%global __os_install_post %{{nil}}\n%global debug_package %{{nil}}\n%global _build_id_links none\n\n'
             '%description\nReads an offline library with original, Greek and English text.\n\n'
             f'%install\ncp -a {tree}/. %{{buildroot}}/\n\n'
@@ -117,12 +144,15 @@ def rpm(published: Path, out: Path, version: str) -> Path:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('published', type=Path)
+    parser.add_argument('--native', type=Path, required=True, help='folder made by collect_native.sh')
     parser.add_argument('--out', type=Path, required=True)
     parser.add_argument('--version', required=True)
     args = parser.parse_args()
     published = args.published.resolve()
     check_payload(published)
     args.out.mkdir(parents=True, exist_ok=True)
+    workspace = tempfile.TemporaryDirectory()
+    published = bundle(published, args.native.resolve(), Path(workspace.name) / 'app')
     built = [tarball(published, args.out, args.version)]
     for tool, builder in (('dpkg-deb', deb), ('rpmbuild', rpm)):
         if shutil.which(tool):

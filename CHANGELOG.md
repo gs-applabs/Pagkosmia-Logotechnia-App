@@ -479,3 +479,9 @@ Five icon-and-text buttons had no screen-reader name.
 openSUSE's base system has neither, so the window did not open in the first distribution run.
 
 <!-- R5-CONTINUITY {"id":"PGK-LINUX-09C-X11DEPS-20261222","baseline":"e6387dc4b23f14aa28d2b5bb224c6e7b6a6a56e1","requirements":["CORE-05"],"existing":"09C preview passed Ubuntu, Debian, Fedora and Arch containers; openSUSE failed to load libICE.so.6.","delta":"Declare libICE and libSM in the deb and rpm and install them in the Arch test step.","paths":["tools/linux/package.py",".github/workflows/pgk-linux.yml","CHANGELOG.md"],"preserve":["Application code unchanged","Other distribution steps unchanged"],"design":"Packaging metadata only.","tests":"Verified by the distribution matrix of the pull request.","limitations":"tar.gz users on minimal systems must install libICE and libSM themselves."} -->
+
+## 2026-12-22 — Linux packages carry their dependencies
+
+X11, font and compression libraries and DejaVu fonts ship inside tar.gz, deb and rpm.
+
+<!-- R5-CONTINUITY {"id":"PGK-LINUX-09C-BUNDLE-20261222","baseline":"e4822b6c77b733b341cb5d86c2dbceb01aa6d269","requirements":["CORE-05"],"existing":"Packages declared distribution dependencies; tar.gz relied on whatever the system had.","delta":"collect_native.sh gathers libraries, fonts and licences from ubuntu:22.04; a launcher uses them; only glibc and libstdc++ remain external; CI checks resolution before adding a display.","paths":["tools/linux/collect_native.sh","tools/linux/package.py",".github/workflows/pgk-linux.yml","README.md","CHANGELOG.md"],"preserve":["Application code unchanged","No corpus inside packages"],"design":"Packaging only.","tests":"Verified by the pull request distribution matrix.","limitations":"glibc 2.35 or newer; the corpus is still separate data."} -->

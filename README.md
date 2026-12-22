@@ -48,11 +48,12 @@ python -m pip install -r tools/requirements-build.txt
 
 ```sh
 dotnet publish PGK.Desktop.Linux/PGK.Desktop.Linux.csproj -c Release -r linux-x64 --self-contained -o publish
-python3 tools/linux/package.py publish --out packages --version 1.5.0-alpha.16   # tar.gz, deb, rpm
+docker run --rm -v "$PWD:/work" ubuntu:22.04 sh /work/tools/linux/collect_native.sh /work/native
+python3 tools/linux/package.py publish --native native --out packages --version 1.5.0-alpha.16   # tar.gz, deb, rpm
 pagkosmia-logotechnia --corpus /διαδρομή/Corpus
 ```
 
-Τα πακέτα δεν περιέχουν τη βιβλιοθήκη· διαβάζεται από `/usr/share/pagkosmia-logotechnia/Corpus`, `--corpus` ή `PGK_CORPUS`. Το προφίλ μένει στο `~/.local/share/PagkosmiaLogotechnia-1.5-preview/`. Η υποστήριξη διανομών τεκμηριώνεται μόνο από το workflow «PGK Linux CI».
+Τα πακέτα φέρνουν μέσα τους το .NET, το ICU, τις βιβλιοθήκες X11 και γραμματοσειρών και τις γραμματοσειρές DejaVu· από το σύστημα χρειάζονται μόνο glibc 2.35 ή νεότερη και libstdc++. Δεν περιέχουν τη βιβλιοθήκη· διαβάζεται από `/usr/share/pagkosmia-logotechnia/Corpus`, `--corpus` ή `PGK_CORPUS`. Το προφίλ μένει στο `~/.local/share/PagkosmiaLogotechnia-1.5-preview/`. Η υποστήριξη διανομών τεκμηριώνεται μόνο από το workflow «PGK Linux CI».
 
 ## Τεκμηρίωση
 - [Build](docs/BUILD-EL.md)

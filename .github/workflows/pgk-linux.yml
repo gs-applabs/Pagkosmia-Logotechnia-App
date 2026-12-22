@@ -24,10 +24,12 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y rpm
       - name: Publish self-contained linux-x64 (no library inside)
         run: dotnet publish PGK.Desktop.Linux/PGK.Desktop.Linux.csproj -c Release -r linux-x64 --self-contained -o publish
+      - name: Collect the libraries and fonts that ship inside the packages
+        run: docker run --rm -v "$PWD:/work" ubuntu:22.04 sh /work/tools/linux/collect_native.sh /work/native
       - name: Package tar.gz, deb and rpm
         run: |
           version=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' PGK.Desktop.Linux/PGK.Desktop.Linux.csproj)
-          python tools/linux/package.py publish --out packages --version "$version"
+          python3 tools/linux/package.py publish --native native --out packages --version "$version"
       - name: Synthetic library for the distribution tests (never packaged)
         run: python tests/make_ci_fixture.py --out fixture
       - uses: actions/upload-artifact@v4
@@ -49,15 +51,20 @@ jobs:
       matrix:
         include:
           - image: ubuntu:24.04
-            install: apt-get update && apt-get install -y ./packages/*.deb xvfb xauth
+            install: apt-get update && apt-get install -y ./packages/*.deb
+            display: apt-get install -y xvfb xauth
           - image: debian:13
-            install: apt-get update && apt-get install -y ./packages/*.deb xvfb xauth
+            install: apt-get update && apt-get install -y ./packages/*.deb
+            display: apt-get install -y xvfb xauth
           - image: fedora:latest
-            install: dnf install -y ./packages/*.rpm xorg-x11-server-Xvfb xorg-x11-xauth dejavu-sans-fonts dejavu-serif-fonts
+            install: dnf install -y ./packages/*.rpm
+            display: dnf install -y xorg-x11-server-Xvfb xorg-x11-xauth
           - image: opensuse/tumbleweed:latest
-            install: zypper --non-interactive --no-gpg-checks install ./packages/*.rpm xvfb-run xorg-x11-server-Xvfb xauth dejavu-fonts
+            install: zypper --non-interactive --no-gpg-checks install ./packages/*.rpm
+            display: zypper --non-interactive install xvfb-run xorg-x11-server-Xvfb xauth
           - image: archlinux:latest
-            install: pacman -Syu --noconfirm xorg-server-xvfb xorg-xauth fontconfig libx11 libice libsm ttf-dejavu tar gzip && mkdir unpacked && tar -xzf packages/*.tar.gz -C unpacked && PREFIX=/usr/local sh unpacked/*/install.sh
+            install: pacman -Sy --noconfirm tar gzip && mkdir unpacked && tar -xzf packages/*.tar.gz -C unpacked && PREFIX=/usr/local sh unpacked/*/install.sh
+            display: pacman -Syu --noconfirm xorg-server-xvfb xorg-xauth
     container: ${{ matrix.image }}
     steps:
       - uses: actions/download-artifact@v4
@@ -70,6 +77,15 @@ jobs:
           path: fixture
       - name: Install the package on a clean system
         run: ${{ matrix.install }}
+      - name: Every library resolves from the package and the base system alone
+        run: |
+          app=$(dirname "$(readlink -f "$(command -v pagkosmia-logotechnia)")")
+          for f in "$app"/*.so "$app"/native/lib/*; do
+            missing=$(LD_LIBRARY_PATH="$app/native/lib" ldd "$f" | grep 'not found' | grep -v liblttng-ust || true)
+            if [ -n "$missing" ]; then echo "$f: $missing"; exit 1; fi
+          done
+      - name: Add a virtual display for the capture (test tool only)
+        run: ${{ matrix.display }}
       - name: Smoke and native window capture
         env:
           PGK_CORPUS: ${{ github.workspace }}/fixture
