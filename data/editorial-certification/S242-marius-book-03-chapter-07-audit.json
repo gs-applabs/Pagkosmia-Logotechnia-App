@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "pass": "S242",
+  "baselineCommit": "476bc2aa1613a66e05395b0d660fbce0e5b7e51a",
+  "work": "hugo/miserables-3",
+  "book": 3,
+  "chapters": [
+    7
+  ],
+  "scope": "Marius Book III chapter VII, IDs 00303–00393. 91 rows read against pinned French, 85 changed.",
+  "package": {
+    "id": "S242-marius-book-03-chapter-07",
+    "path": "data/corpus-sync/patches/S242-marius-book-03-chapter-07.json",
+    "blob": "889c9073faccde8e5af15378816814c64b3f233a",
+    "rows": 85
+  },
+  "rowsReviewed": 91,
+  "rowsChanged": 85,
+  "unchangedRows": 6,
+  "packageSha256": "81c2eaeeb7c822ad0626e5bd5807880eb642d7122e626a99a265138a6783bd2d",
+  "greekWordsInReviewedRows": 1592,
+  "sourceWords": 1679,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 60,
+  "replayedRows": 6665,
+  "replayedBooks": 9,
+  "overlap": 1,
+  "overlapDetail": {
+    "S184-hugo-complete-headings": 1
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Marius Book III chapter VIII, ID 00394",
+  "unresolvedLoci": [
+    {
+      "id": "miserables-3-00306",
+      "note": "«Il découche avec récidive» rendered with legal flavour «καθ’ υποτροπήν»."
+    },
+    {
+      "id": "miserables-3-00366",
+      "note": "Family relation words (grand-oncle, petit-neveu) rendered «θείος του παππού», «δισέγγονος ανιψιός»."
+    },
+    {
+      "id": "miserables-3-00371",
+      "note": "Allusion to the bandit Cartouche not glossed."
+    },
+    {
+      "id": "miserables-3-00376",
+      "note": "Transliteration of minor place names not collated."
+    }
+  ],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}
