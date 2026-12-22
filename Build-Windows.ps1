@@ -74,6 +74,72 @@ function Verify-InstalledPayload([string]$published,[string]$installed,[string]$
     Write-Host "PASS exact installed payload: $($files.Count) files / $bytes bytes"
 }
 
+
+# Test the installed-payload contract against controlled bytes, not real user files.
+function Test-InstalledPayloadGuard {
+    $testRoot = Join-Path $stage 'payload-guard-test'
+    $source = Join-Path $testRoot 'source'
+    $target = Join-Path $testRoot 'target'
+    New-Item -ItemType Directory -Path $source,$target -Force | Out-Null
+    $sourceFile = Join-Path $source 'payload.txt'
+    $targetFile = Join-Path $target 'payload.txt'
+    $receipt = Join-Path $testRoot 'receipt.json'
+    [IO.File]::WriteAllText($sourceFile,'test-bytes')
+    Copy-Item -LiteralPath $sourceFile -Destination $targetFile
+    [IO.File]::WriteAllText((Join-Path $target 'unins000.dat'),'fixture metadata')
+    Verify-InstalledPayload $source $target $receipt
+    $proof = Get-Content -LiteralPath $receipt -Raw | ConvertFrom-Json
+    if ($proof.matched -ne 1 -or @($proof.entries).Count -ne 1 -or $proof.entries[0].path -ne 'payload.txt' -or
+        $proof.entries[0].sha256 -ne (Get-FileHash -LiteralPath $sourceFile -Algorithm SHA256).Hash.ToLowerInvariant() -or
+        @($proof.uninstallerFiles).Count -ne 1) { throw 'Incorrect installed payload receipt.' }
+    function Expect-PayloadRejection([string]$reason) {
+        Remove-Item -LiteralPath $receipt -Force -ErrorAction SilentlyContinue
+        $refused = $false
+        try { Verify-InstalledPayload $source $target $receipt }
+        catch {
+            if ($_.Exception.Message -notlike "$reason*") { throw }
+            $refused = $true
+        }
+        if (!$refused -or (Test-Path -LiteralPath $receipt)) { throw "Payload guard failed: $reason" }
+    }
+    [IO.File]::WriteAllText($targetFile,'TEST-BYTES')
+    Expect-PayloadRejection 'Installed payload differs:'
+    Remove-Item -LiteralPath $targetFile
+    Expect-PayloadRejection 'Missing installed payload file:'
+    Copy-Item -LiteralPath $sourceFile -Destination $targetFile
+    $extra = Join-Path $target 'unexpected.exe'
+    [IO.File]::WriteAllText($extra,'fixture')
+    Expect-PayloadRejection 'Unexpected installed file:'
+    Remove-Item -LiteralPath $extra
+    $nested = Join-Path $target 'nested'
+    New-Item -ItemType Directory -Path $nested | Out-Null
+    [IO.File]::WriteAllText((Join-Path $nested 'unins000.dat'),'not root uninstaller')
+    Expect-PayloadRejection 'Unexpected installed file:'
+    Remove-Item -LiteralPath $nested -Recurse -Force
+    Verify-InstalledPayload $source $target $receipt
+    Write-Host 'PASS installed payload contract: positive, tampered, missing, unexpected and nested uninstaller fixtures'
+}
+
+# Direct ISCC invocation must refuse a fixture outside the QA route.
+# Any unintended output stays in the disposable stage and is never published.
+function Test-InstallerRefusal([string]$published,[string]$script,[string]$expected,[string]$label) {
+    $output = Join-Path $stage ("reject-setup-" + $label)
+    New-Item -ItemType Directory -Path $output | Out-Null
+    $stdout = Join-Path $stage ("reject-" + $label + ".out")
+    $stderr = Join-Path $stage ("reject-" + $label + ".err")
+    $p = Start-Process -FilePath $InnoSetup -ArgumentList @(
+        ('"/DPayloadDir=' + $published + '"'), ('"/O' + $output + '"'), ('"' + $script + '"')
+    ) -RedirectStandardOutput $stdout -RedirectStandardError $stderr -PassThru
+    $null = $p.Handle
+    if (!$p.WaitForExit($TimeoutSeconds * 1000)) { Stop-Process -Id $p.Id -Force; throw "Installer refusal test timed out: $label" }
+    $p.WaitForExit()
+    $log = (Get-Content -LiteralPath $stdout,$stderr -Raw -ErrorAction SilentlyContinue) -join "\n"
+    if ($p.ExitCode -eq 0 -or !$log.Contains($expected) -or @(Get-ChildItem -LiteralPath $output -Filter '*.exe' -Recurse).Count -ne 0) {
+        throw "Installer refusal not verified ($label): $log"
+    }
+    Write-Host "PASS direct ISCC refuses $label fixture: $expected"
+}
+
 try {
     $env:PYTHONUTF8 = '1'
     if (!$InnoSetup) {
@@ -83,6 +149,7 @@ try {
     if (!$InnoSetup) { throw 'Inno Setup 6 required (ISCC.exe).' }
 
     New-Item -ItemType Directory -Path $stage, $dist -Force | Out-Null
+    if ($Fixture) { Test-InstalledPayloadGuard }
     foreach ($item in 'tests', 'tools', 'docs') { Copy-Item "$root\$item" $stage -Recurse }
     Copy-Item "$root\data" $stage -Recurse
     if (!$Fixture) {
@@ -123,6 +190,10 @@ try {
     dotnet publish "$stage\PGK.Desktop.Wpf\PGK.Desktop.Wpf.csproj" -c Release -r win-x64 --self-contained true -p:PGKCorpusMaterialized=true -p:PublishSingleFile=false -p:DebugType=None -p:TreatWarningsAsErrors=true -o $publish
     CheckExit 'Publish failed'
     $app = Join-Path $publish 'PGK.Desktop.Wpf.exe'
+    if ($Fixture) {
+        Test-InstallerRefusal $publish "$root\installer\PGK.iss" 'Legacy production installer requires 0.8.0 application and real corpus' 'legacy'
+        Test-InstallerRefusal $publish "$root\installer\PGK-1.5-Preview.iss" 'Real library payload required; CI fixture cannot be packaged as preview' 'preview15'
+    }
     if (!$Fixture) {
         Invoke-Py 'tools\verify_application_corpus.py' (Join-Path $publish 'Corpus')
         if ($TriangleEditorial) { Invoke-Py 'tools\integrate_triangle_editorial.py' (Join-Path $publish 'Corpus') --verify-only }
