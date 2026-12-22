@@ -1,4 +1,7 @@
 import json
+import base64
+import hashlib
+import re
 import pathlib
 import subprocess
 import tempfile
@@ -56,5 +59,69 @@ class AutoSyncV2Tests(unittest.TestCase):
             with patch.object(sync,'read_archive',side_effect=RuntimeError('seed replay reached')):
                 with self.assertRaisesRegex(RuntimeError,'seed replay reached'):
                     sync.run(p/'seed.zip',p,GH())
+
+    def test_patch_cache_reuses_only_exact_bytes(self):
+        data = b'{"patch":"first"}'
+        entry = {'id':'A','path':'data/corpus-sync/patches/A.json','blob':sync.git_sha(data),'rows':1}
+        with tempfile.TemporaryDirectory() as d:
+            root=pathlib.Path(d)
+            class GH:
+                calls=[]
+                def fetch(self,path,commit):
+                    self.calls.append((path,commit)); return data
+            gh=GH()
+            first=sync.PatchCache(root,[entry],gh,'a'*40)
+            self.assertEqual(first.fetch(entry['path']),data)
+            self.assertEqual((first.hits,first.downloads),(0,1))
+            second=sync.PatchCache(root,[entry],gh,'b'*40)
+            self.assertEqual(second.fetch(entry['path']),data)
+            self.assertEqual((second.hits,second.downloads),(1,0))
+            self.assertEqual(gh.calls,[(entry['path'],'a'*40)])
+            cached=second.root/(entry['blob']+'.json')
+            cached.write_bytes(b'wrong')
+            self.assertEqual(second.fetch(entry['path']),data)
+            self.assertEqual(cached.read_bytes(),data)
+            self.assertEqual(gh.calls[-1],(entry['path'],'b'*40))
+
+    def test_cache_rejects_bad_remote_bytes_without_replacing(self):
+        entry={'id':'A','path':'data/corpus-sync/patches/A.json','blob':sync.git_sha(b'good'),'rows':1}
+        with tempfile.TemporaryDirectory() as d:
+            root=pathlib.Path(d)
+            class GH:
+                def fetch(self,*args): return b'bad'
+            cache=sync.PatchCache(root,[entry],GH(),'a'*40)
+            with self.assertRaisesRegex(ValueError,'Package Git blob mismatch'):
+                cache.fetch(entry['path'])
+            self.assertFalse((cache.root/(entry['blob']+'.json')).exists())
+            self.assertEqual(cache.downloads,0)
+
+    def test_cache_rejects_oversize_patch(self):
+        data=b'x'*(sync.MAX_PATCH_BYTES+1)
+        entry={'id':'A','path':'data/corpus-sync/patches/A.json','blob':sync.git_sha(data),'rows':1}
+        with tempfile.TemporaryDirectory() as d:
+            class GH:
+                def fetch(self,*args): return data
+            cache=sync.PatchCache(pathlib.Path(d),[entry],GH(),'a'*40)
+            with self.assertRaisesRegex(ValueError,'Patch size'):
+                cache.fetch(entry['path'])
+            self.assertFalse((cache.root/(entry['blob']+'.json')).exists())
+
+    def test_cache_refuses_symlink(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=pathlib.Path(d); target=root/'real'; target.mkdir()
+            try: (root/'PatchCache').symlink_to(target,target_is_directory=True)
+            except (OSError,NotImplementedError): self.skipTest('Symlinks not available on this runner')
+            with self.assertRaisesRegex(ValueError,'Unsafe cache reparse point'):
+                sync.PatchCache(root,[],None,'a'*40)
+
+    def test_embedded_update_matches_exact_client(self):
+        folder=pathlib.Path(sync.__file__).parent
+        script=(folder/'Update-PGK-AutoSync.ps1').read_text(encoding='utf-8-sig')
+        digest=re.search(r"\$newHash = '([0-9a-f]{64})'",script).group(1)
+        payload=re.search(r"\$payload = @'\n(.*?)\n'@",script,re.S).group(1)
+        actual=base64.b64decode(payload)
+        self.assertEqual(actual,(folder/'pgk_sync.py').read_bytes())
+        self.assertEqual(hashlib.sha256(actual).hexdigest(),digest)
+
 
 if __name__=='__main__': unittest.main()

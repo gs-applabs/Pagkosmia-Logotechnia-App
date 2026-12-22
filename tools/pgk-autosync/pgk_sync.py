@@ -8,6 +8,7 @@ import json
 from pathlib import Path, PurePosixPath
 import re
 import subprocess
+import stat
 import sys
 import tempfile
 import zipfile
@@ -18,6 +19,7 @@ REGISTRY = 'data/corpus-sync/manifest.json'
 BASE_SHA = '1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef'
 BASE_NAME = 'PGK-R376-S182B-review-candidate.zip'
 ZIP_MANIFEST = 'TRANSLATIONS-MANIFEST.json'
+MAX_PATCH_BYTES = 1_000_000
 COUNTS = (128919, 128919, 117)
 HEX40 = re.compile(r'[0-9a-f]{40}\Z')
 HEX64 = re.compile(r'[0-9a-f]{64}\Z')
@@ -205,6 +207,57 @@ class GitHub:
         check(git_sha(raw) == j['sha'], 'Git content hash mismatch: '+path)
         return raw
 
+def reject_cache_link(path):
+    try:
+        info = path.lstat()
+    except FileNotFoundError:
+        return
+    check(not stat.S_ISLNK(info.st_mode) and not (getattr(info, 'st_file_attributes', 0) & 0x400),
+          'Unsafe cache reparse point: ' + str(path))
+
+
+class PatchCache:
+    """Verified immutable patch bytes only; the seed and row replay gates stay unchanged."""
+    def __init__(self, state, entries, gh, commit):
+        self.root = state / 'PatchCache'
+        reject_cache_link(self.root)
+        self.root.mkdir(exist_ok=True)
+        reject_cache_link(self.root)
+        self.entries = {e['path']: e for e in entries}
+        self.gh, self.commit = gh, commit
+        self.hits = self.downloads = 0
+
+    def fetch(self, path):
+        entry = self.entries[path]
+        expected = entry['blob']
+        check(HEX40.fullmatch(expected), 'Invalid cache identity')
+        cached = self.root / (expected + '.json')
+        reject_cache_link(self.root)
+        reject_cache_link(cached)
+        if cached.is_file():
+            with cached.open('rb') as f:
+                data = f.read(MAX_PATCH_BYTES + 1)
+            if 0 < len(data) <= MAX_PATCH_BYTES and git_sha(data) == expected:
+                self.hits += 1
+                return data
+        # A corrupt ordinary cache file never becomes evidence. Fetch the exact
+        # immutable blob from the same frozen commit before replacing it.
+        data = self.gh.fetch(path, self.commit)
+        check(0 < len(data) <= MAX_PATCH_BYTES, 'Patch size exceeds the admitted bound')
+        check(git_sha(data) == expected, 'Package Git blob mismatch: ' + entry['id'])
+        reject_cache_link(self.root)
+        reject_cache_link(cached)
+        with tempfile.NamedTemporaryFile(dir=self.root, delete=False) as t:
+            tmp = Path(t.name)
+            t.write(data)
+        try:
+            tmp.replace(cached)
+        finally:
+            tmp.unlink(missing_ok=True)
+        self.downloads += 1
+        return data
+
+
 def run(seed, state, gh):
     state.mkdir(parents=True,exist_ok=True)
     head = gh.head()
@@ -224,16 +277,17 @@ def run(seed, state, gh):
         check(entries[:len(previous)] == repaired_previous, 'Registry history changed; review required')
         path = Path(old['archive'])
         if entries == previous and path.is_file() and file_sha(path) == old['archiveSha256']:
-            return {'status':'up-to-date','archive':str(path),'packages':len(entries),'commit':head}
+            return {'status':'up-to-date','archive':str(path),'packages':len(entries),'commit':head,'networkPatchDownloads':0,'cacheHits':0}
     raw,m,readme=read_archive(seed,expect_seed=True)
-    changed_rows,changed_books=apply_packages(raw,entries,lambda p:gh.fetch(p,head))
+    cache=PatchCache(state,entries,gh,head)
+    changed_rows,changed_books=apply_packages(raw,entries,cache.fetch)
     if entries:
         fingerprint=sha(dump(entries))[:24]
         dest=state/'Snapshots'/f'PGK-R376-review-{fingerprint}.zip'
         digest=write_snapshot(dest,raw,m,readme,entries)
     else:
         dest=seed; digest=BASE_SHA
-    result={'status':'verified-review-candidate','archive':str(dest.resolve()),'archiveSha256':digest,'packages':entries,'commit':head,'changedRows':changed_rows,'changedBooks':changed_books,'coverage':{'source':COUNTS[0],'aligned':COUNTS[1],'books':COUNTS[2]},'editorialCertification':False,'productionIntegrated':False,'checkedUtc':datetime.now(timezone.utc).isoformat()}
+    result={'status':'verified-review-candidate','archive':str(dest.resolve()),'archiveSha256':digest,'packages':entries,'commit':head,'changedRows':changed_rows,'changedBooks':changed_books,'networkPatchDownloads':cache.downloads,'cacheHits':cache.hits,'coverage':{'source':COUNTS[0],'aligned':COUNTS[1],'books':COUNTS[2]},'editorialCertification':False,'productionIntegrated':False,'checkedUtc':datetime.now(timezone.utc).isoformat()}
     atomic_json(current,result)
     return result
 
