@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "pass": "S592",
+  "baselineCommit": "aacd6f0bd5677813f2980f379177e8eed106a198",
+  "work": "hugo/miserables-5",
+  "book": 9,
+  "chapters": [
+    5,
+    6
+  ],
+  "scope": "Les Misérables V Book IX chapters V–VI (end of the novel), IDs 02542–02554. 13 rows read against pinned French, 12 changed.",
+  "package": {
+    "id": "S592-miserables5-book-09-ch05-ch06-end",
+    "path": "data/corpus-sync/patches/S592-miserables5-book-09-ch05-ch06-end.json",
+    "blob": "a8333eb457fcca0a8665070e0c7a7ca4fbb04671",
+    "rows": 12
+  },
+  "rowsReviewed": 13,
+  "rowsChanged": 12,
+  "unchangedRows": 1,
+  "packageSha256": "30aec5343dbd95c2471aa3289c201aa9264c6aaaa21ac67ee12b4918d54d7a39",
+  "greekWordsInReviewedRows": 1105,
+  "sourceWords": 1217,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 369,
+  "replayedRows": 14421,
+  "replayedBooks": 9,
+  "overlap": 1,
+  "overlapDetail": {
+    "S238-miserables-hero-name": 1
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "next work in the plan",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}
