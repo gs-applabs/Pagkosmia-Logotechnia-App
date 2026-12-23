@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "pass": "S676",
+  "baselineCommit": "5390c25319c1c267f9b939a173f4e74915003d60",
+  "work": "hugo/bug-jargal",
+  "scope": "Collation corrections for hugo/bug-jargal rows 1-498. 23 rows read against pinned French, 23 changed.",
+  "package": {
+    "id": "S676-secondpass-bug-01",
+    "path": "data/corpus-sync/patches/S676-secondpass-bug-01.json",
+    "blob": "cd711a1bae662a0cea71f283e623bff8a9335b83",
+    "rows": 23
+  },
+  "rowsReviewed": 23,
+  "rowsChanged": 23,
+  "unchangedRows": 0,
+  "packageSha256": "ed07b354a66f29e024aae5722dd894eeb757e08f1237b777a1126c83b4171e99",
+  "greekWordsInReviewedRows": 2663,
+  "sourceWords": 2689,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 452,
+  "replayedRows": 28568,
+  "replayedBooks": 12,
+  "overlap": 20,
+  "overlapDetail": {
+    "S672-bugjargal-01": 15,
+    "S673-bugjargal-02": 5
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Bug-Jargal from row 499",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}
