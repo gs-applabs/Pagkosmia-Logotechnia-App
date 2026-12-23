@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S664-secondpass-nd-c-02",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-23",
+  "method": "The existing Greek of each listed row was displayed next to the pinned French of the S182B seed text and collated (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Small defects were corrected in a replayed package before hashing; largely rewritten rows are excluded.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is an AI model of the family that may have produced the earlier translation, so it can share its blind spots",
+    "Rows with a small correction were not displayed again after the correction",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/notre-dame.json",
+  "baseCommit": "9498a250ffa5054e92a40bbe8e4eda19e8399436",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 440,
+  "collatedRows": 60,
+  "certifiedRows": 60,
+  "certifiedRanges": [
+    [
+      "notre-dame-03867",
+      "notre-dame-03878"
+    ],
+    [
+      "notre-dame-03881",
+      "notre-dame-03886"
+    ],
+    [
+      "notre-dame-03888",
+      "notre-dame-03889"
+    ],
+    [
+      "notre-dame-03893",
+      "notre-dame-03907"
+    ],
+    [
+      "notre-dame-03909",
+      "notre-dame-03914"
+    ],
+    [
+      "notre-dame-03916",
+      "notre-dame-03916"
+    ],
+    [
+      "notre-dame-03918",
+      "notre-dame-03920"
+    ],
+    [
+      "notre-dame-03922",
+      "notre-dame-03922"
+    ],
+    [
+      "notre-dame-03924",
+      "notre-dame-03925"
+    ],
+    [
+      "notre-dame-03927",
+      "notre-dame-03929"
+    ],
+    [
+      "notre-dame-03931",
+      "notre-dame-03932"
+    ],
+    [
+      "notre-dame-03934",
+      "notre-dame-03939"
+    ],
+    [
+      "notre-dame-03941",
+      "notre-dame-03941"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "notre-dame-03867": "1fb1938c31aa5b0057f2e3a9187eb826d27c4b0156718e54facc5b35009b23da",
+    "notre-dame-03868": "d824f098141d0047ebd0d0d2c542ccf0a43f75002fa1244c7ed458e155d55825",
+    "notre-dame-03869": "51392db85e7cb5e485f92a9cc675ba286eabc7b0e918ab7057352446a751045a",
+    "notre-dame-03870": "aae30ae5ae6d7f76cd3a4c927cb3b9ad727c9a05d46c654b2c8779dee097bbe7",
+    "notre-dame-03871": "5e074d68fcea8f65a02ba8e47e167884f1118d35966c3e50eeda758040ac7995",
+    "notre-dame-03872": "bb616c52df24d314fda4e61f6d409f3d4e1caed2b19d3b23ffc4e5d80fddbbcd",
+    "notre-dame-03873": "f212ef042ad4e38043ffa43678da7d62032959c09c9c3b2e3f3fcf9996b6740f",
+    "notre-dame-03874": "efe2e1d1df1469c200e6a32ba8dd2b6c8209313dcba0f726f8ffd6022245432f",
+    "notre-dame-03875": "f50249ac9cd990adea58951221b6bbd85d85f686bed1302e154bc83c6f288432",
+    "notre-dame-03876": "087c298c25d79a4dc1f8a116221099bd2a6ac8095d5b01bdea5f239ce15598a2",
+    "notre-dame-03877": "6fb9385380f6142266a7690edd9534353ebd7bffa99e7d8b9ccdaae93fa14e3c",
+    "notre-dame-03878": "9aa1035fc7d7b0323fca1e35cfa4023e1175e815a76352f769d1b7a450483a9a",
+    "notre-dame-03881": "b5e998dd50adc4719f1a4ab743765c130954c2f1297736de39bc30449225fca5",
+    "notre-dame-03882": "8322b1fb96ae05fb18bdf759224117e77dc0b51496c974217e3c0b5af446e1d2",
+    "notre-dame-03883": "5711b0d18c610a707ee0356e445f00a1603ae96e3ea8f0d214a0eb491d7fdc04",
+    "notre-dame-03884": "a8254f6e15989c544a15acc3a3334d39eda3c882245c699c24995786299da4e4",
+    "notre-dame-03885": "169c63cd4e3e0b1b8cd3cd87fe0890ebed53b98306e30cddc1aac21b86fcfc7a",
+    "notre-dame-03886": "d5d0990555e2a880467fe915d1b4bffd05c360944ac5a78162b3df2c5d0b883b",
+    "notre-dame-03888": "a392c6071426b400ee13f2980ea0e22f9cff70ffe6e3819c606613e189c4b86a",
+    "notre-dame-03889": "92db96c96aec90cdeb4e9b49f02b2569de362d840b315823cf264c3e50b36274",
+    "notre-dame-03893": "baa9fdb2170853b9008fd821db76e27ec95cf06485f285a0e73db427a149da3a",
+    "notre-dame-03894": "1e54e000c06bb253979a4fa4d5c52f8817a9f8a7942206e60f95c1056c587127",
+    "notre-dame-03895": "771aecd286a3c5e74e7b4cd538dbd14edff44dff0450f34877966af0218877d2",
+    "notre-dame-03896": "04882d3dee5f70e5794c1edbbbc7d964c94e5698f703dc15094b7727ceb6679e",
+    "notre-dame-03897": "a484110864cb1b21977ed276a8e435450e3ce714e68c0bab23f35c1473f6878e",
+    "notre-dame-03898": "323bd4eb67afce0626d408e510dd8958dc59d5a9eaffe33a2f30bb1f2d3e5555",
+    "notre-dame-03899": "f6619d71e5f4b79e790f505267dbbe310b26da9af57d03398ed6faa6bc1725d0",
+    "notre-dame-03900": "c4ab676bbfa096a4eeea4bf0c0d60a2dd7999d97a1c5a8fbc7eda1ce2fc0a04e",
+    "notre-dame-03901": "f466fa7b1327c270f6b963401f1f4174959c5f26fa96ae122b0509eb0410a0eb",
+    "notre-dame-03902": "73234e06f53bee269d690c1472ef108ea54970f5717b373b9a78af9adc44bb90",
+    "notre-dame-03903": "f548c2929b5b1d7b04189da3d393fec3cf493b0f5cf94ee14e20dc98d8d3ad45",
+    "notre-dame-03904": "da45ac63f4fc6b3087f0c4f3357e809c82f158ecb24c671fcb2c02661b05a63f",
+    "notre-dame-03905": "301bc49f198cb9537245abda68b7edcc8c00a1bed226ca2c0e8539d82e04a757",
+    "notre-dame-03906": "daa269417801396f4769408830d69070518cb89635b20f40d8f2a4c10b3f09a0",
+    "notre-dame-03907": "58291816cf70eeb592badbfa988f57b85dfbb24ec2efcb737267fefd7dc4981a",
+    "notre-dame-03909": "96e96c77d9d8ba6e220a31937667c8f79f5df0afb408347c0475f3cf74f2fc07",
+    "notre-dame-03910": "b2640a98e760ab28f31cdede9e48eca36ca991f904531015b0a25c50130b07a3",
+    "notre-dame-03911": "4b52e86b270f61d1de8a835f88b324506cc0356c618395a966a06451a27ec69e",
+    "notre-dame-03912": "c95d9049f9281d562f98acc4394fa4c1d25840e18fe785c25b1896c0485cc076",
+    "notre-dame-03913": "c4207cb0aff7c25f350161c830adf5c33e897999f7d18aab277c71a122a990e5",
+    "notre-dame-03914": "f1bb06f748e554bc3bb2d1ff0daa37619cc203847a59ddc1bf22fa1a73ff9788",
+    "notre-dame-03916": "e018e70c3b5bf429833698fc564de626c693634d85f33da03d21d66217238a11",
+    "notre-dame-03918": "a8c81a79c8badc50650476329d5030b1486c9589b38e88b4022a309e201059f4",
+    "notre-dame-03919": "d718273e046ae9bb3923fb3c750f962b9dfe37e094d3a6c48263d325efefa73f",
+    "notre-dame-03920": "c66b881cfcd0b88a50d85fd0c82bfda05ffa9d7840898c10010f5cacb24b2264",
+    "notre-dame-03922": "9750174a6b0a14ee7e1de918d3f9dc78106bb9f14bf20f882767aa45a4c8bfe2",
+    "notre-dame-03924": "3b1c8136d5128b68b61046d869bf9a342f79a38cbc9d606bf8b797cd8a32e77b",
+    "notre-dame-03925": "0b94b48701894a726efde1d5bfc486a8579d58fa58057c4f49d806b932ace8f5",
+    "notre-dame-03927": "a29714ec49c2d16ead98dc1a97584680bd32946816a1bda869d08de00048ec0d",
+    "notre-dame-03928": "0cf1e4c0e943bd61f9fdf1e608094f1e26864f21ec86613da44a6d195df9d73f",
+    "notre-dame-03929": "757ea9a4bdb7e52fbb1b2e1615ed7b2ce82544344088741193a50a271dcc5c42",
+    "notre-dame-03931": "c9989769c1ec6aa9815be6c19b2bf4ffeac1ad5b688712fafdab64259b4cf7d8",
+    "notre-dame-03932": "4e7dc95b720988db34bbaf4a8adf2c1dd198a499977a5c05bdb34b33cb0faecd",
+    "notre-dame-03934": "7817d8ce2a4b7101fc1634224d12f24feb0d5ed1de7c8c486f40eb315e58d815",
+    "notre-dame-03935": "a15541847cd578cf7adfef19614a242af92e9d0245f0b30cd5150b94c6c97b48",
+    "notre-dame-03936": "87aadba7f7809a14db51d3f1019b781bc9f86c448ec8c52d2bcbb734ff4dd779",
+    "notre-dame-03937": "523e41b8eca93dbbbf391ec10f706f129e065c34708b70c72b733f85b9f48345",
+    "notre-dame-03938": "51fbc5e4d7a1da19a2dd9e1122c9479c8cd80f2d1ba7aa682fd5901d14662961",
+    "notre-dame-03939": "f01e0d45f80a50c2a7a6e644182764c26c205104fbe3d7ade1c7becd976bed45",
+    "notre-dame-03941": "13a377b3c1e9aa8d12514a0cdb9d1ac440e6e65e05d13c493603c877cc005c65"
+  },
+  "aggregateSha256": "494dc63307ab7538c3913a65380772e9635cf97015e54b3f56e88a41cae17bff",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [
+    {
+      "id": "notre-dame-03867",
+      "note": "corrected on collation",
+      "package": "S664-secondpass-nd-c-02"
+    }
+  ],
+  "openLociNotCertified": []
+}
