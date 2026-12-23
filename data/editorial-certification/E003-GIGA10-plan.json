@@ -13206,18 +13206,18 @@
       "autoSync": {
         "status": "user-reports-installed-data-channel-published",
         "manifest": "data/corpus-sync/manifest.json",
-        "manifestBlob": "503a8086f992a4bf1fd065cf35ae0ced46618e0f",
+        "manifestBlob": "4419b935359b5b9c10a7c168b2ec91dd57c1ea24",
         "protocol": "docs/PGK-CORPUS-AUTOSYNC.md",
         "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
         "seedLibraryId": "libfile_ec84150b6e088191b7f1fe030b0efa9c",
         "libraryFolder": "/GS-App-Labs/PGK/Corpus",
-        "packageRows": 18078,
+        "packageRows": 18087,
         "localTestsPassed": 6,
         "windowsTaskVerified": false,
         "productionIntegrated": false,
         "mandatoryRule": "Every subsequent pass append exact hash-bound data package to registry in same commit; no user manual transfer per session.",
-        "packageCount": 402,
-        "lastPackage": "S626-secondpass-04",
+        "packageCount": 403,
+        "lastPackage": "S627-secondpass-05",
         "lastRegistryRepair": {
           "superseded": "S193-fantine-book-07-chapter-09",
           "replacement": "S193R-fantine-book-07-chapter-09",
@@ -13232,18 +13232,18 @@
           "requiresOneTimeLocalUpdate": true
         },
         "overlapIndex": "data/corpus-sync/overlap-index.json",
-        "overlapIndexBlob": "ae62e06063368fceb445ec420913b1c4f5927b36",
+        "overlapIndexBlob": "457eb1f5d3834b9282d86ae02ad085357912d1cb",
         "reviewBuilder": "tools/pgk-autosync/pgk_build_review.py",
         "reviewBuilderBlob": "f737f38d394a2915ae6745edbdc982d364801c75"
       }
     },
     "latestOfflinePass": {
-      "path": "data/editorial-certification/S626-secondpass-04-audit.json",
-      "blob": "a6646dae524e3fc5b762e2496efd917f5085cfcf",
-      "pass": "S626",
-      "reviewedRows": 21,
-      "changedRows": 21,
-      "greekWordsInReviewedRows": 3861,
+      "path": "data/editorial-certification/S627-secondpass-05-audit.json",
+      "blob": "81bd723600c1d17542c6718aedac8dfc657d23c6",
+      "pass": "S627",
+      "reviewedRows": 9,
+      "changedRows": 9,
+      "greekWordsInReviewedRows": 1588,
       "chapterRangesReviewed": 0,
       "canonicalCredit": 0,
       "productionIntegrated": false
