@@ -1,0 +1,1592 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S677-travailleurs-b-01",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-23",
+  "method": "The existing Greek of each listed row was displayed next to the pinned French of the S182B seed text and collated (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Small defects were corrected in a replayed package before hashing; largely rewritten rows are excluded.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is an AI model of the family that may have produced the earlier translation, so it can share its blind spots",
+    "Rows with a small correction were not displayed again after the correction",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/travailleurs.json",
+  "baseCommit": "ba44b8428a5783912a92be052295c0c156bbe889",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 453,
+  "collatedRows": 389,
+  "certifiedRows": 4,
+  "certifiedRanges": [
+    [
+      "travailleurs-00165",
+      "travailleurs-00165"
+    ],
+    [
+      "travailleurs-00178",
+      "travailleurs-00179"
+    ],
+    [
+      "travailleurs-00465",
+      "travailleurs-00465"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "travailleurs-00165": "7681c55322ef9e0e6647dc264d84069b166e2d085ebf9bc863167c9cc05df72e",
+    "travailleurs-00178": "0ae194d24aca17f9678a8ac85a6a557cd91886959a949f9e12effbc480a8d5a4",
+    "travailleurs-00179": "66e8b8531593fd1684c2b4962495cc164abd5d0f9c6cd0af0a63a815524828fd",
+    "travailleurs-00465": "85b7a24e4ba4d8f60cde67ea5070e45ee1607fa407b2b39f73e9c3d23a2cf6e8"
+  },
+  "aggregateSha256": "f5e3191ff5c0342393239dc55f8cd599294e8913a8339fe40d42209162e55938",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [],
+  "openLociNotCertified": [
+    {
+      "id": "travailleurs-00155",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00156",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00157",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00158",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00159",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00160",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00161",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00163",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00164",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00167",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00168",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00169",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00170",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00171",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00172",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00173",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00174",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00175",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00176",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00177",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00181",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00182",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00183",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00184",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00185",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00186",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00188",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00189",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00190",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00191",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00192",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00193",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00197",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00198",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00200",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00201",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00202",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00203",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00204",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00205",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00206",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00208",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00209",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00210",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00211",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00212",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00213",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00214",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00215",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00216",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00217",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00219",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00220",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00221",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00222",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00223",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00224",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00225",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00226",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00227",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00228",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00229",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00231",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00232",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00233",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00234",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00235",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00236",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00237",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00238",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00239",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00240",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00241",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00242",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00243",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00244",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00245",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00246",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00247",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00248",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00249",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00250",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00251",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00252",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00253",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00254",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00255",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00256",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00257",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00258",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00259",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00260",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00261",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00262",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00263",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00264",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00265",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00266",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00267",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00268",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00269",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00270",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00271",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00272",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00273",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00274",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00275",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00276",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00277",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00278",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00279",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00280",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00281",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00282",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00283",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00284",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00285",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00286",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00287",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00288",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00289",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00290",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00291",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00292",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00293",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00294",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00295",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00296",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00297",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00298",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00299",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00300",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00301",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00302",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00303",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00304",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00305",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00306",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00307",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00308",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00309",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00310",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00311",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00313",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00314",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00315",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00316",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00317",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00318",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00319",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00320",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00321",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00322",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00323",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00324",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00325",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00326",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00327",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00329",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00330",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00331",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00332",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00333",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00334",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00335",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00336",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00337",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00338",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00339",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00340",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00341",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00342",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00343",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00344",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00345",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00346",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00347",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00348",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00349",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00350",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00351",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00352",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00353",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00354",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00355",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00356",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00358",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00359",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00360",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00361",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00362",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00363",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00364",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00366",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00367",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00368",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00369",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00370",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00371",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00372",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00373",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00374",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00375",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00376",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00377",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00380",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00381",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00382",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00383",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00384",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00385",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00386",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00388",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00389",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00390",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00391",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00392",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00393",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00394",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00395",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00397",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00398",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00399",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00401",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00402",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00403",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00404",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00407",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00408",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00409",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00410",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00411",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00412",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00414",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00415",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00416",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00417",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00418",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00419",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00421",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00422",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00423",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00424",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00425",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00426",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00427",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00428",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00429",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00430",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00431",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00432",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00433",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00434",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00435",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00437",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00438",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00439",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00440",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00441",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00443",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00444",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00445",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00446",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00447",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00448",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00449",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00450",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00451",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00453",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00454",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00455",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00456",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00457",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00458",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00459",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00460",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00461",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00463",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00464",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00466",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00467",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00468",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00469",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00470",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00471",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00472",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00473",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00475",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00476",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00477",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00478",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00479",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00480",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00481",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00482",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00483",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00484",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00486",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00487",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00488",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00490",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00491",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00492",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00493",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00494",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00495",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00496",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00497",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00498",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00499",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00501",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00502",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00503",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00504",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00505",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00507",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00508",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00509",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00510",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00511",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00512",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00513",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00514",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00515",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00516",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00517",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00518",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00519",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00520",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00521",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00523",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00524",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00525",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00526",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00527",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00530",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00531",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00532",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00533",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00534",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00535",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00536",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00537",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00538",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00539",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00541",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00542",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00543",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00544",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00545",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00546",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00547",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00548",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00549",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00550",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00551",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00552",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00553",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00554",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00555",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00556",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00557",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00558",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00559",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00560",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00562",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00563",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00564",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00565",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00567",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00568",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00569",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00570",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00571",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00572",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00573",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00574",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00575",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00576",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00577",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00579",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00580",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00581",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00583",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "travailleurs-00584",
+      "note": "retranslated, awaiting second pass"
+    }
+  ]
+}
