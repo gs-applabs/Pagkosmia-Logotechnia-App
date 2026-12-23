@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "pass": "S582",
+  "baselineCommit": "4ca3ff39d9bfbf994d38de5037004c1d610d8b04",
+  "work": "hugo/miserables-5",
+  "book": 9,
+  "chapters": [
+    4
+  ],
+  "scope": "Les Misérables V Book IX chapter IV (part), IDs 02363–02399. 37 rows read against pinned French, 35 changed.",
+  "package": {
+    "id": "S582-miserables5-book-09-ch04-part",
+    "path": "data/corpus-sync/patches/S582-miserables5-book-09-ch04-part.json",
+    "blob": "f6636d561c5c17e6c7327101fdfbab91833a3c61",
+    "rows": 35
+  },
+  "rowsReviewed": 37,
+  "rowsChanged": 35,
+  "unchangedRows": 2,
+  "packageSha256": "03cc8a2854bd7c38886c7906732dc7870bbcd17927877e191b145321b3ae273a",
+  "greekWordsInReviewedRows": 1159,
+  "sourceWords": 1180,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 359,
+  "replayedRows": 14258,
+  "replayedBooks": 9,
+  "overlap": 9,
+  "overlapDetail": {
+    "S238-miserables-hero-name": 9
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "hugo/miserables-5, ID 02400",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}
