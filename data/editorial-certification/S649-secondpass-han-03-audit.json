@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "pass": "S649",
+  "baselineCommit": "474736ffe6ebb5f4d74dcdec9e967d1f4f68c2cd",
+  "work": "hugo/han-islande",
+  "scope": "Collation corrections for hugo/han-islande rows 2073-2794. 27 rows read against pinned French, 27 changed.",
+  "package": {
+    "id": "S649-secondpass-han-03",
+    "path": "data/corpus-sync/patches/S649-secondpass-han-03.json",
+    "blob": "2b3608e6ea52386b482578f9f5bd23497f9d59ec",
+    "rows": 27
+  },
+  "rowsReviewed": 27,
+  "rowsChanged": 27,
+  "unchangedRows": 0,
+  "packageSha256": "b454f9c30348788fb8010cce044d0527b2e4ec7c66cbee7f7e34b1f81429a6b7",
+  "greekWordsInReviewedRows": 2283,
+  "sourceWords": 2264,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 425,
+  "replayedRows": 24721,
+  "replayedBooks": 10,
+  "overlap": 27,
+  "overlapDetail": {
+    "S639-handislande-b-04": 4,
+    "S640-handislande-b-05": 14,
+    "S641-handislande-b-06": 9
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}
