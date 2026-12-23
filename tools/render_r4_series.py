@@ -83,10 +83,31 @@ class Layout:
         d.rectangle((px(x),px(y),px(x+w),px(y+h)),fill=DARK,outline=GOLD,width=max(1,px(.62)))
         margin=px(.8); art=ImageOps.contain(img,(px(w)-2*margin,px(h)-2*margin),Image.Resampling.LANCZOS)
         im.paste(art,(px(x)+(px(w)-art.width)//2,px(y)+(px(h)-art.height)//2))
+    def fixed_line(self,d,text,y,size,minimum,color=INK,bold=False,sans=False):
+        require(bool(text.strip()),'empty title field')
+        while size+1e-8>=minimum:
+            f=ImageFont.truetype("DejaVuSans.ttf",px(size)) if sans else self.font(size,bold)
+            if d.textlength(text,font=f)<=px(346.2162):
+                d.text((W//2,px(y)),text,font=f,fill=color,anchor='mt')
+                return True
+            size-=.25
+        return False
+
     def front(self,work,art,caption):
         im,d=self.common()
-        self.centered(d,work['author'],131,45,346.2,17,13,GOLD)
-        self.centered(d,upper_title(work['title']),181,117,346.2,27,19,INK,True)
+        parts=work.get('frontLayout')
+        if parts:
+            require(parts.get('mainTitle') and parts.get('subtitle') and parts.get('editionLine'),'incomplete series metadata')
+            require(parts['mainTitle']+' — '+parts['subtitle']==work['title'],'series title does not match canonical work')
+            require(self.fixed_line(d,work['author'],144,17,13,GOLD),'author exceeds slot')
+            require(self.fixed_line(d,upper_title(parts['mainTitle']),195,32,22,INK,True),'series main title exceeds slot')
+            subtitle=upper_title(parts['subtitle'])
+            if not self.fixed_line(d,subtitle,241,20,16,INK,True):
+                self.centered(d,subtitle,237,42,346.2162,18,14,INK,True)
+            require(self.fixed_line(d,parts['editionLine'],280,10,9,MUTED,sans=True),'edition line exceeds slot')
+        else:
+            self.centered(d,work['author'],131,45,346.2,17,13,GOLD)
+            self.centered(d,upper_title(work['title']),181,117,346.2,27,19,INK,True)
         self.art(im,d,art,36.8919,303.6486,346.2162,187.2973)
         if caption: self.centered(d,caption,495,25,346.2,8,7,MUTED)
         return im
@@ -138,10 +159,16 @@ def render(plan,review,assets,template,out,regular,bold):
         report={'work':key,'author':w['author'],'front':'pending-source-review','back':'pending-portrait-review','certified':False}
         slug=key.removesuffix('.json').replace('/','--'); require(slug and all(c.isalnum() or c in '-_' for c in slug),'unsafe work ID')
         if key==FANTINE:
-            target=out/(slug+'-front.png');target.write_bytes(raw);report['front']='approved-sample-preserved';report['frontSha256']=sha(raw)
+            target=out/(slug+'-front.png');target.write_bytes(raw);report['front']='approved-sample-preserved';report['frontSha256']=sha(raw);report['visualStyle']='approved-fantine-reference'
         elif 'illustration' in rec:
-            _,art=checked(assets,rec['illustration']); face=layout.front(w,art,rec.get('caption',''))
-            target=out/(slug+'-front.png');face.save(target,dpi=(300,300));report['front']='rendered-review';report['frontSha256']=sha(target.read_bytes())
+            _,art=checked(assets,rec['illustration'])
+            style=rec.get('visualStyle','legacy-illustration-study')
+            require(style in ('legacy-illustration-study','fantine-r4-candidate'),'unknown review style')
+            if style=='fantine-r4-candidate':
+                require(1.6<=art.width/art.height<=2.1,'Fantine R4 landscape illustration required')
+            face=layout.front(w,art,rec.get('caption',''))
+            target=out/(slug+'-front.png');face.save(target,dpi=(300,300));report['front']='rendered-review';report['frontSha256']=sha(target.read_bytes());report['visualStyle']=style
+            report['styleAccepted']=False
         if w['author'] in portraits:
             face=layout.back(w,portraits[w['author']]);target=out/(slug+'-back.png');face.save(target,dpi=(300,300))
             report['back']='rendered-review' if portraits[w['author']] is not None else 'rendered-reviewed-absence';report['backSha256']=sha(target.read_bytes())
