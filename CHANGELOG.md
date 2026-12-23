@@ -3413,3 +3413,99 @@ Public hash-pinned fetch and optional public recovery, ready for reviewed public
 - Correct rows of hugo/quatrevingt rows 1421-1807 against the French. 368 rows read, 368 changed, 10855 tokens in Greek renderings; translated/self-reviewed, not certified. Next: Quatrevingt-treize from row 1808.
 
 <!-- R5-CONTINUITY {"id":"PGK-S621-R5","baseline":"423f528bd634d50cdcbf555012b92c67d900174e","requirements":["PGK-01","R45-LIT-03","Pagkosmia-Logotechnia-App-CORPUS"],"existing":"Registry of 396 packages at 423f528bd634d50cdcbf555012b92c67d900174e; S182B seed SHA-256 1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef","delta":"Correct rows of hugo/quatrevingt rows 1421-1807 against the French. 368 rows, 368 edits, 10855 whitespace tokens in Greek rendering; next: Quatrevingt-treize from row 1808.","paths":["data/corpus-sync/patches/S621-quatrevingt-04.json","data/corpus-sync/manifest.json","data/editorial-certification/S621-quatrevingt-04-audit.json","data/editorial-certification/E003-GIGA10-plan.json","data/corpus-sync/overlap-index.json","CHANGELOG.md"],"preserve":["stable block IDs and French text","all prior AutoSync entries","public main corpus owner","reader/installer/approved artwork unchanged"],"design":"Nonvisual corpus-only candidate; no reader or artwork changes.","tests":"Seed SHA-256 verified; seed plus 397 packages replayed with pgk_sync, 17937 rows; test_autosync_v2 and test_replay_editorial_r376 pass","limitations":"Self-reviewed only; independent edition collation and philological certification pending; canonical credit zero; no production installation; Windows sync and CI for this pass pending."} -->
+
+## AI-CERT-S607-miserables-01 — 2026-12-23 — R5 corpus continuity
+
+- AI certification (Claude; not human or external) of 275 of 275 rows collated against the pinned French; see data/editorial-certification/AI-CERT-S607-miserables-01.json.
+
+<!-- R5-CONTINUITY {"id":"PGK-AI-CERT-S607-miserables-01-R5","baseline":"02e3953665a879aaadafb8cb969ad26c452d3534","requirements":["PGK-01","R45-LIT-03","Pagkosmia-Logotechnia-App-CORPUS"],"existing":"Rows translated and self-reviewed; no certification record.","delta":"AI certification record: 275 of 275 collated rows.","paths":["data/editorial-certification/AI-CERT-S607-miserables-01.json","CHANGELOG.md"],"preserve":["all Greek rows","canonical credit and editorialCertification flags unchanged"],"design":"Nonvisual record only.","tests":"Registry replayed with pgk_sync before hashing.","limitations":"AI certification by the producing model; not human or external; no printed-edition collation."} -->
+
+## AI-CERT-S607-miserables-02-nofix — 2026-12-23 — R5 corpus continuity
+
+- AI certification (Claude; not human or external) of 5 of 5 rows collated against the pinned French; see data/editorial-certification/AI-CERT-S607-miserables-02-nofix.json.
+
+<!-- R5-CONTINUITY {"id":"PGK-AI-CERT-S607-miserables-02-nofix-R5","baseline":"0c8e586b074bdfca3690c96eac0220616cdc9a4d","requirements":["PGK-01","R45-LIT-03","Pagkosmia-Logotechnia-App-CORPUS"],"existing":"Rows translated and self-reviewed; no certification record.","delta":"AI certification record: 5 of 5 collated rows.","paths":["data/editorial-certification/AI-CERT-S607-miserables-02-nofix.json","CHANGELOG.md"],"preserve":["all Greek rows","canonical credit and editorialCertification flags unchanged"],"design":"Nonvisual record only.","tests":"Registry replayed with pgk_sync before hashing.","limitations":"AI certification by the producing model; not human or external; no printed-edition collation."} -->
+
+## AI-CERT-S608-miserables-03 — 2026-12-23 — R5 corpus continuity
+
+- AI certification (Claude; not human or external) of 840 of 840 rows collated against the pinned French; see data/editorial-certification/AI-CERT-S608-miserables-03.json.
+
+<!-- R5-CONTINUITY {"id":"PGK-AI-CERT-S608-miserables-03-R5","baseline":"392b535f33eec9718f45f7fa69202dd89b1084cc","requirements":["PGK-01","R45-LIT-03","Pagkosmia-Logotechnia-App-CORPUS"],"existing":"Rows translated and self-reviewed; no certification record.","delta":"AI certification record: 840 of 840 collated rows.","paths":["data/editorial-certification/AI-CERT-S608-miserables-03.json","CHANGELOG.md"],"preserve":["all Greek rows","canonical credit and editorialCertification flags unchanged"],"design":"Nonvisual record only.","tests":"Registry replayed with pgk_sync before hashing.","limitations":"AI certification by the producing model; not human or external; no printed-edition collation."} -->
+
+## AI-CERT-S609-miserables-04 — 2026-12-23 — R5 corpus continuity
+
+- AI certification (Claude; not human or external) of 856 of 857 rows collated against the pinned French; see data/editorial-certification/AI-CERT-S609-miserables-04.json.
+
+<!-- R5-CONTINUITY {"id":"PGK-AI-CERT-S609-miserables-04-R5","baseline":"7a421a239b92445e656230e7159f897e50268f8b","requirements":["PGK-01","R45-LIT-03","Pagkosmia-Logotechnia-App-CORPUS"],"existing":"Rows translated and self-reviewed; no certification record.","delta":"AI certification record: 856 of 857 collated rows.","paths":["data/editorial-certification/AI-CERT-S609-miserables-04.json","CHANGELOG.md"],"preserve":["all Greek rows","canonical credit and editorialCertification flags unchanged"],"design":"Nonvisual record only.","tests":"Registry replayed with pgk_sync before hashing.","limitations":"AI certification by the producing model; not human or external; no printed-edition collation."} -->
+
+## AI-CERT-S610-miserables-05 — 2026-12-23 — R5 corpus continuity
+
+- AI certification (Claude; not human or external) of 730 of 733 rows collated against the pinned French; see data/editorial-certification/AI-CERT-S610-miserables-05.json.
+
+<!-- R5-CONTINUITY {"id":"PGK-AI-CERT-S610-miserables-05-R5","baseline":"d30d0a36c484425c0cc7eb99476cdd060f65bda0","requirements":["PGK-01","R45-LIT-03","Pagkosmia-Logotechnia-App-CORPUS"],"existing":"Rows translated and self-reviewed; no certification record.","delta":"AI certification record: 730 of 733 collated rows.","paths":["data/editorial-certification/AI-CERT-S610-miserables-05.json","CHANGELOG.md"],"preserve":["all Greek rows","canonical credit and editorialCertification flags unchanged"],"design":"Nonvisual record only.","tests":"Registry replayed with pgk_sync before hashing.","limitations":"AI certification by the producing model; not human or external; no printed-edition collation."} -->
+
+## AI-CERT-S611-miserables-06 — 2026-12-23 — R5 corpus continuity
+
+- AI certification (Claude; not human or external) of 845 of 846 rows collated against the pinned French; see data/editorial-certification/AI-CERT-S611-miserables-06.json.
+
+<!-- R5-CONTINUITY {"id":"PGK-AI-CERT-S611-miserables-06-R5","baseline":"f290684e5dbeb19192f9cbe8279a86692d6f0e8c","requirements":["PGK-01","R45-LIT-03","Pagkosmia-Logotechnia-App-CORPUS"],"existing":"Rows translated and self-reviewed; no certification record.","delta":"AI certification record: 845 of 846 collated rows.","paths":["data/editorial-certification/AI-CERT-S611-miserables-06.json","CHANGELOG.md"],"preserve":["all Greek rows","canonical credit and editorialCertification flags unchanged"],"design":"Nonvisual record only.","tests":"Registry replayed with pgk_sync before hashing.","limitations":"AI certification by the producing model; not human or external; no printed-edition collation."} -->
+
+## AI-CERT-S612-miserables-07 — 2026-12-23 — R5 corpus continuity
+
+- AI certification (Claude; not human or external) of 824 of 824 rows collated against the pinned French; see data/editorial-certification/AI-CERT-S612-miserables-07.json.
+
+<!-- R5-CONTINUITY {"id":"PGK-AI-CERT-S612-miserables-07-R5","baseline":"dcb908f6481580b214db593fd2327dc9c1acad79","requirements":["PGK-01","R45-LIT-03","Pagkosmia-Logotechnia-App-CORPUS"],"existing":"Rows translated and self-reviewed; no certification record.","delta":"AI certification record: 824 of 824 collated rows.","paths":["data/editorial-certification/AI-CERT-S612-miserables-07.json","CHANGELOG.md"],"preserve":["all Greek rows","canonical credit and editorialCertification flags unchanged"],"design":"Nonvisual record only.","tests":"Registry replayed with pgk_sync before hashing.","limitations":"AI certification by the producing model; not human or external; no printed-edition collation."} -->
+
+## AI-CERT-S613-miserables-08 — 2026-12-23 — R5 corpus continuity
+
+- AI certification (Claude; not human or external) of 871 of 871 rows collated against the pinned French; see data/editorial-certification/AI-CERT-S613-miserables-08.json.
+
+<!-- R5-CONTINUITY {"id":"PGK-AI-CERT-S613-miserables-08-R5","baseline":"6dccb42ae052c784da27e41f677be9d2194e7f68","requirements":["PGK-01","R45-LIT-03","Pagkosmia-Logotechnia-App-CORPUS"],"existing":"Rows translated and self-reviewed; no certification record.","delta":"AI certification record: 871 of 871 collated rows.","paths":["data/editorial-certification/AI-CERT-S613-miserables-08.json","CHANGELOG.md"],"preserve":["all Greek rows","canonical credit and editorialCertification flags unchanged"],"design":"Nonvisual record only.","tests":"Registry replayed with pgk_sync before hashing.","limitations":"AI certification by the producing model; not human or external; no printed-edition collation."} -->
+
+## AI-CERT-S614-miserables-09 — 2026-12-23 — R5 corpus continuity
+
+- AI certification (Claude; not human or external) of 286 of 286 rows collated against the pinned French; see data/editorial-certification/AI-CERT-S614-miserables-09.json.
+
+<!-- R5-CONTINUITY {"id":"PGK-AI-CERT-S614-miserables-09-R5","baseline":"41e1a2f979b60e0d493259372ee3de76907479e6","requirements":["PGK-01","R45-LIT-03","Pagkosmia-Logotechnia-App-CORPUS"],"existing":"Rows translated and self-reviewed; no certification record.","delta":"AI certification record: 286 of 286 collated rows.","paths":["data/editorial-certification/AI-CERT-S614-miserables-09.json","CHANGELOG.md"],"preserve":["all Greek rows","canonical credit and editorialCertification flags unchanged"],"design":"Nonvisual record only.","tests":"Registry replayed with pgk_sync before hashing.","limitations":"AI certification by the producing model; not human or external; no printed-edition collation."} -->
+
+## AI-CERT-S615-notredame-01 — 2026-12-23 — R5 corpus continuity
+
+- AI certification (Claude; not human or external) of 91 of 459 rows collated against the pinned French; see data/editorial-certification/AI-CERT-S615-notredame-01.json.
+
+<!-- R5-CONTINUITY {"id":"PGK-AI-CERT-S615-notredame-01-R5","baseline":"3527e1a139d0e34cccfe9060af54f70c711ca279","requirements":["PGK-01","R45-LIT-03","Pagkosmia-Logotechnia-App-CORPUS"],"existing":"Rows translated and self-reviewed; no certification record.","delta":"AI certification record: 91 of 459 collated rows.","paths":["data/editorial-certification/AI-CERT-S615-notredame-01.json","CHANGELOG.md"],"preserve":["all Greek rows","canonical credit and editorialCertification flags unchanged"],"design":"Nonvisual record only.","tests":"Registry replayed with pgk_sync before hashing.","limitations":"AI certification by the producing model; not human or external; no printed-edition collation."} -->
+
+## AI-CERT-S616-notredame-02 — 2026-12-23 — R5 corpus continuity
+
+- AI certification (Claude; not human or external) of 125 of 446 rows collated against the pinned French; see data/editorial-certification/AI-CERT-S616-notredame-02.json.
+
+<!-- R5-CONTINUITY {"id":"PGK-AI-CERT-S616-notredame-02-R5","baseline":"c298c311aad3a534e34695a2075b71fbd370bb1b","requirements":["PGK-01","R45-LIT-03","Pagkosmia-Logotechnia-App-CORPUS"],"existing":"Rows translated and self-reviewed; no certification record.","delta":"AI certification record: 125 of 446 collated rows.","paths":["data/editorial-certification/AI-CERT-S616-notredame-02.json","CHANGELOG.md"],"preserve":["all Greek rows","canonical credit and editorialCertification flags unchanged"],"design":"Nonvisual record only.","tests":"Registry replayed with pgk_sync before hashing.","limitations":"AI certification by the producing model; not human or external; no printed-edition collation."} -->
+
+## AI-CERT-S617-notredame-03 — 2026-12-23 — R5 corpus continuity
+
+- AI certification (Claude; not human or external) of 6 of 85 rows collated against the pinned French; see data/editorial-certification/AI-CERT-S617-notredame-03.json.
+
+<!-- R5-CONTINUITY {"id":"PGK-AI-CERT-S617-notredame-03-R5","baseline":"a2fb6e33cd40536bbe0d607af6e9dfcdf4fc9add","requirements":["PGK-01","R45-LIT-03","Pagkosmia-Logotechnia-App-CORPUS"],"existing":"Rows translated and self-reviewed; no certification record.","delta":"AI certification record: 6 of 85 collated rows.","paths":["data/editorial-certification/AI-CERT-S617-notredame-03.json","CHANGELOG.md"],"preserve":["all Greek rows","canonical credit and editorialCertification flags unchanged"],"design":"Nonvisual record only.","tests":"Registry replayed with pgk_sync before hashing.","limitations":"AI certification by the producing model; not human or external; no printed-edition collation."} -->
+
+## AI-CERT-S618-quatrevingt-01 — 2026-12-23 — R5 corpus continuity
+
+- AI certification (Claude; not human or external) of 184 of 459 rows collated against the pinned French; see data/editorial-certification/AI-CERT-S618-quatrevingt-01.json.
+
+<!-- R5-CONTINUITY {"id":"PGK-AI-CERT-S618-quatrevingt-01-R5","baseline":"047645631ab0d5e14c7c3c0f97a4592fe405496b","requirements":["PGK-01","R45-LIT-03","Pagkosmia-Logotechnia-App-CORPUS"],"existing":"Rows translated and self-reviewed; no certification record.","delta":"AI certification record: 184 of 459 collated rows.","paths":["data/editorial-certification/AI-CERT-S618-quatrevingt-01.json","CHANGELOG.md"],"preserve":["all Greek rows","canonical credit and editorialCertification flags unchanged"],"design":"Nonvisual record only.","tests":"Registry replayed with pgk_sync before hashing.","limitations":"AI certification by the producing model; not human or external; no printed-edition collation."} -->
+
+## AI-CERT-S619-quatrevingt-02 — 2026-12-23 — R5 corpus continuity
+
+- AI certification (Claude; not human or external) of 160 of 452 rows collated against the pinned French; see data/editorial-certification/AI-CERT-S619-quatrevingt-02.json.
+
+<!-- R5-CONTINUITY {"id":"PGK-AI-CERT-S619-quatrevingt-02-R5","baseline":"b789788e5f2eb112fbe61c4ad2ffd45d1d9f5425","requirements":["PGK-01","R45-LIT-03","Pagkosmia-Logotechnia-App-CORPUS"],"existing":"Rows translated and self-reviewed; no certification record.","delta":"AI certification record: 160 of 452 collated rows.","paths":["data/editorial-certification/AI-CERT-S619-quatrevingt-02.json","CHANGELOG.md"],"preserve":["all Greek rows","canonical credit and editorialCertification flags unchanged"],"design":"Nonvisual record only.","tests":"Registry replayed with pgk_sync before hashing.","limitations":"AI certification by the producing model; not human or external; no printed-edition collation."} -->
+
+## AI-CERT-S620-quatrevingt-03 — 2026-12-23 — R5 corpus continuity
+
+- AI certification (Claude; not human or external) of 174 of 477 rows collated against the pinned French; see data/editorial-certification/AI-CERT-S620-quatrevingt-03.json.
+
+<!-- R5-CONTINUITY {"id":"PGK-AI-CERT-S620-quatrevingt-03-R5","baseline":"466fc8107f173740d99dad079f0b6229f6cb24fe","requirements":["PGK-01","R45-LIT-03","Pagkosmia-Logotechnia-App-CORPUS"],"existing":"Rows translated and self-reviewed; no certification record.","delta":"AI certification record: 174 of 477 collated rows.","paths":["data/editorial-certification/AI-CERT-S620-quatrevingt-03.json","CHANGELOG.md"],"preserve":["all Greek rows","canonical credit and editorialCertification flags unchanged"],"design":"Nonvisual record only.","tests":"Registry replayed with pgk_sync before hashing.","limitations":"AI certification by the producing model; not human or external; no printed-edition collation."} -->
+
+## AI-CERT-S621-quatrevingt-04 — 2026-12-23 — R5 corpus continuity
+
+- AI certification (Claude; not human or external) of 123 of 380 rows collated against the pinned French; see data/editorial-certification/AI-CERT-S621-quatrevingt-04.json.
+
+<!-- R5-CONTINUITY {"id":"PGK-AI-CERT-S621-quatrevingt-04-R5","baseline":"30a68aa5acf87137ea7db1c4d86cfdc252de6bcf","requirements":["PGK-01","R45-LIT-03","Pagkosmia-Logotechnia-App-CORPUS"],"existing":"Rows translated and self-reviewed; no certification record.","delta":"AI certification record: 123 of 380 collated rows.","paths":["data/editorial-certification/AI-CERT-S621-quatrevingt-04.json","CHANGELOG.md"],"preserve":["all Greek rows","canonical credit and editorialCertification flags unchanged"],"design":"Nonvisual record only.","tests":"Registry replayed with pgk_sync before hashing.","limitations":"AI certification by the producing model; not human or external; no printed-edition collation."} -->
