@@ -1,0 +1,368 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S652-secondpass-qv-03",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-23",
+  "method": "The existing Greek of each listed row was displayed next to the pinned French of the S182B seed text and collated (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Small defects were corrected in a replayed package before hashing; largely rewritten rows are excluded.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is an AI model of the family that may have produced the earlier translation, so it can share its blind spots",
+    "Rows with a small correction were not displayed again after the correction",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/quatrevingt.json",
+  "baseCommit": "ad727ff502e88ac9b669690db400a6d22f2d4812",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 428,
+  "collatedRows": 124,
+  "certifiedRows": 124,
+  "certifiedRanges": [
+    [
+      "quatrevingt-04127",
+      "quatrevingt-04130"
+    ],
+    [
+      "quatrevingt-04132",
+      "quatrevingt-04133"
+    ],
+    [
+      "quatrevingt-04135",
+      "quatrevingt-04135"
+    ],
+    [
+      "quatrevingt-04137",
+      "quatrevingt-04137"
+    ],
+    [
+      "quatrevingt-04140",
+      "quatrevingt-04142"
+    ],
+    [
+      "quatrevingt-04146",
+      "quatrevingt-04156"
+    ],
+    [
+      "quatrevingt-04158",
+      "quatrevingt-04159"
+    ],
+    [
+      "quatrevingt-04162",
+      "quatrevingt-04169"
+    ],
+    [
+      "quatrevingt-04171",
+      "quatrevingt-04172"
+    ],
+    [
+      "quatrevingt-04174",
+      "quatrevingt-04174"
+    ],
+    [
+      "quatrevingt-04178",
+      "quatrevingt-04178"
+    ],
+    [
+      "quatrevingt-04181",
+      "quatrevingt-04181"
+    ],
+    [
+      "quatrevingt-04183",
+      "quatrevingt-04184"
+    ],
+    [
+      "quatrevingt-04186",
+      "quatrevingt-04186"
+    ],
+    [
+      "quatrevingt-04188",
+      "quatrevingt-04188"
+    ],
+    [
+      "quatrevingt-04191",
+      "quatrevingt-04194"
+    ],
+    [
+      "quatrevingt-04196",
+      "quatrevingt-04197"
+    ],
+    [
+      "quatrevingt-04199",
+      "quatrevingt-04200"
+    ],
+    [
+      "quatrevingt-04205",
+      "quatrevingt-04205"
+    ],
+    [
+      "quatrevingt-04208",
+      "quatrevingt-04209"
+    ],
+    [
+      "quatrevingt-04211",
+      "quatrevingt-04214"
+    ],
+    [
+      "quatrevingt-04216",
+      "quatrevingt-04218"
+    ],
+    [
+      "quatrevingt-04221",
+      "quatrevingt-04221"
+    ],
+    [
+      "quatrevingt-04223",
+      "quatrevingt-04223"
+    ],
+    [
+      "quatrevingt-04225",
+      "quatrevingt-04225"
+    ],
+    [
+      "quatrevingt-04227",
+      "quatrevingt-04229"
+    ],
+    [
+      "quatrevingt-04233",
+      "quatrevingt-04234"
+    ],
+    [
+      "quatrevingt-04236",
+      "quatrevingt-04237"
+    ],
+    [
+      "quatrevingt-04239",
+      "quatrevingt-04240"
+    ],
+    [
+      "quatrevingt-04242",
+      "quatrevingt-04246"
+    ],
+    [
+      "quatrevingt-04248",
+      "quatrevingt-04249"
+    ],
+    [
+      "quatrevingt-04251",
+      "quatrevingt-04254"
+    ],
+    [
+      "quatrevingt-04256",
+      "quatrevingt-04256"
+    ],
+    [
+      "quatrevingt-04258",
+      "quatrevingt-04261"
+    ],
+    [
+      "quatrevingt-04264",
+      "quatrevingt-04267"
+    ],
+    [
+      "quatrevingt-04269",
+      "quatrevingt-04279"
+    ],
+    [
+      "quatrevingt-04281",
+      "quatrevingt-04293"
+    ],
+    [
+      "quatrevingt-04295",
+      "quatrevingt-04296"
+    ],
+    [
+      "quatrevingt-04298",
+      "quatrevingt-04300"
+    ],
+    [
+      "quatrevingt-04302",
+      "quatrevingt-04302"
+    ],
+    [
+      "quatrevingt-04304",
+      "quatrevingt-04304"
+    ],
+    [
+      "quatrevingt-04307",
+      "quatrevingt-04308"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "quatrevingt-04127": "47067af2118217b0dc69017f0ebc256aa416b256c9e2f6f8f4feade86c438e1e",
+    "quatrevingt-04128": "972e37a8d05a7e12e30ef0c23bd6a9e324bf26f5c853a67d5992c530563fb813",
+    "quatrevingt-04129": "81d83855cd3e016a06dc1154b8d7210844f91db80041b1d77330326c93a194e4",
+    "quatrevingt-04130": "43ab3c04067ee7c3c691a057af881faac8188474452d1da34f7b488d29c5ad85",
+    "quatrevingt-04132": "ed836ac98710afdccfeb92acceb390c524786e1990f5de451f220b902faa8c88",
+    "quatrevingt-04133": "abdf08e231b20c36e2f1d3c15b9d1963d2d19f04ead5d2e2168f075f62930f22",
+    "quatrevingt-04135": "331bd569d5d93002caec73ca6187caf1cbaac72eca61e8183b88d4d2dd0ff615",
+    "quatrevingt-04137": "9e4ea9798cd8c3a49dfe42252fabbcff4bdfe56e9b09ec603a0755b167812ac5",
+    "quatrevingt-04140": "4732541af2b33d6ee89e06c79c882b616ed430ffbfac58f1730343e1d6bcf50e",
+    "quatrevingt-04141": "c6287e98eb2612385415f7264a01cfc1fbbd01723019f1bf6e88593fbd12a469",
+    "quatrevingt-04142": "4bef68f9ed9b92bf49a3faad0fb7ea8143bfc2eb147e101f32dcea1cd33f7a48",
+    "quatrevingt-04146": "11f8868d8ec519830d77302103368a6dc34418c720e6946ff22493a5c9db6cb7",
+    "quatrevingt-04147": "6d69680e357fed69ad0ef0e4ebe522220c3a754f3028a45bfac0eb37782de2cc",
+    "quatrevingt-04148": "ae5177c372063cf31796c6232bbdcac74832d966809ed06219515c637267959d",
+    "quatrevingt-04149": "0d672e47100adb8c366ff424c83d3d666629ef6ff0be2000b689ecb3890e21da",
+    "quatrevingt-04150": "14e6438653fb7ee959a4158bbc6a60f64334a6c7069402419d22c5680ea96545",
+    "quatrevingt-04151": "d6c1382f6d1c808e29d7f29677bb9a20a74b4675605bd231e5393d6f1989b51a",
+    "quatrevingt-04152": "d5d9dc720004441c17da6c3c5b78994debd00eae937bbaa607ab72ed99806318",
+    "quatrevingt-04153": "73ea0001b958f00fe8f57fd07b298c526c6d9220ccdf2cdbf8205ef08a447df4",
+    "quatrevingt-04154": "f172456a930678a8ac43415916771690c4aa1502ce4473d01e48493dde69ff84",
+    "quatrevingt-04155": "f7f6c0e19e9c19fce9b12ef4fb8c8e3ecc14695178f258b193f4ad97df2cc96e",
+    "quatrevingt-04156": "ec5c98391e0789090fae93e92a28e881e633fb675ed936c5cba3d20bd0216e13",
+    "quatrevingt-04158": "ca821e0c88af5741aa5b4844640babd007ed78659d2530e4d76108f3cc86c5a9",
+    "quatrevingt-04159": "f6b5252109da86faecd4e3a9c4ba36b8799dde3a06bfe544e264320294d091c4",
+    "quatrevingt-04162": "aab20cd773d4d936ee74578919137847a440a5d132178fc3880a06d5266632c9",
+    "quatrevingt-04163": "460782c5b17059b12e641b484e86c0b949ae445e50973fc5eded1cbddc445bb0",
+    "quatrevingt-04164": "9a2c9824a6e6b2ea06200b74813f606530aba2d631133a3ca45619c3abfcc7a7",
+    "quatrevingt-04165": "c980437fef53b8e25ff9004e2f01b0216617a5151fa7845f66032cc1a89202fc",
+    "quatrevingt-04166": "01e9d55bb6f328766a0fbe567530f5e5d1e5c0bcd49491590b08022c43c2568f",
+    "quatrevingt-04167": "f7f6c0e19e9c19fce9b12ef4fb8c8e3ecc14695178f258b193f4ad97df2cc96e",
+    "quatrevingt-04168": "bae8b6f6e5444ec448e6c967d6caa988c09eb32c100256b67196973f181ba8be",
+    "quatrevingt-04169": "3d46f63467aee9e224002969e45c65737946a54ae0e9c2d5e9dbb4539894fec9",
+    "quatrevingt-04171": "ccc6e265c70a5c2cbcd56b62231156ffdf80ac421a8e8363a3ae9afb04848d5f",
+    "quatrevingt-04172": "2414bfc4059c9948ee4b6893b5e641aa65a7230e57e2a49e93f9537564fdd4d0",
+    "quatrevingt-04174": "3b621698b610ee0af8999570ba72c5340c5903e170cbde6e4bd9fca5328f19e1",
+    "quatrevingt-04178": "e1ae87aabe84a51c5d8f76cd9f1ee15a9a94cd30b88fed320437e48061ca4f2a",
+    "quatrevingt-04181": "e9a78d41da3fd5e40848587c04493f9d84e1e4d9a697047e7fc2230017a12518",
+    "quatrevingt-04183": "17dc05bd7af7fed6efd12deb8b21745d848d869793865ebadd94e8f9a497cae5",
+    "quatrevingt-04184": "22c879cbc6a2f5d248475954f769e4499bffce60eb93508fea230450c4e048ec",
+    "quatrevingt-04186": "aaa2c425442ea25ca228935fffcee24c3507b936ca805b0ba9d88d22818b7094",
+    "quatrevingt-04188": "7a54111d4354f7003c05205de593eb0e462494fcdc56e8883f242a896a23416d",
+    "quatrevingt-04191": "28c57e44a74ef3d912f5a06cf65a6468bc22efaedf39fed380b0d024fab5bb90",
+    "quatrevingt-04192": "e87038feef093fe5c28c59c7607fe3e45530205fd8c52b635b64a801f7c3365a",
+    "quatrevingt-04193": "4305b7a7c9f8fd77998a280a9fe4b3fcc3102577d43149f6c523d8047ead02d4",
+    "quatrevingt-04194": "13650b932a0e296f24bc13014873437014e7f85fb6625bee820cfd69f8f06f15",
+    "quatrevingt-04196": "198b622298273bd20842d44ad4db8e571f292b6b5e868bcbcdd0ae35da1b872b",
+    "quatrevingt-04197": "da699e7bf0f506b4ead4dc88b693c6dbf79f66c748b923814c200619b17ea675",
+    "quatrevingt-04199": "ecf97718e915e8a2e8c0e29e7cfdeb376558274afe247a6d5efb00a4add6743e",
+    "quatrevingt-04200": "b299a29ed07ad8c328cf880bf8c25a2603b4dbd5b44735aa1782b780453979ba",
+    "quatrevingt-04205": "3e28b6cbdf449185164938608c88c6d1441d61d97aafbd0ae03b15221f9486c1",
+    "quatrevingt-04208": "302ce28bca35a542484be2333433d3708968c588a2e0e8bb8b032ec52b4dacc0",
+    "quatrevingt-04209": "4be3e4dba86bb93ddf34963e68d0c402cc4925cd04a5021c6500d4cfd682a214",
+    "quatrevingt-04211": "472a205d9d709779885a97aab82843620fb5ec0ad0e1bb9c3eaa5885ac7469d4",
+    "quatrevingt-04212": "7cf265fd3c3b1b2c874d0f4fd0e7136028024faee5f348aa931890328b0ba018",
+    "quatrevingt-04213": "f16d7bd175abad88c85c066b714eba8f98d5d766c8954b0fbaa25c81d02299fc",
+    "quatrevingt-04214": "7ce299edf509421bc28e209be00186271c66e54d43909eb44f5eaeba592b5f52",
+    "quatrevingt-04216": "7f7500c00435516c7f0f3c6fcc269615e142e0484bbdc009a7b273eeabd534c6",
+    "quatrevingt-04217": "889665e28ffa0b9020605b2e5dfb94ee70c8643f8d309e2d5c35a5a85a54bb8a",
+    "quatrevingt-04218": "ace42babbdbf2f48fd35ad5735884a7ad8f98599f1b00ff418e4bbbdc2b01f79",
+    "quatrevingt-04221": "7b697c8f5064716eb8666e3b8a467e6f3a48203eadd2486a8e20ff571d546d3d",
+    "quatrevingt-04223": "d52739df185e140e07300594aabc1ca61b9860800f10543b88fa4b2d98b96cac",
+    "quatrevingt-04225": "8b06368d8391b6bf5a6c98129470f4453c00fc0aa7b05a1dd23f201208bd2537",
+    "quatrevingt-04227": "4bc92755f448060db21db102b1d2d49c424e988f6a30f94fec092e10c0497a1d",
+    "quatrevingt-04228": "e33717edd433ae4ab7290bfa8d2254a846e6b6287fe2691d4c17e00639cec410",
+    "quatrevingt-04229": "9a2c9824a6e6b2ea06200b74813f606530aba2d631133a3ca45619c3abfcc7a7",
+    "quatrevingt-04233": "777b00c7a74a871939bf901d6ea02547b940191e7a61f2870d9e2d9bd7db9c02",
+    "quatrevingt-04234": "7403e8340a9084c288e134afdd63caedd7b35a8428605a1ef5a02dcb9bc9992e",
+    "quatrevingt-04236": "f0073b5874d8661f312aeee256c9266e1e738e9335aab88c2df154129e65b3a7",
+    "quatrevingt-04237": "6aab4ad8c713be0ded63c07a9ba3eda94ff196efc046222ab40c20bb397a6485",
+    "quatrevingt-04239": "b11ae2b2fc37ba35da55587a40c4a5023004582834a711206341fbc4a4260444",
+    "quatrevingt-04240": "4373b89d980d48b4f3639bb67e94af712a23c50ea00929b572c3bfca35871318",
+    "quatrevingt-04242": "1e6534e23ac8d353b8bd02f60365f89cc3748ea5092d0c924d8627e89d26f002",
+    "quatrevingt-04243": "d2a3984c4a278c0cc9c949def63bdc0a6d456e9db09b4ea3487d73b58fe16fd3",
+    "quatrevingt-04244": "fe39d432698cb006b697cc5be0d7401f6b1af2e3227660d58259c4159f97b712",
+    "quatrevingt-04245": "d49a9e148c670c21239794cd2100d5f70d47042d2439e00978985371dfea9577",
+    "quatrevingt-04246": "2eb2160e45949502f89e431e1b7e00a7c9aeb2ba61b50bd36be2887110c4ff65",
+    "quatrevingt-04248": "79b4dbb5ad60b85205322490f6655cf6ec913d2018894e019bbcbe922e74469d",
+    "quatrevingt-04249": "d79ee25f2e12da1dc50079f52c7113517b80ad94157c162ff0ca9c46228c759d",
+    "quatrevingt-04251": "439460603eadee3a69eb3e5e76dc87b13117346b76d9c25df882b922ac1c472d",
+    "quatrevingt-04252": "c7bc1fc3effc1390a042ea24df502f235871b99e731a1de14bd6069539ab5c30",
+    "quatrevingt-04253": "008885748475dde53340fc734823d967c6c48570fc9ce0eae52992b745cc310f",
+    "quatrevingt-04254": "66a84f067beee24f44d4638827108e72737546dc58e9a514c39868bbce3e285f",
+    "quatrevingt-04256": "541d97dbc4f4931265ce7f07086f5a7ef110a8da45403e61f843e5c802b9282f",
+    "quatrevingt-04258": "2a010589a8255399ba12c0739de77a24e0f4d3aa2338c1ee88b8c5c2360d1665",
+    "quatrevingt-04259": "5e8bb6adaf4b68f654b7ddd247c3ea94a9964a20cb138732d20fb0b8eab31d4d",
+    "quatrevingt-04260": "1b93728d7651ac0fb3a67418c79a634fb055a92658ebdaf429ff5e412a852096",
+    "quatrevingt-04261": "7654570c70909e2cf34186c9390fdd7b22842bb6971d82fa97349ec936b8c33b",
+    "quatrevingt-04264": "7c40d9fb16f7bfb176142175b43e704dab43d28f215965fb2837e11b8037248c",
+    "quatrevingt-04265": "9879afd44427b32b7ba1f473620ddef34331d5be6334dbe77f37b8f89484569c",
+    "quatrevingt-04266": "1734dcfae8b8f23238d9b400adceb01d79682dad2ee35c891608073e778dc45f",
+    "quatrevingt-04267": "1578279e0f1201b211b722099205486bbc2b317e64ef4faf5e6448647c0db330",
+    "quatrevingt-04269": "f88b5e587d8bca51caa4385f35b785271b205b3c5a3ba123c53a5f1f16c31666",
+    "quatrevingt-04270": "fda4af82a1b8480e73e812a4338a57de5c530fe5bd4f4d03d9f8c05303ae968e",
+    "quatrevingt-04271": "1a439e7dbee5f41e852bc2dbc265fed528de5332f62ebaf2b8fc2b7e0dfcd31e",
+    "quatrevingt-04272": "3683c83644c3a056bba96b7f757da3960318cb51c4be8a4e6e954de62f072dbd",
+    "quatrevingt-04273": "c36623454dfc7bedc3c10d9269c609696a047436359794161494faec4a7b9583",
+    "quatrevingt-04274": "24ff6e22af300b86084c3046798fa3555e91eadb1d3c56f796af971d0d53797b",
+    "quatrevingt-04275": "9d3b61cc715c541d29aea0a66ae210e252985289b2ab329f6e4c4daebb10f326",
+    "quatrevingt-04276": "c476a7b7df5ac39e790226a1d62b036c262f438d61698522bb4a1b539199202a",
+    "quatrevingt-04277": "9b2d53e988aa9bb6c326ec4c724f5a8c14719c83de642b82e1e13e21fa9dc98c",
+    "quatrevingt-04278": "477897062bc08dfbe0cb26758804872ec4bf14edb1d78aa2090e3491f5f20462",
+    "quatrevingt-04279": "0a137535b63d8439c4c94f40230419f341288b2304921ee69aeb40a71ac23fc8",
+    "quatrevingt-04281": "a540022c390a095b172231648cc429358b091351869743c22ff8b736daa5f34d",
+    "quatrevingt-04282": "4bd818b6ab2d46fcb2e81ef856bb95248ce5d2d1db80da3271afebc819ebb724",
+    "quatrevingt-04283": "e96f015859885df15af2fc904ab497a7f11449d8d6ce27953fe0c2ea9a692513",
+    "quatrevingt-04284": "a3ba29ffe766697d4e1a41ca2a16f8585e21906817d96c04b1697fd720aeb4d2",
+    "quatrevingt-04285": "94fa46117e97ce53d6b0fc8cdbe0ae91dc82845161b485634fe59e1fa2d642ab",
+    "quatrevingt-04286": "5472ecdf0f095ed9bf4e4b3301b23713d1f61d291dbcf2f8a74d9241745b682c",
+    "quatrevingt-04287": "e25b67d1a46407b54e639ee38ceb808e7ede9fb98fa7bed224428d494705daf2",
+    "quatrevingt-04288": "27c35bf66a023b36abece07a8d02fec9ecbfd28670e58e4d6beee71ab1a7853b",
+    "quatrevingt-04289": "8612486d0c9ca13f5cb310951fe6bd23e47e61b4c38d96089a5f383ca9eecbd6",
+    "quatrevingt-04290": "af9932733993f89011109b953462c862c13703d1601a63172e4a880c981467f3",
+    "quatrevingt-04291": "ff72e9b314160da20934dbf66db2ce8eaa5b20dd44ae6cfd2a0c86d0521a766d",
+    "quatrevingt-04292": "c72e4f9c61ae502c8b0ec93c73a3b7059dac37acbf78ec8d037745fed7f919a5",
+    "quatrevingt-04293": "c16b1ace807462add9abd60e2844e0d02b72178b26bf62bac0ca1118911a69b5",
+    "quatrevingt-04295": "782496a163d1d200a7919c3b6079f560593a803582165a6aed8591b8e1fa561f",
+    "quatrevingt-04296": "ff008ac95b15960dfb8bcb447f21e651a4d0372ccc08aab53554388ec00f14c1",
+    "quatrevingt-04298": "23562d3817ec990c0c3015a8750b0536be4ccf5ad0c02d6b9652677298bc97d2",
+    "quatrevingt-04299": "601b575156671865d662427014b63319a62271396bfc140da00ec6d2d5de4a29",
+    "quatrevingt-04300": "8d274bbe90eaaf85e0f58ec6651140843e3303961de8cc5f47ce3ea64c14e5e9",
+    "quatrevingt-04302": "3f4a2c992362369c9c2adea7c4cb00de1d563c3c19a6c518c8d5cf77d6ab4967",
+    "quatrevingt-04304": "5570a4d19f00ce812643e9ee9baf99778a655a2430e671e51e28ca6aa0958c1d",
+    "quatrevingt-04307": "dc049d652c98c35fe57d192bb164cd46e51974ccd8b37be25b183b5f8febbe9a",
+    "quatrevingt-04308": "6711bffe1e288b63dd75c4d41f76478ed4f629c3f69850146e27a11874353886"
+  },
+  "aggregateSha256": "851c2ac26b2dbead29f623ee94beb4e82b26eacd8d6c9896742eabee2cefba0c",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [
+    {
+      "id": "quatrevingt-04141",
+      "note": "corrected on collation",
+      "package": "S652-secondpass-qv-03"
+    },
+    {
+      "id": "quatrevingt-04168",
+      "note": "corrected on collation",
+      "package": "S652-secondpass-qv-03"
+    },
+    {
+      "id": "quatrevingt-04239",
+      "note": "corrected on collation",
+      "package": "S652-secondpass-qv-03"
+    },
+    {
+      "id": "quatrevingt-04252",
+      "note": "corrected on collation",
+      "package": "S652-secondpass-qv-03"
+    },
+    {
+      "id": "quatrevingt-04254",
+      "note": "corrected on collation",
+      "package": "S652-secondpass-qv-03"
+    },
+    {
+      "id": "quatrevingt-04265",
+      "note": "corrected on collation",
+      "package": "S652-secondpass-qv-03"
+    },
+    {
+      "id": "quatrevingt-04289",
+      "note": "corrected on collation",
+      "package": "S652-secondpass-qv-03"
+    },
+    {
+      "id": "quatrevingt-04307",
+      "note": "corrected on collation",
+      "package": "S652-secondpass-qv-03"
+    }
+  ],
+  "openLociNotCertified": []
+}
