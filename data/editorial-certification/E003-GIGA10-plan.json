@@ -13148,14 +13148,23 @@
               "chapters": 2,
               "rows": 13,
               "qualification": "Les Misérables V Book IX chapters V–VI (end of the novel), IDs 02542–02554. Self-reviewed translation; no external certification."
+            },
+            {
+              "path": "data/editorial-certification/S594-han-islande-prefaces-1833-1823-audit.json",
+              "blob": "f2f29f402fa1d6067b246f423ab313a0face1e64",
+              "work": "hugo/han-islande.json",
+              "book": 0,
+              "chapters": 0,
+              "rows": 17,
+              "qualification": "Han d’Islande prefaces (1833, 1823), IDs 00001–00017. Self-reviewed translation; no external certification."
             }
           ],
           "chapters": 509,
-          "rows": 13491,
-          "changed": 12875,
-          "greekWordsInReviewedRows": 513792,
+          "rows": 13508,
+          "changed": 12889,
+          "greekWordsInReviewedRows": 515045,
           "qualification": "Stored chapter scope only; historical external witness claims provisional, no final certification.",
-          "next": "next work in the plan"
+          "next": "hugo/han-islande, ID 00018"
         }
       },
       "correctedPriorPass": {
@@ -13197,18 +13206,18 @@
       "autoSync": {
         "status": "user-reports-installed-data-channel-published",
         "manifest": "data/corpus-sync/manifest.json",
-        "manifestBlob": "a27217f614d66d127570750147d596fb1274cf4c",
+        "manifestBlob": "da6759f4e861915662edd795ac1e5707e60079f2",
         "protocol": "docs/PGK-CORPUS-AUTOSYNC.md",
         "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
         "seedLibraryId": "libfile_ec84150b6e088191b7f1fe030b0efa9c",
         "libraryFolder": "/GS-App-Labs/PGK/Corpus",
-        "packageRows": 14423,
+        "packageRows": 14437,
         "localTestsPassed": 6,
         "windowsTaskVerified": false,
         "productionIntegrated": false,
         "mandatoryRule": "Every subsequent pass append exact hash-bound data package to registry in same commit; no user manual transfer per session.",
-        "packageCount": 370,
-        "lastPackage": "S593-miserables5-book-09-collation-corrections-11",
+        "packageCount": 371,
+        "lastPackage": "S594-han-islande-prefaces-1833-1823",
         "lastRegistryRepair": {
           "superseded": "S193-fantine-book-07-chapter-09",
           "replacement": "S193R-fantine-book-07-chapter-09",
@@ -13223,18 +13232,18 @@
           "requiresOneTimeLocalUpdate": true
         },
         "overlapIndex": "data/corpus-sync/overlap-index.json",
-        "overlapIndexBlob": "284a51c95978f658629ec0d21c5b287dbf7c6bb0",
+        "overlapIndexBlob": "d09e7ccb9130468e2552c4dc7a8f7d3cf4635a53",
         "reviewBuilder": "tools/pgk-autosync/pgk_build_review.py",
         "reviewBuilderBlob": "f737f38d394a2915ae6745edbdc982d364801c75"
       }
     },
     "latestOfflinePass": {
-      "path": "data/editorial-certification/S593-miserables5-book-09-collation-corrections-11-audit.json",
-      "blob": "706351d0824b8864889e9155383a9c7d69b33d59",
-      "pass": "S593",
-      "reviewedRows": 2,
-      "changedRows": 2,
-      "greekWordsInReviewedRows": 182,
+      "path": "data/editorial-certification/S594-han-islande-prefaces-1833-1823-audit.json",
+      "blob": "f2f29f402fa1d6067b246f423ab313a0face1e64",
+      "pass": "S594",
+      "reviewedRows": 17,
+      "changedRows": 14,
+      "greekWordsInReviewedRows": 1253,
       "chapterRangesReviewed": 0,
       "canonicalCredit": 0,
       "productionIntegrated": false
