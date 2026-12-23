@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S448-miserables5-book-01-ch15-ch16-part",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-22",
+  "method": "After translation, a separate second pass in which each listed row was re-read in Greek against the pinned French of the S182B seed text (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Defects found were corrected in a replayed package before hashing.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is the same model that produced the translation, so it can share its blind spots",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/miserables-5.json",
+  "baseCommit": "2f3b34bb9507145f7b330371af85eee97c030cf3",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 244,
+  "collatedRows": 17,
+  "certifiedRows": 17,
+  "certifiedRanges": [
+    [
+      "miserables-5-00420",
+      "miserables-5-00420"
+    ],
+    [
+      "miserables-5-00422",
+      "miserables-5-00437"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "miserables-5-00420": "a8647adc14476cc2738727e029154e9940a9699172ce819ad39ec9bee8e2ec7c",
+    "miserables-5-00422": "ccb7b2ab97ed6b41a7b9c20486e928bae779b8a654da7398b9a922ca5f6ffa57",
+    "miserables-5-00423": "e2591ff86a7460375b4625278d3bdec8f7f47ada959a686c2d180fd00c608c1f",
+    "miserables-5-00424": "b8cc65af4f68e654d304313338cc4e489d61a3eebc974eb0eb5b8fff68c2f00b",
+    "miserables-5-00425": "e8aa3d51ad1e2826ef7839c5304d0100f59aa4795680f693cb59e329e97dcf75",
+    "miserables-5-00426": "2c513375eb96015cd5257fde73985786aeac6932ac75e0f742ac6b1c9b932249",
+    "miserables-5-00427": "5003dc159fea9bbeb6c6580ffe1662cfae45d0c052dfc78b3c49667d1aad08aa",
+    "miserables-5-00428": "c1db3209e089e6aca5453a99f618322c3d830ceb00bc8dc2ce872d63bd278570",
+    "miserables-5-00429": "c52d140e64b106e63955288c78c820394b159ac4305bbeb64651bf6d9bc1b429",
+    "miserables-5-00430": "ad2dccc43660f59ad6c61da9721f0d6f346292c3d9b64c2e668d9dd382189a1a",
+    "miserables-5-00431": "0c83353a4c9c6b3bf51eca10075b47a31a0733a2c061b533c1be90ac58a5ffe2",
+    "miserables-5-00432": "ad40f4a11fcfadc69eea55e4b3eb3f21fc1ed144b46b6e7606a1b1789fd0c6ba",
+    "miserables-5-00433": "abeebed9c4828158f00bcbe4a0afa45301440b63e08d30516b03af775b9b3500",
+    "miserables-5-00434": "7f7f68f371aacfd9af461f0aa0149bcd4b6b9ffee8658c8850660d84d3b34b12",
+    "miserables-5-00435": "5e402efdf4ae8aaf391168b630751b44c59b5fbe0cf5d79675588098a1d4ad47",
+    "miserables-5-00436": "d25317a1bca50113348f3ea39aabd0700a75c654e052660c687fe5319a123a77",
+    "miserables-5-00437": "2504484c454266a2e34e35f0fa5935d9e827e75625f464c38209ff05081ee722"
+  },
+  "aggregateSha256": "4916f3d0b80b68496e7887c17e5fec1a0b57d5774ea6e9cc225fc70ad9a55cd3",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [
+    {
+      "id": "miserables-5-00425",
+      "note": "«στην πύλη του Άδη» -> «στην πύλη Ανφέρ»",
+      "package": "S449-miserables5-book-01-collation-corrections-15"
+    }
+  ],
+  "openLociNotCertified": []
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "pass": "S266",
+  "baselineCommit": "19580781539d122b5331520b45415efcc40f5e84",
+  "work": "hugo/miserables-3",
+  "book": 8,
+  "chapters": [
+    5,
+    6,
+    7
+  ],
+  "scope": "Marius Book VIII chapters V–VII, IDs 01194–01321. 128 rows read against pinned French, 108 changed.",
+  "package": {
+    "id": "S266-marius-book-08-chapters-05-07",
+    "path": "data/corpus-sync/patches/S266-marius-book-08-chapters-05-07.json",
+    "blob": "73b48dd33807dad0505f84f2e496f8570618f05f",
+    "rows": 108
+  },
+  "rowsReviewed": 128,
+  "rowsChanged": 108,
+  "unchangedRows": 20,
+  "packageSha256": "6c51c3144de126b457f1d7f4d65de001c82988ef4c217df49af36bca73d8817d",
+  "greekWordsInReviewedRows": 3382,
+  "sourceWords": 3647,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 84,
+  "replayedRows": 7565,
+  "replayedBooks": 9,
+  "overlap": 0,
+  "overlapDetail": {},
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Marius Book VIII chapter VIII, ID 01322",
+  "unresolvedLoci": [
+    {
+      "id": "miserables-3-01212",
+      "note": "Misspelled battle names on the engraving (MARINGO … ELOT) imitated by transliteration."
+    }
+  ],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

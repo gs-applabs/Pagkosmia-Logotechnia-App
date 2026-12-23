@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "pass": "S502",
+  "baselineCommit": "c175c09f58c6311184f4bdc85b030607b0012000",
+  "work": "hugo/miserables-5",
+  "book": 3,
+  "chapters": [
+    9,
+    10,
+    11
+  ],
+  "scope": "Les Misérables V Book III chapters IX–XI (part), IDs 01104–01162. 59 rows read against pinned French, 55 changed.",
+  "package": {
+    "id": "S502-miserables5-book-03-ch09-ch11-part",
+    "path": "data/corpus-sync/patches/S502-miserables5-book-03-ch09-ch11-part.json",
+    "blob": "c84247438744b518753382963cf6a06edfe5d774",
+    "rows": 55
+  },
+  "rowsReviewed": 59,
+  "rowsChanged": 55,
+  "unchangedRows": 4,
+  "packageSha256": "8a056945ee71dce4980b342d2e0360d84ea57449eadf5204d809f592956a4aec",
+  "greekWordsInReviewedRows": 1231,
+  "sourceWords": 1201,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 285,
+  "replayedRows": 13005,
+  "replayedBooks": 9,
+  "overlap": 14,
+  "overlapDetail": {
+    "S238-miserables-hero-name": 14
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "hugo/miserables-5, ID 01163",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

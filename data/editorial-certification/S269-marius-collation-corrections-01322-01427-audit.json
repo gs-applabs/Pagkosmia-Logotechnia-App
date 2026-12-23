@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "pass": "S269",
+  "baselineCommit": "83c5344bf8300ef6ed41507bc4ac22ef1c8d3a8f",
+  "work": "hugo/miserables-3",
+  "book": 8,
+  "chapters": [
+    8,
+    9,
+    10
+  ],
+  "scope": "Corrections found by the second-pass AI collation of Marius Book VIII chapters VIII–X. 2 rows read against pinned French, 2 changed.",
+  "package": {
+    "id": "S269-marius-collation-corrections-01322-01427",
+    "path": "data/corpus-sync/patches/S269-marius-collation-corrections-01322-01427.json",
+    "blob": "c24a233d95e5e646cc2cf0626561577af73e845d",
+    "rows": 2
+  },
+  "rowsReviewed": 2,
+  "rowsChanged": 2,
+  "unchangedRows": 0,
+  "packageSha256": "1cbe8b1835a9ad049d39b5e61e4463943377b3611c46352ffff9d0b32d239267",
+  "greekWordsInReviewedRows": 121,
+  "sourceWords": 129,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 87,
+  "replayedRows": 7677,
+  "replayedBooks": 9,
+  "overlap": 2,
+  "overlapDetail": {
+    "S268-marius-book-08-chapters-08-10": 2
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Marius Book VIII chapter XI, ID 01428",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

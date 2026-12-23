@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "pass": "S243",
+  "baselineCommit": "39d13402dded7c32b85b396fa3c500002a36233f",
+  "work": "hugo/miserables-3",
+  "book": 3,
+  "chapters": [
+    8
+  ],
+  "scope": "Marius Book III chapter VIII, IDs 00394–00445. 52 rows read against pinned French, 47 changed.",
+  "package": {
+    "id": "S243-marius-book-03-chapter-08",
+    "path": "data/corpus-sync/patches/S243-marius-book-03-chapter-08.json",
+    "blob": "99d003153ffc45dfd58a16ca4608a2642f0bdb4e",
+    "rows": 47
+  },
+  "rowsReviewed": 52,
+  "rowsChanged": 47,
+  "unchangedRows": 5,
+  "packageSha256": "4312c4af3f11800cb6764fa1a7213011aa3fd98fb5e15b2c914b8e3a2bd4526b",
+  "greekWordsInReviewedRows": 1786,
+  "sourceWords": 1856,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 61,
+  "replayedRows": 6712,
+  "replayedBooks": 9,
+  "overlap": 0,
+  "overlapDetail": {},
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Marius Book IV chapter I, ID 00447",
+  "unresolvedLoci": [
+    {
+      "id": "miserables-3-00408",
+      "note": "«goton» rendered «παλιοκόρη»."
+    },
+    {
+      "id": "miserables-3-00411",
+      "note": "«De la même au même» rendered «Από εκείνην προς εκείνον»."
+    },
+    {
+      "id": "miserables-3-00441",
+      "note": "«pistoles» kept as πιστόλες without gloss."
+    }
+  ],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

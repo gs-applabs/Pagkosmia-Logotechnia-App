@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S245-marius-00448-00492",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-22",
+  "method": "After translation, a separate second pass in which each listed row was re-read in Greek against the pinned French of the S182B seed text (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Defects found were corrected in a replayed package before hashing.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is the same model that produced the translation, so it can share its blind spots",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/miserables-3.json",
+  "baseCommit": "03815d7a6582c59b06cad51fdb554824744c43b0",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 64,
+  "collatedRows": 45,
+  "certifiedRows": 43,
+  "certifiedRanges": [
+    [
+      "miserables-3-00448",
+      "miserables-3-00453"
+    ],
+    [
+      "miserables-3-00455",
+      "miserables-3-00486"
+    ],
+    [
+      "miserables-3-00488",
+      "miserables-3-00492"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "miserables-3-00448": "c67c0cd9748afc6a904f36845b9828f67b1d2d0726f0b4b24bff4c23b5b638f2",
+    "miserables-3-00449": "01fe9cbc1723c1facb54724d52841988e0e646a087f40de7fc4cf63749bb1c0e",
+    "miserables-3-00450": "75bd9b4417c57e4f1219890cd09e4372eac3c576906259c98652310109f28140",
+    "miserables-3-00451": "0d882714ccc4bf30585d3832d6fc8862dcefeee01bd6181a916e8a6571a8b25d",
+    "miserables-3-00452": "2e550870747c1b854fdffb26266c5674c7c945ceb83cc1e7c69495e291ebb749",
+    "miserables-3-00453": "7479adc4942bf25b69ad224a8d47e8d40139c9eb8f6cfe75655bdeb0df1672a6",
+    "miserables-3-00455": "ac342c185e57207e38a3267e2a69d78ddebdae6b218d93d0733de2d7cdfcfe3d",
+    "miserables-3-00456": "df0639844d57a993436cd04d5c23716cfe886ee9cc005c193421a58bd87188c3",
+    "miserables-3-00457": "e1d61308a7cd5a971f1f34da6b8aeebdd3dca36440f55378e24f30761ddad3ca",
+    "miserables-3-00458": "ccb94b70ed08caf64a7a16c36776b332d7cc19a68b982d62566a2e1bf2c15e40",
+    "miserables-3-00459": "260b277f12a72818026c72909efd239ce9ddb63180007b7100009a7241376413",
+    "miserables-3-00460": "017a58bf139c6f617dd115fc5c9a95c6f9963bc92a8bbddbd064f2441eb2bf22",
+    "miserables-3-00461": "71345a617f161508f352dd3022eb678ab51118dbcde58f6ef37659b11306c828",
+    "miserables-3-00462": "583b20bb2be0f07f7c07d30789a2fdbc50f3ec2afe3b1e302b1ab291a52f452b",
+    "miserables-3-00463": "be951893bb58230243f0d561d8ab4f22bb810f4142b06a1798cad84dbef99188",
+    "miserables-3-00464": "e6a0eb737dc972649be6d473c8c71c5607ba490ea8fe92c7269d1eaf812fe63a",
+    "miserables-3-00465": "64bb22fdde3139453322bf7dc5963dceec5e9a50e7d69995ece99d90817f75bd",
+    "miserables-3-00466": "4ac06aba7438e86c2f32d3eb6c2fb3ece82e16a4ad76d7f3db3f5e3ac516692e",
+    "miserables-3-00467": "c2f99151690f0ed64b865d2f7666677e4dc0e61229d3ff06103087a366fc224a",
+    "miserables-3-00468": "eb14ac76b12a76347ed7f3ad665f93e9b679cf78b7fa84cba89431c6fdf286cd",
+    "miserables-3-00469": "e7198a763c600ffc5d1d0b05683ff3dd9a3d4e53e6e8ba0dde99b4251cb77ef9",
+    "miserables-3-00470": "2c4a081dba2ab5fb1a7ae914965141339ee0bd8b5c8c5ca2f1c4a5c25f10efdf",
+    "miserables-3-00471": "bcea9d845e643c6246b010c3fd885217c5a218970277f161d429b293d069408e",
+    "miserables-3-00472": "c297e073efdc7927895f333a8cef394ebd71440aaedd69fd0f2c62070b0c5838",
+    "miserables-3-00473": "312239d4a24d4c1499c6666880a98617ce8bf0b7821a1fb5d425e7dc880fb104",
+    "miserables-3-00474": "b15b9a82a140be0496d7e7789616b46de81d69c30ab6a278eb5d08984c327bd3",
+    "miserables-3-00475": "d816c62dc9156ab46340ff5566c6d14dbad52199bb994f6cd600c73cf1eea38f",
+    "miserables-3-00476": "c256a5c818bf8670ecea7f1556435ced29636bca3e9449257fb430cce4267851",
+    "miserables-3-00477": "7b7d87aa47d857a5185ce7a8151c05a01b7b43ecf779ce974e3d87c6f8d93585",
+    "miserables-3-00478": "4bde5cd38583740d6db3047e0bf888df6f8ff447f1a2622f70fc1ac165dd6024",
+    "miserables-3-00479": "bea18d14281dcfed449ee41ce10b86d1989757a2a7ee35d61958fd480c7bbd83",
+    "miserables-3-00480": "8c4ecf139aab0a13b9a75f80f99d5bc0343af8a4899aecb5895f4c4c2c9efa28",
+    "miserables-3-00481": "931bfb7bf3363fd4f4ccf539a64329d447bea0b409fe7340e00a86a4e9ab534c",
+    "miserables-3-00482": "518a1b7f54833e3e1fd1ae94f24d7e031bdd193c5e97f0592876c62f93641589",
+    "miserables-3-00483": "b9b9e8b649c9d94d778a6f28d29b0148f8d81169bbe61ef72e8727f0bac3e26f",
+    "miserables-3-00484": "c0ad7471176f78c34f8816a6cc6dcc490884fa0e51618c5051cf90e066620add",
+    "miserables-3-00485": "87ced5f1327de17130539f9ad57d83c932f703a88e9224b2e29497dd9cf71f11",
+    "miserables-3-00486": "5206aafd357066c04920c73d233ee5480ad2baf889ce848464cc8985b4e1ba14",
+    "miserables-3-00488": "2f004ea9d51fd8ba00da8c307fabacae4b0dc5175778e87390b0e7031563ea59",
+    "miserables-3-00489": "a8c4eb26f790f479fa8d093776a80f50d88b8b02308e8a14b38787cf55b4d58a",
+    "miserables-3-00490": "3d527aec4fd2644ecabc95ea1723b22f2df31dc75539ca6597028a8402e4eafb",
+    "miserables-3-00491": "a01a4739bd669f8eaf9a21751e1e7bb46290c2ece45c2cfac10b2ee99a0f2955",
+    "miserables-3-00492": "29720116c0422573a9a4b95b98aff414f89c73242c1d766b784f8213577cee2f"
+  },
+  "aggregateSha256": "74425617e166f64cf930b03812b42b38984d032a3f1d880c6fdaba1bb77af1f6",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [
+    {
+      "id": "miserables-3-00489",
+      "note": "«le verso» had been left untranslated.",
+      "package": "S246-marius-collation-corrections-00448-00492"
+    }
+  ],
+  "openLociNotCertified": [
+    {
+      "id": "miserables-3-00454",
+      "note": "A B C / abaissé pun and Latin/Spanish word plays need an editorial decision (note or adaptation)."
+    },
+    {
+      "id": "miserables-3-00487",
+      "note": "Parisian establishment names and slang (savate, chausson, crapaudine) not collated."
+    }
+  ]
+}

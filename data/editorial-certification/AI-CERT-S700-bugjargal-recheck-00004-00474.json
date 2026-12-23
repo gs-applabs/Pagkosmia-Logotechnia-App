@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S700-bugjargal-recheck-00004-00474",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-23",
+  "method": "The existing Greek of each listed row was displayed next to the pinned French of the S182B seed text and collated (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Small defects were corrected in a replayed package before hashing; largely rewritten rows are excluded.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is an AI model of the family that may have produced the earlier translation, so it can share its blind spots",
+    "Rows with a small correction were not displayed again after the correction",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/bug-jargal.json",
+  "baseCommit": "d3c3ca0f135b436332ced7f4a568071ff625e413",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 452,
+  "collatedRows": 3,
+  "certifiedRows": 3,
+  "certifiedRanges": [
+    [
+      "bug-jargal-00004",
+      "bug-jargal-00004"
+    ],
+    [
+      "bug-jargal-00055",
+      "bug-jargal-00055"
+    ],
+    [
+      "bug-jargal-00474",
+      "bug-jargal-00474"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "bug-jargal-00004": "54301ee2bdc3dda0b527b28a6990e3ef8a3758f7d2ccd5411e2f70cb33e67fcc",
+    "bug-jargal-00055": "0f8b218613011d0b21939444b3b3cf9ccd9021e55fb18e82acc99bf7337dd984",
+    "bug-jargal-00474": "bab9409fe16ece6a0715ccd56e54bd7c386190b1461aef7f061d791640bdef45"
+  },
+  "aggregateSha256": "65d5cbbc22d0f3a68e46830ad14b1a5601739f3f35f7ed4a0f9bcde7e36c31cb",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [],
+  "openLociNotCertified": []
+}

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "pass": "S236",
+  "baselineCommit": "6efd4b1483a2130b2e88f0e942755a6f94f18b16",
+  "work": "hugo/miserables-3",
+  "book": 2,
+  "chapters": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "scope": "Marius Book II complete and Book III chapters I–II (to the Pontmercy biography), IDs 00109–00170 excluding headings. 52 rows read against pinned French, 51 changed.",
+  "package": {
+    "id": "S236-marius-book-02-to-03-chapter-02",
+    "path": "data/corpus-sync/patches/S236-marius-book-02-to-03-chapter-02.json",
+    "blob": "46c2f5685198e82334e746af99ae65c36ceebfb2",
+    "rows": 51
+  },
+  "rowsReviewed": 52,
+  "rowsChanged": 51,
+  "unchangedRows": 1,
+  "packageSha256": "8bce9c6d6035b321f57c08dc71492141fda4e8cf3d31539174db876839d9f43c",
+  "greekWordsInReviewedRows": 5985,
+  "sourceWords": 6286,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 54,
+  "replayedRows": 5759,
+  "replayedBooks": 9,
+  "overlap": 0,
+  "overlapDetail": {},
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Marius Book III chapter II continuation, ID 00171",
+  "unresolvedLoci": [
+    {
+      "id": "miserables-3-00110",
+      "note": "Invented oaths and «cloyère», «barbière» rendered freely."
+    },
+    {
+      "id": "miserables-3-00114",
+      "note": "Period fashion terms (sentiments soutenus, couleur de gens nouvellement arrivés, manchon d’agitation, Nain-Londrin) need checking."
+    },
+    {
+      "id": "miserables-3-00118",
+      "note": "Legal and fiscal terms (tiers consolidé, Grand-Livre, rue Quincampoix) rendered with light explanation."
+    },
+    {
+      "id": "miserables-3-00151",
+      "note": "Pun on Dessolles/Decazes/Deserre preserved by quoting the French words."
+    },
+    {
+      "id": "miserables-3-00152",
+      "note": "Pun on peer names (Damas, Sabran, Gouvion Saint-Cyr) left in French."
+    },
+    {
+      "id": "miserables-3-00163",
+      "note": "Pun sus(pendu) adapted as «ανα-κρεμαστεί», not exact."
+    },
+    {
+      "id": "miserables-3-00112",
+      "note": "«rue des Filles-du-Calvaire» translated as οδός των Θυγατέρων του Γολγοθά."
+    }
+  ],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

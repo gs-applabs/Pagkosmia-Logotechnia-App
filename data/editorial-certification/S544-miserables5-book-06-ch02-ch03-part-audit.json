@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "pass": "S544",
+  "baselineCommit": "cb84eaf4c841e023a84f636d15f7955b3f5e1cb1",
+  "work": "hugo/miserables-5",
+  "book": 6,
+  "chapters": [
+    2,
+    3
+  ],
+  "scope": "Les Misérables V Book VI chapters II–III (part), IDs 01724–01741. 18 rows read against pinned French, 17 changed.",
+  "package": {
+    "id": "S544-miserables5-book-06-ch02-ch03-part",
+    "path": "data/corpus-sync/patches/S544-miserables5-book-06-ch02-ch03-part.json",
+    "blob": "f37e140fee836676ef523af0881785382d9f9e12",
+    "rows": 17
+  },
+  "rowsReviewed": 18,
+  "rowsChanged": 17,
+  "unchangedRows": 1,
+  "packageSha256": "caf0eab2b4c474f8d2594b99eacf0907394f3367286ba20ab21659776d7ae765",
+  "greekWordsInReviewedRows": 1193,
+  "sourceWords": 1203,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 323,
+  "replayedRows": 13592,
+  "replayedBooks": 9,
+  "overlap": 6,
+  "overlapDetail": {
+    "S238-miserables-hero-name": 6
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "hugo/miserables-5, ID 01742",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

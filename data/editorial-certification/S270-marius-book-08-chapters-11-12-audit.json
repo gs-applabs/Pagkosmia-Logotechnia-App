@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "pass": "S270",
+  "baselineCommit": "a902426ec0e051c47403a91a38fa2cb31be4b92c",
+  "work": "hugo/miserables-3",
+  "book": 8,
+  "chapters": [
+    11,
+    12
+  ],
+  "scope": "Marius Book VIII chapters XI–XII, IDs 01428–01575. 148 rows read against pinned French, 127 changed.",
+  "package": {
+    "id": "S270-marius-book-08-chapters-11-12",
+    "path": "data/corpus-sync/patches/S270-marius-book-08-chapters-11-12.json",
+    "blob": "4df96be7e76870087f5eaa6cca44e7a91a54d3bc",
+    "rows": 127
+  },
+  "rowsReviewed": 148,
+  "rowsChanged": 127,
+  "unchangedRows": 21,
+  "packageSha256": "57e7b9c329070584daf52b30f0048d6bc0210caf3843e74bcd5591a7d5283109",
+  "greekWordsInReviewedRows": 2356,
+  "sourceWords": 2595,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 88,
+  "replayedRows": 7804,
+  "replayedBooks": 9,
+  "overlap": 0,
+  "overlapDetail": {},
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Marius Book VIII chapter XIII, ID 01576",
+  "unresolvedLoci": [
+    {
+      "id": "miserables-3-01570",
+      "note": "«Cinquante sous-trois francs» read as a range from fifty sous to three francs."
+    }
+  ],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

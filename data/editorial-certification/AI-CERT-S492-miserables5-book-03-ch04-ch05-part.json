@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S492-miserables5-book-03-ch04-ch05-part",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-22",
+  "method": "After translation, a separate second pass in which each listed row was re-read in Greek against the pinned French of the S182B seed text (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Defects found were corrected in a replayed package before hashing.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is the same model that produced the translation, so it can share its blind spots",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/miserables-5.json",
+  "baseCommit": "23030ac2403a47d89dfa50b5cdc872769ff96ba0",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 277,
+  "collatedRows": 10,
+  "certifiedRows": 10,
+  "certifiedRanges": [
+    [
+      "miserables-5-00962",
+      "miserables-5-00963"
+    ],
+    [
+      "miserables-5-00965",
+      "miserables-5-00972"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "miserables-5-00962": "48c2476307548e65afc7f6443480ab3437c6abacad40b10b3ecff060b20f2452",
+    "miserables-5-00963": "f10543b3abcd50521b2bc27a974c4bc9099f585d23a0325d9de6809d99677739",
+    "miserables-5-00965": "8514c7fdb5ea904dfb290fae42b9125ad638710e952298425204c9e147e5aeca",
+    "miserables-5-00966": "9753a657f4d0f54e714738bb95cf69dc752658d4ac168b3801e532e07a6a503c",
+    "miserables-5-00967": "ddbbcbb50e26edee4125dd6070e96167b824ecb1bcfe13bb399205d03e6004b9",
+    "miserables-5-00968": "b2535a01b5bf9fba9e492d46d4fd17a0d6cff8d98d5887aa1e6ba3098f25d828",
+    "miserables-5-00969": "0e61824edb504da7f92671b75a1899629926c5dd9c7c64bc4e9a9fdf25e1ba2a",
+    "miserables-5-00970": "6ccd8f2bfa8f12c0acf1ebbbfc74521a91018aad5a0ac306c3631ecddbdde651",
+    "miserables-5-00971": "5fb6958c71e5c7f4f3a5102a3454687cfdbd6752231d98a67e6443afc3e37f48",
+    "miserables-5-00972": "9156896569bebfd172bca71420450d128d800fca4691899d81637794bf64f46d"
+  },
+  "aggregateSha256": "39800b125292515c58dcf75ea93dc8cc5b1ca9eae7705356ca2146b0cc5fa59c",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [
+    {
+      "id": "miserables-5-00962",
+      "note": "«Δεν συνέχισε γι’ αυτό λιγότερο να προχωρεί» -> «Συνέχισε ωστόσο να προχωρεί»",
+      "package": "S493-miserables5-book-03-collation-corrections-12"
+    },
+    {
+      "id": "miserables-5-00972",
+      "note": "«ο θάνατος μέσα στη βόρβορο» -> «ο θάνατος μέσα στον βόρβορο»",
+      "package": "S493-miserables5-book-03-collation-corrections-12"
+    }
+  ],
+  "openLociNotCertified": []
+}

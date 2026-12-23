@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S310-miserables4-book-05-ch03-to-ch04",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-22",
+  "method": "After translation, a separate second pass in which each listed row was re-read in Greek against the pinned French of the S182B seed text (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Defects found were corrected in a replayed package before hashing.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is the same model that produced the translation, so it can share its blind spots",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/miserables-4.json",
+  "baseCommit": "46f236ed62a23ed861a4a72e9f989f3781274581",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 127,
+  "collatedRows": 43,
+  "certifiedRows": 43,
+  "certifiedRanges": [
+    [
+      "miserables-4-00903",
+      "miserables-4-00945"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "miserables-4-00903": "5ee08744e3959c256421ddcdacc36de709746c0703b9e227b6cf5dbb0ca0b2fd",
+    "miserables-4-00904": "01322c5f2a20979afedfdbaf20bc55caeb83ec091c4596994337bce42a161ce8",
+    "miserables-4-00905": "c68234e8d55ae3a1b4c6bc5537894cbddd610fe1462bcfe275f373cb2b3d3706",
+    "miserables-4-00906": "98924750313ecc2b5e7dfe876c9879c3d8df096706b4f67d841771587338c895",
+    "miserables-4-00907": "f9b55c4bcde97bea5055bc13dc0409857c9fae23d1389c1c578fea715c0c4afd",
+    "miserables-4-00908": "a0a5ed29f904f1b20deb539a1fd4d14af0f46a8bfaf7b625be30fc8b49d19b11",
+    "miserables-4-00909": "8daf68561e9c99a2ab8b6995d3ea40762cfee1348ae72a66ea6f1d2de2207d13",
+    "miserables-4-00910": "327b76942160b1d51ba19d268580d47d62278d1c959eb7674128f5fd3f57a815",
+    "miserables-4-00911": "908fd1467343b7d3c2e143a84a114eedfa15a17cbe24b4cd01c3e3d323dae109",
+    "miserables-4-00912": "de7b6783f3a283ad2e4c45b9043fd9f4e6c7979e03df410568cd3873d0b57824",
+    "miserables-4-00913": "beb1fd90d77b9292e1b4a4ba53d41f0624c113f1e56bca48edd34bb5a597cdb0",
+    "miserables-4-00914": "d6420008611305828a30096f943f8231090396218334c50d43081fff7c3490b8",
+    "miserables-4-00915": "bc3a70d95108ee881c2964c78c25142cf148f277ed8a219a2ce17a2528f17085",
+    "miserables-4-00916": "05d8f7d92376ca573ac34911b8434103660df3d29e9c61c0fa9ed23f30234224",
+    "miserables-4-00917": "b81584941796c24a149f9be604eebd51b433acc0f94d67b7016a81e80973aa0c",
+    "miserables-4-00918": "5f404aaab419cfae838eb4e2046e03e9f3b77650d6519adbbb001a6e9d195fd4",
+    "miserables-4-00919": "441c83394274cd316143c50cb764b85944c7b91e57345484654da100f2c2d9b3",
+    "miserables-4-00920": "8e596a14c2a3ce5e40c304f9c298b6d5fb0447316880700c6b35ef5bb017ae6d",
+    "miserables-4-00921": "6c7a16f5e1c8a8ef354bd9c58df3ac962fcf0c03b5229987a2efc39521942090",
+    "miserables-4-00922": "b413136853cbebfcb46201c84bf27df2de0e789b5e4407713c7d13451c2c0b8e",
+    "miserables-4-00923": "470175c8f576adf5915af834f1446d4a4c3be46b70d893368a38c388df1cb26f",
+    "miserables-4-00924": "3baf216a02991c84b9596b44e0bbf62fd1c2cdf378e59d867aded332ade836ca",
+    "miserables-4-00925": "8b6bb7361366e014dcaf95153e818a0731fa9200f94ddf7297905094b879958c",
+    "miserables-4-00926": "a5223441a38cfbcc9189108f3b09bb294800e524af5e82aae4396d1affb40a0c",
+    "miserables-4-00927": "728f8edfefa2457f81e78d5476cdd4f1e97d12291e3397808ed958ec904c2d0c",
+    "miserables-4-00928": "cdf5fd6adfad1040c0f0ee6259ae6e5e39d6eeff84a2bee799f559442fb934f9",
+    "miserables-4-00929": "767ba409ad81bb70e5ef4bf956700734c132682317136d4cdaa506b9e04bb5b9",
+    "miserables-4-00930": "8406e7ed5d0c884131d4ae441208717178421fd9b222dc2b205325582bb70ced",
+    "miserables-4-00931": "67192067d9c87898a25f657bf8add087ecf3770a9625cf1fbd88f815d5c8e4c1",
+    "miserables-4-00932": "367b826e66a099d7089ffb925ee955db8320ff38dbfba76e1d77670a450cadd2",
+    "miserables-4-00933": "cd575cad167a217f0393b59b4fd304b0d11cd428aaebaa17cf8d30704d47ef56",
+    "miserables-4-00934": "22f5f68feac539161493f76e81dda2515330368247746ea985c0ecc1e1d655cf",
+    "miserables-4-00935": "c05d9e7a05b1a27170268eb0c313970527edeb13b075ceee9b6dea86a37c25c5",
+    "miserables-4-00936": "868db1d6c465ab4a4408dfb9b76321bd7e8cffc9fd41cab3647bd3cff383fdce",
+    "miserables-4-00937": "9a8398e5f535758d527fbf958918e0d08e9c59332871af8adf9cd7b2811f3104",
+    "miserables-4-00938": "1dc04e2369ab5728061e3d411a1ba7bbd3115c5c53c5de46106fa0df39a3cfe3",
+    "miserables-4-00939": "8b7fb05a052da0b61db34377d68d4e58663925961a6880517361eb91c431b69f",
+    "miserables-4-00940": "0e5c5bd1b9f6d134075e7a55ca23181a530105129a8a81cbc2ea4bcc38a63ec5",
+    "miserables-4-00941": "76510e64f5cbf28f242d57388d3890d88b593390b5ecf2bc3fd91ecd364c2e89",
+    "miserables-4-00942": "72792a1b5e9818781413295742bf48a18416dd3db5415d4f54a1eecb8e1a121d",
+    "miserables-4-00943": "8bcba6addff17ae3730572fb6fec84aff996b8e63f0df80f9c6db127183033fe",
+    "miserables-4-00944": "51b3386396ef5e5dfdc7422dcc5833f8725ea145f989c8f4f73161dfb1c0b814",
+    "miserables-4-00945": "275a759a02a79f7da768ff95bc5d4df00bfe3733a873a8f2db6382b406fe0912"
+  },
+  "aggregateSha256": "7f11625c90faa664f87227e5e1c1544ed30d3f3d51d3fa33f294ce8d5dc91e63",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [
+    {
+      "id": "miserables-4-00919",
+      "note": "«με λιλά κορδέλα στον αυχένα» -> «με λιλά πτυχωτό στον αυχένα»",
+      "package": "S311-miserables4-collation-corrections-00903-00945"
+    },
+    {
+      "id": "miserables-4-00936",
+      "note": "«Ο έρωτας έχει όσα και ο ουρανός, τη θέα του θείου, και επιπλέον από τον ουρανό, την ηδονή.» -> «Ο έρωτας έχει όσα και ο ουρανός, την ενατένιση, και κάτι περισσότερο από τον ουρανό, την ηδονή.»",
+      "package": "S311-miserables4-collation-corrections-00903-00945"
+    }
+  ],
+  "openLociNotCertified": []
+}

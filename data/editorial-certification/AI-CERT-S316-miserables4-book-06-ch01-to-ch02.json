@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S316-miserables4-book-06-ch01-to-ch02",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-22",
+  "method": "After translation, a separate second pass in which each listed row was re-read in Greek against the pinned French of the S182B seed text (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Defects found were corrected in a replayed package before hashing.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is the same model that produced the translation, so it can share its blind spots",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/miserables-4.json",
+  "baseCommit": "bc02be51562b90498d21ffabedc602e1eb42e7a9",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 131,
+  "collatedRows": 26,
+  "certifiedRows": 26,
+  "certifiedRanges": [
+    [
+      "miserables-4-01010",
+      "miserables-4-01035"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "miserables-4-01010": "a78f3c5fe66e2bc95b105a18389f6570a1a84571184617d6a446d99347d956af",
+    "miserables-4-01011": "2abd3cd03b3edb369aaf4f2b4a26f4943448d4c2b1a35996dc21296e8f3e185a",
+    "miserables-4-01012": "6dd1771449e7b6628ca1bf5d8c08759fbfec762985fbff4ec7bf53e04748656e",
+    "miserables-4-01013": "ef19b747d1296fbddda6a815346261e00ddd6a28ac29f1a6a0cf65fd75b386ee",
+    "miserables-4-01014": "c64948ad006cfe3bcafcdc92dd6191b9db4c898a7d424ddea5d477c270cdf0fd",
+    "miserables-4-01015": "2cd2c83a937adf5e7c4f25f70193f1fdc41aab24ed1dae4be69ee8a77a0e613c",
+    "miserables-4-01016": "3ab714a709c3c522df47b3674cdce81a69d9e12b9e45e217cbd3eea860e8cfaf",
+    "miserables-4-01017": "c33d26d2a37fc7abd33fadb7ce812b26b58838846bd8d45c8c47ce450c13a3c6",
+    "miserables-4-01018": "c93c406e2002601c329048042c4563cc901765099f4171adb9b651996f66a2af",
+    "miserables-4-01019": "df488775c17342e762dda63849b31051fe5541f1d5249fc6d05b6c4c1699ad47",
+    "miserables-4-01020": "6ef3a8331cb07cd5424e87b358da4c6a423b3f0c40985b85c54adf30bcb7f738",
+    "miserables-4-01021": "4463308801a6360ec3250daa42f8bef6f3d20e7215943f2dcf2c94dd05965600",
+    "miserables-4-01022": "9421fb48916d3501cd52a133bee7b80d9bff89f31e1176c2d40bad0a272f1919",
+    "miserables-4-01023": "66d17655d59f016948e265e75647dc6d88fa58f1b8b05ecee13d544ee06ff8ee",
+    "miserables-4-01024": "092251f534999076da71b9aba472bb64288ca625c595716e8f668741a4c491fb",
+    "miserables-4-01025": "5dd30a6728935085621432b334bc9ae30b0ace7d974faf4156218898b6cdfded",
+    "miserables-4-01026": "67afe390e4b9a72db28f10d2fc4b4f0385f76908141b8bac6c0436783febf4ac",
+    "miserables-4-01027": "0a4052787f56e730c2f2d05307f87766eb3646fbef98c9be302cd1c65231eaf1",
+    "miserables-4-01028": "b4d22b0f2c9612aacada504ca6b963b1d262469c52cdf5a277f878cc3e8cc186",
+    "miserables-4-01029": "c7ffbdf4a3ab8817fb480873a9fe814e13c532cdaf4ea0761056cea01e321493",
+    "miserables-4-01030": "288ce204da3557a084052f0b97049006698b0bdc9aecfde65d7d24dcec171737",
+    "miserables-4-01031": "949f7e62593d14ff112ad6603a3ea96eb4d7ad34482df7955abc89f4207efd2e",
+    "miserables-4-01032": "6b5266d16c2ccb0e7ac95c09df48e935a99c1370396de8d31329add4f8af6608",
+    "miserables-4-01033": "f7197955a060efcc76d1a18b13bcc4db5317668dca2a75d6abe5c30e6cd41e4c",
+    "miserables-4-01034": "fd70101fd8cdaf09e2f6a22279b467660bcf838d9a03578965aa86bbc7e091e1",
+    "miserables-4-01035": "5d058cbf0dbd945e6b582aa86a0e3c76cfa95733e70eeef2137efff135b5c131"
+  },
+  "aggregateSha256": "cd88a53d8dd848fd30a7c0466a3efee244911fc0fa43d3bc6f68d3f204f25285",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [],
+  "openLociNotCertified": []
+}

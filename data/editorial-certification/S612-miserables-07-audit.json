@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "pass": "S612",
+  "baselineCommit": "b98d7161d6b588a4d73d4bbd63085fadbba1eb2c",
+  "work": "hugo/miserables-1",
+  "scope": "Collation corrections for hugo/miserables-1 rows 873-1727. 41 rows read against pinned French, 41 changed.",
+  "package": {
+    "id": "S612-miserables-07",
+    "path": "data/corpus-sync/patches/S612-miserables-07.json",
+    "blob": "5a97a1b7fd7523fabd28e9b0feda469fef8d630b",
+    "rows": 41
+  },
+  "rowsReviewed": 41,
+  "rowsChanged": 41,
+  "unchangedRows": 0,
+  "packageSha256": "9e4211802232ada661704e755907415871601dac800274f66a6d66b8b80ad6ca",
+  "greekWordsInReviewedRows": 6085,
+  "sourceWords": 6382,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 388,
+  "replayedRows": 15286,
+  "replayedBooks": 9,
+  "overlap": 40,
+  "overlapDetail": {
+    "S185-fantine-book-03-prose": 11,
+    "S186-fantine-book-04-prose": 14,
+    "S187-fantine-book-05-chapters-01-05": 2,
+    "S188-fantine-book-05-chapters-06-13": 7,
+    "S233-fantine-book-02-chapters-06-11": 3,
+    "S234-fantine-book-02-chapters-12-13": 3
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Les Misérables I from row 1728",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

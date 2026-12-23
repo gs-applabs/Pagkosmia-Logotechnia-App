@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "pass": "S276",
+  "baselineCommit": "7502f684348b0d3e0ca2e393e5e65c2e9f831df9",
+  "work": "hugo/miserables-3",
+  "book": 8,
+  "chapters": [
+    17,
+    18,
+    19
+  ],
+  "scope": "Marius Book VIII chapters XVII–XIX, IDs 01787–01898. 112 rows read against pinned French, 105 changed.",
+  "package": {
+    "id": "S276-marius-book-08-chapters-17-19",
+    "path": "data/corpus-sync/patches/S276-marius-book-08-chapters-17-19.json",
+    "blob": "9aec0b8997b14bd644ce188828a4ed8521962298",
+    "rows": 105
+  },
+  "rowsReviewed": 112,
+  "rowsChanged": 105,
+  "unchangedRows": 7,
+  "packageSha256": "9a3494793e21cb2ced72481bb3fd63e66d85ad440ab29e722baa01fec4926cbc",
+  "greekWordsInReviewedRows": 3325,
+  "sourceWords": 3466,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 94,
+  "replayedRows": 8110,
+  "replayedBooks": 9,
+  "overlap": 0,
+  "overlapDetail": {},
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Marius Book VIII chapter XX, ID 01899",
+  "unresolvedLoci": [
+    {
+      "id": "miserables-3-01828",
+      "note": "Burglar argot «cadets» and «fauchants»."
+    },
+    {
+      "id": "miserables-3-01864",
+      "note": "«la Bourbe» (hospital) transliterated."
+    }
+  ],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S558-miserables5-book-07-ch01-ch02-part",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-22",
+  "method": "After translation, a separate second pass in which each listed row was re-read in Greek against the pinned French of the S182B seed text (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Defects found were corrected in a replayed package before hashing.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is the same model that produced the translation, so it can share its blind spots",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/miserables-5.json",
+  "baseCommit": "e139ebd860fc6758f285191ee7fa3856280a77c3",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 336,
+  "collatedRows": 23,
+  "certifiedRows": 23,
+  "certifiedRanges": [
+    [
+      "miserables-5-01952",
+      "miserables-5-01967"
+    ],
+    [
+      "miserables-5-01969",
+      "miserables-5-01975"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "miserables-5-01952": "1cba6761547055fcf9701328fcd50116d361c43654f5f77082912a5bf9dea21f",
+    "miserables-5-01953": "040d2bb18f5e4db9a3f85192405c2af997575a9eaecd52970e6550c95b7afde6",
+    "miserables-5-01954": "7a2c69aa57f5e68234c5edba5d4cddd36c77ce0bbb4c217e4b63a24430dd115f",
+    "miserables-5-01955": "360a7bd3a2c022e0b8f4c64e9a3631f76cf9dd073d32a7cce45825d6a0a8f432",
+    "miserables-5-01956": "0c9a78fcd0cc059e99b671d30d8a104f519d3049e3cf1bde19f4f182356268af",
+    "miserables-5-01957": "a2b3acc2a93c45786793098f04520b9e95912dfa7514f68e0b57ddb1651946a1",
+    "miserables-5-01958": "16932b33bae18a3f89d4ad5f68cef9442d352ffeccd477cfa6ed3465e142f84c",
+    "miserables-5-01959": "94a3b77bf8449172209c5e5720f105c29b5e3e6c42c353d9da96270533447678",
+    "miserables-5-01960": "aa06c700f29238b4d9d13a1916c38fe5bdbdcede74bdea049129c66c1250a87d",
+    "miserables-5-01961": "aa4bea39ffe0a6f4d6e71e34e45995b573ac3962da335050b3e280a8ae184116",
+    "miserables-5-01962": "946c8320d38e459303c0d03505d1383d20fba1b687874eac24c97b0ccb1b5d98",
+    "miserables-5-01963": "116c2ddf1f340a189602908b379d3e61e9d0df9be68e8413e4a86768aaa37124",
+    "miserables-5-01964": "ee19a78b8719c44b611e5a80a66339d3e0ef5bfba8ab9ec878d78f23dc4896bc",
+    "miserables-5-01965": "70f3880c704b290e6f0094f4d895169e14be054289a042e5eeec9d07c7f247d5",
+    "miserables-5-01966": "5d6abffbfb1c8008e36ac42f4f9b87e58df006afc81a4ed0edaf8ad8dc866b9c",
+    "miserables-5-01967": "8bf77f79815689f0a19e6ffbc1bab80a5124a22e76459a4f24dd6e862be84627",
+    "miserables-5-01969": "59d106e45ab209bdd4923c9b63e9fc574a2ae7dd6d44c0da94bd95f2e4ce365f",
+    "miserables-5-01970": "62e1e089063886a06a1ed025ac5456c518d9f4b6886b198bf82b0fa49c8735ee",
+    "miserables-5-01971": "1135be7d1a723cfeda0327b6aa67ca5c16dca701180cdde06e1f3d48f55fc570",
+    "miserables-5-01972": "739ef3ed9ff83170ab55ba5616ac7798039596178d05a5d347ac361953140e42",
+    "miserables-5-01973": "a7df9b52ab1dbdd7717e1c0cce5c506cab46e9ec4ee68304be96e4213f6bfdaa",
+    "miserables-5-01974": "45a9bdefce07508d14551fadaa59594aabdf5f2fe8497f9b0f734ee6f16f2fad",
+    "miserables-5-01975": "55f836360e9c08f0eda2eb4483367e7602934c6b7ec8b9c9b3060e45096a3d2c"
+  },
+  "aggregateSha256": "bfb094706d711ea946afaaef2842b1b05ebf963295798b7dd4340f6779bd1de7",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [
+    {
+      "id": "miserables-5-01964",
+      "note": "«το καπέλο της από γαλάζιο βελούδο» -> «το καπέλο της από γαλάζια φέλπα»",
+      "package": "S559-miserables5-book-07-collation-corrections-6"
+    }
+  ],
+  "openLociNotCertified": []
+}

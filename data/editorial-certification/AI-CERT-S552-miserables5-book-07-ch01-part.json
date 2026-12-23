@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S552-miserables5-book-07-ch01-part",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-22",
+  "method": "After translation, a separate second pass in which each listed row was re-read in Greek against the pinned French of the S182B seed text (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Defects found were corrected in a replayed package before hashing.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is the same model that produced the translation, so it can share its blind spots",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/miserables-5.json",
+  "baseCommit": "9bf163cb6c50d6247183e65de8622e160a7e37f6",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 330,
+  "collatedRows": 6,
+  "certifiedRows": 6,
+  "certifiedRanges": [
+    [
+      "miserables-5-01849",
+      "miserables-5-01854"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "miserables-5-01849": "49882d45e5d72b8e29fa3984973f98a09575451113b902eb9ff21b602c3a45cc",
+    "miserables-5-01850": "16382ed25dbd57f8d8b1f0516c6ff68858b7589b7281af8fea12d7122228a038",
+    "miserables-5-01851": "1a94a41a941208de224b9d0cd23c4b22c3dde8130c1628500818e9daec9b95b2",
+    "miserables-5-01852": "6a0af8e22b15463ca0c68cda1b89673b82ffbded33323e82b8bb8430758f7065",
+    "miserables-5-01853": "517a54422773fa1807c4816ed5d8eef281cc64c88be2a4103a61e4fdbbcafdf1",
+    "miserables-5-01854": "5715cdac85c7d5e77455c3af2822c4fc012b905abac570241b665a8fca824e3b"
+  },
+  "aggregateSha256": "b531508adb79b2263ff190ce53af4344befaf48eec2c01dda72d1681a82a4b25",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [],
+  "openLociNotCertified": []
+}

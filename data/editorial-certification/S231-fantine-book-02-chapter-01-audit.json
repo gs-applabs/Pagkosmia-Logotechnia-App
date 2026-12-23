@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "pass": "S231",
+  "baselineCommit": "4bcc52784eec9e9586428ed30e9a2217ce95b18f",
+  "work": "hugo/miserables-1",
+  "book": 2,
+  "chapters": [
+    1
+  ],
+  "scope": "Fantine Book II chapter I «Le soir d’un jour de marche», IDs 00475–00646 (headings 00473–00474 unchanged from S184). 172 rows read against pinned French, 170 changed.",
+  "package": {
+    "id": "S231-fantine-book-02-chapter-01",
+    "path": "data/corpus-sync/patches/S231-fantine-book-02-chapter-01.json",
+    "blob": "11b9c45ee865e0e7e6e9d64b914d256967865831",
+    "rows": 170
+  },
+  "rowsReviewed": 172,
+  "rowsChanged": 170,
+  "unchangedRows": 2,
+  "packageSha256": "650570883a808b362560d75dd01b1d6a11d3667032b709ecfae6f299a09e22f4",
+  "greekWordsInReviewedRows": 3663,
+  "sourceWords": 4104,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 49,
+  "replayedRows": 5235,
+  "replayedBooks": 9,
+  "overlap": 0,
+  "overlapDetail": {},
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Fantine Book II chapter II, ID 00647",
+  "unresolvedLoci": [
+    {
+      "id": "miserables-1-00481",
+      "note": "Inn and innkeeper names (Croix-de-Colbas, Trois-Dauphins, Labarre) transliterated or translated; «guides» (Napoleonic corps) left as «οδηγοί»."
+    },
+    {
+      "id": "miserables-1-00482",
+      "note": "«coqs de bruyère» rendered αγριόκουρκοι; «perdrix blanches» λευκές πέρδικες."
+    },
+    {
+      "id": "miserables-1-00534",
+      "note": "Name form «Γιάννης Αγιάννης» follows the earlier Fantine passes and headings; Cosette passes S212–S224 use «Βαλζάν». Work-wide decision needed from the owner."
+    },
+    {
+      "id": "miserables-1-00543",
+      "note": "Street name Chaffaut transliterated Σαφό."
+    },
+    {
+      "id": "miserables-1-00601",
+      "note": "Dialect «Tso-maraude» kept in Latin script without gloss, as in the French."
+    },
+    {
+      "id": "miserables-1-00610",
+      "note": "Stick-fencing term «rose couverte» rendered literally «σκεπασμένη ρόζα»."
+    }
+  ],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

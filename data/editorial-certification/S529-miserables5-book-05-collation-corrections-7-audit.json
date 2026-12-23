@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "pass": "S529",
+  "baselineCommit": "afbb76927fee6a9d9f8735f8f08897652c0de1f5",
+  "work": "hugo/miserables-5",
+  "book": 5,
+  "chapters": [
+    6
+  ],
+  "scope": "Corrections found by the second-pass AI collation of Les Misérables V Book V (part 7). 1 rows read against pinned French, 1 changed.",
+  "package": {
+    "id": "S529-miserables5-book-05-collation-corrections-7",
+    "path": "data/corpus-sync/patches/S529-miserables5-book-05-collation-corrections-7.json",
+    "blob": "743a99f55b8e4a8a136df7141c445d7edb052cf5",
+    "rows": 1
+  },
+  "rowsReviewed": 1,
+  "rowsChanged": 1,
+  "unchangedRows": 0,
+  "packageSha256": "5be0470331e67e0e75b7fc687d1ee6501d7fadd5cdfe25e7762126971ba8045d",
+  "greekWordsInReviewedRows": 974,
+  "sourceWords": 1043,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 309,
+  "replayedRows": 13357,
+  "replayedBooks": 9,
+  "overlap": 1,
+  "overlapDetail": {
+    "S528-miserables5-book-05-ch06-part": 1
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "hugo/miserables-5, ID 01509",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

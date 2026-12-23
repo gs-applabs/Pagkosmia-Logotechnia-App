@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "pass": "S256",
+  "baselineCommit": "0dd4940fddfbaa4561c733b94be997fcbfe64651",
+  "work": "hugo/miserables-3",
+  "book": 6,
+  "chapters": [
+    1,
+    2,
+    3
+  ],
+  "scope": "Marius Book VI chapters I–III, IDs 00808–00847. 40 rows read against pinned French, 36 changed.",
+  "package": {
+    "id": "S256-marius-book-06-chapters-01-03",
+    "path": "data/corpus-sync/patches/S256-marius-book-06-chapters-01-03.json",
+    "blob": "bddee12db17099810961342b2c0b7e5ab21b5460",
+    "rows": 36
+  },
+  "rowsReviewed": 40,
+  "rowsChanged": 36,
+  "unchangedRows": 4,
+  "packageSha256": "c19fe0b7f4b8ea985b4f57fb7a93aa694df53d86246c23da342335f46f1dfa84",
+  "greekWordsInReviewedRows": 2305,
+  "sourceWords": 2406,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 74,
+  "replayedRows": 7119,
+  "replayedBooks": 9,
+  "overlap": 0,
+  "overlapDetail": {},
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Marius Book VI chapter IV, ID 00848",
+  "unresolvedLoci": [
+    {
+      "id": "miserables-3-00818",
+      "note": "«rue de l’Ouest» rendered οδός της Δύσεως; convention not collated."
+    },
+    {
+      "id": "miserables-3-00823",
+      "note": "Lanoire/Leblanc pun glossed in the text."
+    }
+  ],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

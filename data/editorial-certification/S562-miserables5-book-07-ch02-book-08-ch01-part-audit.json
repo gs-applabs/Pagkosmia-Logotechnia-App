@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "pass": "S562",
+  "baselineCommit": "c4c9a3eee13aeeee1fe154684622377a878a69c5",
+  "work": "hugo/miserables-5",
+  "book": 8,
+  "chapters": [
+    1
+  ],
+  "scope": "Les Misérables V Book VII chapter II – Book VIII chapter I (part), IDs 01991–02005. 15 rows read against pinned French, 13 changed.",
+  "package": {
+    "id": "S562-miserables5-book-07-ch02-book-08-ch01-part",
+    "path": "data/corpus-sync/patches/S562-miserables5-book-07-ch02-book-08-ch01-part.json",
+    "blob": "0cd672aa428b6ae0e7095f2689a90aa538f76c05",
+    "rows": 13
+  },
+  "rowsReviewed": 15,
+  "rowsChanged": 13,
+  "unchangedRows": 2,
+  "packageSha256": "da6d2f6c8bb02525dc7aeea65d4b46f603767d6653b570a7f4b96f2520139835",
+  "greekWordsInReviewedRows": 1276,
+  "sourceWords": 1249,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 339,
+  "replayedRows": 13857,
+  "replayedBooks": 9,
+  "overlap": 9,
+  "overlapDetail": {
+    "S238-miserables-hero-name": 9
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "hugo/miserables-5, ID 02006",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S374-miserables4-book-12-ch02-part",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-22",
+  "method": "After translation, a separate second pass in which each listed row was re-read in Greek against the pinned French of the S182B seed text (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Defects found were corrected in a replayed package before hashing.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is the same model that produced the translation, so it can share its blind spots",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/miserables-4.json",
+  "baseCommit": "21a4ede804eb557afdc15bb202c9ffd2ba9d4c00",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 179,
+  "collatedRows": 12,
+  "certifiedRows": 12,
+  "certifiedRanges": [
+    [
+      "miserables-4-02513",
+      "miserables-4-02524"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "miserables-4-02513": "d17460f372ae20259abfb651fab8215a5157c4fc1b2866728b6912301215fdff",
+    "miserables-4-02514": "6be00a73cad43a42a40c138a97cba4252425f2febbe9fa690db37973ab716bd7",
+    "miserables-4-02515": "e17f563c11e65c138f02c334de760316b488eba889a1385249a04f3a2af74375",
+    "miserables-4-02516": "d21e21c9ee6e7282c52ff6ed6c3c0bff49da97990cddbb6f0c61df0c85b771a5",
+    "miserables-4-02517": "1260bfd38f3443bd42f8ff4c59ad1b2c2b1458e6b1eeaff48ae92ea7631d8a26",
+    "miserables-4-02518": "98d3350b3dc53ecac8af4a7b1bbd5e5a4a3e1e251ff4fd81a6ebe20d0b91c9af",
+    "miserables-4-02519": "fb5dbf3d80e82a8d6d200aea22847f67bf98b5201f155f21dea60aba9348fdbf",
+    "miserables-4-02520": "630ad32e813c1a88aed9caddb55ca4da6a5058a8bf12e08490bf200438ea852b",
+    "miserables-4-02521": "19aa4cbe24256f092d4abc5c1bc805f978d430b965af47ef5ffe5c6513d3f695",
+    "miserables-4-02522": "3c3b764af0d56bf499742b1617f998cb79d2f27a39155a4cd8d83943b98119ab",
+    "miserables-4-02523": "7000d9b11bf9f1688dba742ee8660cd4c6f96ec96409379bec614157008f3c9c",
+    "miserables-4-02524": "71ad14c4b989724479cab1a35f822c92914c2d591ea07ea0e7eff3904d31f607"
+  },
+  "aggregateSha256": "ec042bee0c95d184ffe7ed04ca8b22c6ea01ddffc4cb61c1c436a64848a908fb",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [
+    {
+      "id": "miserables-4-02520",
+      "note": "«Βρόμαγε ο τόπος.» -> «Γινόταν χαμός από δαύτους.»; «φραγκισκανοί, ελάχιστοι,» -> «φραγκισκανοί, Μίνιμοι,»",
+      "package": "S375-miserables4-book-12-collation-corrections-3"
+    },
+    {
+      "id": "miserables-4-02523",
+      "note": "«και τη συκιά, γιαγιά των μεσοφοριών» -> «και τη συκιά, παππού των μεσοφοριών»",
+      "package": "S375-miserables4-book-12-collation-corrections-3"
+    }
+  ],
+  "openLociNotCertified": []
+}

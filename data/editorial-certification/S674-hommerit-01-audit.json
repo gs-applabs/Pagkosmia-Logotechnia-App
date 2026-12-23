@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "pass": "S674",
+  "baselineCommit": "938e0a36ccaa079f4308ce3d8afe4566ff8062a3",
+  "work": "hugo/homme-rit",
+  "scope": "Collation corrections for hugo/homme-rit rows 1-492. 449 rows read against pinned French, 442 changed.",
+  "package": {
+    "id": "S674-hommerit-01",
+    "path": "data/corpus-sync/patches/S674-hommerit-01.json",
+    "blob": "fb0629d5733a46c376dc54a3de2ed4037c43330b",
+    "rows": 442
+  },
+  "rowsReviewed": 449,
+  "rowsChanged": 442,
+  "unchangedRows": 7,
+  "packageSha256": "570790279dd13707b55fd2c6e7904a5a27c6c3d1b00f26a1d6dc84f2046e4f5a",
+  "greekWordsInReviewedRows": 25370,
+  "sourceWords": 25554,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 450,
+  "replayedRows": 28157,
+  "replayedBooks": 12,
+  "overlap": 1,
+  "overlapDetail": {
+    "S230-hugo-latin-homoglyphs": 1
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Homme qui rit from row 493",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S390-miserables4-book-12-13-ch08-ch01-part",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-22",
+  "method": "After translation, a separate second pass in which each listed row was re-read in Greek against the pinned French of the S182B seed text (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Defects found were corrected in a replayed package before hashing.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is the same model that produced the translation, so it can share its blind spots",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/miserables-4.json",
+  "baseCommit": "17c252f7953955f81dea19fa2681e5d69d11036c",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 191,
+  "collatedRows": 24,
+  "certifiedRows": 24,
+  "certifiedRanges": [
+    [
+      "miserables-4-02830",
+      "miserables-4-02853"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "miserables-4-02830": "9c7f274a7b7908d24e2879cd1f4bbf229de24b1366d94145a0a2fe8ebd13f79e",
+    "miserables-4-02831": "8cc4554732e41f2f620b6ded60b888005df39cd5816f7821fa9513d99a522021",
+    "miserables-4-02832": "79411489b8127c8f76a31900ff333d082d5f35442f0f54acc4d5f5b2e0943b6f",
+    "miserables-4-02833": "236256880c7245bbd1850767b820381f086ea1f36cfd2dfb8d4810db5079372f",
+    "miserables-4-02834": "386f6a8211fed5725a5ad829c5ac0a6e2d7b2a3716406d10d5d02053649b6d8a",
+    "miserables-4-02835": "e1d2eb7dfa09a2f107108982aceebb105932a9d7bb627dd441da124a39a1c1c1",
+    "miserables-4-02836": "229cbbfe8b255aacb12d49d795f99d1b03432eaf555669972728e61e1a96a346",
+    "miserables-4-02837": "24ccb427d73e620be7d0e987eb57cdfa9bd7fe05e10bab216d4c6e6de8b8a3bf",
+    "miserables-4-02838": "8afefcf17e06e25e802eebf35821ff64147ba0a8232ed068be8299babc9cc79b",
+    "miserables-4-02839": "387eae3bb4e1d57e085e44f8864ad79bfb43be7ca920c39a4cf4a99683988152",
+    "miserables-4-02840": "c574837f460028d00e9c123247943b68c1d129950d6e62c6a0f4d47abc60ce4a",
+    "miserables-4-02841": "141700b27723d5c4906a7defa5cb39223bded668c30710e39233d96b7df23a50",
+    "miserables-4-02842": "368221e93a75b1d862c52d3ef0173e828bfc213b08da9bed1fb2c29d7013f88d",
+    "miserables-4-02843": "c327ce844612351137664bf2d5b499f105c95013c1b0fb03d75c227258c3512b",
+    "miserables-4-02844": "abf1bd9293484a556be6c4c5719745b6bbcc979235c2b545eedde0e49d19807f",
+    "miserables-4-02845": "ba8d4171ed0d72be54346a05d6f85fcb8a51ce33d1c7c8e4e7eb483e98d2c2f6",
+    "miserables-4-02846": "97386a41aae8b97d3e670aaafc7ea930e467bdcfe9bdc96b0f98d7a82415f624",
+    "miserables-4-02847": "9f8367ceb9160f54e1ed5e00c19df3567855155bb7f394ccbf99b5abab46b85b",
+    "miserables-4-02848": "e1b2250e33a324803c5a1f480a03289785046e5d8bd1471fa464e17c10a2ccab",
+    "miserables-4-02849": "5d908d88c22221414d2d556c27b28eae0f77a0ac2722f3cc9cfcb9ea2252d102",
+    "miserables-4-02850": "56d158c6564f3f68db22252722ee42e588d9ab290f7770c2647ac0e890d1697f",
+    "miserables-4-02851": "3716869ef8a49a21b883c2e5d579cc0d72e1e2a8f88d14ea865a5e0ae2bb10a5",
+    "miserables-4-02852": "54b42173dd3f4c5f3033916a28a778fba1600b7b00f0ab8be19953a2c55e5bfe",
+    "miserables-4-02853": "d414de67e3a816b946c8bbd8dd649cff51fca4ce84d73941c634cfee324aa45c"
+  },
+  "aggregateSha256": "87fd67ebfd713cf06316c4e96053a65339b10a2d41e5cf041a9da7cfbce07f3f",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [
+    {
+      "id": "miserables-4-02850",
+      "note": "«Δεν έβλεπε κανείς να μιλά κανένας» -> «Δεν έβλεπε κανείς κανέναν να μιλά»",
+      "package": "S391-miserables4-book-13-collation-corrections"
+    }
+  ],
+  "openLociNotCertified": []
+}

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "pass": "S252",
+  "baselineCommit": "27f5642ab1ebb8986f291b07327ffb2e711949ee",
+  "work": "hugo/miserables-3",
+  "book": 5,
+  "chapters": [
+    1,
+    2,
+    3
+  ],
+  "scope": "Marius Book V chapters I–III, IDs 00701–00737. 37 rows read against pinned French, 33 changed.",
+  "package": {
+    "id": "S252-marius-book-05-chapters-01-03",
+    "path": "data/corpus-sync/patches/S252-marius-book-05-chapters-01-03.json",
+    "blob": "1f1015d1c46f1a1ea4752aa1fadda460c440552c",
+    "rows": 33
+  },
+  "rowsReviewed": 37,
+  "rowsChanged": 33,
+  "unchangedRows": 4,
+  "packageSha256": "9658fbf09eb61fa3422f0141285d9242a57247022884426bf6f64f684340be0e",
+  "greekWordsInReviewedRows": 3746,
+  "sourceWords": 3854,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 70,
+  "replayedRows": 7002,
+  "replayedBooks": 9,
+  "overlap": 0,
+  "overlapDetail": {},
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Marius Book V chapter IV, ID 00738",
+  "unresolvedLoci": [
+    {
+      "id": "miserables-3-00703",
+      "note": "«vache enragée» idiom glossed literally with attribution to the French."
+    },
+    {
+      "id": "miserables-3-00726",
+      "note": "«plaidaille» rendered «δικηγορίζει ψευτοπράγματα»."
+    }
+  ],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

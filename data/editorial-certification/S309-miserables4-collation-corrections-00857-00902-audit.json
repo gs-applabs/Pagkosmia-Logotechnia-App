@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "pass": "S309",
+  "baselineCommit": "095127adb3f3a8ff2944ace4ffd27f7d9b900418",
+  "work": "hugo/miserables-4",
+  "book": 5,
+  "chapters": [
+    2,
+    3
+  ],
+  "scope": "Corrections found by the second-pass AI collation of Les Misérables IV Book V ch. II–III. 1 rows read against pinned French, 1 changed.",
+  "package": {
+    "id": "S309-miserables4-collation-corrections-00857-00902",
+    "path": "data/corpus-sync/patches/S309-miserables4-collation-corrections-00857-00902.json",
+    "blob": "0ef679436ba8eec3599578366d9a08bb8b6c8f73",
+    "rows": 1
+  },
+  "rowsReviewed": 1,
+  "rowsChanged": 1,
+  "unchangedRows": 0,
+  "packageSha256": "c1ff7e66f646c93d589288de111cfc99e57adb4b8fd306ea112ea59cfa84a713",
+  "greekWordsInReviewedRows": 9,
+  "sourceWords": 8,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 125,
+  "replayedRows": 9380,
+  "replayedBooks": 9,
+  "overlap": 1,
+  "overlapDetail": {
+    "S184-hugo-complete-headings": 1
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "hugo/miserables-4, ID 00903",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

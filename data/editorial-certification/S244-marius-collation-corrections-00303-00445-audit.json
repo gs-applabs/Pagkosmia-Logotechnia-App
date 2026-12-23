@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "pass": "S244",
+  "baselineCommit": "e57f3ebdc0f03fbddbe1c128c338c9c1a8ef834d",
+  "work": "hugo/miserables-3",
+  "book": 3,
+  "chapters": [
+    7,
+    8
+  ],
+  "scope": "Corrections found by the second-pass AI collation of Marius Book III 00303–00445. 10 rows read against pinned French, 10 changed.",
+  "package": {
+    "id": "S244-marius-collation-corrections-00303-00445",
+    "path": "data/corpus-sync/patches/S244-marius-collation-corrections-00303-00445.json",
+    "blob": "08a96145bb90f4b02cd856ff12eb6f0d24905711",
+    "rows": 10
+  },
+  "rowsReviewed": 10,
+  "rowsChanged": 10,
+  "unchangedRows": 0,
+  "packageSha256": "0b0a60d61fc2b940d2991ec500b387b0edf5f54e7f0b59d88769d52d9f10bad2",
+  "greekWordsInReviewedRows": 576,
+  "sourceWords": 641,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 62,
+  "replayedRows": 6722,
+  "replayedBooks": 9,
+  "overlap": 8,
+  "overlapDetail": {
+    "S242-marius-book-03-chapter-07": 3,
+    "S243-marius-book-03-chapter-08": 5
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Marius Book IV chapter I, ID 00447",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

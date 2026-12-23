@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "pass": "S273",
+  "baselineCommit": "84a7b538ea6a0350c58782c241443cc7dd391402",
+  "work": "hugo/miserables-3",
+  "book": 8,
+  "chapters": [
+    13,
+    14
+  ],
+  "scope": "Corrections found by the second-pass AI collation of Marius Book VIII chapters XIII–XIV. 1 rows read against pinned French, 1 changed.",
+  "package": {
+    "id": "S273-marius-collation-corrections-01576-01678",
+    "path": "data/corpus-sync/patches/S273-marius-collation-corrections-01576-01678.json",
+    "blob": "385a6bd34bc58cdc92e393e207c20a0a36de1e9b",
+    "rows": 1
+  },
+  "rowsReviewed": 1,
+  "rowsChanged": 1,
+  "unchangedRows": 0,
+  "packageSha256": "e9360ccbfbb9597a539dce1d6299b63747103764fb6d279dfd95723163b900eb",
+  "greekWordsInReviewedRows": 18,
+  "sourceWords": 26,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 91,
+  "replayedRows": 7907,
+  "replayedBooks": 9,
+  "overlap": 1,
+  "overlapDetail": {
+    "S272-marius-book-08-chapters-13-14": 1
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Marius Book VIII chapter XV, ID 01679",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

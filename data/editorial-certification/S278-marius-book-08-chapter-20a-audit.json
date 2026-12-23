@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "pass": "S278",
+  "baselineCommit": "c9501fbba3944d0d90cf847458e35e1620c4bbf4",
+  "work": "hugo/miserables-3",
+  "book": 8,
+  "chapters": [
+    20
+  ],
+  "scope": "Marius Book VIII chapter XX (first part), IDs 01899–01990. 92 rows read against pinned French, 86 changed.",
+  "package": {
+    "id": "S278-marius-book-08-chapter-20a",
+    "path": "data/corpus-sync/patches/S278-marius-book-08-chapter-20a.json",
+    "blob": "4b4ac09d6723ddae73604cee6397ddf44458e696",
+    "rows": 86
+  },
+  "rowsReviewed": 92,
+  "rowsChanged": 86,
+  "unchangedRows": 6,
+  "packageSha256": "a134b772c83062f67f7904ab4dc00a030c633037360ea268b9adc5d7966968e1",
+  "greekWordsInReviewedRows": 4007,
+  "sourceWords": 4239,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 96,
+  "replayedRows": 8200,
+  "replayedBooks": 9,
+  "overlap": 0,
+  "overlapDetail": {},
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Marius Book VIII chapter XX, ID 01991",
+  "unresolvedLoci": [
+    {
+      "id": "miserables-3-01932",
+      "note": "«à la crapaudine» rendered descriptively."
+    },
+    {
+      "id": "miserables-3-01938",
+      "note": "«sabbats sterlings», «mamselle Muche», «philippes»."
+    },
+    {
+      "id": "miserables-3-01954",
+      "note": "«mettre en brindesingues» rendered by sense."
+    }
+  ],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

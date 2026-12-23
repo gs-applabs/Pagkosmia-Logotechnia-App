@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S650-notredame-recheck-00048-00266",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-23",
+  "method": "The existing Greek of each listed row was displayed next to the pinned French of the S182B seed text and collated (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Small defects were corrected in a replayed package before hashing; largely rewritten rows are excluded.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is an AI model of the family that may have produced the earlier translation, so it can share its blind spots",
+    "Rows with a small correction were not displayed again after the correction",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/notre-dame.json",
+  "baseCommit": "3ddce36735eb3614a46f5cf28e0d1ef66a633f8e",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 403,
+  "collatedRows": 2,
+  "certifiedRows": 2,
+  "certifiedRanges": [
+    [
+      "notre-dame-00048",
+      "notre-dame-00048"
+    ],
+    [
+      "notre-dame-00266",
+      "notre-dame-00266"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "notre-dame-00048": "954f84b2fc3ae6248b8f9a8ae7e83da706c894a89661bd3e05b06ca1a65f82be",
+    "notre-dame-00266": "23b5f8559d5698a34cb289d3cd7682ad8bafafceb777554fd6f923c53040ef50"
+  },
+  "aggregateSha256": "60ace58a758337035e2c3eedf32da3b7529ebdc07de06188b3d9cc28a41cbb42",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [],
+  "openLociNotCertified": []
+}

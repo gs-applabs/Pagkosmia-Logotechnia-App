@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "pass": "S229",
+  "baselineCommit": "2254394374805e7acc036bfb6871d706611130a0",
+  "work": "hugo/homme-rit.json",
+  "book": 1,
+  "part": 2,
+  "chapters": [
+    12
+  ],
+  "scope": "L'Homme qui rit, chapter XII «Écosse, Irlande et Angleterre», IDs 02058–02154 (urgent fix of an obscene rendering at 02133 and the surrounding raw machine translation). 97 rows read against pinned French, 96 changed.",
+  "package": {
+    "id": "S229-homme-rit-part2-book01-chapter-12",
+    "path": "data/corpus-sync/patches/S229-homme-rit-part2-book01-chapter-12.json",
+    "blob": "fd1583294ca0343e2b3ec9e66b0a24b29ce20dc2",
+    "rows": 96
+  },
+  "rowsReviewed": 97,
+  "rowsChanged": 96,
+  "unchangedRows": 1,
+  "packageSha256": "5cb15b4b8d461498e4c5f8233bada653a8b39fbc58e56e80e742b0890b6cb865",
+  "greekWordsInReviewedRows": 2776,
+  "sourceWords": 2652,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 47,
+  "replayedRows": 5040,
+  "replayedBooks": 6,
+  "overlap": 0,
+  "overlapDetail": {},
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Fantine Book II chapter I, ID 00473",
+  "unresolvedLoci": [
+    {
+      "id": "homme-rit-02062",
+      "note": "«tour»/«pour» court-privilege pun kept as τουρ/πουρ; the tour is explained in 02064."
+    },
+    {
+      "id": "homme-rit-02064",
+      "note": "«platitude française» rendered as ρηχότητα; historical sense of the etiquette term not verified."
+    },
+    {
+      "id": "homme-rit-02070",
+      "note": "«biscayens» (heavy musket balls), family and borough names transliterated; not collated with an annotated edition."
+    },
+    {
+      "id": "homme-rit-02071",
+      "note": "«Gajothel» transliterated Γκαζοτέλ; «jeux fermes» rendered κλειστά παιχνίδια, betting sense uncertain."
+    },
+    {
+      "id": "homme-rit-02077",
+      "note": "«boisseaux» rendered μόδια; «Château-Vert» translated Πράσινος Πύργος."
+    },
+    {
+      "id": "homme-rit-02087",
+      "note": "Hugo's given name «Eleanor» for a male doctor kept as printed."
+    },
+    {
+      "id": "homme-rit-02126",
+      "note": "Boxing term «chancery» retained with gloss."
+    },
+    {
+      "id": "homme-rit-02152",
+      "note": "Name Gwynplaine now Γκουίνπλεν; other chapters of this work still carry inconsistent machine forms (also Τζοζιάν for Ζοζιάν)."
+    }
+  ],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

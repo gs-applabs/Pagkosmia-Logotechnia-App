@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S594-han-islande-prefaces-1833-1823",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-22",
+  "method": "After translation, a separate second pass in which each listed row was re-read in Greek against the pinned French of the S182B seed text (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Defects found were corrected in a replayed package before hashing.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is the same model that produced the translation, so it can share its blind spots",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/han-islande.json",
+  "baseCommit": "a4a7e03822191860eabb980bd63015eccf2b17d8",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 372,
+  "collatedRows": 16,
+  "certifiedRows": 16,
+  "certifiedRanges": [
+    [
+      "han-islande-00001",
+      "han-islande-00012"
+    ],
+    [
+      "han-islande-00014",
+      "han-islande-00017"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "han-islande-00001": "7669d0d07480a98eee8806d2599e77971e233e9e177e8ad07ce1ec3c6ff542b3",
+    "han-islande-00002": "83dfb0062127c999d07755d04384b84fbf845cc94b6c1b582c4513870f66bb03",
+    "han-islande-00003": "4bb0767abde6dcd95042f2ffb4d2e67b85ab274ed4a66167fd8920f0b8f4d6dd",
+    "han-islande-00004": "2d168843787f011b6f937fdc8e92453104214185365253f99e831b74294a7784",
+    "han-islande-00005": "0817e3a731da8060bf18db5e110809435de9867aca43fb53e6851e674b8b6978",
+    "han-islande-00006": "bed94a7a52b8154b623920cd7468482503c6e13482e67022bd0fd86d649c9942",
+    "han-islande-00007": "e4a3296a4bb521bd59b6a9a8a5c720ce3751740340118cd617a89e688c28168c",
+    "han-islande-00008": "f3cb813c97971903a30d4e0b14a73ff29410a2e69752bb948ed16babf7a3268a",
+    "han-islande-00009": "5a14d647cb49bd20e365e017301a61e703f79c86b19e746acd39feb892f805ce",
+    "han-islande-00010": "3ec8d00804ebb3c192828d4b56a1de4590993d71198dfc01bdbdff77696564b9",
+    "han-islande-00011": "639575433e1382c5530b33f850bffb169fed0d00cba396b96302e94e5efcada3",
+    "han-islande-00012": "7c0e568244ecefb634a0c46465f0365b540536d87896e9f6da6bee9279778917",
+    "han-islande-00014": "0f2cf51bbbb40babdfc597a8700566fb66c7e92996597b154a7252f36bb7e73e",
+    "han-islande-00015": "0b4f98aa395407eaadea3bd8ba28c9a95577a3d7176f0ea1533f829e3ea2ebe9",
+    "han-islande-00016": "cdef1e0f075c54059926148e18b238433e63458c56673f0c0ae3e1d22bd60743",
+    "han-islande-00017": "d21756b2c139d821a3b0a824772f272639587b9bc5e861514bfb233f2c679e0b"
+  },
+  "aggregateSha256": "e639cffd454d4e2a69acefa7bff0724df4378895195f18c0468370f6281b7fb0",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [
+    {
+      "id": "han-islande-00015",
+      "note": "«πείθοντάς τον ότι» -> «πείθοντας τον εαυτό του ότι»",
+      "package": "S595-han-islande-collation-corrections-1"
+    }
+  ],
+  "openLociNotCertified": []
+}

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S542-miserables5-book-06-ch02-part",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-22",
+  "method": "After translation, a separate second pass in which each listed row was re-read in Greek against the pinned French of the S182B seed text (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Defects found were corrected in a replayed package before hashing.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is the same model that produced the translation, so it can share its blind spots",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/miserables-5.json",
+  "baseCommit": "6e0f25e6619b0f18cfa54feb54881990bd223418",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 322,
+  "collatedRows": 22,
+  "certifiedRows": 22,
+  "certifiedRanges": [
+    [
+      "miserables-5-01702",
+      "miserables-5-01723"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "miserables-5-01702": "d6c578d0904e8807e1311a95364e831f3a984038d6b8354a7340e09ed5c5b2ad",
+    "miserables-5-01703": "da4c43e2888b6f829c165705e79a9fe164f38b7dd100acdbcc6809422581917c",
+    "miserables-5-01704": "8962bd9ef7d772b902d4f2ba6057781fce6fbc2874b71780c8a628350d47d11d",
+    "miserables-5-01705": "5785bc764e38d4280b60336ad462e9436dc5c6fa85f7e6d75fb096e3deb707fb",
+    "miserables-5-01706": "58bec0b8a4366aae869b3a75eaa7a574ee459d3aed3c1e54106dd5daad3e86b8",
+    "miserables-5-01707": "3ade49655fdbf39cee6826a14b6b568cf8a47f3f909853b26f453e6f2ee9c567",
+    "miserables-5-01708": "018baea20b3fad3842671c46f35690f9e1b187cb56e1ea936d97db906cdee981",
+    "miserables-5-01709": "bb6646515b307028a7afd13fd9b78e089796ac03462bed3527b01ce4f0731dfc",
+    "miserables-5-01710": "f88f34723852e9e412dead265623301c9ce7939953ef99b392fb9f494deb4ce9",
+    "miserables-5-01711": "64316a33d27838d402df5b5b6d2050f7be367882b7e5986fa1550ca776894faf",
+    "miserables-5-01712": "0decffda348cbf112b08bc92e30c3f0f8104617d1dc2d3ce38c54e83e222aa52",
+    "miserables-5-01713": "685ce8521c5f6c488d6db05842d7c106ef067a1f0c5754d25f2bf0c9349b1391",
+    "miserables-5-01714": "649621825ce703d885a77c5a2ee71ac729c02d470a83c952b51b48ff0277ccaf",
+    "miserables-5-01715": "ac31cd033df8095c797766878eb1ae78ef26301398d1b9674a974f50f316acbc",
+    "miserables-5-01716": "d797130ea0877a5abe89a0112e90854b577961c80a5722e65f610a6536ed9fed",
+    "miserables-5-01717": "88d65e5be1d137763ec4820b2c019031c781f90a30b1eb2c892490740bfd35ea",
+    "miserables-5-01718": "5b8a0c12a50c9e0282b051d7595c2cbf745b8b7ba2f2ed811f236a357d5866d9",
+    "miserables-5-01719": "0c59c2185d43248cef1bd908687aa81b5c13bcae11b2badad5ee7ce090ec022e",
+    "miserables-5-01720": "0485aa22d5486f66d4a39dc0ab81976f96914a76e4d91de309d954ef39b6059e",
+    "miserables-5-01721": "259d7b8f5a23ef54ffc6895fabd6c333179a48d431b7fe3755d936c374bd586e",
+    "miserables-5-01722": "ee788975811a1441968dde5d488da239c91c5c46f38014ac08670bf8c0014062",
+    "miserables-5-01723": "b506d4c06ce81d4bdbd45765a784f3e6c4609a27554bab1658099dc3bb897f30"
+  },
+  "aggregateSha256": "d11152bef656a014631f8ec2d3c3146384a1efccb9f9d89bc7f3620f4ca381e2",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [
+    {
+      "id": "miserables-5-01720",
+      "note": "«Αφήστε τους χαλινούς, στις χαρές σας.» -> «Αφήστε τις χαρές σας χωρίς χαλινό.»; «επειδή η χολέρα σας λέγεται χολέρα-μόρμπους» -> «επειδή η παλιά θανατερή κόψη λέγεται τώρα χολέρα-μόρμπους»; «Εκεί ασκούσα τις καταστροφές μου.» -> «Έκανα εκεί θραύση.»",
+      "package": "S543-miserables5-book-06-collation-corrections-4"
+    }
+  ],
+  "openLociNotCertified": []
+}

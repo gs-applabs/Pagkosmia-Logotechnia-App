@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S566-miserables5-book-08-ch01-ch02-part",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-22",
+  "method": "After translation, a separate second pass in which each listed row was re-read in Greek against the pinned French of the S182B seed text (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Defects found were corrected in a replayed package before hashing.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is the same model that produced the translation, so it can share its blind spots",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/miserables-5.json",
+  "baseCommit": "ba7c874946afe384bb97da7fc36b0e747ed09e5e",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 344,
+  "collatedRows": 27,
+  "certifiedRows": 27,
+  "certifiedRanges": [
+    [
+      "miserables-5-02064",
+      "miserables-5-02080"
+    ],
+    [
+      "miserables-5-02082",
+      "miserables-5-02091"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "miserables-5-02064": "f24d153f4932c0eafd887d063deaf08bfaa79cdf68f4c811c6154b0e2c2021a2",
+    "miserables-5-02065": "82012983e62a3de3e11ffccb4aa9ab622371f6827ef5fbd0121f52095029ba11",
+    "miserables-5-02066": "737dc983090a4c3f0a8e6f4713243477efa9ef38345b765a3c282da883e24261",
+    "miserables-5-02067": "f270de4c92e71c375dc57ab8f01fa6403752d99bac3d6e09aa3597c7d15b0e5d",
+    "miserables-5-02068": "f161cafbb74b17d11f60dd127c8d66cc65b75c9f669b3ff9a54a2c231376d486",
+    "miserables-5-02069": "29ac75f143d26735bb46ed5b4a13d686c00db30b56f4e0dd21cddd30684d9071",
+    "miserables-5-02070": "2fe25be52144aa25e0dbc745bcb5730aa22547256284045f0566255a18594427",
+    "miserables-5-02071": "2271c6d97940a920d771cfd65538c06432a805049f05ec96a82674c66c257cf7",
+    "miserables-5-02072": "25075e77707c5a09315c7d4070d4194b9dd6a48334747e8526a5b09bea132719",
+    "miserables-5-02073": "d767f40c4fb56ce68da0cc1a5d85d1f010ed6e6e72e604e7008a748938e99845",
+    "miserables-5-02074": "76563c3c3840dd363d15a17a984d3eed80deda17f4e0a78310069f9be45e76f5",
+    "miserables-5-02075": "5aa4930e9c4dcb95c1b981c0a74b1765794a54022ad15d924140232d45c00272",
+    "miserables-5-02076": "43afe7b8ff8da97d30b736105407250cdb01fe9086439e185b51106f315840ed",
+    "miserables-5-02077": "d5218d076fbf8cd1e6de5be2f1690fe460cef6c6fd7065520dfce918b8dbf02a",
+    "miserables-5-02078": "148db30d18633bef0040f09e9d17debbd96c3d4fcbb8abab4bf78c48e1b63a8d",
+    "miserables-5-02079": "dec1f89ca02fe424735c8ae7844785ba16c12d962da5cf87215208f1318e86f2",
+    "miserables-5-02080": "32f5fb7c0cbef87fb21fbcc6a652c48f788a53efb9bfcc1b67b8a3bd28a96391",
+    "miserables-5-02082": "6129a1ff162aeefccac5d312f67191e3912cc18bf693b98fb8182ea61ac07eda",
+    "miserables-5-02083": "897ca98eb930bd5060114ea085d1c1ae692f52c7b10419d8dd27c93d50f55c28",
+    "miserables-5-02084": "ce1fdaea8a40ba858b1a57f42fe356d41fd84f2b9c87cae3d53ddb48ec9dfe7a",
+    "miserables-5-02085": "51305626d6822373d6a6c55170a34dccbef02998b7676bec0b3970e70f85dd6c",
+    "miserables-5-02086": "ae8bc9f8fb4084da60eae644b015978e899cffdc3c9314719a10ffdb4b24a65e",
+    "miserables-5-02087": "a9bdacb4fd1fcef4f289246e90074178f5308e1e7caba8f9751bd4ca4914f1f7",
+    "miserables-5-02088": "0c81e297c756a78a102fac6d9ba6b82f46afc7c9c3732db4944ca25b7b20be42",
+    "miserables-5-02089": "bd559b39992fd3d42e5aeb40c6ba3b1c9cc7c3a4f15143dc9d2f5ad9d4944bf8",
+    "miserables-5-02090": "badeb8bc01c1bd8f500819e34ea66895bda1aa1952724407a823d5ab1666ff50",
+    "miserables-5-02091": "fc1985b940f4938bb96b42a518c9708b92729f2038588cc26943632af378d9ae"
+  },
+  "aggregateSha256": "0d67c1fb210f796cf2f0df8c72d2c8fd6433b396e0f08ae3918a39efea3499bd",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [
+    {
+      "id": "miserables-5-02086",
+      "note": "«Είναι φανταστικά φαινόμενα που έχουν οι άνθρωποι.» -> «Είναι ιδιότροπα φερσίματα που έχουν οι άνθρωποι.»",
+      "package": "S567-miserables5-book-08-collation-corrections-2"
+    }
+  ],
+  "openLociNotCertified": []
+}

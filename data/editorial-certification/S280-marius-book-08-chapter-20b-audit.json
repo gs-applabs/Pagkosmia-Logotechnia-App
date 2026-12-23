@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "pass": "S280",
+  "baselineCommit": "1576f8fda61606c57fc2082a83219e053717214d",
+  "work": "hugo/miserables-3",
+  "book": 8,
+  "chapters": [
+    20
+  ],
+  "scope": "Marius Book VIII chapter XX (end) and heading of chapter XXI, IDs 01991–02166. 176 rows read against pinned French, 170 changed.",
+  "package": {
+    "id": "S280-marius-book-08-chapter-20b",
+    "path": "data/corpus-sync/patches/S280-marius-book-08-chapter-20b.json",
+    "blob": "ad15a18f5239629498d4e4f78795942986315dd1",
+    "rows": 170
+  },
+  "rowsReviewed": 176,
+  "rowsChanged": 170,
+  "unchangedRows": 6,
+  "packageSha256": "480477709720d86b017cddf96ca340e3657ea91a748d34b23f33c9ff1c522028",
+  "greekWordsInReviewedRows": 4436,
+  "sourceWords": 4675,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 98,
+  "replayedRows": 8374,
+  "replayedBooks": 9,
+  "overlap": 1,
+  "overlapDetail": {
+    "S184-hugo-complete-headings": 1
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Marius Book VIII chapter XXI, ID 02167",
+  "unresolvedLoci": [
+    {
+      "id": "miserables-3-02059",
+      "note": "«cache-nez» (mask/muffler)."
+    },
+    {
+      "id": "miserables-3-02125",
+      "note": "«escarper» argot."
+    },
+    {
+      "id": "miserables-3-02146",
+      "note": "«lard dans la souricière» argot."
+    },
+    {
+      "id": "miserables-3-02159",
+      "note": "«les railles» argot."
+    }
+  ],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

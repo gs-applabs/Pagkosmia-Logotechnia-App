@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "pass": "S261",
+  "baselineCommit": "5c8d821e998e9c4d617c06e068a31a245bb31c7b",
+  "work": "hugo/miserables-3",
+  "book": 7,
+  "chapters": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "scope": "Corrections found by the second-pass AI collation of Marius Book VII (00950–01014). 5 rows read against pinned French, 5 changed.",
+  "package": {
+    "id": "S261-marius-collation-corrections-00950-01014",
+    "path": "data/corpus-sync/patches/S261-marius-collation-corrections-00950-01014.json",
+    "blob": "ca6b1ad8b6ac38d707f2f4b5117633f00ad154f2",
+    "rows": 5
+  },
+  "rowsReviewed": 5,
+  "rowsChanged": 5,
+  "unchangedRows": 0,
+  "packageSha256": "5ede9f1be452358a77ae36de4f55bff719f2763e46b3e79fffe56bc5a4136b8e",
+  "greekWordsInReviewedRows": 646,
+  "sourceWords": 646,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 79,
+  "replayedRows": 7280,
+  "replayedBooks": 9,
+  "overlap": 5,
+  "overlapDetail": {
+    "S260-marius-book-07-chapters-01-04": 5
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Marius Book VIII, ID 01015",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

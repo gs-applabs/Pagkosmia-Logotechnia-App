@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "pass": "S353",
+  "baselineCommit": "aa6ba43fd9fc1072872461b3bd3366ada5e798d0",
+  "work": "hugo/miserables-4",
+  "book": 10,
+  "chapters": [
+    2
+  ],
+  "scope": "Corrections found by the second-pass AI collation of Les Misérables IV Book X (part 2). 1 rows read against pinned French, 1 changed.",
+  "package": {
+    "id": "S353-miserables4-book-10-collation-corrections-3",
+    "path": "data/corpus-sync/patches/S353-miserables4-book-10-collation-corrections-3.json",
+    "blob": "de353a9f0e4cd717734c86b0278c476ce1c8f3ee",
+    "rows": 1
+  },
+  "rowsReviewed": 1,
+  "rowsChanged": 1,
+  "unchangedRows": 0,
+  "packageSha256": "1444ac60ddf52403c71b7933d2827a9e1e5835d8dda21136d322394cdd08405e",
+  "greekWordsInReviewedRows": 45,
+  "sourceWords": 41,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 163,
+  "replayedRows": 10657,
+  "replayedBooks": 9,
+  "overlap": 1,
+  "overlapDetail": {
+    "S352-miserables4-book-10-ch02-part": 1
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "hugo/miserables-4, ID 02180",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

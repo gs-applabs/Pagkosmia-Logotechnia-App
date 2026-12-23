@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S398-miserables4-book-14-ch01-ch02-part",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-22",
+  "method": "After translation, a separate second pass in which each listed row was re-read in Greek against the pinned French of the S182B seed text (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Defects found were corrected in a replayed package before hashing.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is the same model that produced the translation, so it can share its blind spots",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/miserables-4.json",
+  "baseCommit": "d2745eea65fcdbbf749c2daa6f3ad79784a9ec8c",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 198,
+  "collatedRows": 44,
+  "certifiedRows": 44,
+  "certifiedRanges": [
+    [
+      "miserables-4-02899",
+      "miserables-4-02942"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "miserables-4-02899": "4dee26f63513768db9a5a084742f552b900493f953cf941fd0e8f94815796678",
+    "miserables-4-02900": "359d8a1a502738c49efe4f98d97cb0feba75ceb55ee542c5feea6ffd563c627d",
+    "miserables-4-02901": "34ff2b47cc2d7af1edf131160f0a10e1c10713ab24661e6f6e9002677c0741d0",
+    "miserables-4-02902": "3518c2fbbabffde6478e4a6e8b96158f35fe673ea4beab097bceb71bd7e4f293",
+    "miserables-4-02903": "23d98b2790c58e94203317f51fe4b6d07d2630ec77182b683c1275ace269f3b8",
+    "miserables-4-02904": "68d991215879e0c995b9b3900261a2ef4080194e51df79cd4e22fce802db6912",
+    "miserables-4-02905": "f9c3360817896ea5c40454dbc3e725b51f0f1571042f80531e33b61051eb8fdc",
+    "miserables-4-02906": "3bec29721b073cf37b32098fc8fa3f4f2de88b6d73083c5ebc27c5dbb0b064f4",
+    "miserables-4-02907": "5456568b8e0a7f167e536fd2f6eb070b53d629ab5158a968fa2911873391dbff",
+    "miserables-4-02908": "42ca31297b9fcf26bea1fa7d7c24ccf2d3b2f6efc1361eede20234d3476bcd5f",
+    "miserables-4-02909": "3da09ef84f3defbeb4e05c24a0d2252bf04acd942dced3652611ceb59ec1dd68",
+    "miserables-4-02910": "43965d99f7fa07de7614965bfab3db2d157b7aa93c7c2fa9d56e6b899ccb5149",
+    "miserables-4-02911": "bbec3261a74127cab99389898fc34a134b382388a168aef90b1e61e4b0e78c68",
+    "miserables-4-02912": "474e86c8029f0dfdea36daa3fe4fdb28949c227fdd9cf7ed74b29780bbdeb5ab",
+    "miserables-4-02913": "0c8c09f5d84d6acf429cce689242f8e5fa3baf01bb426d99763e96ea76c8a79f",
+    "miserables-4-02914": "bc72529f0ea190335d3f10142723be5fd51d9910c6ff15c15558570415c01d7e",
+    "miserables-4-02915": "ff70aeae456fe1cc64a839ae4ee9719410c854ff2e2c155e219daeb6a062968c",
+    "miserables-4-02916": "a86835fc68ff206ab2b12c9cc137e8f2fc6a6855e826b3d850ea26de1ed7f8c9",
+    "miserables-4-02917": "a5982936e0a6400cee58a1435ef34e7b638b92041cada0ac8c9d2f953f5d3d8b",
+    "miserables-4-02918": "25fa2ae900aa5520d43463a2c54fcfac263ec0bc86f5d245b13963ed05625980",
+    "miserables-4-02919": "f933c6531c9c52dfd45c641e1f473eb779e37ad879575990aae88badbeb30ca6",
+    "miserables-4-02920": "79f995d0f6cb828eb7e0f20e6863a6349d1a37434cc127cf5ebc35c1f973bd5a",
+    "miserables-4-02921": "8b691502ca70c21d345c24aa96d243d12a9d8507873e065f2b363dfb73a89bd7",
+    "miserables-4-02922": "507a30501f75e42131cda26e0c1ae4c42a462881da399df37187995bf87acbae",
+    "miserables-4-02923": "eb6aa1299b1ea3f10b93e1683383a0c6452f991747b8a0cf41e7621f555c93aa",
+    "miserables-4-02924": "5eef5e227095a288137322bc87cac09edc2708a6779cc8ab7e1f83bab7d3e426",
+    "miserables-4-02925": "479a0e0a1198dfd7122bfb9253b91f86f2d843fb47f49a31d17e9a8b089c739b",
+    "miserables-4-02926": "f6d123ba695bd20a98eb6977bae38e6aa2df824717275b25c5ca42acf634af0b",
+    "miserables-4-02927": "1bc07ea152244de16ae6e2d63735a8fbc1c16f1ab4d9c2a43653676055be7c68",
+    "miserables-4-02928": "d6f468cc3297ef59763ebcbf5df502ac424f2d5c24bd3fb6125fb56eb41d28fc",
+    "miserables-4-02929": "03c550bd8f86d79283a3730edbca1a0b14ec333b4393459af203ea211fd1c148",
+    "miserables-4-02930": "ff605f0a339ab0f7ffaeac3538a829692788116a0c4f987ef42f2c611ca4f2d6",
+    "miserables-4-02931": "6d11d11671b90d6b99877bc1d503d868a53546f54da47b09c0220ca096a709c6",
+    "miserables-4-02932": "4a001532a00e8d9bd69eed6d1e08e030389bdcb52eb16111dd71599a884befdd",
+    "miserables-4-02933": "989fd6ca3853202150cc02eea75b754c87832144baf3babd5c7a702c2895070a",
+    "miserables-4-02934": "7a305aa17d40076ab27c9e33d0a1075f0633550fedc67f548077f4982609c04c",
+    "miserables-4-02935": "2a2a450876abbc893a90dbc9136ddd8cf1767d6cef80ec0b5c45e0e92e1af09d",
+    "miserables-4-02936": "092d7941ff2d4d45368c59560b7be612be42b7e780fab949bcc02a73e29156b3",
+    "miserables-4-02937": "b2ac6dbd76d6a08e1370d306fe8fecbc094cf45a2c0f1d8b48939ee0339027a5",
+    "miserables-4-02938": "a51bd69f2d3394f194a2f8a1f39a3ef03bde469595901b2563041b812fc5f3d4",
+    "miserables-4-02939": "49ee4136ed1b60c409c7a14fb11801f0abe36e6d509499ce84a97a35df7eca6f",
+    "miserables-4-02940": "a393c611fb0b7606cd3ad9591982a8d665ee949d68fd3bcc6aa44a5344462cce",
+    "miserables-4-02941": "48694bbe567b86caa522283d14618ac3b3e17ae92849b8ec85fbb35304c7e100",
+    "miserables-4-02942": "286a16cf207dcf2197fe35e661cc894a7b382f70893ac250e0b0c139a2b17fca"
+  },
+  "aggregateSha256": "c13ffc8b1d08b62f83491a6a5e03e2d1f083ea51fe4fd3b22c956946c2360f72",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [
+    {
+      "id": "miserables-4-02903",
+      "note": "«Με την κότα στο σακό,» -> «Με την κότα στο καπέλο,»",
+      "package": "S399-miserables4-book-14-collation-corrections-2"
+    },
+    {
+      "id": "miserables-4-02938",
+      "note": "«ο σωματικός τράνταγμα» -> «το σωματικό τράνταγμα»",
+      "package": "S399-miserables4-book-14-collation-corrections-2"
+    }
+  ],
+  "openLociNotCertified": []
+}

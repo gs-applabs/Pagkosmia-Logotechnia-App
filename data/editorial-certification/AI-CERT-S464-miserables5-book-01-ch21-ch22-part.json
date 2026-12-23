@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S464-miserables5-book-01-ch21-ch22-part",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-22",
+  "method": "After translation, a separate second pass in which each listed row was re-read in Greek against the pinned French of the S182B seed text (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Defects found were corrected in a replayed package before hashing.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is the same model that produced the translation, so it can share its blind spots",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/miserables-5.json",
+  "baseCommit": "26285523b88a3c040d27409d7af4af94ab40bb6e",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 256,
+  "collatedRows": 12,
+  "certifiedRows": 12,
+  "certifiedRanges": [
+    [
+      "miserables-5-00701",
+      "miserables-5-00709"
+    ],
+    [
+      "miserables-5-00711",
+      "miserables-5-00713"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "miserables-5-00701": "0ccc3e83cb7a09497adf38dffd9821e3030b905b0c52e0c015b6611044c43cfc",
+    "miserables-5-00702": "797cfbdab5f92435f7d8620eeb48e457a0470340c4ae642a9ff18b0c6bd3526f",
+    "miserables-5-00703": "6edfac649dd2e69a218cc132c1d9f9101311d800286dfeada0b30ce1be744c7d",
+    "miserables-5-00704": "e00a5e69075a1f5093051adfb2cc17542c55d7fc142f363c3f2dbbde92c7afe5",
+    "miserables-5-00705": "b8dd86199290a610a9e4d2185f734ae7b268bf9990f1f06e387d8e1ff4e5a486",
+    "miserables-5-00706": "b05762338cfbf1e0ce47e0fcd4207adf747f95a94006d5fcbdc92333291df825",
+    "miserables-5-00707": "dbadf3f9ab3e46e26c28e86da76473cb1d1d2774e2cae584082c859263aa70e8",
+    "miserables-5-00708": "4886a292995f8804f318fd5240a832c5e9d9c1d1970a3087fa6999ac433a180a",
+    "miserables-5-00709": "166c80ed6018f8c27126789ba033f46a00951e1e105d2e07ff1be1cfb6330e56",
+    "miserables-5-00711": "81823ce25d1efaf62e48bdf5ce3f2fc24c260414a5ad9c53d932008e8aace24c",
+    "miserables-5-00712": "c3ca4cf382d07579ca0a4d28ee390d2bb9c6c699ac7706f72c3a021dd84cb402",
+    "miserables-5-00713": "1c4a61de8e0c1d76b0fa28cf32b50d577975316d82d84ffd8ce7faac20b76c27"
+  },
+  "aggregateSha256": "475c6cac6cca89eed68f728c8577fdf82a78328735a6fba943e8c63df930f96f",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [
+    {
+      "id": "miserables-5-00708",
+      "note": "«Δεν του έμενε παρά ένα κομμάτι από τέσσερα σπαθιά· ένα παραπάνω από του Φραγκίσκου Α΄ στο Μαρινιάνο.» -> «Από τέσσερα σπαθιά δεν του έμενε πια παρά ένα κολοβό στέλεχος· ένα σπαθί περισσότερο από τον Φραγκίσκο Α΄ στο Μαρινιάνο.»",
+      "package": "S465-miserables5-book-01-collation-corrections-23"
+    }
+  ],
+  "openLociNotCertified": []
+}

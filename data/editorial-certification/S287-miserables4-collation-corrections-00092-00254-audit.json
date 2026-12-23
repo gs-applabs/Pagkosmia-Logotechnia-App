@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "pass": "S287",
+  "baselineCommit": "c1e314b6642a507eb2d2375876b3bb01c7d5ce7f",
+  "work": "hugo/miserables-4",
+  "book": 1,
+  "chapters": [
+    4,
+    5
+  ],
+  "scope": "Corrections found by the second-pass AI collation of Les Misérables IV Book I chapters IV–V. 8 rows read against pinned French, 8 changed.",
+  "package": {
+    "id": "S287-miserables4-collation-corrections-00092-00254",
+    "path": "data/corpus-sync/patches/S287-miserables4-collation-corrections-00092-00254.json",
+    "blob": "c94f6d046538882e34a7617bd69b630b230706bc",
+    "rows": 8
+  },
+  "rowsReviewed": 8,
+  "rowsChanged": 8,
+  "unchangedRows": 0,
+  "packageSha256": "10739c4e69d76c57828e4d616b81cf1e761cfc550b647af928023c8601e646c4",
+  "greekWordsInReviewedRows": 930,
+  "sourceWords": 955,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 105,
+  "replayedRows": 8739,
+  "replayedBooks": 9,
+  "overlap": 8,
+  "overlapDetail": {
+    "S286-miserables4-book-01-chapters-04-05": 8
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "hugo/miserables-4, ID 00255",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

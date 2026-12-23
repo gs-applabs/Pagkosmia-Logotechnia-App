@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S528-miserables5-book-05-ch06-part",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-22",
+  "method": "After translation, a separate second pass in which each listed row was re-read in Greek against the pinned French of the S182B seed text (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Defects found were corrected in a replayed package before hashing.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is the same model that produced the translation, so it can share its blind spots",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/miserables-5.json",
+  "baseCommit": "704e52e08ba25db8df95dcdc165ebc10441779cb",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 309,
+  "collatedRows": 5,
+  "certifiedRows": 5,
+  "certifiedRanges": [
+    [
+      "miserables-5-01504",
+      "miserables-5-01508"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "miserables-5-01504": "b72c63fe5807f4927d765cd618cf527d8e42725d07ea8d24ea573e725d78bf81",
+    "miserables-5-01505": "06b4c412a57964dea3ae2e950c204e04c9c6304fa76984df2ddeb5b87dceeaf1",
+    "miserables-5-01506": "b76ffc1f020a3c645a66898506eb58c39d015b954f41d1e0f72a6b15ab8969a0",
+    "miserables-5-01507": "6abc2d44bcd21e962a8953a01f2d56817012f8bde870b45b74a9b8de17830f8c",
+    "miserables-5-01508": "9d69dfd66e500454cece33f1b11921dfdea5f453cc9063b26ebd3f8905fbf106"
+  },
+  "aggregateSha256": "25de1c340b5f1f355f2e0df761b2edbdd7066b6abe1b2e9e3c86b6a769861f2b",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [
+    {
+      "id": "miserables-5-01504",
+      "note": "«Μόλις έβγαινε ο Κουγιάς, έμπαινε ο Γκαμάς» -> «Μόλις έβγαινε ο Κυζάς, έμπαινε ο Καμάτσο»; «Δεν είχαν υποπόδια» -> «Δεν είχαν λουριά κάτω από το πέλμα»",
+      "package": "S529-miserables5-book-05-collation-corrections-7"
+    }
+  ],
+  "openLociNotCertified": []
+}

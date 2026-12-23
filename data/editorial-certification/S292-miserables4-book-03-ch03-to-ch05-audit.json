@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "pass": "S292",
+  "baselineCommit": "258a9a60f2013d939bde33360a3a968bc8888c93",
+  "work": "hugo/miserables-4",
+  "book": 3,
+  "chapters": [
+    3,
+    5
+  ],
+  "scope": "Les Misérables IV Book III chapters III–V, IDs 00553–00608. 56 rows read against pinned French, 53 changed.",
+  "package": {
+    "id": "S292-miserables4-book-03-ch03-to-ch05",
+    "path": "data/corpus-sync/patches/S292-miserables4-book-03-ch03-to-ch05.json",
+    "blob": "c78c82224093be333a8f815f1eb8c06be8e58cc3",
+    "rows": 53
+  },
+  "rowsReviewed": 56,
+  "rowsChanged": 53,
+  "unchangedRows": 3,
+  "packageSha256": "4315998f33139c77d15775c4c1a21941c120f6ea66ae654e3af80b1ecdb76574",
+  "greekWordsInReviewedRows": 3375,
+  "sourceWords": 3523,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 110,
+  "replayedRows": 9084,
+  "replayedBooks": 9,
+  "overlap": 15,
+  "overlapDetail": {
+    "S238-miserables-hero-name": 15
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "hugo/miserables-4, ID 00609",
+  "unresolvedLoci": [
+    {
+      "id": "miserables-4-00560",
+      "note": "«à faire un nez»: rendered as drawing exercise."
+    }
+  ],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

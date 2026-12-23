@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "pass": "S610",
+  "baselineCommit": "97ab12de213da53679f72ba2f3549549dc8ee0b6",
+  "work": "hugo/miserables-2",
+  "scope": "Collation corrections for hugo/miserables-2 rows 1774-2514. 51 rows read against pinned French, 51 changed.",
+  "package": {
+    "id": "S610-miserables-05",
+    "path": "data/corpus-sync/patches/S610-miserables-05.json",
+    "blob": "075beec8de52584da15ec806a2bfc8751b500f5b",
+    "rows": 51
+  },
+  "rowsReviewed": 51,
+  "rowsChanged": 51,
+  "unchangedRows": 0,
+  "packageSha256": "1803c599cef5a304a69d4cce756ab9b248f096bb117f93d9921ace870e4367a1",
+  "greekWordsInReviewedRows": 2936,
+  "sourceWords": 2960,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 386,
+  "replayedRows": 15191,
+  "replayedBooks": 9,
+  "overlap": 57,
+  "overlapDetail": {
+    "S221-cosette-cemeteries-chapters-01-02": 5,
+    "S222-cosette-cemeteries-chapter-03": 32,
+    "S223-cosette-cemeteries-chapters-04-05": 5,
+    "S224-cosette-cemeteries-chapters-06-09": 9,
+    "S238-miserables-hero-name": 6
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Les Misérables I from row 1",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

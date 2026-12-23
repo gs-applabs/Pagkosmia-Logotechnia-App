@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S298-miserables4-book-03-ch08-part",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-22",
+  "method": "After translation, a separate second pass in which each listed row was re-read in Greek against the pinned French of the S182B seed text (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Defects found were corrected in a replayed package before hashing.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is the same model that produced the translation, so it can share its blind spots",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/miserables-4.json",
+  "baseCommit": "b9b66a3c0944b8dd9145993797e8aedbc981d7c6",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 117,
+  "collatedRows": 12,
+  "certifiedRows": 12,
+  "certifiedRanges": [
+    [
+      "miserables-4-00701",
+      "miserables-4-00712"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "miserables-4-00701": "ac63d160cac58c7d0eeb0538af173ae3b6210faf0b36211e298063d38188bdc5",
+    "miserables-4-00702": "786625d9a05b3758b148ba81e5b4bcc4df81972dfcb56560edcc66bb5e33624b",
+    "miserables-4-00703": "f6626373eab07285f6ffc7773244d239e565afb95984a564a7c011596b1cf0da",
+    "miserables-4-00704": "73f6e43ce41db35fe6780e6040be02a7a01273086f97c835f0038a027b034545",
+    "miserables-4-00705": "06c034a040955f2b49d8095af49ffba3a6ab88bc82d960989c06f983a7fcd566",
+    "miserables-4-00706": "09cf783ea6bc569cb87d5772ac0ffc702c049789b49b886ef54dbf02192a2e7d",
+    "miserables-4-00707": "8d1173365849340c43672c7d118384d287d1a5f53a52c4a19c5acc446af35940",
+    "miserables-4-00708": "c6549cd92b24e18f5274beef5d49676e139100f7faabb4e6b3eac2104bc4c3ec",
+    "miserables-4-00709": "d1f7d25870e0bdb32409d8ee2d97c0add0e83fa4cf165605316dbbbbdfa737b4",
+    "miserables-4-00710": "7d2561f96836b15d117d21f7c668ca2361129c315b882bdc3bf62119ef546c54",
+    "miserables-4-00711": "f31dba3e38ce9e49d41c5eeab7007b23d06f236834c3b04db57ff1da2d70cb59",
+    "miserables-4-00712": "9ffec6453faf9188d4ab609d8b3480ca67cc4b28636f224157e4dfd5cffecd6a"
+  },
+  "aggregateSha256": "759fa243a8c560e61198c7bbc54046513558831346532cd731a387be8b80656d",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [
+    {
+      "id": "miserables-4-00705",
+      "note": "«Τσαλακωμένα πίλινα καπέλα» -> «Τρύπια τσόχινα καπέλα»",
+      "package": "S299-miserables4-collation-corrections-00701-00712"
+    },
+    {
+      "id": "miserables-4-00709",
+      "note": "«η προσωπική γωνία όλων των ζώων» -> «η γωνία του προσώπου όλων των ζώων»; «κάθε καραβάνι είχε τη φυσιογνωμία του» -> «κάθε αμαξιά είχε τη φυσιογνωμία της»",
+      "package": "S299-miserables4-collation-corrections-00701-00712"
+    },
+    {
+      "id": "miserables-4-00712",
+      "note": "«έπεσε πάνω στα επτά καραβάνια» -> «έπεσε πάνω στις επτά αμαξιές»",
+      "package": "S299-miserables4-collation-corrections-00701-00712"
+    }
+  ],
+  "openLociNotCertified": []
+}

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S474-miserables5-book-02-ch02-ch03-part",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-22",
+  "method": "After translation, a separate second pass in which each listed row was re-read in Greek against the pinned French of the S182B seed text (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Defects found were corrected in a replayed package before hashing.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is the same model that produced the translation, so it can share its blind spots",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/miserables-5.json",
+  "baseCommit": "7995973c640d9d908c9967850398c36e49ce90c1",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 264,
+  "collatedRows": 9,
+  "certifiedRows": 9,
+  "certifiedRanges": [
+    [
+      "miserables-5-00816",
+      "miserables-5-00820"
+    ],
+    [
+      "miserables-5-00822",
+      "miserables-5-00825"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "miserables-5-00816": "c76b7ea088db7d2cfc22c6cde440b8f05c4b73e38c1df1dcc3e7c2aedb10b3ca",
+    "miserables-5-00817": "aa24e003280a138ef2506012dcd166a5c6f96e8fe8e76c02f9ea8e7a766d2581",
+    "miserables-5-00818": "f5f27c758ec01b528ee4a65bce9e7cb518f31443e49a772c33301608d82ff845",
+    "miserables-5-00819": "2b9b97e9905cf743a24fafea07eac841cf7311ab196cd7b8f8580cf1d75484fb",
+    "miserables-5-00820": "d3eb045d3a0e1d736af6e69ad1dbb5b6c7cdc28c95f94e0ed47ec67fecf59359",
+    "miserables-5-00822": "6d67e7ad09d957b43032d74a7076109e92a2b6b0c99ad628ffd50beb77a4e64d",
+    "miserables-5-00823": "a09fc2da7b65e2f6618a98ec76148c401d23d7eab3723587e718b2d191015f9c",
+    "miserables-5-00824": "4e9e2cd86f50319499550d795f10cb90a96ed76191cc19ee021bbe22bdba4580",
+    "miserables-5-00825": "2a6a1bea96aa6db3cc719b3a722f3e2a03cb76c6b6f18d52e3893de3ea6a875a"
+  },
+  "aggregateSha256": "94db0243830c18cab436b3560c42b5b5901690583afcb0d400dde21a6b443365",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [
+    {
+      "id": "miserables-5-00820",
+      "note": "«την πτυχή που έκαναν οι χαρακτήρες ταπεινώνοντας» -> «την πτυχή που πήραν οι χαρακτήρες καθώς ταπεινώνονταν»",
+      "package": "S475-miserables5-book-02-collation-corrections-3"
+    }
+  ],
+  "openLociNotCertified": []
+}

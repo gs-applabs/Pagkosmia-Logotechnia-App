@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S266-marius-01194-01321",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-22",
+  "method": "After translation, a separate second pass in which each listed row was re-read in Greek against the pinned French of the S182B seed text (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Defects found were corrected in a replayed package before hashing.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is the same model that produced the translation, so it can share its blind spots",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/miserables-3.json",
+  "baseCommit": "bcd2ec0965ae17da21f2626c2ce27f2c5ae517b3",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 85,
+  "collatedRows": 128,
+  "certifiedRows": 122,
+  "certifiedRanges": [
+    [
+      "miserables-3-01194",
+      "miserables-3-01211"
+    ],
+    [
+      "miserables-3-01217",
+      "miserables-3-01222"
+    ],
+    [
+      "miserables-3-01224",
+      "miserables-3-01321"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "miserables-3-01194": "4c92341a5f904f98bedf09450d34c3e13f9a720e83f0e57c025deddf56af1765",
+    "miserables-3-01195": "4946d21653a4c360a445ffed73a42eed89eac1b4310411bd3d395e84007b6bef",
+    "miserables-3-01196": "58e899e04cfab7baf1e8cdc9e31c9feaf75de8bb579c1e971d9ef117f2405082",
+    "miserables-3-01197": "7a09f74761f95fc36a38f6ff7857df588e1f1c99256ca5b1268b3edbdb335c29",
+    "miserables-3-01198": "40e29143d9d1c0c6c48dbd2db30f8652a732c5868c75c98f3f7a6bad737bbb0b",
+    "miserables-3-01199": "f66ad1e2823bc45d79a6d572b4eef880804007046462b75062a4c9659b4c91c4",
+    "miserables-3-01200": "be5534284baeefc37b72ffcdb45226b272c50fc6c694de5d00ffee904334440a",
+    "miserables-3-01201": "23dd00c00e081650c276551287b7a91e96582709d3a37d555718cafee5d57272",
+    "miserables-3-01202": "8b9bd3d755fdbd27abc6a3aa088f97def089fdf1d525c7739c940e10339ebf41",
+    "miserables-3-01203": "61a570211683e561af5c92382b5cf0ff426c25d26df9fc5ba975c808a1b760d4",
+    "miserables-3-01204": "1668e9124e56e0cc485e86554f40088692ef598688d8c3b7c8b242cd93b4c905",
+    "miserables-3-01205": "98b440073390fa39ea3870f8234a54708c83cee23840a857571a2667b5d1d725",
+    "miserables-3-01206": "c3bd5fd6a83212faf3137cda798f1ec31ada7e85772b519e7819cccc37d907e5",
+    "miserables-3-01207": "f964043ce22e8b9ab1cc89b2ebf19c9f2f3f4fca24b87324292545adf18e60e5",
+    "miserables-3-01208": "2943010e2746b97b551c37b1be75cd0bcc05ccfc8da153355b8d7862007dfeb4",
+    "miserables-3-01209": "1dd21df8eda8904f7c621791ccc73f9dff81711532a62da0ad99c171d3943e01",
+    "miserables-3-01210": "2539f2a134971a08da6cce59336ddf9f70e203ca948acacadb0b726c35dbfb41",
+    "miserables-3-01211": "69919b5a45c86c425ad9c3c3d8d8495b3c42d7488671fd6d2224c81a15694bf3",
+    "miserables-3-01217": "187156bca108ddfd11c3c477d05d98dbdfdd682d8a2c7183cb010ad86e756d96",
+    "miserables-3-01218": "a16165619b5c6ccfc7957bddb10346192118b759c949acce07031533bfe9b7e8",
+    "miserables-3-01219": "868017b769f11981ac9c593d38146098af420c8b7a7fb5d6dfcaf6666d56ddd7",
+    "miserables-3-01220": "5edc5692a5aefd09bf842f431be904eb3d666b8a7dae6280c0443f828d611e11",
+    "miserables-3-01221": "4d3bac2270215e3b17ac55d95917cd383b923c2fee5528ab7deaf3647a54ecfe",
+    "miserables-3-01222": "4898e6ad1daf54960120cdffc50204d5fcfa18b1421184b3e00b8e4258e37f9e",
+    "miserables-3-01224": "8234938ac171cd08c26540ed2b6d12ce847f9c75cddc5eae89519b2097303f08",
+    "miserables-3-01225": "d7fff0ecf26348c1aeec25501a3b198878e1ead6fa8fce96a041697c1d71dd06",
+    "miserables-3-01226": "e689c3e5b6e451658f5d59b12fbcbb7164631a543af38b386ae639c424ea6f27",
+    "miserables-3-01227": "e258866526cb0699a573535f85468a01294e0072c2ac1cda1d63d54eda124697",
+    "miserables-3-01228": "29562cc119a56ccb8b559dd42c32c98d8fccedccb56509cf8d3c5c603bb92fe5",
+    "miserables-3-01229": "5dc1d609bbe571b8a08dde6e0aa3fa0d032b8c4d1cf0788372fc8c00b94added",
+    "miserables-3-01230": "727889b71728b6c089a7fd2920968b9b4e177d7ef005554b7f3fa863dbb0b7c6",
+    "miserables-3-01231": "568955fa9a6186d194490398c7d38284fe4e9e61bc70c9dcca324173d4042fbd",
+    "miserables-3-01232": "7e9289922f6dd7880d7f67361955ef2f2f2090422120d38f68ab82a1c0349a4d",
+    "miserables-3-01233": "890b51606adcd1c16053251c17fc686377773523b67467de3c254bc3d16c661d",
+    "miserables-3-01234": "147fddf5716477dc60ca67753423b3cf74f05d018ab72f0b872c9f45aed70a5d",
+    "miserables-3-01235": "0a4458f2a53af603c96e0dbfc1df4fcf4572ebea7dd384cb66ab91aba5c7b656",
+    "miserables-3-01236": "e8b73f2ad3e1243574480dd4f04f64cf91f8c22464e5017c58fa8fd10feed07a",
+    "miserables-3-01237": "5934b709ab4914e43b2f6ccbdbfbddbe06902f46b3adcc20fb5e85a8ba0daebc",
+    "miserables-3-01238": "e66a906a6e86f40dab4ca376ca7b49df64df9843ff2f21f6b70bbfef35c275f4",
+    "miserables-3-01239": "9090700237c652a50036e9b87ca8f1a0fce4f64da7abbd95ffcf94647cb11a22",
+    "miserables-3-01240": "d11696a208a98267f95ff3ada8550ef565b2b3790983f40d84aa3077e22456a9",
+    "miserables-3-01241": "6d4b4a253004476138445b3f888512a22d2f3171f4b887eda960d926d61713dc",
+    "miserables-3-01242": "7325093a3237b8489a97d0f5fc7de9828d91d236dc76b9accf819ecd5bdff509",
+    "miserables-3-01243": "40c606ee4457ad65ef43a5403c89167bdfe32faf7d67241e4eade810a1ffbd99",
+    "miserables-3-01244": "b0fb78d4d7679c16e63343d7a44e5b6bf316fe81fa01aa27d2c65523dfd59d11",
+    "miserables-3-01245": "a29f823a1410a4624d97c93d7a09069923993a542d231a343d5978364489b633",
+    "miserables-3-01246": "69c8ddfd2b604e152195b426d19f23a2a9035ffb22e94040050be771caa6955c",
+    "miserables-3-01247": "68a2757762ed9f5cafe26f3963fc8c2e00f6b200fe17419f04146f3f1cc087be",
+    "miserables-3-01248": "95fc8ee86db10213c31150a0a525a078950da9fe41ed7f6dabac8c7056eb4e30",
+    "miserables-3-01249": "16350a66fd753b8c160769600f4378a6cc0f6252d5df35a58a90aefb9fdbbe83",
+    "miserables-3-01250": "2fb0a89cdc94d970a18c9e0f5aa7d36b135f164db65b617da369bcbf54be124c",
+    "miserables-3-01251": "2120e91e987d5d64c487db52b9565e58f7e33ccd1b074da731071f89835fef82",
+    "miserables-3-01252": "2918f712dd4a0c174486dd13dc6f8a9bd953ef2370a5ddfd8b972aaf00e57efe",
+    "miserables-3-01253": "c4c9b88680313ea311e8414044369c1435355464b3cf5e2874fa519f3045dd97",
+    "miserables-3-01254": "05111b23b5e0a4eb8013babe57729924e671a0fd16d6b0482e5b9faee9b2ae8b",
+    "miserables-3-01255": "c805555f30545cf25c717136a83927441009cf10bd4e9b6117369224e045e187",
+    "miserables-3-01256": "6c78d9805dcfbdc8443874256db2ca53594af8d5c25fc2b6297bbb86ef4da532",
+    "miserables-3-01257": "7bd42460c759ddfdf7ecaf7c98bf5dfcb909cecf05f3ac0f3c56085db78705a7",
+    "miserables-3-01258": "6c78d9805dcfbdc8443874256db2ca53594af8d5c25fc2b6297bbb86ef4da532",
+    "miserables-3-01259": "2872c0ba833426c59cd13f10e65128db3de542e88b5d2c1b75d8c6e96fa5970c",
+    "miserables-3-01260": "6c78d9805dcfbdc8443874256db2ca53594af8d5c25fc2b6297bbb86ef4da532",
+    "miserables-3-01261": "c82c5576bd6ca6b69a696524b56705adb0697782a530f1c0cd6ab50cbd64f570",
+    "miserables-3-01262": "6c3f8509b6e9659377d1b5d4a662db0153bebbfdb21e7d1acb14c3245c78bbc4",
+    "miserables-3-01263": "d7e10549da2aa1891acc71c6435553f68a48aa724eb6a7a5175796572b737631",
+    "miserables-3-01264": "b9467f48bf519682c78ca211719da12388fdcfc4bae0e80ff4d8838a5fc9f732",
+    "miserables-3-01265": "ef0fe4e07deda4f828c4a01afa71ab7eee9e06b73ab5949de10f3700216599c5",
+    "miserables-3-01266": "8739f7e61b737ad53a8981f4a6b0c8e54af9cc7b1a0f31a5186589539b09618b",
+    "miserables-3-01267": "0d19ad2c47b1abe7aaa924943ef11adee906289c8b8025df9eae9ae1138149ce",
+    "miserables-3-01268": "9a69d04ed4acc2e7ffad242651bc3611cf73a0faedf045f5fbf7a5f551def067",
+    "miserables-3-01269": "1e7811d14aa0f9892adc93b9df1cea62dcd8baa4bac0b1106420ef44d783eaf4",
+    "miserables-3-01270": "01a3e219109a1dbf9c9506dd647c7bac07c8ace250c7b337f768e19a3ea265c0",
+    "miserables-3-01271": "14f7bb6ebe88c33a48577149f3133bb020c315f90da9cecc71e8b147a9e79ee2",
+    "miserables-3-01272": "0f75f964b473a484d995f96e15b7b3069a069b737d0e820c33d6471df5df6a7b",
+    "miserables-3-01273": "43704d037ed0a684e4896da9fc0409ba23bc8888f09e9110aec8e297fd194e89",
+    "miserables-3-01274": "8e71296aa2cf35aedfbbafba5b9e9bae6783126249d24479bd3c9418083eb6fa",
+    "miserables-3-01275": "e9d9299fdad333df47aeb6a18949df119b983109ea543d96e351718fb9792900",
+    "miserables-3-01276": "cbdcd234a1572d1d92d8ec6bb65f7546df986636a1e25a72fb4ed0b2ca53958f",
+    "miserables-3-01277": "4b50eb68b89d803ed89fca7f79ae819dfc0db0dcf7d219d89ac6a474e84f31d4",
+    "miserables-3-01278": "1f6e589eec928335051f633cbfc5f21724cf7a87813477514f66fdd044a1d195",
+    "miserables-3-01279": "6aeae5376dbabea304ff7cc52e2be52468ef3b15157d1ff01f5c5d4969ff6ed2",
+    "miserables-3-01280": "3ad239339ccbad75e173b8f122af81eb44493784ecd3123bf439504eff28f564",
+    "miserables-3-01281": "86c8db3b71afdea12eb63d3a7faf1f9f698e5e1bb73118f1293f995ee32ca6a7",
+    "miserables-3-01282": "ca32462aecdcb17fa6bd14f53aab0bbdc2f674e899aa95b13218e6459ec09088",
+    "miserables-3-01283": "72f21b21ddf53a45d01df1525e139cc89d5a8cc03116e2fe8fe82671ff901801",
+    "miserables-3-01284": "fca66186caa5341b813fc579b7d0c3d03b20a079f8f9753f8714cf10d3c5e9f2",
+    "miserables-3-01285": "d74606d9b2ba66e69d2020c46eecf87cf52ddde335a9bdbba6110c278e3714ed",
+    "miserables-3-01286": "ea5674c9a4f3c4d3b9a95279da80bb5d4c64f75bf72fe023c9bf7a27067671c0",
+    "miserables-3-01287": "628b94d733686a81da6ff3b9ef13b2ed07313cb5c5bc27b79dfa3fd56f5dc7c4",
+    "miserables-3-01288": "c930e59a645237e2611455f1cce2d8919b52f46352d5055c46caf98294f038f3",
+    "miserables-3-01289": "20e55e6c75a0b7312cf0c53953ab1b1881220b6e750a5775895b69bcebd41817",
+    "miserables-3-01290": "e44078cd0d834b9f16d483f07bb5ce9545b2053a95571cecdde54a613eebcfb7",
+    "miserables-3-01291": "956ca5156d6e2ccac008c54f234d5dc9b9c1fa82e305d0eeaec3195c73e9c7e3",
+    "miserables-3-01292": "052d5c52e786e670215f79484f4bbf7cd793c8e1481d1bbc84c56e56dd78ce1b",
+    "miserables-3-01293": "99b4729a9f0c499a88e205d541ca2668a461530c4282499936418b2626c6190a",
+    "miserables-3-01294": "0d9185830f223edd6301b82cd2788d50e18e6d9728dc328969d0cd357f947161",
+    "miserables-3-01295": "d96dbee7ff17570dc2410f9861627a78a8ac0223f570e919a4173cb549a3e78a",
+    "miserables-3-01296": "3f22c85f0578d927c6f1bf59ac11cd23725f8e60a4d2f672effd5f6c11751201",
+    "miserables-3-01297": "c492930d6ff1fd341b1bf03ee829e69a03ddd82f377d9341aab99c9cded8fed1",
+    "miserables-3-01298": "de949e7cee81e6a5036b7acee109d30dcc584896c4ae626d38de4c5bbd4bed73",
+    "miserables-3-01299": "a4e633a3486c659ca119dd9af492fe01b90db1fc6b6e04b0918abe85eddeff23",
+    "miserables-3-01300": "fa6453f7a04dd91d816dace29a830340ec09bdce866ab67bdac4581e7a6bc42e",
+    "miserables-3-01301": "aae64dd36ec54f01a8a822ec2ed66d8501c7c090c39fde1cdbd21e44fd0936d3",
+    "miserables-3-01302": "5a9b63282810764823e80ecf2e1be0acca89329a8e42cd90d727787ad82d940e",
+    "miserables-3-01303": "5d32a4ced7aaafe56b20ddc805ad8898edfd5cca1b1bb2ca3dbffa6fdd8dfef9",
+    "miserables-3-01304": "54d66a24d39e3584a7b7c3a94c144dd6a72dce8ee4e11e0df1a7c38382cd809e",
+    "miserables-3-01305": "19e3ca8746eaf8b071c47564ce56793cc5c2d00aabc1aab78e43b5bbf2f0029a",
+    "miserables-3-01306": "485a6f8c9179eaefaddaebc35436d495eba32068e5c05d23a69c5c14a50c09d6",
+    "miserables-3-01307": "5d38d0fcafabe79bb7f419da67853563f15c22739e70d35caae30c219fce6ddc",
+    "miserables-3-01308": "ee704ccaaff9a408b696b94df31df65a34f8404ae6d6db6e3370e4ace6ca42d6",
+    "miserables-3-01309": "92774dc7efe6efb27449fef2f7ea631424b0d81b651a53368a6e26e11840cfbf",
+    "miserables-3-01310": "f1999b0915e215eecdf67cd71901cfe94b062fcd5481a5e2be5661333e7fe73c",
+    "miserables-3-01311": "0c465e1900d02eb7744560db0ea4ce1ac24bd2dbad4abb2dc245a367b9c5856f",
+    "miserables-3-01312": "382bd4fa6b37c64a7dc58376b8ab920888e9eb6f1f356ce807076269cb1b6b10",
+    "miserables-3-01313": "d031e31759a47a49f34df0d6cd7547166034d1a3c08cc5da00ea4aa9a1eb58c3",
+    "miserables-3-01314": "36162e1b5afeba4e5186d9ee2cb44b1b784556c41da6c973f788ca853ee7ac74",
+    "miserables-3-01315": "fd6e9149231d117e91b53dcf6307dcdf846e7ae43933e5af6529d700bb0d8fc5",
+    "miserables-3-01316": "1347040b1b72b8d42ce05759b483dad1b382462d9becfd4a3560b6f7ade1b2c5",
+    "miserables-3-01317": "c88398e601cda1be8295f05f777b521d32fdd86d916c0721e09da1d020a5367f",
+    "miserables-3-01318": "c87b2a8381d3574aa34a6578903cd2f0cef8e53cbf22122464af6e0de694e206",
+    "miserables-3-01319": "6c79407a515b747da97b70c853c2264c8de24613180d3493de16bf6bea79c4df",
+    "miserables-3-01320": "ff71fe6a29ec470edfd85662009a6aea11cb8b2f1560fcfaea4148011aa6cfa3",
+    "miserables-3-01321": "5ae525505bf541bb073dc4d5e767eafeb232b9a49ae7180ea0bea8c128395b2c"
+  },
+  "aggregateSha256": "ac2abea78e11ca96f6c2681303f844851cb2af871db46dab9a5831c1d5b39eeb",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [
+    {
+      "id": "miserables-3-01198",
+      "note": "«sont sinistrement maniés».",
+      "package": "S267-marius-collation-corrections-01194-01321"
+    },
+    {
+      "id": "miserables-3-01207",
+      "note": "Plural of αχυρόστρωμα; repeated word.",
+      "package": "S267-marius-collation-corrections-01194-01321"
+    },
+    {
+      "id": "miserables-3-01209",
+      "note": "«cloportes».",
+      "package": "S267-marius-collation-corrections-01194-01321"
+    },
+    {
+      "id": "miserables-3-01220",
+      "note": "«bras nus hérissés».",
+      "package": "S267-marius-collation-corrections-01194-01321"
+    },
+    {
+      "id": "miserables-3-01231",
+      "note": "Plural.",
+      "package": "S267-marius-collation-corrections-01194-01321"
+    },
+    {
+      "id": "miserables-3-01294",
+      "note": "«à bas du lit» mistranslated as under the bed.",
+      "package": "S267-marius-collation-corrections-01194-01321"
+    },
+    {
+      "id": "miserables-3-01295",
+      "note": "Same.",
+      "package": "S267-marius-collation-corrections-01194-01321"
+    },
+    {
+      "id": "miserables-3-01306",
+      "note": "Plural.",
+      "package": "S267-marius-collation-corrections-01194-01321"
+    },
+    {
+      "id": "miserables-3-01318",
+      "note": "«la veille».",
+      "package": "S267-marius-collation-corrections-01194-01321"
+    }
+  ],
+  "openLociNotCertified": [
+    {
+      "id": "miserables-3-01212",
+      "note": "Misspelled battle names imitated."
+    },
+    {
+      "id": "miserables-3-01213",
+      "note": "Imitated."
+    },
+    {
+      "id": "miserables-3-01214",
+      "note": "Imitated."
+    },
+    {
+      "id": "miserables-3-01215",
+      "note": "Imitated."
+    },
+    {
+      "id": "miserables-3-01216",
+      "note": "Imitated."
+    },
+    {
+      "id": "miserables-3-01223",
+      "note": "Format term «in-12» and book title not verified."
+    }
+  ]
+}

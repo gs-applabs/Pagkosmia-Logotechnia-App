@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S408-miserables4-book-14-15-ch07-ch01-part",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-22",
+  "method": "After translation, a separate second pass in which each listed row was re-read in Greek against the pinned French of the S182B seed text (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Defects found were corrected in a replayed package before hashing.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is the same model that produced the translation, so it can share its blind spots",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/miserables-4.json",
+  "baseCommit": "bac211647505cba3510cf74afdcafc98ceadcbc0",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 207,
+  "collatedRows": 26,
+  "certifiedRows": 26,
+  "certifiedRanges": [
+    [
+      "miserables-4-03145",
+      "miserables-4-03170"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "miserables-4-03145": "1eaf7a94c529664cb1072aca0732e1e5108a7adfaff19375edecf12a4f554ca1",
+    "miserables-4-03146": "73585b8f6109e9f0f6c76b85b8e4374f0004b152ecd981699153c141a34ca8d2",
+    "miserables-4-03147": "59220325d153246ff4f6f2cbe6adb39c114c9d7c5d4f888b7b7c98b677e6ff21",
+    "miserables-4-03148": "e95ae8e892e46b798e54e74eb14bfd684e3af7f8ee577efd1d0e7d291ae685e4",
+    "miserables-4-03149": "19f599e94cc89aa5516d22c9fec70afb77122dac16097c1de50e757edd7c5a8d",
+    "miserables-4-03150": "36de153c42f3ce04ae7a9b8ccd19de089ef752634abd55eb278e3ae5b0cffdb6",
+    "miserables-4-03151": "21fabb981f8f1004881582d654039e4c3f849ac16216aac50ae92c3df99ba633",
+    "miserables-4-03152": "cf143a4a854d974f90779040fb8f76d0a39ea6198b690905f811445ecc50ee25",
+    "miserables-4-03153": "4892e75506f47012f5e1dc398979d7d5d7a8c109462eeec3c216258d27276034",
+    "miserables-4-03154": "d36643da33a85e948e6190d906b28820dd5b07310b59452ad37fc74c4fe6337b",
+    "miserables-4-03155": "1ed566097a360187cb235a89e9312f519ef301e40c4b7a1af7669c0014e3c027",
+    "miserables-4-03156": "8ab7d4b8ab92063b3f17a195372e9292b7be3c25b4aff0528af690ca59ab9888",
+    "miserables-4-03157": "8cfb40b99c61f5399302d11a8b352af44e8867c616835b47209d98c996c54b2f",
+    "miserables-4-03158": "eb4f181d3384b447db2bde216552eb2cdaceac7018e2df39f3e89f4739841783",
+    "miserables-4-03159": "74afcf6b09e2353661a9f4917644878988d8554bdcebf620927eb5ab1e7934d1",
+    "miserables-4-03160": "ffd3a62a1eda44b21742ce074d76697359384ed90a0dde7df4180e314dc82fe7",
+    "miserables-4-03161": "11e10914642604f974dd3bde81498a82d3649b7067c23863f2f4f442013a9817",
+    "miserables-4-03162": "b13a8a1885e53cbeb063b33eefa4d8b19b5dd7471c296ca7cd5e84432fa1af88",
+    "miserables-4-03163": "3ab087ae533b7f67c66543f93aef38377654223dd82f3e1c88f174104e9667c4",
+    "miserables-4-03164": "4049a8240b5e59632c3ee17f597c1f739b5b9d7455b70283f568e0db144a83ee",
+    "miserables-4-03165": "677b1dae191933e5bb213f2348d716eb61aade5a532e9fb97fdefd78430dcc09",
+    "miserables-4-03166": "9f551545ce6b6fddbabac726990a8442535b2a69e3457d70fba29eaa950ee65f",
+    "miserables-4-03167": "d619050d6baddf993b5ae7731e589b722acd79d61758f4ce97d286f66d3fbdf3",
+    "miserables-4-03168": "e9b47f85424d57059a7927596279fa919cd16a7fa42fbef242c6f7bca554ec16",
+    "miserables-4-03169": "59f5540b26bba63ec60535efdf627bfb3313cde7bf61c13991c67ad164dc9ad6",
+    "miserables-4-03170": "c47937ea40c86fa8317ba5ac14d2d7ee3ccf5a87cde5242ff9d13de8eaa11887"
+  },
+  "aggregateSha256": "1c11d62620571f0d96fb3eba749979f89da6f90046d4878ee3234d4304d8af83",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [
+    {
+      "id": "miserables-4-03157",
+      "note": "«τη δουλειά μου τη δουλειά μου·» -> «κοιτώ το πράμα μου·»",
+      "package": "S409-miserables4-book-15-collation-corrections-1"
+    }
+  ],
+  "openLociNotCertified": []
+}

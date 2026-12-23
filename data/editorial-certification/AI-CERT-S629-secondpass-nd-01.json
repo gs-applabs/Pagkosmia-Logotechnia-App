@@ -1,0 +1,587 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S629-secondpass-nd-01",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-23",
+  "method": "The existing Greek of each listed row was displayed next to the pinned French of the S182B seed text and collated (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Small defects were corrected in a replayed package before hashing; largely rewritten rows are excluded.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is an AI model of the family that may have produced the earlier translation, so it can share its blind spots",
+    "Rows with a small correction were not displayed again after the correction",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/notre-dame.json",
+  "baseCommit": "dfed2dfacb72865c31f08ee6085d424da605c9e7",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 405,
+  "collatedRows": 239,
+  "certifiedRows": 239,
+  "certifiedRanges": [
+    [
+      "notre-dame-01015",
+      "notre-dame-01022"
+    ],
+    [
+      "notre-dame-01024",
+      "notre-dame-01026"
+    ],
+    [
+      "notre-dame-01028",
+      "notre-dame-01044"
+    ],
+    [
+      "notre-dame-01046",
+      "notre-dame-01058"
+    ],
+    [
+      "notre-dame-01061",
+      "notre-dame-01064"
+    ],
+    [
+      "notre-dame-01067",
+      "notre-dame-01069"
+    ],
+    [
+      "notre-dame-01071",
+      "notre-dame-01074"
+    ],
+    [
+      "notre-dame-01077",
+      "notre-dame-01090"
+    ],
+    [
+      "notre-dame-01092",
+      "notre-dame-01096"
+    ],
+    [
+      "notre-dame-01101",
+      "notre-dame-01122"
+    ],
+    [
+      "notre-dame-01124",
+      "notre-dame-01138"
+    ],
+    [
+      "notre-dame-01140",
+      "notre-dame-01159"
+    ],
+    [
+      "notre-dame-01161",
+      "notre-dame-01165"
+    ],
+    [
+      "notre-dame-01167",
+      "notre-dame-01173"
+    ],
+    [
+      "notre-dame-01175",
+      "notre-dame-01175"
+    ],
+    [
+      "notre-dame-01177",
+      "notre-dame-01180"
+    ],
+    [
+      "notre-dame-01182",
+      "notre-dame-01184"
+    ],
+    [
+      "notre-dame-01186",
+      "notre-dame-01186"
+    ],
+    [
+      "notre-dame-01188",
+      "notre-dame-01188"
+    ],
+    [
+      "notre-dame-01190",
+      "notre-dame-01196"
+    ],
+    [
+      "notre-dame-01198",
+      "notre-dame-01198"
+    ],
+    [
+      "notre-dame-01200",
+      "notre-dame-01200"
+    ],
+    [
+      "notre-dame-01202",
+      "notre-dame-01202"
+    ],
+    [
+      "notre-dame-01204",
+      "notre-dame-01207"
+    ],
+    [
+      "notre-dame-01209",
+      "notre-dame-01218"
+    ],
+    [
+      "notre-dame-01221",
+      "notre-dame-01238"
+    ],
+    [
+      "notre-dame-01241",
+      "notre-dame-01253"
+    ],
+    [
+      "notre-dame-01255",
+      "notre-dame-01257"
+    ],
+    [
+      "notre-dame-01259",
+      "notre-dame-01260"
+    ],
+    [
+      "notre-dame-01262",
+      "notre-dame-01272"
+    ],
+    [
+      "notre-dame-01274",
+      "notre-dame-01286"
+    ],
+    [
+      "notre-dame-01288",
+      "notre-dame-01288"
+    ],
+    [
+      "notre-dame-01291",
+      "notre-dame-01294"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "notre-dame-01015": "99379f698b287b6e671e2633ea33191f29d78d7ab5fd031c21d71e8dbb5ba1a2",
+    "notre-dame-01016": "605077c7fe5fb60d4f979b2a8fe2470afac5d925c896b48182a031ac0109350b",
+    "notre-dame-01017": "11b1a6c68244d2a5298b59220f5c062256c6016657b5406580a157c3815ffb2c",
+    "notre-dame-01018": "97fc7ecb13ff4d42dee9752af3f2d120b98874fbe8a0c95cc6520f76d72f21cb",
+    "notre-dame-01019": "58dc555130e240c4b580101542b69895ad0d352ea5ec16f536e799e809f84116",
+    "notre-dame-01020": "cd9bf9561e56be063b865eedb86f31e055bdbaf5b39abcd5f13de33b095ff635",
+    "notre-dame-01021": "c9f728bde38367eb9baee21465ee71936dee2b8e0df472d3fbc57e6764163eed",
+    "notre-dame-01022": "cfbe6f964edea973c147a0a876d492a383b89cc796d2c3be42f257c7c12cb3c9",
+    "notre-dame-01024": "f118b7dc1fd2dbef93e96dbb5faecf855cc9053c9944b264fa888b7bb432a53e",
+    "notre-dame-01025": "eeff19d6382c9133d89090cd6af219372c10c7b545917035687bf0e901740565",
+    "notre-dame-01026": "fef83245000d2923538945e02876c8bd013ec0d27ad990a8fdeddbeab80cf814",
+    "notre-dame-01028": "723353d4821fae7b625062036ecb52dd3528ec4a629e4442ae76afe345c22703",
+    "notre-dame-01029": "b752221c70434f30a0948f69d4f3fb7ece89e2f67e7d918d1a34ea575ee36a42",
+    "notre-dame-01030": "53e47e97c99bee90c613d23951511503038be769ea41943e5e7b326ad6cc2b1a",
+    "notre-dame-01031": "504111f0cf34676cd7e80e4e3c270bdf6694c4568ddd2c90f7076d09d5b23657",
+    "notre-dame-01032": "740296fca4e7b9263f34e05e4808bd617b82d9afd408109c6cfdbdea00abb253",
+    "notre-dame-01033": "09230ce9c3372e83d9355c3f9fbc1f167075ee33537561f94f4f9ca9fcd63276",
+    "notre-dame-01034": "9660c3024dde9b2c8b160f3fb6d55bdfb17d25d97a963561dd5b97044aab7335",
+    "notre-dame-01035": "be0903d53ad353cf3934f9c2bf177f7e799e1ebe950b2e89005acee5dd0ea4a4",
+    "notre-dame-01036": "fdbe94b8a308f8bf8fa45d46142d197e2f3fc7a072f83361bf26d00605cc88e2",
+    "notre-dame-01037": "d7448fb49dab7bef4e3d3fb539868dfde162e98576e32b3c8a477bed2ef39d88",
+    "notre-dame-01038": "a332fa93bcc73833a2de56f65b5a9ae645b23967dfc81125f289b0055681b6be",
+    "notre-dame-01039": "aa4785d15a933b685c03671e01a777c551115cec719182c73906f1bb9d231af5",
+    "notre-dame-01040": "d5d0b9bf4c6ec14151d0ffc973de87b718bf2114d4a24f8f73f994b15fd7797b",
+    "notre-dame-01041": "c3f2a48829a1dc1c373e077195da535470814e10e5e220c0dc3c95c9a160b872",
+    "notre-dame-01042": "b08504332bc3133c80e9474b0890d47e9d6af14b629d3417265c4b56e48f7c3d",
+    "notre-dame-01043": "0d59d54ebb59b5398149dc3a8fc36c1dc3ce2e40231c12abe7da51e093a6c872",
+    "notre-dame-01044": "933679f9c123daf04b7eb6d87432f0e412828777159059ca780dd47af5d6a019",
+    "notre-dame-01046": "84e088378fa776d9388779c809fa29c90a82748ff9cc471c19603ecf5cd80eb0",
+    "notre-dame-01047": "439647eda291e9c57639e5e48919fd418647bd8ebc7464dbc66e02b6167f8044",
+    "notre-dame-01048": "ff12204fe10d0dc3dc1b101a09244592723633b25fa21215686b0c1357106ce2",
+    "notre-dame-01049": "cbcab240bf2453aeb59cc2c1135cd38ffa364ff265e1d87c0a063d55faf5ea08",
+    "notre-dame-01050": "b4583182798e8d3694f15cf02b5ccf1682fa4fd11ba43612b3bd231b58776234",
+    "notre-dame-01051": "4cb235e361ed8e3a5a3f5e5acad52f47a807cb3122070d602ff3b261e9bdb7c2",
+    "notre-dame-01052": "7adc95e5833e1063262c9c81f514b50236d1b69db732caee27528863570b396c",
+    "notre-dame-01053": "13689b7679f426fd9ca80fa0f074fbb62142883b3af9fdad4d5db169836f5a7f",
+    "notre-dame-01054": "440757ddc41e177a3b47c2b215250ae9014d9e1f10d875e953b10b6756b926e4",
+    "notre-dame-01055": "9148dc291760871f8ff33b8e905e07d5e10ee5a3712ff05e966bd7d35622a83e",
+    "notre-dame-01056": "cb8d5da3803aae78d09984ce7e7667c8f8555ce3c584adb210d3881c79a7e2e1",
+    "notre-dame-01057": "f56a360fd684d7866c7d62b088604c175f99c1d2005b878356936f411304453a",
+    "notre-dame-01058": "8257f2f67fbe6bd44335840ad0373fe1a7f6d87eca84c4f071be0316818d9884",
+    "notre-dame-01061": "ef5eaf7e7bbef588506d085cb57e9a64df8935827c32b7c761e6eea8510777e4",
+    "notre-dame-01062": "ceffd0ad6792c2d8c112499ee608dd8ca5886a0b1272e2a93600189047f5cf2f",
+    "notre-dame-01063": "bed86c5b67c6acf9ec43e59009265ce40cfd954078be08338525a20b42b63d08",
+    "notre-dame-01064": "a4ba1bdc94b90f21f1106491aec49e83ed39a8b1515b3a4854d54fc2d1f55882",
+    "notre-dame-01067": "d5801a8088cc4eec64763a643571d7cf5b28b4da4ded4a62cefe53d6c731db92",
+    "notre-dame-01068": "4162364b137aeb12d62f06a942bebadd7299007071876d6cd2600f1bd87fb25e",
+    "notre-dame-01069": "b336f368155269a26b65fa1042e0bf41945e087e1f2d733474ad6158bb62aaf2",
+    "notre-dame-01071": "eb73a76d4255ca112299d393e527e39c9be7c4ea6e5e6ad5b4827d3e08c8dd09",
+    "notre-dame-01072": "8cbb2d29c80a2f00501f0364bff353470fa5805d5d5fbd4328e4c3a9a1fefcd0",
+    "notre-dame-01073": "bf342ad3bbaf916bc5e3a399c3d9f7f444957d6453fa7df7c0396108471c2f6c",
+    "notre-dame-01074": "e9fd96cf677c4df3064691836125e06b2316dcd1f1a50312b0706cde9a0cc34d",
+    "notre-dame-01077": "298a9fdffb2ee89bd3c182db30ae0e447ddd4492d0bc1a36d34cd68853197a9f",
+    "notre-dame-01078": "1068829d0ff35aa35e612d942964a88a2931dd46f982fca8f8549a679bf3a27b",
+    "notre-dame-01079": "eb4685a999846597c832348ff085d97cdf4c3fb46cc688945e2ec40e18d94651",
+    "notre-dame-01080": "cd5fb3da6b8f5e7fdf1900436fabe4ab3077313954b944256c7bb495dc171d3c",
+    "notre-dame-01081": "9dfcc8f6ad7a1c676ac8779e1736901cdd8b38dd21612e28b3231adb4eaa8233",
+    "notre-dame-01082": "de2de8c7e1c924f33dea5ba5e75f8634ece646bc785b65c0c877bea3be3b0ab0",
+    "notre-dame-01083": "5972bdd7073de7f000c348a6e7c59b8ccc02ba60d074605554a53a647f63d016",
+    "notre-dame-01084": "9c7dd4745a448a44531c7d5af5c04e6f16eae3f0f1b898bf20cabc798d153ca5",
+    "notre-dame-01085": "0dd54b55bb5c4882c4fd891226a44b2604f56924c4a83d412500886b8360a85f",
+    "notre-dame-01086": "3e1cb5efaf26d0142116e2fe729e385e4fac137ac892619f194ad5cd4cbaf45e",
+    "notre-dame-01087": "2c81f397fe6b30abab59807733f9d53c516e5069307fb10b616f87113b1779a7",
+    "notre-dame-01088": "97a5bb56be20d2d290c72838014f793fc1a09d50d78a2c9a162747592d524628",
+    "notre-dame-01089": "8c9a2b622e05d4a8b6f61ebf26fcb62363394676cfbb0bb98f10598941533095",
+    "notre-dame-01090": "f5af2bbf405a8c7b4b9be74a3f72706d050cc9eb7e3e284ede61c1316b6dbb8f",
+    "notre-dame-01092": "f61397a4d86a473d752049dd3f6a87e1e11e7be01a15af752c630b0cefa71a44",
+    "notre-dame-01093": "64de2a6bf30be3606575c59f587c9089528a2b2c0c0f2a6bc96ef91b1e243cf3",
+    "notre-dame-01094": "ff447350a04ece02a2ed4cb091a27f4b2ea664f9fe480d069625154982c10c9d",
+    "notre-dame-01095": "7c26f5906a7cf5fd3e9f275a31316a7149d480c0afdf83d689e7ca2f30ff6eb0",
+    "notre-dame-01096": "be407e8b14195156e9e9bb731d37c1b7db4778726842d31261dc5fb09fe96f54",
+    "notre-dame-01101": "37c480f7aaf8e528935ec5fcd17706de147e9a876fa372a4549fee2712eaedf1",
+    "notre-dame-01102": "2496d5f3cf72f47227a32df15019b9572d1925ec2433f5be89ddf414f248eacf",
+    "notre-dame-01103": "78a8af3db966193b200ca9c23454a85fb007d35346ebffab1f458b644a0f6429",
+    "notre-dame-01104": "a4078334585272def02b17752cd0f5c72df6da963bdf0498fe00aa7cb6aac951",
+    "notre-dame-01105": "5393c4f87b834e5b391138b2816f41bf3d98f77eec2d8576e44ae5b324eb0ed9",
+    "notre-dame-01106": "7193c5569da75f50bc48927f14512d31be16bc6cc9489d5c1d1230b4ad010828",
+    "notre-dame-01107": "c1cb0e0358e4961db8c85c95a0d31f9f41035e3a298632691f16a1c95a64c842",
+    "notre-dame-01108": "b772d604a4fb9cb7d835c5bbd50950cec27e4d6549140951a6d86e624795293d",
+    "notre-dame-01109": "e68978e5e04765948d919f33581f7597a8ee1da6ee383bbe20de618fc1cf99f8",
+    "notre-dame-01110": "f416456bf80b4e3d210ebeab6292e622e433186387e56d98c6fa9cc5320831ca",
+    "notre-dame-01111": "bd6a60f6f9e79988f57b5b42844b83588572388e85fbf917c8809a1205b16b18",
+    "notre-dame-01112": "fca52364b2b4191c1fd9367049077f6b613cc1c94244d4c2939203b52b0b5eee",
+    "notre-dame-01113": "fbde81daba2770e828e04492398b39490cd550051f963a514c60e72e6763f895",
+    "notre-dame-01114": "72e59c354cc7708b02494b84a45d67474c899d6cf72c5b568eb45f4eb561c0eb",
+    "notre-dame-01115": "7cadce47cdf94d3e36876cd34ea0eb54bdb17171cd1b76de7d01b9fcb73097c3",
+    "notre-dame-01116": "b7f124e8b9bd85c5c4e4f12eeccc3604e91f0a5718d4140c88cdaacffe79b333",
+    "notre-dame-01117": "cd2fe85cf4007e08da0f454e162d2e69d5cc89315b541182c1bbc3284ac9e1e3",
+    "notre-dame-01118": "c82ff9a9470a0f29c51a33323c93a5fc2a0d3ae2cb1973e54bf0bdd03af02927",
+    "notre-dame-01119": "db7b0bf96ae5e8af6bd579041e12aaa42da690ce993ed206fb25fd0df50732b5",
+    "notre-dame-01120": "70388d845dda02c6ac07b2bd253656befddaf673dd4aaa312d80826472dd3780",
+    "notre-dame-01121": "8c7f2773ff972797d178ebac7d42ed25fb2146812f9109e0d46de68207b66a1b",
+    "notre-dame-01122": "70b644fb77bb120b46f6d3ae4901fc31730d4359ba617fecf936781ae256efde",
+    "notre-dame-01124": "c605322522c308c5bbfb32cc7e9234056508a84c7707eb377a111d42e751d869",
+    "notre-dame-01125": "c91d03e219abab1f7b413d9f2d79eec3a57514542d8c03ef083652306aad488a",
+    "notre-dame-01126": "0464269ddb5c7318493dc4f803109359aeed1fe4878a527337c9ff53467d4cf6",
+    "notre-dame-01127": "bf106236b9418575aba65d59e5048d0642f5defffc6d30790a4f8ee52d6dc11a",
+    "notre-dame-01128": "8af3ee5cb39eed90665e26ca139bb036fa354431a562f1d29ee2da4968a7c0e7",
+    "notre-dame-01129": "cfbe36892dd4fd8090391708ff1b736b98ea5d92c5cfdc206821d83c613e6f2a",
+    "notre-dame-01130": "cceccf1742bdabb6aea6bdc83e7f7b4ce38425f14523cd3173de274250dd750c",
+    "notre-dame-01131": "d5ad3850c57fbe2f2badde24ef1df7de600e35eabc05a60ba84c4eff68339d4e",
+    "notre-dame-01132": "c271818d7a213a722847c10825edc525101c5d22af7ed4c1367108c14ca37680",
+    "notre-dame-01133": "b0d84d0d94363a7288bc3b761079b53090c6b4324866d6acdbc895b7f2c7ebd7",
+    "notre-dame-01134": "a53f9e1e7ddc202d4c0a9477566cda9c37484ffce69a8073add45bd25fba37bb",
+    "notre-dame-01135": "b6ef7a10f889d0c260a090c32f2fe29cfdc364b6e3225fab459ce691030a5046",
+    "notre-dame-01136": "3d7cea06fd8c591fc618d294e25be6c2e241ed7d3be454bfde76effd35e6e912",
+    "notre-dame-01137": "33c0b6bc213559feece68f4c899214371e0871abbb8a0f67b6c13943eec00436",
+    "notre-dame-01138": "4cff34ca88dc637f4d586228e7b97e668b035f6a08e000d6a3fa1d3e643fef39",
+    "notre-dame-01140": "bba445fbd76184f376565f7cefaf30a584c21d13e1514c8fee8edaf20928d2d5",
+    "notre-dame-01141": "b9e60e685a93bc76f73e362a8c6f13946c3dd823e207b4b73dd7f29bbe890534",
+    "notre-dame-01142": "26c3051ecc90c59b82a0d566e74809044a6a5a0451f562527221da791529b644",
+    "notre-dame-01143": "120e20889cb5bd89ad6ffe539afb9e349b56d1b9f61381e94c0618a0f371c832",
+    "notre-dame-01144": "20def593c581eb8a9a94cb7b5850af38ac51628fc73ed7b79c3bc5349b8011bd",
+    "notre-dame-01145": "a2e694c63ed7edb7750d08232efe3f8ca9a32f421e73d30ed456fdaaad119fd9",
+    "notre-dame-01146": "3372a483385f83d109c06786350b0b1e5fd6f4ed6baae5f572e3f6463c166781",
+    "notre-dame-01147": "232a3867d54ab2c27dfa7323f40f0a78f70706ffd95b26a8c2ad8de1742663e8",
+    "notre-dame-01148": "c9fe442d69fc61f31a50cfdbc850be73f7fb1b8ec29894ea803d42ced270a1b2",
+    "notre-dame-01149": "c54023af8331ebae5df8f9e4fa5ea9de96d078a9185c5b9be1f835afd9aacf97",
+    "notre-dame-01150": "b28bf5e3775ef4eb5a04d49968b79ebd0fa174672476208b28b3e148db51ded8",
+    "notre-dame-01151": "817065882f93a5dbce2f860b8d8f9cff1263d58d8af667ab4a4c45a4a59f590a",
+    "notre-dame-01152": "0bb214519d1bc3685056a847a514eec7e76b7c0e24fd9bd74b09c8e65f69b1dc",
+    "notre-dame-01153": "01c2ce59c16ce73fc6f466be91b465d03ff2ac3fdb8c91d55b54db2fc991154f",
+    "notre-dame-01154": "49b46aedd9b540597cf3892e1d6b0d98f58c6f6bf5e0766aa17f73d5b1582e5c",
+    "notre-dame-01155": "d25bdc002161be2309d2d2e899e473ed52dad232c484fff3694640fe64ecb0c3",
+    "notre-dame-01156": "73dbdb4090b7c16e0749b62a484d5da0f88f68f4934cf186d07e46014f09ee71",
+    "notre-dame-01157": "794762fc86eb4fcaa9d62e11595d422c492a12286d13569ce6d332b0c2269ca5",
+    "notre-dame-01158": "3541164263e090c731c6e130084e7bb0e3e4e7f734be6c98ee987e597e5658a0",
+    "notre-dame-01159": "ec92622711eebeff38ab0d2c8df1e31c83a4d9c340a73a1274040cc3d76e0964",
+    "notre-dame-01161": "58ff41bd7500ae69da5e49c0ff414ef09f0f3fde81d7aa49b0705d8e149d7354",
+    "notre-dame-01162": "d04bb5bb63e2c9bc59d7cbd93ad1dc8d40f8657080819398215e8e007458906c",
+    "notre-dame-01163": "18609d9e73957058d7ef1f97d54df84555a2960fe3ac47b70b60270296fb009d",
+    "notre-dame-01164": "2adce2b23e43277b8c719c33a9ba646f311a8ed70905da204a7e4ae88ea90297",
+    "notre-dame-01165": "bfc1bd3f93539712e7ea240009fad0b64f979ea7d9a77f496e159cac634b6583",
+    "notre-dame-01167": "ea8d381dc72598ac6899caa9f51dee2a7ba81d85249fda6f33bfc3b310ac08ad",
+    "notre-dame-01168": "f7ecc4422d792a7a6cf8f1469461bd9635b6841ff7e466a2f74d254a04591c4d",
+    "notre-dame-01169": "ed69afbca4d7ebe79b8f1f2a2209d51454505a7e81f4cf59cf20d848461e0a19",
+    "notre-dame-01170": "d6bf215a9bf2c84b92e5a745f7cc1ff59ca8e8628b739f98926542792a3d00c5",
+    "notre-dame-01171": "d58d1fd844e100f32797a960bf871e5a8f605d040b2ec649eff2b9b2c55db661",
+    "notre-dame-01172": "a08ce48311c6365f720684a07a38b310b505813ae9c4ab99d8779091a8b47557",
+    "notre-dame-01173": "5568ca910b6db045ea08e2381e8586e45a994ec34e0b0fc27c1fa9bb95aae2b6",
+    "notre-dame-01175": "d88b49c5ee83a9186ac50d75c94ff573c8ddfe9626605081486a571ad80fb5b3",
+    "notre-dame-01177": "42adff4e4975784aa1f5ca8214700a93ef6c822a9c9abf7cafeaa40645a04d5d",
+    "notre-dame-01178": "a2de95652dfb43062706aab9d20460fbf880129374e72388ee5b78d40906de9e",
+    "notre-dame-01179": "4fd719064dcbc3fc30d03a496b1cc9d00b816b1a5f9eccea3cac131420127eed",
+    "notre-dame-01180": "49b3c80e4459eb2dc19a63eafa822b5c45ba0eb66a6603a079f0b0cf2ae0ce52",
+    "notre-dame-01182": "efced7e0fa5dbc2ad4efb6656b748d8649b8a51509a6d86715645dc7d70d5c5f",
+    "notre-dame-01183": "a1ca91611879fca98b6be4576066cbb8be36c929f151f8f52a4e7ffc9d2ebe7a",
+    "notre-dame-01184": "e5de8ebaff693ff19ef8f20a426c36bdde12bb1576aee3d7195bd39ef4882d5d",
+    "notre-dame-01186": "0f9396c04c835ad7ca8d25ada77dca58c871c75f386afd79de98664f6c97a74e",
+    "notre-dame-01188": "030a8afed031fb7dd0c56222c57f3e0d8e26706571f61ec8f30ca4e682fec283",
+    "notre-dame-01190": "c8227cb78f9840d997a57f67c1c40cec8b8cd26eeaa39bc583a9146b1b2c1dfc",
+    "notre-dame-01191": "1d10a4a3ceb5beecfc8fc7ecdfc3ebe995b9e2791df9d4a79c056c02099f6b4c",
+    "notre-dame-01192": "d9fb25c8cb4e3810f52f1da008abd21b52083c75bb36280ebe82b4971582da5f",
+    "notre-dame-01193": "3bfee3291a11fa549acd96e5101c679b4ce8293df606766b66eacd325288b360",
+    "notre-dame-01194": "610569377628e601185cb99404970dc9fba2d4f4954df4bd0dbf0c778a158a36",
+    "notre-dame-01195": "7c1503401e33a3f98ccc91bf292c6e17ec81679b70fea45d73ddf0e227ac9495",
+    "notre-dame-01196": "1050e6c26a4edbbc94f84804578d1e5587df6e0a9a5d47020884da99238a1bd6",
+    "notre-dame-01198": "5b39d9db324be55cd10daa6d380213fc1766e61c3dbb209362cf57b0a66ed12d",
+    "notre-dame-01200": "9da0f4bf74c8d39ab95ed4b5d428feb69baece3de39029abec95ffd73f8c79e1",
+    "notre-dame-01202": "b17382c052ff7b4a2d770cad8389a17d9a2d04f67fd26a2075bcb891a677e042",
+    "notre-dame-01204": "e9cffba90d3a709480b6be0dc37ccabd33064cf977207074fbd61183c9d1cfc4",
+    "notre-dame-01205": "9d9ec00c1aa810812d238bb84834b752779589c33088fbcd618b36f6e005a6b2",
+    "notre-dame-01206": "28a84f3a57efcd0c8b96bc5e07484b928b5bd0bae70d8448b1c671df6a186036",
+    "notre-dame-01207": "94c161d9da8d199d9c13ab3ad4522f7125fe8067bfc9f44b3169a5141a11cd07",
+    "notre-dame-01209": "1a19f493f906af92820497ef732db7332087c1f9c0acf8bdd6a205d5c9b5175e",
+    "notre-dame-01210": "ae1e15e375b6d70f648cb77aa8347d11586b1e85bd6954e173b83cf1c9dc20a3",
+    "notre-dame-01211": "5edc45aa15daa57edc5378cd06ecc1bb5d7803437101b563bc4fc98ee641ac1b",
+    "notre-dame-01212": "8f63bbef1cde9334419841e4bd537912166a41fcbc686067b9c7b26ef3cfab3b",
+    "notre-dame-01213": "e6be555b15640e9d0bbdd15b7af8e664d32459439c21942520f4acba5329575c",
+    "notre-dame-01214": "b228c7aa72e1866c109c9b3a8b2e2abb4b43c8791ada285054abf0e1ec675514",
+    "notre-dame-01215": "50fe1df3a4e855434a866038881aaff80d069b307ed6c75c96e93673de70736c",
+    "notre-dame-01216": "eee74bbb8d77174a22f496ab1c526f69068d08d0a09b5f06319ca84f5820e4e5",
+    "notre-dame-01217": "20ee439f2db4f8eb5b780ea2f943f17a7025520b7a82b4d5458326d91610283d",
+    "notre-dame-01218": "5be4bd76b7da4bff87e1eddb8231af98565ab50a480b3a38655044b9641bea55",
+    "notre-dame-01221": "65043e06f1eb129260262404c80ee48fdba6b673ae26f4d37deaa03fdf8a81cc",
+    "notre-dame-01222": "2c27e9cbac3bf7f00dd9cb8bc0464ca7711b8f9b459f02048a44a40eaf86fa4c",
+    "notre-dame-01223": "b972820ad7a848aba2fff50ef006b20d86168c6f2be40f81aef4da7f0e4e0147",
+    "notre-dame-01224": "098ac12236214dc74feb559ce758e60208fdd07be393c63983fc41fbb927bf33",
+    "notre-dame-01225": "0d2c510ca439c75972cb4403000cb6cc0d6b72727f389895066a990f680576ff",
+    "notre-dame-01226": "96e8809002cd03d282d1cc802e2f22b416e07b65e7621d57137b9be3d3d399f9",
+    "notre-dame-01227": "a16ca796a5b15efefc500cbc28d69f23183827d0d4d72815eed9cfc2df9d4f5e",
+    "notre-dame-01228": "87ecd8fa79fe539c1c2d0da2ff1f6dcf2bc4f94be03bc75704ffb3b836a081d3",
+    "notre-dame-01229": "9e94c0c37a681fb4bce6ffef6770e634df42851e9980b5e88b0a141311b125d8",
+    "notre-dame-01230": "88037ebee231a32a74a950340a33d896763ba36c81a497569831162883357100",
+    "notre-dame-01231": "0d8782f9955d15adff72a39e7f5793392c293e09569d34f753e6dd9832eb9e76",
+    "notre-dame-01232": "848d889d9a2d0805bfaf8f786a2e1c57a30891b7f2021f87e6dd24b5214e5dea",
+    "notre-dame-01233": "5345056dcfaac09918fcc915bf1277a380c25764dd31e8f563fdb233c6a368c9",
+    "notre-dame-01234": "eabda19bc49ee3e47d5ba3663cbea5c0318284ec9c74440261156df50c1d01ee",
+    "notre-dame-01235": "d3b9cba6f26cd4052894724dca341c82b5a9999be3e04c3d6b43a34564051f39",
+    "notre-dame-01236": "d0fe7ffd5362352cfd0a32f0c9bb389c661673a5ab6a7735f5b2b00d01b7e4a1",
+    "notre-dame-01237": "b96baaf7cf33218dd0ccbf7748f35a531d709b450720704e766d10584a11ebb6",
+    "notre-dame-01238": "095e591dff1e33ff3cff75bd9e068af786e0bcd379c30bf7772a5591348d0db2",
+    "notre-dame-01241": "838c6b062cfc8fb2a0c564481cf998b5def450695b02901f5b7f807fffb56017",
+    "notre-dame-01242": "7a37070128bb259b14bee7860cab93b35dbe51bf9a3bc8a5f90462b7ad23faf9",
+    "notre-dame-01243": "d997423624d0bcc9ada5d778f01c99fab0cabacbc2f5a87070169268dff77512",
+    "notre-dame-01244": "a9d4fb60eb8fbaa0c58f4d787b972a7022dfc2bb21f0e47a2d92f549fb271013",
+    "notre-dame-01245": "e6e234b50ed3c68f0ab6690ad688b4347dc6fdd23c3dc9f8a1a2e08b77fc3910",
+    "notre-dame-01246": "21e6516c1d15d84b38f552afa467b23e5cd89e585b084b9a834b9a4a8e89187c",
+    "notre-dame-01247": "9c7b6317593bc9e05b0b106f06c61939896b59da4d0131916a0f2b64f238553d",
+    "notre-dame-01248": "c9be5ecfa420b4c54965ca5a03852c6c627ef7c72cb8b8c7a4197750c61a16ab",
+    "notre-dame-01249": "d0946f32f5cd06ae31bc49ff4f95b5104b2aa083dc7fb2a9c832162b1b8e21dc",
+    "notre-dame-01250": "70507b9cdcc06260aa72ccf98b7810fca66776d47efb25967a92f56551a3082d",
+    "notre-dame-01251": "0310c26945333e3e501087c6d17582f21ceb67081765c22da64d8e16635fcb59",
+    "notre-dame-01252": "634715441460bd48a25cf3b4130bba36720ac6bdf941008959808dc2b080edba",
+    "notre-dame-01253": "ee4aec12536cacbc5ba4d37ecc60f6709727b079cd6704aaf7e344537be9c47f",
+    "notre-dame-01255": "763c9a5717b0243d60fba724798f7c6541452d5ca2c3112cfb91101750839dbc",
+    "notre-dame-01256": "53426f69c04c90409e1121bc2cf7e92915dea26da0025941d92590f871c14d99",
+    "notre-dame-01257": "11dd539a9d2615dce2f6ec3a4b370e1f53cd48d2f96f79092a14f9b3ddb7ca6a",
+    "notre-dame-01259": "069e76c153f4c125975a5fd014b0edc1ede7880df15a311cea411faf4dbc2ff8",
+    "notre-dame-01260": "0e3e16d58799c24984531c4171f3fd34fd3ec1833ba30c125f6906672f66afff",
+    "notre-dame-01262": "f38f7d9edacb73f4f3d220637d092beff5f908f23e6b80735ac87478e15e2108",
+    "notre-dame-01263": "49e3dbac54a0f8b8caa08b6a5fde1a6daf954beff05b72a74aef9ba92e81af2c",
+    "notre-dame-01264": "87d7b90219b59c581f18bd74398bb81b070c8ead8d6f74b8fcbcff9e0a07f180",
+    "notre-dame-01265": "5c573ac35f5feb8f95a6848b94db1ef7a7f875eea8e62818572725af209f0fdc",
+    "notre-dame-01266": "9b3f78f45b75d190286fde08f183a784eba5937b60d8e9999d86e5786ea50042",
+    "notre-dame-01267": "7185779a0de415943ced75f36af7d1086c22e6b3be2f69eda08ce6074f876133",
+    "notre-dame-01268": "656b29ab3d840e013f45f30b348a53fa0d0a6eddc43ad58a9cfe90782ace19a9",
+    "notre-dame-01269": "0672d2d093d4dbc49ccbdb446560df52ba03e7d83d27abc46913d83b62cf310e",
+    "notre-dame-01270": "b7029bc9655280051fcf13636bb5e3a47b1c45a007f1809fa51a784173c5e71e",
+    "notre-dame-01271": "d0c4762ff286d29377714b44111af3656ca233b8a47bf464b5faaee69963d386",
+    "notre-dame-01272": "883db600caf1f0917c0096f950a53d419acd1458766b430b75be3326d684e567",
+    "notre-dame-01274": "777e18e3e807f6c4e971147a9736b20beaf8f51ebd63fcfcc9d99b869ba9a2b4",
+    "notre-dame-01275": "04159b3684a181b30a09aad9273e8904f9b65d843587050b43cfcf779e572ecf",
+    "notre-dame-01276": "cd20839a7a8dcba7c7507963a20baa977fd81ed0528bedaf2391fa75d810c0a7",
+    "notre-dame-01277": "6d579ea2556bc06833f8ddf063603d498ca852f4bc07822110afaecf2b55e1d3",
+    "notre-dame-01278": "41c885dd6fd9f3404759399b7f280f95a6961e5fc4a8a68d119211fe0f49b9a3",
+    "notre-dame-01279": "a2491f2bc5681045beaa7651dc553fe409c8eee5653048b2252ee85a37949c17",
+    "notre-dame-01280": "fb18a5ef8e5708f19b068814212582fa51fca3710f8f21d951c171a65eefb00a",
+    "notre-dame-01281": "5ffd2b93a42e36a966f54e41519769eff4d3147c8786847a463b0f3ab8600a9a",
+    "notre-dame-01282": "10fe6622498fbeb278b279122d3d98bfc42f2aa91cf88acfe23130debae559d6",
+    "notre-dame-01283": "5415de2c0bcfe48c1aaa14a120f4bc719bbf3b5c3732a6b5f98b181a287b3850",
+    "notre-dame-01284": "2ac30155010aade1140199e9bfac6521a308e293220d21ca5bf82ffe80008945",
+    "notre-dame-01285": "39be8481f2e15d41b39648ba0692f0f294692dffb07566f55c92c372db79339f",
+    "notre-dame-01286": "f8e11e630ed6463c2540da5df78d787cbc63659861edc3dfeffda2e6589e3a7d",
+    "notre-dame-01288": "e2e8beeb6e096a8e6cd4a1adb63c8aac2d9f9ed34c534a95c030f3d506ffba4a",
+    "notre-dame-01291": "a03408db905528d434e351c8bb5d2561c8072d409e2b26cba47b159220cbcb5c",
+    "notre-dame-01292": "dd4476361fee260716a5523e2a7879bba214e8860db89e7b541b9a7d4506f771",
+    "notre-dame-01293": "8b40e0d085cf88c0331dbc01d73844565f06b3aa93fd7bdfaa5ad8b98fae148c",
+    "notre-dame-01294": "f4cb40a99a2f80af230626ec5f8ae994af2fcba83ce259bf0a0096b25fc5271a"
+  },
+  "aggregateSha256": "93ee04179cf0a5c3659c8f305636ec84b99272fef80277bc948411f3b6ec3956",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [
+    {
+      "id": "notre-dame-01030",
+      "note": "corrected on collation",
+      "package": "S629-secondpass-nd-01"
+    },
+    {
+      "id": "notre-dame-01032",
+      "note": "corrected on collation",
+      "package": "S629-secondpass-nd-01"
+    },
+    {
+      "id": "notre-dame-01043",
+      "note": "corrected on collation",
+      "package": "S629-secondpass-nd-01"
+    },
+    {
+      "id": "notre-dame-01049",
+      "note": "corrected on collation",
+      "package": "S629-secondpass-nd-01"
+    },
+    {
+      "id": "notre-dame-01051",
+      "note": "corrected on collation",
+      "package": "S629-secondpass-nd-01"
+    },
+    {
+      "id": "notre-dame-01056",
+      "note": "corrected on collation",
+      "package": "S629-secondpass-nd-01"
+    },
+    {
+      "id": "notre-dame-01061",
+      "note": "corrected on collation",
+      "package": "S629-secondpass-nd-01"
+    },
+    {
+      "id": "notre-dame-01063",
+      "note": "corrected on collation",
+      "package": "S629-secondpass-nd-01"
+    },
+    {
+      "id": "notre-dame-01067",
+      "note": "corrected on collation",
+      "package": "S629-secondpass-nd-01"
+    },
+    {
+      "id": "notre-dame-01071",
+      "note": "corrected on collation",
+      "package": "S629-secondpass-nd-01"
+    },
+    {
+      "id": "notre-dame-01074",
+      "note": "corrected on collation",
+      "package": "S629-secondpass-nd-01"
+    },
+    {
+      "id": "notre-dame-01078",
+      "note": "corrected on collation",
+      "package": "S629-secondpass-nd-01"
+    },
+    {
+      "id": "notre-dame-01080",
+      "note": "corrected on collation",
+      "package": "S629-secondpass-nd-01"
+    },
+    {
+      "id": "notre-dame-01083",
+      "note": "corrected on collation",
+      "package": "S629-secondpass-nd-01"
+    },
+    {
+      "id": "notre-dame-01085",
+      "note": "corrected on collation",
+      "package": "S629-secondpass-nd-01"
+    },
+    {
+      "id": "notre-dame-01088",
+      "note": "corrected on collation",
+      "package": "S629-secondpass-nd-01"
+    },
+    {
+      "id": "notre-dame-01092",
+      "note": "corrected on collation",
+      "package": "S629-secondpass-nd-01"
+    },
+    {
+      "id": "notre-dame-01102",
+      "note": "corrected on collation",
+      "package": "S629-secondpass-nd-01"
+    },
+    {
+      "id": "notre-dame-01105",
+      "note": "corrected on collation",
+      "package": "S629-secondpass-nd-01"
+    },
+    {
+      "id": "notre-dame-01111",
+      "note": "corrected on collation",
+      "package": "S629-secondpass-nd-01"
+    },
+    {
+      "id": "notre-dame-01130",
+      "note": "corrected on collation",
+      "package": "S629-secondpass-nd-01"
+    },
+    {
+      "id": "notre-dame-01167",
+      "note": "corrected on collation",
+      "package": "S629-secondpass-nd-01"
+    },
+    {
+      "id": "notre-dame-01172",
+      "note": "corrected on collation",
+      "package": "S629-secondpass-nd-01"
+    },
+    {
+      "id": "notre-dame-01184",
+      "note": "corrected on collation",
+      "package": "S629-secondpass-nd-01"
+    },
+    {
+      "id": "notre-dame-01196",
+      "note": "corrected on collation",
+      "package": "S629-secondpass-nd-01"
+    },
+    {
+      "id": "notre-dame-01210",
+      "note": "corrected on collation",
+      "package": "S629-secondpass-nd-01"
+    },
+    {
+      "id": "notre-dame-01230",
+      "note": "corrected on collation",
+      "package": "S629-secondpass-nd-01"
+    },
+    {
+      "id": "notre-dame-01237",
+      "note": "corrected on collation",
+      "package": "S629-secondpass-nd-01"
+    },
+    {
+      "id": "notre-dame-01238",
+      "note": "corrected on collation",
+      "package": "S629-secondpass-nd-01"
+    },
+    {
+      "id": "notre-dame-01241",
+      "note": "corrected on collation",
+      "package": "S629-secondpass-nd-01"
+    },
+    {
+      "id": "notre-dame-01250",
+      "note": "corrected on collation",
+      "package": "S629-secondpass-nd-01"
+    },
+    {
+      "id": "notre-dame-01251",
+      "note": "corrected on collation",
+      "package": "S629-secondpass-nd-01"
+    },
+    {
+      "id": "notre-dame-01255",
+      "note": "corrected on collation",
+      "package": "S629-secondpass-nd-01"
+    },
+    {
+      "id": "notre-dame-01256",
+      "note": "corrected on collation",
+      "package": "S629-secondpass-nd-01"
+    },
+    {
+      "id": "notre-dame-01291",
+      "note": "corrected on collation",
+      "package": "S629-secondpass-nd-01"
+    },
+    {
+      "id": "notre-dame-01294",
+      "note": "corrected on collation",
+      "package": "S629-secondpass-nd-01"
+    }
+  ],
+  "openLociNotCertified": []
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "pass": "S245",
+  "baselineCommit": "03dc41236312668e4f2131471e5555161ba9c1a3",
+  "work": "hugo/miserables-3",
+  "book": 4,
+  "chapters": [
+    1
+  ],
+  "scope": "Marius Book IV chapter I, IDs 00446–00492. 47 rows read against pinned French, 45 changed.",
+  "package": {
+    "id": "S245-marius-book-04-chapter-01",
+    "path": "data/corpus-sync/patches/S245-marius-book-04-chapter-01.json",
+    "blob": "a86ef057f48df558e8142944da99bc110bb4da4e",
+    "rows": 45
+  },
+  "rowsReviewed": 47,
+  "rowsChanged": 45,
+  "unchangedRows": 2,
+  "packageSha256": "87493faf072b682783cf5154542d65eb08624be2a7ced99c04add564a998b23b",
+  "greekWordsInReviewedRows": 4920,
+  "sourceWords": 5010,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 63,
+  "replayedRows": 6767,
+  "replayedBooks": 9,
+  "overlap": 0,
+  "overlapDetail": {},
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Marius Book IV chapter II, ID 00493",
+  "unresolvedLoci": [
+    {
+      "id": "miserables-3-00449",
+      "note": "«le propre des reflux» sea image; rendering interpretive."
+    },
+    {
+      "id": "miserables-3-00454",
+      "note": "The A B C / abaissé pun and Latin examples are kept in original form with a minimal gloss."
+    },
+    {
+      "id": "miserables-3-00462",
+      "note": "Scientific and proper names (Puységur, Deleuze, bombyx) not collated."
+    },
+    {
+      "id": "miserables-3-00464",
+      "note": "Hunting terms «hallali / curée» rendered periphrastically."
+    },
+    {
+      "id": "miserables-3-00487",
+      "note": "Parisian slang and establishment names (savate, chausson, crapaudine) not collated."
+    }
+  ],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

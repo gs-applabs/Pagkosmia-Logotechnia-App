@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "pass": "S501",
+  "baselineCommit": "e5e1c1dca175c85e3099f359f7ec800cdda177e2",
+  "work": "hugo/miserables-5",
+  "book": 3,
+  "chapters": [
+    8,
+    9
+  ],
+  "scope": "Corrections found by the second-pass AI collation of Les Misérables V Book III (part 16). 3 rows read against pinned French, 3 changed.",
+  "package": {
+    "id": "S501-miserables5-book-03-collation-corrections-16",
+    "path": "data/corpus-sync/patches/S501-miserables5-book-03-collation-corrections-16.json",
+    "blob": "2de7ae095f3b1626ec3e72cd9afa5af65253d1d5",
+    "rows": 3
+  },
+  "rowsReviewed": 3,
+  "rowsChanged": 3,
+  "unchangedRows": 0,
+  "packageSha256": "7dd51f73b7c514297ebc49ea33953ffb02ee97a0829e2ff90226575fef65b9f5",
+  "greekWordsInReviewedRows": 301,
+  "sourceWords": 293,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 284,
+  "replayedRows": 12950,
+  "replayedBooks": 9,
+  "overlap": 5,
+  "overlapDetail": {
+    "S238-miserables-hero-name": 2,
+    "S500-miserables5-book-03-ch08-ch09-part": 3
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "hugo/miserables-5, ID 01104",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

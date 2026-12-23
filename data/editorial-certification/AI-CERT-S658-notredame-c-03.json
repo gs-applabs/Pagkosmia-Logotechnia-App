@@ -1,0 +1,1243 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S658-notredame-c-03",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-23",
+  "method": "The existing Greek of each listed row was displayed next to the pinned French of the S182B seed text and collated (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Small defects were corrected in a replayed package before hashing; largely rewritten rows are excluded.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is an AI model of the family that may have produced the earlier translation, so it can share its blind spots",
+    "Rows with a small correction were not displayed again after the correction",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/notre-dame.json",
+  "baseCommit": "99fb2025edbc512f47cb4a01b3d14f5ca841bdc4",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 434,
+  "collatedRows": 261,
+  "certifiedRows": 34,
+  "certifiedRanges": [
+    [
+      "notre-dame-03681",
+      "notre-dame-03681"
+    ],
+    [
+      "notre-dame-03687",
+      "notre-dame-03687"
+    ],
+    [
+      "notre-dame-03694",
+      "notre-dame-03696"
+    ],
+    [
+      "notre-dame-03725",
+      "notre-dame-03725"
+    ],
+    [
+      "notre-dame-03735",
+      "notre-dame-03735"
+    ],
+    [
+      "notre-dame-03751",
+      "notre-dame-03751"
+    ],
+    [
+      "notre-dame-03760",
+      "notre-dame-03760"
+    ],
+    [
+      "notre-dame-03781",
+      "notre-dame-03781"
+    ],
+    [
+      "notre-dame-03800",
+      "notre-dame-03800"
+    ],
+    [
+      "notre-dame-03803",
+      "notre-dame-03803"
+    ],
+    [
+      "notre-dame-03817",
+      "notre-dame-03817"
+    ],
+    [
+      "notre-dame-03819",
+      "notre-dame-03819"
+    ],
+    [
+      "notre-dame-03827",
+      "notre-dame-03827"
+    ],
+    [
+      "notre-dame-03831",
+      "notre-dame-03834"
+    ],
+    [
+      "notre-dame-03841",
+      "notre-dame-03842"
+    ],
+    [
+      "notre-dame-03860",
+      "notre-dame-03860"
+    ],
+    [
+      "notre-dame-03879",
+      "notre-dame-03879"
+    ],
+    [
+      "notre-dame-03887",
+      "notre-dame-03887"
+    ],
+    [
+      "notre-dame-03890",
+      "notre-dame-03892"
+    ],
+    [
+      "notre-dame-03908",
+      "notre-dame-03908"
+    ],
+    [
+      "notre-dame-03915",
+      "notre-dame-03915"
+    ],
+    [
+      "notre-dame-03917",
+      "notre-dame-03917"
+    ],
+    [
+      "notre-dame-03921",
+      "notre-dame-03921"
+    ],
+    [
+      "notre-dame-03923",
+      "notre-dame-03923"
+    ],
+    [
+      "notre-dame-03930",
+      "notre-dame-03930"
+    ],
+    [
+      "notre-dame-03940",
+      "notre-dame-03940"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "notre-dame-03681": "e8ef57e088bbad59c1cfba53a55b80575ccbcb7f40f4d3295f2a45c2cee86cc0",
+    "notre-dame-03687": "48ed95654cfd940e37b4b7340fe7147db7f4f4ca765b24fc44b1016514e1326c",
+    "notre-dame-03694": "57c4eb1b5c9229a2337f51df0912a6c0ff1385309ef1ab27e89e786d357eaf78",
+    "notre-dame-03695": "b02a707e63f16e50b6525eb5bdba8456cf99e4232a1018e0c988fc2abbce1faf",
+    "notre-dame-03696": "b63fb2cb2e195cb9a4a58468d7b86d05157e85d8a995fe183461dcf57c6eff18",
+    "notre-dame-03725": "27f2ef80a86b7795042ca17c33ead020a92c180282018c47f51ec5df80218607",
+    "notre-dame-03735": "d4514bde3316b06f87a136521b83de620e1e1007e06c48210689a63b4e3884c3",
+    "notre-dame-03751": "edb8228c484685f55b336628aa348c3fc13b3a66d30029d8d2853b69e8c758fa",
+    "notre-dame-03760": "7c83e87abc3e4e9ffc6e63c34ba12492a7af5673022ec54c00a86cac5235fd44",
+    "notre-dame-03781": "bb9912ae4c943c5de36f2f2a12f8232e986e843366c83e5371757ac37191cca2",
+    "notre-dame-03800": "8023b8f17eed7c5e8c4f97576459cc9df5c9256ba57ecc6c8fc9465d1359dab8",
+    "notre-dame-03803": "fcb5ce79fe725cd010b802686a8de9dff5c8c5647c7c1be150c88ea308117b8c",
+    "notre-dame-03817": "c173e7be8f0694ccb0149f9b7c9f1f653aba02034169951c480703b70e8ec11d",
+    "notre-dame-03819": "433cb421732910b3b7b18f80f36dfe624eb853a83dcd6416542d08d524e4c92e",
+    "notre-dame-03827": "c89cacfa7c81e682626a99264347f6e107ca7b0b1926599cd79f34e694429ee8",
+    "notre-dame-03831": "e9ca0a9bf4a8d168b5b63c10552b9fd874450a9215737e913270440f40b60058",
+    "notre-dame-03832": "4015ae9b3dd58e5120d646c973b5d2015a955f07dbd29a925e99162904982ba3",
+    "notre-dame-03833": "7493f3567f4193ba6c17fd89206d3c11b13b1e5f691e6a6e05763978f8b069de",
+    "notre-dame-03834": "2c397568084a09b227e9876cbb08b8a74e402b29b6c75e5e2bc36c872e5bc443",
+    "notre-dame-03841": "0a877d76a807c8175eb8646546793542cabe79bf13d1ec4cf487042011bc656a",
+    "notre-dame-03842": "e712e54254d7df944255a9d012e6a611dbf95dc13368a005d8d2dea21e205adc",
+    "notre-dame-03860": "79c209ecf15449313a51af9ce9a8bb16611a35d9c3d019ef081aedf84cf25a27",
+    "notre-dame-03879": "520255be6410f37c42697abd10113e73278a02e0bfbb9dd116f7e36bf6478055",
+    "notre-dame-03887": "5756802a4eaa41299ce31eeba4c2ef3c790fc0f1e882f50742857d7f761253d7",
+    "notre-dame-03890": "a1f2049855a0ef5c099d64d0162b53ea81b0b7eec8d5355b881e15be20a7f479",
+    "notre-dame-03891": "6ce61ee9349a9719cf80490ea3d51a4942da884b2711a9eb46a3f568baf1bf00",
+    "notre-dame-03892": "821ef5b80fc4d2c1eff1ee2336fa06a6f107b3e431095d41ad083a8a5a822fda",
+    "notre-dame-03908": "1af861373490b12d4e5a03ebc32ea968410d8d91e559f3574e8596e389c3a34d",
+    "notre-dame-03915": "e756d89d9f9ddadeceea3d3c25e577e740fea5adfb59d02e63337f9ff2676dda",
+    "notre-dame-03917": "08d417daa25408edfcc99cd8513f79f606f7634dfe7a8ad7d50e1fb77abb1e65",
+    "notre-dame-03921": "085aec837bb9621b48dd21a1a21d66744657383f27511deeffc7d11fb7a1ae29",
+    "notre-dame-03923": "c1be456e3c743548e2783786203aa62ecd671292a747d366e0f77b6b763ea275",
+    "notre-dame-03930": "f40694f9a27adf9fe3d55d35290d2baffbc71b1c368045378692fe5372fd1d5e",
+    "notre-dame-03940": "0f4f24eb5e180477360e558314a821071c6605a9f119012d8d30fa9596347096"
+  },
+  "aggregateSha256": "16cec387f3e5d60a6aea3bbc0c15f2a0206d03e970293c79e16b9c1dedb2b509",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [
+    {
+      "id": "notre-dame-03681",
+      "note": "corrected on collation",
+      "package": "S658-notredame-c-03"
+    },
+    {
+      "id": "notre-dame-03687",
+      "note": "corrected on collation",
+      "package": "S658-notredame-c-03"
+    },
+    {
+      "id": "notre-dame-03694",
+      "note": "corrected on collation",
+      "package": "S658-notredame-c-03"
+    },
+    {
+      "id": "notre-dame-03695",
+      "note": "corrected on collation",
+      "package": "S658-notredame-c-03"
+    },
+    {
+      "id": "notre-dame-03696",
+      "note": "corrected on collation",
+      "package": "S658-notredame-c-03"
+    },
+    {
+      "id": "notre-dame-03725",
+      "note": "corrected on collation",
+      "package": "S658-notredame-c-03"
+    },
+    {
+      "id": "notre-dame-03735",
+      "note": "corrected on collation",
+      "package": "S658-notredame-c-03"
+    },
+    {
+      "id": "notre-dame-03751",
+      "note": "corrected on collation",
+      "package": "S658-notredame-c-03"
+    },
+    {
+      "id": "notre-dame-03760",
+      "note": "corrected on collation",
+      "package": "S658-notredame-c-03"
+    },
+    {
+      "id": "notre-dame-03781",
+      "note": "corrected on collation",
+      "package": "S658-notredame-c-03"
+    },
+    {
+      "id": "notre-dame-03800",
+      "note": "corrected on collation",
+      "package": "S658-notredame-c-03"
+    },
+    {
+      "id": "notre-dame-03803",
+      "note": "corrected on collation",
+      "package": "S658-notredame-c-03"
+    },
+    {
+      "id": "notre-dame-03817",
+      "note": "corrected on collation",
+      "package": "S658-notredame-c-03"
+    },
+    {
+      "id": "notre-dame-03819",
+      "note": "corrected on collation",
+      "package": "S658-notredame-c-03"
+    },
+    {
+      "id": "notre-dame-03827",
+      "note": "corrected on collation",
+      "package": "S658-notredame-c-03"
+    },
+    {
+      "id": "notre-dame-03831",
+      "note": "corrected on collation",
+      "package": "S658-notredame-c-03"
+    },
+    {
+      "id": "notre-dame-03832",
+      "note": "corrected on collation",
+      "package": "S658-notredame-c-03"
+    },
+    {
+      "id": "notre-dame-03833",
+      "note": "corrected on collation",
+      "package": "S658-notredame-c-03"
+    },
+    {
+      "id": "notre-dame-03834",
+      "note": "corrected on collation",
+      "package": "S658-notredame-c-03"
+    },
+    {
+      "id": "notre-dame-03841",
+      "note": "corrected on collation",
+      "package": "S658-notredame-c-03"
+    },
+    {
+      "id": "notre-dame-03842",
+      "note": "corrected on collation",
+      "package": "S658-notredame-c-03"
+    },
+    {
+      "id": "notre-dame-03860",
+      "note": "corrected on collation",
+      "package": "S658-notredame-c-03"
+    },
+    {
+      "id": "notre-dame-03879",
+      "note": "corrected on collation",
+      "package": "S658-notredame-c-03"
+    },
+    {
+      "id": "notre-dame-03890",
+      "note": "corrected on collation",
+      "package": "S658-notredame-c-03"
+    },
+    {
+      "id": "notre-dame-03891",
+      "note": "corrected on collation",
+      "package": "S658-notredame-c-03"
+    },
+    {
+      "id": "notre-dame-03892",
+      "note": "corrected on collation",
+      "package": "S658-notredame-c-03"
+    },
+    {
+      "id": "notre-dame-03908",
+      "note": "corrected on collation",
+      "package": "S658-notredame-c-03"
+    },
+    {
+      "id": "notre-dame-03915",
+      "note": "corrected on collation",
+      "package": "S658-notredame-c-03"
+    },
+    {
+      "id": "notre-dame-03917",
+      "note": "corrected on collation",
+      "package": "S658-notredame-c-03"
+    },
+    {
+      "id": "notre-dame-03923",
+      "note": "corrected on collation",
+      "package": "S658-notredame-c-03"
+    },
+    {
+      "id": "notre-dame-03930",
+      "note": "corrected on collation",
+      "package": "S658-notredame-c-03"
+    },
+    {
+      "id": "notre-dame-03940",
+      "note": "corrected on collation",
+      "package": "S658-notredame-c-03"
+    }
+  ],
+  "openLociNotCertified": [
+    {
+      "id": "notre-dame-03678",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03679",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03680",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03682",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03683",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03684",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03685",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03686",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03688",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03689",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03690",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03691",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03692",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03693",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03697",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03698",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03699",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03700",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03701",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03702",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03703",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03704",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03705",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03706",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03707",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03708",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03709",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03710",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03711",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03712",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03713",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03714",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03715",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03716",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03717",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03718",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03719",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03720",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03721",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03722",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03723",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03724",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03726",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03727",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03728",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03729",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03730",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03731",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03732",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03733",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03734",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03736",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03737",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03738",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03739",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03740",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03741",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03742",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03743",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03744",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03745",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03746",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03747",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03748",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03749",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03750",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03752",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03753",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03754",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03755",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03756",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03757",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03758",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03759",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03761",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03762",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03763",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03764",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03765",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03766",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03767",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03768",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03769",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03770",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03771",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03772",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03773",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03774",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03775",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03776",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03777",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03778",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03779",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03780",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03782",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03783",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03784",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03785",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03786",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03787",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03788",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03789",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03790",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03791",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03792",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03793",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03794",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03795",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03796",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03797",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03798",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03799",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03801",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03802",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03804",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03805",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03806",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03807",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03808",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03809",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03810",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03811",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03812",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03813",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03814",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03815",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03816",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03818",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03820",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03821",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03822",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03823",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03824",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03825",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03826",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03828",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03829",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03830",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03835",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03836",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03837",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03838",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03839",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03840",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03843",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03844",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03845",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03846",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03847",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03848",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03849",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03850",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03851",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03852",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03853",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03854",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03855",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03856",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03857",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03858",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03859",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03861",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03862",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03863",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03864",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03865",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03866",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03867",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03868",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03869",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03870",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03871",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03872",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03873",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03874",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03875",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03876",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03877",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03878",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03881",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03882",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03883",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03884",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03885",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03886",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03888",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03889",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03893",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03894",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03895",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03896",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03897",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03898",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03899",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03900",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03901",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03902",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03903",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03904",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03905",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03906",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03907",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03909",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03910",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03911",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03912",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03913",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03914",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03916",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03918",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03919",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03920",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03922",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03924",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03925",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03927",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03928",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03929",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03931",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03932",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03934",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03935",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03936",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03937",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03938",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03939",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "notre-dame-03941",
+      "note": "retranslated, awaiting second pass"
+    }
+  ]
+}

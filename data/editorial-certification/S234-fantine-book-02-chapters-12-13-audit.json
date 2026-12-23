@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "pass": "S234",
+  "baselineCommit": "e4c2f2c595198cef0f63ff4c649130bc31d7f744",
+  "work": "hugo/miserables-1",
+  "book": 2,
+  "chapters": [
+    12,
+    13
+  ],
+  "scope": "Fantine Book II chapters XII–XIII, IDs 00910–01051 excluding chapter headings. 141 rows read against pinned French, 137 changed.",
+  "package": {
+    "id": "S234-fantine-book-02-chapters-12-13",
+    "path": "data/corpus-sync/patches/S234-fantine-book-02-chapters-12-13.json",
+    "blob": "c40147b1d2f4d5b1972a551407268f42e4df6169",
+    "rows": 137
+  },
+  "rowsReviewed": 141,
+  "rowsChanged": 137,
+  "unchangedRows": 4,
+  "packageSha256": "70e98e3fc2a0ed813a53c8be1687cccff269ae31cdc2745d9e127239b1c03bc2",
+  "greekWordsInReviewedRows": 3864,
+  "sourceWords": 4163,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 52,
+  "replayedRows": 5618,
+  "replayedBooks": 9,
+  "overlap": 0,
+  "overlapDetail": {},
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Fantine Book III chapter I, ID 01054",
+  "unresolvedLoci": [
+    {
+      "id": "miserables-1-00919",
+      "note": "cochléaria des Guillons: variety name kept as «κοχλιαρίδα των Γκιγιόν»."
+    },
+    {
+      "id": "miserables-1-00973",
+      "note": "vielle rendered τροχόλυρα; heading 00968 keeps stored «Ζερβαί» while body text uses «Ζερβέ» as earlier passes."
+    },
+    {
+      "id": "miserables-1-00983",
+      "note": "Petit-Gervais rendered μικρός Ζερβέ (case forms)."
+    },
+    {
+      "id": "miserables-1-01036",
+      "note": "«orgueil» rendered έπαρση."
+    }
+  ],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

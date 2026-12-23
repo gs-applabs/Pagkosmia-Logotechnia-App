@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "pass": "S442",
+  "baselineCommit": "e43b71aab65062a6771a405453d20a5544857896",
+  "work": "hugo/miserables-5",
+  "book": 1,
+  "chapters": [
+    11,
+    12
+  ],
+  "scope": "Les Misérables V Book I chapters XI–XII (part), IDs 00312–00329. 18 rows read against pinned French, 14 changed.",
+  "package": {
+    "id": "S442-miserables5-book-01-ch11-ch12-part",
+    "path": "data/corpus-sync/patches/S442-miserables5-book-01-ch11-ch12-part.json",
+    "blob": "455a0a13606c3bce6cabbdace4d9b6886c4aee82",
+    "rows": 14
+  },
+  "rowsReviewed": 18,
+  "rowsChanged": 14,
+  "unchangedRows": 4,
+  "packageSha256": "af5b98f22f22a8bae96e202d75a441ac65642347d5939a2005cb37c45d6a61cf",
+  "greekWordsInReviewedRows": 1037,
+  "sourceWords": 1064,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 237,
+  "replayedRows": 12196,
+  "replayedBooks": 9,
+  "overlap": 3,
+  "overlapDetail": {
+    "S238-miserables-hero-name": 3
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "hugo/miserables-5, ID 00330",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "pass": "S677",
+  "baselineCommit": "7e19bfe1b6fc9963a0117ed18089e544199f28be",
+  "work": "hugo/travailleurs",
+  "scope": "Collation corrections for hugo/travailleurs rows 155-584. 388 rows read against pinned French, 385 changed.",
+  "package": {
+    "id": "S677-travailleurs-b-01",
+    "path": "data/corpus-sync/patches/S677-travailleurs-b-01.json",
+    "blob": "5c56e4bd8f103e150243a25e1161dae7b4aaaecd",
+    "rows": 385
+  },
+  "rowsReviewed": 388,
+  "rowsChanged": 385,
+  "unchangedRows": 3,
+  "packageSha256": "a1491b510a21ccbeeaa702c0982d41515c25203fbe2c84e08d2dd8797d3e2958",
+  "greekWordsInReviewedRows": 28322,
+  "sourceWords": 28660,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 453,
+  "replayedRows": 28953,
+  "replayedBooks": 12,
+  "overlap": 2,
+  "overlapDetail": {
+    "S230-hugo-latin-homoglyphs": 1,
+    "S665-headings-01": 1
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Travailleurs from row 585",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S296-miserables4-book-03-ch07-to-ch08",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-22",
+  "method": "After translation, a separate second pass in which each listed row was re-read in Greek against the pinned French of the S182B seed text (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Defects found were corrected in a replayed package before hashing.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is the same model that produced the translation, so it can share its blind spots",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/miserables-4.json",
+  "baseCommit": "53081c9cf349f9083f2cce98dc6a921818a173c4",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 115,
+  "collatedRows": 26,
+  "certifiedRows": 26,
+  "certifiedRanges": [
+    [
+      "miserables-4-00675",
+      "miserables-4-00700"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "miserables-4-00675": "22803774e38feaaebadf9978b33aca18e17dd54fd90f4f386abed659d20a98b0",
+    "miserables-4-00676": "14539ecd21ce29deec8d5d1ec5256fd3005dd6a8d8d96157ceb9a0a642fdf3c4",
+    "miserables-4-00677": "f2b1edc0215e1ffbd7c8f97460020a97fe3f7fb3af80c261a426d5a28ba8a837",
+    "miserables-4-00678": "a7d58a38cbe85a7be845fc5e50c75fcb3209384fba04b59f1176a50300026040",
+    "miserables-4-00679": "b7faf71553a8a9d8c98edc08c56243bf46e4fc5aa9c4d7513cc4996d20cc32a8",
+    "miserables-4-00680": "cbe4c1fe3c04c1badc620a896721c33beb3a583719ab03c6f91b97911046a69b",
+    "miserables-4-00681": "f2ceedd2baa827704d7885c5bc92219f7a57611de7a1212758f62f768da3494b",
+    "miserables-4-00682": "fb4a0ef13fb989f344ba4d00cc3f019cf323cd7b5d8d9941e5b39d743de8ae86",
+    "miserables-4-00683": "1e755fb6c491608d42ec01953b6632c7a8e049c526be2988e4998937c24feb88",
+    "miserables-4-00684": "191bd6c0763d13cfc890e657a1cb545c74b3646f567f52dc847d1e641bae6a92",
+    "miserables-4-00685": "f7e03d39de5e6521cdba040eab7521f509ab9566e87b79c6459837d43c8b89b9",
+    "miserables-4-00686": "50d5726a1ecbea797aefe057d2a2a4d1cdd26f078b9134d08e603aab25a6e986",
+    "miserables-4-00687": "d8462575a641ff6624f8640eefa08e00b56ce7a2fa4c266421e27e74801f76c9",
+    "miserables-4-00688": "dc5c2d4c572859ad92d1eee4fe7bc7a28c2d81594df47ac4a465a813097a56cc",
+    "miserables-4-00689": "adc51cb44450e8d50eae7e205e5313856c87b8abcf33f2a7604efa9d3993386d",
+    "miserables-4-00690": "467d10701413ef52d518c1db30e00af1d5ac7f3fec13408f1996d2c67dd46d70",
+    "miserables-4-00691": "b662dfe63f87174975d53b1b0a5538802475529e75903e92bb77ccb95cd39cd3",
+    "miserables-4-00692": "49e8c493f6a60d1e3d1fc3b586d7bed7e5e8a941191dce76f7e3b5baef403057",
+    "miserables-4-00693": "321703cedbc2cd6832704dadba765c24335ccee1443aa09b301851dbe3b4932b",
+    "miserables-4-00694": "16160d558cf4a8eecdb7d66d6da70dc7ec2c6d342b349855333ab5b7b89ce3c9",
+    "miserables-4-00695": "5be7e2409ed832f558e3a4313612cbd19a2133b25781fde2c1004e8bb432223e",
+    "miserables-4-00696": "ccf9277db14f71523e750b6414b34e668fdc3c53b970923910f82e77518fb916",
+    "miserables-4-00697": "4e2d441e897ba6729dfe6869744259ff65ea7f7599f03e06fa13f75fa49779c4",
+    "miserables-4-00698": "cebaa43022f5eb6c2644a5763cad15d42b962f20365f2d6d7ff1e2b05a2083f6",
+    "miserables-4-00699": "7873a7fec578608870c04c5578372b44d1e454e011a1290b1fd7db67e06055f9",
+    "miserables-4-00700": "d9ed2ab4c7ea72cde29a02cfcce16aa7406e250cfd20e716e3c2afe173e53cc6"
+  },
+  "aggregateSha256": "5d6a27d1186768a24f3c970adaacf694751e9c83cab6378d0526c79a2803c014",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [
+    {
+      "id": "miserables-4-00692",
+      "note": "«Ακόμη και ύστερα από το ότι η ζωή τους είχε σκεπαστεί από θλίψη» -> «Ακόμη και αφού η ζωή τους είχε σκοτεινιάσει»",
+      "package": "S297-miserables4-collation-corrections-00675-00700"
+    },
+    {
+      "id": "miserables-4-00699",
+      "note": "«κι όμως ήταν ανασηκωμένο και φρικιαστικό» -> «κι όμως ήταν αγριωπό και ανατρίχιαζε»",
+      "package": "S297-miserables4-collation-corrections-00675-00700"
+    }
+  ],
+  "openLociNotCertified": []
+}

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "pass": "S341",
+  "baselineCommit": "a9410cb72b0161eb7dda2b2b084fa93ec7edd4fc",
+  "work": "hugo/miserables-4",
+  "book": 8,
+  "chapters": [
+    6,
+    7
+  ],
+  "scope": "Corrections found by the second-pass AI collation of Les Misérables IV Book VIII (part 3). 1 rows read against pinned French, 1 changed.",
+  "package": {
+    "id": "S341-miserables4-book-08-collation-corrections-3",
+    "path": "data/corpus-sync/patches/S341-miserables4-book-08-collation-corrections-3.json",
+    "blob": "b306c40477afad85d54e6fd6075101d099fe12ec",
+    "rows": 1
+  },
+  "rowsReviewed": 1,
+  "rowsChanged": 1,
+  "unchangedRows": 0,
+  "packageSha256": "3f03990f67fd9eb67df4e085c3203e82e2528a0427c9c035f13330b823e6aaa3",
+  "greekWordsInReviewedRows": 32,
+  "sourceWords": 30,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 152,
+  "replayedRows": 10432,
+  "replayedBooks": 9,
+  "overlap": 1,
+  "overlapDetail": {
+    "S340-miserables4-book-08-ch06-ch07-part": 1
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "hugo/miserables-4, ID 01953",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

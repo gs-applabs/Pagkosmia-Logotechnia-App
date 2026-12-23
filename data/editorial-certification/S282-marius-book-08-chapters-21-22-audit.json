@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "pass": "S282",
+  "baselineCommit": "962796dad61c551e326f80f9dba679021edcd00c",
+  "work": "hugo/miserables-3",
+  "book": 8,
+  "chapters": [
+    21,
+    22
+  ],
+  "scope": "Marius Book VIII chapters XXI–XXII, IDs 02167–02279 (end of part 3). 113 rows read against pinned French, 107 changed.",
+  "package": {
+    "id": "S282-marius-book-08-chapters-21-22",
+    "path": "data/corpus-sync/patches/S282-marius-book-08-chapters-21-22.json",
+    "blob": "63c63ee8bb4cd4c5827bb570ad3a750e637496cc",
+    "rows": 107
+  },
+  "rowsReviewed": 113,
+  "rowsChanged": 107,
+  "unchangedRows": 6,
+  "packageSha256": "88f3d415affd241c528c0d62fa959b1f05e8c2b9fff7e4df5001dcf8edf5c420",
+  "greekWordsInReviewedRows": 1737,
+  "sourceWords": 1793,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 100,
+  "replayedRows": 8485,
+  "replayedBooks": 9,
+  "overlap": 0,
+  "overlapDetail": {},
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "hugo/miserables-4, ID 00001",
+  "unresolvedLoci": [
+    {
+      "id": "miserables-3-02220",
+      "note": "Nickname «Deux-Milliards»."
+    },
+    {
+      "id": "miserables-3-02262",
+      "note": "Nickname «la Burgonmuche»."
+    }
+  ],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}
