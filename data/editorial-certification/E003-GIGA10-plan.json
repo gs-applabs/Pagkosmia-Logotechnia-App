@@ -13206,18 +13206,18 @@
       "autoSync": {
         "status": "user-reports-installed-data-channel-published",
         "manifest": "data/corpus-sync/manifest.json",
-        "manifestBlob": "8e2e9cb73e936604fdb3ded1730e988ffd7e30b8",
+        "manifestBlob": "97e47a8d44befb376c33eced0346770b3de5c5d9",
         "protocol": "docs/PGK-CORPUS-AUTOSYNC.md",
         "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
         "seedLibraryId": "libfile_ec84150b6e088191b7f1fe030b0efa9c",
         "libraryFolder": "/GS-App-Labs/PGK/Corpus",
-        "packageRows": 19723,
+        "packageRows": 20168,
         "localTestsPassed": 6,
         "windowsTaskVerified": false,
         "productionIntegrated": false,
         "mandatoryRule": "Every subsequent pass append exact hash-bound data package to registry in same commit; no user manual transfer per session.",
-        "packageCount": 408,
-        "lastPackage": "S632-quatrevingt-b-03",
+        "packageCount": 409,
+        "lastPackage": "S633-quatrevingt-b-04",
         "lastRegistryRepair": {
           "superseded": "S193-fantine-book-07-chapter-09",
           "replacement": "S193R-fantine-book-07-chapter-09",
@@ -13232,18 +13232,18 @@
           "requiresOneTimeLocalUpdate": true
         },
         "overlapIndex": "data/corpus-sync/overlap-index.json",
-        "overlapIndexBlob": "cc4c8cbef59d5c9f7634befb48ffb7cf0403a339",
+        "overlapIndexBlob": "953bc353b33a494baed710b663d62a7a967df940",
         "reviewBuilder": "tools/pgk-autosync/pgk_build_review.py",
         "reviewBuilderBlob": "f737f38d394a2915ae6745edbdc982d364801c75"
       }
     },
     "latestOfflinePass": {
-      "path": "data/editorial-certification/S632-quatrevingt-b-03-audit.json",
-      "blob": "f209b16b4e5082762c890182feb91f18c0ffe705",
-      "pass": "S632",
+      "path": "data/editorial-certification/S633-quatrevingt-b-04-audit.json",
+      "blob": "1049aa517951b94d60bd16160b9fc6c8b357cdc6",
+      "pass": "S633",
       "reviewedRows": 445,
       "changedRows": 445,
-      "greekWordsInReviewedRows": 9066,
+      "greekWordsInReviewedRows": 11776,
       "chapterRangesReviewed": 0,
       "canonicalCredit": 0,
       "productionIntegrated": false
