@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S627-secondpass-05",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-23",
+  "method": "The existing Greek of each listed row was displayed next to the pinned French of the S182B seed text and collated (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Small defects were corrected in a replayed package before hashing; largely rewritten rows are excluded.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is an AI model of the family that may have produced the earlier translation, so it can share its blind spots",
+    "Rows with a small correction were not displayed again after the correction",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/quatrevingt.json",
+  "baseCommit": "396ab81a1e4244c1e69671f6c32aeb52737bc9ea",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 403,
+  "collatedRows": 34,
+  "certifiedRows": 34,
+  "certifiedRanges": [
+    [
+      "quatrevingt-01762",
+      "quatrevingt-01763"
+    ],
+    [
+      "quatrevingt-01766",
+      "quatrevingt-01772"
+    ],
+    [
+      "quatrevingt-01774",
+      "quatrevingt-01776"
+    ],
+    [
+      "quatrevingt-01778",
+      "quatrevingt-01779"
+    ],
+    [
+      "quatrevingt-01781",
+      "quatrevingt-01782"
+    ],
+    [
+      "quatrevingt-01784",
+      "quatrevingt-01790"
+    ],
+    [
+      "quatrevingt-01793",
+      "quatrevingt-01793"
+    ],
+    [
+      "quatrevingt-01796",
+      "quatrevingt-01796"
+    ],
+    [
+      "quatrevingt-01798",
+      "quatrevingt-01799"
+    ],
+    [
+      "quatrevingt-01801",
+      "quatrevingt-01807"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "quatrevingt-01762": "fbfd97dcb0cb40ab0cd67cdeb1f223a16349689d259e5b5246024ca86e981693",
+    "quatrevingt-01763": "03e76e982e2ab069a883c86025aa6efc4151b23e793dbc67d89c0474ca565240",
+    "quatrevingt-01766": "f14f7055db4523f2b9a831557579f88b733a2aafb204e8b207c440cb4524ff58",
+    "quatrevingt-01767": "071c9d1c14aae149763fdc61106d22dc9bfc579f1b8b8e7abee47a56a46f73f3",
+    "quatrevingt-01768": "c80d0fd79c824b98f6e7c863880d8dd2df29fba6cbc89b1bce4b370f2b73b96e",
+    "quatrevingt-01769": "26acfb6fd012ddcde0e932fbc5c2e225d3c6ddff389aeec4037b4ebab8a9bd71",
+    "quatrevingt-01770": "592ce3a12189d3d09f07fc06277c305dbe7c87e2fe012279340410ac85eef8a3",
+    "quatrevingt-01771": "d5e1c2b523835887a558d411120e81e75d5c56d50ecfc80279574909ba4a581e",
+    "quatrevingt-01772": "69a2dd6524edc72be984d408a3cf53342faf17ebba38025eedd5b4d9e1f15d28",
+    "quatrevingt-01774": "e84d668ae9dc36af430eb137f8da2c812dc75c098921479e25d34eca51533264",
+    "quatrevingt-01775": "5fa9f7b0549ed6eceb4d56f0a1c28904ceb969a7aa4d45cf317043a29d11c9cc",
+    "quatrevingt-01776": "1edb91b9cff30d5fd8ea75cd1a57410a760da3b9cc58ca26741ad8e11af04af4",
+    "quatrevingt-01778": "7faf972a6b9a40539b4923ddf5901441963b35af40be56b2361d79358557524a",
+    "quatrevingt-01779": "b55197a1257490e8f3fb91f59a258e684ce8728fa0952cc4bf97712f2c238f48",
+    "quatrevingt-01781": "7916ed001572944815dfe36f9a95bb87929b7538732ac568c1559ecc63b62eef",
+    "quatrevingt-01782": "133876b9ea8030194cd8470f2685c9d62482ac857494569e3bdcb56ea772f5a5",
+    "quatrevingt-01784": "015f1e6e6edd3801db4e6518e2988bd18be904f8ff49ae82faba91d58c39ea84",
+    "quatrevingt-01785": "e7964ad1597a8f175b31716b00d57d0663476bb26a0cd89eb4061ad39c64df93",
+    "quatrevingt-01786": "b1a0b832d467f18577e06d1a82d44bc753ad3b87a7d3cac9b0bd490eb7b605b9",
+    "quatrevingt-01787": "245af2a792ebd50142116c89c1cf2806d1cb4232f55b31fd9cca2dd81bf5bffe",
+    "quatrevingt-01788": "6d1314ec107c6ba8436b785bf9731d0175ef58f1f9c12bc2eefb1a86a72c4867",
+    "quatrevingt-01789": "348bd405fa74e25836c0b6c75d4339194d97d3d203ed9f3fb138e4410c40440e",
+    "quatrevingt-01790": "5d072366417f07b0c6752b6ee924b3a8509454b1037df05005d4177a0429045c",
+    "quatrevingt-01793": "b1b7c8c2dd582bccdccea8f1a2ef3e11b2a15d51cf0c061952bd1e9a9daff1ad",
+    "quatrevingt-01796": "b05db6a51605804d679e0c2f5ee0ace1d74b5a3d1940ffc73ffba7af47ae3128",
+    "quatrevingt-01798": "b1dbba8d24a03bdd7ee235e8f6ae28587953317cd444008226f686c6593c0172",
+    "quatrevingt-01799": "4b56825ccf9fae6f858e3b53505bb921c23960cb2fae8ffdb9b59625801c6513",
+    "quatrevingt-01801": "e32c39103cedd17385127a6e4c1bc47ccbe9915262d55f2e0f78a5e3e873dc6e",
+    "quatrevingt-01802": "28e97dc60dca793a90e80fd5410dff8e23986bc5fd7f60e57fd5a06a1e859121",
+    "quatrevingt-01803": "38d8d4de4e41f434855196e78c70b3d33400dca9fecc19e8f6b6da7c52c89bbb",
+    "quatrevingt-01804": "a2b34d14d800c796dbe969aa37ffd31bc9e9ba179b1eaeadbeb48e3c78f3796c",
+    "quatrevingt-01805": "e36efd82b13b6b0505f0b2b1ffd04ca2a67a8414dca0962d492b57b36f0250ca",
+    "quatrevingt-01806": "3c81fcad68c216e2e126b480902287b6637d8c55aff2bbabef9bf78ca6392d62",
+    "quatrevingt-01807": "9280dbd7218c24daf7302798082ea7624e9986da1c9091a283bb94df8b673589"
+  },
+  "aggregateSha256": "5df52a84c57bd7e642564319da5d5127166bc26915bb0e6113e797e6d6cc150a",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [
+    {
+      "id": "quatrevingt-01762",
+      "note": "corrected on collation",
+      "package": "S627-secondpass-05"
+    },
+    {
+      "id": "quatrevingt-01763",
+      "note": "corrected on collation",
+      "package": "S627-secondpass-05"
+    },
+    {
+      "id": "quatrevingt-01768",
+      "note": "corrected on collation",
+      "package": "S627-secondpass-05"
+    },
+    {
+      "id": "quatrevingt-01774",
+      "note": "corrected on collation",
+      "package": "S627-secondpass-05"
+    },
+    {
+      "id": "quatrevingt-01790",
+      "note": "corrected on collation",
+      "package": "S627-secondpass-05"
+    },
+    {
+      "id": "quatrevingt-01799",
+      "note": "corrected on collation",
+      "package": "S627-secondpass-05"
+    },
+    {
+      "id": "quatrevingt-01803",
+      "note": "corrected on collation",
+      "package": "S627-secondpass-05"
+    },
+    {
+      "id": "quatrevingt-01806",
+      "note": "corrected on collation",
+      "package": "S627-secondpass-05"
+    },
+    {
+      "id": "quatrevingt-01807",
+      "note": "corrected on collation",
+      "package": "S627-secondpass-05"
+    }
+  ],
+  "openLociNotCertified": []
+}
