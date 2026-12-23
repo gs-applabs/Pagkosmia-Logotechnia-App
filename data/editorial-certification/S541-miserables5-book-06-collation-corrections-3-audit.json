@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "pass": "S541",
+  "baselineCommit": "2eacd3f6ff31f54fba4dd19c439e0ecf56412c88",
+  "work": "hugo/miserables-5",
+  "book": 6,
+  "chapters": [
+    2
+  ],
+  "scope": "Corrections found by the second-pass AI collation of Les Misérables V Book VI (part 3). 2 rows read against pinned French, 2 changed.",
+  "package": {
+    "id": "S541-miserables5-book-06-collation-corrections-3",
+    "path": "data/corpus-sync/patches/S541-miserables5-book-06-collation-corrections-3.json",
+    "blob": "d84d2866cc9d65ec13374562245ce68288775c3f",
+    "rows": 2
+  },
+  "rowsReviewed": 2,
+  "rowsChanged": 2,
+  "unchangedRows": 0,
+  "packageSha256": "c21ebe1b26f362c4668c63a827abdf57c991cd561804bee7e1814d9b2cf584a6",
+  "greekWordsInReviewedRows": 249,
+  "sourceWords": 257,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 320,
+  "replayedRows": 13552,
+  "replayedBooks": 9,
+  "overlap": 3,
+  "overlapDetail": {
+    "S238-miserables-hero-name": 1,
+    "S540-miserables5-book-06-ch02-part": 2
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "hugo/miserables-5, ID 01702",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}
