@@ -1,0 +1,33 @@
+name: R4 series exact historical artwork recovery
+on:
+  push:
+    branches: [integration/r41-reader-main-reconciled]
+    paths: ['tools/r4_series_sources.py', '.github/workflows/r4-series-source-recovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r tools/requirements-build.txt
+      - run: python -m unittest discover -s tests -p test_r4_series_sources.py -v
+      - name: Recover exact publicly archived R260 once for artwork inspection
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download pgk-archive-data-r260 --repo gs-applabs/Pagkosmia-Logotechnia-App --pattern PGK-R260-data.zip --output "$RUNNER_TEMP/PGK-R260-data.zip"
+          python tools/r4_series_sources.py --base "$RUNNER_TEMP/PGK-R260-data.zip" --out r4-source-review --font /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r4-exact-old-cover-review
+          path: r4-source-review/
+          if-no-files-found: error
+          retention-days: 14
