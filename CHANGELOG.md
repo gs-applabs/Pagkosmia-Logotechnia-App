@@ -3551,3 +3551,33 @@ Public hash-pinned fetch and optional public recovery, ready for reviewed public
 - Correct rows of hugo/quatrevingt rows 1762-1807 against the French. 9 rows read, 9 changed, 1588 tokens in Greek renderings; translated/self-reviewed, not certified. Next: Quatrevingt-treize rows 1-1807 done.
 
 <!-- R5-CONTINUITY {"id":"PGK-S627-R5","baseline":"969575cf4fb32acc805d98bc6876008db7442400","requirements":["PGK-01","R45-LIT-03","Pagkosmia-Logotechnia-App-CORPUS"],"existing":"Registry of 402 packages at 969575cf4fb32acc805d98bc6876008db7442400; S182B seed SHA-256 1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef","delta":"Correct rows of hugo/quatrevingt rows 1762-1807 against the French. 9 rows, 9 edits, 1588 whitespace tokens in Greek rendering; next: Quatrevingt-treize rows 1-1807 done.","paths":["data/corpus-sync/patches/S627-secondpass-05.json","data/corpus-sync/manifest.json","data/editorial-certification/S627-secondpass-05-audit.json","data/editorial-certification/E003-GIGA10-plan.json","data/corpus-sync/overlap-index.json","CHANGELOG.md"],"preserve":["stable block IDs and French text","all prior AutoSync entries","public main corpus owner","reader/installer/approved artwork unchanged"],"design":"Nonvisual corpus-only candidate; no reader or artwork changes.","tests":"Seed SHA-256 verified; seed plus 403 packages replayed with pgk_sync, 18087 rows; test_autosync_v2 and test_replay_editorial_r376 pass","limitations":"Self-reviewed only; independent edition collation and philological certification pending; canonical credit zero; no production installation; Windows sync and CI for this pass pending."} -->
+
+## AI-CERT-S623-secondpass-01 — 2026-12-23 — R5 corpus continuity
+
+- AI certification (Claude; not human or external) of 670 of 670 rows collated against the pinned French; see data/editorial-certification/AI-CERT-S623-secondpass-01.json.
+
+<!-- R5-CONTINUITY {"id":"PGK-AI-CERT-S623-secondpass-01-R5","baseline":"b7d9a7fcf8e90be189968d986c4c370ebee83b18","requirements":["PGK-01","R45-LIT-03","Pagkosmia-Logotechnia-App-CORPUS"],"existing":"Rows translated and self-reviewed; no certification record.","delta":"AI certification record: 670 of 670 collated rows.","paths":["data/editorial-certification/AI-CERT-S623-secondpass-01.json","CHANGELOG.md"],"preserve":["all Greek rows","canonical credit and editorialCertification flags unchanged"],"design":"Nonvisual record only.","tests":"Registry replayed with pgk_sync before hashing.","limitations":"AI certification by the producing model; not human or external; no printed-edition collation."} -->
+
+## AI-CERT-S624-secondpass-02 — 2026-12-23 — R5 corpus continuity
+
+- AI certification (Claude; not human or external) of 100 of 100 rows collated against the pinned French; see data/editorial-certification/AI-CERT-S624-secondpass-02.json.
+
+<!-- R5-CONTINUITY {"id":"PGK-AI-CERT-S624-secondpass-02-R5","baseline":"dac6c08005dd441fa8725bf844b20ae3362e2295","requirements":["PGK-01","R45-LIT-03","Pagkosmia-Logotechnia-App-CORPUS"],"existing":"Rows translated and self-reviewed; no certification record.","delta":"AI certification record: 100 of 100 collated rows.","paths":["data/editorial-certification/AI-CERT-S624-secondpass-02.json","CHANGELOG.md"],"preserve":["all Greek rows","canonical credit and editorialCertification flags unchanged"],"design":"Nonvisual record only.","tests":"Registry replayed with pgk_sync before hashing.","limitations":"AI certification by the producing model; not human or external; no printed-edition collation."} -->
+
+## AI-CERT-S625-secondpass-03 — 2026-12-23 — R5 corpus continuity
+
+- AI certification (Claude; not human or external) of 528 of 530 rows collated against the pinned French; see data/editorial-certification/AI-CERT-S625-secondpass-03.json.
+
+<!-- R5-CONTINUITY {"id":"PGK-AI-CERT-S625-secondpass-03-R5","baseline":"31b95f270cdfe4c0418b09631793716f03fdf9bb","requirements":["PGK-01","R45-LIT-03","Pagkosmia-Logotechnia-App-CORPUS"],"existing":"Rows translated and self-reviewed; no certification record.","delta":"AI certification record: 528 of 530 collated rows.","paths":["data/editorial-certification/AI-CERT-S625-secondpass-03.json","CHANGELOG.md"],"preserve":["all Greek rows","canonical credit and editorialCertification flags unchanged"],"design":"Nonvisual record only.","tests":"Registry replayed with pgk_sync before hashing.","limitations":"AI certification by the producing model; not human or external; no printed-edition collation."} -->
+
+## AI-CERT-S626-secondpass-04 — 2026-12-23 — R5 corpus continuity
+
+- AI certification (Claude; not human or external) of 563 of 563 rows collated against the pinned French; see data/editorial-certification/AI-CERT-S626-secondpass-04.json.
+
+<!-- R5-CONTINUITY {"id":"PGK-AI-CERT-S626-secondpass-04-R5","baseline":"dad1aebc89195e03d9c844aa832ed6b343e156aa","requirements":["PGK-01","R45-LIT-03","Pagkosmia-Logotechnia-App-CORPUS"],"existing":"Rows translated and self-reviewed; no certification record.","delta":"AI certification record: 563 of 563 collated rows.","paths":["data/editorial-certification/AI-CERT-S626-secondpass-04.json","CHANGELOG.md"],"preserve":["all Greek rows","canonical credit and editorialCertification flags unchanged"],"design":"Nonvisual record only.","tests":"Registry replayed with pgk_sync before hashing.","limitations":"AI certification by the producing model; not human or external; no printed-edition collation."} -->
+
+## AI-CERT-S627-secondpass-05 — 2026-12-23 — R5 corpus continuity
+
+- AI certification (Claude; not human or external) of 34 of 34 rows collated against the pinned French; see data/editorial-certification/AI-CERT-S627-secondpass-05.json.
+
+<!-- R5-CONTINUITY {"id":"PGK-AI-CERT-S627-secondpass-05-R5","baseline":"396ab81a1e4244c1e69671f6c32aeb52737bc9ea","requirements":["PGK-01","R45-LIT-03","Pagkosmia-Logotechnia-App-CORPUS"],"existing":"Rows translated and self-reviewed; no certification record.","delta":"AI certification record: 34 of 34 collated rows.","paths":["data/editorial-certification/AI-CERT-S627-secondpass-05.json","CHANGELOG.md"],"preserve":["all Greek rows","canonical credit and editorialCertification flags unchanged"],"design":"Nonvisual record only.","tests":"Registry replayed with pgk_sync before hashing.","limitations":"AI certification by the producing model; not human or external; no printed-edition collation."} -->
