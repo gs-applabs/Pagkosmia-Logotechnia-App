@@ -96,7 +96,7 @@
         </StackPanel>
        </Border>
        <Expander IsExpanded="True" Header="Κάλυψη εγκατεστημένης βιβλιοθήκης" Margin="0,14,0,0" AutomationProperties.Name="Κάλυψη εγκατεστημένης βιβλιοθήκης">
-        <ContentControl x:Name="InstalledCoverageHost" HorizontalContentAlignment="Stretch"/>
+        <ContentControl x:Name="InstalledCoverageHost" Focusable="False" IsTabStop="False" HorizontalContentAlignment="Stretch"/>
        </Expander>
        <TextBlock x:Name="HomeShelfTitle" Text="Ανακαλύψτε έργα" FontFamily="Georgia" FontSize="23" Margin="0,20,0,8"/>
        <WrapPanel x:Name="HomeShelf" AutomationProperties.Name="Επιλογές βιβλιοθήκης"/>
