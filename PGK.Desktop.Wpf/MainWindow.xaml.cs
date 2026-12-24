@@ -508,10 +508,14 @@ public partial class MainWindow : Window
   // Recover vertical reading space while keeping every command reachable.
   HeaderFrame15.Padding=compactReader?new Thickness(18,4,18,4):new Thickness(18,10,18,10);
   PreviewCaption15.Visibility=ExportCaption15.Visibility=compactReader?Visibility.Collapsed:Visibility.Visible;
-  Mode.Width=compactReader?145:170;
-  Find.Width=compactReader?145:190;
+  double library=focus?0:width<1240?344:404;
+  // A reader pane under ~1000 px would push the last toolbar command onto a row of its own.
+  bool tightToolbar=!focus&&width-library<1090;
+  Mode.Width=compactReader?145:tightToolbar?155:170;
+  Find.Width=compactReader?145:tightToolbar?150:190;
   // In focused reading, recover the catalogue header's third row without hiding commands.
-  bool stacked=compact&&!focus;
+  // A short window keeps the actions beside the title, so the text keeps one more header row.
+  bool stacked=compact&&!focus&&(ActualHeight>0?ActualHeight:Height)>=700;
   Grid.SetColumnSpan(HeaderBrand15,stacked?2:1);Grid.SetRow(HeaderActions15,stacked?2:0);Grid.SetColumn(HeaderActions15,stacked?0:1);Grid.SetColumnSpan(HeaderActions15,stacked?2:1);
   HeaderActions15.HorizontalAlignment=stacked?HorizontalAlignment.Left:HorizontalAlignment.Right;
   HeaderActions15.Margin=stacked?new Thickness(0,5,0,0):new Thickness(0);
@@ -519,7 +523,6 @@ public partial class MainWindow : Window
   if(compact&&focus)System.Windows.Automation.AutomationProperties.SetName(HeaderBrand15,"Παγκόσμια Λογοτεχνία");
   else System.Windows.Automation.AutomationProperties.SetName(HeaderBrand15,"Παγκόσμια Λογοτεχνία — ψηφιακή βιβλιοθήκη");
   if(LibraryFilterScroll15!=null)LibraryFilterScroll15.MaxHeight=Math.Clamp((ActualHeight>0?ActualHeight:Height)*.28,120,270);
-  double library=focus?0:width<1240?344:404;
   LibraryColumn.Width=new GridLength(library);
   bool showToc=tocOverride15??(width-library>=840);
   TocColumn.Width=new GridLength(showToc?(width-library<840?145:210):0);
@@ -1404,8 +1407,11 @@ public partial class MainWindow : Window
   var bitmap=new RenderTargetBitmap(pxW,pxH,dpi.PixelsPerInchX,dpi.PixelsPerInchY,PixelFormats.Pbgra32);bitmap.Render(this);var encoder=new PngBitmapEncoder();encoder.Frames.Add(BitmapFrame.Create(bitmap));using(var f=File.Create(Path.Combine(directory,"reader-current-dpi.png")))encoder.Save(f);
   var proc=System.Diagnostics.Process.GetCurrentProcess();proc.Refresh();var readingWorkingSet=proc.WorkingSet64;var managed=GC.GetTotalMemory(false);CloseTab(this,new RoutedEventArgs());saveTimer.Stop();debounce.Stop();
   // Pump the dispatcher during an idle interval; no fabricated CPU or memory results.
-  var frame=new DispatcherFrame();var timer=new DispatcherTimer{Interval=TimeSpan.FromSeconds(3)};timer.Tick+=(_,_)=>{timer.Stop();frame.Continue=false;};var cpuStart=proc.TotalProcessorTime;watch.Restart();timer.Start();Dispatcher.PushFrame(frame);watch.Stop();proc.Refresh();
-  var report=new {firstLayoutMs,searchMs,openCloseMs=samples,readingWorkingSetBytes=readingWorkingSet,idleWorkingSetBytes=proc.WorkingSet64,managedBytes=managed,idleCpuMs=(proc.TotalProcessorTime-cpuStart).TotalMilliseconds,idleWallMs=watch.Elapsed.TotalMilliseconds,dpiX=dpi.PixelsPerInchX,dpiY=dpi.PixelsPerInchY,scope="Current Windows session; layout time excludes process startup and corpus construction; not multi-DPI certification"};
+  double Idle(){proc.Refresh();var frame=new DispatcherFrame();var timer=new DispatcherTimer{Interval=TimeSpan.FromSeconds(3)};timer.Tick+=(_,_)=>{timer.Stop();frame.Continue=false;};var start=proc.TotalProcessorTime;watch.Restart();timer.Start();Dispatcher.PushFrame(frame);watch.Stop();proc.Refresh();return (proc.TotalProcessorTime-start).TotalMilliseconds;}
+  var idleCpu=Idle();var idleWall=watch.Elapsed.TotalMilliseconds;
+  // The first interval can still hold work left by the open/close loop; the second shows the resting cost.
+  var idleSettled=Idle();
+  var report=new {firstLayoutMs,searchMs,openCloseMs=samples,readingWorkingSetBytes=readingWorkingSet,idleWorkingSetBytes=proc.WorkingSet64,managedBytes=managed,idleCpuMs=idleCpu,idleSettledCpuMs=idleSettled,idleWallMs=idleWall,renderTier=RenderCapability.Tier>>16,dpiX=dpi.PixelsPerInchX,dpiY=dpi.PixelsPerInchY,scope="Current Windows session; layout time excludes process startup and corpus construction; not multi-DPI certification"};
   File.WriteAllText(Path.Combine(directory,"reader-performance.json"),System.Text.Json.JsonSerializer.Serialize(report,new System.Text.Json.JsonSerializerOptions{WriteIndented=true}));proc.Dispose();
  }
  void OnClosing(object s,CancelEventArgs e){if(!ready)return;saveTimer.Stop();Remember();state.OpenTabs=Tabs.Items.OfType<Work>().Select(w=>w.Id).ToList();state.ActiveWork=current?.Work.Id;try{Persist();}catch(Exception ex){if(MessageBox.Show(this,"Δεν αποθηκεύτηκε το προφίλ: "+ex.Message+"\n\nΝα κλείσει η εφαρμογή χωρίς αποθήκευση; Επιλέξτε Όχι για να παραμείνετε και να εξαγάγετε προσωπικό αντίγραφο.","Αποθήκευση προφίλ",MessageBoxButton.YesNo,MessageBoxImage.Warning,MessageBoxResult.No)!=MessageBoxResult.Yes){e.Cancel=true;return;}}speech.Dispose();searchCancel?.Cancel();debounce.Stop();}

@@ -1,0 +1,104 @@
+name: PGK Linux CI
+on:
+  push:
+    branches: [main, 'integration/r41-reader-main-reconciled']
+  pull_request:
+    branches: [main, 'integration/r41-reader-main-reconciled']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y rpm
+      - name: Publish self-contained linux-x64 (no library inside)
+        run: dotnet publish PGK.Desktop.Linux/PGK.Desktop.Linux.csproj -c Release -r linux-x64 --self-contained -o publish
+      - name: Collect the libraries and fonts that ship inside the packages
+        run: docker run --rm -v "$PWD:/work" ubuntu:22.04 sh /work/tools/linux/collect_native.sh /work/native
+      - name: Package tar.gz, deb and rpm
+        run: |
+          version=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' PGK.Desktop.Linux/PGK.Desktop.Linux.csproj)
+          python3 tools/linux/package.py publish --native native --out packages --version "$version"
+      - name: Synthetic library for the distribution tests (never packaged)
+        run: python tests/make_ci_fixture.py --out fixture
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-packages-preview
+          path: packages/
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-ci-fixture
+          path: fixture/
+          retention-days: 1
+  distro:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: ubuntu:24.04
+            install: apt-get update && apt-get install -y ./packages/*.deb
+            display: apt-get install -y xvfb xauth
+          - image: debian:13
+            install: apt-get update && apt-get install -y ./packages/*.deb
+            display: apt-get install -y xvfb xauth
+          - image: fedora:latest
+            install: dnf install -y ./packages/*.rpm
+            display: dnf install -y xorg-x11-server-Xvfb xorg-x11-xauth
+          - image: opensuse/tumbleweed:latest
+            install: zypper --non-interactive --no-gpg-checks install ./packages/*.rpm
+            display: zypper --non-interactive install xvfb-run xorg-x11-server-Xvfb xauth
+          - image: archlinux:latest
+            install: pacman -Sy --noconfirm tar gzip && mkdir unpacked && tar -xzf packages/*.tar.gz -C unpacked && PREFIX=/usr/local sh unpacked/*/install.sh
+            display: pacman -Syu --noconfirm xorg-server-xvfb xorg-xauth
+    container: ${{ matrix.image }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: linux-packages-preview
+          path: packages
+      - uses: actions/download-artifact@v4
+        with:
+          name: linux-ci-fixture
+          path: fixture
+      - name: Install the package on a clean system
+        run: ${{ matrix.install }}
+      - name: Every library resolves from the package and the base system alone
+        run: |
+          app=$(dirname "$(readlink -f "$(command -v pagkosmia-logotechnia)")")
+          for f in "$app"/*.so "$app"/native/lib/*; do
+            missing=$(LD_LIBRARY_PATH="$app/native/lib" ldd "$f" | grep 'not found' | grep -v liblttng-ust || true)
+            if [ -n "$missing" ]; then echo "$f: $missing"; exit 1; fi
+          done
+      - name: Add a virtual display for the capture (test tool only)
+        run: ${{ matrix.display }}
+      - name: Smoke and native window capture
+        env:
+          PGK_CORPUS: ${{ github.workspace }}/fixture
+        run: |
+          pagkosmia-logotechnia --smoke
+          mkdir shots
+          xvfb-run -a pagkosmia-logotechnia --screenshot shots/trilingual.png --work ci/triple --mode Τρίγλωσσο
+          xvfb-run -a pagkosmia-logotechnia --screenshot shots/dark-figure.png --theme Σκοτεινό --work cases/gold
+          test -s shots/trilingual.png && test -s shots/dark-figure.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: linux-shots-${{ strategy.job-index }}
+          path: shots/
+          if-no-files-found: warn
+          retention-days: 7

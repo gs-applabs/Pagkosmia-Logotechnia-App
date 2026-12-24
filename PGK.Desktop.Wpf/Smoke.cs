@@ -23,6 +23,7 @@ internal static class Smoke
   ("--smoke-reader","reader",7,Reader),
   ("--smoke-intro","intro",8,Intro),
   ("--smoke-intro-r7","intro-r7",9,IntroR7),
+  ("--smoke-accessibility","accessibility",10,Accessibility),
  ];
  internal static bool Handles(string[] args)=>Tests.Any(t=>args.Contains(t.Switch,StringComparer.OrdinalIgnoreCase));
  internal static int Run(string[] args)
@@ -226,6 +227,66 @@ internal static class Smoke
   Directory.CreateDirectory(directory);var window=new MainWindow(repo,Path.Combine(dir,"reader.json")){Width=1450,Height=900};window.Show();
   try{window.CaptureThemes(directory,Paired(repo).Work);}finally{window.Close();}return true;
  });
+
+ // Every control the keyboard can reach needs a name a screen reader can say, and no
+ // visible control may be pushed outside the window at the sizes the layout supports.
+ static string Accessibility(LibraryRepository repo)=>Temporary(dir=>
+ {
+  var (work,_)=Paired(repo);var window=new MainWindow(repo,Path.Combine(dir,"reader.json"));window.Show();
+  var problems=new SortedSet<string>(StringComparer.Ordinal);var report=new List<string>();
+  try
+  {
+   foreach(var reading in new[]{false,true})
+   {
+    if(reading)window.VerifyContents(work);
+    foreach(var (width,height) in new[]{(1000d,600d),(1450d,900d),(1920d,1080d)})
+    {
+     window.Width=width;window.Height=height;window.UpdateLayout();
+     window.Dispatcher.Invoke(()=>{},DispatcherPriority.ApplicationIdle);
+     var view=(reading?"reader":"home")+$" {width}x{height}";var root=(FrameworkElement)window.Content;int controls=0;
+     foreach(var control in Descendants(root).OfType<Control>())
+     {
+      if(!control.IsVisible||!control.IsEnabled||!control.Focusable||!control.IsTabStop||control.TemplatedParent is Control)continue;
+      if(control is ScrollViewer or ListBoxItem||control.ActualWidth<1||control.ActualHeight<1)continue;
+      controls++;
+      var peer=System.Windows.Automation.Peers.UIElementAutomationPeer.CreatePeerForElement(control);
+      var name=peer?.GetName()??System.Windows.Automation.AutomationProperties.GetName(control);
+      var id=control.GetType().Name+(control.Name.Length>0?" "+control.Name:"");
+      if(string.IsNullOrWhiteSpace(name)||name.StartsWith("System.",StringComparison.Ordinal))problems.Add($"{view}: unnamed {id}");
+      // Content inside a scroll area may legitimately lie below the fold.
+      if(Ancestors(control).OfType<ScrollViewer>().Any())continue;
+      var box=control.TransformToAncestor(root).TransformBounds(new Rect(control.RenderSize));
+      if(box.Right>root.ActualWidth+1||box.Bottom>root.ActualHeight+1||box.Left<-1||box.Top<-1)problems.Add($"{view}: outside the window {id} '{name}'");
+     }
+     var reached=new HashSet<object>();
+     for(int i=0;i<300;i++)
+     {
+      if(System.Windows.Input.Keyboard.FocusedElement is not UIElement focused)
+      {window.MoveFocus(new System.Windows.Input.TraversalRequest(System.Windows.Input.FocusNavigationDirection.First));focused=(System.Windows.Input.Keyboard.FocusedElement as UIElement)!;if(focused==null)break;}
+      if(!reached.Add(focused))break;
+      if(!focused.MoveFocus(new System.Windows.Input.TraversalRequest(System.Windows.Input.FocusNavigationDirection.Next)))break;
+     }
+     if(reached.Count<5)problems.Add($"{view}: keyboard reaches only {reached.Count} controls");
+     report.Add($"{view}: controls={controls} tabStops={reached.Count}");
+    }
+   }
+  }
+  finally{window.Close();}
+  Check(problems.Count==0,"Accessibility/layout problems:\n"+string.Join("\n",problems)+"\n"+string.Join("\n",report));
+  return string.Join(";",report);
+ });
+ static IEnumerable<DependencyObject> Descendants(DependencyObject node)
+ {
+  for(int i=0;i<System.Windows.Media.VisualTreeHelper.GetChildrenCount(node);i++)
+  {
+   var child=System.Windows.Media.VisualTreeHelper.GetChild(node,i);yield return child;
+   foreach(var inner in Descendants(child))yield return inner;
+  }
+ }
+ static IEnumerable<DependencyObject> Ancestors(DependencyObject node)
+ {
+  for(var up=System.Windows.Media.VisualTreeHelper.GetParent(node);up!=null;up=System.Windows.Media.VisualTreeHelper.GetParent(up))yield return up;
+ }
 
  static string Print(LibraryRepository repo)
  {

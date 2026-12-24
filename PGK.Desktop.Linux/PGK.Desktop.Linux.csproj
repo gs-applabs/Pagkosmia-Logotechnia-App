@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AssemblyName>pagkosmia-logotechnia</AssemblyName>
+    <RootNamespace>PGK.Desktop.Linux</RootNamespace>
+    <Version>1.5.0-alpha.16</Version>
+    <Company>GS App Labs</Company>
+    <Product>Παγκόσμια Λογοτεχνία BETA</Product>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.2" />
+    <!-- Microsoft's app-local ICU: Greek folding works on distributions without libicu. -->
+    <PackageReference Include="Microsoft.ICU.ICU4C.Runtime" Version="72.1.0.3" />
+    <RuntimeHostConfigurationOption Include="System.Globalization.AppLocalIcu" Value="72.1.0.3" />
+  </ItemGroup>
+  <!-- The SAME production core as the Windows reader; see tests/PGK.Portable.Core. -->
+  <ItemGroup>
+    <Compile Include="../PGK.Desktop.Wpf/Services/LibraryModels.cs" Link="Core/LibraryModels.cs" />
+    <Compile Include="../PGK.Desktop.Wpf/Services/CorpusTextRepository.cs" Link="Core/CorpusTextRepository.cs" />
+    <Compile Include="../PGK.Desktop.Wpf/Services/TranslationOverlay.cs" Link="Core/TranslationOverlay.cs" />
+    <Compile Include="../PGK.Desktop.Wpf/Services/ReaderLanguages.cs" Link="Core/ReaderLanguages.cs" />
+    <Compile Include="../PGK.Desktop.Wpf/Services/ReaderState.cs" Link="Core/ReaderState.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="THIRD-PARTY-NOTICES.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <!-- A local or CI corpus is data, not source. -->
+  <ItemGroup Condition="'$(PgkCorpusDir)' != ''">
+    <Content Include="$(PgkCorpusDir)/**/*" Link="Corpus/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -2,7 +2,7 @@
 # install and uninstall it. Needs .NET 11 SDK, Python 3.12+ (tools/requirements-build.txt)
 # and Inno Setup 6. Works with Windows PowerShell 5.1 and PowerShell 7.
 # -Fixture uses the synthetic CI library and never produces a distributable installer.
-param([switch]$Fixture, [switch]$EditorialQA, [switch]$PreviewPackage, [switch]$TriangleEditorial, [switch]$BarnettEditorial, [string]$EditorialDataDirectory, [string]$CorpusDirectory, [string]$RightsManifest, [string]$InnoSetup, [int]$TimeoutSeconds = 1800)
+param([switch]$Fixture, [switch]$EditorialQA, [switch]$PreviewPackage, [switch]$TriangleEditorial, [switch]$BarnettEditorial, [string]$EditorialDataDirectory, [string]$CorpusDirectory, [string]$RightsManifest, [string]$InnoSetup, [string]$WebView2Setup, [int]$TimeoutSeconds = 1800)
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $dist = Join-Path $root 'dist'
@@ -150,6 +150,13 @@ try {
 
     New-Item -ItemType Directory -Path $stage, $dist -Force | Out-Null
     if ($Fixture) { Test-InstalledPayloadGuard }
+    # Real setups carry the WebView2 Runtime; the synthetic CI setup only when one is passed.
+    if (!$WebView2Setup -and !$Fixture) {
+        $WebView2Setup = Join-Path $dist 'cache\MicrosoftEdgeWebView2RuntimeInstallerX64.exe'
+        & (Join-Path $root 'tools\fetch_webview2.ps1') -Destination $WebView2Setup
+    }
+    $webViewFlags = @()
+    if ($WebView2Setup) { $webViewFlags = @("/DWebView2Setup=$((Resolve-Path -LiteralPath $WebView2Setup).Path)") }
     foreach ($item in 'tests', 'tools', 'docs') { Copy-Item "$root\$item" $stage -Recurse }
     Copy-Item "$root\data" $stage -Recurse
     if (!$Fixture) {
@@ -233,6 +240,7 @@ try {
     $setupName = if ($qaOnly) { 'PGK-CI-Setup' } else { "PGK-0.8.0-BETA-$revision-Setup-x64" }
     $flags = @("/DPayloadDir=$publish", "/O$dist", "/DCorpusRevision=$revision")
     if ($qaOnly) { $flags += '/DFixture' }
+    $flags += $webViewFlags
     & $InnoSetup @flags "$root\installer\PGK.iss" | Out-Null
     CheckExit 'Setup compilation failed'
     $setup = Join-Path $dist "$setupName.exe"
@@ -293,7 +301,7 @@ try {
         if (($actualVersion -split '\+')[0] -ne [string]$projectVersion[0]) { throw 'Published preview product version differs.' }
         $previewOut = Join-Path $dist ('preview15-local-qa-' + [Guid]::NewGuid().ToString('N'))
         New-Item -ItemType Directory -Path $previewOut | Out-Null
-        & $InnoSetup "/DPayloadDir=$publish" "/O$previewOut" $previewScript | Out-Null
+        & $InnoSetup "/DPayloadDir=$publish" "/O$previewOut" @webViewFlags $previewScript | Out-Null
         CheckExit 'Local preview setup compilation failed'
         $previewSetup = Join-Path $previewOut 'PGK-1.5-Preview-Setup-x64.exe'
         if (!(Test-Path -LiteralPath $previewSetup -PathType Leaf)) { throw 'Local preview setup missing' }
