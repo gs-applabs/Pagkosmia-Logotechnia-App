@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "pass": "S233",
+  "baselineCommit": "4885efbda9c6a14586f05290b2533fe07d4b97af",
+  "work": "hugo/miserables-1",
+  "book": 2,
+  "chapters": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "scope": "Fantine Book II chapters VI–XI, IDs 00779–00908 excluding chapter headings. 125 rows read against pinned French, 123 changed.",
+  "package": {
+    "id": "S233-fantine-book-02-chapters-06-11",
+    "path": "data/corpus-sync/patches/S233-fantine-book-02-chapters-06-11.json",
+    "blob": "e9f9fa90ddafda2c7232443fd08128ec460786f0",
+    "rows": 123
+  },
+  "rowsReviewed": 125,
+  "rowsChanged": 123,
+  "unchangedRows": 2,
+  "packageSha256": "6fc0ed2fe13dc544134692746b44eaeeeaa1868cfa77fd4f849b787844a6af7e",
+  "greekWordsInReviewedRows": 7821,
+  "sourceWords": 8277,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 51,
+  "replayedRows": 5481,
+  "replayedBooks": 9,
+  "overlap": 0,
+  "overlapDetail": {},
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Fantine Book II chapter XII, ID 00910",
+  "unresolvedLoci": [
+    {
+      "id": "miserables-1-00780",
+      "note": "Name pun Valjean/Vlajean/«Voilà Jean» adapted to the established «Γιάννης Αγιάννης»; the Greek form weakens the etymology."
+    },
+    {
+      "id": "miserables-1-00787",
+      "note": "Revolutionary dating and «chaîne» (convoy of convicts) terms need historical check."
+    },
+    {
+      "id": "miserables-1-00791",
+      "note": "Claude Gueux transliterated Κλοντ Γκε."
+    },
+    {
+      "id": "miserables-1-00809",
+      "note": "«frères ignorantins» rendered Ιγνοραντίνοι αδελφοί."
+    },
+    {
+      "id": "miserables-1-00821",
+      "note": "Old word «orgueil» for jack kept in French with gloss «έπαρση»; Montorgueil etymology as Hugo states it."
+    },
+    {
+      "id": "miserables-1-00877",
+      "note": "«chandelier de mineur» rendered λυχνοστάτης μεταλλωρύχου."
+    }
+  ],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

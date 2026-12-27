@@ -1,0 +1,1 @@
+Persisted reader alignment and hyphenation, existing font and size settings shared with EPUB CSS, Word styles/settings and language runs, A5 preview/print/PDF body. Native language dictionary availability and client font override remain external. No font files embedded, no Windows tests executed. Active UI branch only; literary main untouched.

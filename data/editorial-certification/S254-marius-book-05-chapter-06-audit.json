@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "pass": "S254",
+  "baselineCommit": "daa1e43d4ba730243148b446bf75ded35dcf5634",
+  "work": "hugo/miserables-3",
+  "book": 5,
+  "chapters": [
+    6
+  ],
+  "scope": "Marius Book V chapter VI, IDs 00771–00807. 37 rows read against pinned French, 36 changed.",
+  "package": {
+    "id": "S254-marius-book-05-chapter-06",
+    "path": "data/corpus-sync/patches/S254-marius-book-05-chapter-06.json",
+    "blob": "bdd8d117d29cff4eb45df552cdfbb98f380a0c9c",
+    "rows": 36
+  },
+  "rowsReviewed": 37,
+  "rowsChanged": 36,
+  "unchangedRows": 1,
+  "packageSha256": "7a99153ee9dcf454a01bdd94f26b0369e5fe0e6e783fe8c1c64a81c1f703d243",
+  "greekWordsInReviewedRows": 1585,
+  "sourceWords": 1718,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 72,
+  "replayedRows": 7069,
+  "replayedBooks": 9,
+  "overlap": 0,
+  "overlapDetail": {},
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Marius Book VI, ID 00808",
+  "unresolvedLoci": [
+    {
+      "id": "miserables-3-00775",
+      "note": "«la Quotidienne» (royalist paper) rendered «Καθημερινή»."
+    },
+    {
+      "id": "miserables-3-00799",
+      "note": "Period names (Ogibewas, Cadodaches, Tiercelin, Potier, Jeannetons) not checked against a specialist source."
+    },
+    {
+      "id": "miserables-3-00804",
+      "note": "«grimacier de Tivoli» and «singes de la cour du tigre» not collated."
+    }
+  ],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

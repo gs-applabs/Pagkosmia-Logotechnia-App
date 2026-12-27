@@ -78,7 +78,7 @@ internal sealed class TranslationOverlay
             var w = updated[wi];
             using var book = JsonDocument.Parse(File.ReadAllBytes(resolve(w.Path)));
             var rows = book.RootElement.GetProperty("blocks").EnumerateArray()
-                .Select(x => new Row(LibraryRepository.Str(x,"id"), LibraryRepository.Str(x,w.OriginalLanguage), LibraryRepository.Str(x,"el"))).ToArray();
+                .Select(x => new Row(CorpusTextRepository.Str(x,"id"), CorpusTextRepository.Str(x,w.OriginalLanguage), CorpusTextRepository.Str(x,"el"))).ToArray();
             Check(rows.Select(x => x.Id).Distinct(StringComparer.Ordinal).Count() == rows.Length, "duplicate book IDs");
             var source = rows.Where(x => !string.IsNullOrWhiteSpace(x.Source)).ToArray();
             int actualAligned = source.Count(x => !string.IsNullOrWhiteSpace(x.Greek)), actualGreek = rows.Count(x => !string.IsNullOrWhiteSpace(x.Greek));

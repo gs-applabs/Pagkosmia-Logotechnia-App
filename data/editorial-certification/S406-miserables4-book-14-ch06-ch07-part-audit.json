@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "pass": "S406",
+  "baselineCommit": "8587863bc2f58de320cee01327ac4e63cffbf2bb",
+  "work": "hugo/miserables-4",
+  "book": 14,
+  "chapters": [
+    6,
+    7
+  ],
+  "scope": "Les Misérables IV Book XIV chapters VI–VII (part), IDs 03107–03144. 38 rows read against pinned French, 35 changed.",
+  "package": {
+    "id": "S406-miserables4-book-14-ch06-ch07-part",
+    "path": "data/corpus-sync/patches/S406-miserables4-book-14-ch06-ch07-part.json",
+    "blob": "9bfe15800558d7f4843fdefccc0dd6732828477a",
+    "rows": 35
+  },
+  "rowsReviewed": 38,
+  "rowsChanged": 35,
+  "unchangedRows": 3,
+  "packageSha256": "0fb474a6d42db7761c09c47cdfc2cdbea1847a29b0f0b5619e8198a6ced58aab",
+  "greekWordsInReviewedRows": 1291,
+  "sourceWords": 1272,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 204,
+  "replayedRows": 11612,
+  "replayedBooks": 9,
+  "overlap": 1,
+  "overlapDetail": {
+    "S238-miserables-hero-name": 1
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "hugo/miserables-4, ID 03145",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

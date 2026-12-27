@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S607-miserables-02-nofix",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-23",
+  "method": "The existing Greek of each listed row was displayed next to the pinned French of the S182B seed text and collated (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Small defects were corrected in a replayed package before hashing; largely rewritten rows are excluded.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is an AI model of the family that may have produced the earlier translation, so it can share its blind spots",
+    "Rows with a small correction were not displayed again after the correction",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/miserables-4.json",
+  "baseCommit": "0c8e586b074bdfca3690c96eac0220616cdc9a4d",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 383,
+  "collatedRows": 5,
+  "certifiedRows": 5,
+  "certifiedRanges": [
+    [
+      "miserables-4-00073",
+      "miserables-4-00073"
+    ],
+    [
+      "miserables-4-00149",
+      "miserables-4-00149"
+    ],
+    [
+      "miserables-4-00161",
+      "miserables-4-00161"
+    ],
+    [
+      "miserables-4-00560",
+      "miserables-4-00560"
+    ],
+    [
+      "miserables-4-00833",
+      "miserables-4-00833"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "miserables-4-00073": "a99c91a6cd99217676fe7417a935df8ae07afce3c9e0b8d04cf173ad658997e7",
+    "miserables-4-00149": "7e43493e0fc56d78054312c6c1ef4bf4b1ba4e2c7976aa2fa568e2a8ced4a9d1",
+    "miserables-4-00161": "194c7ae5dd74c76023dc784de9010cb96cb3850adef47c93d3fa508c3d697a43",
+    "miserables-4-00560": "64f54e47933ca1a93fed5276537d7f7e032b0eeb945cec91a747812ce96e3881",
+    "miserables-4-00833": "f3f8d129356d811cd7aff6aafb46a233a41fddd176aaedb3eb5f4e218ac41a1d"
+  },
+  "aggregateSha256": "68fc5c9b3333d63a4cf7eab0c318dc1ccbf24420fab418b4c52b2f59bd2f6005",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [],
+  "openLociNotCertified": []
+}

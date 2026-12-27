@@ -1,0 +1,1024 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S687-bugjargal-b-03",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-23",
+  "method": "The existing Greek of each listed row was displayed next to the pinned French of the S182B seed text and collated (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Small defects were corrected in a replayed package before hashing; largely rewritten rows are excluded.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is an AI model of the family that may have produced the earlier translation, so it can share its blind spots",
+    "Rows with a small correction were not displayed again after the correction",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/dernier-jour.json",
+  "baseCommit": "6b57f45b93e3804dff5ed285531183acf5ad6db7",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 463,
+  "collatedRows": 254,
+  "certifiedRows": 28,
+  "certifiedRanges": [
+    [
+      "dernier-jour-00002",
+      "dernier-jour-00006"
+    ],
+    [
+      "dernier-jour-00016",
+      "dernier-jour-00016"
+    ],
+    [
+      "dernier-jour-00037",
+      "dernier-jour-00037"
+    ],
+    [
+      "dernier-jour-00052",
+      "dernier-jour-00053"
+    ],
+    [
+      "dernier-jour-00086",
+      "dernier-jour-00086"
+    ],
+    [
+      "dernier-jour-00099",
+      "dernier-jour-00099"
+    ],
+    [
+      "dernier-jour-00110",
+      "dernier-jour-00110"
+    ],
+    [
+      "dernier-jour-00140",
+      "dernier-jour-00140"
+    ],
+    [
+      "dernier-jour-00153",
+      "dernier-jour-00154"
+    ],
+    [
+      "dernier-jour-00162",
+      "dernier-jour-00162"
+    ],
+    [
+      "dernier-jour-00183",
+      "dernier-jour-00183"
+    ],
+    [
+      "dernier-jour-00230",
+      "dernier-jour-00230"
+    ],
+    [
+      "dernier-jour-00236",
+      "dernier-jour-00242"
+    ],
+    [
+      "dernier-jour-00244",
+      "dernier-jour-00246"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "dernier-jour-00002": "eae28194f29318fa0f375e7870ab0a1201e5d06fe5c755370127ca66533ad593",
+    "dernier-jour-00003": "a6180df6869944d03b04caf63905e0424fdbdc9340a6969b588c9eff2100475c",
+    "dernier-jour-00004": "cbf3679071955ce718011553a035141797dedaba0af9cd17be716e8a339e8732",
+    "dernier-jour-00005": "1d44be0a144aaed79d68bca713a1b08fa15e555bd050031f42dc43af830e9466",
+    "dernier-jour-00006": "ea9a903874e8e42e4d8353d726583648b1a6c3d11bbb2df12d7a0a7b88980b9e",
+    "dernier-jour-00016": "a26bcd911df8b7cf7000d797d7e4ecdafac6676d14b6f1760702242ab234e067",
+    "dernier-jour-00037": "a729a732cfe0793bef33c65f3af8c2423953895acfa597586d87f759a5d7a999",
+    "dernier-jour-00052": "95ef033b1057e179970088df2bdf03c7efdfadde8223201082fc4056d262605b",
+    "dernier-jour-00053": "5a5a7ae8c98365a8b2cbf2206a20c484c5a363a5f3260b12ef26989583690728",
+    "dernier-jour-00086": "0eed9b031a9462e145c22b7dd4ae3472ac6f676b5ed3a2d00c9656bb9ff80179",
+    "dernier-jour-00099": "763fd73f433628583062e01758c2a895a090ca409b8938af87c936a97e10ea94",
+    "dernier-jour-00110": "9c5c71b708e886e70a5ca9df5be5e363c14771c0381313b80adcd0b009282d58",
+    "dernier-jour-00140": "411e1abf29b14cae2e4ad8f6d82b8a42a6a417a316e0427031e50ba5df095a30",
+    "dernier-jour-00153": "67af3fc9f3b03e8e64aa2e8b5ccd4ca71d640f59267fb9d6ff9185613a0788f0",
+    "dernier-jour-00154": "8d048f829af75939752187b0e83e0062b3cd12946d03606c4972c474b3bcf513",
+    "dernier-jour-00162": "2e50384ce938ec9be41922bb662c5ae9bcf90c7b8221247eb68bcb37fbbd4ddb",
+    "dernier-jour-00183": "24ebb02602cce121aebd3b86170c6d7879fb134a0fccc0c74babb882ff336254",
+    "dernier-jour-00230": "02d4a4571972a9e5d6ece24484804da044cfd358222e27c9bd628ed403f27ef5",
+    "dernier-jour-00236": "d83c2785c137b053e7119c121af8f4c83761f3fd27d3bebea005c8ca49dea6a2",
+    "dernier-jour-00237": "ca1a59dd0cd54438e5736a5698c4cdbb5b4bb2c9c25fa682fa9d7126b7cb5823",
+    "dernier-jour-00238": "3adda2152680e706be63ac1d563ad86e002abd653c2d7c9bddfe02184e65a4f1",
+    "dernier-jour-00239": "75dbc79622765497f8fbe1186d3eb3e23928a72ece091c6ba84dd2a75de31f52",
+    "dernier-jour-00240": "2fa79914573b65740c4a9e9e873487f3fcf687e20272fec778fee7b7ac710e84",
+    "dernier-jour-00241": "bb2ffef6bce914149c75c32d673311ca30559c462f7b7311a8864e6acff13bb5",
+    "dernier-jour-00242": "b9be91451e003865560420eb3a9caf26cecd47e11c0e2863c06f0e7120d1a02e",
+    "dernier-jour-00244": "02f82af639cc919220c1c1096cdc130ae2ddbae1a4c3058b9fe5c793a595e895",
+    "dernier-jour-00245": "b7639ae6e9f1a25b030cfb632ea7f2c6aab1f56010c9642d66d65fc7bb042bae",
+    "dernier-jour-00246": "6edb420ec070ef516d5c0564580dc7eb1ce99c5d449abc62e17b36ecf745ccf1"
+  },
+  "aggregateSha256": "f9190758b51f39a7d726b757f7aa404a21d7216add91e577141280011a0bcabf",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [],
+  "openLociNotCertified": [
+    {
+      "id": "dernier-jour-00007",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00008",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00009",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00010",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00011",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00012",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00013",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00014",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00015",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00017",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00018",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00019",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00020",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00021",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00022",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00023",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00024",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00025",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00026",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00027",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00028",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00029",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00030",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00031",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00032",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00033",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00034",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00035",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00036",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00038",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00039",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00040",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00041",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00042",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00043",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00044",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00045",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00046",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00047",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00048",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00049",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00050",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00051",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00054",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00055",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00056",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00057",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00058",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00059",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00060",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00061",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00062",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00063",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00064",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00065",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00066",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00067",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00068",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00069",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00070",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00071",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00072",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00073",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00074",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00075",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00076",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00077",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00078",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00079",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00080",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00081",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00082",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00083",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00084",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00085",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00087",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00088",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00089",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00090",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00091",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00092",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00093",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00094",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00095",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00096",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00097",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00098",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00101",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00102",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00103",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00104",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00105",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00106",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00107",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00108",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00109",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00111",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00112",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00113",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00114",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00115",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00116",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00117",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00118",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00119",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00120",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00121",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00122",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00123",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00124",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00125",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00126",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00127",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00128",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00129",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00130",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00131",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00132",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00133",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00134",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00135",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00136",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00137",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00138",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00139",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00141",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00142",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00143",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00144",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00145",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00146",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00147",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00148",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00149",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00150",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00151",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00152",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00155",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00156",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00157",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00158",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00159",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00160",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00161",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00163",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00164",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00165",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00166",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00167",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00168",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00169",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00170",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00171",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00172",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00173",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00174",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00175",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00176",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00177",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00178",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00179",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00180",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00181",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00182",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00184",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00185",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00186",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00187",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00188",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00189",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00190",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00191",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00192",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00193",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00194",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00195",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00196",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00197",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00198",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00199",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00200",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00201",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00202",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00203",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00204",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00205",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00206",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00207",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00208",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00209",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00210",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00211",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00212",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00213",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00214",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00215",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00216",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00217",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00218",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00219",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00220",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00221",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00222",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00223",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00224",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00225",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00226",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00227",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00228",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00229",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00231",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00232",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00233",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00234",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00247",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00248",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00249",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00250",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00251",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00252",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00253",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00254",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00255",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00256",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00257",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "dernier-jour-00258",
+      "note": "retranslated, awaiting second pass"
+    }
+  ]
+}

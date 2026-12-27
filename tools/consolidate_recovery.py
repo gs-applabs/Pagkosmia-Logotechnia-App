@@ -4,6 +4,7 @@ or --base with --output for a local consolidated ZIP. No external translator.
 """
 import argparse
 import copy
+from contextlib import contextmanager, ExitStack
 import hashlib
 import json
 from pathlib import Path
@@ -37,6 +38,42 @@ def verify_text_input(z, pinned):
         embedded = json.loads(z.read('TRANSLATIONS-MANIFEST.json'))
         require(embedded['revision'] == pinned['corpus'] and embedded['files'] == {k:pinned['files'][k] for k in required}, 'Text manifest mismatch')
     return required
+
+def verify_base_archive(stream, pinned, text_lock):
+    """Authenticate the compressed archive before parsing its ZIP directory."""
+    require(text_lock["corpus"] == pinned["corpus"], "Translation archive lock revision mismatch")
+    locks = {
+        "full": (pinned["bytes"], pinned["sha256"]),
+        "translations": (text_lock["bytes"], text_lock["sha256"]),
+    }
+    for size, sha in locks.values():
+        require(isinstance(size, int) and size > 0 and
+                isinstance(sha, str) and re.fullmatch(r"[a-f0-9]{64}", sha),
+                "Malformed base archive lock")
+    stream.seek(0, 2)
+    size = stream.tell()
+    candidates = [kind for kind, (length, _) in locks.items() if length == size]
+    require(candidates, "Base archive compressed size mismatch")
+    stream.seek(0)
+    actual = hashlib.file_digest(stream, "sha256").hexdigest()
+    matches = [kind for kind in candidates if locks[kind][1] == actual]
+    require(len(matches) == 1, "Base archive SHA-256 mismatch or ambiguous identity")
+    stream.seek(0)
+    return actual, matches[0]
+
+
+@contextmanager
+def open_verified_base(path, pinned, root=ROOT):
+    """Use one verified file handle for archive admission and member checks."""
+    text_lock = load(root / "data/r260-translations-lock.json")
+    with path.open("rb") as stream:
+        archive_hash, kind = verify_base_archive(stream, pinned, text_lock)
+        with zipfile.ZipFile(stream) as reader:
+            names = verify_text_input(reader, pinned)
+            require((set(reader.namelist()) == set(pinned["files"])) == (kind == "full"),
+                    "Base archive format differs from pinned identity")
+            yield reader, archive_hash, names
+
 
 def reconcile(reader, root, pinned):
     q = load(root / 'data/translation-queue.json')
@@ -148,10 +185,11 @@ def main():
     root = args.repo_root.resolve()
     pinned = load(root / 'data/consolidated-manifest.json')
     require(not (args.overlay and (args.prepare_queue or args.publish_full)), 'Invalid overlay flags')
-    reader = DirectoryReader(args.overlay) if args.overlay else zipfile.ZipFile(args.base)
-    try:
-        if args.base:
-            verify_text_input(reader, pinned)
+    with ExitStack() as stack:
+        if args.overlay:
+            reader = DirectoryReader(args.overlay)
+        else:
+            reader, _, _ = stack.enter_context(open_verified_base(args.base, pinned, root))
         q, files, recovered, changed, rev, n, counts = reconcile(reader, root, pinned)
         if args.overlay:
             # This must be a staged copy, not the user's installed library.
@@ -175,9 +213,6 @@ def main():
         else:
             write_text_archive(reader, pinned, changed, rev, args.output)
         print(json.dumps({'revision':rev,'newBlocks':n,'recoveryPatches':len(recovered),'counts':counts},ensure_ascii=False))
-    finally:
-        if args.base:
-            reader.close()
 
 if __name__ == '__main__':
     main()

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "pass": "S401",
+  "baselineCommit": "6642cbbf0628b3372b446c712c4503706b49739f",
+  "work": "hugo/miserables-4",
+  "book": 14,
+  "chapters": [
+    2,
+    3,
+    4
+  ],
+  "scope": "Corrections found by the second-pass AI collation of Les Misérables IV Book XIV (part 3). 1 rows read against pinned French, 1 changed.",
+  "package": {
+    "id": "S401-miserables4-book-14-collation-corrections-3",
+    "path": "data/corpus-sync/patches/S401-miserables4-book-14-collation-corrections-3.json",
+    "blob": "f1a0f231e7b388631465194e80d2fde8696e7925",
+    "rows": 1
+  },
+  "rowsReviewed": 1,
+  "rowsChanged": 1,
+  "unchangedRows": 0,
+  "packageSha256": "2401ac0cc2fbb271f74018b9b04598d53b5587d299141ecde4e0e44679912126",
+  "greekWordsInReviewedRows": 4,
+  "sourceWords": 6,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 200,
+  "replayedRows": 11453,
+  "replayedBooks": 9,
+  "overlap": 1,
+  "overlapDetail": {
+    "S400-miserables4-book-14-ch02-ch04-part": 1
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "hugo/miserables-4, ID 02982",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

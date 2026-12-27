@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S530-miserables5-book-05-ch06-ch07-part",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-22",
+  "method": "After translation, a separate second pass in which each listed row was re-read in Greek against the pinned French of the S182B seed text (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Defects found were corrected in a replayed package before hashing.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is the same model that produced the translation, so it can share its blind spots",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/miserables-5.json",
+  "baseCommit": "84d3aeaba5fa5d79cbd14c3a20bbe878a8810606",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 311,
+  "collatedRows": 11,
+  "certifiedRows": 11,
+  "certifiedRanges": [
+    [
+      "miserables-5-01509",
+      "miserables-5-01513"
+    ],
+    [
+      "miserables-5-01515",
+      "miserables-5-01520"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "miserables-5-01509": "0b444fc0b5cf2850aadcd237a4c430107ae51784429373c5fb2c2b81bd0d9d7e",
+    "miserables-5-01510": "0cb5a30c99e88fb6ba68093ab7a25df87fdfa3a753836c1034fc9f01df6e89f2",
+    "miserables-5-01511": "0ad90dd3fe819de3775a971f337e6eea16fd498fae667f5f36466bb4d084c38d",
+    "miserables-5-01512": "91a9220b461c80ce0b20873c4193bc6ebef646a26b1a8da57b72966c474be09e",
+    "miserables-5-01513": "dd528fa879193a5e77ec581d2f018708e662f54f2b848140514c900d4c3c68fc",
+    "miserables-5-01515": "41401e6b839da7ae32e4d42eba7bfb54bb0e823beb0f9cffe3375a34be98b5f5",
+    "miserables-5-01516": "6701cec3a16e10edfbb3ce4cb457f6589a5ea4a722ae5e8ca0d116ba1a0df6ba",
+    "miserables-5-01517": "7de0ee4b94d1711698a6d5ea3e9b8d712f45f7152af0d4bc325502616176b9c6",
+    "miserables-5-01518": "b759a2fb56bee9d161e111a94f806847f2467c309387c8f30ad0270af98b46e9",
+    "miserables-5-01519": "6df9cc22976fd967a0efa41a2d650cbf8a0847c0b3af2587e35195be7df565ed",
+    "miserables-5-01520": "89a727f2228788815abb14017e9aecbd8b643fc420c2f71ea4bf28563e723ddb"
+  },
+  "aggregateSha256": "a70865ad8ae568dd4db450d1878b94ce174b32ed1d246b2802fe9746cdf95937",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [
+    {
+      "id": "miserables-5-01509",
+      "note": "«μετρούσε το κομποσκοίνι της» -> «περνούσε τις χάντρες του ροζαρίου της»",
+      "package": "S531-miserables5-book-05-collation-corrections-8"
+    },
+    {
+      "id": "miserables-5-01517",
+      "note": "«κάτω από το μυδράλιο» -> «κάτω από τα πυρά»",
+      "package": "S531-miserables5-book-05-collation-corrections-8"
+    }
+  ],
+  "openLociNotCertified": []
+}

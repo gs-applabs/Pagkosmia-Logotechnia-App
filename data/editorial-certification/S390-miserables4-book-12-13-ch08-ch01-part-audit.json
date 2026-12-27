@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "pass": "S390",
+  "baselineCommit": "3525f25d38a9ddb6ac2c7b890a4b31e719b5f3bd",
+  "work": "hugo/miserables-4",
+  "book": 13,
+  "chapters": [
+    1
+  ],
+  "scope": "Les Misérables IV Book XII chapter VIII and Book XIII chapter I (part), IDs 02830–02853. 24 rows read against pinned French, 22 changed.",
+  "package": {
+    "id": "S390-miserables4-book-12-13-ch08-ch01-part",
+    "path": "data/corpus-sync/patches/S390-miserables4-book-12-13-ch08-ch01-part.json",
+    "blob": "a062d9f081eee4cc7f50fd4f0b063535183cc6ea",
+    "rows": 22
+  },
+  "rowsReviewed": 24,
+  "rowsChanged": 22,
+  "unchangedRows": 2,
+  "packageSha256": "de127fbf92a2e0dfd0f9efb3b20fa930759c8bfce6e25eecb2b27fb73d6f7166",
+  "greekWordsInReviewedRows": 1220,
+  "sourceWords": 1269,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 190,
+  "replayedRows": 11326,
+  "replayedBooks": 9,
+  "overlap": 0,
+  "overlapDetail": {},
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "hugo/miserables-4, ID 02854",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

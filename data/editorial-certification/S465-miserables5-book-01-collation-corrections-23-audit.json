@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "pass": "S465",
+  "baselineCommit": "034ef4ed26290cd44b968f80eaa21400e713189f",
+  "work": "hugo/miserables-5",
+  "book": 1,
+  "chapters": [
+    21,
+    22
+  ],
+  "scope": "Corrections found by the second-pass AI collation of Les Misérables V Book I (part 23). 1 rows read against pinned French, 1 changed.",
+  "package": {
+    "id": "S465-miserables5-book-01-collation-corrections-23",
+    "path": "data/corpus-sync/patches/S465-miserables5-book-01-collation-corrections-23.json",
+    "blob": "feeaea81726e6c30242662e7d318a881e10a6e02",
+    "rows": 1
+  },
+  "rowsReviewed": 1,
+  "rowsChanged": 1,
+  "unchangedRows": 0,
+  "packageSha256": "16d76c1422a2d138cdae23b84ee7b0f1db813bc88b3cba00000dcf64b2b355be",
+  "greekWordsInReviewedRows": 47,
+  "sourceWords": 46,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 256,
+  "replayedRows": 12573,
+  "replayedBooks": 9,
+  "overlap": 1,
+  "overlapDetail": {
+    "S464-miserables5-book-01-ch21-ch22-part": 1
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "hugo/miserables-5, ID 00714",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

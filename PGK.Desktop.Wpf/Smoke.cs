@@ -22,6 +22,8 @@ internal static class Smoke
   ("--smoke-book-layout","book-layout",6,BookLayout),
   ("--smoke-reader","reader",7,Reader),
   ("--smoke-intro","intro",8,Intro),
+  ("--smoke-intro-r7","intro-r7",9,IntroR7),
+  ("--smoke-accessibility","accessibility",10,Accessibility),
  ];
  internal static bool Handles(string[] args)=>Tests.Any(t=>args.Contains(t.Switch,StringComparer.OrdinalIgnoreCase));
  internal static int Run(string[] args)
@@ -71,11 +73,19 @@ internal static class Smoke
  }
 
  // Plays the installer intro in the real WebView2 player, then leaves it with the skip button.
- static string Intro(LibraryRepository repo)
+ static string Intro(LibraryRepository repo)=>IntroPlayback(null);
+ static string IntroR7(LibraryRepository repo)
  {
+  Check(IsFixture(repo),"R7 review requires an isolated fixture");
+  using var review=R7IntroReview.Open();return IntroPlayback(review);
+ }
+ static string IntroPlayback(R7IntroReview? review)
+ {
+  string prefix=review==null?"PGK-WPF-intro":"PGK-WPF-intro-r7";
+  string expectedSource=review==null?"intro.webm":"intro.mp4";
   static void Pause(int milliseconds){var frame=new DispatcherFrame();var timer=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(milliseconds)};timer.Tick+=(_,_)=>{timer.Stop();frame.Continue=false;};timer.Start();Dispatcher.PushFrame(frame);}
   static T Wait<T>(Task<T> task){var watch=Stopwatch.StartNew();while(!task.IsCompleted&&watch.Elapsed.TotalSeconds<10)Pause(50);Check(task.IsCompleted,"Intro player did not answer");return task.GetAwaiter().GetResult();}
-  var intro=new InstallerIntro("greek",alwaysPlay:true);var closed=false;intro.Closed+=(_,_)=>closed=true;intro.Show();
+  var intro=new InstallerIntro("greek",true,false,false,review);var closed=false;intro.Closed+=(_,_)=>closed=true;intro.Show();
   try
   {
    var state="";var seen="";var watch=Stopwatch.StartNew();var playing=false;
@@ -88,14 +98,30 @@ internal static class Smoke
    }
    Check(playing,$"Intro did not play: outcome {intro.Outcome}, last state {seen}, after {watch.Elapsed.TotalSeconds:0.0} s, Windows animations {SystemParameters.ClientAreaAnimation}");
    Check(state.Contains("Παράλειψη",StringComparison.Ordinal),"Intro skip button is not Greek: "+state);
+   Check(Wait(intro.Player!.ExecuteScriptAsync("document.getElementById('intro').getAttribute('src')"))==JsonSerializer.Serialize(expectedSource),"Wrong actual intro source");
    // The player surface must be exactly the 16:9 window, otherwise the picture is shifted and cut off.
    var fields=state.Trim('"').Split('|');int inner=int.Parse(fields[7]),tall=int.Parse(fields[8]),top=int.Parse(fields[9]);
    Check(Math.Abs(inner*9-tall*16)<=32&&Math.Abs(top)<=1,$"Intro surface does not fit the window: {inner}x{tall}, video top {top}");
-   using(var picture=File.Create(Path.Combine(Path.GetTempPath(),"PGK-WPF-intro.png")))Wait(intro.Player!.CapturePreviewAsync(Microsoft.Web.WebView2.Core.CoreWebView2CapturePreviewImageFormat.Png,picture).ContinueWith(t=>{t.GetAwaiter().GetResult();return true;},TaskScheduler.FromCurrentSynchronizationContext()));
+   using(var picture=File.Create(Path.Combine(Path.GetTempPath(),prefix+".png")))Wait(intro.Player!.CapturePreviewAsync(Microsoft.Web.WebView2.Core.CoreWebView2CapturePreviewImageFormat.Png,picture).ContinueWith(t=>{t.GetAwaiter().GetResult();return true;},TaskScheduler.FromCurrentSynchronizationContext()));
    Wait(intro.Player!.ExecuteScriptAsync("document.getElementById('skip').click()"));
    var leaving=Stopwatch.StartNew();while(!closed&&leaving.Elapsed.TotalSeconds<5)Pause(100);
    Check(closed&&intro.Outcome=="skip","Skip did not close the intro: "+intro.Outcome);
-   return $"PASS intro: 1920x1080, 15 s, playing, state {state}, skip closes the window";
+   var reduced=new InstallerIntro("english",false,false,true,review);bool reducedClosed=false;reduced.Closed+=(_,_)=>reducedClosed=true;reduced.Show();
+   try
+   {
+    bool still=false;var reducedWatch=Stopwatch.StartNew();
+    while(!still&&!reducedClosed&&reducedWatch.Elapsed.TotalSeconds<20)
+    {
+     Pause(100);var core=reduced.Player;if(core is null)continue;
+     var result=Wait(core.ExecuteScriptAsync("(()=>{const v=document.getElementById('intro');return !!v&&document.getElementById('stage').classList.contains('still')&&v.paused&&v.muted&&document.getElementById('sound').hidden&&document.documentElement.lang==='en'})()"));
+     still=result=="true";
+    }
+    Check(still,"Explicit reduced motion did not display the static muted poster: "+reduced.Outcome);
+    using(var picture=File.Create(Path.Combine(Path.GetTempPath(),prefix+"-reduced.png")))Wait(reduced.Player!.CapturePreviewAsync(Microsoft.Web.WebView2.Core.CoreWebView2CapturePreviewImageFormat.Png,picture).ContinueWith(t=>{t.GetAwaiter().GetResult();return true;},TaskScheduler.FromCurrentSynchronizationContext()));
+    var ending=Stopwatch.StartNew();while(!reducedClosed&&ending.Elapsed.TotalSeconds<8)Pause(100);
+    Check(reducedClosed&&reduced.Outcome=="ended","Reduced intro did not close normally: "+reduced.Outcome);
+   }finally{if(!reducedClosed)reduced.Close();}
+   return $"PASS intro: 1920x1080, 15 s, playing, source {expectedSource}, state {state}, skip closes the window; reduced motion uses static muted poster"+(review==null?"":"; exact central R7 video/poster locked, review only");
   }
   finally{if(!closed)intro.Close();}
  }
@@ -125,6 +151,21 @@ internal static class Smoke
    Check(rejected,"Corpus path rejected: "+invalidCorpusPath);
   }
   Check(File.Exists(repo.Resolve("wpf-index.json")),"Canonical corpus path remains readable");
+  var profile=Path.Combine(dir,"profile-safety.json");
+  var profileFirst=ReaderState.LoadAt(profile);var profileStale=ReaderState.LoadAt(profile);
+  profileFirst.Favorites.Add("profileFirst");profileFirst.SaveAt(profile);
+  profileStale.Favorites.Add("profileStale");bool profileRefused=false;
+  try{profileStale.SaveAt(profile);}catch(IOException){profileRefused=true;}
+  Check(profileRefused&&ReaderState.LoadAt(profile).Favorites.SetEquals(new[]{"profileFirst"}),"Stale reader replaced newer profile");
+  profileFirst.Favorites.Add("second");profileFirst.SaveAt(profile);
+  File.WriteAllText(profile,"{broken");var profileRecovered=ReaderState.LoadAt(profile);
+  Check(profileRecovered.Favorites.SetEquals(new[]{"profileFirst"}),"Backup recovery failed");
+  profileRecovered.SaveAt(profile);
+  Check(ReaderState.LoadAt(profile).Favorites.SetEquals(new[]{"profileFirst"}),"Recovered profile failed to persist");
+  var profileOversizePath=Path.Combine(dir,"oversize.json");
+  using(var f=File.Create(profileOversizePath))f.SetLength(16L*1024*1024+1);
+  profileRefused=false;try{ReaderState.LoadAt(profileOversizePath).SaveAt(profileOversizePath);}catch(IOException){profileRefused=true;}catch(InvalidDataException){profileRefused=true;}
+  Check(profileRefused&&new FileInfo(profileOversizePath).Length==16L*1024*1024+1,"Oversized profile was overwritten");
   var protection=Path.Combine(dir,"reader-protection.json");
   var state=new ReaderState{FontSize=23};
   state.SaveAt(protection);
@@ -157,8 +198,27 @@ internal static class Smoke
   Check(conflict&&ReaderState.LoadAt(shared).FontSize==24,"Stale reader cannot overwrite newer profile");
   first.FontSize=25;first.SaveAt(shared);
   Check(ReaderState.LoadAt(shared).FontSize==25,"Current reader may save again");
+  var unrelated=Path.Combine(dir,"unrelated-profile.json");
+  new ReaderState{FontSize=22,Positions=new(){["work"]="saved"}}.SaveAt(unrelated);
+  File.Copy(unrelated,unrelated+".bak");
+  File.WriteAllText(unrelated,"{\"unrelated\":true}");
+  var unrelatedRecovered=ReaderState.LoadAt(unrelated);
+  Check(unrelatedRecovered.Positions["work"]=="saved","Unrelated JSON cannot replace a valid reading profile");
+  unrelatedRecovered.SaveAt(unrelated);
+  Check(File.ReadAllText(Directory.GetFiles(dir,"unrelated-profile.json.damaged-*").Single())=="{\"unrelated\":true}","Unrelated primary bytes were not preserved");
+  var noBackup=Path.Combine(dir,"unrelated-no-backup.json");
+  File.WriteAllText(noBackup,"{}");
+  bool unrelatedRefused=false;try{ReaderState.LoadAt(noBackup).SaveAt(noBackup);}catch(IOException){unrelatedRefused=true;}
+  Check(unrelatedRefused&&File.ReadAllText(noBackup)=="{}","Unknown profile without backup cannot be overwritten");
+  Check(ReaderState.NormalizeLineHeight(double.NaN,36)==36&&ReaderState.NormalizeLineHeight(12,30)==30&&ReaderState.NormalizeLineHeight(100,19)==70,"Reader line height normalization preserves valid typography");
+  var mergeTarget=new ReaderState{Notes=new(){new("w","1","h","old"),new("w","1","h","other")},Highlights=new(){new("w","1","h","Gold")}};
+  var mergeSource=new ReaderState{Notes=new(){new("w","1","h","old"),new("w","2","h","new"),new("w","2","h","new")},Highlights=new(){new("w","1","h","Blue")}};
+  var mergePath=Path.Combine(dir,"indexed-merge.json");
+  File.WriteAllText(mergePath,System.Text.Json.JsonSerializer.Serialize(mergeSource));
+  var merged=mergeTarget.MergeSnapshot(mergePath);
+  Check(merged.Added==1&&merged.Conflicts==2&&mergeTarget.Notes.Count==3&&mergeTarget.Notes[0].Text=="old"&&mergeTarget.Highlights[0].Color=="Gold","Indexed annotation merge preserves ambiguous and current values");
   var path=Path.Combine(dir,"reader.json");var window=new MainWindow(repo,path);window.Show();
-  try{return window.VerifyReaderFeatures(Paired(repo).Work)+";boundedReaderProfile=True";}finally{window.Close();}
+  try{var receipt=window.VerifyReaderFeatures(Paired(repo).Work);if(IsFixture(repo)){var triple=repo.Works.Single(w=>w.Id=="ci/triple");window.VerifyMultilingualReader15(triple);receipt+=";TripleFixture=True";}return receipt+";boundedReaderProfile=True";}finally{window.Close();}
  });
 
  // Visual review helper, not an acceptance test: renders the library and the reader in every theme.
@@ -167,6 +227,66 @@ internal static class Smoke
   Directory.CreateDirectory(directory);var window=new MainWindow(repo,Path.Combine(dir,"reader.json")){Width=1450,Height=900};window.Show();
   try{window.CaptureThemes(directory,Paired(repo).Work);}finally{window.Close();}return true;
  });
+
+ // Every control the keyboard can reach needs a name a screen reader can say, and no
+ // visible control may be pushed outside the window at the sizes the layout supports.
+ static string Accessibility(LibraryRepository repo)=>Temporary(dir=>
+ {
+  var (work,_)=Paired(repo);var window=new MainWindow(repo,Path.Combine(dir,"reader.json"));window.Show();
+  var problems=new SortedSet<string>(StringComparer.Ordinal);var report=new List<string>();
+  try
+  {
+   foreach(var reading in new[]{false,true})
+   {
+    if(reading)window.VerifyContents(work);
+    foreach(var (width,height) in new[]{(1000d,600d),(1450d,900d),(1920d,1080d)})
+    {
+     window.Width=width;window.Height=height;window.UpdateLayout();
+     window.Dispatcher.Invoke(()=>{},DispatcherPriority.ApplicationIdle);
+     var view=(reading?"reader":"home")+$" {width}x{height}";var root=(FrameworkElement)window.Content;int controls=0;
+     foreach(var control in Descendants(root).OfType<Control>())
+     {
+      if(!control.IsVisible||!control.IsEnabled||!control.Focusable||!control.IsTabStop||control.TemplatedParent is Control)continue;
+      if(control is ScrollViewer or ListBoxItem||control.ActualWidth<1||control.ActualHeight<1)continue;
+      controls++;
+      var peer=System.Windows.Automation.Peers.UIElementAutomationPeer.CreatePeerForElement(control);
+      var name=peer?.GetName()??System.Windows.Automation.AutomationProperties.GetName(control);
+      var id=control.GetType().Name+(control.Name.Length>0?" "+control.Name:"");
+      if(string.IsNullOrWhiteSpace(name)||name.StartsWith("System.",StringComparison.Ordinal))problems.Add($"{view}: unnamed {id}");
+      // Content inside a scroll area may legitimately lie below the fold.
+      if(Ancestors(control).OfType<ScrollViewer>().Any())continue;
+      var box=control.TransformToAncestor(root).TransformBounds(new Rect(control.RenderSize));
+      if(box.Right>root.ActualWidth+1||box.Bottom>root.ActualHeight+1||box.Left<-1||box.Top<-1)problems.Add($"{view}: outside the window {id} '{name}'");
+     }
+     var reached=new HashSet<object>();
+     for(int i=0;i<300;i++)
+     {
+      if(System.Windows.Input.Keyboard.FocusedElement is not UIElement focused)
+      {window.MoveFocus(new System.Windows.Input.TraversalRequest(System.Windows.Input.FocusNavigationDirection.First));focused=(System.Windows.Input.Keyboard.FocusedElement as UIElement)!;if(focused==null)break;}
+      if(!reached.Add(focused))break;
+      if(!focused.MoveFocus(new System.Windows.Input.TraversalRequest(System.Windows.Input.FocusNavigationDirection.Next)))break;
+     }
+     if(reached.Count<5)problems.Add($"{view}: keyboard reaches only {reached.Count} controls");
+     report.Add($"{view}: controls={controls} tabStops={reached.Count}");
+    }
+   }
+  }
+  finally{window.Close();}
+  Check(problems.Count==0,"Accessibility/layout problems:\n"+string.Join("\n",problems)+"\n"+string.Join("\n",report));
+  return string.Join(";",report);
+ });
+ static IEnumerable<DependencyObject> Descendants(DependencyObject node)
+ {
+  for(int i=0;i<System.Windows.Media.VisualTreeHelper.GetChildrenCount(node);i++)
+  {
+   var child=System.Windows.Media.VisualTreeHelper.GetChild(node,i);yield return child;
+   foreach(var inner in Descendants(child))yield return inner;
+  }
+ }
+ static IEnumerable<DependencyObject> Ancestors(DependencyObject node)
+ {
+  for(var up=System.Windows.Media.VisualTreeHelper.GetParent(node);up!=null;up=System.Windows.Media.VisualTreeHelper.GetParent(up))yield return up;
+ }
 
  static string Print(LibraryRepository repo)
  {

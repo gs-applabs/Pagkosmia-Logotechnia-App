@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "pass": "S297",
+  "baselineCommit": "b7d9a072d5326be22669f2df9cfed9f78b4e8755",
+  "work": "hugo/miserables-4",
+  "book": 3,
+  "chapters": [
+    7,
+    8
+  ],
+  "scope": "Corrections found by the second-pass AI collation of Les Misérables IV Book III ch. VII–VIII. 2 rows read against pinned French, 2 changed.",
+  "package": {
+    "id": "S297-miserables4-collation-corrections-00675-00700",
+    "path": "data/corpus-sync/patches/S297-miserables4-collation-corrections-00675-00700.json",
+    "blob": "2e5fd39443253d82f08793113c846eaf216cd38f",
+    "rows": 2
+  },
+  "rowsReviewed": 2,
+  "rowsChanged": 2,
+  "unchangedRows": 0,
+  "packageSha256": "8cf24acda2cc7fb2bd08137f494271c4b88a139931b0758469f8813a6d8827b2",
+  "greekWordsInReviewedRows": 151,
+  "sourceWords": 167,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 115,
+  "replayedRows": 9180,
+  "replayedBooks": 9,
+  "overlap": 3,
+  "overlapDetail": {
+    "S238-miserables-hero-name": 1,
+    "S296-miserables4-book-03-ch07-to-ch08": 2
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "hugo/miserables-4, ID 00701",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

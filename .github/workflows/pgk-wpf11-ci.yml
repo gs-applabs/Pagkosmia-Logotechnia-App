@@ -1,7 +1,7 @@
 name: PGK WPF .NET 11 Windows CI
 on:
   push:
-    branches: [main, integration/public-unification-r3-next14]
+    branches: [main, integration/public-unification-r3-next14, integration/r41-reader-main-reconciled]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -58,7 +58,31 @@ jobs:
       - run: node --test tests/editorial-adaptive.test.mjs
       - name: AutoSync portable client and embedded update contracts
         run: python -m unittest discover -s tools/pgk-autosync -p 'test_*.py' -v
-  exact-wpf-candidate:
+      - name: Audit exact staged reader artwork bytes and dimensions
+        run: python tools/reader_images.py artwork-evidence --audit-only
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: staged-artwork-audit
+          path: artwork-evidence/artwork-audit.json
+          if-no-files-found: warn
+  portable-core:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.x'
+      - run: dotnet run --project tests/PGK.Portable.Core/PGK.Portable.Core.csproj -c Release
+  exact-wpf-stable:
+    name: exact-wpf-stable-070
     runs-on: windows-2025
     timeout-minutes: 45
     steps:
@@ -68,22 +92,20 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 11.0.x
-      - name: Fetch and verify exact pinned public candidate
-        shell: powershell
+      - name: Verify the exact committed stable 0.7.0 WPF payload
+        shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $lock = Get-Content .opsis/wpf061-candidate-lock.json -Raw | ConvertFrom-Json
-          if ($lock.source -notmatch '^[a-f0-9]{40}$' -or $lock.zipSha256 -notmatch '^[a-fA-F0-9]{64}$' -or $lock.dllSha256 -notmatch '^[a-fA-F0-9]{64}$') { throw 'Invalid immutable candidate lock' }
-          if ($lock.run -ne 49213215909 -or $lock.artifact -ne 16716909385 -or $lock.deliveryCommit -ne '55271412f29883642949f5391263da029aaf33c5') { throw 'Incorrect verified candidate artifact' }
-          Invoke-WebRequest -UseBasicParsing -Uri 'https://raw.githubusercontent.com/gs-applabs/Opsis.UI-public/55271412f29883642949f5391263da029aaf33c5/delivery/unified-0.7.0-exact/Opsis.UI.Wpf-0.6.1-net11.zip' -OutFile wpf061.zip
-          if ((Get-FileHash wpf061.zip -Algorithm SHA256).Hash -ne $lock.zipSha256) { throw 'Wrong ZIP SHA256' }
-          Expand-Archive wpf061.zip candidate-wpf061
-          $manifest = Get-Content candidate-wpf061/manifest.json -Raw | ConvertFrom-Json
-          $dll = (Resolve-Path candidate-wpf061/Opsis.UI.Wpf.dll).Path
-          if ($manifest.source -ne $lock.source -or [string]$manifest.run -ne [string]$lock.run -or $manifest.version -ne '0.6.1' -or $manifest.targetFramework -ne 'net11.0-windows' -or $manifest.sha256 -ne $lock.dllSha256 -or (Get-FileHash $dll -Algorithm SHA256).Hash -ne $lock.dllSha256) { throw 'Wrong DLL provenance' }
-          if ([Reflection.AssemblyName]::GetAssemblyName($dll).Name -ne 'Opsis.UI.Wpf' -or [Reflection.AssemblyName]::GetAssemblyName($dll).Version.ToString() -ne '0.6.1.0') { throw 'Wrong WPF assembly identity' }
-          [IO.File]::AppendAllText($env:GITHUB_ENV, "OPSIS_WPF_DLL=$dll`nOPSIS_WPF_EXPECTED=$($lock.dllSha256)`n", (New-Object Text.UTF8Encoding($false)))
+          $manifest = Get-Content PGK.Desktop.Wpf/libs/Opsis.UI.Wpf.manifest.json -Raw | ConvertFrom-Json
+          $dll = (Resolve-Path PGK.Desktop.Wpf/libs/Opsis.UI.Wpf.dll).Path
+          $hash = '2361D9AA10C08FAA7D6854E59B11920E846F85728E69803839940984B201FA51'
+          if ($manifest.source -ne 'd96d01df75d681255cb981ecb022971816c794ea' -or $manifest.status -ne 'stable-release' -or $manifest.sha256 -ne $hash -or (Get-FileHash $dll -Algorithm SHA256).Hash -ne $hash) { throw 'Stable dependency differs' }
+          $identity = [Reflection.AssemblyName]::GetAssemblyName($dll)
+          if ($identity.Name -ne 'Opsis.UI.Wpf' -or $identity.Version.ToString() -ne '0.6.1.0' -or [Diagnostics.FileVersionInfo]::GetVersionInfo($dll).FileVersion -ne '0.7.0.0') { throw 'Wrong stable identity' }
+          "OPSIS_WPF_DLL=$dll" | Add-Content $env:GITHUB_ENV -Encoding utf8
+          "OPSIS_WPF_EXPECTED=$hash" | Add-Content $env:GITHUB_ENV -Encoding utf8
           New-Item -ItemType Directory -Force integration-evidence | Out-Null
+          Copy-Item PGK.Desktop.Wpf/libs/Opsis.UI.Wpf.manifest.json integration-evidence/provider-manifest.json
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -94,15 +116,35 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw 'Dependencies failed' }
           python tests/make_ci_fixture.py
           if ($LASTEXITCODE -ne 0) { throw 'Fixture failed' }
+      - name: Fetch immutable central R7 media (review only)
+        uses: actions/checkout@v4
+        with:
+          repository: gs-applabs/gs-applabs
+          ref: df6ce0d2744a4029f0b09a68c515217c1aa2a6f1
+          path: r7-central
+          persist-credentials: false
+          sparse-checkout: |
+            assets/intro-r7/Literature.mp4
+            assets/intro-r7/posters/Literature.png
+          sparse-checkout-cone-mode: false
+      - name: Stage exact R7 review media using existing player
+        shell: pwsh
+        run: |
+          $out = Join-Path $env:RUNNER_TEMP 'pgk-r7-review'
+          python tools/intro/stage_r7_review.py --central r7-central --out $out
+          if ($LASTEXITCODE -ne 0) { throw 'R7 review staging failed' }
+          "PGK_R7_REVIEW_DIR=$out" | Add-Content $env:GITHUB_ENV -Encoding utf8
+          Copy-Item "$out/review-receipt.json" integration-evidence/r7-source-receipt.json
       - name: Build exact unified application source and verify deployed DLL
         shell: powershell
         run: |
-          # Isolated runner only: put the independently verified candidate at
-          # the sole canonical reference path, eliminating same-identity fallback.
+          # Build the actual normal production reference, without candidate overrides.
           $canonical = (Resolve-Path PGK.Desktop.Wpf/libs/Opsis.UI.Wpf.dll).Path
-          if ((Get-FileHash $canonical -Algorithm SHA256).Hash -ne $env:OPSIS_WPF_EXPECTED) { throw 'Committed WPF candidate differs' }
-          if ((Get-FileHash $canonical -Algorithm SHA256).Hash -ne $env:OPSIS_WPF_EXPECTED) { throw 'Staged candidate differs' }
-          dotnet build 'PGK.Desktop.Wpf/PGK.Desktop.Wpf.csproj' -c Release "-p:OpsisWpfDll=$canonical" -p:OpsisWpfCertification=true "-p:OpsisWpfExpectedSha256=$env:OPSIS_WPF_EXPECTED" -m:1 --nologo
+          if ((Get-FileHash $canonical -Algorithm SHA256).Hash -ne $env:OPSIS_WPF_EXPECTED) { throw 'Committed stable WPF differs' }
+          if ((Get-FileHash $canonical -Algorithm SHA256).Hash -ne $env:OPSIS_WPF_EXPECTED) { throw 'Stable dependency differs' }
+          $review = @()
+          if ($env:PGK_R7_REVIEW_DIR) { $review += "-p:PgkR7ReviewDir=$env:PGK_R7_REVIEW_DIR" }
+          dotnet build 'PGK.Desktop.Wpf/PGK.Desktop.Wpf.csproj' -c Release @review -p:TreatWarningsAsErrors=true -m:1 --nologo
           if ($LASTEXITCODE -ne 0) { throw 'Consumer build failed' }
           $dir = (Get-Item 'PGK.Desktop.Wpf/PGK.Desktop.Wpf.csproj').Directory.FullName
           $hash = (Get-FileHash $env:OPSIS_WPF_DLL -Algorithm SHA256).Hash
@@ -115,7 +157,7 @@ jobs:
         run: |
           $exe = Get-ChildItem PGK.Desktop.Wpf/bin/Release -Recurse -Filter PGK.Desktop.Wpf.exe | Select-Object -First 1
           if (!$exe) { throw 'PGK executable missing' }
-          foreach ($gate in '--verify-corpus','--smoke-ui','--smoke-reader','--smoke-toc','--smoke-book-layout') {
+          foreach ($gate in '--verify-corpus','--smoke-ui','--smoke-reader','--smoke-toc','--smoke-a5','--smoke-book-layout') {
             $p = Start-Process $exe.FullName -ArgumentList $gate -PassThru
             $null = $p.Handle
             if (!$p.WaitForExit(300000)) { Stop-Process -Id $p.Id -Force; throw "PGK timeout: $gate" }
@@ -127,9 +169,64 @@ jobs:
               $receipt | Add-Content integration-evidence/pgk-smoke.txt
             }
           }
+      - name: Native exact R7 video and poster playback (review only)
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem PGK.Desktop.Wpf/bin/Release -Recurse -Filter PGK.Desktop.Wpf.exe | Select-Object -First 1
+          $folder = Join-Path $exe.Directory.FullName 'assets/intro-r7-review'
+          $video = Join-Path $folder 'intro.mp4'
+          $poster = Join-Path $folder 'poster-clean.png'
+          if ((Get-FileHash $video).Hash -ne '30261D3D88076F42DCB64F5696DB35EEAB306AF1E4FB2E64A806A2D2C9B37AB3' -or (Get-FileHash $poster).Hash -ne 'FECD1BCB42B1970651F38086856E59A30FAAF3E68E54337FCD9389AE40E4AE5C') { throw 'Deployed R7 media differs' }
+          function Run-R7 {
+            $p = Start-Process $exe.FullName -ArgumentList '--smoke-intro-r7' -PassThru
+            $null = $p.Handle
+            if (!$p.WaitForExit(120000)) { Stop-Process -Id $p.Id -Force; throw 'R7 timeout' }
+            return $p.ExitCode
+          }
+          if ((Run-R7) -ne 0) { Get-Content "$env:TEMP/PGK-WPF-intro-r7-error.txt"; throw 'R7 playback failed' }
+          $out = Join-Path (Resolve-Path integration-evidence).Path 'r7-review'
+          New-Item -ItemType Directory -Force $out | Out-Null
+          foreach ($name in 'PGK-WPF-intro-r7.png','PGK-WPF-intro-r7-reduced.png','PGK-WPF-intro-r7-success.txt') {
+            Copy-Item "$env:TEMP/$name" $out
+          }
+          # Tamper only the disposable deployed copy; the next run must refuse before playback.
+          try {
+            $stream = [IO.File]::Open($video,[IO.FileMode]::Append)
+            try { $stream.WriteByte(0) } finally { $stream.Dispose() }
+            if ((Run-R7) -eq 0) { throw 'Tampered R7 accepted' }
+            $errorText = Get-Content "$env:TEMP/PGK-WPF-intro-r7-error.txt" -Raw
+            if ($errorText -notmatch 'R7 review media integrity mismatch') { throw 'Wrong R7 refusal' }
+            $errorText | Set-Content "$out/tamper-refusal.txt"
+          } finally {
+            Copy-Item "$env:PGK_R7_REVIEW_DIR/intro.mp4" $video -Force
+          }
+      - name: Capture actual WPF visual evidence (synthetic fixture only)
+        shell: powershell
+        run: |
+          $exe = Get-ChildItem PGK.Desktop.Wpf/bin/Release -Recurse -Filter PGK.Desktop.Wpf.exe | Select-Object -First 1
+          if (!$exe) { throw 'PGK executable missing' }
+          $output = Join-Path (Resolve-Path integration-evidence).Path 'visual-CI-FIXTURE'
+          New-Item -ItemType Directory -Force $output | Out-Null
+          $p = Start-Process $exe.FullName -ArgumentList @('--screenshots', ('"' + $output + '"')) -PassThru
+          $null = $p.Handle
+          if (!$p.WaitForExit(300000)) { Stop-Process -Id $p.Id -Force; throw 'PGK screenshot timeout' }
+          if ($p.ExitCode -ne 0) {
+            $diagnostic = Join-Path $output 'capture-error.txt'
+            if (Test-Path $diagnostic) { Get-Content $diagnostic | Write-Host }
+            throw 'PGK screenshot capture failed'
+          }
+          $coverage = @(Get-ChildItem $output -Filter 'coverage-*.png')
+          if ($coverage.Count -ne 4 -or @($coverage | Where-Object Length -lt 1000).Count -ne 0) { throw 'Missing coverage screenshots' }
+          $edition = @(Get-ChildItem $output -Filter 'edition-*.png')
+          if ($edition.Count -ne 8 -or @($edition | Where-Object Length -lt 1000).Count -ne 0) { throw 'Missing edition screenshots' }
+          $reader = @(Get-ChildItem $output -Filter 'reader-*.png')
+          if ($reader.Count -ne 4 -or @($reader | Where-Object Length -lt 1000).Count -ne 0) { throw 'Missing multilingual reader screenshots' }
+          python tools/verify_reader_visual_fixture.py $output
+          if ($LASTEXITCODE -ne 0) { throw 'Visual artifact integrity check failed' }
+          'Synthetic CI fixture only; not production visual acceptance.' | Set-Content (Join-Path $output 'SCOPE.txt')
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: wpf061-unified-acceptance
+          name: wpf070-stable-acceptance
           path: integration-evidence/
           if-no-files-found: warn

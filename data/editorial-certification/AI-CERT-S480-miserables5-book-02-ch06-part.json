@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S480-miserables5-book-02-ch06-part",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-22",
+  "method": "After translation, a separate second pass in which each listed row was re-read in Greek against the pinned French of the S182B seed text (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Defects found were corrected in a replayed package before hashing.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is the same model that produced the translation, so it can share its blind spots",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/miserables-5.json",
+  "baseCommit": "e15d19c74e8f3365d14fd8c5925f44980b5932bc",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 268,
+  "collatedRows": 4,
+  "certifiedRows": 4,
+  "certifiedRanges": [
+    [
+      "miserables-5-00846",
+      "miserables-5-00849"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "miserables-5-00846": "dc438c25a2f4eafad6092bbcfd8f5907657932c6f35f08d83240497e5f08eaaa",
+    "miserables-5-00847": "ca02f1d3f7b58c8629b5e8aedecb713ad1dae14f3821ca485fc540f33f923d99",
+    "miserables-5-00848": "69bfab4dd1ddf24e0aef615fec181436c3ab67fd4cee0a57b259704e4931a6ca",
+    "miserables-5-00849": "9560720940875d820dfbfa6bc0b1bf747b8c80002b69482153c581f0624d3749"
+  },
+  "aggregateSha256": "ba9b98b783895ef4ceacbeccc2e1e2ef94073281a82e6e29ece5431b10fc22b2",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [
+    {
+      "id": "miserables-5-00847",
+      "note": "«τον τρομερό χαμηλωτικό του πυθμένα» -> «την επίφοβη ταπείνωση του πυθμένα»",
+      "package": "S481-miserables5-book-02-collation-corrections-6"
+    }
+  ],
+  "openLociNotCertified": []
+}

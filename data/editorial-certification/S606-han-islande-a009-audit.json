@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "pass": "S606",
+  "baselineCommit": "f26c90db7e55a9a79020f6aef4321bf2871658e8",
+  "work": "hugo/han-islande",
+  "scope": "Retranslation and collation corrections for Han d'Islande rows 352-410. 58 rows read against pinned French, 58 changed.",
+  "package": {
+    "id": "S606-han-islande-a009",
+    "path": "data/corpus-sync/patches/S606-han-islande-a009.json",
+    "blob": "563bee60ddd531af743c7d6b88ddc0261a49df65",
+    "rows": 58
+  },
+  "rowsReviewed": 58,
+  "rowsChanged": 58,
+  "unchangedRows": 0,
+  "packageSha256": "4d74b0bb6717d2a8e986acbc44a712419e6f5931237a95d7bcc9b1e11f0a42a6",
+  "greekWordsInReviewedRows": 1574,
+  "sourceWords": 1510,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 382,
+  "replayedRows": 14822,
+  "replayedBooks": 9,
+  "overlap": 1,
+  "overlapDetail": {
+    "S230-hugo-latin-homoglyphs": 1
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Han d'Islande from row 411",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

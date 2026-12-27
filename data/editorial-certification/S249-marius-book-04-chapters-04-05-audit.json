@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "pass": "S249",
+  "baselineCommit": "392836a9b45ddbe110207ca8e21c5b06847125cc",
+  "work": "hugo/miserables-3",
+  "book": 4,
+  "chapters": [
+    4,
+    5
+  ],
+  "scope": "Marius Book IV chapters IV–V, IDs 00566–00645. 80 rows read against pinned French, 77 changed.",
+  "package": {
+    "id": "S249-marius-book-04-chapters-04-05",
+    "path": "data/corpus-sync/patches/S249-marius-book-04-chapters-04-05.json",
+    "blob": "d18f3f52a0dab78166de905d83843f779c34df33",
+    "rows": 77
+  },
+  "rowsReviewed": 80,
+  "rowsChanged": 77,
+  "unchangedRows": 3,
+  "packageSha256": "d84d5309416637a93ff695766fd6b6cb226b405b2e5e32163c4a9ddce170c5fe",
+  "greekWordsInReviewedRows": 3959,
+  "sourceWords": 4029,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 67,
+  "replayedRows": 6921,
+  "replayedBooks": 9,
+  "overlap": 1,
+  "overlapDetail": {
+    "S230-hugo-latin-homoglyphs": 1
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Marius Book IV chapter VI, ID 00646",
+  "unresolvedLoci": [
+    {
+      "id": "miserables-3-00571",
+      "note": "Grantaire monologue: puns (rapin/rapine), slang for drinking dens, proper names (Anacéphore, Épisthate, Strongylion) and «trabucaires», «Passe-Douteuse» rendered interpretively."
+    },
+    {
+      "id": "miserables-3-00574",
+      "note": "Rhyme femme/infâme given with the French words."
+    },
+    {
+      "id": "miserables-3-00576",
+      "note": "Norman customary-law jargon rendered approximately."
+    },
+    {
+      "id": "miserables-3-00594",
+      "note": "«bise / vent» (Vaud/Gex boundary saying) rendered as north/south wind."
+    },
+    {
+      "id": "miserables-3-00604",
+      "note": "«cuir de laine» (a woollen cloth) rendered literally."
+    },
+    {
+      "id": "miserables-3-00619",
+      "note": "«Pardieu/Parbleu» aside adapted."
+    }
+  ],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

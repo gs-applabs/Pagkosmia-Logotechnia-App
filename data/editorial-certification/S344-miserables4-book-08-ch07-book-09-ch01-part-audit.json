@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "pass": "S344",
+  "baselineCommit": "89e8c283934b98627ca2b191daedb7b3020eae3d",
+  "work": "hugo/miserables-4",
+  "book": 9,
+  "chapters": [
+    1
+  ],
+  "scope": "Les Misérables IV Book VIII ch. VII and Book IX ch. I (part), IDs 02020–02080. 61 rows read against pinned French, 59 changed.",
+  "package": {
+    "id": "S344-miserables4-book-08-ch07-book-09-ch01-part",
+    "path": "data/corpus-sync/patches/S344-miserables4-book-08-ch07-book-09-ch01-part.json",
+    "blob": "4cc84fa0d8e7628e068d93b67418af6260741ceb",
+    "rows": 59
+  },
+  "rowsReviewed": 61,
+  "rowsChanged": 59,
+  "unchangedRows": 2,
+  "packageSha256": "35576a31654fa0f9937374cf271287e50b9a1a7e0daf16cb2308bd8e3a13086b",
+  "greekWordsInReviewedRows": 1866,
+  "sourceWords": 1994,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 155,
+  "replayedRows": 10560,
+  "replayedBooks": 9,
+  "overlap": 2,
+  "overlapDetail": {
+    "S238-miserables-hero-name": 2
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "hugo/miserables-4, ID 02081",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

@@ -10,3 +10,8 @@
 εγκατάσταση). Αν λείπει το WebView2 Runtime ή αποτύχει η αναπαραγωγή, το παράθυρο κλείνει και η εγκατάσταση συνεχίζει.
 
 Ο έλεγχος `--smoke-intro` ανοίγει τον πραγματικό player και βεβαιώνεται ότι το βίντεο φορτώνει και προχωρά.
+
+
+## Spectrum R7 — isolated native review, not activation
+
+Canonical source: `gs-applabs/gs-applabs` at immutable commit `df6ce0d2744a4029f0b09a68c515217c1aa2a6f1`, `assets/intro-r7/Literature.mp4` and `posters/Literature.png`. No ZIP upload, conversion, or new artwork is necessary. The central recovery registry explicitly blocks production activation because the historical emblem differs from the current App15 icon. The existing native player is reused in an isolated CI fixture, with exact video/poster hash and size verification, held read locks, offline URL allowlist, actual playback and reduced-motion capture, and tamper refusal. The review directory is forbidden to both installer scripts and candidate publishing is blocked. Normal startup, settings, installer and approved R5 master remain unchanged.

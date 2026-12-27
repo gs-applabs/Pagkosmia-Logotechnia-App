@@ -6,7 +6,13 @@ No network access or automatic approval is performed.
 import argparse
 import hashlib
 import json
-from pathlib import Path, PurePosixPath
+from pathlib import Path
+import unicodedata
+
+try:
+    from .recover_r260_reader_index import strict_json
+except ImportError:
+    from recover_r260_reader_index import strict_json
 
 BASES = {"public-domain", "original-authored", "licensed-for-redistribution"}
 def digest(path):
@@ -16,6 +22,7 @@ def digest(path):
 def inventory(root):
     root = root.resolve(strict=True)
     result = {}
+    portable_names = set()
     for p in sorted(root.rglob("*")):
         if p.is_symlink() or p.is_junction():
             raise ValueError("Linked content not distributable")
@@ -23,8 +30,14 @@ def inventory(root):
             if not p.resolve().is_relative_to(root):
                 raise ValueError("Content outside corpus")
             name = p.relative_to(root).as_posix()
-            if name == "CI-FIXTURE.txt":
+            if name.casefold() == "ci-fixture.txt":
                 raise ValueError("Synthetic library cannot be distributed")
+            # Refuse path identities that would collide on a typical Windows
+            # installation, even when inventory is generated on Linux.
+            key = unicodedata.normalize("NFC", name).casefold()
+            if key in portable_names or any(part != part.rstrip(" .") or ":" in part or "\\" in part for part in name.split("/")):
+                raise ValueError("Ambiguous distribution path: " + name)
+            portable_names.add(key)
             result[name] = digest(p)
     if not result or "wpf-index.json" not in result:
         raise ValueError("Missing corpus")
@@ -32,7 +45,9 @@ def inventory(root):
 
 def verify(root, ledger):
     actual = inventory(root)
-    if ledger.get("schema") != 1 or ledger.get("purpose") != "public-distribution" or not str(ledger.get("approvedBy") or "").strip():
+    if (not isinstance(ledger, dict) or type(ledger.get("schema")) is not int or ledger.get("schema") != 1
+            or ledger.get("purpose") != "public-distribution"
+            or not isinstance(ledger.get("approvedBy"), str) or not ledger["approvedBy"].strip()):
         raise ValueError("Explicit rights approval required")
     files = ledger.get("files")
     if not isinstance(files, dict) or set(files) != set(actual):
@@ -53,10 +68,13 @@ def main():
         if args.ledger.exists():
             raise ValueError("Refusing to overwrite existing ledger")
         rows = {k: {"sha256": v, "basis": None, "evidence": ""} for k, v in inventory(args.corpus).items()}
-        args.ledger.write_text(json.dumps({"schema":1,"purpose":"public-distribution","approvedBy":None,"files":rows}, indent=2, ensure_ascii=False)+"\n", encoding="utf-8")
+        if args.ledger.resolve().is_relative_to(args.corpus.resolve(strict=True)):
+            raise ValueError("Keep the ledger outside the corpus")
+        with args.ledger.open("x", encoding="utf-8") as stream:
+            stream.write(json.dumps({"schema":1,"purpose":"public-distribution","approvedBy":None,"files":rows}, indent=2, ensure_ascii=False)+"\n")
         print("Draft only: no rights approved")
     else:
-        count = verify(args.corpus, json.loads(args.ledger.read_text(encoding="utf-8-sig")))
+        count = verify(args.corpus, strict_json(args.ledger.read_bytes()))
         print("PASS exact reviewed distribution ledger:", count, "files; legal conclusion remains the reviewer's responsibility")
 
 if __name__ == "__main__":

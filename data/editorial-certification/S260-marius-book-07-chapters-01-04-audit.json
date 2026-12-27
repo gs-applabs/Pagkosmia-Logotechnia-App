@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "pass": "S260",
+  "baselineCommit": "22eab57e6ee0a1b31b1c843532f190e981cef09f",
+  "work": "hugo/miserables-3",
+  "book": 7,
+  "chapters": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "scope": "Marius Book VII (Patron-minette), IDs 00950–01014. 65 rows read against pinned French, 60 changed.",
+  "package": {
+    "id": "S260-marius-book-07-chapters-01-04",
+    "path": "data/corpus-sync/patches/S260-marius-book-07-chapters-01-04.json",
+    "blob": "2409459f5213e412ba2cfd536cbc0abefc5d53e8",
+    "rows": 60
+  },
+  "rowsReviewed": 65,
+  "rowsChanged": 60,
+  "unchangedRows": 5,
+  "packageSha256": "d8d2abb1a7f99b3d2040915c38f0377357a017f03a132f74a37fd66f43c445c1",
+  "greekWordsInReviewedRows": 3113,
+  "sourceWords": 3157,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 78,
+  "replayedRows": 7275,
+  "replayedBooks": 9,
+  "overlap": 0,
+  "overlapDetail": {},
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Marius Book VIII, ID 01015",
+  "unresolvedLoci": [
+    {
+      "id": "miserables-3-00952",
+      "note": "«troisième dessous» theatrical term rendered descriptively."
+    },
+    {
+      "id": "miserables-3-00981",
+      "note": "«mirliflore», «escarpe» slang rendered interpretively."
+    },
+    {
+      "id": "miserables-3-00989",
+      "note": "Gang nicknames transliterated, not translated."
+    },
+    {
+      "id": "miserables-3-01010",
+      "note": "Latin quotation normalised from «phannacopolæ» to «pharmacopolae» (apparent source misprint)."
+    }
+  ],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "pass": "S408",
+  "baselineCommit": "df490b332fcc30ae8619d48dbcaceff0f9569590",
+  "work": "hugo/miserables-4",
+  "book": 15,
+  "chapters": [
+    1
+  ],
+  "scope": "Les Misérables IV Book XIV chapter VII – Book XV chapter I (part), IDs 03145–03170. 26 rows read against pinned French, 24 changed.",
+  "package": {
+    "id": "S408-miserables4-book-14-15-ch07-ch01-part",
+    "path": "data/corpus-sync/patches/S408-miserables4-book-14-15-ch07-ch01-part.json",
+    "blob": "5048e59b24dd9c64b753e1c28374715de0cd8812",
+    "rows": 24
+  },
+  "rowsReviewed": 26,
+  "rowsChanged": 24,
+  "unchangedRows": 2,
+  "packageSha256": "fc9c6dd7c4458b146a0e50e2a4d0190f6dd362c799c62d748759dda2dfcd256d",
+  "greekWordsInReviewedRows": 1084,
+  "sourceWords": 1115,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 206,
+  "replayedRows": 11638,
+  "replayedBooks": 9,
+  "overlap": 11,
+  "overlapDetail": {
+    "S230-hugo-latin-homoglyphs": 1,
+    "S238-miserables-hero-name": 10
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "hugo/miserables-4, ID 03171",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

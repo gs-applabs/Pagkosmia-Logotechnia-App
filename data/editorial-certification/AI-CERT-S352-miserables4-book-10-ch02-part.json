@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S352-miserables4-book-10-ch02-part",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-22",
+  "method": "After translation, a separate second pass in which each listed row was re-read in Greek against the pinned French of the S182B seed text (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Defects found were corrected in a replayed package before hashing.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is the same model that produced the translation, so it can share its blind spots",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/miserables-4.json",
+  "baseCommit": "6309d151653d80c42c9bbd86d4dc332898be4f35",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 163,
+  "collatedRows": 20,
+  "certifiedRows": 20,
+  "certifiedRanges": [
+    [
+      "miserables-4-02160",
+      "miserables-4-02179"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "miserables-4-02160": "372dd39f1883a2701e7db140d6bdf51663e0486f3d5150a8a59318372773ff41",
+    "miserables-4-02161": "e03b9135654157ee6b9dc5833131795e2e659dfa1366b7b9f30c9af3e0a2b947",
+    "miserables-4-02162": "e4dcbc423978676f13c036bda1d28111505b2211c071825bc0ca13e157a8cfcc",
+    "miserables-4-02163": "bb26945ae5fb5cb971e81f21c9783a45d1ee03dd521b9fc9ff489fece9a7f4eb",
+    "miserables-4-02164": "11467181036833cd7795b4c4e9471d63d82adee7a8db30e49cf3b308469f221d",
+    "miserables-4-02165": "1b8b66be4694c728c7a0a255d81c4c5cb54f045860569aa9fe15455280a0d9eb",
+    "miserables-4-02166": "6d6e49ecda4b041a49f88053b85cadde72c9ab70661f661bf3c523b70cd6536c",
+    "miserables-4-02167": "c1d9fd8bba0bf9c91676d52b857fb4b50500c7249e0fd24bd5f0f290151b5009",
+    "miserables-4-02168": "f848701893a0107545a674ad515ad02236a47019fc2addfdc8de54d2ec6aea08",
+    "miserables-4-02169": "da7fc253bdc394e327d604d769c0dbfd0f60ec370404e2eac09d078180d5111b",
+    "miserables-4-02170": "2e4bf5b7964f5b45bd09aa0828ccf9cbc51c182392ef3b87379a4b15126d0c30",
+    "miserables-4-02171": "46e9d3174c23e71f952de1bc4d08b1af25079d44c6167a935d367b05eb05182d",
+    "miserables-4-02172": "4d1461f9ac3bd1bbbcbba40fdef05cb9b2d17732ac7592f22593329b9744e614",
+    "miserables-4-02173": "d9d0f417ee81cfeb5821e82c3d558380417aeb30ef348d846b5db6a2958ef1c9",
+    "miserables-4-02174": "721109ce611c07efeae543559f97c778b0156615d0006acacb96adefb47a783f",
+    "miserables-4-02175": "90c20a9ae9cb24032506420d57756c42081d71f2b8e8c2a3018f231418fa63de",
+    "miserables-4-02176": "7675f52f47ba6d0e0fc52257b198628a5c83103b8b71fb1c49b0b54a2e17d222",
+    "miserables-4-02177": "d532cd55fc160800aa17a489e09358f5975bc25c58eb2b465ea5cd7fcce829e0",
+    "miserables-4-02178": "ff472250e5967978af0c4849ed2aa64517b285fb1e9c1c98374caafdf8cc20dc",
+    "miserables-4-02179": "976974705b50354350c49652acd933e3e6b7fb77612766e28485aa2b7271468b"
+  },
+  "aggregateSha256": "639bb648a442beaff48006c68bee3f8d37c6f8298e226619816d656535ef1b07",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [
+    {
+      "id": "miserables-4-02172",
+      "note": "«σκέφτεται με σφιγμένο μπράτσο.» -> «σκέφτεται χτυπώντας με όλη τη δύναμη του μπράτσου.»",
+      "package": "S353-miserables4-book-10-collation-corrections-3"
+    }
+  ],
+  "openLociNotCertified": []
+}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "pass": "S620",
+  "baselineCommit": "31e1453af8bd105f2914bf21dcf4d4ecba45c956",
+  "work": "hugo/quatrevingt",
+  "scope": "Collation corrections for hugo/quatrevingt rows 930-1420. 446 rows read against pinned French, 446 changed.",
+  "package": {
+    "id": "S620-quatrevingt-03",
+    "path": "data/corpus-sync/patches/S620-quatrevingt-03.json",
+    "blob": "e41f1a2d3cce3fb089004f6efde11e8578dcd9d9",
+    "rows": 446
+  },
+  "rowsReviewed": 446,
+  "rowsChanged": 446,
+  "unchangedRows": 0,
+  "packageSha256": "2c2e14dc424d3e775d7cbe4662ab348530268be753a09f2e60db8a79e71ae50b",
+  "greekWordsInReviewedRows": 13131,
+  "sourceWords": 14145,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 396,
+  "replayedRows": 17569,
+  "replayedBooks": 10,
+  "overlap": 1,
+  "overlapDetail": {
+    "S230-hugo-latin-homoglyphs": 1
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Quatrevingt-treize from row 1421",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

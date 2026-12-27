@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "pass": "S670",
+  "baselineCommit": "5683cbd7194dba8d5bd679f1555190f6fdfb3e15",
+  "work": "hugo/miserables-1",
+  "scope": "Collation corrections for hugo/miserables-1 rows 165-1083. 2 rows read against pinned French, 2 changed.",
+  "package": {
+    "id": "S670-headings-06",
+    "path": "data/corpus-sync/patches/S670-headings-06.json",
+    "blob": "10508b5392870ac6846b7db9a5e56faaae7d8837",
+    "rows": 2
+  },
+  "rowsReviewed": 2,
+  "rowsChanged": 2,
+  "unchangedRows": 0,
+  "packageSha256": "687d9278d70bf60b0fc988181b5127d2b22e3a4b5fbfc8ac87f2b707c9688d59",
+  "greekWordsInReviewedRows": 19,
+  "sourceWords": 16,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 446,
+  "replayedRows": 27263,
+  "replayedBooks": 11,
+  "overlap": 2,
+  "overlapDetail": {
+    "S184-hugo-complete-headings": 2
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "-",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

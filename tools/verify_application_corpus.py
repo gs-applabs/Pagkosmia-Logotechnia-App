@@ -5,11 +5,15 @@ import argparse, hashlib, json
 from pathlib import Path
 try:
     from .corpus_coverage import count_blocks, require_target
+    from .reconcile_reader_metadata import load_index
+    from .recover_r260_reader_index import strict_json
 except ImportError:
     from corpus_coverage import count_blocks, require_target
+    from reconcile_reader_metadata import load_index
+    from recover_r260_reader_index import strict_json
 
 def read(path):
-    return json.loads(path.read_text(encoding="utf-8-sig"))
+    return strict_json(path.read_bytes())
 
 def require(ok, message):
     if not ok:
@@ -21,22 +25,34 @@ def sha(data):
 def verify(root, corpus):
     target = read(root / "data/application-integration-target.json")
     pinned = read(root / "data/consolidated-manifest.json")
+    corpus = corpus.resolve(strict=True)
+    require(not (corpus / "CI-FIXTURE.txt").exists(), "Fixture is not the real corpus")
     inventory = read(corpus / "wpf-inventory.json")
     inv = inventory["Counts"]
-    index = read(corpus / "wpf-index.json")["Works"]
-    require(not (corpus / "CI-FIXTURE.txt").exists(), "Fixture is not the real corpus")
+    indexed, _ = load_index(corpus / "wpf-index.json")
+    index = list(indexed.values())
+    require(inv["catalogueEntries"] == len(index), "Catalogue entry count mismatch")
     require_target(inv['originalBlocks'], inv['alignedGreekBlocks'], target)
     require(sum(w["GreekAligned"] for w in index) == inv["alignedGreekBlocks"], "Index/inventory mismatch")
     require(sum(w["OriginalBlocks"] for w in index) == inv["originalBlocks"], "Source index mismatch")
     works = {w["Path"]: w for w in index if w["Path"]}
     # Recount all actual books rather than trusting aggregate metadata.
     require(len(works) == sum(bool(w['Path']) for w in index), 'Duplicate work paths')
+    require(inv["textFiles"] == len(works), "Text file count mismatch")
+    require(isinstance(inventory["BookHashes"], dict) and set(inventory["BookHashes"]) == set(works),
+            "Book hash inventory does not match reader paths")
     actual_original = actual_aligned = 0
     for name, work in works.items():
-        raw = (corpus / name).read_bytes()
+        path = corpus / name
+        require(path.is_file() and not path.is_symlink() and path.resolve().is_relative_to(corpus),
+                "Unsafe or missing book path: " + name)
+        require(not any(p.is_symlink() or p.is_junction() for p in path.parents
+                        if p != corpus and p.is_relative_to(corpus)), "Linked book directory: " + name)
+        raw = path.read_bytes()
         require(sha(raw) == inventory['BookHashes'][name], 'Book hash mismatch: ' + name)
-        book = json.loads(raw.decode('utf-8-sig'))
+        book = strict_json(raw)
         blocks = book['blocks']
+        require(isinstance(blocks, list) and all(isinstance(b, dict) and isinstance(b.get('id'), str) and b['id'].strip() for b in blocks), 'Invalid block IDs: ' + name)
         require(len({b['id'] for b in blocks}) == len(blocks), 'Duplicate IDs: ' + name)
         original, aligned, greek = count_blocks(blocks, work['OriginalLanguage'])
         require((original, aligned, greek) == (work['OriginalBlocks'], work['GreekAligned'], work['GreekBlocks']), 'Book coverage mismatch: ' + name)

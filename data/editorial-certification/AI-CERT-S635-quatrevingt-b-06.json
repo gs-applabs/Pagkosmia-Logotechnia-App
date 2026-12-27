@@ -1,0 +1,359 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S635-quatrevingt-b-06",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-23",
+  "method": "The existing Greek of each listed row was displayed next to the pinned French of the S182B seed text and collated (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Small defects were corrected in a replayed package before hashing; largely rewritten rows are excluded.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is an AI model of the family that may have produced the earlier translation, so it can share its blind spots",
+    "Rows with a small correction were not displayed again after the correction",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/quatrevingt.json",
+  "baseCommit": "b27039ffd7d3aa976f9b67ca6652975170acf11b",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 411,
+  "collatedRows": 65,
+  "certifiedRows": 15,
+  "certifiedRanges": [
+    [
+      "quatrevingt-04247",
+      "quatrevingt-04247"
+    ],
+    [
+      "quatrevingt-04250",
+      "quatrevingt-04250"
+    ],
+    [
+      "quatrevingt-04255",
+      "quatrevingt-04255"
+    ],
+    [
+      "quatrevingt-04257",
+      "quatrevingt-04257"
+    ],
+    [
+      "quatrevingt-04262",
+      "quatrevingt-04263"
+    ],
+    [
+      "quatrevingt-04268",
+      "quatrevingt-04268"
+    ],
+    [
+      "quatrevingt-04280",
+      "quatrevingt-04280"
+    ],
+    [
+      "quatrevingt-04294",
+      "quatrevingt-04294"
+    ],
+    [
+      "quatrevingt-04297",
+      "quatrevingt-04297"
+    ],
+    [
+      "quatrevingt-04301",
+      "quatrevingt-04301"
+    ],
+    [
+      "quatrevingt-04303",
+      "quatrevingt-04303"
+    ],
+    [
+      "quatrevingt-04305",
+      "quatrevingt-04306"
+    ],
+    [
+      "quatrevingt-04309",
+      "quatrevingt-04309"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "quatrevingt-04247": "e4a63436b0f5c49f4c0d2bfe4f17a47378f3fa017803a73f863bd2deb1fa9cb0",
+    "quatrevingt-04250": "94046798ba2c44ed3c6130f48fade4bb1422deeeed1c95b221cfba45ac537494",
+    "quatrevingt-04255": "177a88275fcd628709d78d766f1ab22df618798e4c9adb3f3e35ce9f587a6baf",
+    "quatrevingt-04257": "63931b0fbbb56f32227f1638210559f4edc8fb56a978d619e3d768d64c278491",
+    "quatrevingt-04262": "abb35ab1150d37b24096821f29cfcc02e4ce21e3176e30ddd0a581a02436495e",
+    "quatrevingt-04263": "a310da8b0f60187145eb723c2b12a50a9adfc71ef9d480c0d6c84fb6eb4ab381",
+    "quatrevingt-04268": "d798dbb4346a47c1971ae85370b2d86988060fd0d1ce116efa9e8cbecd97c4a9",
+    "quatrevingt-04280": "cc17b9e52b2e5a5bd1cae296225e937d2799977cd35035ea4907e328e96dae48",
+    "quatrevingt-04294": "2f4d6d456410037173b8a04718fbec582a9b05282caa4fb1b6cd85c94df656af",
+    "quatrevingt-04297": "5dc7f46e5935392962c8cebf75d11e16002234c2794be4c0ae7e4a4b5e743d28",
+    "quatrevingt-04301": "90a8e56b76895740b53407ac7d828c664705bc6ce873278577e8c15d08a07b0b",
+    "quatrevingt-04303": "1682d6409bd16069074e637355ef833512d91c2d2d19ac10eb146480c335a7cc",
+    "quatrevingt-04305": "a1003bc06106b65b51341ea6868b851c1c6bb42a8fcf7a60cd1103caaea8aea9",
+    "quatrevingt-04306": "046b30daf5063b77bcb17f9048881a37e99b6f92b148216f04055672b8bef4e1",
+    "quatrevingt-04309": "751dc97a7aff834321b96d05216062cb2ff22795fc0fd41ce121b4db93d94943"
+  },
+  "aggregateSha256": "1397c177b6520a68760d7cf42dc45895654bcb5d4538dde4febcde8af6552ace",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [
+    {
+      "id": "quatrevingt-04247",
+      "note": "corrected on collation",
+      "package": "S635-quatrevingt-b-06"
+    },
+    {
+      "id": "quatrevingt-04250",
+      "note": "corrected on collation",
+      "package": "S635-quatrevingt-b-06"
+    },
+    {
+      "id": "quatrevingt-04255",
+      "note": "corrected on collation",
+      "package": "S635-quatrevingt-b-06"
+    },
+    {
+      "id": "quatrevingt-04262",
+      "note": "corrected on collation",
+      "package": "S635-quatrevingt-b-06"
+    },
+    {
+      "id": "quatrevingt-04268",
+      "note": "corrected on collation",
+      "package": "S635-quatrevingt-b-06"
+    },
+    {
+      "id": "quatrevingt-04280",
+      "note": "corrected on collation",
+      "package": "S635-quatrevingt-b-06"
+    },
+    {
+      "id": "quatrevingt-04294",
+      "note": "corrected on collation",
+      "package": "S635-quatrevingt-b-06"
+    },
+    {
+      "id": "quatrevingt-04297",
+      "note": "corrected on collation",
+      "package": "S635-quatrevingt-b-06"
+    },
+    {
+      "id": "quatrevingt-04301",
+      "note": "corrected on collation",
+      "package": "S635-quatrevingt-b-06"
+    },
+    {
+      "id": "quatrevingt-04303",
+      "note": "corrected on collation",
+      "package": "S635-quatrevingt-b-06"
+    },
+    {
+      "id": "quatrevingt-04309",
+      "note": "corrected on collation",
+      "package": "S635-quatrevingt-b-06"
+    }
+  ],
+  "openLociNotCertified": [
+    {
+      "id": "quatrevingt-04245",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04246",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04248",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04249",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04251",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04252",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04253",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04254",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04256",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04258",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04259",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04260",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04261",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04264",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04265",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04266",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04267",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04269",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04270",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04271",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04272",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04273",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04274",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04275",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04276",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04277",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04278",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04279",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04281",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04282",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04283",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04284",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04285",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04286",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04287",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04288",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04289",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04290",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04291",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04292",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04293",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04295",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04296",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04298",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04299",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04300",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04302",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04304",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04307",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "quatrevingt-04308",
+      "note": "retranslated, awaiting second pass"
+    }
+  ]
+}

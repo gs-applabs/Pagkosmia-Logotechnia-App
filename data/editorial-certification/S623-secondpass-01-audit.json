@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "pass": "S623",
+  "baselineCommit": "1662899b639f76741651de79babd6c307cb266c1",
+  "work": "hugo/notre-dame",
+  "scope": "Collation corrections for hugo/notre-dame rows 1-898. 35 rows read against pinned French, 35 changed.",
+  "package": {
+    "id": "S623-secondpass-01",
+    "path": "data/corpus-sync/patches/S623-secondpass-01.json",
+    "blob": "614fff619a67c127bf8227ba731c0054674699a7",
+    "rows": 35
+  },
+  "rowsReviewed": 35,
+  "rowsChanged": 35,
+  "unchangedRows": 0,
+  "packageSha256": "b7e634c9c4b996df539bef04b8b1460ce0652a242f1f0d53e2a368eda6cd925e",
+  "greekWordsInReviewedRows": 3937,
+  "sourceWords": 3975,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 399,
+  "replayedRows": 17994,
+  "replayedBooks": 10,
+  "overlap": 35,
+  "overlapDetail": {
+    "S615-notredame-01": 10,
+    "S616-notredame-02": 25
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Notre-Dame from row 899",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

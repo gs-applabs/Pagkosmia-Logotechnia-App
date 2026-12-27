@@ -10,15 +10,18 @@
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <AssemblyName>PGK.Desktop.Wpf</AssemblyName>
     <RootNamespace>PGK.Desktop.Wpf</RootNamespace>
-    <Version>0.8.0-beta</Version>
-    <AssemblyVersion>0.8.0.76</AssemblyVersion>
-    <FileVersion>0.8.0.76</FileVersion>
+    <Version>1.5.0-alpha.16</Version>
+    <AssemblyVersion>1.5.0.0</AssemblyVersion>
+    <FileVersion>1.5.0.0</FileVersion>
     <Product>Παγκόσμια Λογοτεχνία BETA</Product>
     <Company>GS App Labs</Company>
-    <ApplicationIcon>Resources\pagkosmia-logotechnia.ico</ApplicationIcon>
+    <ApplicationIcon>Resources\App15-preview.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
+    <!-- Atlas ownership moved to Chronikologio R4.1; preserve historical sources but exclude map code and payload from this application. -->
+    <Compile Remove="Views\App15Atlas.cs" />
     <Resource Include="Resources\pagkosmia-logotechnia.ico" />
+    <Resource Include="Resources\App15-preview.ico" />
   </ItemGroup>
   <!-- Installer intro: the player page lives here, the approved video is pinned in tools/intro. -->
   <ItemGroup>
@@ -48,41 +51,80 @@
   <ItemGroup>
     <Reference Include="$(OpsisWpfDll)"><HintPath>$(OpsisWpfDll)</HintPath><Private>true</Private></Reference>
   </ItemGroup>
-  <Target Name="RequireOpsisWpf061" BeforeTargets="ResolveReferences">
-    <Error Condition="!Exists('$(OpsisWpfDll)')" Text="Supply the certified .NET 11 Opsis.UI.Wpf 0.6.1 DLL using -p:OpsisWpfDll=path. No WinForms or .NET 10 DLL substitution." />
+  <!-- WPF has its own ABI. The 0.7.0 WinForms product is not a WPF substitute.
+       Claude can admit a future exact WPF candidate through the existing CI-only path;
+       the production pin must not be changed before independent acceptance. -->
+  <Target Name="RequireOpsisWpf070" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(OpsisWpfDll)')" Text="Supply the certified .NET 11 Opsis.UI.Wpf 0.7.0 DLL using -p:OpsisWpfDll=path. No WinForms or .NET 10 DLL substitution." />
     <GetFileHash Files="$(OpsisWpfDll)" Algorithm="SHA256"><Output TaskParameter="Hash" PropertyName="_OpsisWpfActualHash"/></GetFileHash>
     <Error Condition="'$(OpsisWpfCertification)' != 'true' And '$(OpsisWpfExpectedSha256)' != ''" Text="An alternative hash is allowed only in explicit candidate certification mode." />
     <Error Condition="'$(OpsisWpfCertification)' == 'true' And '$(GITHUB_ACTIONS)' != 'true'" Text="Candidate certification requires GitHub Actions." />
     <Error Condition="'$(OpsisWpfCertification)' == 'true' And !$([System.Text.RegularExpressions.Regex]::IsMatch('$(OpsisWpfExpectedSha256)', '^[A-Fa-f0-9]{64}$'))" Text="Candidate certification requires a valid expected SHA256." />
-    <Error Condition="'$(OpsisWpfCertification)' != 'true' And '$(_OpsisWpfActualHash)' != '7DBA792BC8721780EF1F405CE485A4E7798D7AE316D3DFBFE58B5049A9C086AB'" Text="WPF binary differs from the pinned 0.6.1 package." />
+    <Error Condition="'$(OpsisWpfCertification)' != 'true' And '$(_OpsisWpfActualHash)' != '2361D9AA10C08FAA7D6854E59B11920E846F85728E69803839940984B201FA51'" Text="WPF binary differs from the pinned stable 0.7.0 package." />
     <Error Condition="'$(OpsisWpfCertification)' == 'true' And '$(_OpsisWpfActualHash)' != '$(OpsisWpfExpectedSha256)'" Text="WPF binary differs from the verified CI candidate." />
     <GetAssemblyIdentity AssemblyFiles="$(OpsisWpfDll)"><Output TaskParameter="Assemblies" ItemName="_OpsisWpfIdentity"/></GetAssemblyIdentity>
-    <Error Condition="'%(_OpsisWpfIdentity.Name)' != 'Opsis.UI.Wpf' Or '%(_OpsisWpfIdentity.Version)' != '0.6.1.0'" Text="Wrong WPF assembly identity." />
+    <Error Condition="'%(_OpsisWpfIdentity.Name)' != 'Opsis.UI.Wpf' Or '%(_OpsisWpfIdentity.Version)' != '0.6.1.0'" Text="Wrong WPF assembly identity. Product version and WPF ABI are separate; no WinForms DLL substitution." />
   </Target>
   <Target Name="VerifyDeployedOpsisWpf" AfterTargets="Build" Condition="'$(DesignTimeBuild)' != 'true'">
     <Error Condition="!Exists('$(TargetDir)Opsis.UI.Wpf.dll')" Text="Missing deployed shared WPF library." />
     <GetFileHash Files="$(TargetDir)Opsis.UI.Wpf.dll" Algorithm="SHA256"><Output TaskParameter="Hash" PropertyName="_OpsisWpfDeployedHash"/></GetFileHash>
     <Error Condition="'$(_OpsisWpfDeployedHash)' != '$(_OpsisWpfActualHash)'" Text="Deployed shared WPF library differs from the verified reference." />
+    <GetAssemblyIdentity AssemblyFiles="$(TargetDir)Opsis.UI.Wpf.dll"><Output TaskParameter="Assemblies" ItemName="_OpsisWpfDeployedIdentity"/></GetAssemblyIdentity>
+    <Error Condition="'%(_OpsisWpfDeployedIdentity.Name)' != 'Opsis.UI.Wpf' Or '%(_OpsisWpfDeployedIdentity.Version)' != '0.6.1.0'" Text="Deployed WPF ABI differs from the admitted identity." />
+  </Target>
+  <!-- Publish can use a separate output directory from Build. Check the actual
+       packaged library, not just the intermediate build output. -->
+  <Target Name="VerifyPublishedOpsisWpf" AfterTargets="Publish" Condition="'$(DesignTimeBuild)' != 'true'">
+    <Error Condition="'$(PublishSingleFile)' == 'true'" Text="The pinned WPF shared library requires a separately verifiable publish payload." />
+    <Error Condition="!Exists('$(PublishDir)Opsis.UI.Wpf.dll')" Text="Missing published shared WPF library." />
+    <GetFileHash Files="$(PublishDir)Opsis.UI.Wpf.dll" Algorithm="SHA256"><Output TaskParameter="Hash" PropertyName="_OpsisWpfPublishedHash"/></GetFileHash>
+    <Error Condition="'$(_OpsisWpfPublishedHash)' != '2361D9AA10C08FAA7D6854E59B11920E846F85728E69803839940984B201FA51'" Text="Published shared WPF binary differs from the admitted production pin." />
+    <GetAssemblyIdentity AssemblyFiles="$(PublishDir)Opsis.UI.Wpf.dll"><Output TaskParameter="Assemblies" ItemName="_OpsisWpfPublishedIdentity"/></GetAssemblyIdentity>
+    <Error Condition="'%(_OpsisWpfPublishedIdentity.Name)' != 'Opsis.UI.Wpf' Or '%(_OpsisWpfPublishedIdentity.Version)' != '0.6.1.0'" Text="Published WPF ABI differs from the admitted identity." />
   </Target>
   <Target Name="RejectUnpromotedWpfCandidatePublish" BeforeTargets="PrepareForPublish" Condition="'$(OpsisWpfCertification)' == 'true'">
     <Error Text="Candidate certification builds cannot be published. Promote the verified DLL and update the production pin first." />
   </Target>
-  <!-- Generated plates are staged once, then copied explicitly. Do not feed a
-       dynamic Content glob into SDK publish: duplicate relative paths cause NETSDK1152. -->
+  <!-- The historical 0.6.1 candidate workflow remains valid. A separate
+       0.7.0 product candidate may use the same WPF ABI, but never the
+       production publish path until independently admitted. -->
+  <PropertyGroup Condition="'$(OpsisWpfCertification)' == 'true'">
+    <OpsisWpfCandidateProductVersion Condition="'$(OpsisWpfCandidateProductVersion)' == ''">0.6.1.0</OpsisWpfCandidateProductVersion>
+  </PropertyGroup>
+  <Target Name="VerifyOpsisWpfCandidateProductVersion" BeforeTargets="ResolveReferences">
+    <Error Condition="'$(OpsisWpfCertification)' != 'true' And '$(OpsisWpfCandidateProductVersion)' != ''" Text="Candidate product version requires explicit certification mode." />
+    <Error Condition="'$(OpsisWpfCertification)' == 'true' And '$(OpsisWpfCandidateProductVersion)' != '0.6.1.0' And '$(OpsisWpfCandidateProductVersion)' != '0.7.0.0'" Text="Unsupported WPF product candidate version." />
+    <Error Condition="'$(OpsisWpfCertification)' == 'true' And '$(GITHUB_ACTIONS)' != 'true'" Text="Candidate version admission requires GitHub Actions." />
+    <Error Condition="'$(OpsisWpfCertification)' == 'true' And !Exists('$(OpsisWpfDll)')" Text="OPSIS.UI WPF candidate missing." />
+    <Exec Condition="'$(OpsisWpfCertification)' == 'true'"
+          EnvironmentVariables="OPSIS_WPF_CANDIDATE=$(OpsisWpfDll);OPSIS_WPF_CANDIDATE_VERSION=$(OpsisWpfCandidateProductVersion)"
+          Command="powershell.exe -NoProfile -NonInteractive -Command &quot;if ([Diagnostics.FileVersionInfo]::GetVersionInfo($env:OPSIS_WPF_CANDIDATE).FileVersion -ne $env:OPSIS_WPF_CANDIDATE_VERSION) { throw 'Unexpected OPSIS.UI.Wpf product file version' }&quot;" />
+  </Target>
+  <!-- Generated plates have one explicit owner, outside the WPF temporary
+       project's Content discovery. Do not suppress NETSDK1152 globally. -->
   <Target Name="PrepareReaderImages" Condition="'$(DesignTimeBuild)' != 'true'">
     <PropertyGroup>
       <PlateDir>$(IntermediateOutputPath)ReaderImages</PlateDir>
     </PropertyGroup>
-    <Exec Command="python &quot;$(MSBuildProjectDirectory)\..\tools\reader_images.py&quot; &quot;$(PlateDir)&quot;" />
+    <!-- The stage is generated output, never the source corpus. Clear stale generated assets. -->
+    <RemoveDir Directories="$(PlateDir)" Condition="Exists('$(PlateDir)')" />
+    <Exec Condition="!Exists('Data\Corpus\CI-FIXTURE.txt')" Command="python &quot;$(MSBuildProjectDirectory)\..\tools\reader_images.py&quot; &quot;$(PlateDir)&quot;" />
+    <Exec Condition="Exists('Data\Corpus\CI-FIXTURE.txt')" Command="python &quot;$(MSBuildProjectDirectory)\..\tools\reader_images.py&quot; &quot;$(PlateDir)&quot; --fixture-corpus &quot;$(MSBuildProjectDirectory)\Data\Corpus&quot;" />
     <ItemGroup>
-      <_PGKReaderPlate Include="$(PlateDir)\*.png;$(PlateDir)\index.json" />
+      <_ReaderPlate Include="$(PlateDir)\*.png;$(PlateDir)\index.json" />
     </ItemGroup>
-    <Error Condition="!Exists('$(PlateDir)\index.json') Or '@(_PGKReaderPlate)' == ''" Text="Reader image generation did not produce its index." />
+    <Error Condition="!Exists('$(PlateDir)\index.json') Or '@(_ReaderPlate)' == ''" Text="Reader image generation did not produce its index." />
   </Target>
   <Target Name="CopyReaderImagesToOutput" AfterTargets="Build" DependsOnTargets="PrepareReaderImages" Condition="'$(DesignTimeBuild)' != 'true'">
-    <Copy SourceFiles="@(_PGKReaderPlate)" DestinationFolder="$(TargetDir)Corpus\ReaderImages" SkipUnchangedFiles="true" />
+    <RemoveDir Directories="$(TargetDir)Corpus\ReaderImages" Condition="Exists('Data\Corpus\CI-FIXTURE.txt') And Exists('$(TargetDir)Corpus\ReaderImages')" />
+    <Copy SourceFiles="@(_ReaderPlate)" DestinationFolder="$(TargetDir)Corpus\ReaderImages" SkipUnchangedFiles="true" />
   </Target>
-  <Target Name="CopyReaderImagesToPublish" AfterTargets="Publish" DependsOnTargets="PrepareReaderImages" Condition="'$(DesignTimeBuild)' != 'true'">
-    <Copy SourceFiles="@(_PGKReaderPlate)" DestinationFolder="$(PublishDir)\Corpus\ReaderImages" SkipUnchangedFiles="true" />
+  <Target Name="IncludeReaderImagesInPublish" AfterTargets="ComputeFilesToPublish" DependsOnTargets="PrepareReaderImages" Condition="'$(DesignTimeBuild)' != 'true'">
+    <ItemGroup>
+      <ResolvedFileToPublish Include="@(_ReaderPlate)">
+        <RelativePath>Corpus\ReaderImages\%(Filename)%(Extension)</RelativePath>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      </ResolvedFileToPublish>
+    </ItemGroup>
   </Target>
 </Project>

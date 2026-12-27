@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S396-miserables4-book-13-14-ch03-ch01-part",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-22",
+  "method": "After translation, a separate second pass in which each listed row was re-read in Greek against the pinned French of the S182B seed text (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Defects found were corrected in a replayed package before hashing.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is the same model that produced the translation, so it can share its blind spots",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/miserables-4.json",
+  "baseCommit": "07816f3c25f1306de00625b3618af25fc897afdf",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 196,
+  "collatedRows": 9,
+  "certifiedRows": 9,
+  "certifiedRanges": [
+    [
+      "miserables-4-02890",
+      "miserables-4-02898"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "miserables-4-02890": "25d8dfffc602b8f3a2c713e4d5b979acbb80ceb44253987b77d71607c597854b",
+    "miserables-4-02891": "80ac961605a2f1cfeb9ca712a155eb92ab0c569eb270d8dfcefd94d114b9237d",
+    "miserables-4-02892": "0e4c1e0c66caf8e0c530d28dd7beca91697acdee883f21c54bde5f8fbf10a6a9",
+    "miserables-4-02893": "5a77af6bfcd29f3bfaf161b37c1af4222c3deccab99495da2bbe267a0445e9cc",
+    "miserables-4-02894": "dd8ecd47c75b51be0adb98682b757221e260c9efe6918e97d81e4fe9f74ba676",
+    "miserables-4-02895": "ac268797cb8ff98e2d9d6a0a4242203706607a8c35adca554adc38f04a40c1eb",
+    "miserables-4-02896": "dd74474b07d684e82e84c1d8f00cc83e58db8fe1f12dc9aeb62b99f8d52c54d2",
+    "miserables-4-02897": "343b7da8f13654fd7599f937dc8267891ec386497447a531d3da87a78c9cc654",
+    "miserables-4-02898": "7d37ea169e2d4255779d6401d0b8ac4372e619ec360eb806e94b3ab2836a9eaf"
+  },
+  "aggregateSha256": "818de30fed5691da270ac99cb53508bb847cd034ad8d115506e5410227ce60ed",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [
+    {
+      "id": "miserables-4-02891",
+      "note": "«το ιδίωμα της αλήθειας είναι να της λείπει η ευκολία» -> «το γνώρισμα της αλήθειας είναι ότι δεν κάνει χατίρια»",
+      "package": "S397-miserables4-book-13-14-collation-corrections"
+    }
+  ],
+  "openLociNotCertified": []
+}

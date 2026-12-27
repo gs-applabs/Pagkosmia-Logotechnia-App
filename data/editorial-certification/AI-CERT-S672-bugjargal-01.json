@@ -1,0 +1,1684 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S672-bugjargal-01",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-23",
+  "method": "The existing Greek of each listed row was displayed next to the pinned French of the S182B seed text and collated (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Small defects were corrected in a replayed package before hashing; largely rewritten rows are excluded.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is an AI model of the family that may have produced the earlier translation, so it can share its blind spots",
+    "Rows with a small correction were not displayed again after the correction",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/bug-jargal.json",
+  "baseCommit": "d6ee2af2fa59693ad2b946bc3291fc26892ab6b6",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 448,
+  "collatedRows": 414,
+  "certifiedRows": 8,
+  "certifiedRanges": [
+    [
+      "bug-jargal-00002",
+      "bug-jargal-00006"
+    ],
+    [
+      "bug-jargal-00011",
+      "bug-jargal-00011"
+    ],
+    [
+      "bug-jargal-00024",
+      "bug-jargal-00024"
+    ],
+    [
+      "bug-jargal-00055",
+      "bug-jargal-00055"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "bug-jargal-00002": "42406ecf48328216b480ae98806220754efe491811e4d7f2cb63fe4dce7884b0",
+    "bug-jargal-00003": "86de144e14b9dd45a2a2682e2f7d8c314316217d69582b8ca7d8a48e1763957b",
+    "bug-jargal-00004": "540c70c26ff1966a77478a466990288cd1637f64dc8d66be68f15a1cecce7024",
+    "bug-jargal-00005": "9c739dcb03022d71da5c4880ba68d2edeb2f69cb6274388b82dbd56636c990df",
+    "bug-jargal-00006": "f1f4001a585eb22c7d3565acfe1a414c2c52af60bd1b793ddbe313ce11ab455b",
+    "bug-jargal-00011": "cb04a7d1a84a2120769e77593283409de3aa74e1a44dbb75f8798ce3b90d8509",
+    "bug-jargal-00024": "d84200a70d95937630939c2cbc7785acfbd31af21343e6b15f930baf5b01e376",
+    "bug-jargal-00055": "e66ac02e093f8715c9661df01618738d60f552b970fcc3722c3264535abc212a"
+  },
+  "aggregateSha256": "11edf767d6b9f61fa18c29599604a225df9ef686db640cbc71a9e90fac39c55c",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [],
+  "openLociNotCertified": [
+    {
+      "id": "bug-jargal-00008",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00009",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00010",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00013",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00014",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00015",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00016",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00017",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00018",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00019",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00020",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00021",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00022",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00023",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00025",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00026",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00027",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00028",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00029",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00030",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00031",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00032",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00033",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00034",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00035",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00036",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00037",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00038",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00039",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00040",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00041",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00042",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00043",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00044",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00045",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00046",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00047",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00048",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00049",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00051",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00052",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00053",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00054",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00057",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00058",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00059",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00060",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00061",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00062",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00063",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00064",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00065",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00066",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00067",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00068",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00069",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00070",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00071",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00072",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00073",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00074",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00076",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00077",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00078",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00079",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00080",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00081",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00082",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00083",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00084",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00085",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00086",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00087",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00088",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00090",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00091",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00092",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00093",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00095",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00096",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00097",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00098",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00099",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00100",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00101",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00103",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00104",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00105",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00106",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00107",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00108",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00109",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00110",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00111",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00112",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00113",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00114",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00115",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00116",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00117",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00118",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00119",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00120",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00121",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00122",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00123",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00124",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00126",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00127",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00128",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00129",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00130",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00131",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00132",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00133",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00134",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00135",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00136",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00137",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00138",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00139",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00140",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00141",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00142",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00143",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00144",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00145",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00146",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00147",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00148",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00149",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00150",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00151",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00152",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00153",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00155",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00156",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00157",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00158",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00159",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00160",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00161",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00162",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00163",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00164",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00165",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00166",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00168",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00169",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00170",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00171",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00172",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00173",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00174",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00175",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00176",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00177",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00178",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00180",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00181",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00182",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00183",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00185",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00186",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00187",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00188",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00189",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00190",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00191",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00192",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00193",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00194",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00195",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00196",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00197",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00198",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00199",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00200",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00201",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00202",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00203",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00204",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00205",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00206",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00207",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00208",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00209",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00210",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00211",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00212",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00213",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00214",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00215",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00216",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00217",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00218",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00219",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00220",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00221",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00222",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00223",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00224",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00225",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00226",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00227",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00228",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00229",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00230",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00231",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00232",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00233",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00234",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00236",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00237",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00238",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00239",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00240",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00241",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00242",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00244",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00245",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00246",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00247",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00248",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00249",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00250",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00251",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00252",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00253",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00254",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00255",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00256",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00257",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00258",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00259",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00260",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00261",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00262",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00263",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00264",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00265",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00266",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00267",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00268",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00270",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00271",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00272",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00273",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00275",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00276",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00277",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00278",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00279",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00280",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00281",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00282",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00283",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00284",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00285",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00286",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00287",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00288",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00289",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00290",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00291",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00292",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00293",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00294",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00295",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00296",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00297",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00298",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00299",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00300",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00301",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00302",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00303",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00304",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00305",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00306",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00307",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00308",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00309",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00310",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00311",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00312",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00313",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00314",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00315",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00316",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00317",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00318",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00319",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00320",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00321",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00322",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00323",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00324",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00325",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00326",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00327",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00328",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00329",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00330",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00331",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00332",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00333",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00334",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00335",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00336",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00337",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00338",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00339",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00340",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00341",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00343",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00344",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00345",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00346",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00347",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00348",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00349",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00350",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00352",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00353",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00354",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00355",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00356",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00357",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00358",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00359",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00360",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00361",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00363",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00364",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00365",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00366",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00367",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00368",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00369",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00370",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00372",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00373",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00374",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00375",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00376",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00377",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00378",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00379",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00380",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00381",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00383",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00384",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00386",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00387",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00388",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00389",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00390",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00391",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00392",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00393",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00395",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00396",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00397",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00398",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00399",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00400",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00401",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00402",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00403",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00404",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00405",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00406",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00407",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00408",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00409",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00410",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00411",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00412",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00413",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00414",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00415",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00416",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00418",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00419",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00420",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00421",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00423",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00424",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00425",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00426",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00427",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00429",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00430",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00431",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00432",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00433",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00434",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00435",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00436",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00437",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00438",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00439",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00440",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00441",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "bug-jargal-00443",
+      "note": "retranslated, awaiting second pass"
+    }
+  ]
+}

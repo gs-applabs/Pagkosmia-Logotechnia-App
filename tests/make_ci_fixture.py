@@ -28,6 +28,8 @@ def png(path, width, height, rgb):
 
 png(out / 'covers/front.png', 148, 210, (57, 44, 64))
 png(out / 'covers/back.png', 148, 210, (184, 154, 101))
+# Deliberately different fixture-only optional reader art exercises edition mismatch UI.
+png(out / 'covers/reader-back.png', 148, 210, (107, 126, 158))
 png(out / 'figures/plate.png', 120, 90, (120, 120, 120))
 
 def work(ident, title, language, blocks, series='ΔΟΚΙΜΗ'):
@@ -62,10 +64,12 @@ triple = [
 ]
 works = [work('cases/blue', 'Δοκιμή γαλάζιο', 'en', blue), work('cases/gold', 'Δοκιμή εικόνα', 'en', gold),
          work('ci/triple', 'Δοκιμή τρίγλωσση', 'fr', triple)]
+for record, year in zip(works, (1801, 1856, 1859)):
+    record.update(Year=year, Timeline=1924)  # synthetic dates, not literary assertions
 for i in range(117):
     entry = dict(works[0])
     entry.update(Id=f'ci/{i:04}', Path='', Title=f'ΔΟΚΙΜΗ — ΜΗ ΔΙΑΝΕΜΕΤΕ {i}', SortKey=f'δοκιμη {i:04}',
-                 OriginalBlocks=0, GreekAligned=0, GreekBlocks=0)
+                 OriginalBlocks=0, GreekAligned=0, GreekBlocks=0, Year=0, Timeline=0)
     works.append(entry)
 art = {p: p for p in ('covers/front.png', 'covers/back.png', 'figures/plate.png')}
 (out / 'wpf-index.json').write_text(json.dumps({'Works': works, 'Artwork': art}, ensure_ascii=False), encoding='utf-8')

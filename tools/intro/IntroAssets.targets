@@ -14,4 +14,17 @@
     </GetFileHash>
     <Error Condition="'%(PgkIntroHashed.FileHash)' != '$(PgkIntroSha256.ToUpperInvariant())'" Text="Approved intro SHA-256 mismatch." />
   </Target>
+  <!-- R7 is a distinct, explicit diagnostic build. Never replace the approved R5. -->
+  <ItemGroup Condition="'$(PgkR7ReviewDir)' != ''">
+    <None Include="$(PgkR7ReviewDir)/intro.mp4;$(PgkR7ReviewDir)/poster-clean.png;$(PgkR7ReviewDir)/index.html;$(PgkR7ReviewDir)/intro.css;$(PgkR7ReviewDir)/intro.js;$(PgkR7ReviewDir)/review-receipt.json" Link="assets/intro-r7-review/%(Filename)%(Extension)" CopyToOutputDirectory="Always" />
+  </ItemGroup>
+  <Target Name="VerifyR7ReviewSource" BeforeTargets="PrepareForBuild" Condition="'$(PgkR7ReviewDir)' != '' And '$(DesignTimeBuild)' != 'true'">
+    <Error Condition="'$(GITHUB_ACTIONS)' != 'true' Or !Exists('$(MSBuildProjectDirectory)/Data/Corpus/CI-FIXTURE.txt')" Text="R7 review build requires an isolated CI fixture." />
+    <GetFileHash Files="$(PgkR7ReviewDir)/intro.mp4" Algorithm="SHA256"><Output TaskParameter="Hash" PropertyName="_PgkR7VideoHash"/></GetFileHash>
+    <GetFileHash Files="$(PgkR7ReviewDir)/poster-clean.png" Algorithm="SHA256"><Output TaskParameter="Hash" PropertyName="_PgkR7PosterHash"/></GetFileHash>
+    <Error Condition="'$(_PgkR7VideoHash)' != '30261D3D88076F42DCB64F5696DB35EEAB306AF1E4FB2E64A806A2D2C9B37AB3' Or '$(_PgkR7PosterHash)' != 'FECD1BCB42B1970651F38086856E59A30FAAF3E68E54337FCD9389AE40E4AE5C'" Text="R7 review media SHA-256 mismatch." />
+  </Target>
+  <Target Name="RejectR7ReviewPublish" BeforeTargets="PrepareForPublish" Condition="'$(PgkR7ReviewDir)' != ''">
+    <Error Text="R7 branding review cannot be published." />
+  </Target>
 </Project>

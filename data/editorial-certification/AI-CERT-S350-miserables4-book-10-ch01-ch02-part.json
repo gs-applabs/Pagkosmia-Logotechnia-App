@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S350-miserables4-book-10-ch01-ch02-part",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-22",
+  "method": "After translation, a separate second pass in which each listed row was re-read in Greek against the pinned French of the S182B seed text (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Defects found were corrected in a replayed package before hashing.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is the same model that produced the translation, so it can share its blind spots",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/miserables-4.json",
+  "baseCommit": "ce56f50638ee0734fca62d38759a82e32071f0f0",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 161,
+  "collatedRows": 9,
+  "certifiedRows": 9,
+  "certifiedRanges": [
+    [
+      "miserables-4-02135",
+      "miserables-4-02135"
+    ],
+    [
+      "miserables-4-02152",
+      "miserables-4-02159"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "miserables-4-02135": "16f75261e9802dfbbd8164a6db4acf0b30138635f15bee714350690786b47bbc",
+    "miserables-4-02152": "29ae14194fbfdf47442c5702616fe983fb2f7661b12ec096c4c0e9a7aa072804",
+    "miserables-4-02153": "ff7fdbd6d844084dee305aef216ece9fd57d1a83cb05fa7a4a673cdb50ff2190",
+    "miserables-4-02154": "6afd383da7879a90b5e5803fe3d3d26da28dd8811c3a95e192ffcad5c1c21098",
+    "miserables-4-02155": "bcb9f8b577956dc491c828fe4b0867c04d27a4ce901e5d9e508bc9e5b6052f61",
+    "miserables-4-02156": "6072bec0147c752db78833dab8d9148f9543f1e36de7ac63f4c68531b884660a",
+    "miserables-4-02157": "21a3304225cf6d6920f4ea35d98537bc01e5c8a02ddb4dbd1f4cd5028ebc6946",
+    "miserables-4-02158": "843309b066e7c488e14af0142acaa6d99faa495198782ed45d22811894e351b1",
+    "miserables-4-02159": "1e0ff926da81d0ee9203c68dc51579f2694119259fc0572b9bcd157ec343c3a1"
+  },
+  "aggregateSha256": "9431f5a9ca842f19c5ca3917b173424d67f05efc6cc685838a3ef0cb052f4d25",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [
+    {
+      "id": "miserables-4-02135",
+      "note": "«του Ναυστάθμου» -> «του Οπλοστασίου»",
+      "package": "S351-miserables4-book-10-collation-corrections-2"
+    }
+  ],
+  "openLociNotCertified": []
+}
