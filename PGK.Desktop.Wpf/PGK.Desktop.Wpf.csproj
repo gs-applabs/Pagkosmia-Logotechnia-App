@@ -54,13 +54,13 @@
   <!-- WPF has its own ABI. The 0.7.0 WinForms product is not a WPF substitute.
        Claude can admit a future exact WPF candidate through the existing CI-only path;
        the production pin must not be changed before independent acceptance. -->
-  <Target Name="RequireOpsisWpf061" BeforeTargets="ResolveReferences">
-    <Error Condition="!Exists('$(OpsisWpfDll)')" Text="Supply the certified .NET 11 Opsis.UI.Wpf 0.6.1 DLL using -p:OpsisWpfDll=path. No WinForms or .NET 10 DLL substitution." />
+  <Target Name="RequireOpsisWpf070" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(OpsisWpfDll)')" Text="Supply the certified .NET 11 Opsis.UI.Wpf 0.7.0 DLL using -p:OpsisWpfDll=path. No WinForms or .NET 10 DLL substitution." />
     <GetFileHash Files="$(OpsisWpfDll)" Algorithm="SHA256"><Output TaskParameter="Hash" PropertyName="_OpsisWpfActualHash"/></GetFileHash>
     <Error Condition="'$(OpsisWpfCertification)' != 'true' And '$(OpsisWpfExpectedSha256)' != ''" Text="An alternative hash is allowed only in explicit candidate certification mode." />
     <Error Condition="'$(OpsisWpfCertification)' == 'true' And '$(GITHUB_ACTIONS)' != 'true'" Text="Candidate certification requires GitHub Actions." />
     <Error Condition="'$(OpsisWpfCertification)' == 'true' And !$([System.Text.RegularExpressions.Regex]::IsMatch('$(OpsisWpfExpectedSha256)', '^[A-Fa-f0-9]{64}$'))" Text="Candidate certification requires a valid expected SHA256." />
-    <Error Condition="'$(OpsisWpfCertification)' != 'true' And '$(_OpsisWpfActualHash)' != '7DBA792BC8721780EF1F405CE485A4E7798D7AE316D3DFBFE58B5049A9C086AB'" Text="WPF binary differs from the pinned 0.6.1 package." />
+    <Error Condition="'$(OpsisWpfCertification)' != 'true' And '$(_OpsisWpfActualHash)' != '2361D9AA10C08FAA7D6854E59B11920E846F85728E69803839940984B201FA51'" Text="WPF binary differs from the pinned stable 0.7.0 package." />
     <Error Condition="'$(OpsisWpfCertification)' == 'true' And '$(_OpsisWpfActualHash)' != '$(OpsisWpfExpectedSha256)'" Text="WPF binary differs from the verified CI candidate." />
     <GetAssemblyIdentity AssemblyFiles="$(OpsisWpfDll)"><Output TaskParameter="Assemblies" ItemName="_OpsisWpfIdentity"/></GetAssemblyIdentity>
     <Error Condition="'%(_OpsisWpfIdentity.Name)' != 'Opsis.UI.Wpf' Or '%(_OpsisWpfIdentity.Version)' != '0.6.1.0'" Text="Wrong WPF assembly identity. Product version and WPF ABI are separate; no WinForms DLL substitution." />
@@ -78,7 +78,7 @@
     <Error Condition="'$(PublishSingleFile)' == 'true'" Text="The pinned WPF shared library requires a separately verifiable publish payload." />
     <Error Condition="!Exists('$(PublishDir)Opsis.UI.Wpf.dll')" Text="Missing published shared WPF library." />
     <GetFileHash Files="$(PublishDir)Opsis.UI.Wpf.dll" Algorithm="SHA256"><Output TaskParameter="Hash" PropertyName="_OpsisWpfPublishedHash"/></GetFileHash>
-    <Error Condition="'$(_OpsisWpfPublishedHash)' != '7DBA792BC8721780EF1F405CE485A4E7798D7AE316D3DFBFE58B5049A9C086AB'" Text="Published shared WPF binary differs from the admitted production pin." />
+    <Error Condition="'$(_OpsisWpfPublishedHash)' != '2361D9AA10C08FAA7D6854E59B11920E846F85728E69803839940984B201FA51'" Text="Published shared WPF binary differs from the admitted production pin." />
     <GetAssemblyIdentity AssemblyFiles="$(PublishDir)Opsis.UI.Wpf.dll"><Output TaskParameter="Assemblies" ItemName="_OpsisWpfPublishedIdentity"/></GetAssemblyIdentity>
     <Error Condition="'%(_OpsisWpfPublishedIdentity.Name)' != 'Opsis.UI.Wpf' Or '%(_OpsisWpfPublishedIdentity.Version)' != '0.6.1.0'" Text="Published WPF ABI differs from the admitted identity." />
   </Target>
