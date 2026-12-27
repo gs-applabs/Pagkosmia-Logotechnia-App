@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "pass": "S184",
+  "source": "verified local S182B seed and exact S183 package; no external source collation",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "patch": {
+    "id": "S184-hugo-complete-headings",
+    "path": "data/corpus-sync/patches/S184-hugo-complete-headings.json",
+    "blob": "f53f311a32df4e9ccfeadae9bb6d6abc6dd9ec09",
+    "rows": 406
+  },
+  "headingsReviewed": 413,
+  "chaptersReviewed": 365,
+  "bookHeadingsReviewed": 48,
+  "headingWordsReviewed": 2994,
+  "newChangedHeadings": 406,
+  "volumes": {
+    "1": {
+      "books": 8,
+      "chapters": 70,
+      "headingsReviewed": 78,
+      "changed": 74
+    },
+    "2": {
+      "books": 8,
+      "chapters": 76,
+      "headingsReviewed": 84,
+      "changed": 83
+    },
+    "3": {
+      "books": 8,
+      "chapters": 76,
+      "headingsReviewed": 84,
+      "changed": 83
+    },
+    "4": {
+      "books": 15,
+      "chapters": 76,
+      "headingsReviewed": 91,
+      "changed": 91
+    },
+    "5": {
+      "books": 9,
+      "chapters": 67,
+      "headingsReviewed": 76,
+      "changed": 75
+    }
+  },
+  "previousPackageRows": 5,
+  "totalSyncRows": 411,
+  "candidateSha256": "0c610805167e1f5901be26c9d084302769270af87b2da867b2a612482a205b0a",
+  "candidateBytes": 25698961,
+  "coverage": {
+    "source": 128919,
+    "aligned": 128919,
+    "books": 117
+  },
+  "allNonGreekFieldsUnchanged": true,
+  "allOtherTextMembersUnchanged": true,
+  "fullReplayAndArchiveReadback": true,
+  "editorialCertification": false,
+  "productionIntegrated": false,
+  "qualification": "Every stored heading in the five volumes manually compared with French; Latin titles retained where appropriate. Not prose review, not external edition collation. Earlier historical candidate prose is untouched and not promoted. Name spellings harmonized within headings, not globally across prose.",
+  "baselineCommit": "0fe74b84374b39011d035b2d5c15b8bf747f3f65",
+  "localSetupReportedByUser": true,
+  "actualWindowsSyncVerified": false,
+  "canonicalCredit": 0,
+  "library": {
+    "patch": "libfile_787bd90bb50c8191872cdaa77a9eaa04",
+    "audit": "libfile_e2c166783d94819196d7ed84e3ce14d1",
+    "fullCandidate": "storage-limit; reconstruct from immutable seed and registry; no user manual download required"
+  }
+}

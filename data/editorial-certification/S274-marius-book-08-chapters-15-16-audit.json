@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "pass": "S274",
+  "baselineCommit": "e41efc2b65d184fb7a8cded43dde62b0e6586cd5",
+  "work": "hugo/miserables-3",
+  "book": 8,
+  "chapters": [
+    15,
+    16
+  ],
+  "scope": "Marius Book VIII chapters XV–XVI, IDs 01679–01786. 108 rows read against pinned French, 96 changed.",
+  "package": {
+    "id": "S274-marius-book-08-chapters-15-16",
+    "path": "data/corpus-sync/patches/S274-marius-book-08-chapters-15-16.json",
+    "blob": "72986bd9416ce3f2bdd6d50b0ac0feec9d3de2e7",
+    "rows": 96
+  },
+  "rowsReviewed": 108,
+  "rowsChanged": 96,
+  "unchangedRows": 12,
+  "packageSha256": "da06af8eac8e48c82e27ea6508c7152cc72c5fc00c84026e029f6936febcd96f",
+  "greekWordsInReviewedRows": 1891,
+  "sourceWords": 2030,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 92,
+  "replayedRows": 8003,
+  "replayedBooks": 9,
+  "overlap": 0,
+  "overlapDetail": {},
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Marius Book VIII chapter XVII, ID 01787",
+  "unresolvedLoci": [
+    {
+      "id": "miserables-3-01693",
+      "note": "«mimi-goton-bonnet-fleuri» rendered by transliteration."
+    },
+    {
+      "id": "miserables-3-01707",
+      "note": "«rue Gracieuse», «rue du Petit-Gentilly» renderings."
+    },
+    {
+      "id": "miserables-3-01763",
+      "note": "Song verses rendered without strict metre."
+    }
+  ],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

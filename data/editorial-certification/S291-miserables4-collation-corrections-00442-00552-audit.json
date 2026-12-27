@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "pass": "S291",
+  "baselineCommit": "19d8c582e1698ecaa3477ee87c923df145b17c53",
+  "work": "hugo/miserables-4",
+  "book": 3,
+  "chapters": [
+    1,
+    3
+  ],
+  "scope": "Corrections found by the second-pass AI collation of Les Misérables IV Book II ch. IV – Book III ch. III. 2 rows read against pinned French, 2 changed.",
+  "package": {
+    "id": "S291-miserables4-collation-corrections-00442-00552",
+    "path": "data/corpus-sync/patches/S291-miserables4-collation-corrections-00442-00552.json",
+    "blob": "a67b5f4e13c6ac1cebda7c9b026b4a0b084b5476",
+    "rows": 2
+  },
+  "rowsReviewed": 2,
+  "rowsChanged": 2,
+  "unchangedRows": 0,
+  "packageSha256": "24575002b7a0b391fb37132fa9298a05a333a1b760ec7f829668875f438d26f8",
+  "greekWordsInReviewedRows": 448,
+  "sourceWords": 455,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 109,
+  "replayedRows": 9031,
+  "replayedBooks": 9,
+  "overlap": 4,
+  "overlapDetail": {
+    "S238-miserables-hero-name": 2,
+    "S290-miserables4-book-02-ch04-to-book-03-ch03": 2
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "hugo/miserables-4, ID 00553",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

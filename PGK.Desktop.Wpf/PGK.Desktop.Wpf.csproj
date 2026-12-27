@@ -113,7 +113,7 @@
     <ItemGroup>
       <_ReaderPlate Include="$(PlateDir)\*.png;$(PlateDir)\index.json" />
     </ItemGroup>
-    <Error Condition="!Exists('$(PlateDir)\index.json')" Text="Missing generated reader image index." />
+    <Error Condition="!Exists('$(PlateDir)\index.json') Or '@(_ReaderPlate)' == ''" Text="Reader image generation did not produce its index." />
   </Target>
   <Target Name="CopyReaderImagesToOutput" AfterTargets="Build" DependsOnTargets="PrepareReaderImages" Condition="'$(DesignTimeBuild)' != 'true'">
     <RemoveDir Directories="$(TargetDir)Corpus\ReaderImages" Condition="Exists('Data\Corpus\CI-FIXTURE.txt') And Exists('$(TargetDir)Corpus\ReaderImages')" />

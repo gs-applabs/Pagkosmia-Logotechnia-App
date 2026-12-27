@@ -1,0 +1,1895 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S688-hommerit-b-01",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-23",
+  "method": "The existing Greek of each listed row was displayed next to the pinned French of the S182B seed text and collated (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Small defects were corrected in a replayed package before hashing; largely rewritten rows are excluded.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is an AI model of the family that may have produced the earlier translation, so it can share its blind spots",
+    "Rows with a small correction were not displayed again after the correction",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/homme-rit.json",
+  "baseCommit": "65fe4ed7903def181cf2e4f879b8aeb820ac4163",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 464,
+  "collatedRows": 464,
+  "certifiedRows": 19,
+  "certifiedRanges": [
+    [
+      "homme-rit-00951",
+      "homme-rit-00951"
+    ],
+    [
+      "homme-rit-00968",
+      "homme-rit-00968"
+    ],
+    [
+      "homme-rit-00971",
+      "homme-rit-00972"
+    ],
+    [
+      "homme-rit-00982",
+      "homme-rit-00982"
+    ],
+    [
+      "homme-rit-00985",
+      "homme-rit-00985"
+    ],
+    [
+      "homme-rit-01033",
+      "homme-rit-01033"
+    ],
+    [
+      "homme-rit-01038",
+      "homme-rit-01038"
+    ],
+    [
+      "homme-rit-01062",
+      "homme-rit-01062"
+    ],
+    [
+      "homme-rit-01083",
+      "homme-rit-01083"
+    ],
+    [
+      "homme-rit-01105",
+      "homme-rit-01105"
+    ],
+    [
+      "homme-rit-01147",
+      "homme-rit-01147"
+    ],
+    [
+      "homme-rit-01333",
+      "homme-rit-01333"
+    ],
+    [
+      "homme-rit-01335",
+      "homme-rit-01335"
+    ],
+    [
+      "homme-rit-01338",
+      "homme-rit-01341"
+    ],
+    [
+      "homme-rit-01413",
+      "homme-rit-01413"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "homme-rit-00951": "d25a9f4695c0ae2a216238c197d2d345a97d1fde26ee89ec6be79b35f5f44d34",
+    "homme-rit-00968": "4f8921111b1b7ea14b057db613342e09b0fa77a204cf1937b7eec6341434e2da",
+    "homme-rit-00971": "b5caca03e564685d0f401bff240623e5bee36eb3ffaba900f15e1f4907f98e09",
+    "homme-rit-00972": "7461c380d61e5cdc7bd1a846567f56adedd2f9bbc408370a322a2d5a37b5ef3a",
+    "homme-rit-00982": "b5caca03e564685d0f401bff240623e5bee36eb3ffaba900f15e1f4907f98e09",
+    "homme-rit-00985": "aa4aac56506848064856383021a2654565440430e31ddea094b7d5911c62bee9",
+    "homme-rit-01033": "6c78d9805dcfbdc8443874256db2ca53594af8d5c25fc2b6297bbb86ef4da532",
+    "homme-rit-01038": "659df69f0a695490058486882ab235e14dc1eb732abe51224c60511710c72ce7",
+    "homme-rit-01062": "47bd56ccfe42b73512b5eb2fe0b79bd82e6f8d88632ddf04653675b6ff9add4e",
+    "homme-rit-01083": "6c78d9805dcfbdc8443874256db2ca53594af8d5c25fc2b6297bbb86ef4da532",
+    "homme-rit-01105": "1e92619751336866bf40cdd4e5e9172c2d18f0e7d2d066ec252d4353d5277514",
+    "homme-rit-01147": "2babac3ad300491f98a811bdc2bced256d7e602db933b6a66ce0e372c690ad05",
+    "homme-rit-01333": "6c78d9805dcfbdc8443874256db2ca53594af8d5c25fc2b6297bbb86ef4da532",
+    "homme-rit-01335": "fadaeaf5b2250513cf8771d4457407486fd97be722386951a490236a13875d79",
+    "homme-rit-01338": "7fcdf73388df9ac2312640a0e08c4ee3202f7489a2c833f65024faf3db4a2c95",
+    "homme-rit-01339": "9e800a2d8ba005fbcb29e31b6da9f53878d4d73c0a1cb91cd2ab95e50789828b",
+    "homme-rit-01340": "3eb2ff71bc2f171f398197be303dbffddce346e829329e54307ce69866811537",
+    "homme-rit-01341": "870f95e9cbcb6e0f3189f4f45c02cac5ebf8560c32bdd191bf38d806d32a0df4",
+    "homme-rit-01413": "29774388807bdd52aebaa19eca258c3afa49bc1321c33d9b899be832fe180c8e"
+  },
+  "aggregateSha256": "2d1b50baa226b136a2caeecd451edec1613edb25a7713bbfb7aeacd037a11265",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [],
+  "openLociNotCertified": [
+    {
+      "id": "homme-rit-00944",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00945",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00946",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00947",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00948",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00949",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00950",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00953",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00954",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00955",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00956",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00957",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00958",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00959",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00960",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00961",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00962",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00963",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00964",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00965",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00966",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00967",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00969",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00970",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00973",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00975",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00976",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00977",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00978",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00979",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00980",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00981",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00983",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00984",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00986",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00987",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00988",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00989",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00990",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00991",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00992",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00993",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00994",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00995",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00996",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00997",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00998",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-00999",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01000",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01001",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01002",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01003",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01004",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01005",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01006",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01007",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01008",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01009",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01010",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01011",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01012",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01013",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01014",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01015",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01016",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01017",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01018",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01019",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01020",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01021",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01022",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01023",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01024",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01025",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01026",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01027",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01029",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01030",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01031",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01032",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01034",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01035",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01036",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01037",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01039",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01040",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01041",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01042",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01043",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01044",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01045",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01046",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01047",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01048",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01049",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01050",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01051",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01052",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01053",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01054",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01055",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01056",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01057",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01058",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01059",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01060",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01061",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01063",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01064",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01065",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01066",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01067",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01068",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01069",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01070",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01071",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01072",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01073",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01074",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01075",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01076",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01077",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01078",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01079",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01080",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01081",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01082",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01084",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01085",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01086",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01087",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01088",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01089",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01090",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01091",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01092",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01093",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01094",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01095",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01096",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01097",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01098",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01099",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01100",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01101",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01102",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01103",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01104",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01106",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01107",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01108",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01109",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01110",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01111",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01112",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01113",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01114",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01115",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01116",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01117",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01118",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01119",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01120",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01121",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01122",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01123",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01124",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01125",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01126",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01127",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01128",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01129",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01130",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01131",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01132",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01133",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01134",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01135",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01136",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01137",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01138",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01139",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01140",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01141",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01142",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01143",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01144",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01145",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01146",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01148",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01149",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01150",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01151",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01152",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01153",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01154",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01155",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01156",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01159",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01160",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01161",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01162",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01163",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01164",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01165",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01166",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01167",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01168",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01169",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01170",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01171",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01172",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01173",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01174",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01175",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01176",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01177",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01178",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01179",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01180",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01181",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01182",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01183",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01184",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01185",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01186",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01188",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01189",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01190",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01191",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01192",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01193",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01194",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01195",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01196",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01197",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01198",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01199",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01200",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01201",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01202",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01203",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01204",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01205",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01206",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01207",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01208",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01209",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01210",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01211",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01212",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01213",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01214",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01215",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01216",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01217",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01218",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01219",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01220",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01221",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01222",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01223",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01224",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01225",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01226",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01227",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01228",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01229",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01230",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01231",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01232",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01233",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01234",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01235",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01236",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01238",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01239",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01240",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01241",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01242",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01243",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01244",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01245",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01246",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01247",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01248",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01249",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01250",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01251",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01252",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01253",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01254",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01255",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01256",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01257",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01258",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01259",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01260",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01261",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01262",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01263",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01264",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01265",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01266",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01267",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01268",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01269",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01270",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01271",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01272",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01273",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01274",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01275",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01276",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01277",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01278",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01279",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01280",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01281",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01282",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01283",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01285",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01286",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01287",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01288",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01289",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01290",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01291",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01292",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01293",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01294",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01295",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01296",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01297",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01298",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01299",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01300",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01301",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01302",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01303",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01304",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01305",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01306",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01307",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01308",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01309",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01310",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01311",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01312",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01313",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01314",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01315",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01316",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01317",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01318",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01319",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01321",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01322",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01323",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01324",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01325",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01326",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01327",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01328",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01329",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01330",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01331",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01332",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01334",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01336",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01337",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01342",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01343",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01344",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01345",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01346",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01347",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01348",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01349",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01350",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01351",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01352",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01353",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01354",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01355",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01356",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01357",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01358",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01359",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01360",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01361",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01362",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01363",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01364",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01365",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01366",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01367",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01368",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01369",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01370",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01371",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01372",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01373",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01374",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01375",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01376",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01377",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01378",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01379",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01380",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01381",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01382",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01383",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01384",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01385",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01386",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01387",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01388",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01389",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01390",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01391",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01392",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01393",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01394",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01395",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01396",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01397",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01398",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01399",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01400",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01401",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01402",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01403",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01404",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01405",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01406",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01407",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01408",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01409",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01410",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01411",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01412",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01414",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01415",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "homme-rit-01416",
+      "note": "retranslated, awaiting second pass"
+    }
+  ]
+}

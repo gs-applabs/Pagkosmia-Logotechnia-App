@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "pass": "S373",
+  "baselineCommit": "4216f991fcea55579b1021d4eb0b73722b93c6da",
+  "work": "hugo/miserables-4",
+  "book": 12,
+  "chapters": [
+    1,
+    2
+  ],
+  "scope": "Corrections found by the second-pass AI collation of Les Misérables IV Book XII (part 1). 12 rows read against pinned French, 12 changed.",
+  "package": {
+    "id": "S373-miserables4-book-12-collation-corrections-2",
+    "path": "data/corpus-sync/patches/S373-miserables4-book-12-collation-corrections-2.json",
+    "blob": "70c48c8b073c48035574fcd06d31492c32cf15cf",
+    "rows": 12
+  },
+  "rowsReviewed": 12,
+  "rowsChanged": 12,
+  "unchangedRows": 0,
+  "packageSha256": "f3618a0c483d19f066a8612fb0c39c7fae4994627f0bf3c3dd2e58dee896c4cb",
+  "greekWordsInReviewedRows": 240,
+  "sourceWords": 250,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 177,
+  "replayedRows": 10990,
+  "replayedBooks": 9,
+  "overlap": 12,
+  "overlapDetail": {
+    "S372-miserables4-book-12-ch01-ch02-part": 12
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "hugo/miserables-4, ID 02513",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

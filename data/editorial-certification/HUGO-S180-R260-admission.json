@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "pass": "HUGO-S180-R260-ADMISSION",
+  "baselineCommit": "6f481c689d18592714eeb438678e7cb82fe4bd3e",
+  "scope": "Actual user-supplied original release text archive and independent full data manifest; read-only local examination, no publication of raw corpus.",
+  "archive": {
+    "name": "PGK-R260-translations.zip",
+    "size": 24843460,
+    "sha256": "95f8c9ba1c6e2c15f86b70544c8aba87c29ce949454ee4f07974f50ef10f12f7",
+    "originalReleaseArchiveVerified": true,
+    "crcVerified": true,
+    "zipMembers": 131,
+    "textMembersVerified": 129,
+    "embeddedManifestMatched": true
+  },
+  "manifest": {
+    "name": "consolidated-manifest-r260.json",
+    "bytes": 58762,
+    "sha256": "a0d2c511d82fffbc77b6cfe245ce6729c14176edf17f2f0d0731215354c1167a",
+    "fullDataArchiveVerified": false
+  },
+  "actualCounts": {
+    "catalogueEntries": 120,
+    "indexedTextBooks": 117,
+    "catalogueOnly": 3,
+    "allBookHashesVerified": true,
+    "allPerBookCountsVerified": true,
+    "duplicateBookIds": 0,
+    "originalBlocks": 128919,
+    "alignedGreekBlocks": 118564,
+    "allGreekBlocks": 128814,
+    "missingAlignedBlocks": 10355,
+    "missingByWork": {
+      "lupin/813.json": 5758,
+      "lupin/triangle.json": 582,
+      "lupin/dents.json": 4015
+    }
+  },
+  "hugo": {
+    "originalBlocks": 13688,
+    "alignedGreekBlocks": 13688,
+    "volumes": [
+      {
+        "volume": 1,
+        "source": 2937,
+        "aligned": 2937
+      },
+      {
+        "volume": 2,
+        "source": 2514,
+        "aligned": 2514
+      },
+      {
+        "volume": 3,
+        "source": 2279,
+        "aligned": 2279
+      },
+      {
+        "volume": 4,
+        "source": 3404,
+        "aligned": 3404
+      },
+      {
+        "volume": 5,
+        "source": 2554,
+        "aligned": 2554
+      }
+    ],
+    "qualification": "Existing canonical Greek text is present for every indexed French block of Les Misérables. This does not certify accuracy or completeness relative to independent editions."
+  },
+  "historicalFantine": {
+    "registryBlob": "2d9e09dc773dcf3054fbdbbb45cc0153ce354447",
+    "rows": 1606,
+    "matchedCanonicalFrenchAndBaseGreek": 1606,
+    "sourceDigestMismatches": 0,
+    "proposalDigestMismatches": 0,
+    "algorithm": "SHA-256 of concatenated UTF-8 ASCII lines id|sha256(french UTF-8)|sha256(base Greek UTF-8)\\n in ordered ID range; compared separately in local Python and connector JavaScript, proposal hashes recomputed independently in connector.",
+    "packets": [
+      {
+        "path": "data/editorial-staging/hugo/multi1500-01/part-01.json",
+        "blob": "30208607fde547a00e528523344416b3dca3a1a7",
+        "rows": 100,
+        "baseAggregateSha256": "daeb1025886feb3cd4ab7b52489b4bac01e6e1901183830d6042d5829bb3f7bf",
+        "matched": true
+      },
+      {
+        "path": "data/editorial-staging/hugo/multi1500-01/part-02.json",
+        "blob": "679db6be7a63a4b0c5bd8eed4413c724eb3075c2",
+        "rows": 100,
+        "baseAggregateSha256": "f160ba97520efdc65e5e49f8c898bf49c32224130fe772e5151434084b0c2c55",
+        "matched": true
+      },
+      {
+        "path": "data/editorial-staging/hugo/multi1500-01/part-03.json",
+        "blob": "256730f62c9fdefb2e20908e2f56e229afba5077",
+        "rows": 100,
+        "baseAggregateSha256": "c597c2e7cd307cdb1a90e55f5168069789bca936c1cf4074d086f620cfa50946",
+        "matched": true
+      },
+      {
+        "path": "data/editorial-staging/hugo/multi1500-01/part-04.json",
+        "blob": "6f0a6dd7f226688aeccdae30d6e3c945a0d61ea2",
+        "rows": 100,
+        "baseAggregateSha256": "e64d1d0b80f1b7dc5362848b465675be17370d533c1b717d615ceb102c7fca88",
+        "matched": true
+      },
+      {
+        "path": "data/editorial-staging/hugo/multi1500-01/part-05.json",
+        "blob": "5df933ee9d2e16096bd098fa5b4aa9692480aa47",
+        "rows": 100,
+        "baseAggregateSha256": "b4c5021a900052ab9fb1b1b113fe2b08fd54198fb16b8ac32161c1a592e6e599",
+        "matched": true
+      },
+      {
+        "path": "data/editorial-staging/hugo/multi1500-01/part-06.json",
+        "blob": "9318d935df76e0b65687a9cc56d1bf11332d966d",
+        "rows": 100,
+        "baseAggregateSha256": "81f33d0cdafc8f11fbfd596e35c46fddd0e471801ef0414faa4cc39dbc1db160",
+        "matched": true
+      },
+      {
+        "path": "data/editorial-staging/hugo/multi1500-01/part-07.json",
+        "blob": "6110d4720c714f362fe491cbe64e0428e7aca2ad",
+        "rows": 100,
+        "baseAggregateSha256": "2f7219bbc7a9aa6452b33c0bfc41c1fdb5551bcacaf503c8a2dde6d431da7b77",
+        "matched": true
+      },
+      {
+        "path": "data/editorial-staging/hugo/multi1500-01/part-08.json",
+        "blob": "5fbfe4370a6b10e352e0aef376e44a8e520e64d2",
+        "rows": 100,
+        "baseAggregateSha256": "273aa87bd473f238e249be2a11a42abdfc9753fcd5a1b7c49b6090ce3a081caf",
+        "matched": true
+      },
+      {
+        "path": "data/editorial-staging/hugo/multi1500-01/part-09.json",
+        "blob": "c69fcd8df75a2c20e545361fc4ba14ff1287cfb6",
+        "rows": 100,
+        "baseAggregateSha256": "5c6c94622790dbefbabd1f08a8c228c74baf90c1a77efb608e830935b68ebfe9",
+        "matched": true
+      },
+      {
+        "path": "data/editorial-staging/hugo/multi1500-01/part-10.json",
+        "blob": "604320a90d30d8c9be365b75d879e29c43464e71",
+        "rows": 100,
+        "baseAggregateSha256": "6cf8e07abf82fc7b4f725e680291c5c076240c23b6918c36e5feca52ca8080ca",
+        "matched": true
+      },
+      {
+        "path": "data/editorial-staging/hugo/multi1500-01/part-11.json",
+        "blob": "80498d9831abc68c2251d00bd291ccde218803d2",
+        "rows": 100,
+        "baseAggregateSha256": "edd300f6a2d3687597b66722929b14958877b8851d6ab33e15f13dd9b53e8f63",
+        "matched": true
+      },
+      {
+        "path": "data/editorial-staging/hugo/multi1500-01/part-12.json",
+        "blob": "016167df740568f98cf7a62be27cad5f47e952aa",
+        "rows": 100,
+        "baseAggregateSha256": "9fcab82b5b175d612c873eec3fed784c706bac7fbbfcce2984ca7c9e0356ff11",
+        "matched": true
+      },
+      {
+        "path": "data/editorial-staging/hugo/multi1500-01/part-13.json",
+        "blob": "48c342a6f274f934a41e537f05ef584ad9316568",
+        "rows": 100,
+        "baseAggregateSha256": "fbf3e291acfd6efa7f7ffe39378f2a2a800d1272ab29c53142869292f16fa9e0",
+        "matched": true
+      },
+      {
+        "path": "data/editorial-staging/hugo/multi1500-01/part-14.json",
+        "blob": "a1b7fdb597dafdbdae61001c8459d96586527b81",
+        "rows": 100,
+        "baseAggregateSha256": "f25c6d231441dd30bfe9e0496c980e75ba9d4d1896a4392ff716fd99d061e888",
+        "matched": true
+      },
+      {
+        "path": "data/editorial-staging/hugo/multi1500-01/part-15.json",
+        "blob": "6d5e0a7e474486d12f92e73f3c630897b3e26116",
+        "rows": 100,
+        "baseAggregateSha256": "11559c7bd93e3707bfd31e24f2beca20413dc49b89a161e3d4473468e028a466",
+        "matched": true
+      },
+      {
+        "path": "data/editorial-staging/hugo/petit-gervais/S120-reviewed.json",
+        "blob": "84d2e3648e132addd94e768affab1d5fb997126e",
+        "rows": 84,
+        "baseAggregateSha256": "d3a29379b3377f5a95ae75cd6730a448cbee51b70b641750fe4a120bfe5f52be",
+        "matched": true
+      },
+      {
+        "path": "data/visual-staging/reader-05/review.json",
+        "blob": "c5abb29a33fad729cfd06b6752dadbcaa0b74d9d",
+        "rows": 22,
+        "baseAggregateSha256": "1a4bfad08e8733105c4da72064648271be537c82ec8503e9c54a90b948c20f1d",
+        "matched": true
+      }
+    ]
+  },
+  "previousCI": {
+    "windows": 50533749367,
+    "literary": 50533749406,
+    "allFourJobsSucceeded": true
+  },
+  "newCanonicalCredit": 0,
+  "productionReplay": false,
+  "productionPublished": false,
+  "editorialCertification": false,
+  "limitations": [
+    "The text ZIP was actually accessible and independently verified; no further recovery of original ZIP is required in this session.",
+    "Local runtime cannot resolve github.com and does not have the full repository checkout; the 116 recovery revision chain and historical editorial replay have not yet been executed against these bytes.",
+    "Historical Fantine alignment verifies identity and preconditions only, not previously asserted external printed or digital witness variants; those remain provisional pending independent collation."
+  ]
+}

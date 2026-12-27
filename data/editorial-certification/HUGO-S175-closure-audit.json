@@ -1,0 +1,379 @@
+{
+  "schemaVersion": 1,
+  "pass": "HUGO-S175",
+  "baselineCommit": "44e07b7dd0c8ccbce3e560703f6614d1120d43d9",
+  "previousAudit": {
+    "path": "data/editorial-certification/HUGO-S174-closure-audit.json",
+    "blob": "a353dc70f393c2c39b823938246322e256705691"
+  },
+  "packets": [
+    {
+      "path": "data/editorial-staging/hugo/marius-grandfather/S142-book-03-chapter-02.json",
+      "previousBlob": "4e95bf3971ad03afe697580380a09881ab782d36",
+      "blob": "27acfc233a62b1794624840b749309c5a4df89ee",
+      "book": 3,
+      "chapter": 2,
+      "rows": 38,
+      "changedRows": 8,
+      "unique": 38,
+      "blank": 0,
+      "words": 2416,
+      "source": {
+        "edition": "Émile Testard, 1890",
+        "pages": [
+          77,
+          86
+        ],
+        "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_3/02&oldid=7217468",
+        "lines": [
+          121,
+          160
+        ],
+        "alternative": {
+          "edition": "Gustave Simon, 1909",
+          "pages": [
+            327,
+            332
+          ],
+          "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_3/02"
+        }
+      },
+      "observations": [
+        "Both digital witnesses match the family/retirement passage; minor punctuation and capitalization differences. Structural line set preserved. Selected passages revised; independent full-text recheck pending."
+      ],
+      "classification": "structurally-reviewed-coverage-unconfirmed"
+    },
+    {
+      "path": "data/editorial-staging/hugo/marius-grandfather/S142-book-03-chapter-03.json",
+      "previousBlob": "4e706ce56725109b212f9b9eae637fec6a8043a1",
+      "blob": "20568b34ec719b8e9babce644990a075c1f7dd9d",
+      "book": 3,
+      "chapter": 3,
+      "rows": 47,
+      "changedRows": 8,
+      "unique": 47,
+      "blank": 0,
+      "words": 2763,
+      "source": {
+        "edition": "Émile Testard, 1890",
+        "pages": [
+          87,
+          97
+        ],
+        "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_3/03&oldid=7217469",
+        "lines": [
+          122,
+          172
+        ],
+        "alternative": {
+          "edition": "Gustave Simon, 1909",
+          "pages": [
+            333,
+            338
+          ],
+          "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_3/03"
+        }
+      },
+      "observations": [
+        "Testard reads brillant, Simon bruyant in the contrast with morne. Retain the former base reading. Testard joins Mathusalem/Épiménide and sourd/aveugle into one paragraph; Simon divides them."
+      ],
+      "classification": "structurally-reviewed-coverage-unconfirmed"
+    },
+    {
+      "path": "data/editorial-staging/hugo/marius-grandfather/S142-book-03-chapter-06.json",
+      "previousBlob": "9c76b3b1410477a370cc6e679b0e61874c077efb",
+      "blob": "3a270d92fd5f5796857ccfb5f40c11742cb5cb98",
+      "book": 3,
+      "chapter": 6,
+      "rows": 49,
+      "changedRows": 9,
+      "unique": 49,
+      "blank": 0,
+      "words": 2300,
+      "source": {
+        "edition": "Émile Testard, 1890",
+        "pages": [
+          108,
+          117
+        ],
+        "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_3/06&oldid=7217472",
+        "lines": [
+          123,
+          181
+        ],
+        "alternative": {
+          "edition": "Gustave Simon, 1909",
+          "pages": [
+            344,
+            348
+          ],
+          "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_3/06"
+        }
+      },
+      "observations": [
+        "Simon has Marins in a sentence where Testard has Marius. Retain base spelling. Homériques explicitly refers to Homer, restored in Greek. Preserve the author's historical perspective, not an endorsement."
+      ],
+      "classification": "structurally-reviewed-coverage-unconfirmed"
+    },
+    {
+      "path": "data/editorial-staging/hugo/marius-grandfather/S142-book-03-chapter-07.json",
+      "previousBlob": "66d83aed00f681c8806858d1f4158233a7eff88f",
+      "blob": "e3b35bc6a9dac56bb24b4c9febf410addabf6b03",
+      "book": 3,
+      "chapter": 7,
+      "rows": 94,
+      "changedRows": 4,
+      "unique": 94,
+      "blank": 0,
+      "words": 1521,
+      "source": {
+        "edition": "Émile Testard, 1890",
+        "pages": [
+          119,
+          126
+        ],
+        "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_3/07&oldid=7217475",
+        "lines": [
+          122,
+          284
+        ],
+        "alternative": {
+          "edition": "Gustave Simon, 1909",
+          "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_3/07",
+          "oldid": 15039351
+        }
+      },
+      "observations": [
+        "Both witnesses have the same concluding revelation (a tomb); Simon displays Marins and Mari us near the end. Base revision 7217475 confirmed. Full bilingual line-by-line review not completed."
+      ],
+      "classification": "structurally-reviewed-coverage-unconfirmed"
+    },
+    {
+      "path": "data/editorial-staging/hugo/marius-grandfather/S142-book-03-chapter-08.json",
+      "previousBlob": "d220d4f5bc52bc2a5c36315cc132f61411e7f6c8",
+      "blob": "07334f756b266ce9275a556ab0f085f9cf5c1fe4",
+      "book": 3,
+      "chapter": 8,
+      "rows": 58,
+      "changedRows": 4,
+      "unique": 58,
+      "blank": 0,
+      "words": 1764,
+      "source": {
+        "edition": "Émile Testard, 1890",
+        "pages": [
+          127,
+          134
+        ],
+        "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_3/08&oldid=7217476",
+        "lines": [
+          123,
+          208
+        ],
+        "alternative": {
+          "edition": "Gustave Simon, 1909",
+          "pages": [
+            355,
+            360
+          ],
+          "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_3/08",
+          "oldid": 15039352
+        }
+      },
+      "observations": [
+        "Testard page and pinned revision unavailable in this retrieval; Simon 1909 accessible, revision 15039352. Opening and ending match Greek sample; do not upgrade coverage on this evidence alone."
+      ],
+      "classification": "structurally-reviewed-coverage-unconfirmed"
+    },
+    {
+      "path": "data/editorial-staging/hugo/marius-friends-abc/S143-book-04-chapter-01-part-01.json",
+      "previousBlob": "663e4c6b9daea58492ba1b072d5cb01fe2ab31dd",
+      "blob": "766de17814bbb1323da55bc467a1dd7da9f355df",
+      "book": 4,
+      "chapter": 1,
+      "rows": 32,
+      "changedRows": 0,
+      "unique": 32,
+      "blank": 0,
+      "words": 1833,
+      "source": {
+        "edition": "Émile Testard, 1890",
+        "pages": [
+          137,
+          155
+        ],
+        "pagesScope": "whole chapter",
+        "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables/Tome_3/Livre_4/01&oldid=7217563",
+        "lines": [
+          121,
+          155
+        ],
+        "alternative": {
+          "edition": "Gustave Simon, Imprimerie nationale / Ollendorff, 1909",
+          "pages": [
+            361,
+            371
+          ],
+          "url": "https://fr.wikisource.org/w/index.php?title=Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_4/01&oldid=10781679"
+        }
+      },
+      "observations": [
+        {
+          "line": 143,
+          "base": "Baumarchais",
+          "comparison": "Beaumarchais",
+          "classification": "orthographic-variant-or-transcription-error-unresolved",
+          "decision": "same Greek proper name; no silent source rewrite"
+        },
+        {
+          "line": 149,
+          "base": "siècles classiques",
+          "comparison": "siècles dits classiques",
+          "classification": "edition-or-transcription-variant-unresolved",
+          "decision": "retain Testard wording; preserve comparison"
+        },
+        {
+          "lines": [
+            130,
+            131
+          ],
+          "classification": "segmentation-variant",
+          "decision": "keep base paragraph segmentation"
+        }
+      ],
+      "classification": "complete-paired-draft"
+    },
+    {
+      "path": "data/editorial-staging/hugo/marius-friends-abc/S143-book-04-chapter-01-part-02.json",
+      "previousBlob": "4873e2483dc1a7ff7050569bd29878dd58df0308",
+      "blob": "e1a5c5828b7ec61083089eda41f855b3f1ed8712",
+      "book": 4,
+      "chapter": 1,
+      "rows": 54,
+      "changedRows": 0,
+      "unique": 54,
+      "blank": 0,
+      "words": 3006,
+      "source": {
+        "edition": "Émile Testard, 1890",
+        "pages": [
+          137,
+          155
+        ],
+        "pagesScope": "whole chapter",
+        "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables/Tome_3/Livre_4/01",
+        "oldid": 7217563,
+        "lines": [
+          156,
+          216
+        ],
+        "alternative": {
+          "edition": "Gustave Simon, Imprimerie nationale / Ollendorff, 1909",
+          "pages": [
+            361,
+            371
+          ],
+          "url": "https://fr.wikisource.org/wiki/Les_Mis%C3%A9rables_(1908)/Tome_3/Livre_4/01",
+          "oldid": 10781679
+        }
+      },
+      "observations": [
+        {
+          "line": 164,
+          "base": "Grèce",
+          "comparison": "Crète",
+          "classification": "edition-or-transcription-variant-unresolved",
+          "thirdWitness": "https://www.intratext.com/IXT/FRA1623/_P4W.HTM",
+          "thirdReading": "Crète",
+          "decision": "Keep base reading in staged Greek, record alternate Κρήτη; do not silently replace the source until facsimile review."
+        },
+        {
+          "line": 196,
+          "base": "son lit au midi",
+          "comparison": "son lit la tête au midi",
+          "classification": "edition-or-transcription-variant-unresolved",
+          "decision": "Keep base reading; 1909 explicitly mentions head of bed."
+        },
+        {
+          "line": 207,
+          "base": "cette carie de l’intelligence",
+          "comparison": "cette carie sèche de l’intelligence",
+          "classification": "edition-variant-unresolved",
+          "decision": "Keep base reading, record added adjective."
+        },
+        {
+          "line": 208,
+          "classification": "authorial-nonstandard-song-grammar",
+          "decision": "Greek meaning preserved; French J’aimons intentionally nonstandard. Not source corruption."
+        },
+        {
+          "line": 197,
+          "classification": "authorial-wordplay",
+          "decision": "Jolllly and four L retained; French L/ailes sound pun."
+        }
+      ],
+      "classification": "complete-paired-draft"
+    }
+  ],
+  "structurallyReviewedRows": 372,
+  "changedRows": 33,
+  "structurallyReviewedGreekWords": 15603,
+  "netRevisionWords": 16,
+  "newRows": 0,
+  "newGreekWords": 0,
+  "canonicalCredit": 0,
+  "volumes": {
+    "1": {
+      "expected": 70,
+      "full": 0,
+      "partial": 0,
+      "unspecified": 70
+    },
+    "2": {
+      "expected": 76,
+      "full": 0,
+      "partial": 0,
+      "unspecified": 76
+    },
+    "3": {
+      "expected": 76,
+      "full": 71,
+      "partial": 0,
+      "unspecified": 5
+    },
+    "4": {
+      "expected": 76,
+      "full": 61,
+      "partial": 15,
+      "unspecified": 0
+    },
+    "5": {
+      "expected": 67,
+      "full": 53,
+      "partial": 14,
+      "unspecified": 0
+    }
+  },
+  "counts": {
+    "expected": 365,
+    "full": 185,
+    "partial": 29,
+    "unspecified": 151
+  },
+  "pairedClosure": {
+    "book": 4,
+    "chapter": 1,
+    "rows": 86,
+    "sourceBoundary": [
+      155,
+      156
+    ],
+    "end": 216,
+    "reason": "Previously collated complementary packets; reconciled actual packet coverage with registry."
+  },
+  "limitations": [
+    "Structural inspection of all rows plus targeted bilingual edits, not full sentence-level collation. Five Book III chapters remain unclassified.",
+    "Testard III.8 inaccessible on this retrieval; Simon accessible.",
+    "Printed facsimiles and canonical alignment pending."
+  ]
+}

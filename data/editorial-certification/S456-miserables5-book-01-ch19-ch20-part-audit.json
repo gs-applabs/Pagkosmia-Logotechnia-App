@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "pass": "S456",
+  "baselineCommit": "8d24315d42a5190fa0a127ded97240716bed3047",
+  "work": "hugo/miserables-5",
+  "book": 1,
+  "chapters": [
+    19,
+    20
+  ],
+  "scope": "Les Misérables V Book I chapters XIX–XX (part), IDs 00577–00639. 63 rows read against pinned French, 60 changed.",
+  "package": {
+    "id": "S456-miserables5-book-01-ch19-ch20-part",
+    "path": "data/corpus-sync/patches/S456-miserables5-book-01-ch19-ch20-part.json",
+    "blob": "6f9c8ad184bc01afdf37020de75f7f9e777693bd",
+    "rows": 60
+  },
+  "rowsReviewed": 63,
+  "rowsChanged": 60,
+  "unchangedRows": 3,
+  "packageSha256": "f3193d2cf17122271d0fcc4dbd80dc773ff595266f0296a76f94b34fd9410ac6",
+  "greekWordsInReviewedRows": 1157,
+  "sourceWords": 1161,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 251,
+  "replayedRows": 12501,
+  "replayedBooks": 9,
+  "overlap": 14,
+  "overlapDetail": {
+    "S238-miserables-hero-name": 14
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "hugo/miserables-5, ID 00640",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

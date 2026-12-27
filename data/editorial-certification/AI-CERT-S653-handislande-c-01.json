@@ -1,0 +1,1580 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S653-handislande-c-01",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-23",
+  "method": "The existing Greek of each listed row was displayed next to the pinned French of the S182B seed text and collated (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Small defects were corrected in a replayed package before hashing; largely rewritten rows are excluded.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is an AI model of the family that may have produced the earlier translation, so it can share its blind spots",
+    "Rows with a small correction were not displayed again after the correction",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/han-islande.json",
+  "baseCommit": "a7a3636ac6c31b2796a7fc8120c4e5e1c9a2f15e",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 429,
+  "collatedRows": 385,
+  "certifiedRows": 4,
+  "certifiedRanges": [
+    [
+      "han-islande-02884",
+      "han-islande-02884"
+    ],
+    [
+      "han-islande-02903",
+      "han-islande-02903"
+    ],
+    [
+      "han-islande-03100",
+      "han-islande-03100"
+    ],
+    [
+      "han-islande-03152",
+      "han-islande-03152"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "han-islande-02884": "e2590c8422265909f4295c34c92bc652cef75d7a696898252b97ed3b1770ebe1",
+    "han-islande-02903": "eaceaec3ad454b3930c24fac1c2538366d503c22d1d7b721b9475ae23ed9c8d9",
+    "han-islande-03100": "c488cca708ba831062930689ff415dbbe180117f52b009504c8464dd3eff0575",
+    "han-islande-03152": "3dc009b2f18e73542107d31668ab125cdde2db44a8bce174d7ca2e8bc01c5bc9"
+  },
+  "aggregateSha256": "db4f77408558b1ff5a6e9326cd742da68ca990f671f175d35f39b9d594b85369",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [],
+  "openLociNotCertified": [
+    {
+      "id": "han-islande-02795",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02796",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02797",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02798",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02799",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02800",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02801",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02802",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02803",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02804",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02805",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02806",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02807",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02808",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02809",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02810",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02811",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02812",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02813",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02814",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02815",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02816",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02817",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02818",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02819",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02820",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02821",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02822",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02823",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02824",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02825",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02826",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02827",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02828",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02829",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02830",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02831",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02832",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02833",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02834",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02836",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02837",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02838",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02839",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02840",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02841",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02842",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02843",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02844",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02845",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02846",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02847",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02848",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02849",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02850",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02851",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02852",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02853",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02854",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02855",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02856",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02857",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02858",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02859",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02860",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02861",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02862",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02863",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02864",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02865",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02866",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02867",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02868",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02869",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02870",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02871",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02872",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02873",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02874",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02875",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02876",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02877",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02878",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02879",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02880",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02881",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02882",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02883",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02885",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02886",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02887",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02888",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02889",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02890",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02891",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02892",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02893",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02894",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02895",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02896",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02897",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02898",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02899",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02900",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02901",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02902",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02904",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02905",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02906",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02907",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02908",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02909",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02910",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02911",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02912",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02913",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02914",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02915",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02916",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02917",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02918",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02919",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02920",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02921",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02922",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02923",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02924",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02925",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02926",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02927",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02928",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02929",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02930",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02931",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02932",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02933",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02934",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02935",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02936",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02937",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02938",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02939",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02940",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02941",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02943",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02944",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02945",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02946",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02947",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02948",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02949",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02950",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02951",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02952",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02953",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02954",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02955",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02956",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02957",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02958",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02959",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02960",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02961",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02962",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02963",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02964",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02965",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02966",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02967",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02968",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02969",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02970",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02971",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02972",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02973",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02974",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02975",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02976",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02977",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02978",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02979",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02981",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02982",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02983",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02984",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02985",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02986",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02987",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02988",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02989",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02990",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02991",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02992",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02993",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02994",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02995",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02996",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02997",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02998",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-02999",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03000",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03001",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03002",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03003",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03004",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03005",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03006",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03007",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03008",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03009",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03010",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03011",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03012",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03013",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03014",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03015",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03016",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03017",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03019",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03020",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03021",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03022",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03023",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03024",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03025",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03026",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03027",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03028",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03029",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03030",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03031",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03032",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03033",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03034",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03035",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03036",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03037",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03038",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03039",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03040",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03041",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03042",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03043",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03044",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03045",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03046",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03047",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03048",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03049",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03050",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03051",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03052",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03053",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03054",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03055",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03056",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03057",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03058",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03059",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03060",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03061",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03062",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03063",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03064",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03065",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03066",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03067",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03068",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03069",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03070",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03071",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03072",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03073",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03074",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03075",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03076",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03077",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03078",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03079",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03080",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03081",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03082",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03083",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03084",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03085",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03086",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03087",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03088",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03089",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03090",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03091",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03092",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03093",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03094",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03095",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03096",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03097",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03098",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03099",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03101",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03102",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03103",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03104",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03105",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03106",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03107",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03108",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03109",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03110",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03111",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03112",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03113",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03114",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03115",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03116",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03117",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03118",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03119",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03120",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03121",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03122",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03123",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03124",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03125",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03126",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03127",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03128",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03129",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03130",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03131",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03132",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03133",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03134",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03135",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03136",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03137",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03138",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03139",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03140",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03141",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03142",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03143",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03144",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03145",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03146",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03147",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03148",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03149",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03150",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03151",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03153",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03154",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03155",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03156",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03157",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03158",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03159",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03160",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03161",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03162",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03163",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03164",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03165",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03166",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03167",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03168",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03169",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03170",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03171",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03172",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03173",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03174",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03175",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03176",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03177",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03178",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03179",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03180",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03181",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03182",
+      "note": "retranslated, awaiting second pass"
+    },
+    {
+      "id": "han-islande-03183",
+      "note": "retranslated, awaiting second pass"
+    }
+  ]
+}

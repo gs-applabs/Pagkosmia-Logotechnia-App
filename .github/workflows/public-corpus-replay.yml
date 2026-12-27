@@ -1,0 +1,42 @@
+name: Public corpus replay
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/public-corpus-replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [text, full]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay from public Releases only
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=()
+          if [ "${{ matrix.kind }}" = text ]; then args+=(--text-only); fi
+          python -m tools.recover_corpus_local --public "${args[@]}" --output "$RUNNER_TEMP/pgk-public-replay"
+      - name: Report verified output
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/"pgk-public-replay"/"readable"/"manifest.json"
+          j=json.loads(p.read_text(encoding="utf-8"))
+          print(json.dumps({k:j.get(k) for k in ("revision","baseRevision","counts","actualBooksChecked","recoveryReplayed","editorialCertification")},ensure_ascii=False))
+          assert j["recoveryReplayed"] is True
+          PY

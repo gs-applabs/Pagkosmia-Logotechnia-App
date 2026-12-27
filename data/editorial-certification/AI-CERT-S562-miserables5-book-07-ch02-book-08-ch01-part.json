@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S562-miserables5-book-07-ch02-book-08-ch01-part",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-22",
+  "method": "After translation, a separate second pass in which each listed row was re-read in Greek against the pinned French of the S182B seed text (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Defects found were corrected in a replayed package before hashing.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is the same model that produced the translation, so it can share its blind spots",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/miserables-5.json",
+  "baseCommit": "d409451cc50ca43ba4c268f1110b04d24de2f151",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 340,
+  "collatedRows": 13,
+  "certifiedRows": 13,
+  "certifiedRanges": [
+    [
+      "miserables-5-01991",
+      "miserables-5-02000"
+    ],
+    [
+      "miserables-5-02003",
+      "miserables-5-02005"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "miserables-5-01991": "507a36cf18185a61f58cc7acb56ed5234e51616f13725626072e056e27b2f297",
+    "miserables-5-01992": "f77d810676f92b7fa5530a7ecc791b65649e055b53771cc7b82989a01df3378f",
+    "miserables-5-01993": "261118203177df2b935967f86b1a6c3c6730f255e784ca42531b7aea645359f6",
+    "miserables-5-01994": "4d4cb32e776119e964a7edf3c50cf8672048fdb0ea7792cc5e470647cc709d8b",
+    "miserables-5-01995": "7e55d654609b47551b851ae68df2772856b285a742139b3896703c1ea652f91b",
+    "miserables-5-01996": "9d41a0bcafff024984f673f726eae2d54c07803ed756d390e2d655ec4d70efba",
+    "miserables-5-01997": "85c6898f5b949b14da86450c1bd828d755fd06dd5b40e1f4099332217a486aaa",
+    "miserables-5-01998": "bc11d03c93c13f3ab12f146575f1cc5ea7d8cecd3de88255189661a82b420014",
+    "miserables-5-01999": "0bb39aa5fe56f26375edde3bc197f8940219533275c7a657669a4d51424e833a",
+    "miserables-5-02000": "e076bdc3c9581b549dbe4249228725d71159c07dabf4c481c4fa2df438f66b4f",
+    "miserables-5-02003": "08ba5a6a87258b4191ccef625ccf27e55a86b43215a648684f90dc4b83057bbd",
+    "miserables-5-02004": "1f8e0c2a5c9f4aeca44da47e24415de31cd4ae870244e8a63592abb69ad93abc",
+    "miserables-5-02005": "6865fc0ca3c3b27bca058f1c38625fec059299ae0ed92e4b56c505eaab5b14b1"
+  },
+  "aggregateSha256": "756118e6e4ab72eb0dc8bc89cae3536549a299e10d0e781b94b52f20b6c9195c",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [
+    {
+      "id": "miserables-5-01997",
+      "note": "«ήταν το μερίδιο της φωτιάς, έπρεπε να το θυσιάσει» -> «ήταν το κομμάτι που θυσιάζεις για να σωθεί το υπόλοιπο, έπρεπε να το θυσιάσει»",
+      "package": "S563-miserables5-book-07-collation-corrections-8"
+    }
+  ],
+  "openLociNotCertified": []
+}

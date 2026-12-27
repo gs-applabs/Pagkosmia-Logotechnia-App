@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "pass": "S235",
+  "baselineCommit": "f01663691cb8c1106cac934a2e420e5f77991f11",
+  "work": "hugo/miserables-3",
+  "book": 1,
+  "chapters": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "scope": "Marius (Les Misérables III) Book I chapters I–XIII, IDs 00003–00106 excluding chapter headings. 92 rows read against pinned French, 90 changed.",
+  "package": {
+    "id": "S235-marius-book-01-chapters-01-13",
+    "path": "data/corpus-sync/patches/S235-marius-book-01-chapters-01-13.json",
+    "blob": "5592607a399b13e93369b86991ddd7370b7b0aa2",
+    "rows": 90
+  },
+  "rowsReviewed": 92,
+  "rowsChanged": 90,
+  "unchangedRows": 2,
+  "packageSha256": "f303faab1e7aa21f5b20e159ad599278901f5c6674666b867500b8d1453fa5f6",
+  "greekWordsInReviewedRows": 7127,
+  "sourceWords": 7360,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 53,
+  "replayedRows": 5708,
+  "replayedBooks": 9,
+  "overlap": 0,
+  "overlapDetail": {},
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Marius Book II chapter I, ID 00109",
+  "unresolvedLoci": [
+    {
+      "id": "miserables-3-00016",
+      "note": "titi (Parisian theatre slang) kept as «τιτί»."
+    },
+    {
+      "id": "miserables-3-00019",
+      "note": "Matanturlurette and «Chienlit» refrains rendered approximately."
+    },
+    {
+      "id": "miserables-3-00048",
+      "note": "Pronunciation joke (j’ai-t-y, cintième) adapted, not equivalent."
+    },
+    {
+      "id": "miserables-3-00055",
+      "note": "Gamin warning cry in 1830 argot adapted freely."
+    },
+    {
+      "id": "miserables-3-00070",
+      "note": "Dense classical and Parisian allusions (majo, hammal, proper names, quis properantem) need specialist check; transliterations of minor Plautine names unverified."
+    },
+    {
+      "id": "miserables-3-00078",
+      "note": "Proper names list (Mazet, Bouginier, Crédeville, Archi/Gozzi) transliterated without historical verification."
+    },
+    {
+      "id": "miserables-3-00096",
+      "note": "Valjean kept as «Γιάννης Αγιάννης» (Fantine convention); Cosette passes use «Βαλζάν»: owner decision needed."
+    }
+  ],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

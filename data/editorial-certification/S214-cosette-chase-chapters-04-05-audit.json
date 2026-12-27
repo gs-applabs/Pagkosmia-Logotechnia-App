@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "pass": "S214",
+  "baselineCommit": "faed962ad42e075c644e39b30dc089943493c49c",
+  "work": "hugo/miserables-2.json",
+  "book": 5,
+  "chapters": [
+    4,
+    5
+  ],
+  "scope": "Stored prose IDs 01240–01291 excluding chapter heading 01254; all 51 paragraphs reviewed directly against SHA-verified S182B seed. Headings unchanged.",
+  "package": {
+    "id": "S214-cosette-chase-chapters-04-05",
+    "path": "data/corpus-sync/patches/S214-cosette-chase-chapters-04-05.json",
+    "blob": "cb136d3926702bc251cb82e02c8056ea20c39f5a",
+    "rows": 51
+  },
+  "rowsReviewed": 51,
+  "rowsChanged": 51,
+  "packageSha256": "47fc1197abff6f8d1981b6bc605771cb538a1c95148626e36bcacf8baa59ee3e",
+  "chapterStats": [
+    {
+      "chapter": 4,
+      "rows": 14,
+      "changed": 14,
+      "sourceWords": 904,
+      "greekWords": 860
+    },
+    {
+      "chapter": 5,
+      "rows": 37,
+      "changed": 37,
+      "sourceWords": 1294,
+      "greekWords": 1264
+    }
+  ],
+  "greekWordsInReviewedRows": 2124,
+  "sourceWords": 2198,
+  "localExactHashChecks": 153,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "externalWitnessCollation": false,
+  "fullArchiveReplayInCurrentSession": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "next": "Cosette Book V chapter VI, prose beginning 01293",
+  "unchangedRows": 0,
+  "previousRegistryPackagesChecked": 31,
+  "overlap": 0,
+  "libraryPackageId": "libfile_a0217a7486fc8191844bbf202976d42c",
+  "editorialCertification": false,
+  "qualification": "Stored prose review only; historical toponyms, architecture, street lighting and specialist vocabulary require independent collation."
+}

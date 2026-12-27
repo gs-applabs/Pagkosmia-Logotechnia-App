@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "pass": "S308",
+  "baselineCommit": "a23c2d85c92b113af616544de71df1d465d9825a",
+  "work": "hugo/miserables-4",
+  "book": 5,
+  "chapters": [
+    2,
+    3
+  ],
+  "scope": "Les Misérables IV Book V chapters II–III (part), IDs 00857–00902. 46 rows read against pinned French, 44 changed.",
+  "package": {
+    "id": "S308-miserables4-book-05-ch02-to-ch03",
+    "path": "data/corpus-sync/patches/S308-miserables4-book-05-ch02-to-ch03.json",
+    "blob": "c64420fcef496465fcd0ee651d7094a654cf2fa3",
+    "rows": 44
+  },
+  "rowsReviewed": 46,
+  "rowsChanged": 44,
+  "unchangedRows": 2,
+  "packageSha256": "d4a2165d809ed455a6965cb21c47cf6abe4dd7d88680af954cd3fb792714e53b",
+  "greekWordsInReviewedRows": 1314,
+  "sourceWords": 1386,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 124,
+  "replayedRows": 9379,
+  "replayedBooks": 9,
+  "overlap": 5,
+  "overlapDetail": {
+    "S238-miserables-hero-name": 5
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "hugo/miserables-4, ID 00903",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

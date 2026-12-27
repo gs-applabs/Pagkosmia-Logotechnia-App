@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S326-miserables4-book-06-ch03-part",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-22",
+  "method": "After translation, a separate second pass in which each listed row was re-read in Greek against the pinned French of the S182B seed text (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Defects found were corrected in a replayed package before hashing.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is the same model that produced the translation, so it can share its blind spots",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/miserables-4.json",
+  "baseCommit": "35445be9adda8f24c2f367a3772890d23e2ad74d",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 140,
+  "collatedRows": 13,
+  "certifiedRows": 13,
+  "certifiedRanges": [
+    [
+      "miserables-4-01387",
+      "miserables-4-01399"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "miserables-4-01387": "fbd8cbd2a90275669bc286e61ae805abf290ddee561b540da8c03714e4d56484",
+    "miserables-4-01388": "9ad89ee2f00167ac3bc673bfe6b26ec8a69e86c77240e3045db89f1175e127ca",
+    "miserables-4-01389": "21d76415f09dc5b0f1182d42e675ef6968f693f00f3b2d02af352f048de52ec8",
+    "miserables-4-01390": "3169ae96bcb44260c383091b9d5b91aa95dbf2d0d3b9309c45a11932f0ec2cf8",
+    "miserables-4-01391": "893667fc83de490fec0d2a85142dd2754c11254f583da84fc30cfa962e4d9112",
+    "miserables-4-01392": "c522bfbf53c55879c9ae8ff21fe47332749a98c3759950d4405f482704bb79d3",
+    "miserables-4-01393": "d987372c03f138557d920930bf13fbf7edf6c92938331690073b8acb6022d761",
+    "miserables-4-01394": "17d6d744d539539589b07abb4dbf6da0a66772c64105d483898a11240672a1fe",
+    "miserables-4-01395": "b875dfa544d99cb5ff6cc520bd847b85d39d38d89242ce845940180411fd5f49",
+    "miserables-4-01396": "4e38fe51f8a818cb8eca8b7dacb6d9b41b89c6c68bba3fc19d3f6de43a91ab00",
+    "miserables-4-01397": "333e2b86cb62e21aa770fcba027845d81133bca097ca03360d94ab5d6ce4b75b",
+    "miserables-4-01398": "f9fc6c55ef35630c4a8bf6d8f3a47a1cf7111294afefbdf3be6bd30a9532ee03",
+    "miserables-4-01399": "e8f85494f6405b8d5e2c79f269c1849512b3b76d4d0a315d4b2b3f7e3e214b9d"
+  },
+  "aggregateSha256": "0503252850f2d383b3285feb88fd26891c0bbac2fbb64e4387420b999c94829b",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [],
+  "openLociNotCertified": [
+    {
+      "id": "miserables-4-01400",
+      "note": "Withdrawn: the second pass did not re-read this row in Greek against the French, so the original record was wrong to list it."
+    },
+    {
+      "id": "miserables-4-01401",
+      "note": "Withdrawn: the second pass did not re-read this row in Greek against the French, so the original record was wrong to list it."
+    },
+    {
+      "id": "miserables-4-01402",
+      "note": "Withdrawn: the second pass did not re-read this row in Greek against the French, so the original record was wrong to list it."
+    },
+    {
+      "id": "miserables-4-01403",
+      "note": "Withdrawn: the second pass did not re-read this row in Greek against the French, so the original record was wrong to list it."
+    },
+    {
+      "id": "miserables-4-01404",
+      "note": "Withdrawn: the second pass did not re-read this row in Greek against the French, so the original record was wrong to list it."
+    },
+    {
+      "id": "miserables-4-01405",
+      "note": "Withdrawn: the second pass did not re-read this row in Greek against the French, so the original record was wrong to list it."
+    },
+    {
+      "id": "miserables-4-01406",
+      "note": "Withdrawn: the second pass did not re-read this row in Greek against the French, so the original record was wrong to list it."
+    },
+    {
+      "id": "miserables-4-01407",
+      "note": "Withdrawn: the second pass did not re-read this row in Greek against the French, so the original record was wrong to list it."
+    },
+    {
+      "id": "miserables-4-01408",
+      "note": "Withdrawn: the second pass did not re-read this row in Greek against the French, so the original record was wrong to list it."
+    },
+    {
+      "id": "miserables-4-01409",
+      "note": "Withdrawn: the second pass did not re-read this row in Greek against the French, so the original record was wrong to list it."
+    },
+    {
+      "id": "miserables-4-01410",
+      "note": "Withdrawn: the second pass did not re-read this row in Greek against the French, so the original record was wrong to list it."
+    },
+    {
+      "id": "miserables-4-01411",
+      "note": "Withdrawn: the second pass did not re-read this row in Greek against the French, so the original record was wrong to list it."
+    },
+    {
+      "id": "miserables-4-01412",
+      "note": "Withdrawn: the second pass did not re-read this row in Greek against the French, so the original record was wrong to list it."
+    },
+    {
+      "id": "miserables-4-01413",
+      "note": "Withdrawn: the second pass did not re-read this row in Greek against the French, so the original record was wrong to list it."
+    },
+    {
+      "id": "miserables-4-01414",
+      "note": "Withdrawn: the second pass did not re-read this row in Greek against the French, so the original record was wrong to list it."
+    },
+    {
+      "id": "miserables-4-01415",
+      "note": "Withdrawn: the second pass did not re-read this row in Greek against the French, so the original record was wrong to list it."
+    },
+    {
+      "id": "miserables-4-01416",
+      "note": "Withdrawn: the second pass did not re-read this row in Greek against the French, so the original record was wrong to list it."
+    },
+    {
+      "id": "miserables-4-01417",
+      "note": "Withdrawn: the second pass did not re-read this row in Greek against the French, so the original record was wrong to list it."
+    },
+    {
+      "id": "miserables-4-01418",
+      "note": "Withdrawn: the second pass did not re-read this row in Greek against the French, so the original record was wrong to list it."
+    },
+    {
+      "id": "miserables-4-01419",
+      "note": "Withdrawn: the second pass did not re-read this row in Greek against the French, so the original record was wrong to list it."
+    }
+  ]
+}

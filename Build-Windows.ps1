@@ -213,7 +213,7 @@ try {
 
     $exports = Join-Path $stage 'export-smoke'; $logs = Join-Path $dist 'qa-logs'
     New-Item -ItemType Directory -Path $exports, $logs -Force | Out-Null
-    foreach ($receipt in 'installed-payload.json','uninstall-payload.json','software-bom.cdx.json','distribution-evidence.json') { Remove-Item -LiteralPath (Join-Path $logs $receipt) -Force -ErrorAction SilentlyContinue }
+    foreach ($receipt in 'installed-payload.json','repair-payload.json','uninstall-payload.json','software-bom.cdx.json','distribution-evidence.json') { Remove-Item -LiteralPath (Join-Path $logs $receipt) -Force -ErrorAction SilentlyContinue }
     foreach ($gate in '--verify-corpus', '--verify-state', '--smoke-ui', '--smoke-reader', '--smoke-print', '--smoke-toc', '--smoke-a5', '--smoke-book-layout', '--smoke-intro', '--verify-reader') {
         Run-Gate $app $gate @($gate)
     }
@@ -256,6 +256,8 @@ try {
         CheckExit 'QA setup compilation failed'
         $qaSetup = Join-Path $qaFolder 'PGK-CI-Setup.exe'
     }
+    $repairKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\PGK.WPF.InstallQA_is1'
+    if (Test-Path -LiteralPath $repairKey) { throw 'Existing QA registration: refuse to modify unrelated installation' }
     $qaSetupHash = (Get-FileHash -LiteralPath $qaSetup -Algorithm SHA256).Hash
     if ($Fixture -and $env:GITHUB_ACTIONS -eq 'true') {
         & (Join-Path $root 'tools\capture_installer_wizard.ps1') -Setup $qaSetup -Stage $stage -Output (Join-Path $logs 'wizard-native')
@@ -264,6 +266,33 @@ try {
     Run-Gate $qaSetup 'silent install' @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', ('/DIR="' + $target + '"'))
     try {
         Verify-InstalledPayload $publish $target (Join-Path $logs 'installed-payload.json')
+        # Confirm the registered location before intentionally damaging disposable files.
+        $registered = Get-ItemProperty -LiteralPath $repairKey
+        if ($registered.InstallLocation.TrimEnd('\') -ne $target.TrimEnd('\')) { throw 'QA registration points outside isolated installation' }
+        # Damage only the isolated temporary QA installation, never a production library.
+        $repairExe=Join-Path $target 'PGK.Desktop.Wpf.exe'
+        $repairDll=Join-Path $target 'Opsis.UI.Wpf.dll'
+        $marker=Join-Path $target 'unmanaged-repair-fixture.txt'
+        [IO.File]::WriteAllText($marker,'synthetic unmanaged fixture')
+        $markerHash=(Get-FileHash -LiteralPath $marker -Algorithm SHA256).Hash
+        [IO.File]::AppendAllText($repairExe,'R41 disposable corruption')
+        Remove-Item -LiteralPath $repairDll
+        if ((Get-FileHash -LiteralPath $repairExe).Hash -eq (Get-FileHash -LiteralPath $app).Hash -or (Test-Path $repairDll)) { throw 'Repair damage fixture failed' }
+        foreach ($phase in @('repair','repair-repeat')) {
+            Run-Gate $qaSetup $phase @('/REPAIR','/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART')
+            foreach ($owned in (Get-ChildItem -LiteralPath $publish -Recurse -File)) {
+                $relative=$owned.FullName.Substring($publish.Length).TrimStart('\')
+                $installed=Join-Path $target $relative
+                if (!(Test-Path -LiteralPath $installed -PathType Leaf) -or (Get-FileHash -LiteralPath $installed -Algorithm SHA256).Hash -ne (Get-FileHash -LiteralPath $owned.FullName -Algorithm SHA256).Hash) { throw "$phase payload mismatch: $relative" }
+            }
+            if ((Get-FileHash -LiteralPath $marker).Hash -ne $markerHash) { throw "$phase changed unmanaged fixture" }
+            $registered=Get-ItemProperty -LiteralPath $repairKey
+            if ($registered.InstallLocation.TrimEnd('\') -ne $target.TrimEnd('\')) { throw "$phase changed registered location" }
+        }
+        Write-Host 'PASS same-version repair and repeat: exact published payload and unmanaged fixture'
+        # Remove only our synthetic marker after both preservation checks, so the existing uninstall-empty gate remains exact.
+        Remove-Item -LiteralPath $marker -ErrorAction Stop
+        Verify-InstalledPayload $publish $target (Join-Path $logs 'repair-payload.json')
         if (!$Fixture) {
             Invoke-Py 'tools\verify_application_corpus.py' (Join-Path $target 'Corpus')
             if ($TriangleEditorial) { Invoke-Py 'tools\integrate_triangle_editorial.py' (Join-Path $target 'Corpus') --verify-only }

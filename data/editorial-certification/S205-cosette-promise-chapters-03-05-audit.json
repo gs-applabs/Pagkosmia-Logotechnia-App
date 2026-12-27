@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "pass": "S205",
+  "baselineCommit": "0dc42a710a1b038d48cebb65f36f124cbfc9db08",
+  "work": "hugo/miserables-2.json",
+  "book": 3,
+  "chapters": [
+    3,
+    4,
+    5
+  ],
+  "scope": "Stored prose 00430–00472, 00474–00479, 00481–00510; direct bilingual retranslation from SHA-verified immutable S182B seed. Existing headings, art plate and metadata untouched.",
+  "package": {
+    "id": "S205-cosette-promise-chapters-03-05",
+    "path": "data/corpus-sync/patches/S205-cosette-promise-chapters-03-05.json",
+    "blob": "d867eea0d8010155af6b2fcffe00cf5acff2ad72",
+    "rows": 78
+  },
+  "packageSha256": "a870db2638a732f4b559b7ccfb6a80443d91f08d3768446b39a3598ecd047ead",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "rowsReviewed": 79,
+  "rowsChanged": 78,
+  "unchangedRows": 1,
+  "sourceWords": 3347,
+  "greekWordsInReviewedRows": 3112,
+  "chapterStats": [
+    {
+      "chapter": 3,
+      "rows": 43,
+      "changed": 42,
+      "sourceWords": 824,
+      "greekWords": 760
+    },
+    {
+      "chapter": 4,
+      "rows": 6,
+      "changed": 6,
+      "sourceWords": 514,
+      "greekWords": 483
+    },
+    {
+      "chapter": 5,
+      "rows": 30,
+      "changed": 30,
+      "sourceWords": 2009,
+      "greekWords": 1869
+    }
+  ],
+  "localExactHashChecks": 234,
+  "localPackageReplay": "78 edits applied to a fresh in-memory copy; all 2515 block metadata/source fields and all out-of-scope blocks preserved; all changed strings match.",
+  "previousRegistryPackagesChecked": 22,
+  "priorHeadingIdsExcluded": [
+    473,
+    480
+  ],
+  "overlap": 0,
+  "libraryPackageId": "libfile_e21a8d26247c8191bef553b1cab09554",
+  "externalWitnessCollation": false,
+  "fullArchiveReplayInCurrentSession": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "next": "Cosette Book III chapter VI, prose beginning 00512; Fantine Books I–II still require separate review.",
+  "qualification": "Chapters III–V reviewed against stored French source; final terminology, name consistency and independent witness collation pending."
+}

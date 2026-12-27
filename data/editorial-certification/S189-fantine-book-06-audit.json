@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "pass": "S189",
+  "baselineCommit": "e2dc2ef87a0cf50089466d341cc453ef315831ee",
+  "work": "hugo/miserables-1.json",
+  "book": 6,
+  "scope": "All 148 non-heading numbered rows of stored Book VI, chapters I–II. Historical Greek proposals read against stored French; selected refinements; chapter headings remain S184.",
+  "package": {
+    "id": "S189-fantine-book-06-prose",
+    "path": "data/corpus-sync/patches/S189-fantine-book-06-prose.json",
+    "blob": "0ffb8b692be3cfe23254f5a5fe83aeeed512d577",
+    "rows": 136
+  },
+  "packageSha256": "f9d4649fe0d98acc6437f363cd5b58ab98cab44683c1b84a0850bfe4f3b07fa0",
+  "chapterStats": [
+    {
+      "chapter": 1,
+      "rows": 50,
+      "sourceWords": 1203,
+      "historicalBaseGreekWords": 1022,
+      "afterGreekWords": 1169,
+      "changed": 46,
+      "refinedHistorical": 9,
+      "verifiedBaseRangeSha256": "6aec01bde2386d2624865046df9f380b48884167d5daa35a4b9a5e047060cb1a"
+    },
+    {
+      "chapter": 2,
+      "rows": 98,
+      "sourceWords": 3152,
+      "historicalBaseGreekWords": 2631,
+      "afterGreekWords": 2937,
+      "changed": 90,
+      "refinedHistorical": 18,
+      "verifiedBaseRangeSha256": "c37fb996127adb2ebd482847c243bbc6586a295c44bd22e9bb9d57f88bfb7b01"
+    }
+  ],
+  "rowsReviewed": 148,
+  "rowsChanged": 136,
+  "unchangedRows": 12,
+  "sourceWords": 4355,
+  "greekWordsInReviewedRows": 4106,
+  "historicProposalsRefined": 27,
+  "netGreekWordsComparedToHistoricalBase": 453,
+  "newMissingTranslationRows": 0,
+  "sourceHashesRecomputed": true,
+  "previousGreekHashesMatchedLocal": true,
+  "localPreconditionMethod": "Python range hashes from actual local S184 ZIP matched connector recomputation; exact S182 typography override at row 01813. Two range digests matched. Disjoint from S185–S188.",
+  "sourcePackets": [
+    {
+      "path": "data/editorial-staging/hugo/multi1500-01/part-08.json",
+      "blob": "5fbfe4370a6b10e352e0aef376e44a8e520e64d2"
+    },
+    {
+      "path": "data/editorial-staging/hugo/multi1500-01/part-09.json",
+      "blob": "c69fcd8df75a2c20e545361fc4ba14ff1287cfb6"
+    }
+  ],
+  "namePolicy": "Retain established Greek name Γιάννης Αγιάννης, with French form once to explain the explicit Jean–Chan–Champmathieu wordplay; preserve Jean/Chan transliteration within the pun. Provisional editorial choice.",
+  "externalWitnessCollation": false,
+  "fullArchiveReplayInCurrentSession": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false
+}

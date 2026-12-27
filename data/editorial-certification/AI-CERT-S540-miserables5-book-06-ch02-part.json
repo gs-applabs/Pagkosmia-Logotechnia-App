@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S540-miserables5-book-06-ch02-part",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-22",
+  "method": "After translation, a separate second pass in which each listed row was re-read in Greek against the pinned French of the S182B seed text (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Defects found were corrected in a replayed package before hashing.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is the same model that produced the translation, so it can share its blind spots",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/miserables-5.json",
+  "baseCommit": "80027f198fc0f0292fba313f04132157d71d7df3",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 320,
+  "collatedRows": 21,
+  "certifiedRows": 21,
+  "certifiedRanges": [
+    [
+      "miserables-5-01681",
+      "miserables-5-01701"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "miserables-5-01681": "d5a52b69c40cd34e62859bd1553e507a9fccbf2472d62b144a4e4884a10f4b37",
+    "miserables-5-01682": "9a78c21a3b7c08ac6180e55bafa2d8454dd4e4805e8910c7f480de870c821b5f",
+    "miserables-5-01683": "144fd13637fc4a21f4e0668b13a2cf6599386e28fea95ce904799f83579a0e08",
+    "miserables-5-01684": "331abd00772b3ea5267d8fb1ad462240e9a26d449b6fb7809eb6dfad7ff7938d",
+    "miserables-5-01685": "487888bb4db2d8ed73d60204dfdb1249ffcee274c802213d619976a39f433080",
+    "miserables-5-01686": "c3bac0f94a4d91511172f69919f9ce01a4ea143b94b8202c2b201d7113c833e9",
+    "miserables-5-01687": "1b85baed85e0051a127f90fe64b7ec5547d5c343770072aecac952c9bd123c99",
+    "miserables-5-01688": "c8c331a76a04cfeec280efee5a7fde11894f35782d19834cfa34217594217b01",
+    "miserables-5-01689": "89ad056604fa71e6156751432d26bf2fc342985f2b0055f8fe1344031fa1133d",
+    "miserables-5-01690": "20d078a12e27879ab238ed4777c3eb37300fc5344400f243192244467266344c",
+    "miserables-5-01691": "26fbf66182a7ca8c361ee88e9fd930a1104ef98fb300ed3c75e5893ab2bfa5cb",
+    "miserables-5-01692": "fef36f6d0ecb9bf2109b3180580994c92fdc333a04db156368b3d484fdcb9480",
+    "miserables-5-01693": "9c6b678a787216143ea5314090d87d87aafa6df406a0592edcba3dcf2b43899b",
+    "miserables-5-01694": "5f2d11b2eba3cd94008b9c4407cafe24be4530ed6f9c1757422a8575d9984ad7",
+    "miserables-5-01695": "7d5cdd6c082880d775083e69634f7704ae54ece25cf92ed97689b1712245acc8",
+    "miserables-5-01696": "4acbfa1c53b6fd8eefc5819b93235112ae6826099581d9667f9862ba82dfe4c6",
+    "miserables-5-01697": "950a7a65624023533a7e3f813e0f63d7bbf571f1c17fef5f698da476005f47f6",
+    "miserables-5-01698": "2b87a472c06b7e09e379e4b8e4c2ee5b1c324b33630f457c50d836d348582fe4",
+    "miserables-5-01699": "07a88318513128862cc12d78faf35a3efcb205b19eec7d6d859136cb93179af1",
+    "miserables-5-01700": "ed80272cf112dcb8617f739e25b7503fce50817217535efd027043a0523d227c",
+    "miserables-5-01701": "19916f0153ce62c7f37acc75ee48198a0d79c9aebf236dbb9d9a1afea029546b"
+  },
+  "aggregateSha256": "db60ae53c4bf91602f902e80d445cef76bf8267d8a0f20cdd4c933f199536682",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [
+    {
+      "id": "miserables-5-01687",
+      "note": "«χτυπούσε τις πλάκες με το ραβδί του» -> «χτυπούσε τις πλάκες με την αλαβάρδα του»",
+      "package": "S541-miserables5-book-06-collation-corrections-3"
+    },
+    {
+      "id": "miserables-5-01694",
+      "note": "«Ποιος θα πρωτοαποκαλέσει την Κοζέτ κυρία βαρόνη.» -> «Συναγωνίζονταν ποιος θα την αποκαλέσει κυρία βαρόνη.»",
+      "package": "S541-miserables5-book-06-collation-corrections-3"
+    }
+  ],
+  "openLociNotCertified": []
+}

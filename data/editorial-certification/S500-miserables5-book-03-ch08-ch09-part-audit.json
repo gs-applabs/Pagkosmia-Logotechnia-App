@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "pass": "S500",
+  "baselineCommit": "2df0f94428043d71a56f40850802872d587d6092",
+  "work": "hugo/miserables-5",
+  "book": 3,
+  "chapters": [
+    8,
+    9
+  ],
+  "scope": "Les Misérables V Book III chapters VIII–IX (part), IDs 01068–01103. 36 rows read against pinned French, 32 changed.",
+  "package": {
+    "id": "S500-miserables5-book-03-ch08-ch09-part",
+    "path": "data/corpus-sync/patches/S500-miserables5-book-03-ch08-ch09-part.json",
+    "blob": "17e5f86f141ad30456c5d8a583e8c2a4a4f057da",
+    "rows": 32
+  },
+  "rowsReviewed": 36,
+  "rowsChanged": 32,
+  "unchangedRows": 4,
+  "packageSha256": "8ea20fe0a38e86a080ec14bb3470fd68c36c713ef637bdad3855a509cbc15d06",
+  "greekWordsInReviewedRows": 1236,
+  "sourceWords": 1244,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 283,
+  "replayedRows": 12947,
+  "replayedBooks": 9,
+  "overlap": 15,
+  "overlapDetail": {
+    "S238-miserables-hero-name": 15
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "hugo/miserables-5, ID 01104",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

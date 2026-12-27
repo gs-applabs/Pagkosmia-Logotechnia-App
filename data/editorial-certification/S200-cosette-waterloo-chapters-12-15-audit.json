@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "pass": "S200",
+  "baselineCommit": "4b6439b36bbfd01768dd756cd050b23f7044cd16",
+  "work": "hugo/miserables-2.json",
+  "book": 1,
+  "chapters": [
+    12,
+    13,
+    14,
+    15
+  ],
+  "scope": "Stored prose 00186–00213 excluding headings; direct bilingual retranslation from SHA-verified immutable S182B seed.",
+  "package": {
+    "id": "S200-cosette-waterloo-chapters-12-15",
+    "path": "data/corpus-sync/patches/S200-cosette-waterloo-chapters-12-15.json",
+    "blob": "11b292dab4433c9e84f86f89a10413587d210e89",
+    "rows": 25
+  },
+  "packageSha256": "cb47dede7c3c7799e75875c2991094a50f869b9a71efe175102103ed75873288",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "rowsReviewed": 25,
+  "rowsChanged": 25,
+  "sourceWords": 2597,
+  "greekWordsInReviewedRows": 2646,
+  "chapterStats": [
+    {
+      "chapter": 12,
+      "rows": 5,
+      "sourceWords": 552,
+      "greekWords": 552
+    },
+    {
+      "chapter": 13,
+      "rows": 5,
+      "sourceWords": 862,
+      "greekWords": 866
+    },
+    {
+      "chapter": 14,
+      "rows": 3,
+      "sourceWords": 396,
+      "greekWords": 401
+    },
+    {
+      "chapter": 15,
+      "rows": 12,
+      "sourceWords": 787,
+      "greekWords": 827
+    }
+  ],
+  "localExactHashChecks": 75,
+  "localPackageReplay": "25 edits applied to actual seed in memory; all 2515 block metadata/source and out-of-scope Greek fields preserved.",
+  "priorUniqueIds": 2338,
+  "overlap": 0,
+  "storedBookProseRows": 292,
+  "remainingStoredBookProseRows": 95,
+  "libraryPackageId": "libfile_da5af304c9f88191b669ffa738cbed77",
+  "externalWitnessCollation": false,
+  "fullArchiveReplayInCurrentSession": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "next": "Cosette Waterloo XVI–XIX, starting 00215."
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "pass": "S650",
+  "baselineCommit": "7c8a18a83e00ee197709aea330585cc1a59cbbe4",
+  "work": "hugo/quatrevingt",
+  "scope": "Collation corrections for hugo/quatrevingt rows 1809-2868. 26 rows read against pinned French, 26 changed.",
+  "package": {
+    "id": "S650-secondpass-qv-01",
+    "path": "data/corpus-sync/patches/S650-secondpass-qv-01.json",
+    "blob": "ae49d233ae72e5c883e5b72d3ecc9071abc4e13d",
+    "rows": 26
+  },
+  "rowsReviewed": 26,
+  "rowsChanged": 26,
+  "unchangedRows": 0,
+  "packageSha256": "2279f76c583bf13fcfdbdf8157c113e017289ccf83235a5fc25916c3d18adfcb",
+  "greekWordsInReviewedRows": 4123,
+  "sourceWords": 4226,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 426,
+  "replayedRows": 24747,
+  "replayedBooks": 10,
+  "overlap": 26,
+  "overlapDetail": {
+    "S630-quatrevingt-b-01": 13,
+    "S631-quatrevingt-b-02": 12,
+    "S632-quatrevingt-b-03": 1
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Quatrevingt-treize from row 2869",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

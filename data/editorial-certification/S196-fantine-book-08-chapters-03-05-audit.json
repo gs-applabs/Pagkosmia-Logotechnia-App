@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "pass": "S196",
+  "baselineCommit": "ee3fbd730d3c973119f5af4382f5747f941ef683",
+  "work": "hugo/miserables-1.json",
+  "book": 8,
+  "chapters": [
+    3,
+    4,
+    5
+  ],
+  "scope": "Canonical prose 02782–02803, 02805–02864, 02866–02937. Direct bilingual retranslation and wording review of all stored remaining paragraphs using immutable locally materialized S182B seed. Chapter headings excluded.",
+  "package": {
+    "id": "S196-fantine-book-08-chapters-03-05",
+    "path": "data/corpus-sync/patches/S196-fantine-book-08-chapters-03-05.json",
+    "blob": "bdbbc0d4402ec1f8092d34745480b2def13966e0",
+    "rows": 143
+  },
+  "packageSha256": "55793827f6d0b5b26c0c6ebb07f479660f0e9a66f53a98e282eade4f70d33e1e",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "rowsReviewed": 154,
+  "rowsChanged": 143,
+  "unchangedRows": 11,
+  "sourceWords": 4616,
+  "greekWordsInReviewedRows": 4437,
+  "chapterStats": [
+    {
+      "chapter": 3,
+      "rows": 22,
+      "changed": 22,
+      "sourceWords": 1223,
+      "greekWords": 1234
+    },
+    {
+      "chapter": 4,
+      "rows": 60,
+      "changed": 55,
+      "sourceWords": 1405,
+      "greekWords": 1327
+    },
+    {
+      "chapter": 5,
+      "rows": 72,
+      "changed": 66,
+      "sourceWords": 1988,
+      "greekWords": 1876
+    }
+  ],
+  "localExactHashChecks": 429,
+  "localPackageReplay": "143 edited rows applied in memory to actual seed; all 154 resulting Greek strings exactly matched reviewed text",
+  "previousRegistryPackagesChecked": 13,
+  "priorUniqueIds": 2026,
+  "priorDuplicateIds": 0,
+  "overlap": 0,
+  "priorHeadingIdsExcluded": [
+    "miserables-1-02804",
+    "miserables-1-02865"
+  ],
+  "libraryPackageId": "libfile_265b6eb5e8548191b4a754b82417d0c4",
+  "externalWitnessCollation": false,
+  "fullArchiveReplayInCurrentSession": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "next": "Cosette (hugo/miserables-2.json), Book I Waterloo; reconcile prior staging and review actual stored prose. Fantine Books I–II still require separate canonical prose review."
+}

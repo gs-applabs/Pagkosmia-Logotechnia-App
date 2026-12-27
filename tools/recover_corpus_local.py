@@ -1,11 +1,13 @@
-"""Recover a pinned PGK corpus from a verified local ZIP only.
-No network download, remote publication or repository changes are performed.
+"""Recover a pinned PGK corpus from an explicit local or verified public ZIP.
+No private download, remote publication or repository changes are performed.
 """
 import argparse
 import hashlib
 import json
 from pathlib import Path
 import re
+import tempfile
+from tools.fetch_public_corpus import fetch as fetch_public
 import zipfile
 
 from tools.apply_translation_queue import digest, dump, require, safe_name, publish
@@ -84,7 +86,9 @@ def recover(base,out,pinned,target):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--base",required=True,type=Path,help="Existing verified local pinned ZIP")
+    source=parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--base",type=Path,help="Existing verified local pinned ZIP")
+    source.add_argument("--public",action="store_true",help="Fetch exact reviewed base from canonical public Releases")
     parser.add_argument("--text-only",action="store_true",help="Recover text without artwork")
     parser.add_argument("--output",required=True,type=Path,help="New output directory outside the checkout")
     args=parser.parse_args()
@@ -92,18 +96,23 @@ def main():
     require(not out.is_relative_to(ROOT),"Output must be outside the repository")
     pinned=read(ROOT/"data/consolidated-manifest.json")
     target=read(ROOT/"data/application-integration-target.json")
-    base=args.base.resolve()
     text_lock=read(ROOT/"data/r260-translations-lock.json") if args.text_only else None
-    validate_local_base(base,pinned,args.text_only,text_lock)
-    out.mkdir(parents=True,exist_ok=False)
-    if args.text_only:
-        record=materialize(base,out/"readable",root=ROOT,recovery=True)
-        require(record["revision"]==target["revision"] and record["recoveryReplayed"],
-                "Incomplete readable recovery")
-        print("TEXT ONLY; no production release or pinned revision changed",flush=True)
-        return
-    recover(base,out,pinned,target)
-    print("LOCAL ONLY; no GitHub release or pinned revision changed",flush=True)
+    def execute(base):
+        validate_local_base(base,pinned,args.text_only,text_lock)
+        out.mkdir(parents=True,exist_ok=False)
+        if args.text_only:
+            record=materialize(base,out/"readable",root=ROOT,recovery=True)
+            require(record["revision"]==target["revision"] and record["recoveryReplayed"],
+                    "Incomplete readable recovery")
+            print("TEXT ONLY; no production release or pinned revision changed",flush=True)
+            return
+        recover(base,out,pinned,target)
+        print("LOCAL ONLY; no GitHub release or pinned revision changed",flush=True)
+    if args.public:
+        with tempfile.TemporaryDirectory(prefix="pgk-public-recovery-") as tmp:
+            execute(fetch_public("text" if args.text_only else "full",Path(tmp)))
+    else:
+        execute(args.base.resolve())
 
 if __name__=="__main__":
     main()

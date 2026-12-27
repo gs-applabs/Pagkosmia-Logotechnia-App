@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "pass": "S262",
+  "baselineCommit": "ab0425e7165b5960e9b2474906265678aed90550",
+  "work": "hugo/miserables-3",
+  "book": 8,
+  "chapters": [
+    1,
+    2,
+    3
+  ],
+  "scope": "Marius Book VIII chapters I–III, IDs 01015–01105. 91 rows read against pinned French, 86 changed.",
+  "package": {
+    "id": "S262-marius-book-08-chapters-01-03",
+    "path": "data/corpus-sync/patches/S262-marius-book-08-chapters-01-03.json",
+    "blob": "6f0d595ee34255e49edad13d65511f4c904b3b28",
+    "rows": 86
+  },
+  "rowsReviewed": 91,
+  "rowsChanged": 86,
+  "unchangedRows": 5,
+  "packageSha256": "7e62848c45126212656fd63f04ec563c5e424bb7efab8fc8ffb96f85904cf3a9",
+  "greekWordsInReviewedRows": 2653,
+  "sourceWords": 2704,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 80,
+  "replayedRows": 7366,
+  "replayedBooks": 9,
+  "overlap": 0,
+  "overlapDetail": {},
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Marius Book VIII chapter IV, ID 01106",
+  "unresolvedLoci": [
+    {
+      "id": "miserables-3-01027",
+      "note": "Mathieu Lænsberg weather couplet rendered freely."
+    },
+    {
+      "id": "miserables-3-01034",
+      "note": "Argot «au demi-cercle» rendered literally."
+    },
+    {
+      "id": "miserables-3-01056",
+      "note": "Deliberate spelling and grammar errors of the begging letters are imitated with Greek errors, not reproduced one-to-one."
+    },
+    {
+      "id": "miserables-3-01067",
+      "note": "«rue aux Fers» rendered οδός των Σιδερένιων."
+    }
+  ],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

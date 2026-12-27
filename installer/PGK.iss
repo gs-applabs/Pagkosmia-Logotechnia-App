@@ -35,7 +35,6 @@ AppPublisher=GS App Labs
 AppPublisherURL=https://github.com/gs-applabs/Pagkosmia-Logotechnia-App
 #ifdef Fixture
 DefaultDirName={localappdata}\Programs\PGK-InstallQA
-DisableWelcomePage=no
 DisableDirPage=no
 UsePreviousAppDir=no
 #else
@@ -43,6 +42,7 @@ DefaultDirName={localappdata}\Programs\PagkosmiaLogotechniaWpfPreview
 #endif
 DefaultGroupName={#ProductName}
 DisableProgramGroupPage=yes
+DisableWelcomePage=no
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
@@ -63,6 +63,12 @@ Name: "greek"; MessagesFile: "languages\Greek.isl"
   #error Required intro assets missing from the payload
 #endif
 [CustomMessages]
+english.RepairTitle=Repair the installed literature library
+greek.RepairTitle=Επιδιόρθωση εγκατάστασης Παγκόσμιας Λογοτεχνίας
+english.RepairDetails=Restore the exact installed edition and reader files without resetting personal settings or reading history.
+greek.RepairDetails=Επαναφορά της ίδιας εγκατεστημένης έκδοσης και των αρχείων ανάγνωσης χωρίς επαναφορά προσωπικών ρυθμίσεων ή ιστορικού.
+english.RepairUnavailable=Repair requires the matching installed edition, scope and location.
+greek.RepairUnavailable=Απαιτείται ίδια εγκατεστημένη έκδοση, τύπος και διαδρομή εγκατάστασης.
 english.PlayIntro=Play the introduction video
 greek.PlayIntro=Αναπαραγωγή εισαγωγικού βίντεο
 [Tasks]
@@ -73,26 +79,102 @@ Source: "{#PayloadDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs
 Name: "{autoprograms}\{#ProductName}"; Filename: "{app}\PGK.Desktop.Wpf.exe"
 Name: "{autodesktop}\{#ProductName}"; Filename: "{app}\PGK.Desktop.Wpf.exe"; Tasks: desktopicon
 [Run]
-Filename: "{app}\PGK.Desktop.Wpf.exe"; Parameters: "--installer-intro {language}"; Description: "{cm:PlayIntro}"; Flags: waituntilterminated postinstall skipifsilent runasoriginaluser
-Filename: "{app}\PGK.Desktop.Wpf.exe"; Description: "{cm:LaunchProgram,{#ProductName}}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\PGK.Desktop.Wpf.exe"; Parameters: "--installer-intro {language}"; Description: "{cm:PlayIntro}"; Flags: waituntilterminated postinstall skipifsilent runasoriginaluser; Check: IsNormalInstall
+Filename: "{app}\PGK.Desktop.Wpf.exe"; Description: "{cm:LaunchProgram,{#ProductName}}"; Flags: nowait postinstall skipifsilent; Check: IsNormalInstall
 
 
-#ifdef Fixture
 [Code]
-// Diagnostic handshake for the existing disposable installer only.
-// The real preview/legacy release never compiles this code.
-var VisualEvidenceDir: String;
+const
+  RepairKey = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{#ProductID}_is1';
+var
+  RepairMode: Boolean;
+  RepairDir: String;
+#ifdef Fixture
+  VisualEvidenceDir: String;
+#endif
 
-procedure InitializeWizard;
-var Requested: String;
+function ReadRepairTarget(var Dir: String): Boolean;
+var
+  Version: String;
 begin
+  Dir := '';
+  Result := RegQueryStringValue(HKCU, RepairKey, 'DisplayVersion', Version) and
+    (Version = '{#AppVersion}') and
+    RegQueryStringValue(HKCU, RepairKey, 'InstallLocation', Dir) and (Dir <> '');
+  if Result then Dir := RemoveBackslashUnlessRoot(Dir);
+end;
+
+function IsNormalInstall: Boolean;
+begin
+  Result := not RepairMode;
+end;
+
+function InitializeSetup: Boolean;
+var
+  I: Integer;
+  ExplicitRepair: Boolean;
+begin
+  ExplicitRepair := False;
+  for I := 1 to ParamCount do
+    if CompareText(ParamStr(I), '/REPAIR') = 0 then ExplicitRepair := True;
+  RepairMode := ReadRepairTarget(RepairDir);
+  Result := not ExplicitRepair or RepairMode;
+  if not Result then
+  begin
+    Log('Repair refused: matching installed product and corpus revision required.');
+    SuppressibleMsgBox(CustomMessage('RepairUnavailable'), mbError, MB_OK, IDOK);
+  end;
+end;
+
+procedure InitializeWizard();
+#ifdef Fixture
+var Requested: String;
+#endif
+begin
+#ifdef Fixture
   VisualEvidenceDir := '';
   Requested := ExpandConstant('{param:PGKVisualEvidence|}');
   if (Requested <> '') and (GetEnv('GITHUB_ACTIONS') = 'true') and
      DirExists(Requested) and FileExists(AddBackslash(Requested) + 'fixture-only.marker') then
     VisualEvidenceDir := Requested;
+#endif
+  if RepairMode then
+  begin
+    WizardForm.Caption := CustomMessage('RepairTitle');
+    WizardForm.WelcomeLabel1.Caption := CustomMessage('RepairTitle');
+    WizardForm.WelcomeLabel2.Caption := CustomMessage('RepairDetails');
+    WizardForm.DirEdit.Text := RepairDir;
+  end;
 end;
 
+function ShouldSkipPage(PageID: Integer): Boolean;
+begin
+  Result := RepairMode and ((PageID = wpSelectDir) or (PageID = wpSelectTasks));
+end;
+
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+var
+  CurrentDir: String;
+begin
+  Result := '';
+#ifdef Fixture
+  if VisualEvidenceDir <> '' then
+  begin
+    Result := 'Visual evidence only: installation is not permitted.';
+    Exit;
+  end;
+#endif
+  if RepairMode then
+  begin
+    if not ReadRepairTarget(CurrentDir) then Result := CustomMessage('RepairUnavailable')
+    else if (CompareText(CurrentDir, RepairDir) <> 0) or
+      (CompareText(RemoveBackslashUnlessRoot(WizardDirValue), RepairDir) <> 0) then
+      Result := CustomMessage('RepairUnavailable');
+  end;
+end;
+
+#ifdef Fixture
+// Diagnostic handshake for disposable installer only; never part of a production build.
 procedure CurPageChanged(CurPageID: Integer);
 var PageName, Evidence: String;
 begin
@@ -118,13 +200,6 @@ begin
   Result := (VisualEvidenceDir = '') or (CurPageID <> wpReady);
 end;
 
-function PrepareToInstall(var NeedsRestart: Boolean): String;
-begin
-  Result := '';
-  if VisualEvidenceDir <> '' then
-    Result := 'Visual evidence only: installation is not permitted.';
-end;
-
 procedure CancelButtonClick(CurPageID: Integer; var Cancel, Confirm: Boolean);
 begin
   if VisualEvidenceDir <> '' then
@@ -134,4 +209,5 @@ begin
   end;
 end;
 #endif
+
 #include "webview2.iss"

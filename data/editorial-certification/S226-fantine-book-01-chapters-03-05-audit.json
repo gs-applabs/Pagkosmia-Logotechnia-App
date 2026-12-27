@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "pass": "S226",
+  "baselineCommit": "120771125e35fbcebddee3a5cab75209598a69c7",
+  "work": "hugo/miserables-1.json",
+  "book": 1,
+  "chapters": [
+    3,
+    4,
+    5
+  ],
+  "scope": "Stored prose IDs 00095–00184 excluding headings 00109 and 00165. All 88 rows translated from pinned French source.",
+  "package": {
+    "id": "S226-fantine-book-01-chapters-03-05",
+    "path": "data/corpus-sync/patches/S226-fantine-book-01-chapters-03-05.json",
+    "blob": "d02d0df66a220d306a4af4b2ff60e9ceab6ebdd4",
+    "rows": 88
+  },
+  "rowsReviewed": 88,
+  "rowsChanged": 88,
+  "packageSha256": "6b76f9db1039b5796e1925e9c4513a96c3da472d6e2898efa7d5ec09334f7ddd",
+  "chapterStats": [
+    {
+      "chapter": 3,
+      "rows": 14,
+      "changed": 14,
+      "sourceWords": 742,
+      "greekWords": 665
+    },
+    {
+      "chapter": 4,
+      "rows": 55,
+      "changed": 55,
+      "sourceWords": 2746,
+      "greekWords": 2540
+    },
+    {
+      "chapter": 5,
+      "rows": 19,
+      "changed": 19,
+      "sourceWords": 978,
+      "greekWords": 945
+    }
+  ],
+  "greekWordsInReviewedRows": 4150,
+  "sourceWords": 4466,
+  "localExactHashChecks": 264,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "metadataBlocksChecked": 2938,
+  "externalWitnessCollation": false,
+  "fullArchiveReplayInCurrentSession": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "next": "Fantine Book I chapter VI, prose beginning 00186; complete Books I–II before Marius.",
+  "unchangedRows": 0,
+  "previousRegistryPackagesCheckedViaBlobBoundIndex": 43,
+  "overlap": 0,
+  "libraryPackageId": "libfile_95838d5353d48191a40b4272b1b83409",
+  "editorialCertification": false,
+  "unresolvedLoci": [
+    {
+      "id": "miserables-1-00111",
+      "note": "Votre Grandeur pun rendered with μεγαλείο; historical title needs independent review."
+    },
+    {
+      "id": "miserables-1-00118",
+      "note": "Historic textile names retained in transliteration pending specialist verification."
+    },
+    {
+      "id": "miserables-1-00127",
+      "note": "Original regional dialect preserved with provisional bracketed Greek glosses."
+    },
+    {
+      "id": "miserables-1-00177",
+      "note": "Retain contrast between priestly and Trappist fare; colloquial wording needs review."
+    },
+    {
+      "id": "miserables-1-00178",
+      "note": "Biblical citations and historic kinship term require independent collation."
+    }
+  ],
+  "qualification": "Stored prose review candidate only; counts are whitespace tokens including dialect quotations. Full source scan, independent collation and installed-corpus validation pending."
+}

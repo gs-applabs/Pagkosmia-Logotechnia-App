@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "pass": "S597",
+  "baselineCommit": "04856ca841a4c873e88adbd6a76860c549c2b2bb",
+  "work": "hugo/miserables-5",
+  "book": 9,
+  "chapters": [
+    2
+  ],
+  "scope": "Correction of one case error introduced by S575 in Les Misérables V Book IX. 1 rows read against pinned French, 1 changed.",
+  "package": {
+    "id": "S597-miserables5-book-09-collation-corrections-12",
+    "path": "data/corpus-sync/patches/S597-miserables5-book-09-collation-corrections-12.json",
+    "blob": "435748b49c11cfa8f7b213e86ccf2482bed8536c",
+    "rows": 1
+  },
+  "rowsReviewed": 1,
+  "rowsChanged": 1,
+  "unchangedRows": 0,
+  "packageSha256": "e4ad78be5e0b2ed7f12464d2736490c512fe1620f042f6b7dc2ba4f47ae59b66",
+  "greekWordsInReviewedRows": 102,
+  "sourceWords": 111,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 373,
+  "replayedRows": 14439,
+  "replayedBooks": 9,
+  "overlap": 2,
+  "overlapDetail": {
+    "S574-miserables5-book-09-ch02-ch04-part": 1,
+    "S575-miserables5-book-09-collation-corrections-2": 1
+  },
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "hugo/han-islande, ID 00018",
+  "unresolvedLoci": [],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}

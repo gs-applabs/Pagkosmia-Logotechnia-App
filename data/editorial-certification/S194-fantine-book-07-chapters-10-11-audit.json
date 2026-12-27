@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "pass": "S194",
+  "baselineCommit": "a9156729fee6b3663f5e4bf183385a8ae34a1c00",
+  "work": "hugo/miserables-1.json",
+  "book": 7,
+  "chapters": [
+    10,
+    11
+  ],
+  "scope": "Canonical prose 02619–02666 and 02668–02703. Full direct bilingual retranslation from locally materialized immutable S182B seed. No heading changes.",
+  "package": {
+    "id": "S194-fantine-book-07-chapters-10-11",
+    "path": "data/corpus-sync/patches/S194-fantine-book-07-chapters-10-11.json",
+    "blob": "9fb8c33cf6cf4e888c550fdb1334f949d513265f",
+    "rows": 83
+  },
+  "packageSha256": "eb9c1b011472ed5cc5f0b3eb90275243a66b868a0baf4b120b6b64e1286b050f",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "rowsReviewed": 84,
+  "rowsChanged": 83,
+  "unchangedRows": 1,
+  "sourceWords": 4188,
+  "greekWordsInReviewedRows": 3839,
+  "chapterStats": [
+    {
+      "chapter": 10,
+      "rows": 48,
+      "changed": 47,
+      "sourceWords": 2623,
+      "greekWords": 2411
+    },
+    {
+      "chapter": 11,
+      "rows": 36,
+      "changed": 36,
+      "sourceWords": 1565,
+      "greekWords": 1428
+    }
+  ],
+  "localExactHashChecks": 249,
+  "localPackageReplay": "83 edited rows applied to actual seed and 1 unchanged row checked; not full registry replay",
+  "previousRegistryPackagesChecked": 11,
+  "overlap": 0,
+  "repair": {
+    "superseded": {
+      "id": "S193-fantine-book-07-chapter-09",
+      "path": "data/corpus-sync/patches/S193-fantine-book-07-chapter-09.json",
+      "blob": "e627af5d45131ed351e2e08bcc3a16a7751b86ec",
+      "rows": 32
+    },
+    "replacement": {
+      "id": "S193R-fantine-book-07-chapter-09",
+      "path": "data/corpus-sync/patches/S193R-fantine-book-07-chapter-09.json",
+      "blob": "8d76ee02e279e6124b7b1e98f824d3e7127bef23",
+      "rows": 32
+    },
+    "reason": "All 32 S193 source and before-Greek hashes were shifted by one canonical row (heading offset), blocking safe replay. Recomputed from actual immutable seed. Original package and commit retained in Git history and unchanged at old path; only invalid active registry entry replaced, exceptionally, with explicitly documented corrected entry. Existing valid entries untouched.",
+    "mismatchedRows": 32,
+    "correctedRows": 32,
+    "qualification": "S193 correction is not new coverage. Greek text boundaries rechecked against actual French chapter; two targeted wording/grammar fixes.",
+    "replacementSha256": "ed14ad813a4b2780d1ed85524dbae4f4962efcbe45ddbe38b840db0092ab9150"
+  },
+  "libraryPackageId": "libfile_0848b8b84470819196559fdb574e1aed",
+  "externalWitnessCollation": false,
+  "fullArchiveReplayInCurrentSession": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "next": "Fantine Book VIII, canonical heading 02704 and chapter I prose from 02706."
+}

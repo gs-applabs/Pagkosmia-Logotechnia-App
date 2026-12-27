@@ -1,0 +1,555 @@
+{
+  "schemaVersion": 1,
+  "pass": "HUGO-S168",
+  "baselineCommit": "dcb128d2786ff0204d810af19c980ea53a859f7d",
+  "work": "hugo/miserables-1.json",
+  "scope": "Readback of previously staged bilingual rows; chapter locators derived from French headings, not newly translated or certified.",
+  "sources": [
+    {
+      "path": "data/editorial-staging/hugo/multi1500-01/part-01.json",
+      "blob": "30208607fde547a00e528523344416b3dca3a1a7",
+      "rows": 100
+    },
+    {
+      "path": "data/editorial-staging/hugo/multi1500-01/part-02.json",
+      "blob": "679db6be7a63a4b0c5bd8eed4413c724eb3075c2",
+      "rows": 100
+    },
+    {
+      "path": "data/editorial-staging/hugo/multi1500-01/part-03.json",
+      "blob": "256730f62c9fdefb2e20908e2f56e229afba5077",
+      "rows": 100
+    },
+    {
+      "path": "data/editorial-staging/hugo/multi1500-01/part-04.json",
+      "blob": "6f0a6dd7f226688aeccdae30d6e3c945a0d61ea2",
+      "rows": 100
+    },
+    {
+      "path": "data/editorial-staging/hugo/multi1500-01/part-05.json",
+      "blob": "5df933ee9d2e16096bd098fa5b4aa9692480aa47",
+      "rows": 100
+    },
+    {
+      "path": "data/editorial-staging/hugo/multi1500-01/part-06.json",
+      "blob": "9318d935df76e0b65687a9cc56d1bf11332d966d",
+      "rows": 100
+    },
+    {
+      "path": "data/editorial-staging/hugo/multi1500-01/part-07.json",
+      "blob": "6110d4720c714f362fe491cbe64e0428e7aca2ad",
+      "rows": 100
+    },
+    {
+      "path": "data/editorial-staging/hugo/multi1500-01/part-08.json",
+      "blob": "5fbfe4370a6b10e352e0aef376e44a8e520e64d2",
+      "rows": 100
+    },
+    {
+      "path": "data/editorial-staging/hugo/multi1500-01/part-09.json",
+      "blob": "c69fcd8df75a2c20e545361fc4ba14ff1287cfb6",
+      "rows": 100
+    },
+    {
+      "path": "data/editorial-staging/hugo/multi1500-01/part-10.json",
+      "blob": "604320a90d30d8c9be365b75d879e29c43464e71",
+      "rows": 100
+    },
+    {
+      "path": "data/editorial-staging/hugo/multi1500-01/part-11.json",
+      "blob": "80498d9831abc68c2251d00bd291ccde218803d2",
+      "rows": 100
+    },
+    {
+      "path": "data/editorial-staging/hugo/multi1500-01/part-12.json",
+      "blob": "016167df740568f98cf7a62be27cad5f47e952aa",
+      "rows": 100
+    },
+    {
+      "path": "data/editorial-staging/hugo/multi1500-01/part-13.json",
+      "blob": "48c342a6f274f934a41e537f05ef584ad9316568",
+      "rows": 100
+    },
+    {
+      "path": "data/editorial-staging/hugo/multi1500-01/part-14.json",
+      "blob": "a1b7fdb597dafdbdae61001c8459d96586527b81",
+      "rows": 100
+    },
+    {
+      "path": "data/editorial-staging/hugo/multi1500-01/part-15.json",
+      "blob": "6d5e0a7e474486d12f92e73f3c630897b3e26116",
+      "rows": 100
+    },
+    {
+      "path": "data/editorial-staging/hugo/petit-gervais/S120-reviewed.json",
+      "blob": "84d2e3648e132addd94e768affab1d5fb997126e",
+      "rows": 84
+    },
+    {
+      "path": "data/visual-staging/reader-05/review.json",
+      "blob": "c5abb29a33fad729cfd06b6752dadbcaa0b74d9d",
+      "rows": 22
+    }
+  ],
+  "rows": 1606,
+  "uniqueIds": 1606,
+  "blankPairs": 0,
+  "firstId": "miserables-1-00946",
+  "lastId": "miserables-1-02551",
+  "bookHeadings": [
+    {
+      "book": 3,
+      "id": "miserables-1-01052",
+      "title": "Livre troisième En l’année 1817",
+      "path": "data/editorial-staging/hugo/multi1500-01/part-01.json"
+    },
+    {
+      "book": 4,
+      "id": "miserables-1-01272",
+      "title": "Livre quatrième Confier, c’est quelquefois livrer",
+      "path": "data/editorial-staging/hugo/multi1500-01/part-03.json"
+    },
+    {
+      "book": 5,
+      "id": "miserables-1-01390",
+      "title": "Livre cinquième La descente",
+      "path": "data/editorial-staging/hugo/multi1500-01/part-04.json"
+    },
+    {
+      "book": 6,
+      "id": "miserables-1-01770",
+      "title": "Livre sixième Javert",
+      "path": "data/editorial-staging/hugo/multi1500-01/part-08.json"
+    },
+    {
+      "book": 7,
+      "id": "miserables-1-01921",
+      "title": "Livre septième L’affaire Champmathieu",
+      "path": "data/editorial-staging/hugo/multi1500-01/part-09.json"
+    }
+  ],
+  "chapterSpans": {
+    "2.12": {
+      "firstId": "miserables-1-00946",
+      "lastId": "miserables-1-00967",
+      "rows": 22,
+      "paths": [
+        "data/visual-staging/reader-05/review.json"
+      ],
+      "heading": null,
+      "boundaryStatus": "tail only; opening heading absent"
+    },
+    "2.13": {
+      "firstId": "miserables-1-00968",
+      "lastId": "miserables-1-01051",
+      "rows": 84,
+      "paths": [
+        "data/editorial-staging/hugo/petit-gervais/S120-reviewed.json"
+      ],
+      "heading": "Chapitre XIII Petit-Gervais",
+      "boundaryStatus": "heading and following heading/end-of-book transition located; textual completeness unverified"
+    },
+    "3.1": {
+      "firstId": "miserables-1-01053",
+      "lastId": "miserables-1-01058",
+      "rows": 6,
+      "paths": [
+        "data/editorial-staging/hugo/multi1500-01/part-01.json"
+      ],
+      "heading": "Chapitre I L’année 1817",
+      "boundaryStatus": "heading and following heading/end-of-book transition located; textual completeness unverified"
+    },
+    "3.2": {
+      "firstId": "miserables-1-01059",
+      "lastId": "miserables-1-01082",
+      "rows": 24,
+      "paths": [
+        "data/editorial-staging/hugo/multi1500-01/part-01.json"
+      ],
+      "heading": "Chapitre II Double quatuor",
+      "boundaryStatus": "heading and following heading/end-of-book transition located; textual completeness unverified"
+    },
+    "3.3": {
+      "firstId": "miserables-1-01083",
+      "lastId": "miserables-1-01097",
+      "rows": 15,
+      "paths": [
+        "data/editorial-staging/hugo/multi1500-01/part-01.json"
+      ],
+      "heading": "Chapitre III Quatre à quatre",
+      "boundaryStatus": "heading and following heading/end-of-book transition located; textual completeness unverified"
+    },
+    "3.4": {
+      "firstId": "miserables-1-01098",
+      "lastId": "miserables-1-01117",
+      "rows": 20,
+      "paths": [
+        "data/editorial-staging/hugo/multi1500-01/part-01.json"
+      ],
+      "heading": "Chapitre IV Tholomyès est si joyeux qu’il chante une chanson espagnole",
+      "boundaryStatus": "heading and following heading/end-of-book transition located; textual completeness unverified"
+    },
+    "3.5": {
+      "firstId": "miserables-1-01118",
+      "lastId": "miserables-1-01130",
+      "rows": 13,
+      "paths": [
+        "data/editorial-staging/hugo/multi1500-01/part-01.json"
+      ],
+      "heading": "Chapitre V Chez Bombarda",
+      "boundaryStatus": "heading and following heading/end-of-book transition located; textual completeness unverified"
+    },
+    "3.6": {
+      "firstId": "miserables-1-01131",
+      "lastId": "miserables-1-01145",
+      "rows": 15,
+      "paths": [
+        "data/editorial-staging/hugo/multi1500-01/part-01.json"
+      ],
+      "heading": "Chapitre VI Chapitre où l’on s’adore",
+      "boundaryStatus": "heading and following heading/end-of-book transition located; textual completeness unverified"
+    },
+    "3.7": {
+      "firstId": "miserables-1-01146",
+      "lastId": "miserables-1-01184",
+      "rows": 39,
+      "paths": [
+        "data/editorial-staging/hugo/multi1500-01/part-01.json",
+        "data/editorial-staging/hugo/multi1500-01/part-02.json"
+      ],
+      "heading": "Chapitre VII Sagesse de Tholomyès",
+      "boundaryStatus": "heading and following heading/end-of-book transition located; textual completeness unverified"
+    },
+    "3.8": {
+      "firstId": "miserables-1-01185",
+      "lastId": "miserables-1-01225",
+      "rows": 41,
+      "paths": [
+        "data/editorial-staging/hugo/multi1500-01/part-02.json"
+      ],
+      "heading": "Chapitre VIII Mort d’un cheval",
+      "boundaryStatus": "heading and following heading/end-of-book transition located; textual completeness unverified"
+    },
+    "3.9": {
+      "firstId": "miserables-1-01226",
+      "lastId": "miserables-1-01271",
+      "rows": 46,
+      "paths": [
+        "data/editorial-staging/hugo/multi1500-01/part-02.json",
+        "data/editorial-staging/hugo/multi1500-01/part-03.json"
+      ],
+      "heading": "Chapitre IX Fin joyeuse de la joie",
+      "boundaryStatus": "heading and following heading/end-of-book transition located; textual completeness unverified"
+    },
+    "4.1": {
+      "firstId": "miserables-1-01273",
+      "lastId": "miserables-1-01356",
+      "rows": 84,
+      "paths": [
+        "data/editorial-staging/hugo/multi1500-01/part-03.json",
+        "data/editorial-staging/hugo/multi1500-01/part-04.json"
+      ],
+      "heading": "Chapitre I Une mère qui en rencontre une autre",
+      "boundaryStatus": "heading and following heading/end-of-book transition located; textual completeness unverified"
+    },
+    "4.2": {
+      "firstId": "miserables-1-01357",
+      "lastId": "miserables-1-01366",
+      "rows": 10,
+      "paths": [
+        "data/editorial-staging/hugo/multi1500-01/part-04.json"
+      ],
+      "heading": "Chapitre II Première esquisse de deux figures louches",
+      "boundaryStatus": "heading and following heading/end-of-book transition located; textual completeness unverified"
+    },
+    "4.3": {
+      "firstId": "miserables-1-01367",
+      "lastId": "miserables-1-01389",
+      "rows": 23,
+      "paths": [
+        "data/editorial-staging/hugo/multi1500-01/part-04.json"
+      ],
+      "heading": "Chapitre III L’Alouette",
+      "boundaryStatus": "heading and following heading/end-of-book transition located; textual completeness unverified"
+    },
+    "5.1": {
+      "firstId": "miserables-1-01391",
+      "lastId": "miserables-1-01405",
+      "rows": 15,
+      "paths": [
+        "data/editorial-staging/hugo/multi1500-01/part-04.json"
+      ],
+      "heading": "Chapitre I Histoire d’un progrès dans les verroteries noires",
+      "boundaryStatus": "heading and following heading/end-of-book transition located; textual completeness unverified"
+    },
+    "5.2": {
+      "firstId": "miserables-1-01406",
+      "lastId": "miserables-1-01421",
+      "rows": 16,
+      "paths": [
+        "data/editorial-staging/hugo/multi1500-01/part-04.json"
+      ],
+      "heading": "Chapitre II M. Madeleine",
+      "boundaryStatus": "heading and following heading/end-of-book transition located; textual completeness unverified"
+    },
+    "5.3": {
+      "firstId": "miserables-1-01422",
+      "lastId": "miserables-1-01440",
+      "rows": 19,
+      "paths": [
+        "data/editorial-staging/hugo/multi1500-01/part-04.json"
+      ],
+      "heading": "Chapitre III Sommes déposées chez Laffitte",
+      "boundaryStatus": "heading and following heading/end-of-book transition located; textual completeness unverified"
+    },
+    "5.4": {
+      "firstId": "miserables-1-01441",
+      "lastId": "miserables-1-01454",
+      "rows": 14,
+      "paths": [
+        "data/editorial-staging/hugo/multi1500-01/part-04.json",
+        "data/editorial-staging/hugo/multi1500-01/part-05.json"
+      ],
+      "heading": "Chapitre IV M. Madeleine en deuil",
+      "boundaryStatus": "heading and following heading/end-of-book transition located; textual completeness unverified"
+    },
+    "5.5": {
+      "firstId": "miserables-1-01455",
+      "lastId": "miserables-1-01490",
+      "rows": 36,
+      "paths": [
+        "data/editorial-staging/hugo/multi1500-01/part-05.json"
+      ],
+      "heading": "Chapitre V Vagues éclairs à l’horizon",
+      "boundaryStatus": "heading and following heading/end-of-book transition located; textual completeness unverified"
+    },
+    "5.6": {
+      "firstId": "miserables-1-01491",
+      "lastId": "miserables-1-01546",
+      "rows": 56,
+      "paths": [
+        "data/editorial-staging/hugo/multi1500-01/part-05.json"
+      ],
+      "heading": "Chapitre VI Le père Fauchelevent",
+      "boundaryStatus": "heading and following heading/end-of-book transition located; textual completeness unverified"
+    },
+    "5.7": {
+      "firstId": "miserables-1-01547",
+      "lastId": "miserables-1-01551",
+      "rows": 5,
+      "paths": [
+        "data/editorial-staging/hugo/multi1500-01/part-05.json"
+      ],
+      "heading": "Chapitre VII Fauchelevent devient jardinier à Paris",
+      "boundaryStatus": "heading and following heading/end-of-book transition located; textual completeness unverified"
+    },
+    "5.8": {
+      "firstId": "miserables-1-01552",
+      "lastId": "miserables-1-01568",
+      "rows": 17,
+      "paths": [
+        "data/editorial-staging/hugo/multi1500-01/part-06.json"
+      ],
+      "heading": "Chapitre VIII Madame Victurnien dépense trente-cinq francs pour la morale",
+      "boundaryStatus": "heading and following heading/end-of-book transition located; textual completeness unverified"
+    },
+    "5.9": {
+      "firstId": "miserables-1-01569",
+      "lastId": "miserables-1-01590",
+      "rows": 22,
+      "paths": [
+        "data/editorial-staging/hugo/multi1500-01/part-06.json"
+      ],
+      "heading": "Chapitre IX Succès de Madame Victurnien",
+      "boundaryStatus": "heading and following heading/end-of-book transition located; textual completeness unverified"
+    },
+    "5.10": {
+      "firstId": "miserables-1-01591",
+      "lastId": "miserables-1-01661",
+      "rows": 71,
+      "paths": [
+        "data/editorial-staging/hugo/multi1500-01/part-06.json",
+        "data/editorial-staging/hugo/multi1500-01/part-07.json"
+      ],
+      "heading": "Chapitre X Suite du succès",
+      "boundaryStatus": "heading and following heading/end-of-book transition located; textual completeness unverified"
+    },
+    "5.11": {
+      "firstId": "miserables-1-01662",
+      "lastId": "miserables-1-01672",
+      "rows": 11,
+      "paths": [
+        "data/editorial-staging/hugo/multi1500-01/part-07.json"
+      ],
+      "heading": "Chapitre XI Christus nos liberavit",
+      "boundaryStatus": "heading and following heading/end-of-book transition located; textual completeness unverified"
+    },
+    "5.12": {
+      "firstId": "miserables-1-01673",
+      "lastId": "miserables-1-01685",
+      "rows": 13,
+      "paths": [
+        "data/editorial-staging/hugo/multi1500-01/part-07.json"
+      ],
+      "heading": "Chapitre XII Le désœuvrement de M. Bamatabois",
+      "boundaryStatus": "heading and following heading/end-of-book transition located; textual completeness unverified"
+    },
+    "5.13": {
+      "firstId": "miserables-1-01686",
+      "lastId": "miserables-1-01769",
+      "rows": 84,
+      "paths": [
+        "data/editorial-staging/hugo/multi1500-01/part-07.json",
+        "data/editorial-staging/hugo/multi1500-01/part-08.json"
+      ],
+      "heading": "Chapitre XIII Solution de quelques questions de police municipale",
+      "boundaryStatus": "heading and following heading/end-of-book transition located; textual completeness unverified"
+    },
+    "6.1": {
+      "firstId": "miserables-1-01771",
+      "lastId": "miserables-1-01821",
+      "rows": 51,
+      "paths": [
+        "data/editorial-staging/hugo/multi1500-01/part-08.json"
+      ],
+      "heading": "Chapitre I Commencement du repos",
+      "boundaryStatus": "heading and following heading/end-of-book transition located; textual completeness unverified"
+    },
+    "6.2": {
+      "firstId": "miserables-1-01822",
+      "lastId": "miserables-1-01920",
+      "rows": 99,
+      "paths": [
+        "data/editorial-staging/hugo/multi1500-01/part-08.json",
+        "data/editorial-staging/hugo/multi1500-01/part-09.json"
+      ],
+      "heading": "Chapitre II Comment Jean peut devenir Champ",
+      "boundaryStatus": "heading and following heading/end-of-book transition located; textual completeness unverified"
+    },
+    "7.1": {
+      "firstId": "miserables-1-01922",
+      "lastId": "miserables-1-01941",
+      "rows": 20,
+      "paths": [
+        "data/editorial-staging/hugo/multi1500-01/part-09.json"
+      ],
+      "heading": "Chapitre I La sœur Simplice",
+      "boundaryStatus": "heading and following heading/end-of-book transition located; textual completeness unverified"
+    },
+    "7.2": {
+      "firstId": "miserables-1-01942",
+      "lastId": "miserables-1-02019",
+      "rows": 78,
+      "paths": [
+        "data/editorial-staging/hugo/multi1500-01/part-09.json",
+        "data/editorial-staging/hugo/multi1500-01/part-10.json"
+      ],
+      "heading": "Chapitre II Perspicacité de maître Scaufflaire",
+      "boundaryStatus": "heading and following heading/end-of-book transition located; textual completeness unverified"
+    },
+    "7.3": {
+      "firstId": "miserables-1-02020",
+      "lastId": "miserables-1-02140",
+      "rows": 121,
+      "paths": [
+        "data/editorial-staging/hugo/multi1500-01/part-10.json",
+        "data/editorial-staging/hugo/multi1500-01/part-11.json"
+      ],
+      "heading": "Chapitre III Une tempête sous un crâne",
+      "boundaryStatus": "heading and following heading/end-of-book transition located; textual completeness unverified"
+    },
+    "7.4": {
+      "firstId": "miserables-1-02141",
+      "lastId": "miserables-1-02194",
+      "rows": 54,
+      "paths": [
+        "data/editorial-staging/hugo/multi1500-01/part-11.json",
+        "data/editorial-staging/hugo/multi1500-01/part-12.json"
+      ],
+      "heading": "Chapitre IV Formes que prend la souffrance pendant le sommeil",
+      "boundaryStatus": "heading and following heading/end-of-book transition located; textual completeness unverified"
+    },
+    "7.5": {
+      "firstId": "miserables-1-02195",
+      "lastId": "miserables-1-02389",
+      "rows": 195,
+      "paths": [
+        "data/editorial-staging/hugo/multi1500-01/part-12.json",
+        "data/editorial-staging/hugo/multi1500-01/part-13.json",
+        "data/editorial-staging/hugo/multi1500-01/part-14.json"
+      ],
+      "heading": "Chapitre V Bâtons dans les roues",
+      "boundaryStatus": "heading and following heading/end-of-book transition located; textual completeness unverified"
+    },
+    "7.6": {
+      "firstId": "miserables-1-02390",
+      "lastId": "miserables-1-02491",
+      "rows": 102,
+      "paths": [
+        "data/editorial-staging/hugo/multi1500-01/part-14.json",
+        "data/editorial-staging/hugo/multi1500-01/part-15.json"
+      ],
+      "heading": "Chapitre VI La sœur Simplice mise à l’épreuve",
+      "boundaryStatus": "heading and following heading/end-of-book transition located; textual completeness unverified"
+    },
+    "7.7": {
+      "firstId": "miserables-1-02492",
+      "lastId": "miserables-1-02551",
+      "rows": 60,
+      "paths": [
+        "data/editorial-staging/hugo/multi1500-01/part-15.json"
+      ],
+      "heading": "Chapitre VII Le voyageur arrivé prend ses précautions pour repartir",
+      "boundaryStatus": "tail not established by this historical range; overlap with witness packet"
+    }
+  },
+  "recoveredRegistryLocators": [
+    "2.13",
+    "3.1",
+    "3.2",
+    "3.3",
+    "3.4",
+    "3.5",
+    "3.6",
+    "3.7",
+    "3.8",
+    "3.9",
+    "4.1",
+    "4.2",
+    "4.3",
+    "5.1",
+    "5.2",
+    "5.3",
+    "5.4",
+    "5.5",
+    "5.6",
+    "5.7",
+    "5.8",
+    "5.9",
+    "5.10",
+    "5.11",
+    "5.12",
+    "5.13",
+    "6.1",
+    "6.2",
+    "7.1",
+    "7.2",
+    "7.3",
+    "7.4",
+    "7.5",
+    "7.6"
+  ],
+  "stillUnrepresented": [],
+  "overlappingChapters": [
+    "2.12",
+    "7.7"
+  ],
+  "newTranslationRows": 0,
+  "canonicalCredit": 0,
+  "productionIntegrated": false,
+  "notes": [
+    "All 34 missing registry chapter locators are present in historical bilingual staging. Do not copy these rows into candidatePackets or add them to the new-source row count.",
+    "Historical text segmentation differs from witness paragraphs. Stable work/block IDs preserved; alignment to edition pages and candidate witnesses remains pending.",
+    "Book-heading rows are recorded separately and retained in original files."
+  ]
+}

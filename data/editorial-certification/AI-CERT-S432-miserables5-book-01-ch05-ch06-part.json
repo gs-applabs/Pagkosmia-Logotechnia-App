@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "type": "ai-philological-certification",
+  "id": "AI-CERT-S432-miserables5-book-01-ch05-ch06-part",
+  "certifier": {
+    "who": "Claude (AI, Anthropic)",
+    "model": "claude-sonnet-5-6",
+    "human": false,
+    "externalReviewer": false
+  },
+  "requestedBy": "project owner",
+  "date": "2026-12-22",
+  "method": "After translation, a separate second pass in which each listed row was re-read in Greek against the pinned French of the S182B seed text (omissions, additions, meaning, numbers, names, terminology, dialogue punctuation). Defects found were corrected in a replayed package before hashing.",
+  "limits": [
+    "AI certification only; not human, external or scholarly certification",
+    "The certifier is the same model that produced the translation, so it can share its blind spots",
+    "No collation against a printed French edition or an existing published Greek translation",
+    "Does not change canonical-credit counters, release gates or editorialCertification flags"
+  ],
+  "work": "hugo/miserables-5.json",
+  "baseCommit": "682b15e8d0e4619c3b2de5b566a66978c15fd811",
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "replayedPackages": 229,
+  "collatedRows": 9,
+  "certifiedRows": 9,
+  "certifiedRanges": [
+    [
+      "miserables-5-00157",
+      "miserables-5-00165"
+    ]
+  ],
+  "certifiedGreekSha256": {
+    "miserables-5-00157": "7d7065531a6449ad58fd8cd58cc9591c58cb4cadc2941fbd0c06ea53340a06d7",
+    "miserables-5-00158": "fd26f8a75e23bfd944c8c0fc5d52711932bb1f05505ade6905b08b2fa2f78964",
+    "miserables-5-00159": "ce4e4ac261a715d8946b42f0e47dd2306a60a12fc979aa9e511c3a60be4e0f8f",
+    "miserables-5-00160": "a27c134918e82a061cb32ed5aeeadc757d9da11c0c11d565f6c1aaa58ca4517b",
+    "miserables-5-00161": "71b8549c64d53c6387a0bf9fd0d776144d95a8df6e8b1b0a83e26f496a046587",
+    "miserables-5-00162": "83c77d2ce71e20f25bf883db50c61248b8d758648c38df7520ed5161eb503986",
+    "miserables-5-00163": "9ee576e24eac0497bedcc3c870f6747aaeb121fafa9948ec8bd0d0c12ebb2f7d",
+    "miserables-5-00164": "51317ef629bd41b3acb05efb8d763bc14f6d377bf999b28adae30d855e4f0c80",
+    "miserables-5-00165": "1e399aebee562465d36ce761dfcc8c58744e6f8656132846288e2ad1934bbe2a"
+  },
+  "aggregateSha256": "78d5d37f6711b630834b201c0a3bb0d7c7e30c76f06a97955b2871d66c76c358",
+  "aggregateRecipe": "SHA-256 of the lines \"<rowId>:<greekSha256>\\n\" in row order",
+  "correctionsMade": [
+    {
+      "id": "miserables-5-00157",
+      "note": "«είναι, πολιτειακά, όλες» -> «είναι, από αστική άποψη, όλες»",
+      "package": "S433-miserables5-book-01-collation-corrections-7"
+    },
+    {
+      "id": "miserables-5-00158",
+      "note": "«πράγμα που έκανε ώστε, προσεκτικοί, και για να προσπαθήσουν να τον ακούσουν ακόμη, να τον κοιτάζουν» -> «με αποτέλεσμα, προσεκτικοί, και για να προσπαθήσουν να τον ακούσουν ακόμη, να τον κοιτάξουν»",
+      "package": "S433-miserables5-book-01-collation-corrections-7"
+    }
+  ],
+  "openLociNotCertified": []
+}

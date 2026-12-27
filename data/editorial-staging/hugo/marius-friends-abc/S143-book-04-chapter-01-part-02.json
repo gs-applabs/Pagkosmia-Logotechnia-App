@@ -30,12 +30,13 @@
   },
   "kind": "new-source-based-translation-candidate",
   "status": "unmapped-awaiting-existing-Greek-comparison",
-  "chapterCoverage": "tail-complete-with-part-01",
+  "chapterCoverage": "complete-with-part-01",
   "canonicalCredit": 0,
   "newEditorialRows": 0,
   "productionIntegrated": false,
   "notes": [
-    "French text checked in two digitized editions; printed facsimiles not inspected. Preserve stable witness IDs. Lines 179–180 are a page-wrap continuation, not a missing passage. No canonical claim."
+    "French text checked in two digitized editions; printed facsimiles not inspected. Preserve stable witness IDs. Lines 179–180 are a page-wrap continuation, not a missing passage. No canonical claim.",
+    "S175: paired chapter closure, both previously collated parts retained; 86 unique nonblank rows, ordered source anchors with boundary 155/156 and ending 216. Chapter-level draft completeness only, not sentence-level certification."
   ],
   "sourceIntegrityObservations": [
     {
@@ -396,6 +397,15 @@
       "sourceLine": 216,
       "el": "Ο Ανζολράς, πιστός, περιφρονούσε αυτόν τον σκεπτικιστή και, νηφάλιος, αυτόν τον μέθυσο. Του παραχωρούσε λίγη υπεροπτική συμπόνια. Ο Γκραντέρ ήταν ένας Πυλάδης που δεν γινόταν δεκτός. Πάντοτε επιτιμημένος από τον Ανζολράς, απωθημένος σκληρά, αποδιωγμένος και ξαναγυρίζοντας, έλεγε για τον Ανζολράς: Τι ωραίο μάρμαρο!",
       "canonicalId": null
+    }
+  ],
+  "revisionHistory": [
+    {
+      "pass": "HUGO-S175",
+      "previousBlob": "4873e2483dc1a7ff7050569bd29878dd58df0308",
+      "previousCoverage": "tail-complete-with-part-01",
+      "structuralRows": 54,
+      "changedRows": 0
     }
   ]
 }

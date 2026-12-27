@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "pass": "S215",
+  "baselineCommit": "86d8e947dfccd19d8c47945ada4ba07a4da1b3f2",
+  "work": "hugo/miserables-2.json",
+  "book": 5,
+  "chapters": [
+    6,
+    7,
+    8
+  ],
+  "scope": "Stored prose IDs 01293–01359 excluding chapter headings 01311 and 01336; 65 paragraphs reviewed against SHA-verified S182B seed, 64 changed. Headings unchanged.",
+  "package": {
+    "id": "S215-cosette-chase-chapters-06-08",
+    "path": "data/corpus-sync/patches/S215-cosette-chase-chapters-06-08.json",
+    "blob": "83d07392663724d709d2231107f23d4076023d91",
+    "rows": 64
+  },
+  "rowsReviewed": 65,
+  "rowsChanged": 64,
+  "packageSha256": "db4708f8cae8b92aac122bad790987c7f2092877079c2a75a12502622e60640f",
+  "chapterStats": [
+    {
+      "chapter": 6,
+      "rows": 18,
+      "changed": 18,
+      "sourceWords": 827,
+      "greekWords": 798
+    },
+    {
+      "chapter": 7,
+      "rows": 24,
+      "changed": 24,
+      "sourceWords": 702,
+      "greekWords": 657
+    },
+    {
+      "chapter": 8,
+      "rows": 23,
+      "changed": 22,
+      "sourceWords": 631,
+      "greekWords": 575
+    }
+  ],
+  "greekWordsInReviewedRows": 2030,
+  "sourceWords": 2160,
+  "localExactHashChecks": 192,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "externalWitnessCollation": false,
+  "fullArchiveReplayInCurrentSession": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "next": "Cosette Book V chapter IX, prose beginning 01361",
+  "unchangedRows": 1,
+  "previousRegistryPackagesChecked": 32,
+  "overlap": 0,
+  "libraryPackageId": "libfile_d3b49b36ed5c81918b46ff72c6443e3c",
+  "editorialCertification": false,
+  "qualification": "Stored prose review only; historical toponyms, architectural and horticultural terminology require independent collation."
+}

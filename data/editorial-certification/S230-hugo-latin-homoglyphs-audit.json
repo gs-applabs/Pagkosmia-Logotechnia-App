@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "pass": "S230",
+  "baselineCommit": "35b476c7244764bd4dbff2c18a747784f1f9bbe9",
+  "work": "multiple",
+  "scope": "Hugo rows listed under mixed scripts in the 2026-12-22 translation audit; character substitution only, no rewording. 25 rows read against pinned French, 25 changed.",
+  "package": {
+    "id": "S230-hugo-latin-homoglyphs",
+    "path": "data/corpus-sync/patches/S230-hugo-latin-homoglyphs.json",
+    "blob": "dc4010f813da7e4dd1d0e0095585b61c25515309",
+    "rows": 25
+  },
+  "rowsReviewed": 25,
+  "rowsChanged": 25,
+  "unchangedRows": 0,
+  "packageSha256": "6e09f2aca6cad730a315ed77b47fb3f931d43f7cc7f5c803aef13f116ad77a13",
+  "greekWordsInReviewedRows": 2823,
+  "sourceWords": 3061,
+  "seedSha256": "1b42541a1cd3c7c24e02df0477bc1ed6b3f3eefb7d2e8f2e2508bb966ed0a6ef",
+  "localPackageReplay": true,
+  "fullArchiveReplayInCurrentSession": true,
+  "replayedPackages": 48,
+  "replayedRows": 5065,
+  "replayedBooks": 9,
+  "overlap": 0,
+  "overlapDetail": {},
+  "externalWitnessCollation": false,
+  "windowsSyncVerified": false,
+  "productionIntegrated": false,
+  "canonicalCredit": 0,
+  "editorialCertification": false,
+  "status": "translated/self-reviewed, not certified",
+  "next": "Fantine Book II chapter I, ID 00473",
+  "unresolvedLoci": [
+    {
+      "id": "homme-rit-01893",
+      "note": "Glyph fixed only; French has Louis XV, stored Greek says XVI, and the row is raw machine translation."
+    },
+    {
+      "id": "homme-rit-02704",
+      "note": "Latin animal name made wholly Latin; row not retranslated."
+    },
+    {
+      "id": "travailleurs-02683",
+      "note": "«σπάρον» is doubtful wording; row needs retranslation."
+    },
+    {
+      "id": "quatrevingt-02684",
+      "note": "Glyphs fixed only; «Σπουδαίος» does not render «Inspirateur»."
+    }
+  ],
+  "qualification": "Translation from the pinned French by the producing model, self-reviewed only; no independent philological certification, no edition collation; installed-corpus validation pending."
+}
