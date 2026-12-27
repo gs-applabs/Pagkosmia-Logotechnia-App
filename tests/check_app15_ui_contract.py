@@ -38,7 +38,7 @@ for n in range(count):
 assert sizes == [16,24,32,48,64,128,256] and end == len(ico)
 svg = ET.parse(base / 'Resources/App15-preview.svg').getroot()
 assert svg.get('viewBox') == '0 0 128 128'
-assert hashlib.sha256((base/'libs/Opsis.UI.Wpf.dll').read_bytes()).hexdigest() == '7dba792bc8721780ef1f405ce485a4e7798d7ae316d3dfbfe58b5049a9c086ab'
+assert hashlib.sha256((base/'libs/Opsis.UI.Wpf.dll').read_bytes()).hexdigest() == '2361d9aa10c08faa7d6854e59b11920e846f85728e69803839940984b201fa51'
 for marker in ('UserReduced','ClientAreaAnimation','HighContrast','PreferenceChanged-=Refresh','menuItem.Click-=Click','BeginAnimation','Reset()'):
     assert marker in motion, marker
 for marker in ('HeaderBrand15','HeaderActions15','Grid.SetColumnSpan(HeaderActions15','VerifyApp15Chrome','Μειωμένη κίνηση'):

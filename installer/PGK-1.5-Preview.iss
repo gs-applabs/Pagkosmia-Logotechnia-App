@@ -19,8 +19,8 @@
 #if GetFileVersion(PayloadDir + "\PGK.Desktop.Wpf.dll") != "1.5.0.0"
   #error Wrong application file version; preview 1.5 required
 #endif
-#if GetFileVersion(PayloadDir + "\Opsis.UI.Wpf.dll") != "0.6.1.0"
-  #error Wrong shared WPF library version; pinned 0.6.1 required
+#if GetFileVersion(PayloadDir + "\Opsis.UI.Wpf.dll") != "0.7.0.0"
+  #error Wrong shared WPF library version; pinned stable 0.7.0 required
 #endif
 #if !FileExists(PayloadDir + "\Corpus\wpf-index.json") || FileExists(PayloadDir + "\Corpus\CI-FIXTURE.txt")
   #error Real library payload required; CI fixture cannot be packaged as preview

@@ -11,7 +11,7 @@ import re
 from pathlib import Path, PurePosixPath
 from urllib.parse import quote
 
-WPF_HASH = "7dba792bc8721780ef1f405ce485a4e7798d7ae316d3dfbfe58b5049a9c086ab"
+WPF_HASH = "2361d9aa10c08faa7d6854e59b11920e846f85728e69803839940984b201fa51"
 INTRO_HASH = "2c282e6347563b6db58bab4bd5a49230d8f5ece1220b62a8714fc81e22046074"
 APP = "PGK.Desktop.Wpf"
 HEX = re.compile(r"[a-f0-9]{64}\Z")
@@ -117,15 +117,15 @@ def bom_from_deps(deps, version, wpf_hash):
             component["properties"] += properties(depsPackageDigest=info["sha512"])
         if name.casefold() == "opsis.ui.wpf":
             require(resolved in {"0.6.1", "0.6.1.0"}, "wrong WPF dependency identity")
-            component["version"] = "0.6.1"
+            component["version"] = "0.7.0"
             component["hashes"] = [{"alg": "SHA-256", "content": wpf_hash}]
             component["licenses"] = [{"license": {"id": "MIT"}}]
         components.append(component)
     require(root is not None, "application missing from dependency target")
     wpf_ref = refs.get(by_name.get("opsis.ui.wpf"))
     if wpf_ref is None:
-        wpf_ref = "pgk:manual:Opsis.UI.Wpf/0.6.1"
-        components.append({"type": "library", "name": "Opsis.UI.Wpf", "version": "0.6.1",
+        wpf_ref = "pgk:manual:Opsis.UI.Wpf/0.7.0"
+        components.append({"type": "library", "name": "Opsis.UI.Wpf", "version": "0.7.0",
                            "bom-ref": wpf_ref, "hashes": [{"alg": "SHA-256", "content": wpf_hash}],
                            "licenses": [{"license": {"id": "MIT"}}],
                            "properties": properties(evidence="verified direct DLL reference")})

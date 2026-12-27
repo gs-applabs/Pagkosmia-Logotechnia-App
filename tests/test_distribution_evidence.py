@@ -85,6 +85,7 @@ class DistributionEvidenceTests(unittest.TestCase):
         bom = m.bom_from_deps(deps, "1.5.0-alpha.16", self.wpf)
         matches = [x for x in bom["components"] if x["name"] == "Opsis.UI.Wpf"]
         self.assertEqual(len(matches), 1)
+        self.assertEqual(matches[0]["version"], "0.7.0")
         self.assertEqual(matches[0]["hashes"][0]["content"], self.wpf)
 
     def test_missing_dependency_rejected(self):
